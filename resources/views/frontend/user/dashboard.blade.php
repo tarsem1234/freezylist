@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <div class="row">
+<!--    <div class="row">
 
         <div class="col-xs-12">
 
@@ -18,7 +18,7 @@
                                 <li class="media">
                                     <div class="media-left">
                                         <img class="media-object profile-picture" src="{{ $logged_in_user->picture }}" alt="Profile picture">
-                                    </div><!--media-left-->
+                                    </div>media-left
 
                                     <div class="media-body">
                                         <h4 class="media-heading">
@@ -34,30 +34,30 @@
                                         @permission('view-backend')
                                             {{ link_to_route('admin.dashboard', trans('navs.frontend.user.administration'), [], ['class' => 'btn btn-danger btn-xs']) }}
                                         @endauth
-                                    </div><!--media-body-->
-                                </li><!--media-->
-                            </ul><!--media-list-->
+                                    </div>media-body
+                                </li>media
+                            </ul>media-list
 
                             <div class="panel panel-default">
                                 <div class="panel-heading">
                                     <h4>Sidebar Item</h4>
-                                </div><!--panel-heading-->
+                                </div>panel-heading
 
                                 <div class="panel-body">
                                     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.
-                                </div><!--panel-body-->
-                            </div><!--panel-->
+                                </div>panel-body
+                            </div>panel
 
                             <div class="panel panel-default">
                                 <div class="panel-heading">
                                     <h4>Sidebar Item</h4>
-                                </div><!--panel-heading-->
+                                </div>panel-heading
 
                                 <div class="panel-body">
                                     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.
-                                </div><!--panel-body-->
-                            </div><!--panel-->
-                        </div><!--col-md-4-->
+                                </div>panel-body
+                            </div>panel
+                        </div>col-md-4
 
                         <div class="col-md-8 col-md-pull-4">
                             <div class="row">
@@ -65,75 +65,75 @@
                                     <div class="panel panel-default">
                                         <div class="panel-heading">
                                             <h4>Item</h4>
-                                        </div><!--panel-heading-->
+                                        </div>panel-heading
 
                                         <div class="panel-body">
                                             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.</p>
-                                        </div><!--panel-body-->
-                                    </div><!--panel-->
-                                </div><!--col-xs-12-->
-                            </div><!--row-->
+                                        </div>panel-body
+                                    </div>panel
+                                </div>col-xs-12
+                            </div>row
 
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="panel panel-default">
                                         <div class="panel-heading">
                                             <h4>Item</h4>
-                                        </div><!--panel-heading-->
+                                        </div>panel-heading
 
                                         <div class="panel-body">
                                             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.</p>
-                                        </div><!--panel-body-->
-                                    </div><!--panel-->
-                                </div><!--col-md-6-->
+                                        </div>panel-body
+                                    </div>panel
+                                </div>col-md-6
 
                                 <div class="col-md-6">
                                     <div class="panel panel-default">
                                         <div class="panel-heading">
                                             <h4>Item</h4>
-                                        </div><!--panel-heading-->
+                                        </div>panel-heading
 
                                         <div class="panel-body">
                                             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.</p>
-                                        </div><!--panel-body-->
-                                    </div><!--panel-->
-                                </div><!--col-md-6-->
+                                        </div>panel-body
+                                    </div>panel
+                                </div>col-md-6
 
                                 <div class="col-md-6">
                                     <div class="panel panel-default">
                                         <div class="panel-heading">
                                             <h4>Item</h4>
-                                        </div><!--panel-heading-->
+                                        </div>panel-heading
 
                                         <div class="panel-body">
                                             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.</p>
-                                        </div><!--panel-body-->
-                                    </div><!--panel-->
-                                </div><!--col-md-6-->
+                                        </div>panel-body
+                                    </div>panel
+                                </div>col-md-6
 
                                 <div class="col-md-6">
                                     <div class="panel panel-default">
                                         <div class="panel-heading">
                                             <h4>Item</h4>
-                                        </div><!--panel-heading-->
+                                        </div>panel-heading
 
                                         <div class="panel-body">
                                             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non qui facilis deleniti expedita fuga ipsum numquam aperiam itaque cum maxime.</p>
-                                        </div><!--panel-body-->
-                                    </div><!--panel-->
-                                </div><!--col-md-6-->
+                                        </div>panel-body
+                                    </div>panel
+                                </div>col-md-6
 
-                            </div><!--row-->
+                            </div>row
 
-                        </div><!--col-md-8-->
+                        </div>col-md-8
 
-                    </div><!--row-->
+                    </div>row
 
-                </div><!--panel body-->
+                </div>panel body
 
-            </div><!-- panel -->
+            </div> panel 
 
-        </div><!-- col-md-10 -->
+        </div> col-md-10 
 
-    </div><!-- row -->
+    </div> row -->
 @endsection
