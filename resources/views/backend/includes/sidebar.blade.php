@@ -73,7 +73,34 @@
                 </ul>
             </li>
             @endauth
+            <li class="{{ active_class(Active::checkUriPattern('admin/blogs/*')) }} treeview">
+                <a href="#">
+                    <i class="fa fa-list"></i>
+                    <span>Manage Blog</span>
+                    <i class="fa fa-angle-left pull-right"></i>
+                </a>
+                <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
+                    <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
+                        <a href="blogs/create">
+                            <i class="fa fa-circle-o"></i>
+                            <span>Add New Blog</span>
+                        </a>
+                    </li>
 
+                    <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
+                        <a href="blogs">
+                            <i class="fa fa-circle-o"></i>
+                            <span>Blog List</span>
+                        </a>
+                    </li>
+                    <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
+                        <a href="blogggg2">
+                            <i class="fa fa-circle-o"></i>
+                            <span>Comments On Blog</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
             <li class="{{ active_class(Active::checkUriPattern('admin/log-viewer*')) }} treeview">
                 <a href="#">
                     <i class="fa fa-list"></i>

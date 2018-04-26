@@ -1,0 +1,2 @@
+{{dd('index blade')}}
+

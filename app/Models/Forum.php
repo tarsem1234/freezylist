@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Forum extends Model {
+    use SoftDeletes;
+
+    protected $table = "forums";
+
+    public function replies() {
+        return $this->hasMany('App\Models\ForumReply');
+    }
+
+}

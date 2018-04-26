@@ -35,6 +35,26 @@ return [
             'updated_password'    => "The user's password was successfully updated.",
         ],
     ],
+    
+    'blog' => [
+            'created'       => 'Blog is created sucessfully',
+            'updated'       => 'Blog is updated sucessgully',
+            'deleted'       => 'Blog is deleted sucessfully',
+            'createFailed'  => 'Blog is not created',
+            'updateFailed'  => 'Blog is not updated',
+            'deleteFailed'  => 'Blog is not deleted',
+            
+        ],
+    
+    'forum' => [
+            'created'       => 'Forum is created sucessfully',
+            'updated'       => 'Forum is updated sucessgully',
+            'deleted'       => 'Forum is deleted sucessfully',
+            'createFailed'  => 'Forum is not created',
+            'updateFailed'  => 'Forum is not updated',
+            'deleteFailed'  => 'Forum is not deleted',
+            
+        ],
 
     'frontend' => [
         'contact' => [

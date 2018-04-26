@@ -8,6 +8,9 @@ Route::get('/', 'FrontendController@index')->name('index');
 Route::get('macros', 'FrontendController@macros')->name('macros');
 Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
+Route::get('blogs', 'BlogController@index')->name('blogs');
+Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
+Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
 /*
  * These frontend controllers require the user to be logged in
@@ -29,5 +32,15 @@ Route::group(['middleware' => 'auth'], function () {
          * User Profile Specific
          */
         Route::patch('profile/update', 'ProfileController@update')->name('profile.update');
+        
+        Route::post('comments', 'CommentsController@saveComment')->name('saveComment');
+        
+        Route::resource('forums', 'ForumController');
+        
+        Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
+        
+        Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
+        
+        
     });
 });

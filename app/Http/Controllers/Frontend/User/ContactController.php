@@ -27,6 +27,7 @@ class ContactController extends Controller
      */
     public function send(SendContactRequest $request)
     {
+//        dd($request->all());
         Mail::send(new SendContact($request));
 
         return redirect()->back()->withFlashSuccess(trans('alerts.frontend.contact.sent'));
