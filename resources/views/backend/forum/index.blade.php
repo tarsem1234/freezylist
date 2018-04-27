@@ -1,6 +1,8 @@
+<?php dump($forums); ?>
+
 @extends ('backend.layouts.app')
 
-@section ('title', trans('labels.backend.access.roles.management'))
+@section ('title', ('Forum'))
 
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -12,13 +14,13 @@
 
 @section('content')
 <div class="box box-success">
-   <div class="box-header with-border">
+   <div class="box-header with-border"> 
       <h3 class="box-title">Forum</h3>
 
       <div class="box-tools pull-right">
-         @include('backend.access.includes.partials.role-header-buttons')
-      </div>
-   </div><!-- /.box-header -->
+
+      </div> 
+   </div>
 
    <div class="box-body">
       <div class="table-responsive">
@@ -28,38 +30,39 @@
                   <th>#</th>
                   <th>Topic</th>
                   <th>Topic Detail</th>
-                  <th>From</th>
+<!--                  <th>From</th>-->
                   <th>Views</th>
-                  <th>Replies</th>
+<!--                  <th>Replies</th>-->
                   <th>Action</th>
 
                </tr>
             </thead>
+            @foreach($forums as $forum)
             <tbody>
-            <td>1</td>
-            <td>This is topic</td>
-            <td>Topic details</td>
-            <td>Freezylist Administrator</td>
-            <td>16182</td>
-            <td>	2</td>
-            <td>actions</td>
+
+               <tr>
+                  <td>{{ $forum->id }}</td>
+
+                  <td>{{ $forum->topic }}</td>
+                  <td>{{ $forum->detail }}</td>
+                  <td>{{ $forum->views }}</td>
+                  <td>
+                     <button class="btn btn-primary edit-icon-btn">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                     </button>
+                     <button class="btn btn-danger delete-icon-btn">
+                        <i class="fa fa-trash-o" aria-hidden="true"></i>
+                     </button>
+                  </td>
+               </tr>
             </tbody>
+            @endforeach 
          </table>
       </div>
-   </div>.
+   </div>
 </div>
-<!--
-<div class="box box-info">
-   <div class="box-header with-border">
-      <h3 class="box-title">{{ trans('history.backend.recent_history') }}</h3>
-      <div class="box-tools pull-right">
-         <button class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-      </div> /.box tools 
-   </div> /.box-header 
-   <div class="box-body">
-      {!! history()->renderType('Role') !!}
-   </div> /.box-body 
-</div>box box-success-->
+
+
 @endsection
 
 @section('after-scripts')
@@ -68,28 +71,45 @@
 
 <script>
    $(function () {
-      $('#roles-table').DataTable({
-      dom: 'lfrtip',
-              processing: false,
-              serverSide: true,
-              autoWidth: false,
-              ajax: {
-              url: '{{ route("admin.access.role.get") }}',
-                      type: 'post',
-                      error: function (xhr, err) {
-                         if (err === 'parsererror')
-                            location.reload();
-                      }
-              },
-              columns: [
-              {data: 'name', name: '{{config('access.roles_table')}}.name'},
-              {data: 'permissions', name: '{{config('access.permissions_table')}}.display_name', sortable: false},
-              {data: 'users', name: 'users', searchable: false},
-              {data: 'sort', name: '{{config('access.roles_table')}}.sort'},
-              {data: 'actions', name: 'actions', searchable: false, sortable: false}
-              ],
-              order: [[3, "asc"]]
-   });
+      $('#roles-table').DataTable();
+
+
+
+      $('.delete-icon-btn').click(function () {
+         var memberId = $(this).attr("data-member-id");
+         deleteMember(memberId);
+      });
+
+      function deleteMember(memberId) {
+         swal({
+            title: "Are you sure?",
+            text: "Are you sure that you want to delete this member?",
+            type: "warning",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            closeOnConfirm: false,
+            confirmButtonText: "Yes, delete it!",
+            confirmButtonColor: "#ec6c62"
+         }, function () {
+            $.ajax({
+               url: "/members/" + memberId + "/archive",
+               type: "POST"
+            })
+                    .done(function (data) {
+                       swal({
+                          title: "Deleted",
+                          text: "Member has been successfully deleted",
+                          type: "success"
+                       }, function () {
+                          location.reload();
+                       });
+                    })
+                    .error(function (data) {
+                       swal("Oops", "We couldn't connect to the server!", "error");
+                    });
+         });
+      }
+
    });
 </script>
 @endsection
