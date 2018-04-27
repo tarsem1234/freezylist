@@ -50,7 +50,7 @@
                      <button class="btn btn-primary edit-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
-                     <button class="btn btn-danger delete-icon-btn">
+                     <button data-id='{{ $forum->id }}' class="btn btn-danger delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
@@ -71,19 +71,26 @@
 
 <script>
    $(function () {
-      $('#roles-table').DataTable();
+      $('#roles-table').DataTable({
+         dom: 'lfrtip',
+         autoWidth: false,
+         language: {
+            search: "",
+            searchPlaceholder: "Search"
+         },
+//       $(this).attr('placeholder', 'Search');
 
-
-
-      $('.delete-icon-btn').click(function () {
-         var memberId = $(this).attr("data-member-id");
-         deleteMember(memberId);
       });
 
-      function deleteMember(memberId) {
+      $('.delete-icon-btn').click(function () {
+         var forumId = $(this).attr("data-id");
+         deleteForum(forumId);
+      });
+
+      function deleteForum(forumId) {
          swal({
             title: "Are you sure?",
-            text: "Are you sure that you want to delete this member?",
+            text: "Are you sure that you want to delete this?",
             type: "warning",
             showCancelButton: true,
             showLoaderOnConfirm: true,
@@ -92,18 +99,12 @@
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
-               url: "/members/" + memberId + "/archive",
-               type: "POST"
+               url: "/admin/forums/" + forumId,
+               type: "POST",
+               data: {'_method': 'delete'},
+            }).done(function (data) {
+               location.reload();
             })
-                    .done(function (data) {
-                       swal({
-                          title: "Deleted",
-                          text: "Member has been successfully deleted",
-                          type: "success"
-                       }, function () {
-                          location.reload();
-                       });
-                    })
                     .error(function (data) {
                        swal("Oops", "We couldn't connect to the server!", "error");
                     });
