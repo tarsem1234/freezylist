@@ -1,5 +1,3 @@
-<?php // dump($forums); ?>
-
 @extends ('backend.layouts.app')
 
 @section ('title', ('Forum'))
@@ -9,13 +7,13 @@
 @endsection
 
 @section('page-header')
-<h1>Forum</h1>
+<h1>Forum Management</h1>
 @endsection
 
 @section('content')
 <div class="box box-success">
    <div class="box-header with-border"> 
-      <h3 class="box-title">Forum</h3>
+      <h3 class="box-title">All Forums</h3>
 
       <div class="box-tools pull-right">
 
@@ -29,11 +27,11 @@
                <tr>
                   <th>#</th>
                   <th>Topic</th>
-                  <th>Topic Detail</th>
+                  <th>Detail</th>
 <!--                  <th>From</th>-->
                   <th>Views</th>
 <!--                  <th>Replies</th>-->
-                  <th>Action</th>
+                  <th>Actions</th>
 
                </tr>
             </thead>
