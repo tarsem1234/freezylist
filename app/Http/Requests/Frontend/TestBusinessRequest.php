@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Requests\Frontend;
+
+use App\Http\Requests\Request;
+
+class TestBusinessRequest extends Request
+{
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        $rules = [
+            'email' => 'required|unique:users',
+            'password' => 'required|min:6|confirmed',
+            'state' => 'required',
+            'country' => 'required',
+            'city' => 'required',
+            'zip_code' => 'required',
+            'phone_no' => 'required',
+        ];
+        if ($this->user_type == 'user') {
+            $rules = [
+                'address' => 'required',
+                'interest' => 'required',
+                'share_profile' => 'required',
+                'loan_status' => 'required',
+                'full_name' => 'required',
+                'secure_code' => 'required',
+            ];
+        }
+        if ($this->user_type == 'business') {
+            $rules = [
+                'company_name' => 'required',
+                'company_website' => 'required',
+                'industry' => 'required',
+                'services' => 'required',
+                'area_of_service' => 'required',
+            ];
+        }
+
+        return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+//            'g-recaptcha-response.required_if' => trans('validation.required',
+//                ['attribute' => 'captcha']),
+        ];
+    }
+}

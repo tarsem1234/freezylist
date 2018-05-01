@@ -4,6 +4,7 @@
  * Frontend Controllers
  * All route names are prefixed with 'frontend.'.
  */
+//Route::get('test/User/Create', 'TestController@testUserCreate')->name('testUserCreate');
 Route::get('/', 'FrontendController@index')->name('index');
 Route::get('macros', 'FrontendController@macros')->name('macros');
 Route::get('contact', 'ContactController@index')->name('contact');
