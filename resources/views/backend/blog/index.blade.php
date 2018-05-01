@@ -1,60 +1,118 @@
+<?php dump($blogs); ?>
+
 @extends ('backend.layouts.app')
 
-@section ('title', trans('labels.backend.access.roles.management'))
+@section ('title', ('Blog'))
 
 @section('after-styles')
-    {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
 
 @section('page-header')
-    <h1>{{ trans('labels.backend.access.roles.management') }}</h1>
+<h1>All Blogs</h1> 
 @endsection
 
 @section('content')
-    <div class="box box-success">
+<div class="box box-success" id="blog-index">
+   <div class="box-header with-border"> 
+      <h3 class="box-title">All Blogs</h3>
 
-        <div class="box-body">
-            <div class="table-responsive">
-                <table id="blogs-table" class="table table-condensed table-hover">
-                    <thead>
-                        <tr>
-                            <th>{{ 'id' }}</th>
-                            <th>{{ 'Blog Title' }}</th>
-                            <th>{{ 'Blog slug' }}</th>
-                            <th>{{ 'Blog Description' }}</th>
-                            <th>{{ 'Blog Content' }}</th>
-                            <th>{{ 'Blog Image' }}</th>
-                            <th>{{ 'Actions' }}</th>
-                        </tr>
-                    </thead>
-                </table>
-            </div><!--table-responsive-->
-        </div><!-- /.box-body -->
-        
-         <div class="box-body">
-            <div class="table-responsive">
-                <table id="blogs-table" class="table table-condensed table-hover">
-                    @foreach($blogs as $blog)
-                    <thead>
-                        <tr>
-                            <th>{{ $blog->id }}</th>
-                            <th>{{ $blog->title }}</th>
-                            <th>{{ $blog->slug }}</th>
-                            <th>{{ $blog->description }}</th>
-                            <th>{{ $blog->content }}</th>
-                             <th><img width="30%" class="img-circle" src="{{ URL::asset('storage/images'.$blog->image) }}"></th>
-                            <th>{{ 'edit' }}</th>
-                        </tr>
-                    </thead>
-                    @endforeach
-                </table>
-            </div><!--table-responsive-->
-        </div><!-- /.box-body -->
-    </div><!--box-->
+      <div class="box-tools pull-right">
+         <a href="blogs/create" class="btn btn-primary btn-xs">Add Blog</a>
+      </div>  
+   </div>
 
-    
+   <div class="box-body">
+      <div class="table-responsive">
+         <table id="roles-table" class="table table-condensed table-hover">
+            <thead>
+               <tr>
+                  <th>#</th>
+                  <th>Blog Image</th>
+                  <th>Blog Title</th>
+                  <th>Description</th>
+                  <th>Action</th>
+               </tr>
+            </thead>
+            @foreach($blogs as $blog)
+            <tbody>
+
+               <tr>
+                  <td>{{ $blog->id }}</td>
+
+                  <td><img src="/storage/{{ $blog->image }}" class="img-responsive"></td>
+                  <td>{{ $blog->title }}</td>
+                  <td>{{ $blog->description }}</td>
+                  <td>
+                     <button class="btn btn-primary edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                     </button>
+                     <button data-id='{{ $blog->id }}' class="btn btn-danger delete-icon-btn">
+                        <i class="fa fa-trash-o" aria-hidden="true"></i>
+                     </button>
+                  </td>
+               </tr>
+            </tbody>
+            @endforeach
+
+
+
+         </table>
+      </div>
+   </div>
+</div>
+
+
 @endsection
 
+@section('after-scripts')
+{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
+{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
+<script>
+   $(function () {
+      $('#roles-table').DataTable({
+         dom: 'lfrtip',
+         autoWidth: false,
+         language: {
+            search: "",
+            searchPlaceholder: "Search"
+         },
+      });
 
+      $('.edit-icon-btn').click(function () {
+         window.location.href = 'blogs/1/edit';
+      })
 
+      $('.delete-icon-btn').click(function () {
+         var blogId = $(this).attr("data-id");
+         deleteBlog(blogId);
+      });
+
+      function  deleteBlog(blogId) {
+         swal({
+            title: "Are you sure?",
+            text: "Are you sure that you want to delete this?",
+            type: "warning",
+            showCancelButton: true,
+            showLoaderOnConfirm: true,
+            closeOnConfirm: false,
+            confirmButtonText: "Yes, delete it!",
+            confirmButtonColor: "#ec6c62"
+         }, function () {
+            $.ajax({
+               url: "/admin/blogs/" + blogId,
+               type: "POST",
+               data: {'_method': 'delete'},
+            }).done(function (data) {
+               location.reload();
+            })
+                    .error(function (data) {
+                       swal("Oops", "We couldn't connect to the server!", "error");
+                    });
+         });
+      }
+
+   });
+</script>
+@endsection

@@ -1,68 +1,193 @@
-
 @extends('backend.layouts.app')
 
+@if(isset ($blog->id ))
+
+
+
+@section ('title', ('Edit Blog'))
+
+
+@section('after-styles')
+{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+@endsection
+
 @section('page-header')
-<h1>
-        {{ app_name() }}
-        <small>{{ trans('strings.backend.dashboard.title') }}</small>
-    </h1>
-    <div class="row">
+<h1>Edit Blog</h1> 
+@endsection
 
-        <div class="col-md-8 col-md-offset-2">
+@section('content')
+<div class="box box-success" id="edit-blog">
+   <div class="box-header with-border"> 
+      <h3 class="box-title">Edit Blog</h3>
 
-            <div class="panel panel-default">
-                <div class="panel-heading">{{ 'Add Blog' }}</div>
+      <div class="box-tools pull-right">
 
-                <div class="panel-body">
+      </div>  
+   </div>
+   <div class="box-body">
+      <div class="container">
+         {{ Form::open(['route' => 'admin.blogs.store', 'class' => 'form-horizontal','files' => 'true']) }}
 
-                    {{ Form::open(['route' => 'admin.blogs.store', 'class' => 'form-horizontal','files' => 'true']) }}
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_title', 'Blog Title:') }}
+            </div>
+            <div class="col-sm-5">
+               {{ Form::text('blog_title', null,
+                            ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_description', 'Blog Description:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::textarea('blog_description', null,
+                            ['class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_content', 'Blog Content:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::textarea('blog_content', null, ['class' => 'form-control',  'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_image', 'Blog Image:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::file('blog_image', null, ['class' => 'form-control',  'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group add-cancel-btn">
+            <div class="col-sm-offset-2 col-sm-5 ">
+               {{ Form::submit('Add', ['class' => 'btn btn-primary add-btn']) }}
+               {{ Form::button('Cancel', ['class' => 'btn btn-primary cancel-btn'])}}
 
-                    <div class="form-group">
-                        {{ Form::label('blog_title', 'Blog Title',
-                        ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_title', null,
-                            ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
+            </div>
+         </div>
 
-                    <div class="form-group">
-                        {{ Form::label('blog_description', 'Blog Description',
-                        ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_description', null,
-                            ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
+         {{ Form::close() }}
+      </div>
+   </div>
+   @endsection
 
-                    <div class="form-group">
-                        {{ Form::label('blog_content', 'Blog Content', ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_content', null, ['class' => 'form-control',  'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-                    
-                    <div class="form-group">
-                        {{ Form::label('blog_image', 'Blog Image', ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::file('blog_image', null, ['class' => 'form-control',  'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
 
-                    <div class="form-group">
-                        <div class="col-md-6 col-md-offset-4">
-                            {{ Form::submit('Add', ['class' => 'btn btn-primary']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
+   @section('after-scripts')
 
-                    {{ Form::close() }}
+   <script>
 
-                </div><!-- panel body -->
 
-            </div><!-- panel -->
 
-        </div><!-- col-md-8 -->
 
-    </div><!-- row -->
-    @endsection
+      $('.cancel-btn').click(function () {
+         window.location.href = '';
+      });
+
+
+
+
+   </script>
+   @endsection
+
+
+
+
+
+
+@else
+@section ('title', ('Add Blog'))
+
+
+@section('after-styles')
+{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+@endsection
+
+@section('page-header')
+<h1>Add Blog</h1> 
+@endsection
+
+@section('content')
+<div class="box box-success" id="add-blog">
+   <div class="box-header with-border"> 
+      <h3 class="box-title">Add Blog</h3>
+
+      <div class="box-tools pull-right">
+
+      </div>  
+   </div>
+   <div class="box-body">
+      <div class="container">
+         {{ Form::open(['route' => 'admin.blogs.store', 'class' => 'form-horizontal','files' => 'true']) }}
+
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_title', 'Blog Title:') }}
+            </div>
+            <div class="col-sm-5">
+               {{ Form::text('blog_title', null,
+                            ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_description', 'Blog Description:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::textarea('blog_description', null,
+                            ['class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_content', 'Blog Content:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::textarea('blog_content', null, ['class' => 'form-control',  'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_image', 'Blog Image:') }}
+            </div>
+            <div class="col-md-5">
+               {{ Form::file('blog_image', null, ['class' => 'form-control',  'required' => 'required']) }}
+            </div>
+         </div>
+         <div class="row form-group add-cancel-btn">
+            <div class="col-sm-offset-2 col-sm-5 ">
+               {{ Form::submit('Add', ['class' => 'btn btn-primary add-btn']) }}
+               {{ Form::button('Cancel', ['class' => 'btn btn-primary cancel-btn'])}}
+
+            </div>
+         </div>
+
+         {{ Form::close() }}
+      </div>
+   </div>
+   @endsection
+   @endif
+
+
+
+   @section('after-scripts')
+
+   <script>
+
+
+
+
+      $('.cancel-btn').click(function () {
+         window.location.href = '';
+      });
+
+
+
+
+   </script>
+   @endsection
+
 
