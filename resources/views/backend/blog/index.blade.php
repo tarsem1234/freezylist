@@ -1,15 +1,13 @@
-<?php dump($blogs); ?>
-
 @extends ('backend.layouts.app')
 
 @section ('title', ('Blog'))
 
-@section('after-styles')
+@section('after-styles')   
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
 
 @section('page-header')
-<h1>All Blogs</h1> 
+<h1>Blog Management</h1> 
 @endsection
 
 @section('content')
@@ -28,10 +26,10 @@
             <thead>
                <tr>
                   <th>#</th>
-                  <th>Blog Image</th>
-                  <th>Blog Title</th>
+                  <th>Image</th>
+                  <th>Title</th>
                   <th>Description</th>
-                  <th>Action</th>
+                  <th>Actions</th>
                </tr>
             </thead>
             @foreach($blogs as $blog)
@@ -44,7 +42,7 @@
                   <td>{{ $blog->title }}</td>
                   <td>{{ $blog->description }}</td>
                   <td>
-                     <button class="btn btn-primary edit-icon-btn">
+                     <button data-id='{{ $blog->id }}' class="btn btn-primary edit-icon-btn">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
                      </button>
                      <button data-id='{{ $blog->id }}' class="btn btn-danger delete-icon-btn">
@@ -81,8 +79,24 @@
       });
 
       $('.edit-icon-btn').click(function () {
-         window.location.href = 'blogs/1/edit';
-      })
+         var blogId = $(this).attr("data-id");
+         window.location.href = "blogs/" + blogId  +"/edit";
+
+//         editBlog(blogId);
+
+      });
+
+//      function  editBlog(blogId) {
+//
+//         $.ajax({
+//            url: "/admin/blogs/" + blogId,
+//            type: "POST",
+//            data: {'_method': 'get'},
+//         }).done(function (data) {
+//
+//            window.location.href = "blogs/" + blogId;
+//         });
+//      }
 
       $('.delete-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
@@ -114,5 +128,6 @@
       }
 
    });
+
 </script>
 @endsection
