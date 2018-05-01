@@ -1,4 +1,4 @@
-<?php dump($forums); ?>
+<?php // dump($forums); ?>
 
 @extends ('backend.layouts.app')
 
@@ -47,7 +47,7 @@
                   <td>{{ $forum->detail }}</td>
                   <td>{{ $forum->views }}</td>
                   <td>
-                     <button class="btn btn-primary edit-icon-btn">
+                     <button class="btn btn-primary view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
                      <button data-id='{{ $forum->id }}' class="btn btn-danger delete-icon-btn">
