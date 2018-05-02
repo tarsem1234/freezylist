@@ -5,5 +5,6 @@
  * and open the template in the editor.
  */
 
-Route::get('test/User/Create', 'TestController@testUserCreate');
-Route::post('test/User/store', 'TestController@testUserstore')->name('testUserCreate');
+Route::get('test/user/create', 'TestController@testUserCreate');
+Route::get('test/business/create', 'TestController@testBusinessCreate');
+Route::post('test/user/store', 'TestController@testUserstore')->name('testUserCreate');

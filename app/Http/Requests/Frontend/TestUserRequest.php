@@ -34,18 +34,19 @@ class TestUserRequest extends Request
             'phone_no' => 'required',
         ];
         if ($this->user_type == 'user') {
-            $rules = [
+            $rules += [
+                'name' => 'required',
                 'address' => 'required',
                 'interest' => 'required',
                 'share_profile' => 'required',
                 'loan_status' => 'required',
-                'full_name' => 'required',
+                'full_name[]' => 'required',
 //                'secure_code' => 'required',
             ];
         }
         if ($this->user_type == 'business') {
-            $rules = [
-                'company_name' => 'required',
+            $rules += [
+                'business_name' => 'required',
                 'company_website' => 'required',
                 'industry' => 'required',
                 'services' => 'required',

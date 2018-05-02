@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\UserProfile;
 use App\Models\BusinessProfile;
 use App\Models\UserInterest;
+use App\Models\State;
 use App\Http\Requests\Frontend\TestUserRequest;
 
 /**
@@ -25,10 +26,21 @@ class TestController extends Controller
         return view('test.dummyUserCreate');
     }
 
+    public function testBusinessCreate()
+    {
+        return view('test.dummyBusinessCreate');
+    }
+
     public function testUserstore(TestUserRequest $request)
     {
 
-        dd($full_names);
+        dd($request->all());
+
+//        $validState = State::where('state', '=', $request->state)->first();
+//        if ($validState === null) {
+//            
+//        }
+
         if ($request->user_type == config('constant.user_type.0') || $request->user_type
             == config('constant.user_type.1')) {
 
@@ -63,26 +75,26 @@ class TestController extends Controller
                     foreach ($data['interest'] as $interest) {
                         $userInterest = new UserInterest();
 
-                        $userInterest->userProfile = $userProfile->id;
-                        $userInterest->interest_type = config('constant.inverse_interests.' . $interest);
+                        $userInterest->userProfile   = $userProfile->id;
+                        $userInterest->interest_type = config('constant.inverse_interests.'.$interest);
                         $userInterest->save();
                     }
                 }
-            }
 
-            if ($request->user_type == config('constant.user_type.1')) {
+                if ($request->user_type == config('constant.user_type.1')) {
 
-                $businessProfile                  = new BusinessProfile();
-                $businessProfile->user_id         = $user->id;
-                $businessProfile->company_name    = $data['company_name'];
-                $businessProfile->company_address = $data['company_address'];
-                $businessProfile->company_website = $data['company_website'];
-                $businessProfile->company_name    = $data['company_name'];
-                $businessProfile->industry        = $data['industry'];
-                $businessProfile->service         = $data['service'];
-                $businessProfile->area_of_service = $data['area_of_service'];
+                    $businessProfile                  = new BusinessProfile();
+                    $businessProfile->user_id         = $user->id;
+                    $businessProfile->company_name    = $data['company_name'];
+                    $businessProfile->company_address = $data['company_address'];
+                    $businessProfile->company_website = $data['company_website'];
+                    $businessProfile->company_name    = $data['company_name'];
+                    $businessProfile->industry        = $data['industry'];
+                    $businessProfile->service         = $data['service'];
+                    $businessProfile->area_of_service = $data['area_of_service'];
 
-                $businessProfile->save();
+                    $businessProfile->save();
+                }
             }
         }
 

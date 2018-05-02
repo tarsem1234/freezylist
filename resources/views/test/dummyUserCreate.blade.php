@@ -7,7 +7,7 @@
 
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
-            <div class="panel-heading">{{ trans('labels.frontend.contact.box_title') }}</div>
+            <div class="panel-heading">User</div>
             <div class="panel-body">
 
                 {{ Form::open(['route' => 'frontend.testUserCreate', 'class' => 'form-horizontal']) }}
