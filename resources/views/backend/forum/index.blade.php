@@ -45,10 +45,10 @@
                   <td>{{ $forum->detail }}</td>
                   <td>{{ $forum->views }}</td>
                   <td>
-                     <button class="btn btn-primary view-icon-btn">
+                     <button class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
-                     <button data-id='{{ $forum->id }}' class="btn btn-danger delete-icon-btn">
+                     <button data-id='{{ $forum->id }}' class="btn btn-danger btn-xs delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
@@ -87,7 +87,7 @@
 
       function deleteForum(forumId) {
          swal({
-            title: "Are you sure?",
+            title: "",
             text: "Are you sure that you want to delete this?",
             type: "warning",
             showCancelButton: true,
