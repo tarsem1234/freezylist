@@ -42,24 +42,20 @@
                   <td>{{ $blog->title }}</td>
                   <td>{{ $blog->description }}</td>
                   <td>
-                     <button data-id='{{ $blog->id }}' class="btn btn-primary edit-icon-btn">
+                     <button data-id='{{ $blog->id }}' class="btn btn-xs btn-primary edit-icon-btn">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
                      </button>
-                     <button data-id='{{ $blog->id }}' class="btn btn-danger delete-icon-btn">
+                     <button data-id='{{ $blog->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
                </tr>
             </tbody>
-            @endforeach
-
-
-
+            @endforeach 
          </table>
       </div>
-   </div>
+   </div>  
 </div>
-
 
 @endsection
 
@@ -69,46 +65,38 @@
 
 <script>
    $(function () {
-      $('#roles-table').DataTable({
+      var table = $('#roles-table').DataTable({
          dom: 'lfrtip',
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          },
-      });
+//             $('.input-sm').on('keyup', function () {
+//   table.search(this.value).draw();
+//   });        
 
+      });
       $('.edit-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
-         window.location.href = "blogs/" + blogId  +"/edit";
-
+         window.location.href = "blogs/" + blogId + "/edit";
 //         editBlog(blogId);
 
       });
 
-//      function  editBlog(blogId) {
-//
-//         $.ajax({
-//            url: "/admin/blogs/" + blogId,
-//            type: "POST",
-//            data: {'_method': 'get'},
-//         }).done(function (data) {
-//
-//            window.location.href = "blogs/" + blogId;
-//         });
-//      }
 
       $('.delete-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
          deleteBlog(blogId);
       });
-
       function  deleteBlog(blogId) {
          swal({
-            title: "Are you sure?",
+            title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
             showCancelButton: true,
+            className: "btn-danger",
+            closeModal: true,
             showLoaderOnConfirm: true,
             closeOnConfirm: false,
             confirmButtonText: "Yes, delete it!",
@@ -117,9 +105,9 @@
             $.ajax({
                url: "/admin/blogs/" + blogId,
                type: "POST",
-               data: {'_method': 'delete'},
+               data: {'_method': 'delete'}
             }).done(function (data) {
-               location.reload();
+//               location.reload();
             })
                     .error(function (data) {
                        swal("Oops", "We couldn't connect to the server!", "error");

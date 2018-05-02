@@ -32,8 +32,6 @@
       </div>  
    </div>
 
-
-
    <div class="box-body">
       <div class="container">
          @if( isset($blog) )
@@ -85,22 +83,21 @@
             </div>
          </div>
 
-         <div class="row form-group add-cancel-btn">
-            <div class="col-sm-offset-2 col-sm-5 ">
-               @if( isset($blog) )
-               {{ Form::submit('Edit', ['class' => 'btn btn-primary add-btn']) }}
-               @else
-               {{ Form::submit('Create', ['class' => 'btn btn-primary add-btn']) }}
-               @endif
-               <a href="{{route("admin.blogs.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
-            </div>
-         </div>  
 
-         {{ Form::close() }}    
+        
       </div>
-   </div>
+   </div>    
 </div>
 
+<div class="box box-info  create-edit-cancel-btn">
+   @if( isset($blog) )
+   {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @else
+   {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @endif
+   <a href="{{route("admin.blogs.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
+</div>
+ {{ Form::close() }}    
 
 @endsection
 @push('after-scripts')
