@@ -22,7 +22,7 @@
 
    <div class="box-body">
       <div class="table-responsive">
-         <table id="roles-table" class="table table-condensed table-hover">
+         <table id="forum-table" class="table table-condensed table-hover">
             <thead>
                <tr>
                   <th>#</th>
@@ -69,22 +69,18 @@
 
 <script>
    $(function () {
-      $('#roles-table').DataTable({
+      $('#forum-table').DataTable({
          dom: 'lfrtip',
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          },
-//       $(this).attr('placeholder', 'Search');
-
       });
-
       $('.delete-icon-btn').click(function () {
          var forumId = $(this).attr("data-id");
          deleteForum(forumId);
       });
-
       function deleteForum(forumId) {
          swal({
             title: "",
@@ -100,15 +96,11 @@
                url: "/admin/forums/" + forumId,
                type: "POST",
                data: {'_method': 'delete'},
-            }).done(function (data) {
-               location.reload();
-            })
-                    .error(function (data) {
-                       swal("Oops", "We couldn't connect to the server!", "error");
-                    });
+            }).error(function (data) {
+               swal("Oops", "We couldn't connect to the server!", "error");
+            });
          });
       }
-
    });
 </script>
 @endsection

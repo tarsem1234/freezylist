@@ -57,15 +57,15 @@
             </div>
          </div>
 
-         <div class="row form-group">
+         <div class="row form-group">  
             <div class="col-sm-2">
                {{ Form::label('blog_content', 'Content:') }}
             </div>
             <div class="col-sm-5">
                @if( isset($blog) )
-               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control edit-blog-content',  'required' => 'required']) }}
+               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control edit-blog-content ', 'id' => 'ckeditor', 'required' => 'required']) }}
                @else
-               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control',  'required' => 'required']) }}
+               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control ', 'id' => 'ckeditor' , 'required' => 'required']) }}
                @endif
             </div>
          </div>
@@ -74,17 +74,17 @@
                {{ Form::label('blog_image', 'Image:') }}
             </div>
             <div class="col-sm-5">
+               @if( isset($blog) )
                <div class="image-div">
-                  <img src="/storage/{{ isset($blog)? $blog['image']:null }}" class="img-responsive">
+                  <!--<img src="/storage/{{ isset($blog)? $blog['image']:null }}" class="img-responsive">-->
+                  <img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive">
                </div>
-
                {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
-
+               @else
+               {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
+               @endif
             </div>
          </div>
-
-
-        
       </div>
    </div>    
 </div>
@@ -97,14 +97,20 @@
    @endif
    <a href="{{route("admin.blogs.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
 </div>
- {{ Form::close() }}    
+{{ Form::close() }}    
 
 @endsection
-@push('after-scripts')
+
+@section('after-scripts')
+{{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
+{{ Html::script("http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js") }}
+
+
 <script>
-
-
+   $(function () {
+   CKEDITOR.replace('ckeditor');  
+   });
 </script>
-@endpush
+@endsection
 
 

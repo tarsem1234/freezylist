@@ -22,7 +22,7 @@
 
    <div class="box-body">
       <div class="table-responsive">
-         <table id="roles-table" class="table table-condensed table-hover">
+         <table id="blog-table" class="table table-condensed table-hover">
             <thead>
                <tr>
                   <th>#</th>
@@ -38,7 +38,7 @@
                <tr>
                   <td>{{ $blog->id }}</td>
 
-                  <td><img src="/storage/{{ $blog->image }}" class="img-responsive"></td>
+                  <td><img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive"></td>
                   <td>{{ $blog->title }}</td>
                   <td>{{ $blog->description }}</td>
                   <td>
@@ -61,17 +61,38 @@
 
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
+{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.9.2/adapters/jquery.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
    $(function () {
-      var table = $('#roles-table').DataTable({
+      var table = $('#blog-table').DataTable({
          dom: 'lfrtip',
+         processing: false,
+//         serverSide: true,
          autoWidth: false,
+//         searchable: false,
+//         sortable: false,  
+//       ajax: {
+//                    url: '{{ route("admin.access.role.get") }}',
+//                    type: 'post',
+//                    error: function (xhr, err) {
+//                        if (err === 'parsererror')
+//                            location.reload();
+//                    }
+//                },
+//                columns: [
+//                    {data: 'name', name: '{{config('access.roles_table')}}.name'},
+//                    {data: 'permissions', name: '{{config('access.permissions_table')}}.display_name', sortable: false},
+//                    {data: 'users', name: 'users', searchable: false},
+//                    {data: 'sort', name: '{{config('access.roles_table')}}.sort'},
+//                    {data: 'actions', name: 'actions', searchable: false, sortable: false}
+//                ],
+//                order: [[3, "asc"]]
          language: {
             search: "",
             searchPlaceholder: "Search"
-         },
+         }
 //             $('.input-sm').on('keyup', function () {
 //   table.search(this.value).draw();
 //   });        
@@ -80,11 +101,7 @@
       $('.edit-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
          window.location.href = "blogs/" + blogId + "/edit";
-//         editBlog(blogId);
-
       });
-
-
       $('.delete-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
          deleteBlog(blogId);
@@ -103,19 +120,24 @@
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
-               url: "/admin/blogs/" + blogId,
-               type: "POST",
-               data: {'_method': 'delete'}
-            }).done(function (data) {
-//               location.reload();
-            })
-                    .error(function (data) {
-                       swal("Oops", "We couldn't connect to the server!", "error");
-                    });
+               type: 'POST',
+               dataType: 'json',
+               data: {
+                  _method: 'DELETE'
+               },
+               url: "{{ url('/admin/blogs/' ) }}" + "/" + blogId,
+//               url: "{{ route('admin.blogs.destroy',".blogId.") }}",
+               success: function (data) {
+                  alert(data);
+               }
+            }).error(function (data) {
+               swal("Oops", "We couldn't connect to the server!", "error");
+            });
          });
       }
 
    });
+
 
 </script>
 @endsection
