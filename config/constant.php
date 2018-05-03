@@ -14,11 +14,11 @@ return[
         'Leasing' => 3,
         'Timeshare rentals' => 4,
     ],
-    'share_rofile' => [
+    'share_profile' => [
         0 => 'no',
         1 => 'yes',
     ],
-    'inverse_share_rofile' => [
+    'inverse_share_profile' => [
         'no' => 0,
         'yes' => 1,
     ],

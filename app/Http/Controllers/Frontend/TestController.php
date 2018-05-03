@@ -8,6 +8,11 @@ use App\Models\UserProfile;
 use App\Models\BusinessProfile;
 use App\Models\UserInterest;
 use App\Models\State;
+use App\Models\Industry;
+use App\Models\Service;
+use App\Models\SubscribeServices;
+use App\Models\Access\User\User;
+use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\TestUserRequest;
 
 /**
@@ -28,14 +33,25 @@ class TestController extends Controller
 
     public function testBusinessCreate()
     {
-        return view('test.dummyBusinessCreate');
+        $industries = Industry::get();
+
+        return view('test.dummyBusinessCreate', ['industries' => $industries]);
+    }
+
+    public function testBusinessServices(Request $request)
+    {
+        $services = Service::where('industry_id', $request->industry_id)->get();
+        $services = view('test.appendServices', compact('services'))->render();
+
+        return response(['success' => true, 'services' => $services], 200);
     }
 
     public function testUserstore(TestUserRequest $request)
     {
 
-        dd($request->all());
 
+//        $a = Industry::with('services')->get();
+//        dd($request->all());
 //        $validState = State::where('state', '=', $request->state)->first();
 //        if ($validState === null) {
 //            
@@ -46,28 +62,39 @@ class TestController extends Controller
 
             $data = $request->all();
 
-            $user           = new User();
-            $user->email    = $data['email'];
-            $user->password = bcrypt($data['password']);
-            $user->state    = $data['state'];
-            $user->country  = $data['country'];
-            $user->city     = $data['city'];
-            $user->zip_code = $data['zip_code'];
-            $user->phone_no = $data['phone_no'];
+            if(!empty($data['state'])){
+                $checkState = State::where('state',$data['state'])->first();
+//                if(!($checkState)){
+//                    $state = new State();
+//                    $state->postal =  $data['postal'];
+//                    $state->state =  $data['state'];
+//                    $state->save();
+//                }
+            }
+
+            $user                    = new User();
+            $user->email             = $data['email'];
+            $user->password          = bcrypt($data['password']);
+            $user->confirmation_code = md5(uniqid(mt_rand(), true));
+            $user->state_id          = $checkState->id;
+            $user->county            = $data['county'];
+            $user->city              = $data['city'];
+            $user->zip_code          = $data['zip_code'];
+            $user->phone_no          = $data['phone_no'];
+            $user->confirmed         = config('access.users.confirm_email') ? 0 : 1;
 
             if ($user->save()) {
+                $user->notify(new UserNeedsConfirmation($user->confirmation_code));
+                
                 $userProfile = new UserProfile;
                 if ($request->user_type == config('constant.user_type.0')) {
-                    $fullName = collect();
-                    foreach ($data['full_name'] as $name) {
-                        $full_name = $full_name->merge($name);
-                    }
+                    $fullName = implode(' ', $request->full_name);
 
                     $userProfile->user_id       = $user->id;
                     $userProfile->name          = $data['name'];
-                    $userProfile->share_profile = config('constant.share_profile.'.$data['share_profile']);
-                    $userProfile->loan_status   = config('constant.share_profile.'.$data['loan_status']);
-                    $userProfile->full_name     = $request->full_name[0].' '.$request->full_name[1].' '.$request->full_name[2];
+                    $userProfile->share_profile = config('constant.inverse_share_profile.'.$data['share_profile']);
+                    $userProfile->loan_status   = config('constant.inverse_loan_status.'.$data['loan_status']);
+                    $userProfile->full_name     = $fullName;
 //                    $user->electronic_signature = $data['phone_no'];
 //                    $user->secure_code = $data['phone_no'];
                     $userProfile->save();
@@ -75,25 +102,32 @@ class TestController extends Controller
                     foreach ($data['interest'] as $interest) {
                         $userInterest = new UserInterest();
 
-                        $userInterest->userProfile   = $userProfile->id;
-                        $userInterest->interest_type = config('constant.inverse_interests.'.$interest);
+                        $userInterest->user_profile_id = $userProfile->id;
+                        $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
                         $userInterest->save();
                     }
                 }
 
                 if ($request->user_type == config('constant.user_type.1')) {
 
+
                     $businessProfile                  = new BusinessProfile();
                     $businessProfile->user_id         = $user->id;
                     $businessProfile->company_name    = $data['company_name'];
                     $businessProfile->company_address = $data['company_address'];
                     $businessProfile->company_website = $data['company_website'];
-                    $businessProfile->company_name    = $data['company_name'];
-                    $businessProfile->industry        = $data['industry'];
-                    $businessProfile->service         = $data['service'];
+                    $businessProfile->industry_id     = $data['industry'];
                     $businessProfile->area_of_service = $data['area_of_service'];
 
                     $businessProfile->save();
+//                    dd('dd');
+
+                    foreach ($data['services'] as $service) {
+                        $subscribeServices             = new SubscribeServices;
+                        $subscribeServices->service_id = $service;
+                        $subscribeServices->user_id    = $user->id;
+                        $subscribeServices->save();
+                    }
                 }
             }
         }

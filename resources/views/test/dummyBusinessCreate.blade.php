@@ -15,9 +15,9 @@
                 {{ Form::hidden('user_type', config('constant.user_type.1')) }}
 
                 <div class="form-group">
-                    {{ Form::label('business name', 'business name', ['class' => 'col-md-4 control-label']) }}
+                    {{ Form::label('company_name', 'company name', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('business_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Business Name']) }}
+                        {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 
@@ -41,15 +41,21 @@
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
+                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
+                    <div class="col-md-6">
+                        {{ Form::number('zip_code', null, ['class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                    </div><!--col-md-6-->
+                </div><!--form-group-->
+                <div class="form-group">
                     {{ Form::label('state', 'State', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
                         {{ Form::text('state', null, ['class' => 'form-control', 'placeholder' => 'State']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('country', 'country', ['class' => 'col-md-4 control-label']) }}
+                    {{ Form::label('county', 'county', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('country', null, ['class' => 'form-control', 'placeholder' => 'country']) }}
+                        {{ Form::text('county', null, ['class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -59,15 +65,9 @@
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
+                    {{ Form::label('Company Address', 'Company Address', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::number('zip_code', null, ['class' => 'form-control', 'placeholder' => 'Zip Code']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    {{ Form::label('Business Address', 'Business Address', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
-                        {{ Form::textarea('business_address', null, ['class' => 'form-control', 'placeholder' => 'Business Address']) }}
+                        {{ Form::textarea('company_address', null, ['class' => 'form-control', 'placeholder' => 'Company Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -85,10 +85,10 @@
                 <div class="form-group">
                     {{ Form::label('Industry', 'Industry', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="industry" id="industry" aria-required="true">
+                        <select class="form-control" data-rule-required="true" data-industry_route="{{ route('frontend.businessCreate')}}" name="industry" id="industry" aria-required="true">
                             <option value="">Select Industry</option>
-                            @foreach(config('constant.industry') as $key => $ind)
-                            <option value="{{ $key }}">{{ $ind }}</option>
+                            @foreach($industries as $key => $ind)
+                            <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
                             @endforeach
                         </select>
                     </div><!--col-md-6-->
@@ -98,12 +98,10 @@
                     <div class="col-md-6">
                         <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services" id="services" aria-required="true">
                             <option value="" disabled selected hidden>Select Services</option>
-                             <div class="overSelect"></div>
+                            <div class="overSelect"></div>
                         </select>
                         <div id="services-checkboxes" style="padding: 2px 0 0 15px; display: block; border: 1px #999 solid;">
-                            <label>
-                                <input type="checkbox" name="services[]" data-rule-required="true" value="28"> Flood Insurance
-                            </label>
+                            <!--<input type="checkbox" name="services[]" data-rule-required="true" value="28"> Flood Insurance-->
                         </div>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
@@ -134,8 +132,30 @@
 
 </div><!-- row -->
 @endsection
-
+<script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
+<script>
+//var getIndustryService = "{{ route('frontend.businessCreate') }}";
+$(document).ready(function () {
+    $("#industry").change(function (e) {
+        e.preventDefault();
+        var $this = $(this);
+        $.ajax({
+            type: "POST",
+            url:  "{{ route('frontend.businessServices') }}",
+            data: {
+                industry_id: parseInt($this.val()),
+            },
+            success: function (response) {
+                $('#services-checkboxes').find('input').remove();
+                $('#services-checkboxes').append(response.services);
+            },
+            error: function (error) {
+            }
+        });
+    });
+});
+</script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif

@@ -41,27 +41,27 @@
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('state', 'State', ['class' => 'col-md-4 control-label']) }}
+                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('state', null, ['class' => 'form-control', 'placeholder' => 'State']) }}
+                        {{ Form::number('zip_code', null, ['id' => 'zip', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('country', 'country', ['class' => 'col-md-4 control-label']) }}
+                    {{ Form::label('state', 'State', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('country', null, ['class' => 'form-control', 'placeholder' => 'country']) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
+                    </div><!--col-md-6-->
+                </div><!--form-group-->
+                <div class="form-group">
+                    {{ Form::label('county', 'county', ['class' => 'col-md-4 control-label']) }}
+                    <div class="col-md-6">
+                        {{ Form::text('county', null, ['class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('city', 'City', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('city', null, ['class' => 'form-control', 'placeholder' => 'City']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
-                        {{ Form::number('zip_code', null, ['class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -79,8 +79,8 @@
                 <div class="form-group">
                     {{ Form::label('Share Profile', 'Share Profile', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::radio('share_profile', config('constant.share_rofile.1'), true, ['class' => 'field']) }}
-                        {{ Form::radio('share_profile', config('constant.share_rofile.0'), null, ['class' => 'field']) }}
+                        {{ Form::radio('share_profile', config('constant.share_profile.1'), true, ['class' => 'field']) }}
+                        {{ Form::radio('share_profile', config('constant.share_profile.0'), null, ['class' => 'field']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -130,4 +130,38 @@
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif
+
+<script>
+//when the user clicks off of the zip field:
+//    $('#zip').blur(function (e) {
+//        var zip = $(this).val();
+//        var city = '';
+//        var state = '';
+//        e.preventDefault();
+//        //make a request to the google geocode api
+//        var response = $.getJSON('http://maps.googleapis.com/maps/api/geocode/json?address=' + zip);
+////
+//            console.log(response);
+//            //find the city and state
+//            console.log(response);
+//
+//            var address_components = response.results[0].address_components;
+//            $.each(address_components, function (index, component) {
+//                var types = component.types;
+//                $.each(types, function (index, type) {
+//                    if (type == 'locality') {
+//                        city = component.long_name;
+//                    }
+//                    if (type == 'administrative_area_level_1') {
+//                        state = component.short_name;
+//                    }
+//                });
+//            });
+//
+////            pre-fill the city and state
+//            $('#city').val(city);
+//            $('#state').val(state);
+//        });
+//    });
+</script>
 @endsection

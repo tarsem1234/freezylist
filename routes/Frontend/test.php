@@ -6,5 +6,10 @@
  */
 
 Route::get('test/user/create', 'TestController@testUserCreate');
-Route::get('test/business/create', 'TestController@testBusinessCreate');
+Route::get('test/business/create', 'TestController@testBusinessCreate')->name('businessCreate');
+Route::post('business/services', 'TestController@testBusinessServices')->name('businessServices');
 Route::post('test/user/store', 'TestController@testUserstore')->name('testUserCreate');
+
+
+Route::get('rent/create', 'RentController@rentCreate');
+Route::post('rent/store', 'TestController@rentStore')->name('rentStore');
