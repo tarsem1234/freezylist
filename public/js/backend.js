@@ -32994,10 +32994,11 @@ $(function () {
 /***/ (function(module, exports, __webpack_require__) {
 
 __webpack_require__("./resources/assets/js/backend/app.js");
+__webpack_require__("./resources/assets/js/backend/script.js");
 __webpack_require__("./resources/assets/js/plugin/sweetalert/sweetalert.min.js");
 module.exports = __webpack_require__("./resources/assets/js/plugins.js");
 
 
-/***/ })
+/***/ }) 
 
 /******/ });

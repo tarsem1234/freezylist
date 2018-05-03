@@ -86,12 +86,12 @@ class BlogController extends Controller {
       return back()->withFlashDanger(trans('alerts.blog.updateFailed'));
    }
 
-   public function destroy(Blog $blog) {
-
-      if (Blog::where('id', $blog->id)->delete()) {
-         return back()->withFlashSucess(trans('alerts.blog.deleted'));
+   public function destroy($id) {
+      if (Blog::where('id', $id)->delete()) {
+         return 'blog deleted successfully';
       }
-      return back()->withFlashDanger(trans('alerts.blog.deleteFailed'));
+      return 'Error while deleting blog';
+//      return back()->withFlashDanger(trans('alerts.blog.deleteFailed'));
    }
 
 }

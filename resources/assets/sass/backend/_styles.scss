@@ -10,7 +10,7 @@
 /*blog-create*/
 #edit-add-blog {    
    label {
-      font-size: 16px;
+      font-size: 16px;  
       font-weight: 100;
    }
    .title-input,textarea {      
@@ -24,6 +24,11 @@
 
    .edit-blog-content {
       overflow-y: scroll; 
+   }
+   .image-div {
+      img {
+         max-width: 200px;
+      }
    }
 }
 .create-edit-cancel-btn {
