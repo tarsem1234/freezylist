@@ -93,9 +93,15 @@
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
-               url: "/admin/forums/" + forumId,
-               type: "POST",
-               data: {'_method': 'delete'},
+               type: 'POST',
+               dataType: 'json',
+               data: {
+                  _method: 'DELETE'
+               },
+               url: "{{ url('/admin/forums/' ) }}" + "/" + forumId,
+               success: function (data) {
+                  alert(data);
+               }
             }).error(function (data) {
                swal("Oops", "We couldn't connect to the server!", "error");
             });

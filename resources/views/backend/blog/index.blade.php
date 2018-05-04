@@ -66,29 +66,11 @@
 
 <script>
    $(function () {
-      var table = $('#blog-table').DataTable({
+      $('#blog-table').DataTable({
          dom: 'lfrtip',
          processing: false,
 //         serverSide: true,
          autoWidth: false,
-//         searchable: false,
-//         sortable: false,  
-//       ajax: {
-//                    url: '{{ route("admin.access.role.get") }}',
-//                    type: 'post',
-//                    error: function (xhr, err) {
-//                        if (err === 'parsererror')
-//                            location.reload();
-//                    }
-//                },
-//                columns: [
-//                    {data: 'name', name: '{{config('access.roles_table')}}.name'},
-//                    {data: 'permissions', name: '{{config('access.permissions_table')}}.display_name', sortable: false},
-//                    {data: 'users', name: 'users', searchable: false},
-//                    {data: 'sort', name: '{{config('access.roles_table')}}.sort'},
-//                    {data: 'actions', name: 'actions', searchable: false, sortable: false}
-//                ],
-//                order: [[3, "asc"]]
          language: {
             search: "",
             searchPlaceholder: "Search"
@@ -126,7 +108,6 @@
                   _method: 'DELETE'
                },
                url: "{{ url('/admin/blogs/' ) }}" + "/" + blogId,
-//               url: "{{ route('admin.blogs.destroy',".blogId.") }}",
                success: function (data) {
                   alert(data);
                }
