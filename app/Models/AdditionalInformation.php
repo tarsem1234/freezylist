@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class AdditionalInformation extends Model
+{
+    protected $table = "additional_information";
+
+//    public function parent()
+//    {
+//        return $this->belongsTo('App\Models\AdditionalInformation', 'parent_id');
+//    }
+
+    public function children()
+    {
+        return $this->hasMany('App\Models\AdditionalInformation', 'parent_id'); //get all subs. NOT RECURSIVE
+    }
+}

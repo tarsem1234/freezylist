@@ -11,5 +11,5 @@ Route::post('business/services', 'TestController@testBusinessServices')->name('b
 Route::post('test/user/store', 'TestController@testUserstore')->name('testUserCreate');
 
 
-Route::get('rent/create', 'RentController@rentCreate');
-Route::post('rent/store', 'TestController@rentStore')->name('rentStore');
+Route::get('rent/create', 'RentController@rentCreate')->name('rentCreate');
+Route::post('rent/store', 'RentController@rentStore')->name('rentStore');

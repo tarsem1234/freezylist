@@ -66,5 +66,39 @@ return[
         2 => '50 Miles',
         3 => '100 Miles',
     ],
+    'property_type' => [
+        1 => 'rent',
+        2 => 'sale',
+        3 => 'vacation',
+    ],
+    'inverse_property_type' => [
+        'rent' => 1,
+        'sale' => 2,
+        'vacation' => 3,
+    ],
+    'pets_welcome' => [
+        1 => 'yes',
+        0 => 'no',
+    ],
+    'inverse_pets_welcome' => [
+        'yes' => 1,
+        'no' => 0,
+    ],
+    'display_phone' => [
+        1 => 'yes',
+        0 => 'no',
+    ],
+    'inverse_display_phone' => [
+        'yes' => 1,
+        'no' => 0,
+    ],
+    'agree' => [
+        1 => 'yes',
+        0 => 'no',
+    ],
+    'inverse_agree' => [
+        'yes' => 1,
+        'no' => 0,
+    ],
 ];
 

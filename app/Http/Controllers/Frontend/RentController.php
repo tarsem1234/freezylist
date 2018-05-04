@@ -4,16 +4,21 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\UserProfile;
-use App\Models\BusinessProfile;
-use App\Models\UserInterest;
+use App\Models\ZipCode;
+use App\Models\Property;
 use App\Models\State;
-use App\Models\Industry;
-use App\Models\Service;
-use App\Models\SubscribeServices;
+use App\Models\County;
+use App\Models\City;
+use App\Models\SchoolDistrict;
+use App\Models\School;
+use App\Models\additionalInformationProperty;
+use App\Models\PropertyArchitecture;
+use App\Models\AdditionalInformation;
 use App\Models\Access\User\User;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\TestUserRequest;
+use Illuminate\Support\Facades\Redirect;
+
 
 /**
  * Class LanguageController.
@@ -28,6 +33,88 @@ class RentController extends Controller
      */
     public function rentCreate()
     {
-        return view('properties.rent');
+       $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
+        return view('properties.rent',['AdditionalInformation'=>$AdditionalInformation]);
+    }
+
+    public function rentStore(Request $request)
+    {
+        dd($request->all());
+        $data = $request->all();
+
+        $isState  = State::where('state', $data['state'])->first();
+        $isCity   = City::where('city', $data['city'])->first();
+        $isCounty = County::where('county', $data['county'])->first();
+        $isZip    = ZipCode::where('zipcode', $data['zip'])->first();
+        $isSchoolDistrict = SchoolDistrict::where('district',$data['school_district'])->first();
+        $isSchool         = School::where('name', $data['school'])->first();
+
+        if (!$isState) {
+            return 'state not found';
+        }
+        if (!$isCity) {
+            return 'city not found';
+        }
+        if (!$isCounty) {
+            return 'county not found';
+        }
+        if (!$isZip) {
+            return 'zip not found';
+        }
+        if (!$isSchoolDistrict) {
+            return 'zip not found';
+        }
+        if (!$isSchool) {
+            return 'zip not found';
+        }
+
+        $property                   = new Property();
+        $property->state_id         = $isState->id;
+        $property->city_id          = $isCity->id;
+        $property->county_id        = $isCounty->id;
+        $property->zip_code_id      = $isZip->id;
+        $property->townhouse_apt    = $data['townhouse'];
+        $property->street_address   = $data['street_address'];
+        $property->price            = $data['price'];
+        $property->virtual_tour_url = $data['vturl'];
+        $property->pets             = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
+        $property->display_phone    = config('constant.inverse_display_phone.'.$data['display_phone']);
+        $property->agree            = config('constant.inverse_agree.'.$data['agree']);
+        if ($property->save()) {
+            
+// save property Architecture
+
+        }
+        $propertyArchitecture                      = new PropertyArchitecture;
+        $propertyArchitecture->property_id         = $property->id;
+        $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
+        $propertyArchitecture->school_id           = $isSchool->id;
+        $propertyArchitecture->home_type           = $data['home_type'];
+        $propertyArchitecture->beds                = $data['beds'];
+        $propertyArchitecture->baths               = $data['baths'];
+        $propertyArchitecture->plot_size           = $data['plotsize'];
+        $propertyArchitecture->describe_your_home  = $data['description'];
+        $propertyArchitecture->year_built          = $data['builtyear'];
+        $propertyArchitecture->year_updated        = $data['updatedyear'];
+        $propertyArchitecture->HOA_dues            = $data['hoadues'];
+        $propertyArchitecture->total_rooms         = $data['total_rooms'];
+        $propertyArchitecture->stories             = $data['no_of_stories'];
+        $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
+        $propertyArchitecture->additional_features = $data['additional_features'];
+        
+        $propertyArchitecture->save();
+        
+// save additional informaion
+        if($data['additional_information']){
+
+            foreach($data['additional_information'] as $information){
+
+                $additionalInfo = new additionalInformationProperty();
+                $additionalInfo->additional_information_id = $information;
+                $additionalInfo->property_id = $property->id;
+                $additionalInfo->save();
+            }
+        }
+        return redirect()->route('frontend.rentCreate');
     }
 }

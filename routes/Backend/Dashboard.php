@@ -7,3 +7,6 @@ Route::get('dashboard', 'DashboardController@index')->name('dashboard');
 
 Route::resource('blogs', 'BlogController');
 Route::resource('forums', 'ForumController');
+
+Route::resource('industries', 'IndustryController');
+Route::resource('services', 'ServiceController');
