@@ -11,6 +11,7 @@ use App\Models\County;
 use App\Models\City;
 use App\Models\SchoolDistrict;
 use App\Models\School;
+use App\Models\PropertyImage;
 use App\Models\additionalInformationProperty;
 use App\Models\PropertyArchitecture;
 use App\Models\AdditionalInformation;
@@ -18,7 +19,6 @@ use App\Models\Access\User\User;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\TestUserRequest;
 use Illuminate\Support\Facades\Redirect;
-
 
 /**
  * Class LanguageController.
@@ -33,20 +33,37 @@ class RentController extends Controller
      */
     public function rentCreate()
     {
-       $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
-        return view('properties.rent',['AdditionalInformation'=>$AdditionalInformation]);
+        $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
+        return view('properties.rent',
+            ['AdditionalInformation' => $AdditionalInformation]);
     }
 
     public function rentStore(Request $request)
     {
-        dd($request->all());
+
+        if ($request->property_images) {
+            foreach ($request->property_images as $img) {
+//                if ($img->hasFile($img)) {
+                $image               = $img;
+                $imageName           = image_store($image);
+                dd($imageName);
+
+                $propertyImage       = new PropertyImage();
+                $propertyImage->logo = $imageName;
+                $propertyImage->save();
+//                }
+            }
+        }
+
+
         $data = $request->all();
 
-        $isState  = State::where('state', $data['state'])->first();
-        $isCity   = City::where('city', $data['city'])->first();
-        $isCounty = County::where('county', $data['county'])->first();
-        $isZip    = ZipCode::where('zipcode', $data['zip'])->first();
-        $isSchoolDistrict = SchoolDistrict::where('district',$data['school_district'])->first();
+        $isState          = State::where('state', $data['state'])->first();
+        $isCity           = City::where('city', $data['city'])->first();
+        $isCounty         = County::where('county', $data['county'])->first();
+        $isZip            = ZipCode::where('zipcode', $data['zip'])->first();
+        $isSchoolDistrict = SchoolDistrict::where('district',
+                $data['school_district'])->first();
         $isSchool         = School::where('name', $data['school'])->first();
 
         if (!$isState) {
@@ -81,9 +98,8 @@ class RentController extends Controller
         $property->display_phone    = config('constant.inverse_display_phone.'.$data['display_phone']);
         $property->agree            = config('constant.inverse_agree.'.$data['agree']);
         if ($property->save()) {
-            
-// save property Architecture
 
+// save property Architecture
         }
         $propertyArchitecture                      = new PropertyArchitecture;
         $propertyArchitecture->property_id         = $property->id;
@@ -101,17 +117,17 @@ class RentController extends Controller
         $propertyArchitecture->stories             = $data['no_of_stories'];
         $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
         $propertyArchitecture->additional_features = $data['additional_features'];
-        
+
         $propertyArchitecture->save();
-        
+
 // save additional informaion
-        if($data['additional_information']){
+        if ($data['additional_information']) {
 
-            foreach($data['additional_information'] as $information){
+            foreach ($data['additional_information'] as $information) {
 
-                $additionalInfo = new additionalInformationProperty();
+                $additionalInfo                            = new additionalInformationProperty();
                 $additionalInfo->additional_information_id = $information;
-                $additionalInfo->property_id = $property->id;
+                $additionalInfo->property_id               = $property->id;
                 $additionalInfo->save();
             }
         }

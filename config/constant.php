@@ -100,5 +100,6 @@ return[
         'yes' => 1,
         'no' => 0,
     ],
+    'property_image_path' => '/uploads/',
 ];
 

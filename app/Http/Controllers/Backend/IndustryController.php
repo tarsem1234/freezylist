@@ -38,7 +38,15 @@ class IndustryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+            $checkIfIndustry = Industry::where('industry',$request->industry)->first();
+            if(count($checkIfIndustry) > 0){
+                return 'already exists';
+            }
+            $industry = new Industry();
+            $industry->industry = $request->industry;
+            $industry->save();
+            
+            return 'Industry saved successfully';
     }
 
     /**

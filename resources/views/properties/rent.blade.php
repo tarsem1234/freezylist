@@ -10,7 +10,7 @@
             <div class="panel-heading">Add Property for Rent</div>
             <div class="panel-body">
 
-                {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal']) }}
+                {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
 
                 {{ Form::hidden('property_type', config('constant.property_type.1')) }}
 
@@ -124,7 +124,7 @@
                             <label><span style="color: Red;"></span></label>
 
 
-                            <input class="files" name="property_images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                            <input class="files" name="image" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
 
                             <label><a href="javascript:void(0);" class="add">Add More</a></label>
                             <div class="contents"></div>
@@ -271,7 +271,6 @@
 
                     @if($AdditionalInformation)
                     @foreach($AdditionalInformation as $information)
-
                     @if($information->name == 'Basement')
                     <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
                     @foreach($information->children as $cat)
