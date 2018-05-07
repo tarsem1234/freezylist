@@ -6,7 +6,7 @@
 
 @section ('title', ('Edit Blog'))
 @else
-@section ('title', ('Add Blog'))
+@section ('title', ('Create Blog'))
 @endif
 
 @section('after-styles')
@@ -103,8 +103,6 @@
 
 @section('after-scripts')
 {{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
-{{ Html::script("http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js") }}
-
 
 <script>
    $(function () {

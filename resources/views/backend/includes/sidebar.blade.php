@@ -37,7 +37,18 @@
             <a href="{{ route('admin.blogs.index') }}">
                <i class="fa fa-list"></i>
                <span>Blog</span>
-<!--               <i class="fa fa-angle-left pull-right"></i>-->
+            </a>
+         </li>
+         <li class="{{ active_class(Active::checkUriPattern('admin/industries')) }} ">
+            <a href="{{ route('admin.industries.index') }}">
+               <i class="fa fa-industry" aria-hidden="true"></i>
+               <span>Industry</span>
+            </a>
+         </li>
+         <li class="{{ active_class(Active::checkUriPattern('admin/services')) }} ">
+            <a href="{{ route('admin.services.index') }}">
+               <i class="fa fa-server" aria-hidden="true"></i>
+               <span>Service</span>
             </a>
          </li>
          <!--            <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
