@@ -9,6 +9,6 @@ class Service extends Model
      protected $table = "services";
 
      public function industry() {
-        return $this->belongsTo('App\Models\Service');
+        return $this->belongsTo('App\Models\Industry');
     }
 }

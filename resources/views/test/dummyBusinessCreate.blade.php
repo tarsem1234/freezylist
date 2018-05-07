@@ -85,7 +85,7 @@
                 <div class="form-group">
                     {{ Form::label('Industry', 'Industry', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        <select class="form-control" data-rule-required="true" data-industry_route="{{ route('frontend.businessCreate')}}" name="industry" id="industry" aria-required="true">
+                        <select class="form-control" data-rule-required="true" name="industry" id="industry" aria-required="true">
                             <option value="">Select Industry</option>
                             @foreach($industries as $key => $ind)
                             <option value="{{ $key +1 }}">{{ $ind->industry }}</option>

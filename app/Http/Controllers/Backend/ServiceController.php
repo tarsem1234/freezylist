@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Models\Industry;
 
 class ServiceController extends Controller
 {
@@ -16,7 +17,9 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        return view('backend.service.index');
+        $services = Service::get();
+
+        return view('backend.service.index', ['services' => $services]);
     }
 
     /**
@@ -26,7 +29,9 @@ class ServiceController extends Controller
      */
     public function create()
     {
-        return view('backend.service.create');
+        $industries = Industry::get();
+
+        return view('backend.service.create', ['industries' => $industries]);
     }
 
     /**
@@ -37,17 +42,31 @@ class ServiceController extends Controller
      */
     public function store(Request $request)
     {
-        dd('sercvice');
+//        dd($request->all());
 
-        $checkIfService = Service::where('service', $request->service)->first();
+        $this->validate($request,
+            [
+            'industry_id' => 'required',
+            'service' => 'required',
+        ]);
+
+        $checkIfService = Service::where('service', $request->service)->where('industry_id',
+                $request->id)->first();
         if (count($checkIfService) > 0) {
-            return 'already exists';
+            return redirect()->route('admin.services.create')->with('flash_warning',
+                    'Service already exists.');
         }
-        $industry           = new Industry();
-        $industry->industry = $request->industry;
-        $industry->save();
-
-        return 'Industry saved successfully';
+        $checkIfIndustry       = Industry::where('id', $request->industry_id)->first();
+        $industry              = new Service();
+        $industry->industry_id = $checkIfIndustry->id;
+        $industry->service     = $request->service;
+        if ($industry->save()) {
+            return redirect()->route('admin.services.index')->with('flash_success',
+                    'Service saved successfully.');
+        }
+        
+        return redirect()->route('backend.services.create')->with('flash_danger',
+                'Service not saved.');
     }
 
     /**
@@ -69,7 +88,13 @@ class ServiceController extends Controller
      */
     public function edit($id)
     {
-        //
+        if ($id) {
+            $industries = Industry::get();
+            $service = Service::where('id',$id)->with('industry')->first();
+//            dd($service->toArray());
+            
+            return view('backend.service.create', ['service' => $service,'industries'=>$industries]);
+        }
     }
 
     /**
@@ -81,7 +106,21 @@ class ServiceController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+//        dd($request->all());
+        $this->validate($request,
+            [
+//            'industry_id' => 'required',
+            'service' => 'required',
+        ]);
+//        $input['industry_id'] = $request->industry_id;
+        $input['service'] = $request->service;
+        if (Service::where('id', $id)->update($input)) {
+
+            return redirect()->route('admin.services.index')->with('flash_success',
+                    'Service updated successfully.');
+        }
+        
+        return redirect()->back()->with('flash_success', 'Service Updation Failed.');
     }
 
     /**
@@ -92,6 +131,10 @@ class ServiceController extends Controller
      */
     public function destroy($id)
     {
-        //
+        if (Service::where('id', $id)->delete()) {
+            return response(['success'=>true],200)->with('flash_success',
+                    'Service deleted successfully.');
+        }
+        return response(['success'=>true],200)->with('flash_danger', 'Service Deletion Failed.');
     }
 }

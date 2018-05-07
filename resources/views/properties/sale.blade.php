@@ -1,7 +1,415 @@
-<?php
-/* 
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+@extends('frontend.layouts.app')
 
+@section('title', app_name() . ' | Contact Us')
+
+@section('content')
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">Add Property for Sale</div>
+            <div class="panel-body">
+
+                {{ Form::open(['route' => 'frontend.saleStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
+
+                {{ Form::hidden('property_type', config('constant.property_type.2')) }}
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Property ID </label>
+                            <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="127238" aria-required="true">
+
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>State <span style="color: Red;"> * </span> </label>
+                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter state" name="state" id="state" aria-required="true">
+                                <option value="">Select State</option>
+                                <option id="Alabama" value="Alabama">Alabama</option>;
+                                <option id="Alaska" value="Alaska">Alaska</option>;
+                                <option id="Arizona" value="Arizona">Arizona</option>;
+                                <option id="Arkansas" value="Arkansas">Arkansas</option>;
+                                <option id="California" value="California">California</option>;
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>City <span style="color: Red;"> * </span></label>
+                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter city" name="city" id="city" aria-required="true">
+                                <option value="">Select City</option>
+                                <option id="Adona" value="Adona">Adona</option>;
+                                <option id="Alpine" value="Alpine">Alpine</option>;
+                                <option id="Amity" value="Amity">Amity</option>;
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>County </label>
+                            <select class="form-control" name="county" id="county">
+                                <option value="">Select County</option>
+                                <option value="Arkansas County">Arkansas County</option>
+                                <option value="Baxter County">Baxter County</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Zip Code <span style="color: Red;"> * </span></label>
+                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter zip code" name="zip" id="zip" onchange="initMap()" aria-required="true">
+                                <option value="">Select Zipcode</option>
+                                <option value="72001">72001</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Townhouse/Apt #  </label>
+                            <input type="text" class="form-control" id="townhouse" name="townhouse" value="" onkeyup="initMap()">
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Street Address <span style="color:red"> * (without city/state/zip)</span> :  </label>
+                            <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" value="" onkeyup="initMap()" aria-required="true">
+
+                        </div>
+                    </div>
+                </div>
+                <!----------------------------------------->
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <h1 style="margin-left:14px;font-size:18px;">Price :</h1>
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Rent Price $/Month <span style="color: Red;"> * </span> </label>
+                            <input type="text" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
+                        </div>
+                    </div>
+                </div>
+                <!------------------------->
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <h1 style="margin-left:14px;font-size:18px;">Photos &amp; Media :</h1>
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Upload Photo :It's always a good idea to upload photos </label>
+                            <label><span style="color: Red;"></span></label>
+
+
+                            <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+
+                            <label><a href="javascript:void(0);" class="add">Add More</a></label>
+                            <div class="contents"></div>
+                            <div class="height10"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--------------------------->
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Virtual Tour URL :  </label>
+                            <input type="text" class="form-control" id="vturl" name="vturl" value="">
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12">
+                    <h1 style="margin-left:14px;font-size:18px;">Home Facts</h1>
+                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Home Type <span style="color: Red;"> * </span>  </label>
+                            <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
+                                <option value="">Select</option>
+                                <option value="Single Family Home">Single Family Home</option>
+                                <option value="Condominium">Condominium</option>
+                                <option value="Modular">Modular</option>
+                                <option value="Townhouse">Townhouse</option>
+                                <option value="Multi-Family">Multi-Family</option>
+                                <option value="Coop Unit">Coop Unit</option>
+                                <option value="Vacant Land">Vacant Land</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Beds <span style="color: Red;"> * </span>  </label>
+                            <select class="form-control" name="beds" data-rule-required="true" data-msg-required="Please select beds" id="beds" aria-required="true">
+                                <option value="">Select</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10+">10+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Baths <span style="color: Red;"> * </span>  </label>
+                            <select class="form-control" name="baths" data-rule-required="true" data-msg-required="Please select baths" id="baths" aria-required="true">
+                                <option value="">Select</option>
+                                <option value="0.5">.5</option>
+                                <option value="1">1</option>
+                                <option value="1.5">1.5</option>
+                                <option value="2">2</option>
+                                <option value="2.5">2.5</option>
+                                <option value="3">3</option>
+                                <option value="3.5">3.5</option>
+                                <option value="4+">4+</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Plot Size (SqFt) <span style="color: Red;"> * </span>  </label>
+                            <select class="form-control" name="plotsize" data-rule-required="true" data-msg-required="Please select lot size" id="lotsize" aria-required="true">
+                                <option value="">Select</option>
+                                <option value="250">250-500</option>
+                                <option value="500">500-750</option>
+                                <option value="750">750-1000</option>
+                                <option value="1000">1000-1250</option>
+                                <option value="1250">1250-1500</option>
+                                <option value="1500">1500-1750</option>
+                                <option value="1750">1750-2000</option>
+                                <option value="2000">2000-2250</option>
+                                <option value="2250">2250-2500</option>
+                                <option value="2500">2500-2750</option>
+                                <option value="2750">2750-3000</option>
+                                <option value="3000">3000-3250</option>
+                                <option value="3250">3250-3500</option>
+                                <option value="3500">3500-3750</option>
+                                <option value="3750">3750-4000</option>
+                                <option value="4000">4000-4250</option>
+                                <option value="4250">4250-4500</option>
+                                <option value="4500">4500-4750</option>
+                                <option value="4750">4750-5000</option>
+                                <option value="5000">5000+</option>
+                            </select>
+
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12">
+
+                    <div class="formField form-group col-lg-12 col-md-12">
+                        <label>Describe your home <span style="color: Red;"> * </span>  </label>
+                        <textarea rows="4" type="text" class="form-control" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true"></textarea>
+                    </div>
+
+                </div>
+
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Year Built <span style="color: Red;"> * </span>  </label>
+                            <input type="text" class="form-control" id="builtyear" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Year Updated (If Any) :  </label>
+                            <input type="text" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>HOA dues/mo ($) :  </label>
+                            <input type="text" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+                <!-- additional information -->
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <h1 style="margin-left:14px;font-size:18px;">Additional Information</h1>
+
+                    @if($AdditionalInformation)
+                    @foreach($AdditionalInformation as $information)
+                    @if($information->name == 'Basement')
+                    <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
+                    @foreach($information->children as $cat)
+                    <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
+                        <div class="formField form-group">
+                            <label class="radio-inline">
+                                <input type="radio" name="additional_information[]" value="{{ $cat->id }}">
+                                {{ $cat->name }}
+                            </label>
+                        </div>
+                    </div>
+                    @endforeach
+                    @endif
+
+                    @if($information->name != 'Basement' && $information->name != 'Lease Terms Available')
+
+                    <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
+                    @foreach($information->children as $cat)
+                    <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
+                        <div class="formField form-group">
+                            <label class="radio-inline">
+                                <input type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                {{ $cat->name }}
+                            </label>
+                        </div>
+                    </div>
+                    @endforeach
+                    @endif
+                    @endforeach
+                    @endif
+
+                </div>
+
+                <!--------------------------------->
+
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? </h4>
+                            <input type="text" value="" name="total_rooms" id="total_rooms" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? </h4>
+                            <input type="text" id="text-form-input" value="" name="no_of_stories" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <h4>Capacity of Garage (1 Car, 2 Car, etc.)? </h4>
+                            <input type="text" id="capacity_of_garage" value="" name="capacity_of_garage" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!--------------------------------->
+
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>Additional Features : </label>
+                            <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>School District <span style="color: Red;"> * </span> </label>
+                            <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                <option value="">Select School District</option>
+                                <option value="LEEDS CITY">LEEDS CITY</option>
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group">
+                            <label>School </label>
+                            <div class="multiselect">
+                                <div class="selectBox">
+                                    <select class="form-control" name="school" data-rule-required="true" id="school" aria-required="true" style="padding:8px">
+                                        <option>Select School</option>
+                                        <option value="ALA AVENUE MIDDLE SCH">ALA AVENUE MIDDLE SCH</option>
+                                    </select>
+                                    <div class="overSelect"></div>
+                                </div>
+                                <div id="checkboxes" style="padding: 8px; display: block;">
+                                        <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
+                                        <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
+                                        <label for="three"><input type="checkbox" id="three" name="service"/> Third checkbox</label>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <br><label style="padding-left: 15px;"><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.   </label><br><br>
+
+
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group" id="afererror">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" value="yes" id="display_phone" name="display_phone">
+                                Please display the phone number in "My Account" on my listing. </label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                        <div class="formField form-group" id="afererroragree">
+                            <label class="checkbox-inline">
+                                <input type="checkbox" value="yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
+                                I agree to the following: (i) I am (or I have authority to act on behalf of) the owner of this home; (ii) I will provide correct information, to the best of my knowledge; (iii) I will not post illegal discriminatory preferences on my listing; and (iv) I will comply with the FreezylistTerms of Use. </label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12" style="margin:3% 0;">
+                        <div class="formField form-group">
+                            <div class="col-sm-offset-0 col-sm-12">
+                                <input type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--------------------------------->
+
+                {{ Form::close() }}
+            </div><!-- panel body -->
+
+        </div><!-- panel -->
+
+    </div><!-- col-md-8 -->
+
+</div><!-- row -->
+@endsection
+<script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+@section('after-scripts')
+<script>
+                        //var getIndustryService = "{{ route('frontend.businessCreate') }}";
+                        $(document).ready(function () {}
+</script>
+@if (config('access.captcha.registration'))
+{!! Captcha::script() !!}
+@endif
+@endsection

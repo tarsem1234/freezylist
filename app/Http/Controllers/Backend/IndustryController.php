@@ -42,7 +42,7 @@ class IndustryController extends Controller
         $checkIfIndustry = Industry::where('industry', $request->industry)->first();
         if (count($checkIfIndustry) > 0) {
             return redirect()->route('admin.industries.create')->with('flash_warning',
-                    'Already exists.');
+                    'Industry already exists.');
         }
         $industry           = new Industry();
         $industry->industry = $request->industry;
@@ -98,7 +98,7 @@ class IndustryController extends Controller
 
             return redirect()->route('admin.industries.index')->with('flash_success','Industry updated successfully.');
         }
-        return back()->with('flash_success','Industry Updation Failed.');
+        return redirect()->back()->with('flash_success','Industry Updation Failed.');
     }
 
     /**
@@ -110,8 +110,9 @@ class IndustryController extends Controller
     public function destroy($id)
     {
         if (Industry::where('id', $id)->delete()) {
-         return redirect()->route('admin.industries.index')->with('flash_success','Industry deleted successfully.');
-      }
-      return back()->with('flash_danger','Industry Deletion Failed.');
+            return redirect()->route('admin.industries.index')->with('flash_success',
+                    'Industry deleted successfully.');
+        }
+        return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
     }
 }
