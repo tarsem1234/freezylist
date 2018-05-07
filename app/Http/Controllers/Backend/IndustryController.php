@@ -8,6 +8,7 @@ use App\Models\Industry;
 
 class IndustryController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      *
@@ -17,7 +18,7 @@ class IndustryController extends Controller
     {
         $industries = Industry::get();
 //        dd($industries);
-        return view('backend.industry.index',['industries'=>$industries]);
+        return view('backend.industry.index', ['industries' => $industries]);
     }
 
     /**
@@ -38,15 +39,19 @@ class IndustryController extends Controller
      */
     public function store(Request $request)
     {
-            $checkIfIndustry = Industry::where('industry',$request->industry)->first();
-            if(count($checkIfIndustry) > 0){
-                return 'already exists';
-            }
-            $industry = new Industry();
-            $industry->industry = $request->industry;
-            $industry->save();
-            
-            return 'Industry saved successfully';
+        $checkIfIndustry = Industry::where('industry', $request->industry)->first();
+        if (count($checkIfIndustry) > 0) {
+            return redirect()->route('admin.industries.create')->with('flash_warning',
+                    'Already exists.');
+        }
+        $industry           = new Industry();
+        $industry->industry = $request->industry;
+        if ($industry->save()) {
+            return redirect()->route('admin.industries.index')->with('flash_success',
+                    'Industry saved successfully.');
+        }
+        return redirect()->route('backend.industries.create')->with('flash_danger',
+                'Industry not saved.');
     }
 
     /**
@@ -68,7 +73,11 @@ class IndustryController extends Controller
      */
     public function edit($id)
     {
-        //
+        if ($id) {
+            $industry = Industry::find($id);
+
+            return view('backend.industry.create', ['industry' => $industry]);
+        }
     }
 
     /**
@@ -80,7 +89,16 @@ class IndustryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'industry' => 'required',
+        ]);
+//        dd($request->all());
+        $input['industry'] = $request->industry;
+        if (Industry::where('id', $id)->update($input)) {
+
+            return redirect()->route('admin.industries.index')->with('flash_success','Industry updated successfully.');
+        }
+        return back()->with('flash_success','Industry Updation Failed.');
     }
 
     /**
@@ -91,6 +109,9 @@ class IndustryController extends Controller
      */
     public function destroy($id)
     {
-        //
+        if (Industry::where('id', $id)->delete()) {
+         return redirect()->route('admin.industries.index')->with('flash_success','Industry deleted successfully.');
+      }
+      return back()->with('flash_danger','Industry Deletion Failed.');
     }
 }

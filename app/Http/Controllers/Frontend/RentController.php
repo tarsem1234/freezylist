@@ -40,22 +40,6 @@ class RentController extends Controller
 
     public function rentStore(Request $request)
     {
-
-        if ($request->property_images) {
-            foreach ($request->property_images as $img) {
-//                if ($img->hasFile($img)) {
-                $image               = $img;
-                $imageName           = image_store($image);
-                dd($imageName);
-
-                $propertyImage       = new PropertyImage();
-                $propertyImage->logo = $imageName;
-                $propertyImage->save();
-//                }
-            }
-        }
-
-
         $data = $request->all();
 
         $isState          = State::where('state', $data['state'])->first();
@@ -67,22 +51,22 @@ class RentController extends Controller
         $isSchool         = School::where('name', $data['school'])->first();
 
         if (!$isState) {
-            return 'state not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','State not found.');
         }
         if (!$isCity) {
-            return 'city not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','City not found.');
         }
         if (!$isCounty) {
-            return 'county not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','County not found.');
         }
         if (!$isZip) {
-            return 'zip not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','Zip code not found.');
         }
         if (!$isSchoolDistrict) {
-            return 'zip not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','SchoolDistrict not found.');
         }
         if (!$isSchool) {
-            return 'zip not found';
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','School not found.');
         }
 
         $property                   = new Property();
@@ -99,38 +83,52 @@ class RentController extends Controller
         $property->agree            = config('constant.inverse_agree.'.$data['agree']);
         if ($property->save()) {
 
-// save property Architecture
-        }
-        $propertyArchitecture                      = new PropertyArchitecture;
-        $propertyArchitecture->property_id         = $property->id;
-        $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
-        $propertyArchitecture->school_id           = $isSchool->id;
-        $propertyArchitecture->home_type           = $data['home_type'];
-        $propertyArchitecture->beds                = $data['beds'];
-        $propertyArchitecture->baths               = $data['baths'];
-        $propertyArchitecture->plot_size           = $data['plotsize'];
-        $propertyArchitecture->describe_your_home  = $data['description'];
-        $propertyArchitecture->year_built          = $data['builtyear'];
-        $propertyArchitecture->year_updated        = $data['updatedyear'];
-        $propertyArchitecture->HOA_dues            = $data['hoadues'];
-        $propertyArchitecture->total_rooms         = $data['total_rooms'];
-        $propertyArchitecture->stories             = $data['no_of_stories'];
-        $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
-        $propertyArchitecture->additional_features = $data['additional_features'];
+// store property images
+            if ($request->images) {
+                foreach ($request->images as $img) {
+                    $imageName = image_store($img);
 
-        $propertyArchitecture->save();
+                    $propertyImage        = new PropertyImage();
+                    $propertyImage->image = $imageName;
+                    $propertyImage->save();
+                }
+            }
+// save property Architecture
+
+            $propertyArchitecture                      = new PropertyArchitecture;
+            $propertyArchitecture->property_id         = $property->id;
+            $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
+            $propertyArchitecture->school_id           = $isSchool->id;
+            $propertyArchitecture->home_type           = $data['home_type'];
+            $propertyArchitecture->beds                = $data['beds'];
+            $propertyArchitecture->baths               = $data['baths'];
+            $propertyArchitecture->plot_size           = $data['plotsize'];
+            $propertyArchitecture->describe_your_home  = $data['description'];
+            $propertyArchitecture->year_built          = $data['builtyear'];
+            $propertyArchitecture->year_updated        = $data['updatedyear'];
+            $propertyArchitecture->HOA_dues            = $data['hoadues'];
+            $propertyArchitecture->total_rooms         = $data['total_rooms'];
+            $propertyArchitecture->stories             = $data['no_of_stories'];
+            $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
+            $propertyArchitecture->additional_features = $data['additional_features'];
+
+            $propertyArchitecture->save();
 
 // save additional informaion
-        if ($data['additional_information']) {
+            if ($data['additional_information']) {
 
-            foreach ($data['additional_information'] as $information) {
+                foreach ($data['additional_information'] as $information) {
 
-                $additionalInfo                            = new additionalInformationProperty();
-                $additionalInfo->additional_information_id = $information;
-                $additionalInfo->property_id               = $property->id;
-                $additionalInfo->save();
+                    $additionalInfo                            = new additionalInformationProperty();
+                    $additionalInfo->additional_information_id = $information;
+                    $additionalInfo->property_id               = $property->id;
+                    $additionalInfo->save();
+                }
             }
+            return redirect()->route('frontend.rentCreate');
+        } else {
+
+            return redirect()->route('frontend.rentCreate')->with('flash_danger','property not saved.');
         }
-        return redirect()->route('frontend.rentCreate');
     }
 }
