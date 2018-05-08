@@ -1,5 +1,6 @@
 <?php
 return[
+    'property_image_path' => '/uploads/',
     'interests' => [
         0 => 'Buying',
         1 => 'Selling',
@@ -15,12 +16,12 @@ return[
         'Timeshare rentals' => 4,
     ],
     'share_profile' => [
-        0 => 'no',
-        1 => 'yes',
+        0 => 'No',
+        1 => 'Yes',
     ],
     'inverse_share_profile' => [
-        'no' => 0,
-        'yes' => 1,
+        'No' => 0,
+        'Yes' => 1,
     ],
     'loan_status' => [
         0 => 'Not approved',
@@ -77,29 +78,112 @@ return[
         'vacation' => 3,
     ],
     'pets_welcome' => [
-        1 => 'yes',
-        0 => 'no',
+        1 => 'Yes',
+        0 => 'No',
     ],
     'inverse_pets_welcome' => [
-        'yes' => 1,
-        'no' => 0,
+        'Yes' => 1,
+        'No' => 0,
     ],
     'display_phone' => [
-        1 => 'yes',
-        0 => 'no',
+        1 => 'Yes',
+        0 => 'No',
     ],
     'inverse_display_phone' => [
-        'yes' => 1,
-        'no' => 0,
+        'Yes' => 1,
+        'No' => 0,
     ],
     'agree' => [
-        1 => 'yes',
-        0 => 'no',
+        1 => 'Yes',
+        0 => 'No',
     ],
     'inverse_agree' => [
-        'yes' => 1,
-        'no' => 0,
+        'Yes' => 1,
+        'No' => 0,
     ],
-    'property_image_path' => '/uploads/',
+    'point_based_timeshare' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_point_based_timeshare' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'lock_out_unit' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_lock_out_unit' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'variable' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_variable' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'exchange_timeshare' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_exchange_timeshare' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'rental_price_negotiable' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_rental_price_negotiable' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'is_available_for_sale' => [
+        1 => 'Yes',
+        0 => 'No',
+    ],
+    'inverse_is_available_for_sale' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'vacation_property_type' => [
+        1 => 'Timeshare',
+        2 => 'Owner Property',
+    ],
+    'inverse_vacation_property_type' => [
+        'Timeshare' => 1,
+        'Owner Property' => 2,
+    ],
+    'ownership_type' => [
+        1 => 'Deed',
+        2 => 'Lease',
+        3 => 'Points',
+    ],
+    'inverse_ownership_type' => [
+        'Deed' => 1,
+        'Lease' => 2,
+        'Points' => 3,
+    ],
+    'available_weeks' => [
+        1 => 'Sunday',
+        2 => 'Monday',
+        3 => 'Tuesday',
+        4 => 'Wednesday',
+        5 => 'Thursday',
+        6 => 'Friday',
+        7 => 'Saturday',
+    ],
+    'inverse_available_weeks' => [
+        'Sunday' => 1,
+        'Monday' => 2,
+        'Tuesday' => 3,
+        'Wednesday' => 4,
+        'Thursday' => 5,
+        'Friday' => 6,
+        'Saturday' => 7,
+    ],
 ];
 

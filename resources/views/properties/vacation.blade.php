@@ -23,6 +23,16 @@
                             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
 
                                 <h3 style="margin-left:15px; font-weight:normal; font-size:16px;">Property Type:</h3>
+                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label class="radio-inline">
+                                        <input type="radio" name="vacation_property_type" id="vacation_property_type" value="Timeshare" checked="checked">
+                                        Timeshare </label>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="vacation_property_type" id="vacation_property_type" value="Owner Property">
+                                        Owner Property </label>
+                                </div>
+                            </div>
                             </div>
 
                         </div>
@@ -94,7 +104,7 @@
                                 </div>
                                 <div class="form-group" id="ctydrop" style="display: none">
                                     <label>City :</label>
-                                    <select data-rule-required="true" class="form-control" name="city" id="city1" aria-required="true">
+                                    <select data-rule-required="true" class="form-control" name="city1" id="city1" aria-required="true">
                                         <option value="">Select City</option>
                                     </select>
 
@@ -118,21 +128,6 @@
                                 </div>
                             </div>
 
-                        </div>
-
-                        <div class="col-lg-12 col-md-12">
-                            <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <input type="hidden" placeholder="latitude" data-msg-required="Please drag map marker to your home." data-rule-required="true" class="form-control" id="latitude" name="latitude" value="" aria-required="true">
-
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <input type="hidden" placeholder="longitude" data-msg-required="Please drag map marker to your home." data-rule-required="true" class="form-control" id="longitude" name="longitude" value="" aria-required="true">
-
-                                </div>
-                            </div>
                         </div>
 
                         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
@@ -254,7 +249,7 @@
 
                                     <div class="height20"></div>
                                     <div style="margin: 0 auto;">
-                                        <input class="files" name="user_files[]" type="file"><span><a href="javascript:void(0);" class="add">Add More</a></span>
+                                        <input class="files" name="images[]" type="file"><span><a href="javascript:void(0);" class="add">Add More</a></span>
                                         <div class="contents"></div>
                                         <div class="height10"></div>
                                     </div>

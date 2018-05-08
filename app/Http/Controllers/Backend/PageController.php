@@ -4,8 +4,9 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Page;
 
-class ManagePageController extends Controller
+class PageController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +15,9 @@ class ManagePageController extends Controller
      */
     public function index()
     {
-        return view('backend.managePages.index');
+        $pages = new Page();
+        
+        return view('backend.pages.index',['pages',$pages]);
     }
 
     /**
@@ -57,6 +60,7 @@ class ManagePageController extends Controller
      */
     public function edit($id)
     {
+
         return view('backend.managePages.create');
     }
 
@@ -69,7 +73,17 @@ class ManagePageController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'name' => 'required',
+        ]);
+//        dd($request->all());
+        $input['name'] = $request->name;
+        $input['description'] = $request->description;
+        if (Industry::where('id', $id)->update($input)) {
+
+            return redirect()->route('admin.pages.index')->with('flash_success','Industry updated successfully.');
+        }
+        return redirect()->back()->with('flash_success','Industry Updation Failed.');
     }
 
     /**

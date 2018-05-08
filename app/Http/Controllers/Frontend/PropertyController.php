@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Frontend\PropertyRequest;
 use App\Models\ZipCode;
 use App\Models\Property;
 use App\Models\State;
@@ -11,6 +12,9 @@ use App\Models\County;
 use App\Models\City;
 use App\Models\SchoolDistrict;
 use App\Models\School;
+use App\Models\VacationAvailableCheckin;
+use App\Models\VacationImage;
+use App\Models\VacationProperty;
 use App\Models\PropertyImage;
 use App\Models\additionalInformationProperty;
 use App\Models\PropertyArchitecture;
@@ -44,17 +48,21 @@ class PropertyController extends Controller
         return view('properties.sale',
             ['AdditionalInformation' => $AdditionalInformation]);
     }
+
     public function vacationCreate()
     {
         return view('properties.vacation');
     }
 
-    public function propertyStore(Request $request)
+    public function propertyStore(PropertyRequest $request)
     {
         dd($request->all());
+
         $data = $request->all();
+
         if ($request->property_type == config('constant.property_type.1') || $request->property_type
             == config('constant.property_type.2')) {
+
             $isState          = State::where('state', $data['state'])->first();
             $isCity           = City::where('city', $data['city'])->first();
             $isCounty         = County::where('county', $data['county'])->first();
@@ -150,14 +158,95 @@ class PropertyController extends Controller
                         $additionalInfo->save();
                     }
                 }
-                return redirect()->route('frontend.rentCreate');
+                return redirect()->route('frontend.rentCreate')->with('flash_success',
+                        'State not found.');
             } else {
 
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'property not saved.');
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {
-            
+//            $isState  = State::where('state', $data['state'])->first();
+//            $isCity   = City::where('city', $data['city'])->first();
+//            $isCounty = County::where('county', $data['country'])->first();
+//
+//            if (!$isState) {
+//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+//                        'State not found.');
+//            }
+//            if (!$isCity) {
+//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+//                        'City not found.');
+//            }
+//            if (!$isCounty) {
+//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+//                        'County not found.');
+//            }
+//            dd($request->all());
+//            dd('else');
+//            dd(explode(',', $available_weeks));
+
+            $vacationProperty = new VacationProperty();
+
+            $vacationProperty->country                 = $data['country'];
+            $vacationProperty->state                   = $data['state'];
+            $vacationProperty->city                    = $data['city'];
+            $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
+            $vacationProperty->property_name           = $data['resort_name'];
+            $vacationProperty->region                  = $data['region'];
+            $vacationProperty->subregion               = $data['subregion'];
+            $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
+            $vacationProperty->lock_out_unit           = config('constant.inverse_variable.'.$data['variable']);
+            $vacationProperty->variable                = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
+            $vacationProperty->exchange_timeshare      = config('constant.inverse_exchange_timeshare.'.$data['exchange_timeshare']);
+            $vacationProperty->locations               = $data['locations'];
+            $vacationProperty->bathrooms               = $data['bathrooms'];
+            $vacationProperty->bedrooms                = $data['bedrooms'];
+            $vacationProperty->sleeps                  = $data['sleeps'];
+            $vacationProperty->price                   = $data['price'];
+            $vacationProperty->rental_price_negotiable = config('constant.inverse_rental_price_negotiable.'.$data['rental_price_negotiable']);
+            $vacationProperty->property_description    = $data['property_description'];
+            $vacationProperty->ownership_type          = config('constant.inverse_ownership_type.'.$data['ownership_type']);
+            $vacationProperty->is_available_for_sale   = config('constant.inverse_is_available_for_sale.'.$data['is_available_for_sale']);
+            $vacationProperty->sale_price              = $data['sale_price'];
+            $vacationProperty->lease_expire_year       = $data['lease_expire_year'];
+            $vacationProperty->how_many_points         = $data['how_many_points'];
+            $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
+
+            if ($vacationProperty->save()) {
+                if ($request->images) {
+                    foreach ($request->images as $img) {
+                        $imageName = image_store($img);
+
+                        $vacationImage                       = new VacationImage();
+                        $vacationImage->vacation_property_id = $vacationProperty->id;
+                        $vacationImage->image                = $imageName;
+                        if ($vacationImage->save()) {
+
+                            $available_weeks = $data['available_weeks'];
+                            $weeks           = explode(',', $available_weeks);
+                            foreach ($weeks as $week) {
+                                $vacationCheckin = new VacationAvailableCheckin();
+
+                                $vacationCheckin->vacation_property_id = $vacationProperty->id;
+                                $vacationCheckin->available_week       = $week;
+                                $vacationCheckin->checkin_day          = config('constant.inverse_available_weeks.'.$data['checkin_day']);
+                                $vacationCheckin->save();
+                            }
+                            return redirect()->route('frontend.vacationCreate')->with('flash_success',
+                                    'Vacation property saved successfully.');
+                        }
+                    }
+                }
+            } else {
+
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'Vacation property not saved.');
+            }
+        } else {
+
+            return redirect()->back()->with('flash_danger',
+                    'Please select valid property.');
         }
     }
 }
