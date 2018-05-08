@@ -1,4 +1,3 @@
-
 @extends('backend.layouts.app')
 
 @if( isset($service) )
@@ -18,7 +17,7 @@
 
 
 @section('content')
-<div class="box box-success" id="edit-add-blog">
+<div class="box box-success" id="edit-add-pages">
    <div class="box-header with-border"> 
       @if( isset($service) )
       <h3 class="box-title">Edit Service</h3>
@@ -90,12 +89,9 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
 
 <script>
-   $(function () {
-      CKEDITOR.replace('ckeditor');
-   });
+
 </script>
 @endsection
 

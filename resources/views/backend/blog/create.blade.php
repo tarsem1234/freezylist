@@ -1,8 +1,6 @@
-
 @extends('backend.layouts.app')
 
 @if( isset($blog) )
-
 
 @section ('title', ('Edit Blog'))
 @else
@@ -13,14 +11,12 @@
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
 
-
 @section('page-header')
 <h1>Blog Management</h1>    
 @endsection
 
-
 @section('content')
-<div class="box box-success" id="edit-add-blog">
+<div class="box box-success" id="edit-add-pages">
    <div class="box-header with-border"> 
       @if( isset($blog) )
       <h3 class="box-title">Edit Blog</h3>
@@ -88,7 +84,6 @@
       </div>
    </div>    
 </div>
-
 <div class="box box-info  create-edit-cancel-btn">
    @if( isset($blog) )
    {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
@@ -106,7 +101,7 @@
 
 <script>
    $(function () {
-   CKEDITOR.replace('ckeditor');  
+      CKEDITOR.replace('ckeditor');
    });
 </script>
 @endsection
