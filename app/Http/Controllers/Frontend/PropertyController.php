@@ -56,13 +56,13 @@ class PropertyController extends Controller
 
     public function propertyStore(PropertyRequest $request)
     {
-        dd($request->all());
+//        dd($request->all());
 
         $data = $request->all();
 
         if ($request->property_type == config('constant.property_type.1') || $request->property_type
             == config('constant.property_type.2')) {
-
+//Store property
             $isState          = State::where('state', $data['state'])->first();
             $isCity           = City::where('city', $data['city'])->first();
             $isCounty         = County::where('county', $data['county'])->first();
@@ -114,7 +114,7 @@ class PropertyController extends Controller
             $property->display_phone    = config('constant.inverse_display_phone.'.$data['display_phone']);
             $property->agree            = config('constant.inverse_agree.'.$data['agree']);
             if ($property->save()) {
-
+//end property
 // store property images
                 if ($request->images) {
                     foreach ($request->images as $img) {
@@ -155,17 +155,17 @@ class PropertyController extends Controller
                         $additionalInfo                            = new additionalInformationProperty();
                         $additionalInfo->additional_information_id = $information;
                         $additionalInfo->property_id               = $property->id;
-                        $additionalInfo->save();
+                        if($additionalInfo->save()){}
                     }
-                }
                 return redirect()->route('frontend.rentCreate')->with('flash_success',
-                        'State not found.');
+                        'Property saved successfully.');
+                }
             } else {
 
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'property not saved.');
             }
-        } elseif ($request->property_type == config('constant.property_type.3')) {
+        } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
 //            $isState  = State::where('state', $data['state'])->first();
 //            $isCity   = City::where('city', $data['city'])->first();
 //            $isCounty = County::where('county', $data['country'])->first();
@@ -192,7 +192,7 @@ class PropertyController extends Controller
             $vacationProperty->state                   = $data['state'];
             $vacationProperty->city                    = $data['city'];
             $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
-            $vacationProperty->property_name           = $data['resort_name'];
+            $vacationProperty->property_name           = $data['property_name'];
             $vacationProperty->region                  = $data['region'];
             $vacationProperty->subregion               = $data['subregion'];
             $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
@@ -214,7 +214,7 @@ class PropertyController extends Controller
             $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
 
             if ($vacationProperty->save()) {
-                if ($request->images) {
+                if ($request->images) {                         //store vacation images
                     foreach ($request->images as $img) {
                         $imageName = image_store($img);
 

@@ -8,6 +8,7 @@ use App\Models\Page;
 
 class PageController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      *
@@ -15,9 +16,9 @@ class PageController extends Controller
      */
     public function index()
     {
-        $pages = new Page();
-        
-        return view('backend.pages.index',['pages',$pages]);
+        $pages = Page::get();
+
+        return view('backend.pages.index', ['pages' => $pages]);
     }
 
     /**
@@ -60,8 +61,12 @@ class PageController extends Controller
      */
     public function edit($id)
     {
+        if ($id) {
+            $page = Page::find($id);
 
-        return view('backend.managePages.create');
+            return view('backend.pages.create', ['page' => $page]);
+        }
+        return redirect()->back();
     }
 
     /**
@@ -74,16 +79,17 @@ class PageController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'name' => 'required',
+            'title' => 'required',
         ]);
 //        dd($request->all());
-        $input['name'] = $request->name;
-        $input['description'] = $request->description;
-        if (Industry::where('id', $id)->update($input)) {
+        $input['title']   = $request->title;
+        $input['content'] = $request->content;
+        if (Page::where('id', $id)->update($input)) {
 
-            return redirect()->route('admin.pages.index')->with('flash_success','Industry updated successfully.');
+            return redirect()->route('admin.pages.index')->with('flash_success',
+                    'Page updated successfully.');
         }
-        return redirect()->back()->with('flash_success','Industry Updation Failed.');
+        return redirect()->back()->with('flash_success', 'Page Updation Failed.');
     }
 
     /**

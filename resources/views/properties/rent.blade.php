@@ -392,14 +392,14 @@
                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                         <div class="formField form-group" id="afererror">
                             <label class="checkbox-inline">
-                                <input type="checkbox" value="yes" id="display_phone" name="display_phone">
+                                <input type="checkbox" value="Yes" id="display_phone" name="display_phone">
                                 Please display the phone number in "My Account" on my listing. </label>
                         </div>
                     </div>
                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                         <div class="formField form-group" id="afererroragree">
                             <label class="checkbox-inline">
-                                <input type="checkbox" value="yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
+                                <input type="checkbox" value="Yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
                                 I agree to the following: (i) I am (or I have authority to act on behalf of) the owner of this home; (ii) I will provide correct information, to the best of my knowledge; (iii) I will not post illegal discriminatory preferences on my listing; and (iv) I will comply with the FreezylistTerms of Use. </label>
                         </div>
                     </div>
