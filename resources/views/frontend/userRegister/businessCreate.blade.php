@@ -10,9 +10,9 @@
             <div class="panel-heading">Business User</div>
             <div class="panel-body">
 
-                {{ Form::open(['route' => 'frontend.testUserCreate', 'class' => 'form-horizontal']) }}
+                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
 
-                {{ Form::hidden('user_type', config('constant.user_type.1')) }}
+                {{ Form::hidden('user_type', config('constant.user_type.2')) }}
 
                 <div class="form-group">
                     {{ Form::label('company_name', 'company name', ['class' => 'col-md-4 control-label']) }}

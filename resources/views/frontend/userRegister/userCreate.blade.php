@@ -10,9 +10,9 @@
             <div class="panel-heading">User</div>
             <div class="panel-body">
 
-                {{ Form::open(['route' => 'frontend.testUserCreate', 'class' => 'form-horizontal']) }}
+                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
 
-                {{ Form::hidden('user_type', config('constant.user_type.0')) }}
+                {{ Form::hidden('user_type', config('constant.user_type.3')) }}
 
                 <div class="form-group">
                     {{ Form::label('name', trans('validation.attributes.frontend.name'), ['class' => 'col-md-4 control-label']) }}

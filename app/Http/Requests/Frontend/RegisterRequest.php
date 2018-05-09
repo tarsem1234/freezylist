@@ -4,7 +4,7 @@ namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
 
-class TestBusinessRequest extends Request
+class RegisterRequest extends Request
 {
 
     /**
@@ -28,24 +28,26 @@ class TestBusinessRequest extends Request
             'email' => 'required|unique:users',
             'password' => 'required|min:6|confirmed',
             'state' => 'required',
-            'country' => 'required',
+            'county' => 'required',
             'city' => 'required',
             'zip_code' => 'required',
             'phone_no' => 'required',
         ];
         if ($this->user_type == 'user') {
-            $rules = [
+            $rules += [
+                'name' => 'required',
                 'address' => 'required',
                 'interest' => 'required',
                 'share_profile' => 'required',
                 'loan_status' => 'required',
-                'full_name' => 'required',
-                'secure_code' => 'required',
+//                'full_name[]' => 'required',
+//                'secure_code' => 'required',
             ];
         }
         if ($this->user_type == 'business') {
-            $rules = [
+            $rules += [
                 'company_name' => 'required',
+                'company_address' => 'required',
                 'company_website' => 'required',
                 'industry' => 'required',
                 'services' => 'required',

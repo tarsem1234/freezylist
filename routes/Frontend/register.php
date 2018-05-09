@@ -5,10 +5,10 @@
  * and open the template in the editor.
  */
 
-Route::get('test/user/create', 'TestController@testUserCreate');
-Route::get('test/business/create', 'TestController@testBusinessCreate')->name('businessCreate');
-Route::post('business/services', 'TestController@testBusinessServices')->name('businessServices');
-Route::post('test/user/store', 'TestController@testUserstore')->name('testUserCreate');
+Route::get('user/create', 'RegisterController@userCreate')->name('userCreate');
+Route::post('user/store', 'RegisterController@userstore')->name('userStore');
+Route::get('business/create', 'RegisterController@businessCreate')->name('businessCreate');
+Route::post('business/services', 'RegisterController@businessServices')->name('businessServices');
 
 
 Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');

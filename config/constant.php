@@ -34,12 +34,12 @@ return[
         'Pre-qualified' => 2,
     ],
     'user_type' => [
-        0 => 'user',
-        1 => 'business',
+        2 => 'business',
+        3 => 'user',
     ],
     'inverse_user_type' => [
-        'user' => 0,
-        'business' => 1,
+        'business' => 2,
+        'user' => 3,
     ],
     'industry' => [
         0 => 'Title & Settlement (Closing)',
