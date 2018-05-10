@@ -57,6 +57,12 @@
                <span>Page</span>
             </a>
          </li>
+           <li class="{{ active_class(Active::checkUriPattern('admin/document-listing')) }} ">
+            <a href="{{ route('admin.document-listing.index') }}">
+               <i class="fa fa-file-text" aria-hidden="true"></i>
+               <span>Document Listing</span>
+            </a>
+         </li>
          <!--            <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
                         <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
                            <a href="index">
