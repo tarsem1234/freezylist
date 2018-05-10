@@ -8,6 +8,9 @@ use App\Models\UserProfile;
 use App\Models\BusinessProfile;
 use App\Models\UserInterest;
 use App\Models\State;
+use App\Models\County;
+use App\Models\ZipCode;
+use App\Models\City;
 use App\Models\Industry;
 use App\Models\Service;
 use App\Models\SubscribeServices;
@@ -50,30 +53,17 @@ class RegisterController extends Controller
 
     public function userstore(RegisterRequest $request)
     {
-
-//        dd($request->all());
-//        $a = Industry::with('services')->get();
-//        dd($request->all());
-//        $validState = State::where('state', '=', $request->state)->first();
-//        if ($validState === null) {
-//            
-//        }
-
-        if ($request->user_type == config('constant.user_type.2') || $request->user_type
+        $data = $request->all();
+        if ($data['user_type'] == config('constant.user_type.2') || $data['user_type']
             == config('constant.user_type.3')) {
 
-            $data = $request->all();
 
-            if (!empty($data['state'])) {
-                $checkState = State::where('state', $data['state'])->first();
-//                if(!($checkState)){
-//                    $state = new State();
-//                    $state->postal =  $data['postal'];
-//                    $state->state =  $data['state'];
-//                    $state->save();
-//                }
+            $checkState = State::where('state', $data['state'])->first();
+
+            if (!$checkState) {
+                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+                        'State not found.');
             }
-//            dd($checkState);
 
             $user                    = new User();
             $user->email             = $data['email'];
@@ -91,7 +81,7 @@ class RegisterController extends Controller
                 $user->notify(new UserNeedsConfirmation($user->confirmation_code));
 
                 $userProfile = new UserProfile;
-                if ($request->user_type == config('constant.user_type.3')) {
+                if ($data['user_type'] == config('constant.user_type.3')) {
                     $user->attachRole(config('constant.inverse_user_type.user'));
 
                     $fullName = implode(' ', $request->full_name);
@@ -114,11 +104,11 @@ class RegisterController extends Controller
                         $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
                         $userInterest->save();
                     }
-                    return redirect()->route('frontend.auth.index')->with('flash_success',
+                    return redirect()->route('frontend.index')->with('flash_success',
                             'User profile successfully saved. Please confirm your account via email. Thank You.');
                 }
 
-                if ($request->user_type == config('constant.user_type.2')) {
+                if ($data['user_type'] == config('constant.user_type.2')) {
 
                     $user->attachRole(config('constant.inverse_user_type.business'));
 
@@ -128,7 +118,7 @@ class RegisterController extends Controller
                     $businessProfile->company_address = $data['company_address'];
                     $businessProfile->company_website = $data['company_website'];
                     $businessProfile->industry_id     = $data['industry'];
-                    $businessProfile->area_of_service = $data['area_of_service'];
+                    $businessProfile->area_of_service = config('constant.inverse_area_of_service.'.$data['area_of_service']);
 
                     $businessProfile->save();
 
@@ -138,7 +128,7 @@ class RegisterController extends Controller
                         $subscribeServices->user_id    = $user->id;
                         $subscribeServices->save();
                     }
-                    return redirect()->route('frontend.auth.index')->with('flash_success',
+                    return redirect()->route('frontend.index')->with('flash_success',
                             'Business profile successfully saved. Please confirm your account via email. Thank You.');
                 }
             } else {

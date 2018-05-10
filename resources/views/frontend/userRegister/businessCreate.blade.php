@@ -43,31 +43,31 @@
                 <div class="form-group">
                     {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::number('zip_code', null, ['class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::number('zip_code', null, ['id'=>'street_number','class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('state', 'State', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('state', null, ['class' => 'form-control', 'placeholder' => 'State']) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('county', 'county', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('county', null, ['class' => 'form-control', 'placeholder' => 'County']) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('city', 'City', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('city', null, ['class' => 'form-control', 'placeholder' => 'City']) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('Company Address', 'Company Address', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::textarea('company_address', null, ['class' => 'form-control', 'placeholder' => 'Company Address']) }}
+                        {{ Form::textarea('company_address', null, ['id'=>'address','class' => 'form-control', 'placeholder' => 'Company Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -133,6 +133,7 @@
 </div><!-- row -->
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 @section('after-scripts')
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
@@ -152,6 +153,51 @@ $(document).ready(function () {
             },
             error: function (error) {
             }
+        });
+    });
+});
+
+google.maps.event.addDomListener(window, 'load', function () {
+    var places = new google.maps.places.Autocomplete(document.getElementById('street_number'));
+
+    google.maps.event.addListener(places, 'place_changed', function () {
+        $('#county').val('');
+        $('#street_number').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var mesg = "Address: " + address;
+        mesg += "\nLatitude: " + latitude;
+        mesg += "\nLongitude: " + longitude;
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+        $('#address').val(address);
+
+        var address_components = place.address_components;
+        console.log(place);
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
+
+                if (type == 'locality') {
+                    $('#city').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_1') {
+                    state = component.short_name;
+                    $('#state').val(component.long_name);
+                }
+                if (type == 'street_number') {
+                    city = component.long_name;
+                    $('#street_number').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                    state = component.short_name;
+                    $('#county').val(component.long_name);
+                }
+            });
         });
     });
 });

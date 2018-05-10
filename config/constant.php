@@ -62,10 +62,16 @@ return[
         17 => 'Mortgage and Lending',
     ],
     'area_of_service' => [
-        0 => '10 Miles',
-        1 => '25 Miles',
-        2 => '50 Miles',
-        3 => '100 Miles',
+        1 => '10 Miles',
+        2 => '25 Miles',
+        3 => '50 Miles',
+        4 => '100 Miles',
+    ],
+    'inverse_area_of_service' => [
+        '10 Miles'=>1,
+        '25 Miles'=>2,
+        '50 Miles'=>3,
+        '100 Miles'=>4,
     ],
     'property_type' => [
         1 => 'rent',

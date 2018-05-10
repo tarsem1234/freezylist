@@ -39,11 +39,16 @@ class IndustryController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validate($request, [
+            'industry' => 'required',
+        ]);
+
         $checkIfIndustry = Industry::where('industry', $request->industry)->first();
         if (count($checkIfIndustry) > 0) {
             return redirect()->route('admin.industries.create')->with('flash_warning',
                     'Industry already exists.');
         }
+
         $industry           = new Industry();
         $industry->industry = $request->industry;
         if ($industry->save()) {

@@ -11,3 +11,4 @@ Route::resource('forums', 'ForumController');
 Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
+Route::resource('document-listing', 'DocumentListingController');

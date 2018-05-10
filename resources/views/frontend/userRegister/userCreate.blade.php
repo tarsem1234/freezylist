@@ -43,7 +43,7 @@
                 <div class="form-group">
                     {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::number('zip_code', null, ['id' => 'zip', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::number('zip_code', null, ['id' => 'street_number', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -55,7 +55,7 @@
                 <div class="form-group">
                     {{ Form::label('county', 'county', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('county', null, ['class' => 'form-control', 'placeholder' => 'County']) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -67,7 +67,7 @@
                 <div class="form-group">
                     {{ Form::label('Address', 'Address', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::textarea('address', null, ['class' => 'form-control', 'placeholder' => 'Address']) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -127,41 +127,51 @@
 @endsection
 
 @section('after-scripts')
-@if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
-@endif
-
+<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 <script>
-//when the user clicks off of the zip field:
-//    $('#zip').blur(function (e) {
-//        var zip = $(this).val();
-//        var city = '';
-//        var state = '';
-//        e.preventDefault();
-//        //make a request to the google geocode api
-//        var response = $.getJSON('http://maps.googleapis.com/maps/api/geocode/json?address=' + zip);
-////
-//            console.log(response);
-//            //find the city and state
-//            console.log(response);
-//
-//            var address_components = response.results[0].address_components;
-//            $.each(address_components, function (index, component) {
-//                var types = component.types;
-//                $.each(types, function (index, type) {
-//                    if (type == 'locality') {
-//                        city = component.long_name;
-//                    }
-//                    if (type == 'administrative_area_level_1') {
-//                        state = component.short_name;
-//                    }
-//                });
-//            });
-//
-////            pre-fill the city and state
-//            $('#city').val(city);
-//            $('#state').val(state);
-//        });
-//    });
+google.maps.event.addDomListener(window, 'load', function () {
+    var places = new google.maps.places.Autocomplete(document.getElementById('street_number'));
+
+    google.maps.event.addListener(places, 'place_changed', function () {
+        $('#county').val('');
+        $('#street_number').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var mesg = "Address: " + address;
+        mesg += "\nLatitude: " + latitude;
+        mesg += "\nLongitude: " + longitude;
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+        $('#formatted_address').val(address);
+
+        var address_components = place.address_components;
+        console.log(address_components);
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
+
+                if (type == 'locality') {
+                    $('#city').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_1') {
+                    state = component.short_name;
+                    $('#state').val(component.long_name);
+                }
+                if (type == 'street_number') {
+                    city = component.long_name;
+                    $('#street_number').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                    state = component.short_name;
+                    $('#county').val(component.long_name);
+                }
+            });
+        });
+    });
+});
 </script>
 @endsection
