@@ -2,9 +2,9 @@
 
 @if( isset($document) )
 
-@section ('title', ('Edit Document List'))
+@section ('title', ('Edit Document'))
 @else
-@section ('title', ('Create Document List'))
+@section ('title', ('Create Document'))
 @endif
 
 @section('page-header')
@@ -15,9 +15,9 @@
 <div class="box box-success" id="edit-add-pages">
    <div class="box-header with-border"> 
       @if( isset($document) )
-      <h3 class="box-title">Edit Document List</h3>
+      <h3 class="box-title">Edit Document</h3>
       @else
-      <h3 class="box-title">Create Document List</h3>
+      <h3 class="box-title">Create Document</h3>
       @endif
       <div class="box-tools pull-right">
 
@@ -33,26 +33,33 @@
          @endif
          <div class="row form-group">
             <div class="col-sm-2">
-               {{ Form::label('document_list_state', 'Select State:') }}
+               {{ Form::label('document_state', 'State:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::text('document_list_state', isset($document)? $document['state']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+               <select name="document_state" id="document_state" class="form-control title-input">
+                  @if( isset($document) )
+                  <option value="{{ $document->state->id }}" disabled selected hidden>{{ $document->state->state }}</option>
+                  @foreach($states as $state)
+                  <option value="{{ $state->id }}">{{ $state->state }}</option>
+                  @endforeach 
+                  @else
+
+                  @if( isset($states) )
+                  <option value="" disabled selected hidden>Select State</option>
+                  @foreach($states as $state)
+                  <option value="{{ $state->id }}">{{ $state->state }}</option>
+                  @endforeach 
+                  @endif
+                  @endif
+               </select>                    
             </div>
-         </div>   
-
-        
-
+         </div>      
          <div class="row form-group">
             <div class="col-sm-2">
-               {{ Form::label('document_list_document', 'Select Document:') }}
+               {{ Form::label('document_list_document', 'Document:') }}
             </div>
-            <div class="col-sm-5">
-               @if( isset($document) )
-              
-               {{ Form::file(null, [ 'required' => 'required']) }}
-               @else
+            <div class="col-sm-5">            
                {{ Form::file(null, ['required' => 'required']) }}
-               @endif
             </div>
          </div>
       </div>
@@ -73,7 +80,7 @@
 @section('after-scripts')
 
 <script>
-  
+
 </script>
 @endsection
 

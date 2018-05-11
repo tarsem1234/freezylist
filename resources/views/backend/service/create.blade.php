@@ -6,11 +6,6 @@
 @section ('title', ('Create Service'))
 @endif
 
-@section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
-@endsection
-
-
 @section('page-header')
 <h1>Service Management</h1>    
 @endsection
@@ -49,12 +44,12 @@
                {{ Form::text('service', isset($service)? $service['service']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
             </div>
          </div>     
-         <div class="row form-group">
+         <div class="row form-group">                                   
             <div class="col-sm-2">
                {{ Form::label('select_industry', 'Industry:') }}
             </div>
             <div class="col-sm-5">
-               <select name="select_industry" id="select_industry" class="form-control title-input abc">
+               <select name="select_industry" id="select_industry" class="form-control title-input">
                   @if( isset($service) )
                   <option value="{{ $service->industry->id }}" disabled selected hidden>{{ $service->industry->industry }}</option>
                   @foreach($industries as $industry)

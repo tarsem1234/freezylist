@@ -16,7 +16,7 @@
       <h3 class="box-title">All Document List</h3>
 
       <div class="box-tools pull-right">
-         <a href="document-listing/create" class="btn btn-primary btn-xs">Add Document List</a>
+         <a href="document-listing/create" class="btn btn-primary btn-xs">Add Document</a>
       </div>  
    </div>
 
@@ -26,16 +26,16 @@
             <thead>
                <tr>
                   <th>#</th>
-                  <th>Name</th>
+                  <th>Document Name</th>
                   <th>State</th>
                   <th>Actions</th>
                </tr>
             </thead>
             @foreach($documents as $document)
-            <tbody>
+            <tbody>f
                <tr>
                   <td>{{ $document->id }}</td>
-                  <td>{{ $document->name }}</td>
+                  <td>{{ $document->document_name }}</td>
                   <td>{{ $document->state }}</td>
                   <td>
                      <button data-id='{{ $document->id }}' class="btn btn-xs btn-primary edit-icon-btn">
