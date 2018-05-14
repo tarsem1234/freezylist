@@ -32,11 +32,11 @@
                </tr>
             </thead>
             @foreach($documents as $document)
-            <tbody>f
+            <tbody>
                <tr>
                   <td>{{ $document->id }}</td>
-                  <td>{{ $document->document_name }}</td>
-                  <td>{{ $document->state }}</td>
+                  <td>{{ $document->document }}</td>
+                  <td>{{ $document->state->state }}</td>
                   <td>
                      <button data-id='{{ $document->id }}' class="btn btn-xs btn-primary edit-icon-btn">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>

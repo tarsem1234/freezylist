@@ -33,14 +33,14 @@
          @endif
          <div class="row form-group">
             <div class="col-sm-2">
-               {{ Form::label('document_state', 'State:') }}
+               {{ Form::label('state', 'State:') }}
             </div>
             <div class="col-sm-5">
-               <select name="document_state" id="document_state" class="form-control title-input">
+               <select name="state" id="state" class="form-control title-input">
                   @if( isset($document) )
                   <option value="{{ $document->state->id }}" disabled selected hidden>{{ $document->state->state }}</option>
                   @foreach($states as $state)
-                  <option value="{{ $state->id }}">{{ $state->state }}</option>
+                  <option value="{{ $state->state }}">{{ $state->state }}</option> 
                   @endforeach 
                   @else
 
@@ -56,10 +56,10 @@
          </div>      
          <div class="row form-group">
             <div class="col-sm-2">
-               {{ Form::label('document_list_document', 'Document:') }}
+               {{ Form::label('document', 'Document:') }}
             </div>
             <div class="col-sm-5">            
-               {{ Form::file(null, ['required' => 'required']) }}
+               {{ Form::file('document', ['required' => 'required']) }}
             </div>
          </div>
       </div>

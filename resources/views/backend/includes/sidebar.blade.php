@@ -63,6 +63,25 @@
                <span>Document List</span>
             </a>
          </li>
+         <li class="{{ active_class(Active::checkUriPattern('admin/sale')) }} ">
+            <a href="{{ route('admin.saleIndex') }}">
+               <i class="fa fa-home"></i>
+               <span>Sale List</span>
+            </a>
+         </li>
+         <li class="{{ active_class(Active::checkUriPattern('admin/rent')) }} ">
+            <a href="{{ route('admin.rentIndex') }}">
+               <i class="glyphicon glyphicon-home "></i>
+               <span>Rent List</span>
+            </a>
+         </li>
+         <li class="{{ active_class(Active::checkUriPattern('admin/vacation')) }} ">
+            <a href="{{ route('admin.vacationIndex') }}">
+               <i class="fa fa-spotify"></i>
+               <span>Vacation List</span>
+            </a>
+         </li>  
+
          <!--            <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
                         <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
                            <a href="index">
