@@ -54,7 +54,7 @@
          <li class="{{ active_class(Active::checkUriPattern('admin/pages')) }} ">
             <a href="{{ route('admin.pages.index') }}">
                <i class="fa fa-file-text" aria-hidden="true"></i>
-               <span>Page</span>
+               <span>CMS</span>
             </a>
          </li>
          <li class="{{ active_class(Active::checkUriPattern('admin/document-listing')) }} ">

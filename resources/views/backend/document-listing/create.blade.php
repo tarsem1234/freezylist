@@ -1,7 +1,7 @@
+
 @extends('backend.layouts.app')
 
 @if( isset($document) )
-
 @section ('title', ('Edit Document'))
 @else
 @section ('title', ('Create Document'))
@@ -39,11 +39,11 @@
                <select name="state" id="state" class="form-control title-input">
                   @if( isset($document) )
                   <option value="{{ $document->state->id }}" disabled selected hidden>{{ $document->state->state }}</option>
+
                   @foreach($states as $state)
-                  <option value="{{ $state->state }}">{{ $state->state }}</option> 
+                  <option value="{{ $state->id }}">{{ $state->state }}</option>
                   @endforeach 
                   @else
-
                   @if( isset($states) )
                   <option value="" disabled selected hidden>Select State</option>
                   @foreach($states as $state)
@@ -51,20 +51,29 @@
                   @endforeach 
                   @endif
                   @endif
-               </select>                    
+               </select>                     
             </div>
          </div>      
          <div class="row form-group">
             <div class="col-sm-2">
                {{ Form::label('document', 'Document:') }}
-            </div>
-            <div class="col-sm-5">            
-               {{ Form::file('document', ['required' => 'required']) }}
+            </div>        
+            <div class="col-sm-5">
+               @if( isset($document) )
+               <div class="form-control title-input">
+
+                  {{ $document->document }}
+               </div>
+               {{ Form::file('document', ['required' => 'required', ]) }}
+               @else
+               {{ Form::file('document', ['required' => 'required', ]) }}
+               @endif
+
             </div>
          </div>
       </div>
-   </div>    
-</div>
+   </div>
+</div>    
 <div class="box box-info  create-edit-cancel-btn">
    @if( isset($document) )
    {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}

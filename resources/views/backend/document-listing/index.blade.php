@@ -78,9 +78,9 @@
       });
       $('.edit-icon-btn').click(function () {
          var documentListId = $(this).attr("data-id");
-         window.location.href = "document-list/" + documentListId + "/edit";
+         window.location.href = "document-listing/" + documentListId + "/edit";
       });
-      $('.delete-icon-btn').click(function () {
+      $('.delete-icon-btn').click(function () { 
          var documentListId = $(this).attr("data-id");
          deleteDocumentList(documentListId);
       });
