@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -35,23 +35,41 @@ class PropertyController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function rentCreate()
+    public function rentIndex()
+    {
+        $a = config('constant.inverse_property_type.rent');
+
+        $property = Property::where('property_type',config('constant.inverse_property_type.rent'))
+            ->whereHas('architechture')->whereHas('image')->whereHas('additional_information')->with(['architechture','image','additional_information'])->get();
+        dd($property->toArray());
+//        $rents = Rent::get();
+        return view('backend.rent.index');
+    }
+    public function saleIndex()
+    {
+        return view('backend.sale.index');
+    }
+    public function vacationIndex()
+    {
+        return view('backend.vacation.index');
+    }
+    public function rentEdit()
     {
         $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
-        return view('properties.rent',
+        return view('backend.rent.edit',
             ['AdditionalInformation' => $AdditionalInformation]);
     }
 
-    public function saleCreate()
+    public function saleEdit()
     {
         $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
-        return view('properties.sale',
+        return view('backend.sale.edit',
             ['AdditionalInformation' => $AdditionalInformation]);
     }
 
-    public function vacationCreate()
+    public function vacationEdit()
     {
-        return view('properties.vacation');
+        return view('backend.vacation.edit');
     }
 
     public function propertyStore(PropertyRequest $request)
@@ -132,7 +150,7 @@ class PropertyController extends Controller
                 $propertyArchitecture->property_id         = $property->id;
                 $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
                 $propertyArchitecture->school_id           = $isSchool->id;
-                $propertyArchitecture->home_type           = $data['home_type'];
+                $propertyArchitecture->home_type           = config('constant.inverse_home_type.' . $data['home_type']);
                 $propertyArchitecture->beds                = $data['beds'];
                 $propertyArchitecture->baths               = $data['baths'];
                 $propertyArchitecture->plot_size           = $data['plotsize'];
@@ -192,7 +210,7 @@ class PropertyController extends Controller
             $vacationProperty->state                   = $data['state'];
             $vacationProperty->city                    = $data['city'];
             $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
-            $vacationProperty->property_name           = $data['property_name'];
+            $vacationProperty->property_name           = $data['resort_name'];
             $vacationProperty->region                  = $data['region'];
             $vacationProperty->subregion               = $data['subregion'];
             $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);

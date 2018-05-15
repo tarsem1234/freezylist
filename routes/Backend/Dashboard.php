@@ -12,3 +12,15 @@ Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
 Route::resource('document-listing', 'DocumentListingController');
+//property creation
+Route::get('rent', 'PropertyController@rentIndex')->name('rentIndex');
+Route::get('rent/edit', 'PropertyController@rentEdit')->name('rentEdit');
+Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
+
+Route::get('sale', 'PropertyController@saleIndex')->name('saleIndex');
+Route::get('sale/edit', 'PropertyController@saleEdit')->name('saleEdit');
+Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
+
+Route::get('vacation', 'PropertyController@vacationIndex')->name('vacationIndex');
+Route::get('vacation/edit', 'PropertyController@vacationEdit')->name('vacationEdit');
+Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');

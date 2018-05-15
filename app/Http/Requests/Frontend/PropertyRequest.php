@@ -44,7 +44,7 @@ class PropertyRequest extends Request
         }
         if ($this->property_type == config('constant.property_type.3')) {
             $rules = [
-                'property_name' => 'required',
+                'resort_name' => 'required',
                 'region' => 'required',
                 'subregion' => 'required',
                 'country' => 'required',
@@ -57,7 +57,6 @@ class PropertyRequest extends Request
                 'bathrooms' => 'required',
                 'bedrooms' => 'required',
                 'sleeps' => 'required',
-                'bedrooms' => 'required',
             ];
         }
         if (!empty($this->images)) {

@@ -151,14 +151,9 @@
                             <label>Home Type <span style="color: Red;"> * </span>  </label>
                             <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                 <option value="">Select</option>
-                                <option value="Single Family Home">Single Family Home</option>
-                                <option value="Condominium">Condominium</option>
-                                <option value="Modular">Modular</option>
-                                <option value="Townhouse">Townhouse</option>
-                                <option value="Multi-Family">Multi-Family</option>
-                                <option value="Coop Unit">Coop Unit</option>
-                                <option value="Vacant Land">Vacant Land</option>
-                                <option value="Other">Other</option>
+                                @foreach(config('constant.home_type') as $home)
+                                <option value="{{ $home }}">{{ $home }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>

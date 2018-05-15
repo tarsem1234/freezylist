@@ -3,8 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\Pivot;
+
 
 class Property extends Model
 {
+    use SoftDeletes;
     protected $table = "properties";
+
+    public function architechture()
+    {
+        return $this->hasOne('App\Models\PropertyArchitecture', 'property_id');
+    }
+
+    public function image()
+    {
+        return $this->hasOne('App\Models\PropertyImage', 'property_id');
+    }
+
+    public function additional_information()
+    {
+        return $this->belongsToMany('App\Models\AdditionalInformation')->withPivot('property_id','additional_information_id');
+    }
 }

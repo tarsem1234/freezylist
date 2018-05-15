@@ -1,6 +1,7 @@
 <?php
 return[
     'property_image_path' => '/uploads/',
+    'document_path' => '/documents/',
     'interests' => [
         0 => 'Buying',
         1 => 'Selling',
@@ -68,10 +69,10 @@ return[
         4 => '100 Miles',
     ],
     'inverse_area_of_service' => [
-        '10 Miles'=>1,
-        '25 Miles'=>2,
-        '50 Miles'=>3,
-        '100 Miles'=>4,
+        '10 Miles' => 1,
+        '25 Miles' => 2,
+        '50 Miles' => 3,
+        '100 Miles' => 4,
     ],
     'property_type' => [
         1 => 'rent',
@@ -190,6 +191,26 @@ return[
         'Thursday' => 5,
         'Friday' => 6,
         'Saturday' => 7,
+    ],
+    'home_type' => [
+        1 => 'Single Family Home',
+        2 => 'Condominium',
+        3 => 'Modular',
+        4 => 'Townhouse',
+        5 => 'Multi-Family',
+        6 => 'Coop Unit',
+        7 => 'Vacant Land',
+        7 => 'Other',
+    ],
+    'inverse_home_type' => [
+        'Single Family Home' => 1,
+        'Condominium' => 2,
+        'Modular' => 3,
+        'Townhouse' => 4,
+        'Multi-Family' => 5,
+        'Coop Unit' => 6,
+        'Vacant Land' => 7,
+        'Other' => 7,
     ],
 ];
 

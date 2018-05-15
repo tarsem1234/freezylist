@@ -43,7 +43,7 @@
                 <div class="form-group">
                     {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::number('zip_code', null, ['id'=>'street_number','class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::number('zip_code', null, ['id'=>'postal_code','class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -142,7 +142,7 @@ $(document).ready(function () {
         e.preventDefault();
         var $this = $(this);
         $.ajax({
-            type: "POST",
+            type: "get",
             url:  "{{ route('frontend.businessServices') }}",
             data: {
                 industry_id: parseInt($this.val()),
@@ -158,11 +158,11 @@ $(document).ready(function () {
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('street_number'));
+    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
 
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
-        $('#street_number').val('');
+        $('#postal_code').val('');
         $('#state').val('');
         $('#city').val('');
         var place = places.getPlace();
@@ -189,9 +189,9 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state = component.short_name;
                     $('#state').val(component.long_name);
                 }
-                if (type == 'street_number') {
+                if (type == 'postal_code') {
                     city = component.long_name;
-                    $('#street_number').val(component.long_name);
+                    $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
                     state = component.short_name;

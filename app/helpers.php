@@ -129,4 +129,17 @@ if (!function_exists('homeRoute')) {
         $picture->move($destinationPath, $name);
         return $name;
     }
+    function document_store($doc)
+    {
+        $document         = $doc;
+        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
+                trim($document->getClientOriginalName()));
+        $destinationPath = public_path(config('constant.document_path'));
+
+        if (!file_exists($destinationPath)) {
+            mkdir($destinationPath, 0777, true);
+        }
+        $document->move($destinationPath, $name);
+        return $name;
+    }
 }

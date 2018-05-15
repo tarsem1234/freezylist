@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\State;
+use App\Models\DocumentListing;
 
 class DocumentListingController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      *
@@ -15,7 +17,10 @@ class DocumentListingController extends Controller
      */
     public function index()
     {
-        return view('backend.document-listing.index');
+        $documents = DocumentListing::with('state')->get();
+
+        return view('backend.document-listing.index',
+            ['documents' => $documents]);
     }
 
     /**
@@ -27,7 +32,7 @@ class DocumentListingController extends Controller
     {
         $states = State::get();
 
-        return view('backend.document-listing.create',['states'=>$states]);
+        return view('backend.document-listing.create', ['states' => $states]);
     }
 
     /**
@@ -38,19 +43,31 @@ class DocumentListingController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
-        $this->validate($request, [
+        $this->validate($request,
+            [
             'state' => 'required',
+            'document' => 'required|mimes:pdf',
         ]);
+        $checkState = State::where('id', $request->state)->first();
 
-        $state           = new DocumentListiong();
-        $state->state = $request->state;
-        if ($state->save()) {
-            return redirect()->route('admin.industries.index')->with('flash_success',
-                    'Industry saved successfully.');
+        if ($checkState) {
+//        dd($request->all());
+//        dd($request->document->getClientOriginalName());
+            $state           = new DocumentListing();
+            $document        = document_store($request->document);
+            $state->state_id = $request->state;
+            $state->document = $document;
+            if ($state->save()) {
+                return redirect()->route('admin.document-listing.index')->with('flash_success',
+                        'Document saved successfully.');
+            }
+
+            return redirect()->route('backend.industries.create')->with('flash_danger',
+                    'Document not saved.');
         }
-        return redirect()->route('backend.industries.create')->with('flash_danger',
-                'Industry not saved.');
+
+        return redirect()->back()->with('flash_warning',
+                'Please enter valid state.');
     }
 
     /**
@@ -72,7 +89,13 @@ class DocumentListingController extends Controller
      */
     public function edit($id)
     {
-        //
+        if ($id) {
+            $states = State::get();
+            $document = DocumentListing::where('id', $id)->with('state')->first();
+
+            return view('backend.document-listing.create',
+                ['document' => $document,'states'=>$states]);
+        }
     }
 
     /**
@@ -84,7 +107,28 @@ class DocumentListingController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request,
+            [
+            'state' => 'required',
+            'document' => 'required|mimes:pdf',
+        ]);
+        $checkState = State::where('id', $request->state)->first();
+
+        if ($checkState) {
+            $document          = document_store($request->document);
+//        dd($request->all());
+            $input['state_id']    = $request->state;
+            $input['document'] = $document;
+            if (DocumentListing::where('id', $id)->update($input)) {
+
+                return redirect()->route('admin.document-listing.index')->with('flash_success',
+                        'Document listing updated successfully.');
+            }
+            return redirect()->back()->with('flash_warning',
+                    'Document listing updation failed.');
+        }
+        return redirect()->back()->with('flash_warning',
+                'Please enter valid state.');
     }
 
     /**
@@ -95,6 +139,11 @@ class DocumentListingController extends Controller
      */
     public function destroy($id)
     {
-        //
+        if (DocumentListing::where('id', $id)->delete()) {
+            return redirect()->route('admin.industries.index')->with('flash_success',
+                    'Document listing deleted successfully.');
+        }
+        return redirect()->back()->with('flash_danger',
+                'Document listing Deletion Failed.');
     }
 }
