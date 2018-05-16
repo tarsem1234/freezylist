@@ -37,13 +37,11 @@ class PropertyController extends Controller
      */
     public function rentIndex()
     {
-        $a = config('constant.inverse_property_type.rent');
-
-        $property = Property::where('property_type',config('constant.inverse_property_type.rent'))
+        $rents = Property::where('property_type',config('constant.inverse_property_type.rent'))
             ->whereHas('architechture')->whereHas('image')->whereHas('additional_information')->with(['architechture','image','additional_information'])->get();
-        dd($property->toArray());
+//        dd($property->toArray());
 //        $rents = Rent::get();
-        return view('backend.rent.index');
+        return view('backend.rent.index',['rents'=>$rents]);
     }
     public function saleIndex()
     {

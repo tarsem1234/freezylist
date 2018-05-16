@@ -50,9 +50,15 @@ class BlogController extends Controller {
             $blog->content = $input['blog_content'];
             $blog->image = $document;
             if ($blog->save()) {
-               return redirect()->route('admin.blogs.index')->withFlashSucess(trans('alerts.blog.created'));
+
+                return redirect()->route('admin.blogs.index')->with('flash_success',
+                    'Blog saved successfully.');
+//               return redirect()->route('admin.blogs.index')->withFlashSucess(trans('alerts.blog.created'));
             }
-            return redirect()->route('admin.blogs.index')->withFlashDanger(trans('alerts.blog.createFailed'));
+
+            return redirect()->route('backend.blogs.create')->with('flash_danger',
+                'Blog not saved.');
+//            return redirect()->route('admin.blogs.index')->withFlashDanger(trans('alerts.blog.createFailed'));
          }
       }
    }
@@ -81,16 +87,24 @@ class BlogController extends Controller {
       }
       if (Blog::where('id', $blog->id)->update($input)) {
 
-         return redirect()->route('admin.blogs.index')->withFlashSucess(trans('alerts.blog.updated'));
+          return redirect()->route('admin.blogs.index')->with('flash_success','Blog updated successfully.');
+//         return redirect()->route('admin.blogs.index')->withFlashSucess(trans('alerts.blog.updated'));
       }
-      return back()->withFlashDanger(trans('alerts.blog.updateFailed'));
+      return redirect()->back()->with('flash_success','Blog Updation Failed.');
+//      return back()->withFlashDanger(trans('alerts.blog.updateFailed'));
    }
 
    public function destroy($id) {
       if (Blog::where('id', $id)->delete()) {
-         return 'blog deleted successfully';
+          return response(['success'=>true,
+                'message'=>'Blog deleted successfully.'
+              ],200);
+//          return redirect()->back()->with('flash_success',
+//                    'Blog deleted successfully.');
+//         return 'blog deleted successfully';
       }
-      return 'Error while deleting blog';
+          return response(['success'=>false],500);
+//      return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
 //      return back()->withFlashDanger(trans('alerts.blog.deleteFailed'));
    }
 
