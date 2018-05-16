@@ -46,10 +46,10 @@
          </div>     
          <div class="row form-group">                                   
             <div class="col-sm-2">
-               {{ Form::label('select_industry', 'Industry:') }}
+               {{ Form::label('industry_id', 'Industry:') }}
             </div>
             <div class="col-sm-5">
-               <select name="select_industry" id="select_industry" class="form-control title-input">
+               <select name="industry_id" id="select_industry" class="form-control title-input">
                   @if( isset($service) )
                   <option value="{{ $service->industry->id }}" disabled selected hidden>{{ $service->industry->industry }}</option>
                   @foreach($industries as $industry)

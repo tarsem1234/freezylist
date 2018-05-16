@@ -1,7 +1,5 @@
 @extends ('backend.layouts.app')
-
 @section ('title', ('Rent List'))
-
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
@@ -30,36 +28,33 @@
                   <th>Address</th>
                   <th>City</th>
                   <th>Rent Price</th>
-                  <th>Actions</th>
-
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-
+            @foreach($rents as $index=>$rent)
             <tbody>
                <tr>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
+                  <td>{{ $index+1 }}</td>
+                  <td>NA</td>
+                  <td>{{ $rent->architechture->describe_your_home }}</td>
+                  <td>{{ $rent->street_address }}</td>
+                  <td>{{ $rent->city_id }}</td>
+                  <td>{{ $rent->price }}</td>
                   <td>
                      <button class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
-                     <button data-id='' class="btn btn-danger btn-xs delete-icon-btn">
+                     <button data-id='{{ $rent->id }}' class="btn btn-danger btn-xs delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
                </tr>
             </tbody>
-
+            @endforeach 
          </table>
       </div>
    </div>
 </div>
-
-
 @endsection
 
 @section('after-scripts')
@@ -76,6 +71,9 @@
             searchPlaceholder: "Search"
          },
       });
+
+      $(".actions").removeClass("sorting");
+
       $('.delete-icon-btn').click(function () {
          var rentListId = $(this).attr("data-id");
          deleteRentList(rentListId);

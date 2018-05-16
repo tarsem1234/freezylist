@@ -25,18 +25,14 @@
                <tr>
                   <th>#</th>
                   <th>Name</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($pages as $page)
+            @foreach($pages as $index=>$page)
             <tbody>
-
                <tr>
-                  <td>{{ $page->id }}</td>
-
-
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $page->title }}</td>
-
                   <td>
                      <button data-id='{{ $page->id }}' class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
@@ -75,6 +71,12 @@
 //   });        
 
       });
+
+      setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+
       $('.edit-icon-btn').click(function () {
          var pageId = $(this).attr("data-id");
          window.location.href = "pages/" + pageId + "/edit";

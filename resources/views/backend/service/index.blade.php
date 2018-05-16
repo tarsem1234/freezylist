@@ -19,7 +19,6 @@
          <a href="services/create" class="btn btn-primary btn-xs">Add Service</a>
       </div>  
    </div>
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="service-table" class="table table-condensed table-hover">
@@ -27,18 +26,14 @@
                <tr>
                   <th>#</th>
                   <th>Service</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($services as $service)
+            @foreach($services as $index=>$service)
             <tbody>
-
                <tr>
-                  <td>{{ $service->id }}</td>
-
-
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $service->service }}</td>
-
                   <td>
                      <button data-id='{{ $service->id }}' class="btn btn-xs btn-primary edit-icon-btn">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
@@ -77,6 +72,11 @@
 //   });        
 
       });
+      setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+
       $('.edit-icon-btn').click(function () {
          var serviceId = $(this).attr("data-id");
          window.location.href = "services/" + serviceId + "/edit";

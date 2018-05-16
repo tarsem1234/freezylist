@@ -31,16 +31,13 @@
 <!--                  <th>From</th>-->
                   <th>Views</th>
 <!--                  <th>Replies</th>-->
-                  <th>Actions</th>
-
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($forums as $forum)
+            @foreach($forums as $index=>$forum)
             <tbody>
-
                <tr>
-                  <td>{{ $forum->id }}</td>
-
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $forum->topic }}</td>
                   <td>{{ $forum->detail }}</td>
                   <td>{{ $forum->views }}</td>
@@ -60,7 +57,6 @@
    </div>
 </div>
 
-
 @endsection
 
 @section('after-scripts')
@@ -77,6 +73,12 @@
             searchPlaceholder: "Search"
          },
       });
+
+      setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+
       $('.delete-icon-btn').click(function () {
          var forumId = $(this).attr("data-id");
          deleteForum(forumId);

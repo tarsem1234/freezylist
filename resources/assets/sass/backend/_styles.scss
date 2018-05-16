@@ -17,6 +17,19 @@
 }
 /*end*/
 
+/*common-all-index-pages*/
+@media screen and (max-width: 767px){
+   .table-responsive {
+      border: 0; 
+      .dataTables_filter {
+         .btn-search {
+            height: 31px;
+         }
+      }
+   }
+}
+  
+/*end*/
 
 /*all-create-pages*/
 #edit-add-pages {    
@@ -108,6 +121,7 @@
    .btn-search {  
       font-size:15px;  
       height: 30px;
+      padding: 0px 10px;
    }
 }  
 /*end*/

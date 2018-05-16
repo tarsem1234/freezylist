@@ -19,7 +19,6 @@
          <a href="industries/create" class="btn btn-primary btn-xs">Add Industry</a>
       </div>  
    </div>
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="industry-table" class="table table-condensed table-hover">
@@ -27,18 +26,14 @@
                <tr>
                   <th>#</th>
                   <th>Industry</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($industries as $industry)
+            @foreach($industries as $index=>$industry)
             <tbody>
-
                <tr>
-                  <td>{{ $industry->id }}</td>
-
-
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $industry->industry }}</td>
-
                   <td>
                      <button data-id='{{ $industry->id }}' class="btn btn-xs btn-primary edit-icon-btn">
                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
@@ -78,6 +73,12 @@
 //   });        
 
       });
+
+      setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+
       $('.edit-icon-btn').click(function () {
          var industryId = $(this).attr("data-id");
          window.location.href = "industries/" + industryId + "/edit";

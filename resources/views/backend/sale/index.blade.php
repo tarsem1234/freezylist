@@ -29,13 +29,12 @@
                   <th>Address</th>
                   <th>City</th>
                   <th>Sale Price</th>
-                  <th>Actions</th>
-
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
             <tbody>
                <tr>
-                  <td>hloos</td>
+                  <td>1</td>
                   <td>hloos</td>
                   <td>hloos</td>
                   <td>hloos</td>
@@ -74,6 +73,9 @@
             searchPlaceholder: "Search"
          },
       });
+      
+       $(".actions").removeClass("sorting");
+       
       $('.delete-icon-btn').click(function () {
          var saleListId = $(this).attr("data-id");
          deleteSaleList(saleListId);

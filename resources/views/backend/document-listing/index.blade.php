@@ -19,7 +19,6 @@
          <a href="document-listing/create" class="btn btn-primary btn-xs">Add Document</a>
       </div>  
    </div>
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="document-list-table" class="table table-condensed table-hover">
@@ -28,13 +27,13 @@
                   <th>#</th>
                   <th>Document Name</th>
                   <th>State</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($documents as $document)
+            @foreach($documents as $index=>$document)
             <tbody>
                <tr>
-                  <td>{{ $document->id }}</td>
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $document->document }}</td>
                   <td>{{ $document->state->state }}</td>
                   <td>
@@ -76,6 +75,12 @@
 //   });        
 
       });
+      
+        setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+      
       $('.edit-icon-btn').click(function () {
          var documentListId = $(this).attr("data-id");
          window.location.href = "document-listing/" + documentListId + "/edit";

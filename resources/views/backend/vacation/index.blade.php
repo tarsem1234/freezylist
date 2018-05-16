@@ -18,7 +18,6 @@
 
       </div> 
    </div>
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="vacational-list-table" class="table table-condensed table-hover">
@@ -30,8 +29,7 @@
                   <th>Variable</th>
                   <th>Price</th>
                   <th>Available Weeks</th>
-                  <th>Actions</th>
-
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
 
@@ -76,6 +74,9 @@
             searchPlaceholder: "Search"
          },
       });
+
+      $(".actions").removeClass("sorting");
+
       $('.delete-icon-btn').click(function () {
          var vacationalListId = $(this).attr("data-id");
          deleteVacationalList(vacationalListId);

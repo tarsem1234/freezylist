@@ -21,7 +21,7 @@
    </div>
 
    <div class="box-body">
-      <div class="table-responsive">
+      <div class="table-responsive">  
          <table id="blog-table" class="table table-condensed table-hover">
             <thead>
                <tr>
@@ -29,15 +29,14 @@
                   <th>Image</th>
                   <th>Title</th>
                   <th>Description</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($blogs as $blog)
+
+            @foreach($blogs as $index=>$blog)
             <tbody>
-
-               <tr>
-                  <td>{{ $blog->id }}</td>
-
+               <tr>           
+                  <td>{{ $index+1 }}</td>
                   <td><img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive"></td>
                   <td>{{ $blog->title }}</td>
                   <td>{{ $blog->description }}</td>
@@ -52,6 +51,7 @@
                </tr>
             </tbody>
             @endforeach 
+
          </table>
       </div>
    </div>  
@@ -61,7 +61,6 @@
 
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.9.2/adapters/jquery.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
@@ -80,6 +79,11 @@
 //   });        
 
       });
+      setTimeout(function () {
+         $('.alert-success').fadeOut('fast');
+      }, 3000);
+      $(".actions").removeClass("sorting");
+
       $('.edit-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
          window.location.href = "blogs/" + blogId + "/edit";
