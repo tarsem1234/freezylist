@@ -115,9 +115,13 @@ class IndustryController extends Controller
     public function destroy($id)
     {
         if (Industry::where('id', $id)->delete()) {
-            return redirect()->route('admin.industries.index')->with('flash_success',
-                    'Industry deleted successfully.');
+
+            return response()->json(['success'=>true, 'message'=>'Industry deleted successfully'],200);
+//            return redirect()->route('admin.industries.index')->with('flash_success',
+//                    'Industry deleted successfully.');
         }
-        return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
+
+        return response()->json(['success'=>true, 'message'=>'Industry Deletion Failed'],500);
+//        return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
     }
 }

@@ -44,8 +44,10 @@ class ForumController extends Controller
     public function destroy(Forum $forum)
     {
         if(Forum::where('id', $forum->id)->delete()) {
-            return back()->withFlashSucess(trans('alerts.forum.deleted'));
+            return response()->json(['success'=>true, 'message'=>'Forum deleted successfully'],200);
+//            return back()->withFlashSucess(trans('alerts.forum.deleted'));
         }
-        return back()->withFlashDanger(trans('alerts.forum.deleteFailed'));
+            return response()->json(['success'=>true, 'message'=>'Forum deletion failed'],500);
+//        return back()->withFlashDanger(trans('alerts.forum.deleteFailed'));
     }
 }

@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SubscribeServices extends Model
 {
-     protected $table = "subscribe_services";
+
+    use SoftDeletes;
+    protected $table = "subscribe_services";
 
 }

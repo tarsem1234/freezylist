@@ -37,20 +37,36 @@ class PropertyController extends Controller
      */
     public function rentIndex()
     {
-        $rents = Property::where('property_type',config('constant.inverse_property_type.rent'))
-            ->whereHas('architechture')->whereHas('image')->whereHas('additional_information')->with(['architechture','image','additional_information'])->get();
-//        dd($property->toArray());
-//        $rents = Rent::get();
-        return view('backend.rent.index',['rents'=>$rents]);
+        $rents = Property::where('property_type',
+                    config('constant.inverse_property_type.rent'))
+                ->whereHas('architechture')
+                ->whereHas('image')
+                ->whereHas('additional_information')
+                ->with(['architechture', 'image', 'additional_information'])->get();
+        
+        return view('backend.rent.index', ['rents' => $rents]);
     }
+
     public function saleIndex()
     {
-        return view('backend.sale.index');
+        $sales = Property::where('property_type',
+                    config('constant.inverse_property_type.sale'))
+                ->whereHas('architechture')
+                ->whereHas('image')
+                ->whereHas('additional_information')
+                ->with(['architechture', 'image', 'additional_information'])->get();
+
+        return view('backend.sale.index', ['sales'=>$sales]);
     }
+
     public function vacationIndex()
     {
-        return view('backend.vacation.index');
+        $vacations = VacationProperty::whereHas('image')
+                ->with('image')->get();
+        
+        return view('backend.vacation.index', ['vacations'=>$vacations]);
     }
+
     public function rentEdit()
     {
         $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
@@ -148,7 +164,7 @@ class PropertyController extends Controller
                 $propertyArchitecture->property_id         = $property->id;
                 $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
                 $propertyArchitecture->school_id           = $isSchool->id;
-                $propertyArchitecture->home_type           = config('constant.inverse_home_type.' . $data['home_type']);
+                $propertyArchitecture->home_type           = config('constant.inverse_home_type.'.$data['home_type']);
                 $propertyArchitecture->beds                = $data['beds'];
                 $propertyArchitecture->baths               = $data['baths'];
                 $propertyArchitecture->plot_size           = $data['plotsize'];
@@ -171,10 +187,12 @@ class PropertyController extends Controller
                         $additionalInfo                            = new additionalInformationProperty();
                         $additionalInfo->additional_information_id = $information;
                         $additionalInfo->property_id               = $property->id;
-                        if($additionalInfo->save()){}
+                        if ($additionalInfo->save()) {
+
+                        }
                     }
-                return redirect()->route('frontend.rentCreate')->with('flash_success',
-                        'Property saved successfully.');
+                    return redirect()->route('frontend.rentCreate')->with('flash_success',
+                            'Property saved successfully.');
                 }
             } else {
 
@@ -201,7 +219,6 @@ class PropertyController extends Controller
 //            dd($request->all());
 //            dd('else');
 //            dd(explode(',', $available_weeks));
-
             $vacationProperty = new VacationProperty();
 
             $vacationProperty->country                 = $data['country'];

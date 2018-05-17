@@ -96,14 +96,14 @@ class BlogController extends Controller {
 
    public function destroy($id) {
       if (Blog::where('id', $id)->delete()) {
-          return response(['success'=>true,
+          return response()->json(['success'=>true,
                 'message'=>'Blog deleted successfully.'
               ],200);
 //          return redirect()->back()->with('flash_success',
 //                    'Blog deleted successfully.');
 //         return 'blog deleted successfully';
       }
-          return response(['success'=>false],500);
+          return response()->json(['success'=>false],500);
 //      return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
 //      return back()->withFlashDanger(trans('alerts.blog.deleteFailed'));
    }

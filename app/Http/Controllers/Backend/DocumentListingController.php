@@ -140,10 +140,11 @@ class DocumentListingController extends Controller
     public function destroy($id)
     {
         if (DocumentListing::where('id', $id)->delete()) {
-            return redirect()->route('admin.industries.index')->with('flash_success',
-                    'Document listing deleted successfully.');
+
+            return response()->json(['success'=>true, 'message'=>'Document listing deleted successfully'],200);
         }
-        return redirect()->back()->with('flash_danger',
-                'Document listing Deletion Failed.');
+
+        return response()->json(['success'=>true, 'message'=>'Document listing deletion failed'],500);
+//        return response(['success'=>false],500)->with('flash_danger', 'Document listing Deletion Failed.');
     }
 }

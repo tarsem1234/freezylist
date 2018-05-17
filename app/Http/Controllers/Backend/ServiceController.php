@@ -131,9 +131,8 @@ class ServiceController extends Controller
     public function destroy($id)
     {
         if (Service::where('id', $id)->delete()) {
-            return response(['success'=>true],200)->with('flash_success',
-                    'Service deleted successfully.');
+            return response()->json(['success'=>true, 'message'=>'Document listing deleted successfully'],200);
         }
-        return response(['success'=>true],200)->with('flash_danger', 'Service Deletion Failed.');
+        return response()->json(['success'=>true, 'message'=>'Document listing Deletion Failed'],200);
     }
 }
