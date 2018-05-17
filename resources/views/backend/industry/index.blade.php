@@ -29,8 +29,8 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($industries as $index=>$industry)
             <tbody>
+               @foreach($industries as $index=>$industry)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $industry->industry }}</td>
@@ -43,8 +43,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>  
@@ -62,16 +62,11 @@
       $('#industry-table').DataTable({
          dom: 'lfrtip',
          processing: false,
-//         serverSide: true,
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          }
-//             $('.input-sm').on('keyup', function () {
-//   table.search(this.value).draw();
-//   });        
-
       });
 
       setTimeout(function () {

@@ -1,5 +1,4 @@
 @extends ('backend.layouts.app')
-
 @section ('title', ('Vacational List'))
 
 @section('after-styles')
@@ -34,22 +33,24 @@
             </thead>
 
             <tbody>
+               @foreach($vacations as $index=>$vacation)
                <tr>
-                  <td>1</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
+                  <td>{{ $index+1 }}</td>
+                  <td>{{ $vacation->property_name }}</td>
+                  <td>{{ $vacation->property_type }}</td>
+                  <td>{{ $vacation->variable }}</td>
+                  <td>{{ $vacation->price }}</td>
+                  <td>{{ $vacation->exchange_timeshare }}</td>
                   <td>
                      <button class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
-                     <button data-id='' class="btn btn-danger btn-xs delete-icon-btn">
+                     <button data-id='{{ $vacation->id }}' class="btn btn-danger btn-xs delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
 
          </table>

@@ -31,11 +31,11 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($rents as $index=>$rent)
             <tbody>
+               @foreach($rents as $index=>$rent)
                <tr>
                   <td>{{ $index+1 }}</td>
-                  <td>NA</td>
+                  <td>{{ $rent->name }}</td>
                   <td>{{ $rent->architechture->describe_your_home }}</td>
                   <td>{{ $rent->street_address }}</td>
                   <td>{{ $rent->city_id }}</td>
@@ -49,8 +49,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>
@@ -65,7 +65,7 @@
    $(function () {
       $('#rent-list-table').DataTable({
          dom: 'lfrtip',
-         autoWidth: false,
+         autoWidth: true,
          language: {
             search: "",
             searchPlaceholder: "Search"

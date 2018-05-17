@@ -29,8 +29,8 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($services as $index=>$service)
             <tbody>
+               @foreach($services as $index=>$service)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $service->service }}</td>
@@ -43,8 +43,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>  
@@ -61,17 +61,13 @@
       $('#service-table').DataTable({
          dom: 'lfrtip',
          processing: false,
-//         serverSide: true,
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          }
-//             $('.input-sm').on('keyup', function () {
-//   table.search(this.value).draw();
-//   });        
-
       });
+
       setTimeout(function () {
          $('.alert-success').fadeOut('fast');
       }, 3000);

@@ -1,5 +1,4 @@
 @extends ('backend.layouts.app')
-
 @section ('title', ('Sale List'))
 
 @section('after-styles')
@@ -33,22 +32,24 @@
                </tr>
             </thead>
             <tbody>
+               @foreach($sales as $index=>$sale)
                <tr>
-                  <td>1</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
-                  <td>hloos</td>
+                  <td>{{ $index+1 }}</td>
+                  <td>{{ $sale->name }}</td>
+                  <td>{{ $sale->architechture->describe_your_home }}</td>
+                  <td>{{ $sale->street_address }}</td>
+                  <td>{{ $sale->city_id }}</td>
+                  <td>{{ $sale->price }}</td>
                   <td>
                      <button class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
                      </button>
-                     <button data-id='' class="btn btn-danger btn-xs delete-icon-btn">
+                     <button data-id='{{ $sale->id }}' class="btn btn-danger btn-xs delete-icon-btn">
                         <i class="fa fa-trash-o" aria-hidden="true"></i>
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
 
          </table>
@@ -73,9 +74,9 @@
             searchPlaceholder: "Search"
          },
       });
-      
-       $(".actions").removeClass("sorting");
-       
+
+      $(".actions").removeClass("sorting");
+
       $('.delete-icon-btn').click(function () {
          var saleListId = $(this).attr("data-id");
          deleteSaleList(saleListId);

@@ -28,8 +28,8 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($pages as $index=>$page)
             <tbody>
+               @foreach($pages as $index=>$page)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $page->title }}</td>
@@ -42,8 +42,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>  
@@ -60,16 +60,11 @@
       $('#page-table').DataTable({
          dom: 'lfrtip',
          processing: false,
-//         serverSide: true,
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          }
-//             $('.input-sm').on('keyup', function () {
-//   table.search(this.value).draw();
-//   });        
-
       });
 
       setTimeout(function () {

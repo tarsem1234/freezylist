@@ -19,7 +19,6 @@
 
       </div> 
    </div>
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="forum-table" class="table table-condensed table-hover">
@@ -34,8 +33,8 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($forums as $index=>$forum)
             <tbody>
+               @foreach($forums as $index=>$forum)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $forum->topic }}</td>
@@ -50,8 +49,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>

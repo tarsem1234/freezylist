@@ -11,6 +11,7 @@
 @endsection
 
 @section('content')
+<div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success" id="blog-index">
    <div class="box-header with-border"> 
       <h3 class="box-title">All Blogs</h3>
@@ -33,8 +34,8 @@
                </tr>
             </thead>
 
-            @foreach($blogs as $index=>$blog)
             <tbody>
+               @foreach($blogs as $index=>$blog)
                <tr>           
                   <td>{{ $index+1 }}</td>
                   <td><img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive"></td>
@@ -49,8 +50,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
 
          </table>
       </div>
@@ -68,16 +69,11 @@
       $('#blog-table').DataTable({
          dom: 'lfrtip',
          processing: false,
-//         serverSide: true,
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          }
-//             $('.input-sm').on('keyup', function () {
-//   table.search(this.value).draw();
-//   });        
-
       });
       setTimeout(function () {
          $('.alert-success').fadeOut('fast');
@@ -91,38 +87,43 @@
       $('.delete-icon-btn').click(function () {
          var blogId = $(this).attr("data-id");
          deleteBlog(blogId);
+
       });
+
       function  deleteBlog(blogId) {
          swal({
             title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
-            showCancelButton: true,
-            className: "btn-danger",
             closeModal: true,
-            showLoaderOnConfirm: true,
-            closeOnConfirm: false,
+            showLoaderOnConfirm: false,
+//            closeOnConfirm: true,
+            className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
-            confirmButtonColor: "#ec6c62"
-         }, function () {
-            $.ajax({
-               type: 'POST',
-               dataType: 'json',
-               data: {
-                  _method: 'DELETE'
-               },
-               url: "{{ url('/admin/blogs/' ) }}" + "/" + blogId,
-               success: function (data) {
-                  alert(data);
-               }
-            }).error(function (data) {
-               swal("Oops", "We couldn't connect to the server!", "error");
-            });
-         });
+            showCancelButton: true,
+            confirmButtonColor: "#ec6c62",
+         },
+                 function () {
+                    $.ajax({
+                       type: 'POST',
+                       dataType: 'json',
+                       data: {
+                          _method: 'DELETE'
+                       },
+                       url: "{{url('/admin/blogs/')}}" + "/" + blogId,
+                       success: function (data) {
+                          var msg = '<span>' + data.message + '</span>';
+                          $('#del-success-msg').append(msg);
+                          $(".alert-success").show();
+                       }
+                    });
+                    error: (function (data) {
+                       alert("Oops", "We couldn't connect to the server!", "error");
+                    });
+                 });
       }
-
    });
 
 
 </script>
-@endsection
+@endsection 

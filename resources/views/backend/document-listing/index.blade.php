@@ -30,8 +30,8 @@
                   <th class="actions">Actions</th>
                </tr>
             </thead>
-            @foreach($documents as $index=>$document)
             <tbody>
+               @foreach($documents as $index=>$document)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $document->document }}</td>
@@ -45,8 +45,8 @@
                      </button>
                   </td>
                </tr>
+               @endforeach 
             </tbody>
-            @endforeach 
          </table>
       </div>
    </div>  
@@ -56,7 +56,6 @@
 
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
@@ -64,28 +63,22 @@
       $('#document-list-table').DataTable({
          dom: 'lfrtip',
          processing: false,
-//         serverSide: true,
          autoWidth: false,
          language: {
             search: "",
             searchPlaceholder: "Search"
          }
-//             $('.input-sm').on('keyup', function () {
-//   table.search(this.value).draw();
-//   });        
-
       });
-      
-        setTimeout(function () {
+      setTimeout(function () {
          $('.alert-success').fadeOut('fast');
       }, 3000);
       $(".actions").removeClass("sorting");
-      
+
       $('.edit-icon-btn').click(function () {
          var documentListId = $(this).attr("data-id");
          window.location.href = "document-listing/" + documentListId + "/edit";
       });
-      $('.delete-icon-btn').click(function () { 
+      $('.delete-icon-btn').click(function () {
          var documentListId = $(this).attr("data-id");
          deleteDocumentList(documentListId);
       });
@@ -108,9 +101,8 @@
                data: {
                   _method: 'DELETE'
                },
-               url: "{{ url('/admin/document-list/' ) }}" + "/" + documentListId,
+               url: "{{ url('/admin/document-listing/' ) }}" + "/" + documentListId,
                success: function (data) {
-                  alert(data);
                }
             }).error(function (data) {
                swal("Oops", "We couldn't connect to the server!", "error");
