@@ -43,7 +43,7 @@ class PropertyController extends Controller
                 ->whereHas('image')
                 ->whereHas('additional_information')
                 ->with(['architechture', 'image', 'additional_information'])->get();
-        
+
         return view('backend.rent.index', ['rents' => $rents]);
     }
 
@@ -55,16 +55,16 @@ class PropertyController extends Controller
                 ->whereHas('image')
                 ->whereHas('additional_information')
                 ->with(['architechture', 'image', 'additional_information'])->get();
-
-        return view('backend.sale.index', ['sales'=>$sales]);
+//        dd($sales->toArray());
+        return view('backend.sale.index', ['sales' => $sales]);
     }
 
     public function vacationIndex()
     {
-        $vacations = VacationProperty::whereHas('image')
-                ->with('image')->get();
-        
-        return view('backend.vacation.index', ['vacations'=>$vacations]);
+        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeaks')
+                ->with('image', 'availableWeaks')->get();
+
+        return view('backend.vacation.index', ['vacations' => $vacations]);
     }
 
     public function rentEdit()
@@ -281,5 +281,45 @@ class PropertyController extends Controller
             return redirect()->back()->with('flash_danger',
                     'Please select valid property.');
         }
+    }
+
+    public function destroyRent($id)
+    {
+        if (Property::where('id', $id)->where('property_type',
+                config('constant.inverse_property_type.rent'))->delete()) {
+
+            return response()->json(['success' => true, 'message' => 'Rent property deleted successfully'],
+                    200);
+        }
+
+        return response()->json(['success' => true, 'message' => 'Rent property Deletion Failed'],
+                500);
+    }
+
+    public function destroySale($id)
+    {
+//        dd($id);
+        if (Property::where('id', $id)->where('property_type',
+                config('constant.inverse_property_type.sale'))->delete()) {
+
+            return response()->json(['success' => true, 'message' => 'Sale property deleted successfully'],
+                    200);
+        }
+
+        return response()->json(['success' => true, 'message' => 'Sale property Deletion Failed'],
+                500);
+    }
+
+    public function destroyVacation($id)
+    {
+        if (VacationProperty::where('id', $id)->where('property_type',
+                config('constant.inverse_property_type.vacation'))->delete()) {
+
+            return response()->json(['success' => true, 'message' => 'Vacation property deleted successfully'],
+                    200);
+        }
+
+        return response()->json(['success' => true, 'message' => 'Vacation property Deletion Failed'],
+                500);
     }
 }

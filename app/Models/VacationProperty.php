@@ -12,4 +12,8 @@ class VacationProperty extends Model
     {
         return $this->hasOne('App\Models\VacationImage');
     }
+    public function availableWeaks()
+    {
+        return $this->hasMany('App\Models\VacationAvailableCheckin');
+    }
 }

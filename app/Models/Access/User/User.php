@@ -16,6 +16,7 @@ use App\Models\Access\User\Traits\Relationship\UserRelationship;
  */
 class User extends Authenticatable
 {
+
     use UserScope,
         UserAccess,
         Notifiable,
@@ -23,7 +24,6 @@ class User extends Authenticatable
         UserAttribute,
         UserRelationship,
         UserSendPasswordReset;
-
     /**
      * The database table used by the model.
      *
@@ -36,7 +36,8 @@ class User extends Authenticatable
      *
      * @var array
      */
-    protected $fillable = ['first_name', 'last_name', 'email', 'password', 'status', 'confirmation_code', 'confirmed'];
+    protected $fillable = ['first_name', 'last_name', 'email', 'password', 'status',
+        'confirmation_code', 'confirmed'];
 
     /**
      * The attributes that should be hidden for arrays.
@@ -63,5 +64,15 @@ class User extends Authenticatable
     {
         parent::__construct($attributes);
         $this->table = config('access.users_table');
+    }
+
+    public function business_users()
+    {
+        return $this->hasMany('App\Models\BusinessProfile');
+    }
+
+    public function user_users()
+    {
+        return $this->hasMany('App\Models\UserProfile');
     }
 }

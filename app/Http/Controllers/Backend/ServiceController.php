@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\Backend\ServiceRequest;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\Industry;
@@ -40,22 +41,15 @@ class ServiceController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ServiceRequest $request)
     {
-
-        $this->validate($request,
-            [
-            'industry_id' => 'required',
-            'service' => 'required',
-        ]);
-
         $checkIfService = Service::where('service', $request->service)->where('industry_id',
                 $request->id)->first();
         if (count($checkIfService) > 0) {
             return redirect()->route('admin.services.create')->with('flash_warning',
                     'Service already exists.');
         }
-        $checkIfIndustry       = Industry::where('id', $request->industry_id)->first();
+        $checkIfIndustry       = Industry::where('id', $request->industry)->first();
         $industry              = new Service();
         $industry->industry_id = $checkIfIndustry->id;
         $industry->service     = $request->service;
@@ -63,7 +57,7 @@ class ServiceController extends Controller
             return redirect()->route('admin.services.index')->with('flash_success',
                     'Service saved successfully.');
         }
-        
+
         return redirect()->route('backend.services.create')->with('flash_danger',
                 'Service not saved.');
     }
@@ -89,10 +83,11 @@ class ServiceController extends Controller
     {
         if ($id) {
             $industries = Industry::get();
-            $service = Service::where('id',$id)->with('industry')->first();
+            $service    = Service::where('id', $id)->with('industry')->first();
 //            dd($service->toArray());
-            
-            return view('backend.service.create', ['service' => $service,'industries'=>$industries]);
+
+            return view('backend.service.create',
+                ['service' => $service, 'industries' => $industries]);
         }
     }
 
@@ -108,18 +103,33 @@ class ServiceController extends Controller
 //        dd($request->all());
         $this->validate($request,
             [
-//            'industry_id' => 'required',
+//            'industry' => 'required',
             'service' => 'required',
         ]);
-//        $input['industry_id'] = $request->industry_id;
+
+//check industry.
+        if ($request->industry) {
+//check service if exists.
+            $checkIfService = Service::where('service', $request->service)->where('industry_id',
+                    $request->id)->first();
+            if (count($checkIfService) > 0) {
+                return redirect()->route('admin.services.create')->with('flash_warning',
+                        'Service already exists.');
+            }
+            $checkIfIndustry      = Industry::where('id', $request->industry)->first();
+            $input['industry_id'] = $checkIfIndustry->id;
+        }
+
         $input['service'] = $request->service;
+//update fields
         if (Service::where('id', $id)->update($input)) {
 
             return redirect()->route('admin.services.index')->with('flash_success',
                     'Service updated successfully.');
         }
-        
-        return redirect()->back()->with('flash_success', 'Service Updation Failed.');
+
+        return redirect()->back()->with('flash_success',
+                'Service Updation Failed.');
     }
 
     /**
@@ -131,8 +141,12 @@ class ServiceController extends Controller
     public function destroy($id)
     {
         if (Service::where('id', $id)->delete()) {
-            return response()->json(['success'=>true, 'message'=>'Document listing deleted successfully'],200);
+
+            return response()->json(['success' => true, 'message' => 'Service deleted successfully'],
+                    200);
         }
-        return response()->json(['success'=>true, 'message'=>'Document listing Deletion Failed'],200);
+
+        return response()->json(['success' => false, 'message' => 'Service Deletion Failed'],
+                500);
     }
 }

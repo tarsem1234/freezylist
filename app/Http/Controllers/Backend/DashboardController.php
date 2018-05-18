@@ -3,17 +3,49 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Access\User\User;
+use App\Models\Property;
+use App\Models\VacationProperty;
 
 /**
  * Class DashboardController.
  */
 class DashboardController extends Controller
 {
+
     /**
      * @return \Illuminate\View\View
      */
     public function index()
     {
-        return view('backend.dashboard');
+        //get business profile
+        $businessProfiles = User::whereHas('business_users')->with('business_users')->get()->count();
+
+        //get user profile
+        $userUser = User::whereHas('user_users')->with('user_users')->get()->count();
+
+        //get rent property
+        $rents    = Property::where('property_type',
+                    config('constant.inverse_property_type.rent'))
+                ->whereHas('architechture')
+                ->whereHas('image')
+                ->whereHas('additional_information')
+                ->with(['architechture', 'image', 'additional_information'])->get()->count();
+
+        //get sale property
+        $sales = Property::where('property_type',
+                    config('constant.inverse_property_type.sale'))
+                ->whereHas('architechture')
+                ->whereHas('image')
+                ->whereHas('additional_information')
+                ->with(['architechture', 'image', 'additional_information'])->get()->count();
+
+        //get vacation property
+        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeaks')
+                ->with('image', 'availableWeaks')->get()->count();
+
+        return view('backend.dashboard',
+            ['businessProfiles' => $businessProfiles, 'userUser' => $userUser,
+            'rents' => $rents, 'sales' => $sales, 'vacations' => $vacations]);
     }
 }
