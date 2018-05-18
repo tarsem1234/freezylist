@@ -72,7 +72,7 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $('.edit-icon-btn').click(function () {
+      $(document).on('click', '.edit-icon-btn', function () {
          var pageId = $(this).attr("data-id");
          window.location.href = "pages/" + pageId + "/edit";
       });

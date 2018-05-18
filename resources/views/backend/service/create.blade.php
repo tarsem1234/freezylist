@@ -46,10 +46,10 @@
          </div>     
          <div class="row form-group">                                   
             <div class="col-sm-2">
-               {{ Form::label('industry_id', 'Industry:') }}
+               {{ Form::label('industry', 'Industry:') }}
             </div>
             <div class="col-sm-5">
-               <select name="industry_id" id="select_industry" class="form-control title-input">
+               <select name="industry" id="select_industry" class="form-control title-input">
                   @if( isset($service) )
                   <option value="{{ $service->industry->id }}" disabled selected hidden>{{ $service->industry->industry }}</option>
                   @foreach($industries as $industry)
@@ -77,7 +77,7 @@
    @else
    {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
    @endif
-   <a href="{{route("admin.industries.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
+   <a href="{{route("admin.services.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
 </div>
 {{ Form::close() }}    
 

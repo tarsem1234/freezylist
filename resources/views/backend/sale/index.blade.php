@@ -4,12 +4,13 @@
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
-
+<?php // dd($sales->toArray()); ?>
 @section('page-header')
 <h1>Sale List Management</h1>
 @endsection 
 
 @section('content')
+<div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
    <div class="box-header with-border"> 
       <h3 class="box-title">All Sale List</h3>
@@ -32,11 +33,15 @@
                </tr>
             </thead>
             <tbody>
-               @foreach($sales as $index=>$sale)
+               @foreach($sales as $index => $sale)
                <tr>
                   <td>{{ $index+1 }}</td>
                   <td>{{ $sale->name }}</td>
+                  @if(!empty($sale->architechture))
                   <td>{{ $sale->architechture->describe_your_home }}</td>
+                  @else
+                  <td></td>
+                  @endif
                   <td>{{ $sale->street_address }}</td>
                   <td>{{ $sale->city_id }}</td>
                   <td>{{ $sale->price }}</td>
@@ -77,19 +82,20 @@
 
       $(".actions").removeClass("sorting");
 
-      $('.delete-icon-btn').click(function () {
+      $(document).on('click', '.delete-icon-btn', function () {
          var saleListId = $(this).attr("data-id");
-         deleteSaleList(saleListId);
+         deleteSaleList(saleListId, $(this));
       });
-      function deleteSaleList(saleListId) {
+      function deleteSaleList(saleListId, $this) {
          swal({
-            title: "",
+            title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
-            showCancelButton: true,
-            showLoaderOnConfirm: true,
-            closeOnConfirm: false,
+            closeModal: true,
+            showLoaderOnConfirm: false,
+            className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
+            showCancelButton: true,
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
@@ -100,11 +106,18 @@
                },
                url: "{{ url('/admin/sale/' ) }}" + "/" + saleListId,
                success: function (data) {
-                  alert(data);
+                  var msg = '<span>' + data.message + '</span>';
+                  $('#del-success-msg').html(msg);
+                  $("#del-success-msg").show();
+                  $this.closest('tr').remove();
+               },
+               error: function (data) {
+                  swal("Oops", "We couldn't connect to the server!", "error");
                }
-            }).error(function (data) {
-               swal("Oops", "We couldn't connect to the server!", "error");
             });
+            setTimeout(function () {
+               $('.alert-success').fadeOut('fast');
+            }, 3000);
          });
       }
    });

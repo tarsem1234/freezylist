@@ -12,8 +12,11 @@
       <div class="col-lg-4 col-xs-6 col-md-6 col-sm-6 col-xs-12">
          <div class="small-box bg-aqua">
             <div class="inner">
-               <h3>8</h3>
-
+               @if(isset($userUser))
+               <h3>{{ $userUser }}</h3>
+               @else
+               <h3></h3>
+               @endif
                <p>Total User</p>
             </div>
             <div class="icon">
@@ -26,7 +29,11 @@
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
          <div class="small-box bg-green">
             <div class="inner">
-               <h3>2</h3>
+               @if(isset($businessProfiles))
+               <h3>{{ $businessProfiles }}</h3>
+               @else
+               <h3></h3>
+               @endif
                <p>Total Business User</p>
             </div>
             <div class="icon">
@@ -40,8 +47,11 @@
          <!-- small box -->
          <div class="small-box bg-yellow">
             <div class="inner">
-               <h3>0</h3>
-
+               @if(isset($rents))
+               <h3>{{ $rents }}</h3>
+               @else
+               <h3></h3>
+               @endif
                <p>Total Rent Listing</p>
             </div>
             <div class="icon">
@@ -54,8 +64,11 @@
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
          <div class="small-box bg-aqua">
             <div class="inner">
-               <h3>3</h3>
-
+               @if(isset($sales))
+               <h3>{{ $sales }}</h3>
+               @else
+               <h3></h3>
+               @endif
                <p>Total Sale Listing</p>
             </div>
             <div class="icon">
@@ -68,7 +81,11 @@
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
          <div class="small-box bg-green">
             <div class="inner">
-               <h3>1<sup style="font-size: 20px">%</sup></h3>
+               @if(isset($vacations))
+               <h3>{{ $vacations }}</h3>
+               @else
+               <h3></h3>
+               @endif
                <p>Total Vacational Listing</p>
             </div>
             <div class="icon">

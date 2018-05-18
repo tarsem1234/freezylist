@@ -11,6 +11,7 @@
 @endsection
 
 @section('content')
+<div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
    <div class="box-header with-border"> 
       <h3 class="box-title">All Forums</h3>
@@ -78,19 +79,20 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $('.delete-icon-btn').click(function () {
+      $(document).on('click', '.delete-icon-btn', function () {
          var forumId = $(this).attr("data-id");
-         deleteForum(forumId);
+         deleteForum(forumId, $(this));
       });
-      function deleteForum(forumId) {
+      function deleteForum(forumId, $this) {
          swal({
-            title: "",
+            title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
-            showCancelButton: true,
-            showLoaderOnConfirm: true,
-            closeOnConfirm: false,
+            closeModal: true,
+            showLoaderOnConfirm: false,
+            className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
+            showCancelButton: true,
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
@@ -101,11 +103,18 @@
                },
                url: "{{ url('/admin/forums/' ) }}" + "/" + forumId,
                success: function (data) {
-                  alert(data);
+                  var msg = '<span>' + data.message + '</span>';
+                  $('#del-success-msg').html(msg);
+                  $("#del-success-msg").show();
+                  $this.closest('tr').remove();
+               },
+               error: function (data) {
+                  swal("Oops", "We couldn't connect to the server!", "error");
                }
-            }).error(function (data) {
-               swal("Oops", "We couldn't connect to the server!", "error");
             });
+            setTimeout(function () {
+               $('.alert-success').fadeOut('fast');
+            }, 3000);
          });
       }
    });

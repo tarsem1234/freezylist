@@ -11,6 +11,7 @@
 @endsection
 
 @section('content')
+<div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
    <div class="box-header with-border"> 
       <h3 class="box-title">All Services</h3>
@@ -73,25 +74,24 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $('.edit-icon-btn').click(function () {
+      $(document).on('click', '.edit-icon-btn', function () {
          var serviceId = $(this).attr("data-id");
          window.location.href = "services/" + serviceId + "/edit";
       });
-      $('.delete-icon-btn').click(function () {
+      $(document).on('click', '.delete-icon-btn', function () {
          var serviceId = $(this).attr("data-id");
-         deleteService(serviceId);
+         deleteService(serviceId, $(this));
       });
-      function  deleteService(serviceId) {
+      function  deleteService(serviceId, $this) {
          swal({
             title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
-            showCancelButton: true,
-            className: "btn-danger",
             closeModal: true,
-            showLoaderOnConfirm: true,
-            closeOnConfirm: false,
+            showLoaderOnConfirm: false,
+            className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
+            showCancelButton: true,
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
@@ -102,14 +102,20 @@
                },
                url: "{{ url('/admin/services/' ) }}" + "/" + serviceId,
                success: function (data) {
-                  alert(data);
+                  var msg = '<span>' + data.message + '</span>';
+                  $('#del-success-msg').html(msg);
+                  $("#del-success-msg").show();
+                  $this.closest('tr').remove();
+               },
+               error: function (data) {
+                  swal("Oops", "We couldn't connect to the server!", "error");
                }
-            }).error(function (data) {
-               swal("Oops", "We couldn't connect to the server!", "error");
             });
+            setTimeout(function () {
+               $('.alert-success').fadeOut('fast');
+            }, 3000);
          });
       }
-
    });
 
 

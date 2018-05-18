@@ -1,6 +1,5 @@
 @extends ('backend.layouts.app')
 @section ('title', ('Vacational List'))
-
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
@@ -10,6 +9,7 @@
 @endsection
 
 @section('content')
+<div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
    <div class="box-header with-border"> 
       <h3 class="box-title">All Vacational List</h3>
@@ -40,7 +40,19 @@
                   <td>{{ $vacation->property_type }}</td>
                   <td>{{ $vacation->variable }}</td>
                   <td>{{ $vacation->price }}</td>
-                  <td>{{ $vacation->exchange_timeshare }}</td>
+                  @if(!empty($vacation->availableWeaks))
+                  <?php
+                  $availableWeaks = [];
+                  foreach ($vacation->availableWeaks as $weak) {
+                     $availableWeaks[] = $weak->available_week;
+                  }
+
+                  $weaks = implode(", ", $availableWeaks);
+                  ?>
+                  <td>{{ $weaks }}</td>
+                  @else
+                  <td></td>
+                  @endif
                   <td>
                      <button class="btn btn-primary btn-xs view-icon-btn">
                         <i class="fa fa-eye" aria-hidden="true"></i>
@@ -57,7 +69,6 @@
       </div>
    </div>
 </div>
-
 
 @endsection
 
@@ -78,19 +89,20 @@
 
       $(".actions").removeClass("sorting");
 
-      $('.delete-icon-btn').click(function () {
+      $(document).on('click', '.delete-icon-btn', function () {
          var vacationalListId = $(this).attr("data-id");
-         deleteVacationalList(vacationalListId);
+         deleteVacationalList(vacationalListId, $(this));
       });
-      function  deleteVacationalList(vacationalListId) {
+      function  deleteVacationalList(vacationalListId, $this) {
          swal({
-            title: "",
+            title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
-            showCancelButton: true,
-            showLoaderOnConfirm: true,
-            closeOnConfirm: false,
+            closeModal: true,
+            showLoaderOnConfirm: false,
+            className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
+            showCancelButton: true,
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
@@ -101,11 +113,18 @@
                },
                url: "{{ url('/admin/vacation/' ) }}" + "/" + vacationalListId,
                success: function (data) {
-                  alert(data);
+                  var msg = '<span>' + data.message + '</span>';
+                  $('#del-success-msg').html(msg);
+                  $("#del-success-msg").show();
+                  $this.closest('tr').remove();
+               },
+               error: function (data) {
+                  swal("Oops", "We couldn't connect to the server!", "error");
                }
-            }).error(function (data) {
-               swal("Oops", "We couldn't connect to the server!", "error");
             });
+            setTimeout(function () {
+               $('.alert-success').fadeOut('fast');
+            }, 3000);
          });
       }
    });

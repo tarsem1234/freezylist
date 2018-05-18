@@ -75,33 +75,33 @@
             searchPlaceholder: "Search"
          }
       });
+
       setTimeout(function () {
          $('.alert-success').fadeOut('fast');
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $('.edit-icon-btn').click(function () {
+      $(document).on('click', '.edit-icon-btn', function () {
          var blogId = $(this).attr("data-id");
          window.location.href = "blogs/" + blogId + "/edit";
       });
-      $('.delete-icon-btn').click(function () {
+      $(document).on('click', '.delete-icon-btn', function () {
          var blogId = $(this).attr("data-id");
-         deleteBlog(blogId);
+         deleteBlog(blogId, $(this));
 
       });
 
-      function  deleteBlog(blogId) {
+      function  deleteBlog(blogId, $this) {
          swal({
             title: '',
             text: "Are you sure that you want to delete this?",
             type: "warning",
             closeModal: true,
             showLoaderOnConfirm: false,
-//            closeOnConfirm: true,
             className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
             showCancelButton: true,
-            confirmButtonColor: "#ec6c62",
+            confirmButtonColor: "#ec6c62"
          },
                  function () {
                     $.ajax({
@@ -113,15 +113,20 @@
                        url: "{{url('/admin/blogs/')}}" + "/" + blogId,
                        success: function (data) {
                           var msg = '<span>' + data.message + '</span>';
-                          $('#del-success-msg').append(msg);
-                          $(".alert-success").show();
+                          $('#del-success-msg').html(msg);
+                          $("#del-success-msg").show();
+                          $this.closest('tr').remove();
+                       },
+                       error: function (data) {
+                          swal("Oops", "We couldn't connect to the server!", "error");
                        }
                     });
-                    error: (function (data) {
-                       alert("Oops", "We couldn't connect to the server!", "error");
-                    });
+                    setTimeout(function () {
+                       $('.alert-success').fadeOut('fast');
+                    }, 3000);
                  });
       }
+
    });
 
 
