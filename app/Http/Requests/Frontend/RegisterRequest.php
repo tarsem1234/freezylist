@@ -40,7 +40,8 @@ class RegisterRequest extends Request
                 'interest' => 'required',
                 'share_profile' => 'required',
                 'loan_status' => 'required',
-//                'full_name[]' => 'required',
+                'first_name' => 'required',
+                'last_name' => 'required',
 //                'secure_code' => 'required',
             ];
         }

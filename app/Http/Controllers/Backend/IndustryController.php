@@ -16,8 +16,8 @@ class IndustryController extends Controller
      */
     public function index()
     {
-        $industries = Industry::get();
-//        dd($industries);
+        $industries = Industry::latest()->get();
+
         return view('backend.industry.index', ['industries' => $industries]);
     }
 

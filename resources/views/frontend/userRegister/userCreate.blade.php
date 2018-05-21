@@ -104,9 +104,9 @@
                 <div class="form-group">
                     {{ Form::label('Full (Legal) Name', 'Full (Legal) Name', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('full_name[]', null, ['class' => 'form-control', 'placeholder' => 'first_name']) }}
-                        {{ Form::text('full_name[]', null, ['class' => 'form-control', 'placeholder' => 'middle_name']) }}
-                        {{ Form::text('full_name[]', null, ['class' => 'form-control', 'placeholder' => 'last_name']) }}
+                        {{ Form::text('first_name', null, ['class' => 'form-control', 'placeholder' => 'First Name']) }}
+                        {{ Form::text('middle_name', null, ['class' => 'form-control', 'placeholder' => 'Middle Name']) }}
+                        {{ Form::text('last_name', null, ['class' => 'form-control', 'placeholder' => 'Last Name']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 

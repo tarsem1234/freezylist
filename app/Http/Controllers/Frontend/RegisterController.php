@@ -82,35 +82,37 @@ class RegisterController extends Controller
 
                 $userProfile = new UserProfile;
                 if ($data['user_type'] == config('constant.user_type.3')) {
-                    $user->attachRole(config('constant.inverse_user_type.user'));
 
-                    $fullName = implode(' ', $request->full_name);
+//                    $fullName = implode(' ', $request->full_name);
 
                     $userProfile->user_id       = $user->id;
                     $userProfile->name          = $data['name'];
                     $userProfile->share_profile = config('constant.inverse_share_profile.'.$data['share_profile']);
                     $userProfile->loan_status   = config('constant.inverse_loan_status.'.$data['loan_status']);
-                    $userProfile->full_name     = $fullName;
+                    $userProfile->first_name    = $data['first_name'];
+                    $userProfile->middle_name   = $data['middle_name'];
+                    $userProfile->last_name     = $data['last_name'];
 //                    $user->electronic_signature = $data['phone_no'];
 //                    $user->secure_code = $data['phone_no'];
                     if ($userProfile->save()) {
 
-                    }
+                        $user->attachRole(config('constant.inverse_user_type.user'));   //assign user role
 
-                    foreach ($data['interest'] as $interest) {
-                        $userInterest = new UserInterest();
+                        foreach ($data['interest'] as $interest) {
+                            $userInterest = new UserInterest();
 
-                        $userInterest->user_profile_id = $userProfile->id;
-                        $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
-                        $userInterest->save();
+                            $userInterest->user_profile_id = $userProfile->id;
+                            $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                            $userInterest->save();
+                        }
+
+                        return redirect()->route('frontend.index')->with('flash_success',
+                                'User profile successfully saved. Please confirm your account via email. Thank You.');
                     }
-                    return redirect()->route('frontend.index')->with('flash_success',
-                            'User profile successfully saved. Please confirm your account via email. Thank You.');
                 }
 
                 if ($data['user_type'] == config('constant.user_type.2')) {
 
-                    $user->attachRole(config('constant.inverse_user_type.business'));
 
                     $businessProfile                  = new BusinessProfile();
                     $businessProfile->user_id         = $user->id;
@@ -120,16 +122,21 @@ class RegisterController extends Controller
                     $businessProfile->industry_id     = $data['industry'];
                     $businessProfile->area_of_service = config('constant.inverse_area_of_service.'.$data['area_of_service']);
 
-                    $businessProfile->save();
+                    if ($businessProfile->save()) {
 
-                    foreach ($data['services'] as $service) {
-                        $subscribeServices             = new SubscribeServices;
-                        $subscribeServices->service_id = $service;
-                        $subscribeServices->user_id    = $user->id;
-                        $subscribeServices->save();
+                        $user->attachRole(config('constant.inverse_user_type.business'));   //assign business role
+
+                        if ($data['services']) {
+                            foreach ($data['services'] as $service) {
+                                $subscribeServices             = new SubscribeServices;
+                                $subscribeServices->service_id = $service;
+                                $subscribeServices->user_id    = $user->id;
+                                $subscribeServices->save();
+                            }
+                        }
+                        return redirect()->route('frontend.index')->with('flash_success',
+                                'Business profile successfully saved. Please confirm your account via email. Thank You.');
                     }
-                    return redirect()->route('frontend.index')->with('flash_success',
-                            'Business profile successfully saved. Please confirm your account via email. Thank You.');
                 }
             } else {
 

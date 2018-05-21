@@ -11,7 +11,7 @@ class ForumController extends Controller
 
     public function index()
     {
-        $forums = Forum::all();
+        $forums = Forum::latest()->get();
         return view('backend.forum.index', compact('forums'));
     }
 

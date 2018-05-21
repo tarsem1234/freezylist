@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Frontend Controllers
  * All route names are prefixed with 'frontend.'.
@@ -17,8 +16,10 @@ Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('load
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
  */
-Route::group(['middleware' => 'auth'], function () {
-    Route::group(['namespace' => 'User', 'as' => 'user.'], function () {
+Route::group(['middleware' => 'auth'],
+    function () {
+    Route::group(['namespace' => 'User', 'as' => 'user.'],
+        function () {
         /*
          * User Dashboard Specific
          */
@@ -33,15 +34,23 @@ Route::group(['middleware' => 'auth'], function () {
          * User Profile Specific
          */
         Route::patch('profile/update', 'ProfileController@update')->name('profile.update');
-        
+
         Route::post('comments', 'CommentsController@saveComment')->name('saveComment');
-        
+
         Route::resource('forums', 'ForumController');
-        
+
         Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
-        
+
         Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
-        
-        
+
     });
+        //property
+        Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
+        Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
+
+        Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
+        Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
+
+        Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
+        Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
 });

@@ -11,7 +11,7 @@ class BlogController extends Controller
     
     public function index()
     {
-        $blogs = Blog::all()->take(10);
+        $blogs = Blog::latest()->get()->take(10);
         $count = 10;
         return view('frontend.blog.index', compact('blogs','count'));
     }
@@ -19,7 +19,7 @@ class BlogController extends Controller
     public function loadMoreBlogs($count) {
         
         $count = $count+10;
-        $blogs = Blog::all()->take($count);
+        $blogs = Blog::latest()->get()->take($count);
         return response()->json($blogs, $count);
         
     }

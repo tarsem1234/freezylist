@@ -16,7 +16,7 @@ class PageController extends Controller
      */
     public function index()
     {
-        $pages = Page::get();
+        $pages = Page::latest()->get();
 
         return view('backend.pages.index', ['pages' => $pages]);
     }

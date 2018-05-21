@@ -18,7 +18,7 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $services = Service::get();
+        $services = Service::latest()->get();
 
         return view('backend.service.index', ['services' => $services]);
     }

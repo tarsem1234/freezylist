@@ -19,10 +19,13 @@ class DashboardController extends Controller
     public function index()
     {
         //get business profile
-        $businessProfiles = User::whereHas('business_users')->with('business_users')->get()->count();
+        $businessProfiles = User::whereHas('business_users')->with('business_users')->count();
+
+        //deactivated users
+        $deactivatedUsers = User::where('status',0)->count();
 
         //get user profile
-        $userUser = User::whereHas('user_users')->with('user_users')->get()->count();
+        $userUser = User::whereHas('user_users')->with('user_users')->count();
 
         //get rent property
         $rents    = Property::where('property_type',
@@ -30,7 +33,7 @@ class DashboardController extends Controller
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->get()->count();
+                ->with(['architechture', 'image', 'additional_information'])->count();
 
         //get sale property
         $sales = Property::where('property_type',
@@ -38,7 +41,7 @@ class DashboardController extends Controller
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->get()->count();
+                ->with(['architechture', 'image', 'additional_information'])->count();
 
         //get vacation property
         $vacations = VacationProperty::whereHas('image')->whereHas('availableWeaks')
@@ -46,6 +49,6 @@ class DashboardController extends Controller
 
         return view('backend.dashboard',
             ['businessProfiles' => $businessProfiles, 'userUser' => $userUser,
-            'rents' => $rents, 'sales' => $sales, 'vacations' => $vacations]);
+            'rents' => $rents, 'sales' => $sales, 'vacations' => $vacations,'deactivatedUsers'=>$deactivatedUsers]);
     }
 }

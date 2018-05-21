@@ -17,7 +17,7 @@ class DocumentListingController extends Controller
      */
     public function index()
     {
-        $documents = DocumentListing::with('state')->get();
+        $documents = DocumentListing::with('state')->latest()->get();
 
         return view('backend.document-listing.index',
             ['documents' => $documents]);
@@ -90,11 +90,11 @@ class DocumentListingController extends Controller
     public function edit($id)
     {
         if ($id) {
-            $states = State::get();
+            $states   = State::get();
             $document = DocumentListing::where('id', $id)->with('state')->first();
 
             return view('backend.document-listing.create',
-                ['document' => $document,'states'=>$states]);
+                ['document' => $document, 'states' => $states]);
         }
     }
 
@@ -107,18 +107,20 @@ class DocumentListingController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->validate($request,
-            [
-            'state' => 'required',
-            'document' => 'required|mimes:pdf',
-        ]);
+//        $this->validate($request,
+//            [
+//            'state' => 'required',
+//            'document' => 'required|mimes:pdf',
+//        ]);
         $checkState = State::where('id', $request->state)->first();
 
         if ($checkState) {
-            $document          = document_store($request->document);
+            if ($request->document) {
+                $document          = document_store($request->document);
+                $input['document'] = $document;
+            }
 //        dd($request->all());
-            $input['state_id']    = $request->state;
-            $input['document'] = $document;
+            $input['state_id'] = $request->state;
             if (DocumentListing::where('id', $id)->update($input)) {
 
                 return redirect()->route('admin.document-listing.index')->with('flash_success',
@@ -141,10 +143,12 @@ class DocumentListingController extends Controller
     {
         if (DocumentListing::where('id', $id)->delete()) {
 
-            return response()->json(['success'=>true, 'message'=>'Document listing deleted successfully'],200);
+            return response()->json(['success' => true, 'message' => 'Document listing deleted successfully'],
+                    200);
         }
 
-        return response()->json(['success'=>true, 'message'=>'Document listing deletion failed'],500);
+        return response()->json(['success' => true, 'message' => 'Document listing deletion failed'],
+                500);
 //        return response(['success'=>false],500)->with('flash_danger', 'Document listing Deletion Failed.');
     }
 }

@@ -12,11 +12,11 @@ Route::get('business/create', 'RegisterController@businessCreate')->name('busine
 Route::get('business/services', 'RegisterController@businessServices')->name('businessServices');
 
 
-//Route::get('rent/edit', 'PropertyController@rentEdit')->name('rentEdit');
+//Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
 //Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
 //
-//Route::get('sale/edit', 'PropertyController@saleEdit')->name('saleEdit');
+//Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
 //Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
 //
-//Route::get('vacation/edit', 'PropertyController@vacationEdit')->name('vacationEdit');
+//Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
 //Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
