@@ -1,4 +1,3 @@
-
 @extends('backend.layouts.app')
 
 @if( isset($document) )
@@ -38,7 +37,7 @@
             <div class="col-sm-5">
                <select name="state" id="state" class="form-control title-input">
                   @if( isset($document) )
-                  <option value="{{ $document->state->id }}" disabled selected hidden>{{ $document->state->state }}</option>
+                  <option value="{{ $document->state->id }}">{{ $document->state->state }}</option>
 
                   @foreach($states as $state)
                   <option value="{{ $state->id }}">{{ $state->state }}</option>
@@ -61,14 +60,12 @@
             <div class="col-sm-5">
                @if( isset($document) )
                <div class="form-control title-input">
-
                   {{ $document->document }}
                </div>
-               {{ Form::file('document', ['required' => 'required', ]) }}
+               {{ Form::file('document') }}
                @else
                {{ Form::file('document', ['required' => 'required', ]) }}
                @endif
-
             </div>
          </div>
       </div>

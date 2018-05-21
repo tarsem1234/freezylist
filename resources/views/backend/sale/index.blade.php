@@ -99,12 +99,12 @@
             confirmButtonColor: "#ec6c62"
          }, function () {
             $.ajax({
-               type: 'POST',
+               type: 'GET',
                dataType: 'json',
                data: {
                   _method: 'DELETE'
                },
-               url: "{{ url('/admin/sale/' ) }}" + "/" + saleListId,
+               url: "{{ url('/admin/sale/delete' ) }}" + "/" + saleListId,
                success: function (data) {
                   var msg = '<span>' + data.message + '</span>';
                   $('#del-success-msg').html(msg);

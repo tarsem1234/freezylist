@@ -62,7 +62,7 @@
       </div>
 
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
-         <div class="small-box bg-aqua">
+         <div class="small-box bg-purple">
             <div class="inner">
                @if(isset($sales))
                <h3>{{ $sales }}</h3>
@@ -79,7 +79,7 @@
       </div>
 
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
-         <div class="small-box bg-green">
+         <div class="small-box bg-red">
             <div class="inner">
                @if(isset($vacations))
                <h3>{{ $vacations }}</h3>
@@ -96,9 +96,13 @@
       </div>
 
       <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
-         <div class="small-box bg-yellow">
+         <div class="small-box bg-primary">
             <div class="inner">
-               <h3>0</h3>
+               @if(isset($deactivatedUsers))
+               <h3>{{ $deactivatedUsers }}</h3>
+               @else
+               <h3></h3>
+               @endif  
 
                <p>Total Block User</p>
             </div>

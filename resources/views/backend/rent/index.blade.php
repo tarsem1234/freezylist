@@ -89,15 +89,15 @@
             className: "btn-danger",
             confirmButtonText: "Yes, delete it!",
             showCancelButton: true,
-            confirmButtonColor: "#ec6c62", 
+            confirmButtonColor: "#ec6c62",
          }, function () {
             $.ajax({
-               type: 'POST',
+               type: 'GET',
                dataType: 'json',
                data: {
                   _method: 'DELETE'
                },
-               url: "{{ url('/admin/rent/' ) }}" + "/" + rentListId,
+               url: "{{ url('/admin/rent/delete' ) }}" + "/" + rentListId,
                success: function (data) {
                   var msg = '<span>' + data.message + '</span>';
                   $('#del-success-msg').html(msg);
