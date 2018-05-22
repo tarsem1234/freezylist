@@ -36,12 +36,12 @@
                   <td>{{ $index+1 }}</td>
                   <td>{{ $industry->industry }}</td>
                   <td>
-                     <button data-id='{{ $industry->id }}' class="btn btn-xs btn-primary edit-icon-btn">
-                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $industry->id }}' class="btn btn-xs btn-danger delete-icon-btn">
-                        <i class="fa fa-trash-o" aria-hidden="true"></i>
-                     </button>
+                     <a href= "{{route('admin.industries.edit',$industry->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
+                     </a>
+                     <a data-id='{{ $industry->id }}' class="btn btn-xs btn-danger delete-icon-btn">
+                        <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 
@@ -75,10 +75,6 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $(document).on('click', '.edit-icon-btn', function () {
-         var industryId = $(this).attr("data-id");
-         window.location.href = "industries/" + industryId + "/edit";
-      });
       $(document).on('click', '.delete-icon-btn', function () {
          var industryId = $(this).attr("data-id");
          deleteIndustry(industryId, $(this));

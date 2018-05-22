@@ -34,12 +34,12 @@
                   <td>{{ $index+1 }}</td>
                   <td>{{ $page->title }}</td>
                   <td>
-                     <button data-id='{{ $page->id }}' class="btn btn-primary btn-xs view-icon-btn">
-                        <i class="fa fa-eye" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $page->id }}' class="btn btn-xs btn-primary edit-icon-btn">
-                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                     </button>
+                     <a href="{{ route('frontend.page.show',$page->slug) }}" data-id='{{ $page->id }}' class="btn btn-primary bg-blue btn-xs view-icon-btn">
+                        <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
+                     </a>
+                     <a href="{{route('admin.pages.edit',$page->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 
@@ -71,11 +71,6 @@
          $('.alert-success').fadeOut('fast');
       }, 3000);
       $(".actions").removeClass("sorting");
-
-      $(document).on('click', '.edit-icon-btn', function () {
-         var pageId = $(this).attr("data-id");
-         window.location.href = "pages/" + pageId + "/edit";
-      });
 
    });
 

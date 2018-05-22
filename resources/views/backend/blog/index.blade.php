@@ -42,12 +42,12 @@
                   <td>{{ $blog->title }}</td>
                   <td>{{ $blog->description }}</td>
                   <td>
-                     <button data-id='{{ $blog->id }}' class="btn btn-xs btn-primary edit-icon-btn">
-                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $blog->id }}' class="btn btn-xs btn-danger delete-icon-btn">
-                        <i class="fa fa-trash-o" aria-hidden="true"></i>
-                     </button>
+                     <a href="{{route('admin.blogs.edit',$blog->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
+                     </a>
+                     <a data-id='{{ $blog->id }}' class="btn btn-xs btn-danger delete-icon-btn">
+                        <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 
@@ -81,10 +81,6 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $(document).on('click', '.edit-icon-btn', function () {
-         var blogId = $(this).attr("data-id");
-         window.location.href = "blogs/" + blogId + "/edit";
-      });
       $(document).on('click', '.delete-icon-btn', function () {
          var blogId = $(this).attr("data-id");
          deleteBlog(blogId, $(this));

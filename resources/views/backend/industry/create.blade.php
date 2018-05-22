@@ -46,7 +46,7 @@
                @endif
             </div>
             <div class="col-sm-5">
-               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Industry Name']) }}
             </div>
          </div>             
       </div>

@@ -38,12 +38,12 @@
                   <td>{{ $document->document }}</td>
                   <td>{{ $document->state->state }}</td>
                   <td>
-                     <button data-id='{{ $document->id }}' class="btn btn-xs btn-primary edit-icon-btn">
-                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $document->id }}' class="btn btn-xs btn-danger delete-icon-btn">
-                        <i class="fa fa-trash-o" aria-hidden="true"></i>
-                     </button>
+                     <a href="{{route('admin.document-listing.edit',$document->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
+                     </a>
+                     <a data-id='{{ $document->id }}' class="btn btn-xs btn-danger delete-icon-btn">
+                        <i class="fa fa-trash" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 
@@ -75,10 +75,6 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $(document).on('click', '.edit-icon-btn', function () {
-         var documentListId = $(this).attr("data-id");
-         window.location.href = "document-listing/" + documentListId + "/edit";
-      });
       $(document).on('click', '.delete-icon-btn', function () {
          var documentListId = $(this).attr("data-id");
          deleteDocumentList(documentListId, $(this));

@@ -54,12 +54,12 @@
                   <td></td>
                   @endif
                   <td>
-                     <button class="btn btn-primary btn-xs view-icon-btn">
-                        <i class="fa fa-eye" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $vacation->id }}' class="btn btn-danger btn-xs delete-icon-btn">
-                        <i class="fa fa-trash-o" aria-hidden="true"></i>
-                     </button>
+                     <a class="btn btn-primary bg-blue btn-xs view-icon-btn">
+                        <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
+                     </a>
+                     <a data-id='{{ $vacation->id }}' class="btn btn-danger btn-xs delete-icon-btn">
+                        <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 

@@ -7,10 +7,6 @@
 @section ('title', ('Create Blog'))
 @endif
 
-@section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
-@endsection
-
 @section('page-header')
 <h1>Blog Management</h1>    
 @endsection
@@ -40,7 +36,7 @@
                {{ Form::label('blog_title', 'Title:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+               {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Title']) }}
             </div>
          </div>   
 
@@ -49,7 +45,7 @@
                {{ Form::label('blog_description', 'Description:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required']) }}
+               {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Description']) }}
             </div>
          </div>
 
@@ -58,11 +54,7 @@
                {{ Form::label('blog_content', 'Content:') }}
             </div>
             <div class="col-sm-5">
-               @if( isset($blog) )
-               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control edit-blog-content ', 'id' => 'ckeditor', 'required' => 'required']) }}
-               @else
                {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control ', 'id' => 'ckeditor' , 'required' => 'required']) }}
-               @endif
             </div>
          </div>
          <div class="row form-group">
@@ -72,7 +64,6 @@
             <div class="col-sm-5">
                @if( isset($blog) )
                <div class="image-div">
-                  <!--<img src="/storage/{{ isset($blog)? $blog['image']:null }}" class="img-responsive">-->
                   <img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive">
                </div>
                {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}

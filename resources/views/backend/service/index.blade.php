@@ -36,16 +36,16 @@
                   <td>{{ $index+1 }}</td>
                   <td>{{ $service->service }}</td>
                   <td>
-                     <button data-id='{{ $service->id }}' class="btn btn-xs btn-primary edit-icon-btn">
-                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                     </button>
-                     <button data-id='{{ $service->id }}' class="btn btn-xs btn-danger delete-icon-btn">
-                        <i class="fa fa-trash-o" aria-hidden="true"></i>
-                     </button>
+                     <a href="{{route('admin.services.edit',$service->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                        <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
+                     </a>
+                     <a data-id='{{ $service->id }}' class="btn btn-xs btn-danger delete-icon-btn">
+                        <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 
-            </tbody>
+            </tbody> 
          </table>
       </div>
    </div>  
@@ -74,10 +74,6 @@
       }, 3000);
       $(".actions").removeClass("sorting");
 
-      $(document).on('click', '.edit-icon-btn', function () {
-         var serviceId = $(this).attr("data-id");
-         window.location.href = "services/" + serviceId + "/edit";
-      });
       $(document).on('click', '.delete-icon-btn', function () {
          var serviceId = $(this).attr("data-id");
          deleteService(serviceId, $(this));
