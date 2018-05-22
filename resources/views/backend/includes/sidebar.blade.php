@@ -81,6 +81,12 @@
                <span>Vacation List</span>
             </a>
          </li>  
+         <li class="{{ active_class(Active::checkUriPattern('admin/advertise-images')) }} ">
+            <a href="{{ route('admin.advertise-images.index') }}">
+               <i class="fa fa-picture-o"></i>
+               <span>Advertise Images</span>
+            </a>
+         </li>
 
          <!--            <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
                         <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">

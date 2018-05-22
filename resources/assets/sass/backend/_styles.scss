@@ -20,14 +20,14 @@
 /*common-all-index-pages*/
 #del-success-msg {
    display: none;
-}
+} 
 @media screen and (max-width: 767px){
    .table-responsive {
       border: 0;     
       .dataTables_filter {
-         .btn-search {
-            margin-top: -2px;   
-         }
+         .btn-search {  
+            margin-top: -1px;    
+         }  
       }  
    }
 }
@@ -59,10 +59,6 @@
    }
    textarea {
       height: 60px!important; 
-   }
-
-   .edit-blog-content {
-      overflow-y: scroll; 
    }
    .image-div {
       img {
