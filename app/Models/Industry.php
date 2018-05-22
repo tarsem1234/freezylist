@@ -15,4 +15,9 @@ class Industry extends Model
     {
         return $this->hasMany('App\Models\Service');
     }
+
+    public function business_profile()
+    {
+        return $this->belongsTo('App\Models\BusinessProfile');
+    }
 }

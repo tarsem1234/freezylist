@@ -12,6 +12,7 @@ Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
 Route::resource('document-listing', 'DocumentListingController');
+Route::resource('advertise-images', 'AdvertiseImageController');
 
 //property index and delete
 Route::get('rent', 'PropertyController@rentIndex')->name('rentIndex');

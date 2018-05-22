@@ -118,28 +118,34 @@ if (!function_exists('homeRoute')) {
 
     function image_store($image)
     {
-        $picture         = $image;
-        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
-                trim($picture->getClientOriginalName()));
-        $destinationPath = public_path(config('constant.property_image_path'));
-
-        if (!file_exists($destinationPath)) {
-            mkdir($destinationPath, 0777, true);
-        }
-        $picture->move($destinationPath, $name);
-        return $name;
+        $timestamp = str_replace([' ', ':'], '-',\Carbon\Carbon::now()->toDateTimeString());
+        $document  = Storage::disk('public')->put($timestamp,$image);
+//        $picture         = $image;
+//        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
+//                trim($picture->getClientOriginalName()));
+//        $destinationPath = storage_path(config('constant.property_image_path'));
+//
+//        if (!file_exists($destinationPath)) {
+//            mkdir($destinationPath, 0777, true);
+//        }
+//        $picture->move($destinationPath, $name);
+        return $document;
     }
+
     function document_store($doc)
     {
-        $document         = $doc;
-        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
-                trim($document->getClientOriginalName()));
-        $destinationPath = public_path(config('constant.document_path'));
+        $timestamp = str_replace([' ', ':'], '-',\Carbon\Carbon::now()->toDateTimeString());
+        $document  = Storage::disk('public')->put($timestamp,$doc);
 
-        if (!file_exists($destinationPath)) {
-            mkdir($destinationPath, 0777, true);
-        }
-        $document->move($destinationPath, $name);
-        return $name;
+//        $document        = $doc;
+//        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
+//                trim($document->getClientOriginalName()));
+//        $destinationPath = public_path(config('constant.document_path'));
+//
+//        if (!file_exists($destinationPath)) {
+//            mkdir($destinationPath, 0777, true);
+//        }
+//        $document->move($destinationPath, $name);
+        return $document;
     }
 }

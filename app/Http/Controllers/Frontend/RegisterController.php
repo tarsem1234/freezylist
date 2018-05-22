@@ -86,7 +86,7 @@ class RegisterController extends Controller
 //                    $fullName = implode(' ', $request->full_name);
 
                     $userProfile->user_id       = $user->id;
-                    $userProfile->name          = $data['name'];
+                    $userProfile->full_name          = $data['name'];
                     $userProfile->share_profile = config('constant.inverse_share_profile.'.$data['share_profile']);
                     $userProfile->loan_status   = config('constant.inverse_loan_status.'.$data['loan_status']);
                     $userProfile->first_name    = $data['first_name'];

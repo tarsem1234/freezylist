@@ -15,4 +15,9 @@ class BusinessProfile extends Model
     {
         return $this->belongsTo('App\Models\Access\User\User');
     }
+
+    public function industry()
+    {
+        return $this->hasOne('App\Models\Industry');
+    }
 }

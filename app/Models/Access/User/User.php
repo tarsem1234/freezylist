@@ -73,6 +73,6 @@ class User extends Authenticatable
 
     public function user_users()
     {
-        return $this->hasMany('App\Models\UserProfile');
+        return $this->hasOne('App\Models\UserProfile');
     }
 }
