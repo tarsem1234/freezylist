@@ -1,0 +1,60 @@
+header {
+   font-family: 'Poppins', sans-serif;
+   .top-of-nav {
+      background-color: #000;
+      .container {
+         padding-left: 9px;
+         padding-right: 0px;
+
+         .left-side {
+            ul { 
+               list-style: none; 
+               margin-bottom: 0;
+               padding: 17px 15px 17px 0px;
+               margin-left: -7px;
+               li {
+                  display: inline-block;
+                  a {
+                     color: #fff;  
+                     font-size: 16px;
+                     padding-right: 13px;
+                     text-decoration: none;
+                  } 
+                  a:hover {
+                     color: #ece7e7;
+                  }
+               }
+            }
+         }
+         .right-side {
+            padding-top: 14px;
+            padding-left: 112px;
+            a {
+               margin-right: 25px;
+               color: #fff;
+               text-transform: uppercase;
+               font-size: 13px;
+               padding: 4px 27px;
+               border-radius: 18px;
+            }
+            a:hover {
+               color: #ece7e7;
+            }
+            .btn-sign-up {
+               background-color: #27bbe3;
+               border-color: #27bbe3;
+            }
+            .btn-login {
+               background-color: #91c815;
+               border-color:#91c815;
+            }
+         }
+      }
+   }
+   .navbar {
+      .container {
+           padding-left: 9px;
+         padding-right: 0px;
+      }
+   }
+} 

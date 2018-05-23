@@ -252,4 +252,17 @@ class PropertyController extends Controller
                     'Please select valid property.');
         }
     }
+    
+    public function salesHome()
+    {
+        return view('frontend.property.sales_home');
+    }
+    public function rentsHome()
+    {
+        return view('frontend.property.rents_home');
+    }
+    public function vacationsHome()
+    {
+        return view('frontend.property.vacations_home');
+    }
 }

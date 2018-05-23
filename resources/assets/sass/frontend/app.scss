@@ -18,6 +18,9 @@
 
 // Pages
 @import "pages/dashboard";
+@import "header";
+@import "footer";
+@import "home";
 
 // Plugins
 @import "../plugin/toastr/toastr.scss";

@@ -13,6 +13,11 @@ Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
 Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
+
+Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
+Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
+Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacations-home');
+
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
