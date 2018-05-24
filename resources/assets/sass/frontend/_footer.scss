@@ -1,10 +1,56 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
-/* 
-    Created on : 23-May-2018, 15:51:13
-    Author     : luminoguru
-*/
+footer {
+   .bg-info {
+      padding: 48px 120px;
+      background-color: #27bbe3;
+      ul {
+         list-style: none;
+         padding-left: 0; 
+         li {
+            h5 {
+               color: #fff; 
+               color: #ffffff;
+               font-size: 15px;
+               font-weight: 600;
+               line-height: 23px;
+            }
+            a {
+               text-decoration: none;
+               color: #fff;
+               font-size: 13px;
+               font-weight: 400;
+               line-height: 26px;
+            }
+            a:hover {
+               color:#777272;
+            }
+         }
+         .contact-us {
+            padding-top: 22px;
+         }
+      }
+      .comp-information {
+         padding-left: 0;
+      }    
+      .properties-networking {
 
+      }
+      .other-information {
+
+      }
+      .contact-information {
+
+      }
+   }
+   .bg-black {
+      background-color: #000;
+      text-align: center;
+      padding: 21px 0;
+      span {   
+         color: #fff;
+         font-size: 13px; /* Approximation due to font substitution */
+         font-weight: 400;
+         line-height: 26px; /* Approximation due to font substitution */
+      }
+   }
+
+}

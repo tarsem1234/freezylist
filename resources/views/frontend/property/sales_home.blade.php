@@ -4,7 +4,12 @@
 
 @section('content')
 <div class="container-fluid abc">
-   dvcjdh
+   <p>hlooos</p>
+   <p>hlooos</p>
+   <p>hlooos</p>
+   <p>hlooos</p>
+   <p>hlooos</p>
+   <p>hlooos</p>
 </div>
 @endsection
 
