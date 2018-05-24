@@ -52,6 +52,31 @@ class PropertyController extends Controller
         return view('backend.vacation.index', ['vacations' => $vacations]);
     }
 
+// Single Page details
+    public function saleDetail($id)
+    {
+        $saleDetails = Property::where('id',$id)->where('property_type',
+                    config('constant.inverse_property_type.sale'))
+                ->with(['architechture', 'image', 'additional_information'])->first();
+        
+        return view('backend.vacation.index', ['saleDetails' => $saleDetails]);
+    }
+    public function rentDetail($id)
+    {
+        $rentDetails = Property::where('id',$id)->where('property_type',
+                    config('constant.inverse_property_type.rent'))
+                ->with(['architechture', 'image', 'additional_information'])->first();
+        return view('backend.vacation.index', ['rentDetails' => $rentDetails]);
+    }
+    public function vacationDetail($id)
+    {
+        $vacationDetails = VacationProperty::where('id',$id)
+                ->with('image', 'availableWeaks')->first();
+
+        dd($vacationDetails->toArray());
+        return view('backend.vacation.index', ['vacationDetails' => $vacationDetails]);
+    }
+
     public function destroyRent($id)
     {
         if (Property::where('id', $id)->where('property_type',

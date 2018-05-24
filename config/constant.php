@@ -75,14 +75,14 @@ return[
         '100 Miles' => 4,
     ],
     'property_type' => [
-        1 => 'rent',
-        2 => 'sale',
-        3 => 'vacation',
+        1 => 'Rent',
+        2 => 'Sale',
+        3 => 'Vacation',
     ],
     'inverse_property_type' => [
-        'rent' => 1,
-        'sale' => 2,
-        'vacation' => 3,
+        'Rent' => 1,
+        'Sale' => 2,
+        'Vacation' => 3,
     ],
     'pets_welcome' => [
         1 => 'Yes',
