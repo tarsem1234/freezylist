@@ -14,8 +14,14 @@
 
 <div class="box box-success">
     <div class="box-header with-border">
+        @foreach($user->roles as $role)
+        @if($role->name == config('constant.user_type.3') )
         <h3 class="box-title">{{ trans('labels.backend.access.users.edit') }}</h3>
-
+        @endif
+        @if($role->name == config('constant.user_type.2') )
+        <h3 class="box-title">Edit Business User</h3>
+        @endif
+        @endforeach
         <div class="box-tools pull-right">
             @include('backend.access.includes.partials.user-header-buttons')
         </div><!--box-tools pull-right-->
@@ -75,7 +81,7 @@
 
         @endif
 
-        // Edit Simple User
+        <!--Edit Simple User-->
         @if($role->name == config('constant.user_type.3'))
         <div class="form-group">
             {{ Form::label('name', 'Name', ['class' => 'col-lg-2 control-label']) }}
@@ -129,9 +135,9 @@
             <div class="col-lg-3">
                 @if (count($roles) > 0)
                 @foreach($roles as $role)
-                <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
+                    <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
-                    (
+                  (
                     <span class="show-text">{{ trans('labels.general.show') }}</span>
                     <span class="hide-text hidden">{{ trans('labels.general.hide') }}</span>
                     {{ trans('labels.backend.access.users.permissions') }}
@@ -187,4 +193,22 @@
 
 @section('after-scripts')
 {{ Html::script('js/backend/access/users/script.js') }}
+
+<script>
+    $(document).ready(function () {
+   
+//    $('#role-2, #role-3').click(function() {
+//        $('#role-2, #role-3').not(this).prop('checked', false);
+//    });
+
+        if ($('#role-2').prop("checked") == false) {
+            $("#role-2").attr("disabled", true);
+        }
+        if ($('#role-3').prop("checked") == false) {
+            $("#role-3").attr("disabled", true);
+        }
+
+    });
+</script>
+
 @endsection

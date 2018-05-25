@@ -104,6 +104,20 @@
                 </div>
 
                 <!----------------------------------------->
+                <!lease term available>
+                <div class="col-lg-12 col-md-12">
+                    <h1 style="margin-left:14px;font-size:18px;">Lease Terms Available</h1>
+                    <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
+                        @foreach(config('constant.lease_terms_available') as $lease)
+                        <div class="formField form-group">
+                            <label class="radio-inline">
+                                <input type="radio" value="{{ $lease }}" name="lease_term"> {{ $lease }}
+                            </label>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                <!----------------------------------------->
 
                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                     <h1 style="margin-left:14px;font-size:18px;">Price :</h1>
@@ -420,8 +434,11 @@
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
 <script>
-                        //var getIndustryService = "{{ route('frontend.businessCreate') }}";
-                        $(document).ready(function () {
+                                //var getIndustryService = "{{ route('frontend.businessCreate') }}";
+                                $(document).ready(function () {
+
+
+                                });
 </script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}

@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\PropertyRequest;
 use App\Models\ZipCode;
+use App\Models\County;
+use App\Models\City;
+use App\Models\State;
 use App\Models\Property;
 use App\Models\VacationProperty;
 
@@ -23,7 +26,7 @@ class PropertyController extends Controller
     public function rentIndex()
     {
         $rents = Property::where('property_type',
-                    config('constant.inverse_property_type.rent'))
+                    config('constant.inverse_property_type.Rent'))
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')
@@ -35,12 +38,12 @@ class PropertyController extends Controller
     public function saleIndex()
     {
         $sales = Property::where('property_type',
-                    config('constant.inverse_property_type.sale'))
+                    config('constant.inverse_property_type.Sale'))
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')
                 ->with(['architechture', 'image', 'additional_information'])->latest()->get();
-//        dd($sales->toArray());
+
         return view('backend.sale.index', ['sales' => $sales]);
     }
 
@@ -56,16 +59,23 @@ class PropertyController extends Controller
     public function saleDetail($id)
     {
         $saleDetails = Property::where('id',$id)->where('property_type',
-                    config('constant.inverse_property_type.sale'))
+                    config('constant.inverse_property_type.Sale'))
                 ->with(['architechture', 'image', 'additional_information'])->first();
-        
-        return view('backend.vacation.index', ['saleDetails' => $saleDetails]);
+
+        $state= State::where('id',$saleDetails->state_id)->first();
+        $country= County::where('id',$saleDetails->county_id)->first();
+        $city= City::where('id',$saleDetails->city_id)->first();
+        $zipCode= ZipCode::where('id',$saleDetails->zip_code_id)->first();
+
+        return view('backend.sale.details', 
+            ['saleDetails' => $saleDetails,'state'=>$state,'country'=>$country,'city'=>$city,'zipCode'=>$zipCode]);
     }
     public function rentDetail($id)
     {
         $rentDetails = Property::where('id',$id)->where('property_type',
-                    config('constant.inverse_property_type.rent'))
+                    config('constant.inverse_property_type.Rent'))
                 ->with(['architechture', 'image', 'additional_information'])->first();
+        dd($rentDetails);
         return view('backend.vacation.index', ['rentDetails' => $rentDetails]);
     }
     public function vacationDetail($id)

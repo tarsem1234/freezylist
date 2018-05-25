@@ -212,5 +212,17 @@ return[
         'Vacant Land' => 7,
         'Other' => 7,
     ],
+    'lease_terms_available' => [
+        1 => 'Month-To-Month',
+        2 => '< 6 Months',
+        3 => '6 - 12 Months',
+        4 => '> 1 Year',
+    ],
+    'inverse_lease_terms_available' => [
+        'Month-To-Month' => 1,
+        '< 6 Months' => 2,
+        '6 - 12 Months' => 3,
+        '> 1 Year' => 4,
+    ],
 ];
 

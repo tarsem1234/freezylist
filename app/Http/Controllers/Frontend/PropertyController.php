@@ -103,6 +103,9 @@ class PropertyController extends Controller
             if ($request->property_type == config('constant.property_type.1')) {
                 $property->pets = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
             }
+            if ($request->property_type == config('constant.property_type.1')) {
+                $property->lease_term = config('constant.inverse_lease_terms_available.'.$data['lease_term']);
+            }
 
             $property->state_id         = $isState->id;
             $property->property_type    = config('constant.inverse_property_type.'.$data['property_type']);
@@ -290,36 +293,60 @@ class PropertyController extends Controller
                 * sin(radians(latitude))))";
 
         $search = new Property();
+//        if ($request->zip && $request->radius) {
+            $search = $search->selectRaw("id,street_address,price,lease_term, {$haversine} AS distance")
+                ->whereRaw("{$haversine} < ?", [$radius]);
+//        }
+        if ($request->pricefrom && $request->priceto) {
+            $search = $search->whereBetween('price',
+                [$request->pricefrom, $request->priceto]);
+        }
+        if ($request->pets) {
+            $search = $search->where('pets', 'LIKE',
+                '%'.config('constant.inverse_pets_welcome'.$request->pets).'%');
+        }
+        if ($request->lease) {
+            $search = $search->where('lease_term', 'LIKE',
+                '%'.config('constant.inverse_lease_terms_available'.$request->lease).'%');
+        }
+        if ($request->type) {
+            $search = $search->where('property_type',
+                config('constant.inverse_property_type.'.$request['type']));
+        }
+        if ($request->beds) {
+            $search = $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->where('beds', 'LIKE', '%'.$request->beds.'%');
+            });
+        }
+        if ($request->schoolDistrict) {
+            $search = $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->where('school_district_id', 'LIKE', '%'.$request->schoolDistrict.'%');
+            });
+        }
+        if ($request->baths) {
+            $search = $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->where('baths', 'LIKE', '%'.$request->baths.'%');
+            });
+        }
+        if ($request->plot_size) {
+            $search = $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->where('plot_size', 'LIKE', '%'.$request->plot_size.'%');
+            });
+        }
+        if ($request->builtmax) {
+            $search = $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->whereBetween('year_built',
+                    [$request->builtYear, $request->builtmax]);
+            });
+        }
 
-        $search = $search->selectRaw("{$haversine} AS distance")
-            ->whereRaw("{$haversine} < ?", [$radius]);
-
-        $search = $search->whereBetween('price',
-            [$request->pricefrom, $request->priceto]);
-
-        $search = $search->where('pets', 'LIKE',
-                    '%'.config('constant.inverse_pets_welcome'.$request->pets).'%');
-        $search =$search->where('property_type',config('constant.inverse_property_type.'.$request['type']));
-        
-        $search =$search->whereHas('architechture',
-                    function($q) use($request) {
-                    $q->where('beds', 'LIKE', '%'.$request->beds.'%');
-                });
-        $search =$search->whereHas('architechture',
-                    function($q) use($request) {
-                    $q->where('baths', 'LIKE', '%'.$request->baths.'%');
-                });
-        $search =$search->whereHas('architechture',
-                    function($q) use($request) {
-                    $q->where('plot_size', 'LIKE', '%'.$request->plot_size.'%');
-                });
-        $search =$search->whereHas('architechture',
-                    function($q) use($request) {
-                    $q->whereBetween('year_built',
-                        [$request->builtYear, $request->builtmax]);
-                });
-        $search =$search->with('architechture');
-        dd($search->get()->toArray());
+        $search = $search->with('architechture')->get();
+        dd($search->toArray());
 
         return view('frontend.property.search');
     }
