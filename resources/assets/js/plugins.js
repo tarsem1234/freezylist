@@ -58,13 +58,6 @@ $(function(){
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-
-    /**
-     * Bind all bootstrap tooltips & popovers
-     */
-    $("[data-toggle='tooltip']").tooltip();
-    $("[data-toggle='popover']").popover();
-
     /**
      * Generic confirm form delete using Sweet Alert
      */

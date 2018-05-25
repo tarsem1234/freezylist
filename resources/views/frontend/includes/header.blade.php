@@ -15,18 +15,23 @@
    </div>
    <div class="row navbar-row">
       <div class="col-sm-4 left-side"> 
-         <a href="#" > {{ HTML::image('img/frontend/logo.png') }} </a>
+         <a href="#"> 
+            <img src="../../img/frontend/logo.png">
+         </a>
       </div>
       <div class="col-sm-8 right-side">  
-
          <nav class="navbar">
-            <!--<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">-->
             <ul class="nav navbar-nav">
                <li class="{{ (Request::is('Home') ? 'active' : '') }}">
                   <a href="{{ url('') }}">Home</a>
                </li>
-               <li class="{{ (Request::is('Listings') ? 'active' : '') }}">
-                  <a href="{{ url('') }}">Listings</a>
+               <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">
+                  <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                  <ul class="dropdown-menu" role="menu">
+                     <li><a href="#">For sale</a></li>
+                     <li><a href="#">For rent</a></li>
+                     <li class="timeshare"><a href="#">Timeshares/VRBO</a></li>
+                  </ul>
                </li>
                <li class="{{ (Request::is('Blog') ? 'active' : '') }}">
                   <a href="{{ url('') }}">Blog</a>
@@ -41,12 +46,8 @@
                   <a href="{{ url('') }}">Network Portal</a>
                </li>
             </ul>
-
-
-            <!--</div>-->
          </nav>
       </div>
    </div> 
-
 </header>
 

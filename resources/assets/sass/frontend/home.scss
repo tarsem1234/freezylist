@@ -1,0 +1,18 @@
+@import "app";
+@import "header";
+@import "footer";
+
+/*sales-home*/
+body {
+   font-family: 'Poppins', sans-serif;
+   background-color: #fff;
+}
+.properties-for-sale { 
+   background-image: url("/img/frontend/banner.jpg"); 
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center center;
+   height: 739px;
+}
+/*end*/                
+ 

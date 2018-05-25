@@ -15,7 +15,7 @@
 
       <!-- Styles -->
       @yield('before-styles')
-      {{ Html::style(mix('css/frontend.css')) }}
+       {{ Html::style(mix('css/home.css')) }}
       @yield('after-styles')
 
       <!-- Scripts -->

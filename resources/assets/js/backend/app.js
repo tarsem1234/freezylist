@@ -6,9 +6,6 @@
 
 require('../bootstrap');
 
-// Uncomment to use Vue in backend
-// window.Vue = require('vue');
-
 /**
  * Admin LTE Scripts
  */
