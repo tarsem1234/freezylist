@@ -278,29 +278,28 @@
                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                     <h1 style="margin-left:14px;font-size:18px;">Additional Information</h1>
 
-                    @if($AdditionalInformation)
-                    @foreach($AdditionalInformation as $information)
-                    @if($information->name == 'Basement')
-                    <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
-                    @foreach($information->children as $cat)
-                    <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
+                    <div>
+                        <h4 style="padding-left: 15px;">Basement</h4>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-sm-6 col-xs-6">
                         <div class="formField form-group">
-                            <label class="radio-inline">
-                                <input type="radio" name="additional_information[]" value="{{ $cat->id }}">
-                                {{ $cat->name }}
-                            </label>
+                            @foreach(config('constant.basement') as $base)
+                            <label>{{ $base }}</label>
+                            <input type="radio" name="basement" value="{{ $base }}">
+                            @endforeach
                         </div>
                     </div>
-                    @endforeach
-                    @endif
+                    <br>
+                    @if($AdditionalInformation)
+                    @foreach($AdditionalInformation as $information)
 
-                    @if($information->name != 'Basement')
+                    @if($information->name != 'Basement' && $information->name != 'Lease Terms Available')
 
                     <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
                     @foreach($information->children as $cat)
                     <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
                         <div class="formField form-group">
-                            <label class="radio-inline">
+                            <label>
                                 <input type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
                                 {{ $cat->name }}
                             </label>

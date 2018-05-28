@@ -174,6 +174,18 @@ return[
         'Lease' => 2,
         'Points' => 3,
     ],
+    'basement' => [
+        1 => 'Finished',
+        2 => 'Partially finished',
+        3 => 'Unfinished',
+        4 => 'None',
+    ],
+    'inverse_basement' => [
+        'Finished' => 1,
+        'Partially finished' => 2,
+        'Unfinished' => 3,
+        'None' => 4,
+    ],
     'available_weeks' => [
         1 => 'Sunday',
         2 => 'Monday',

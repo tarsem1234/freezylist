@@ -147,6 +147,7 @@ class PropertyController extends Controller
                 $propertyArchitecture->HOA_dues            = $data['hoadues'];
                 $propertyArchitecture->total_rooms         = $data['total_rooms'];
                 $propertyArchitecture->stories             = $data['no_of_stories'];
+                $propertyArchitecture->basement           = config('constant.inverse_basement.'.$data['basement']);
                 $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
                 $propertyArchitecture->additional_features = $data['additional_features'];
 

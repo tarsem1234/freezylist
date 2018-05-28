@@ -21,6 +21,11 @@ class AdditionalInformation extends Model
         return $this->hasMany('App\Models\AdditionalInformation', 'parent_id'); //get all subs. NOT RECURSIVE
     }
 
+    public function parent()
+    {
+        return $this->belongsTo('App\Models\AdditionalInformation', 'parent_id'); //get all subs. NOT RECURSIVE
+    }
+
     public function property()
     {
         return $this->belongsToMany('App\Models\Property')->withPivot('property_id');

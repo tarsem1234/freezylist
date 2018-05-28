@@ -40,21 +40,21 @@
                   <td>{{ $vacation->property_type }}</td>
                   <td>{{ $vacation->variable }}</td>
                   <td>{{ $vacation->price }}</td>
-                  @if(!empty($vacation->availableWeaks))
+                  @if(!empty($vacation->availableWeeks))
                   <?php
-                  $availableWeaks = [];
-                  foreach ($vacation->availableWeaks as $weak) {
-                     $availableWeaks[] = $weak->available_week;
+                  $availableWeeks = [];
+                  foreach ($vacation->availableWeeks as $weak) {
+                     $availableWeeks[] = $weak->available_week;
                   }
 
-                  $weaks = implode(", ", $availableWeaks);
+                  $weeks = implode(", ", $availableWeeks);
                   ?>
-                  <td>{{ $weaks }}</td>
+                  <td>{{ $weeks }}</td>
                   @else
                   <td></td>
                   @endif
                   <td>
-                     <a class="btn btn-primary bg-blue btn-xs view-icon-btn">
+                      <a href="{{ route('admin.vacationDetail',$vacation->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                         <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
                      </a>
                      <a data-id='{{ $vacation->id }}' class="btn btn-danger btn-xs delete-icon-btn">

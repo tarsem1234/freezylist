@@ -9,6 +9,7 @@ use App\Models\ZipCode;
 use App\Models\County;
 use App\Models\City;
 use App\Models\State;
+use App\Models\School;
 use App\Models\Property;
 use App\Models\VacationProperty;
 
@@ -49,8 +50,8 @@ class PropertyController extends Controller
 
     public function vacationIndex()
     {
-        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeaks')
-                ->with('image', 'availableWeaks')->latest()->get();
+        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeeks')
+                ->with('image', 'availableWeeks')->latest()->get();
 
         return view('backend.vacation.index', ['vacations' => $vacations]);
     }
@@ -60,15 +61,20 @@ class PropertyController extends Controller
     {
         $saleDetails = Property::where('id',$id)->where('property_type',
                     config('constant.inverse_property_type.Sale'))
-                ->with(['architechture', 'image', 'additional_information'])->first();
-
+                ->with(['architechture', 'image', 'additional_information'=>function($q){
+                    $q->with('parent');
+                }])->first();
+//        dd($saleDetails->toArray());
+        
         $state= State::where('id',$saleDetails->state_id)->first();
-        $country= County::where('id',$saleDetails->county_id)->first();
+        $county= County::where('id',$saleDetails->county_id)->first();
         $city= City::where('id',$saleDetails->city_id)->first();
         $zipCode= ZipCode::where('id',$saleDetails->zip_code_id)->first();
+        $school= School::where('id',$saleDetails->architechture->school_id)->first();
 
         return view('backend.sale.details', 
-            ['saleDetails' => $saleDetails,'state'=>$state,'country'=>$country,'city'=>$city,'zipCode'=>$zipCode]);
+            ['saleDetails' => $saleDetails,'school'=>$school,'state'=>$state,
+                'county'=>$county,'city'=>$city,'zipCode'=>$zipCode]);
     }
     public function rentDetail($id)
     {
@@ -81,10 +87,13 @@ class PropertyController extends Controller
     public function vacationDetail($id)
     {
         $vacationDetails = VacationProperty::where('id',$id)
-                ->with('image', 'availableWeaks')->first();
+                ->with('image', 'availableWeeks')->first();
 
-        dd($vacationDetails->toArray());
-        return view('backend.vacation.index', ['vacationDetails' => $vacationDetails]);
+        $state= State::where('id',$vacationDetails->state_id)->first();
+        $county= County::where('id',$vacationDetails->county_id)->first();
+//        dd($vacationDetails->toArray());
+        return view('backend.vacation.details', ['vacationDetails' => $vacationDetails,'state'=>$state,
+            'county'=>$county]);
     }
 
     public function destroyRent($id)

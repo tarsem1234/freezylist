@@ -44,8 +44,8 @@ class DashboardController extends Controller
                 ->with(['architechture', 'image', 'additional_information'])->count();
 
         //get vacation property
-        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeaks')
-                ->with('image', 'availableWeaks')->get()->count();
+        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeeks')
+                ->with('image', 'availableWeeks')->get()->count();
 
         return view('backend.dashboard',
             ['businessProfiles' => $businessProfiles, 'userUser' => $userUser,
