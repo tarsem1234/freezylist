@@ -1,4 +1,4 @@
-<footer class="container-fluid">
+<footer>
    <div class="row bg-info">
       <div class="col-sm-3 comp-information">
          <ul>
@@ -45,5 +45,5 @@
    <div class="row bg-black">
       <span>Copyright 2018 © Narwhal Realty, Inc. All rights reserved.</span>
    </div>
-
 </footer>
+</div>
