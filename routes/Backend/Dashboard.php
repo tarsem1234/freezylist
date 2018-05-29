@@ -11,8 +11,13 @@ Route::resource('forums', 'ForumController');
 Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
+Route::resource('categories', 'CategoryController');
+Route::get('categories/activate/{id}', 'CategoryController@deactivate')->name('category.deactivate');
+Route::resource('sessions', 'SessionController');
+Route::get('sessions/create/{id}', 'SessionController@create')->name('sessions.create');
 Route::resource('document-listing', 'DocumentListingController');
 Route::resource('advertise-images', 'AdvertiseImageController');
+Route::resource('learning-centers', 'LearningCenterController');
 
 //property index and delete
 Route::get('rent', 'PropertyController@rentIndex')->name('rentIndex');

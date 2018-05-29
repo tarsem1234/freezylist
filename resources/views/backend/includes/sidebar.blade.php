@@ -88,6 +88,29 @@
             </a>
          </li>
 
+         <li class="{{ active_class(Active::checkUriPattern('admin/learning-center')) }} ">
+            <a>
+               <i class="fa fa-picture-o"></i>
+               <span>Learning Center</span>
+               <i class="fa fa-angle-left pull-right"></i>
+            </a>
+             <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/log-viewer*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/log-viewer*'), 'display: block;') }}">
+               <li class="{{ active_class(Active::checkUriPattern('admin/category')) }}">
+                  <a href="{{ route('admin.categories.index') }}">
+                     <i class="fa fa-circle-o"></i>
+                     <span>Categories</span>
+                  </a>
+               </li>
+
+               <li class="{{ active_class(Active::checkUriPattern('admin/session')) }}">
+                  <a href="{{ route('admin.sessions.index') }}">
+                     <i class="fa fa-circle-o"></i>
+                     <span>Sessions</span>
+                  </a>
+               </li>
+            </ul>
+         </li>
+
          <!--            <ul class="treeview-menu {{ active_class(Active::checkUriPattern('admin/blogs*'), 'menu-open') }}" style="display: none; {{ active_class(Active::checkUriPattern('admin/blogs*'), 'display: block;') }}">
                         <li class="{{ active_class(Active::checkUriPattern('admin/blogs')) }}">
                            <a href="index">
