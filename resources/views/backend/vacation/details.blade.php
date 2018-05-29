@@ -68,7 +68,7 @@
                     <tbody>
                         <tr>
                             <td class="table-heading" style="width: 255px;">Property Type</td>
-                            <td>@if($vacationDetails->property_type){{ config('constant.lock_out_unit.'.$vacationDetails->property_type) }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($vacationDetails->property_type){{ config('constant.vacation_property_type.'.$vacationDetails->property_type) }} @else {{ $notAvailable }} @endif</td>
                         </tr>
 
                         <tr>
@@ -91,7 +91,7 @@
                         </tr>
                         <tr>
                             <td class="table-heading">Sleeps</td>
-                            <td>@if($vacationDetails->bedrooms){{ $vacationDetails->bedrooms }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($vacationDetails->sleeps){{ $vacationDetails->sleeps }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                     </tbody>
                 </table>
@@ -186,12 +186,12 @@
                                                         <td>@if($vacationDetails->lease_expire_year){{$vacationDetails->lease_expire_year }} @else {{ $notAvailable }} @endif</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="table-heading">Rental Price Negotiable?</td>
-                                                        <td>@if($vacationDetails->rental_price_negotiable){{config('constant.rental_price_negotiable.'.$vacationDetails->rental_price_negotiable) }} @else {{ $notAvailable }} @endif</td>
+                                                        <td class="table-heading">Rental Price Negotiable? :</td>
+                                                        <td>@if(isset($vacationDetails->rental_price_negotiable)){{config('constant.rental_price_negotiable.'.$vacationDetails->rental_price_negotiable) }} @else {{ $notAvailable }} @endif</td>
                                                     </tr>
                                                     <tr>
-                                                        <td class="table-heading">Variables </td>
-                                                        <td>@if($vacationDetails->variable){{config('constant.variable.'.$vacationDetails->variable) }} @else {{ $notAvailable }} @endif</td>
+                                                        <td class="table-heading">Variables :</td>
+                                                        <td>@if(isset($vacationDetails->variable)){{config('constant.variable.'.$vacationDetails->variable) }} @else {{ $notAvailable }} @endif</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="table-heading">Check-In Day : </td>
@@ -235,7 +235,7 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="table-heading">How may points? </td>
-                                                        <td>@if($vacationDetails->how_many_points){{$vacationDetails->how_many_points }} @else {{ $notAvailable }} @endif</td>
+                                                        <td>@if(isset($vacationDetails->how_many_points)){{$vacationDetails->how_many_points }} @else {{ $notAvailable }} @endif</td>
                                                     </tr>
                                                 </tbody>
                                             </table>

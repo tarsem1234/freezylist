@@ -107,6 +107,7 @@ class PropertyController extends Controller
                 $property->lease_term = config('constant.inverse_lease_terms_available.'.$data['lease_term']);
             }
 
+            $property->property_name    = $data['property_id'];
             $property->state_id         = $isState->id;
             $property->property_type    = config('constant.inverse_property_type.'.$data['property_type']);
             $property->city_id          = $isCity->id;
@@ -147,7 +148,7 @@ class PropertyController extends Controller
                 $propertyArchitecture->HOA_dues            = $data['hoadues'];
                 $propertyArchitecture->total_rooms         = $data['total_rooms'];
                 $propertyArchitecture->stories             = $data['no_of_stories'];
-                $propertyArchitecture->basement           = config('constant.inverse_basement.'.$data['basement']);
+                $propertyArchitecture->basement            = config('constant.inverse_basement.'.$data['basement']);
                 $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
                 $propertyArchitecture->additional_features = $data['additional_features'];
 
@@ -295,8 +296,8 @@ class PropertyController extends Controller
 
         $search = new Property();
 //        if ($request->zip && $request->radius) {
-            $search = $search->selectRaw("id,street_address,price,lease_term, {$haversine} AS distance")
-                ->whereRaw("{$haversine} < ?", [$radius]);
+        $search = $search->selectRaw("id,street_address,price,lease_term, {$haversine} AS distance")
+            ->whereRaw("{$haversine} < ?", [$radius]);
 //        }
         if ($request->pricefrom && $request->priceto) {
             $search = $search->whereBetween('price',
@@ -323,7 +324,8 @@ class PropertyController extends Controller
         if ($request->schoolDistrict) {
             $search = $search->whereHas('architechture',
                 function($q) use($request) {
-                $q->where('school_district_id', 'LIKE', '%'.$request->schoolDistrict.'%');
+                $q->where('school_district_id', 'LIKE',
+                    '%'.$request->schoolDistrict.'%');
             });
         }
         if ($request->baths) {

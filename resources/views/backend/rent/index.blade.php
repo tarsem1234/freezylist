@@ -42,7 +42,7 @@
                   <td>{{ $rent->city_id }}</td>
                   <td>{{ $rent->price }}</td>
                   <td>
-                     <a class="btn btn-primary bg-blue btn-xs view-icon-btn">
+                      <a href="{{ route('admin.rentDetail',$rent->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                         <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
                      </a>
                      <a data-id='{{ $rent->id }}' class="btn btn-danger btn-xs delete-icon-btn">

@@ -59,41 +59,61 @@ class PropertyController extends Controller
 // Single Page details
     public function saleDetail($id)
     {
-        $saleDetails = Property::where('id',$id)->where('property_type',
+        $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Sale'))
-                ->with(['architechture', 'image', 'additional_information'=>function($q){
-                    $q->with('parent');
-                }])->first();
-//        dd($saleDetails->toArray());
-        
-        $state= State::where('id',$saleDetails->state_id)->first();
-        $county= County::where('id',$saleDetails->county_id)->first();
-        $city= City::where('id',$saleDetails->city_id)->first();
-        $zipCode= ZipCode::where('id',$saleDetails->zip_code_id)->first();
-        $school= School::where('id',$saleDetails->architechture->school_id)->first();
+                ->with(['architechture', 'image', 'additional_information' => function($q) {
+                        $q->select('additional_information.*',
+                            'a_i_2.name as parent_name')->join('additional_information as a_i_2',
+                            'a_i_2.id', '=', 'additional_information.parent_id');
+                    }])->first();
+//        dd($rentDetails);
+        $additional_information = $details->additional_information->groupBy('parent_name');
 
-        return view('backend.sale.details', 
-            ['saleDetails' => $saleDetails,'school'=>$school,'state'=>$state,
-                'county'=>$county,'city'=>$city,'zipCode'=>$zipCode]);
+        $state   = State::where('id', $details->state_id)->first();
+        $county  = County::where('id', $details->county_id)->first();
+        $city    = City::where('id', $details->city_id)->first();
+        $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
+        $school  = School::where('id', $details->architechture->school_id)->first();
+
+        return view('backend.sale.details',
+            ['details' => $details, 'school' => $school, 'state' => $state,
+            'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
     }
+
     public function rentDetail($id)
     {
-        $rentDetails = Property::where('id',$id)->where('property_type',
+        $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Rent'))
-                ->with(['architechture', 'image', 'additional_information'])->first();
-        dd($rentDetails);
-        return view('backend.vacation.index', ['rentDetails' => $rentDetails]);
+                ->with(['architechture', 'image', 'additional_information' => function($q) {
+                        $q->select('additional_information.*',
+                            'a_i_2.name as parent_name')->join('additional_information as a_i_2',
+                            'a_i_2.id', '=', 'additional_information.parent_id');
+                    }])->first();
+//        dd($rentDetails);
+        $additional_information = $details->additional_information->groupBy('parent_name');
+
+        $state   = State::where('id', $details->state_id)->first();
+        $county  = County::where('id', $details->county_id)->first();
+        $city    = City::where('id', $details->city_id)->first();
+        $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
+        $school  = School::where('id', $details->architechture->school_id)->first();
+
+        return view('backend.rent.details',
+            ['details' => $details, 'school' => $school, 'state' => $state,
+            'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
     }
+
     public function vacationDetail($id)
     {
-        $vacationDetails = VacationProperty::where('id',$id)
+        $vacationDetails = VacationProperty::where('id', $id)
                 ->with('image', 'availableWeeks')->first();
-
-        $state= State::where('id',$vacationDetails->state_id)->first();
-        $county= County::where('id',$vacationDetails->county_id)->first();
 //        dd($vacationDetails->toArray());
-        return view('backend.vacation.details', ['vacationDetails' => $vacationDetails,'state'=>$state,
-            'county'=>$county]);
+
+        $state  = State::where('id', $vacationDetails->state_id)->first();
+        $county = County::where('id', $vacationDetails->county_id)->first();
+        return view('backend.vacation.details',
+            ['vacationDetails' => $vacationDetails, 'state' => $state,
+            'county' => $county]);
     }
 
     public function destroyRent($id)

@@ -1,13 +1,13 @@
 @extends ('backend.layouts.app')
-@section ('title', ('Sale Details'))
+@section ('title', ('Rent Details'))
 
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
-<?php // dd($saleDetails->architechture->home_type); ?>
+<?php // dd($additional_information->toArray()); ?>
 @section('page-header')
 
-<h1>View Sale Listing</h1>
+<h1>View Rent Listing</h1>
 
 @endsection
 @section('content')
@@ -46,26 +46,27 @@
 
 <div class="row">
     <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
+        <?php $notAvailable  = "NA" ?>
 
-        <span class="bld"><b>78451 : </b></span><span>jg hweqdu io qaho dw</span>
+        <span class="bld"><b>@if($details->property_name){{ $details->property_name }} @else {{ $notAvailable }} @endif : </b></span>
+        <span>@if($details->street_address){{ $details->street_address }} @else {{ $notAvailable }} @endif</span>
         <hr>
         <!--if property field is not available-->
-        <?php $notAvailable = "NA" ?>
         <div class="row">
             <div class="col-md-6">
                 <table class="table">
                     <tbody>
                         <tr>
                             <th class="table-heading">Beds</th>
-                            <td>@if($saleDetails->architechture->beds){{ $saleDetails->architechture->beds }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($details->architechture->beds){{ $details->architechture->beds }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
                             <th class="table-heading">Baths</th>
-                            <td>@if($saleDetails->architechture->baths){{ $saleDetails->architechture->baths }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($details->architechture->baths){{ $details->architechture->baths }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
                             <th class="table-heading">House Size</th>
-                            <td>@if($saleDetails->architechture->plot_size){{ $saleDetails->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($details->architechture->plot_size){{ $details->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
                             <th class="table-heading">County</th>
@@ -79,7 +80,7 @@
                     <tbody>
                         <tr>
                             <th class="table-heading">Year Built</th>
-                            <td>@if($saleDetails->architechture->year_built){{ $saleDetails->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($details->architechture->year_built){{ $details->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
                             <th class="table-heading">@if($state){{ $state->state }} @else {{ $notAvailable }} @endif</th>
@@ -101,7 +102,7 @@
         <div class="">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h4 class="bld"><b>Price : </b><span>@if($saleDetails->price){{ $saleDetails->price }} @else {{ $notAvailable }} @endif </span></h4>
+                    <h4 class="bld"><b>Price : </b><span>@if($details->price){{ $details->price }} @else {{ $notAvailable }} @endif </span></h4>
                 </div>
                 <div class="panel-body">
                     <ul class="nav nav-pills">
@@ -117,7 +118,7 @@
 
                     <div class="tab-pane fade active in" style="padding-bottom: 10px;" id="settings-pills">
                         <h3>Property Details</h3>
-                        <p>@if($saleDetails->architechture->describe_your_home){{ $saleDetails->architechture->describe_your_home }} @else {{ $notAvailable }}  @endif</p>
+                        <p>@if($details->architechture->describe_your_home){{ $details->architechture->describe_your_home }} @else {{ $notAvailable }}  @endif</p>
                         <hr>
                         <h3>General Information</h3>
                         <p></p>
@@ -128,78 +129,103 @@
                                         <tbody>
                                             <tr>
                                                 <th class="table-heading">Beds</th>
-                                                <td>@if($saleDetails->architechture->beds){{ $saleDetails->architechture->beds }} @else {{ $notAvailable }}  @endif</td>
+                                                <td>@if($details->architechture->beds){{ $details->architechture->beds }} @else {{ $notAvailable }}  @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Baths</th>
-                                                <td>@if($saleDetails->architechture->baths){{ $saleDetails->architechture->baths }} @else {{ $notAvailable }}  @endif</td>
+                                                <td>@if($details->architechture->baths){{ $details->architechture->baths }} @else {{ $notAvailable }}  @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">House Size</th>
-                                                <td>@if($saleDetails->architechture->plot_size){{ $saleDetails->architechture->plot_size }} @else {{ $notAvailable }}  @endif</td>
+                                                <td>@if($details->architechture->plot_size){{ $details->architechture->plot_size }} @else {{ $notAvailable }}  @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Cooling Type</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Cooling Type')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Cooling Type'])) {
+                                                    $rooms = [];
+                                                    foreach ($additional_information['Cooling Type'] as $information) {
+                                                        $rooms[] = $information->name;
+                                                    }
+                                                    $allRooms = implode(", ",$rooms);
+                                                    ?>
+                                                    <td>{{ $allRooms }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Heating Type</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Heating Type')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Heating Type'])) {
+                                                    $heatingType = [];
+                                                    foreach ($additional_information['Heating Type'] as $information) {
+                                                        $heatingType[] = $information->name;
+                                                    }
+                                                    $type = implode(", ",$heatingType);
+                                                    ?>
+                                                    <td>{{ $type }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Rooms</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Rooms')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Rooms'])) {
+                                                    $rooms = [];
+                                                    foreach ($additional_information['Rooms'] as $information) {
+                                                        $rooms[] = $information->name;
+                                                    }
+                                                    $allRooms = implode(", ",$rooms);
+                                                    ?>
+                                                    <td>{{ $allRooms }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Total Rooms</th>
-                                                <td>@if($saleDetails->architechture->total_rooms){{ $saleDetails->architechture->total_rooms }} @else {{ $notAvailable }}  @endif</td>
+                                                <td>@if($details->architechture->total_rooms){{ $details->architechture->total_rooms }} @else {{ $notAvailable }}  @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Outdoor Amenities</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Outdoor Amenities')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Outdoor Amenities'])) {
+                                                    $outdoor = [];
+                                                    foreach ($additional_information['Outdoor Amenities'] as $information) {
+                                                        $outdoor[] = $information->name;
+                                                    }
+                                                    $outdoorAme = implode(", ",$outdoor);
+                                                    ?>
+                                                    <td>{{ $outdoorAme }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Capacity of Garage</th>
-                                                <td>@if($saleDetails->architechture->garage_capacity){{ $saleDetails->architechture->garage_capacity }} @else {{ $notAvailable }}  @endif</td>
+                                                <td>@if($details->architechture->garage_capacity){{ $details->architechture->garage_capacity }} @else {{ $notAvailable }}  @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">View</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'View')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['View'])) {
+                                                    $view = [];
+                                                    foreach ($additional_information['View'] as $information) {
+                                                        $view[] = $information->name;
+                                                    }
+                                                    $viewAll = implode(", ",$view);
+                                                    ?>
+                                                    <td>{{ $viewAll }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Virtual Tour</th>
-                                                    @if($saleDetails->virtual_tour_url)
-                                                <td>{{ $saleDetails->virtual_tour_url }}</td>
+                                                @if($details->virtual_tour_url)
+                                                <td>{{ $details->virtual_tour_url }}</td>
                                                 @else
                                                 <td>{{ $notAvailable }}</td>
                                                 @endif
@@ -214,73 +240,98 @@
                                         <tbody class="right-td">
                                             <tr>
                                                 <th class="table-heading">Home Type</th>
-                                                <td>@if($saleDetails->architechture->home_type){{ config('constant.home_type.' . $saleDetails->architechture->home_type) }} @endif</td>
+                                                <td>@if($details->architechture->home_type){{ config('constant.home_type.' . $details->architechture->home_type) }} @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Updated Year</th>
-                                                <td>@if($saleDetails->architechture->year_updated){{ $saleDetails->architechture->year_updated }} @else {{ $notAvailable }} @endif</td>
+                                                <td>@if($details->architechture->year_updated){{ $details->architechture->year_updated }} @else {{ $notAvailable }} @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">HOA dues/mo ($)</th>
-                                                <td>@if($saleDetails->architechture->HOA_dues){{ $saleDetails->architechture->HOA_dues }} @else {{ $notAvailable }} @endif</td>
+                                                <td>@if($details->architechture->HOA_dues){{ $details->architechture->HOA_dues }} @else {{ $notAvailable }} @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Floor Covering</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Floor Covering')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Floor Covering'])) {
+                                                    $floor = [];
+                                                    foreach ($additional_information['Floor Covering'] as $information) {
+                                                        $floor[] = $information->name;
+                                                    }
+                                                    $floorCovering = implode(", ",$floor);
+                                                    ?>
+                                                    <td>{{ $floorCovering }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Heating Fuel</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Heating Fuel')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Heating Fuel'])) {
+                                                    $heatingF = [];
+                                                    foreach ($additional_information['Heating Fuel'] as $information) {
+                                                        $heatingF[] = $information->name;
+                                                    }
+                                                    $heatingFuel = implode(", ",$heatingF);
+                                                    ?>
+                                                    <td>{{ $heatingFuel }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Building/Development Amenities</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Building/Development Amenities')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Building/Development Amenities'])) {
+                                                    $building = [];
+                                                    foreach ($additional_information['Building/Development Amenities'] as $information) {
+                                                        $building[] = $information->name;
+                                                    }
+                                                    $buildingAme = implode(", ",$building);
+                                                    ?>
+                                                    <td>{{ $buildingAme }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
-                                                <th class="table-heading">Architectural style</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Architectural style')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <th class="table-heading">Architectural Style</th>
+                                                <?php
+                                                if (isset($additional_information['Architectural Style'])) {
+                                                    $architectural = [];
+                                                    foreach ($additional_information['Architectural Style'] as $information) {
+                                                        $architectural[] = $information->name;
+                                                    }
+                                                    $architecturalStyle = implode(", ",$architectural);
+                                                    ?>
+                                                    <td>{{ $architecturalStyle }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Number of Stories</th>
-                                                <td>@if($saleDetails->architechture->stories){{ $saleDetails->architechture->stories }} @endif</td>
+                                                <td>@if($details->architechture->stories){{ $details->architechture->stories }} @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Basement</th>
-                                                <td>@if($saleDetails->architechture->basement){{ $saleDetails->architechture->basement }} @else {{ $notAvailable }} @endif</td>
+                                                <td>@if($details->architechture->basement){{ config('constant.basement.'.$details->architechture->basement) }} @else {{ $notAvailable }} @endif</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Roof Type</th>
-                                                    @if($saleDetails->additional_information)
-                                                    @foreach($saleDetails->additional_information as $information)
-                                                    @if($information->parent->name == 'Roof Type')
-                                                <td>{{ $information->name }}</td>
-                                                @endif
-                                                @endforeach
-                                                @endif
+                                                <?php
+                                                if (isset($additional_information['Roof Type'])) {
+                                                    $roof = [];
+                                                    foreach ($additional_information['Roof Type'] as $information) {
+                                                        $roof[] = $information->name;
+                                                    }
+                                                    $roofType = implode(", ",$roof);
+                                                    ?>
+                                                    <td>{{ $roofType }}</td>
+                                                <?php } else { ?>
+                                                    <td>{{ $notAvailable }}</td>
+                                                <?php  } ?>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -289,43 +340,63 @@
                         </div>
                         <hr>
                         <h3>Interior Features</h3>
-                        @if($saleDetails->additional_information)
-                        @foreach($saleDetails->additional_information as $information)
-                        @if($information->parent->name == 'Indoor Features')
-                        <p>{{ $information->name }}</p>
-                        @endif
-                        @endforeach
-                        @endif
+                        <?php
+                        if (isset($additional_information['Interior Features'])) {
+                            $interior = [];
+                            foreach ($additional_information['Interior Features'] as $information) {
+                                $interior[] = $information->name;
+                            }
+                            $interiorFeatures = implode(", ",$interior);
+                            ?>
+                            <p>{{ $interiorFeatures }}</p>
+                        <?php } else { ?>
+                            <p>{{ $notAvailable }}</p>
+                        <?php  } ?>
                         <hr>
                         <h3>Exterior</h3>
-                        @if($saleDetails->additional_information)
-                        @foreach($saleDetails->additional_information as $information)
-                        @if($information->parent->name == 'Exterior')
-                        <p>{{ $information->name }}</p>
-                        @endif
-                        @endforeach
-                        @endif
+                        <?php
+                        if (isset($additional_information['Exterior'])) {
+                            $exterior = [];
+                            foreach ($additional_information['Exterior'] as $information) {
+                                $exterior[] = $information->name;
+                            }
+                            $exteriorFea = implode(", ",$exterior);
+                            ?>
+                            <p>{{ $exteriorFea }}</p>
+                        <?php } else { ?>
+                            <p>{{ $notAvailable }}</p>
+                        <?php  } ?>
                         <hr>
                         <h3>Appliances</h3>
-                        @if($saleDetails->additional_information)
-                        @foreach($saleDetails->additional_information as $information)
-                        @if($information->parent->name == 'Appliances')
-                        <p>{{ $information->name }}</p>
-                        @endif
-                        @endforeach
-                        @endif
+                        <?php
+                        if (isset($additional_information['Appliances'])) {
+                            $appliances = [];
+                            foreach ($additional_information['Appliances'] as $information) {
+                                $appliances[] = $information->name;
+                            }
+                            $appliancesAll = implode(", ",$appliances);
+                            ?>
+                            <p>{{ $appliancesAll }}</p>
+                        <?php } else { ?>
+                            <p>{{ $notAvailable }}</p>
+                        <?php  } ?>
                         <hr>
                         <h3>Parkings</h3>
-                        @if($saleDetails->additional_information)
-                        @foreach($saleDetails->additional_information as $information)
-                        @if($information->parent->name == 'Parking')
-                        <p>{{ $information->name }}</p>
-                        @endif
-                        @endforeach
-                        @endif
+                        <?php
+                        if (isset($additional_information['Parkings'])) {
+                            $parkings = [];
+                            foreach ($additional_information['Parkings'] as $information) {
+                                $parkings[] = $information->name;
+                            }
+                            $parkingsAvail = implode(", ",$parkings);
+                            ?>
+                            <p>{{ $parkingsAvail }}</p>
+                        <?php } else { ?>
+                            <p>{{ $notAvailable }}</p>
+                        <?php  } ?>
                         <hr>
                         <h3>Additional Features</h3>
-                        <p>@if($saleDetails->architechture->additional_features){{ $saleDetails->architechture->additional_features }} @endif</p>
+                        <p>@if($details->architechture->additional_features){{ $details->architechture->additional_features }} @endif</p>
                         <br>
                         <a href="#" target="_blank">
                             <button style="text-align: left; margin:10px; margin-bottom:0" type="submit" class="btn btn-info">View Disclosure</button>
@@ -345,8 +416,8 @@
                         <hr>
                         <div class="col-xs-6 col-md-4">
                             <a class="thumbnail">
-                                @if($saleDetails->image)
-                                <img src="{{ asset('storage' . '/' . $saleDetails->image->image) }}" alt="">
+                                @if($details->image)
+                                <img src="{{ asset('storage' . '/' . $details->image->image) }}" alt="">
                                 @else
                                 <p>NA</p>
                                 @endif
