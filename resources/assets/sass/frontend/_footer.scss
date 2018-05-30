@@ -12,6 +12,7 @@ footer {
                font-size: 15px;
                font-weight: 600;
                line-height: 23px;
+               text-transform: uppercase;
             }
             a {
                text-decoration: none;
@@ -31,15 +32,7 @@ footer {
       .comp-information {
          padding-left: 0;
       }    
-      .properties-networking {
 
-      }
-      .other-information {
-
-      }
-      .contact-information {
-
-      }
    }
    .bg-black {
       background-color: #000;
@@ -52,5 +45,21 @@ footer {
          line-height: 26px; /* Approximation due to font substitution */
       }
    }
+}
 
+@media screen and (max-width: 991px) {
+   footer {
+      .bg-info {
+         padding: 48px 50px;
+      }
+   }
+}
+@media screen and (max-width: 767px) {
+   footer {
+      .bg-info {
+         .p-left-0 {
+            padding-left: 0;
+         }
+      }
+   }
 }

@@ -31,7 +31,7 @@
                      <ul class="dropdown-menu" role="menu">
                         <li><a href="#">For sale</a></li>
                         <li><a href="#">For rent</a></li>
-                        <li class="timeshare"><a href="#">Timeshares/VRBO</a></li>
+                        <li class="last-li"><a href="#">Timeshares/VRBO</a></li>
                      </ul>
                   </li>
                   <li class="{{ (Request::is('Blog') ? 'active' : '') }}">
@@ -43,8 +43,12 @@
                   <li class="{{ (Request::is('Contact Us ') ? 'active' : '') }}">
                      <a href="{{ url('') }}">Contact Us</a>
                   </li>
-                  <li class="{{ (Request::is('Network Portal') ? 'active' : '') }}">
-                     <a href="{{ url('') }}">Network Portal</a>
+                  <li class="dropdown-{{ (Request::is('Network Portal') ? 'active' : '') }}">
+                     <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Network Portal<i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                     <ul class="dropdown-menu" role="menu">
+                        <li><a href="#">User Network</a></li>
+                        <li class="last-li"><a href="#">Bussiness Network</a></li>
+                     </ul>
                   </li>
                </ul>
             </nav>

@@ -18,7 +18,7 @@
 </div>
 <div class="row owner-sol-offers-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">
-      <div class="col-sm-12 heading-para">
+      <div class="col-sm-12  heading-para">
          <h3>Our Owner Solutions Offer</h3>
          <p>Powerful Simplicity, Confidence, and Complete Control</p>
          <p class="bottom-para">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
@@ -28,17 +28,17 @@
       </div>
    </div>
 </div>
-<div class="row all-icons-row">
+<div class="row col-xs 12 all-icons-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  home-tools-row">
-      <div class="col-sm-4 col-xs-8 img-div">
+      <div class="col-sm-4 col-xs-12 img-div">
          <img src="../../img/frontend/icon1.png" class="img-responsive">
          <p>Access to free premium home<br>tools</p>
       </div>
-      <div class="col-sm-4 col-xs-8 img-div">
+      <div class="col-sm-4 col-xs-12 img-div">
          <img src="../../img/frontend/icon2.png" class="img-responsive">
          <p>Professional home buying & renting<br>guidance.</p>
       </div>
-      <div class="col-sm-4 col-xs-8 img-div">
+      <div class="col-sm-4 col-xs-12 img-div">
          <img src="../../img/frontend/icon3.png" class="img-responsive">
          <p>Marketplace of trusted service<br>providers.</p>
       </div>
@@ -46,13 +46,13 @@
 </div>
 <div class="row read-more-bg-black">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1 read-more-row">
-      <div class="col-sm-4 read-more-info">
+      <div class="col-sm-4 col-xs-4 read-more-info">
          <a href="#">Read More</a>
       </div>
-      <div class="col-sm-4 read-more-info">
+      <div class="col-sm-4 col-xs-4 read-more-info">
          <a href="#">Read More</a>
       </div>
-      <div class="col-sm-4 read-more-info">
+      <div class="col-sm-4 col-xs-4 read-more-info">
          <a href="#">Read More</a>
       </div>
    </div>
@@ -79,18 +79,50 @@
       <a>Explore our Listings</a>
    </div>
 </div>
-<div class="row realtors-contractors-bg-img">
+<div class="row realtors-contractors-bg-img">  
    
-   <div class="col-sm-8 realtors-contractors-text">
-      <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
-      <a href="#">Connect with us</a>
-     
+   <div class="realtors-contractors-text">
+      <div class="col-md-8 col-sm-12  heading">
+         <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
+      </div>
+      <div class="col-sm-12 connect-with-us">
+         <a href="#">Connect with us</a>
+      </div>
+      <div class="col-sm-12 contact-us">
+         <p>Need some assistance?<a>Contact us</a></p>
+      </div>
    </div>
-   <!--    <div class="contact-us">
-            <p>Need some assistance?<span>Contact us</span></p>
-         </div>-->
-
 </div>
+{{ Form::open(['class' => 'form-horizontal','files' => 'true']) }}
+<div class="form-we-help-you">
+   <div class="heading">
+      <h2>What can we help you with?</h2>
+      <p>LET’S TALK</p>
+   </div>
+   <div class="row inputs-field-textarea">
+      <div class="col-sm-12 input-text-row">
+         <div class="col-sm-6 col-xs-12 input-text p-left-0">
+            {{ Form::text('name', null,  ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Name']) }}
+         </div>
+         <div class="col-sm-6 col-xs-12 input-text p-right-0">
+            {{ Form::text('email', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Email']) }}
+         </div>
+      </div>
+      <div class="col-sm-12 input-text-row">
+         <div class="col-sm-6 col-xs-12 input-text p-left-0">
+            {{ Form::text('phone', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Phone']) }}
+         </div>
+         <div class="col-sm-6 col-xs-12 input-text p-right-0">
+            {{ Form::text('address', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Address']) }}
+         </div>
+      </div>
+      <div class="col-sm-12 comment-textarea">
+         {{ Form::textarea('comment', null,['class' => 'form-control ', 'required' => 'required' , 'placeholder' => 'Comment']) }}
+      </div>
+      {{ Form::submit('Send', ['class' => 'btn btn-send']) }}
+   </div>
+</div>
+{{ Form::close() }} 
 @endsection
 
 @section('after-scripts')
