@@ -236,5 +236,13 @@ return[
         '6 - 12 Months' => 3,
         '> 1 Year' => 4,
     ],
+    'session_question_type' => [
+        1 => 'Radio',
+        2 => 'Checkbox',
+    ],
+    'inverse_session_question_type' => [
+        'Radio' => 1,
+        'Checkbox' => 2,
+    ],
 ];
 

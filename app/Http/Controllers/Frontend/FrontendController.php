@@ -24,4 +24,11 @@ class FrontendController extends Controller
     {
         return view('frontend.macros');
     }
+
+    public function landingPage()
+    {
+        return view('frontend.landing-page.landing_home');
+    }
+
+
 }

@@ -21,6 +21,7 @@ Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacation
 Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
 Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
 
+Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'

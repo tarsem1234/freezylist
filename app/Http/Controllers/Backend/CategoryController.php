@@ -101,13 +101,13 @@ class CategoryController extends Controller
                 if ($exist->status == 1) {
                     if (Category::where('id', $id)->update(['status' => 0])) {
                         return redirect()->route('admin.categories.index')->with('flash_success',
-                                'Category updated successfully.');
+                                'Category deactivated successfully.');
                     }
                 }
                 if ($exist->status == 0) {
                     if (Category::where('id', $id)->update(['status' => 1])) {
                         return redirect()->route('admin.categories.index')->with('flash_success',
-                                'Category updated successfully.');
+                                'Category activated successfully.');
                     }
                 }
             }

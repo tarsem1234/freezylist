@@ -7,14 +7,14 @@
 @endsection
 
 @section('page-header')
-<h1>Learning Topics </h1>
+<h1>Categories </h1>
 @endsection
 
 @section('content')
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-header with-border">
-        <h3 class="box-title">All Learning Topics</h3>
+        <h3 class="box-title">All Categories</h3>
 
         <div class="box-tools pull-right">
             <a href="{{ route('admin.categories.create')}}" class="btn btn-primary btn-xs">Add Category</a>
@@ -35,7 +35,7 @@
                     <tr>
                         <td>{{ $index+1 }}</td>
                         <td>{{ $categories->category }}</td>
-                        <td><a href="{{ route('admin.sessions.create',$categories->id) }}" class="btn btn-xs btn-info">Add New Session</a></td>
+                        <td><a href="{{ route('admin.sessionCreate',$categories->id) }}" class="btn btn-xs btn-info">Add New Session</a></td>
                         <td>
                             <a href= "{{ route('admin.categories.edit',$categories->id) }}" class="btn btn-xs btn-info edit-icon-btn">
                                 <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>

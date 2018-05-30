@@ -1,6 +1,6 @@
 @extends('backend.layouts.app')
 
-@if( isset($session) )
+@if( isset($categorySession) )
 @section ('title', ('Edit Session'))
 @else
 @section ('title', ('Create Session'))
@@ -12,14 +12,18 @@
 
 
 @section('page-header')
+@if( isset($categorySession) )
+<h1>Edit Session</h1>
+@else
 <h1>Add New Session for {{ $category->category }}</h1>
+@endif
 @endsection
 
 
 @section('content')
 <div class="box box-success" id="edit-add-pages">
     <div class="box-header with-border">
-        @if( isset($session) )
+        @if( isset($categorySession) )
         <h3 class="box-title">Edit Session</h3>
         @else
         <h3 class="box-title">Create Session</h3>
@@ -31,12 +35,13 @@
 
     <div class="box-body">
         <div class="container">
-            @if( isset($session) )
-            {{ Form::model($session,['url' => route('admin.session.update', $session['id']) ,'method' => 'PUT','class' => 'form-horizontal','files' => 'true']) }}
+            @if( isset($categorySession) )
+            {{ Form::model($categorySession,['url' => route('admin.sessions.update', $categorySession['id']) ,'method' => 'PUT','class' => 'form-horizontal','files' => 'true']) }}
             @else
             {{ Form::open(['route' => 'admin.sessions.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
             @endif
         </div>
+        {{-- Form::hidden('category_id', $category->id) --}}
         <div class="row form-group">
             <div class="col-sm-2">
                 {{ Form::label('name', 'Name:') }}
@@ -72,19 +77,50 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><textarea rows="3" name="session_question[0]" required="true"></textarea></td>
+                    <td><textarea rows="3" name="questions[0][question]" required="true"></textarea></td>
                     <td>
-                        <select name="session_question_type[0]" class="checkbox_or_radio">
-                            <option value="1">Radio</option>
-                            <option value="2">Checkbox</option>
+                        <select name="questions[0][type]" class="checkbox_or_radio">
+                            <option value="{{ config('constant.session_question_type.1') }}">Radio</option>
+                            <option value="{{ config('constant.session_question_type.2') }}">Checkbox</option>
                         </select>
                     </td>
                     <td class="answer_option">
                         <br>
                         <div class="more_answer_option">
                             <p>
-                                <input name="session_question_option[0][0]" type="text" required="true">
-                                <input type="radio" name="correct_answer[0][0]" value="0">
+                                <input name="questions[0][options][0][title]" type="text" required="true">
+                                <input type="radio" name="questions[0][options][0][correct_answer]" value="1">
+                                <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
+                                <input name="questions[0][options][1][title]" type="text" required="true">
+                                <input type="radio" name="questions[0][options][1][correct_answer]" value="1">
+                                <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
+                            </p>
+                        </div>
+                        <br>
+                        <button type="button" class="btn btn-info add_more_options" data-type="radio" data-question_number="0" data-option_number="0" title="addoption">Add More Options</button>
+                        <br><br>
+                    </td>
+                    <td><button type="button" class="btn btn-warning delete_question" title="delete">Delete Question</button></td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr>
+                    <td><textarea rows="3" name="questions[1][question]" required="true"></textarea></td>
+                    <td>
+                        <select name="questions[1][type]" class="checkbox_or_radio">
+                            <option value="{{ config('constant.session_question_type.1') }}">Radio</option>
+                            <option value="{{ config('constant.session_question_type.2') }}">Checkbox</option>
+                        </select>
+                    </td>
+                    <td class="answer_option">
+                        <br>
+                        <div class="more_answer_option">
+                            <p>
+                                <input name="questions[1][options][0][title]" type="text" required="true">
+                                <input type="checkbox" name="questions[1][options][0][correct_answer]" value="1">
+                                <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
+                                <input name="questions[1][options][1][title]" type="text" required="true">
+                                <input type="checkbox" name="questions[1][options][1][correct_answer]" value="1">
                                 <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
                             </p>
                         </div>
@@ -105,7 +141,7 @@
 </div>
 
 <div class="box box-info  create-edit-cancel-btn">
-    @if( isset($session) )
+    @if( isset($categorySession) )
     {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
     @else
     {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
@@ -120,7 +156,7 @@
 {{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
 <script>
     $(function () {
-      CKEDITOR.replace('ckeditor');
-   });
+        CKEDITOR.replace('ckeditor');
+    });
 </script>
 @endsection
