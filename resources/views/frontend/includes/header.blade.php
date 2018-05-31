@@ -1,7 +1,7 @@
 <div class="container-fluid">
    <header class="frontpanel-heder">
       <div class="row top-of-nav ">
-         <div class="col-sm-4 left-side">
+         <div class="col-sm-4 col-xs-4 left-side">
             <ul>
                <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
                <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
@@ -9,20 +9,26 @@
                <li><a href="#"><i class="fa fa-wifi" aria-hidden="true"></i></a></li>
             </ul>
          </div>
-         <div class="col-sm-8 right-side">
+         <div class="col-sm-8 col-xs-8 right-side">
             <a href="#" class="btn btn-sign-up">Sign up</a>
-            <a href="#" class="btn btn-login">Login</a>
+            <a href="{{ route('frontend.auth.login') }}" class="btn btn-login">Login</a>
          </div>   
       </div>
-      <div class="row navbar-row">
-         <div class="col-sm-4 left-side"> 
-            <a href="#"> 
-               <img src="../../img/frontend/logo.png">
-            </a>
-         </div>
-         <div class="col-sm-8 right-side">  
-            <nav class="navbar">
-               <ul class="nav navbar-nav">
+      <nav role="navigation" class="row navbar navbar-default">
+         <div class="navbar-row">
+            <button data-target="#navbar-collapse" data-toggle="collapse" class="navbar-toggle collapsed" type="button"> 
+               <span class="sr-only">Toggle navigation</span> 
+               <span class="icon-bar"></span>
+               <span class="icon-bar"></span> 
+               <span class="icon-bar"></span>
+            </button>
+            <div class="left-side navbar-header"> 
+               <a href="#"> 
+                  <img src="../../img/frontend/logo.png" class="img-responsive" alt="logo-img">
+               </a>
+            </div>
+            <div id="navbar-collapse" class="navbar-collapse collapse right-side"> 
+               <ul class="nav navbar-nav navbar-right">
                   <li class="{{ (Request::is('Home') ? 'active' : '') }}">
                      <a href="{{ url('') }}">Home</a>
                   </li>
@@ -51,8 +57,9 @@
                      </ul>
                   </li>
                </ul>
-            </nav>
-         </div>
-      </div> 
+
+            </div>
+         </div> 
+      </nav>
    </header>
 

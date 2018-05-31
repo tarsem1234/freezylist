@@ -9,6 +9,7 @@
 @section('content')
 <!--<div class="container-fluid">-->
 <div class="row properties-for-sale-bg-img">
+    <img src="/img/frontend/banner.jpg" class="img-responsive" />
    <div class="properties-sale-text">
       <a>
          <h1>Properties For Sale</h1>
@@ -69,7 +70,7 @@
       <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
          <img src="../../img/frontend/image2.png">
       </div>
-      <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
+      <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
          <img src="../../img/frontend/image3.png">
       </div>
    </div>
@@ -79,24 +80,24 @@
       <a>Explore our Listings</a>
    </div>
 </div>
-<div class="row realtors-contractors-bg-img">  
-   
+<div class="row realtors-contractors-bg-img"> 
+   <img src="/img/frontend/contact_image2.png" class="img-responsive" />
    <div class="realtors-contractors-text">
-      <div class="col-md-8 col-sm-12  heading">
+      <div class="col-md-8 col-sm-10 col-xs-10 heading">
          <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
       </div>
-      <div class="col-sm-12 connect-with-us">
+      <div class="col-sm-12 col-xs-12 connect-with-us">
          <a href="#">Connect with us</a>
       </div>
-      <div class="col-sm-12 contact-us">
-         <p>Need some assistance?<a>Contact us</a></p>
+      <div class="col-sm-12 col-xs-12 contact-us">
+         <p>Need some assistance?<a href="#" class="btn-contact-us">Contact us</a></p>
       </div>
    </div>
 </div>
-{{ Form::open(['class' => 'form-horizontal','files' => 'true']) }}
-<div class="form-we-help-you">
+{{ Form::open(['class' => 'form-horizontal form-we-help-you','files' => 'true']) }}
+<div class="form-div">
    <div class="heading">
-      <h2>What can we help you with?</h2>
+      <h2>What can we help you with?</h2> 
       <p>LET’S TALK</p>
    </div>
    <div class="row inputs-field-textarea">
@@ -130,7 +131,11 @@
 <script>
    $(function () {
 
-
+      $(".btn-contact-us").click(function (e) {
+         $(".form-we-help-you").toggle();
+         e.preventDefault();
+      });
+    ;
    });
 
 

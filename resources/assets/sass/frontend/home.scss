@@ -10,10 +10,7 @@ body {
 .properties-for-sale-bg-img { 
    background-image: url("/img/frontend/banner.jpg"); 
    background-repeat: no-repeat;
-   background-size: cover;
-   background-position: center center;
-   min-height: 110vh;
-   max-height: 110vh;
+   background-size: contain;
    position: relative;
    .properties-sale-text {
       position: absolute;
@@ -40,7 +37,6 @@ body {
             span {
                color: #13b2dc;
             }
-
          }
       }
       a:hover {
@@ -63,12 +59,25 @@ body {
       }
    }
 }
+@media screen and (max-width: 580px) {
+   .properties-for-sale-bg-img { 
+      .properties-sale-text {
+         a {
+            h1 {
+               line-height: 38px;
+            }
+            p {
+               line-height: 15px;
+            }
+         }
+
+      }
+   }
+}
 .owner-sol-offers-row {
    padding-top: 45px;
    .owner-sol-offers {
       text-align: center;
-      /*word-spacing: 6px;*/
-      /*padding: 45px 0;*/
       .heading-para {
          padding: 0 75px;
          h3 {
@@ -126,27 +135,17 @@ body {
       }
    }
 }
-@media screen and (max-width: 670px) {
+@media screen and (max-width: 803px) {
    .owner-sol-offers-row {
       .owner-sol-offers {
          .heading-para {
             h3 {
-               font-size: 4.5vw;
-            }
-         }
-            @media screen and (max-width: 991px) {
-               .realtors-contractors-bg-img { 
-                  .realtors-contractors-text {
-                     padding: 92px 50px;
-
-                  }
-               }
+               font-size: 3.9vw;
             }
          }
       }
    }
-
-
+}
 
 .read-more-bg-black {
    background-color: #000;
@@ -218,6 +217,9 @@ body {
          .recent-listings-img {
             padding: 25px 0;
          }
+         .p-bottom-0 {
+            padding-bottom: 0; 
+         }
       }
    }
 }
@@ -244,16 +246,18 @@ body {
    }
 }
 .realtors-contractors-bg-img {
-   background-image: url("/img/frontend/contact_image2.png"); 
+   background-image: url(/img/frontend/contact_image2.png);
    background-repeat: no-repeat;
-   background-size: cover;
-   background-position: center center;
-   min-height: 100vh;   
+   background-size: contain;
    position: relative;
+   img {
+      visibility: hidden;
+   }
    .realtors-contractors-text {
       position: absolute;
       padding: 92px 120px;
       padding-bottom: 0;
+      top:0;
       .heading {
          padding-bottom: 61px;
          padding-left:0;
@@ -308,18 +312,111 @@ body {
       }
    }
 }
+@media screen and (max-width: 1200px) {
+   .realtors-contractors-bg-img { 
+      .realtors-contractors-text {
+         padding: 30px 120px;
+         .heading {
+            padding-bottom: 10px;
+            h2 {
+               font-size: 4vw;
+            }
+         }
+         .contact-us {
+            margin-top: 21px;
+            p {
+               font-size: 1.7vw;
+               a {
+                  padding: 1vw 3vw;
+               }
+            }
+         }
+      }
+   }
+}
+
+@media screen and (max-width: 850px) {
+   .realtors-contractors-bg-img { 
+      .realtors-contractors-text {
+         padding: 0px 120px;
+         .heading {
+            padding-bottom:0;
+            h2 {
+               line-height: 48px;
+               font-size: 3.9vw;
+            }
+         }
+         .contact-us {
+            p {
+               font-size: 1.5vw;
+               a {
+                  padding: .9vw 2vw;
+                  font-size: 1.4vw;
+               }
+            }
+         }
+         .connect-with-us {
+            a{
+               padding: 1vw 5vw;
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 750px) { 
+   .realtors-contractors-bg-img { 
+      .realtors-contractors-text {
+         .heading {
+            h2 {
+               margin-top: 0;
+               line-height: 37px;
+               font-size: 3vw;
+            }
+         }
+         .contact-us {
+            p {
+               a {
+                  padding: 0.5vw 1.7vw;
+                  font-size: 1.2vw;
+               }
+            }
+         }
+         .connect-with-us {
+            a{
+               font-size: 1.6vw;
+               padding: .9vw 2.9vw;
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 500px) {
+   .realtors-contractors-bg-img { 
+      .realtors-contractors-text {
+         .heading {
+            h2 {
+               line-height: 24px;
+            }
+         }
+         .contact-us {
+            margin-top: 0px;
+         }
+      }
+   }
+}
 @media screen and (max-width: 991px) {
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
-         padding: 92px 50px;
+         padding: 25px 50px;
 
       }
    }
 }
-form {
+.form-we-help-you {
    padding: 45px 0;
-   .form-we-help-you {
-      .heading {
+   display: none;
+   .form-div {
+      .heading { 
          text-align: center;
          text-transform: uppercase;
          padding-bottom: 60px;
@@ -405,7 +502,7 @@ form {
 }
 @media screen and (max-width: 991px) {
    form { 
-      .form-we-help-you {
+      .form-div {
          .inputs-field-textarea {
             padding: 0 50px;
          }
@@ -415,7 +512,7 @@ form {
 }
 @media screen and (max-width: 767px) {
    form { 
-      .form-we-help-you {
+      .form-div {
          .heading {
             padding-bottom: 25px;
          }         
@@ -433,22 +530,13 @@ form {
 }
 @media screen and (max-width: 535px) {
    form { 
-      .form-we-help-you {
+      .form-div {
          .heading {
 
             h2 {
                font-size: 5.5vw;
             }
          }         
-         .inputs-field-textarea {
-
-            /*            .input-text-row {
-                           .input-text {
-                                  padding: 0 0 30px 0;
-                           }
-                        }*/
-         }
-
       }
    }
 }
