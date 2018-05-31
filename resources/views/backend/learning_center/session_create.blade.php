@@ -41,7 +41,7 @@
             {{ Form::open(['route' => 'admin.sessions.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
             @endif
         </div>
-        {{-- Form::hidden('category_id', $category->id) --}}
+        {{ Form::hidden('category_id', $category->id) }}
         <div class="row form-group">
             <div class="col-sm-2">
                 {{ Form::label('name', 'Name:') }}
@@ -93,34 +93,6 @@
                                 <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
                                 <input name="questions[0][options][1][title]" type="text" required="true">
                                 <input type="radio" name="questions[0][options][1][correct_answer]" value="1">
-                                <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
-                            </p>
-                        </div>
-                        <br>
-                        <button type="button" class="btn btn-info add_more_options" data-type="radio" data-question_number="0" data-option_number="0" title="addoption">Add More Options</button>
-                        <br><br>
-                    </td>
-                    <td><button type="button" class="btn btn-warning delete_question" title="delete">Delete Question</button></td>
-                </tr>
-            </tbody>
-            <tbody>
-                <tr>
-                    <td><textarea rows="3" name="questions[1][question]" required="true"></textarea></td>
-                    <td>
-                        <select name="questions[1][type]" class="checkbox_or_radio">
-                            <option value="{{ config('constant.session_question_type.1') }}">Radio</option>
-                            <option value="{{ config('constant.session_question_type.2') }}">Checkbox</option>
-                        </select>
-                    </td>
-                    <td class="answer_option">
-                        <br>
-                        <div class="more_answer_option">
-                            <p>
-                                <input name="questions[1][options][0][title]" type="text" required="true">
-                                <input type="checkbox" name="questions[1][options][0][correct_answer]" value="1">
-                                <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
-                                <input name="questions[1][options][1][title]" type="text" required="true">
-                                <input type="checkbox" name="questions[1][options][1][correct_answer]" value="1">
                                 <button type="button" class="btn btn-warning delete_option" title="delete"><i class=" fa fa-trash-o"></i></button>
                             </p>
                         </div>

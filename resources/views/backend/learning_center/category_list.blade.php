@@ -31,20 +31,20 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($categories as $index=>$categories)
+                    @foreach($categories as $index=>$category)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $categories->category }}</td>
-                        <td><a href="{{ route('admin.sessionCreate',$categories->id) }}" class="btn btn-xs btn-info">Add New Session</a></td>
+                        <td>{{ $category->category }}</td>
+                        <td><a href="{{ route('admin.sessionCreate',$category->id) }}" class="btn btn-xs btn-info">Add New Session</a></td>
                         <td>
-                            <a href= "{{ route('admin.categories.edit',$categories->id) }}" class="btn btn-xs btn-info edit-icon-btn">
+                            <a href= "{{ route('admin.categories.edit',$category->id) }}" class="btn btn-xs btn-info edit-icon-btn">
                                 <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
                             </a>
-                            <a data-id='{{ $categories->id }}' class="btn btn-xs btn-danger delete-icon-btn">
+                            <a data-id='{{ $category->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                                 <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
                             </a>
-                            <a href= "{{ route('admin.category.deactivate',$categories->id) }}" class="btn btn-xs btn-info deactivate-icon-btn">
-                                @if($categories->status == 1)
+                            <a href= "{{ route('admin.category.deactivate',$category->id) }}" class="btn btn-xs btn-info deactivate-icon-btn">
+                                @if($category->status == 1)
                                 <i class="fa fa-toggle-on" data-toggle="tooltip" data-placement="top" data-original-title="deactivate"></i>
                                 @else
                                 <i class="fa fa-toggle-off" data-toggle="tooltip" data-placement="top" data-original-title="activate"></i>

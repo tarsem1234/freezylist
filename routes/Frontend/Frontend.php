@@ -13,6 +13,9 @@ Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
 Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
+Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
+Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
 
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
