@@ -155,4 +155,9 @@ if (!function_exists('homeRoute')) {
     {
         return 1;
     }
+    function city($id)
+    {
+        $city    = App\Models\City::where('id', $id)->first();
+        return $city;
+    }
 }

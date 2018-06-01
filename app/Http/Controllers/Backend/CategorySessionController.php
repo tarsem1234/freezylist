@@ -7,7 +7,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Backend\Category;
 use App\Models\Backend\CategorySessionQuestion;
 use App\Models\Backend\CategorySession;
+use App\Models\Backend\UserLearningPoint;
 use App\Models\Backend\CategorySessionQuestionOption;
+use Auth;
 
 class CategorySessionController extends Controller
 {
@@ -19,7 +21,7 @@ class CategorySessionController extends Controller
      */
     public function index()
     {
-        $sessions = CategorySession::with('category')->get();
+        $sessions = CategorySession::with('category')->latest()->get();
 //        dd($sessions->toArray());
         return view('backend.learning_center.session_list',
             ['sessions' => $sessions]);
@@ -69,6 +71,13 @@ class CategorySessionController extends Controller
             $session->description = $data['description'];
             $session->points      = $data['points'];
             if ($session->save()) {
+
+                $sessionPoints = new UserLearningPoint();
+                $sessionPoints->user_id = Auth::id();
+                $sessionPoints->category_session_id = $session->id;
+                $sessionPoints->points = $session->points;
+
+                $sessionPoints->save();
 
                 foreach ($data['questions'] as $question) {
 

@@ -48,6 +48,9 @@
                      <a data-id='{{ $blog->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                         <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
                      </a>
+                     <a href='{{ route('admin.blog.comment',$blog->id) }}' class="btn btn-xs btn-success comment-icon-btn">
+                        <i class="fa fa-comment" data-toggle="tooltip" data-placement="top" data-original-title="Comment"></i>
+                     </a>
                   </td>
                </tr>
                @endforeach 

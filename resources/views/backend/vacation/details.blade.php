@@ -41,13 +41,11 @@
     }
 
 </style>
-<?php // dd($vacationDetails->toArray()); ?>
-<?php // dd($vacationDetails->lock_out_unit); ?>
 <?php $notAvailable   = "NA" ?>
 <div class="row">
     <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
         <p>
-            <span class="bld">NA</span>
+            <span class="bld">@if($vacationDetails->property_name){{ $vacationDetails->property_name }} @else {{ $notAvailable }} @endif</span>
         </p>
         <p>
             <span class="bld">Is this a lock-out unit? : </span>

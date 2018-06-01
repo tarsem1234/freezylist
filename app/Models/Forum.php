@@ -13,5 +13,8 @@ class Forum extends Model {
     public function replies() {
         return $this->hasMany('App\Models\ForumReply');
     }
+    public function user() {
+        return $this->belongsTo('App\Models\Access\User\User');
+    }
 
 }

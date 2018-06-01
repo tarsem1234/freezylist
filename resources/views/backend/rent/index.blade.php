@@ -39,7 +39,9 @@
                   <td>{{ $rent->name }}</td>
                   <td>{{ $rent->architechture->describe_your_home }}</td>
                   <td>{{ $rent->street_address }}</td>
-                  <td>{{ $rent->city_id }}</td>
+                  <!--Get city-->
+                  <?php $city = city($rent->city_id); ?> 
+                  <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
                   <td>{{ $rent->price }}</td>
                   <td>
                       <a href="{{ route('admin.rentDetail',$rent->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">

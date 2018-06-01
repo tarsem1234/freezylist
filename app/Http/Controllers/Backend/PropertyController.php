@@ -45,6 +45,8 @@ class PropertyController extends Controller
                 ->whereHas('additional_information')
                 ->with(['architechture', 'image', 'additional_information'])->latest()->get();
 
+//        $city    = City::where('id', $sales->city_id)->first();
+
         return view('backend.sale.index', ['sales' => $sales]);
     }
 
@@ -119,7 +121,7 @@ class PropertyController extends Controller
     public function destroyRent($id)
     {
         if (Property::where('id', $id)->where('property_type',
-                config('constant.inverse_property_type.rent'))->delete()) {
+                config('constant.inverse_property_type.Rent'))->delete()) {
 
             return response()->json(['success' => true, 'message' => 'Rent property deleted successfully'],
                     200);
@@ -133,7 +135,7 @@ class PropertyController extends Controller
     {
 //        dd($id);
         if (Property::where('id', $id)->where('property_type',
-                config('constant.inverse_property_type.sale'))->delete()) {
+                config('constant.inverse_property_type.Sale'))->delete()) {
 
             return response()->json(['success' => true, 'message' => 'Sale property deleted successfully'],
                     200);

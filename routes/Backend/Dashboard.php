@@ -6,7 +6,12 @@
 Route::get('dashboard', 'DashboardController@index')->name('dashboard');
 
 Route::resource('blogs', 'BlogController');
+Route::get('blog/comments/{id}', 'BlogController@blogComment')->name('blog.comment');
+Route::delete('blog/comment/delete/{id}', 'CommentController@deleteComment')->name('delete.comment');
+Route::get('blog/comment/approval/{id}', 'CommentController@approvalComment')->name('approval.comment');
 Route::resource('forums', 'ForumController');
+Route::get('forums/details/{id}', 'ForumController@details')->name('forum.details');
+Route::delete('forums/reply/delete/{id}', 'ForumController@deleteReply')->name('forum.reply.delete');
 
 Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');

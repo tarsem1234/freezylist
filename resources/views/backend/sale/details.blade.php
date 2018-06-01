@@ -1,5 +1,5 @@
 @extends ('backend.layouts.app')
-@section ('title', ('Rent Details'))
+@section ('title', ('Sale Details'))
 
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -7,7 +7,7 @@
 <?php // dd($additional_information->toArray()); ?>
 @section('page-header')
 
-<h1>View Rent Listing</h1>
+<h1>View Sale Listing</h1>
 
 @endsection
 @section('content')
@@ -48,7 +48,7 @@
     <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
         <?php $notAvailable  = "NA" ?>
 
-        <span class="bld"><b>@if($details->property_name){{ $details->property_name }} @else {{ $notAvailable }} @endif : </b></span>
+        <span class="bld"><b>@if($details->townhouse_apt){{ $details->townhouse_apt }} @else {{ $notAvailable }} @endif : </b></span>
         <span>@if($details->street_address){{ $details->street_address }} @else {{ $notAvailable }} @endif</span>
         <hr>
         <!--if property field is not available-->

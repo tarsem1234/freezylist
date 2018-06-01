@@ -61,49 +61,50 @@
         <!--<br>-->
         <!--<br>-->
         <div class="col-sm-12 box question_view">
-            <form class="col-sm-12" id="question_set" method="post" action="get_question.php">
-                <p class="col-sm-10 blue-text">first</p>
-                <h5 id="ans">Answer:</h5>
-                <div class="box-inner">
-                    <?php
-                    foreach ($session->questions as $question) {
-                        if ($question->type == 1) {
-                            foreach ($question->options as $option) {
-                                ?>
-                                <div class="answer_options"> <input type="radio" value="r1" data-correct="1" name="option_id" id="275">
-                                    <label for="{{ $option->title }}">{{ $option->title }}</label>
-                                    <div class="correct-wrong">
-                                        <p></p>
-                                    </div>
-                                </div>
-                                <?php
-                            }
-                        } if ($question->type == 2) {
-                            foreach ($question->options as $option) {
-                                ?>
+            {{ Form::open(['route' => 'frontend.submit.answer' ,'method' => 'post',"id"=>"question_set",'class' => 'form-horizontal','files' => 'true']) }}
 
-                                <div class="answer_options"> <input type="checkbox" value="c1" data-correct="1" name="option_id" id="275">
-                                    <label for="{{ $option->title }}">{{ $option->title }}</label>
-                                    <div class="correct-wrong">
-                                        <p></p>
-                                    </div>
+            <p class="col-sm-10 blue-text">first</p>
+            <h5 id="ans">Answer:</h5>
+            <div class="box-inner">
+                <?php
+                foreach ($session->questions as $question) {
+                    if ($question->type == 1) {
+//                            dd($session->toArray());
+                        foreach ($question->options as $option) {
+                            ?>
+                            <div class="answer_options"> <input type="radio" value="r1" data-correct="{{ $option->correct_answer }}" name="option_id" id="{{ $option->id }}">
+                                <label for="{{ $option->title }}">{{ $option->title }}</label>
+                                <div class="correct-wrong">
+                                    <p></p>
                                 </div>
-
-                                <?php
-                            }
-//                            dump($question->type);
+                            </div>
+                            <?php
                         }
+                    } if ($question->type == 2) {
+                        foreach ($question->options as $option) {
+                            ?>
+
+                            <div class="answer_options"> <input type="checkbox" value="c1" data-correct="{{ $option->correct_answer }}" name="option_id" id="{{ $option->id }}">
+                                <label for="{{ $option->title }}">{{ $option->title }}</label>
+                                <div class="correct-wrong">
+                                    <p></p>
+                                </div>
+                            </div>
+
+                            <?php
+                        }
+//                            dump($question->type);
                     }
-                    ?>
+                }
+                ?>
+                <input type="hidden" name="ques_id" value="{{ $session->questions[0]->id }}">
+                <input type="hidden" name="session_id" value="{{ $session->id }}">
+                <input type="hidden" name="bonus_points" value="nothing">
 
-                    <input type="hidden" name="ques_id" value="114">
-                    <input type="hidden" name="session_id" value="79">
-                    <input type="hidden" name="bonus_points" value="nothing">
+            </div>
 
-                </div>
-
-                <input type="submit" class="col-sm-2 btn btn-info" id="submitbtn" value="Submit">
-            </form>
+            <input type="submit" class="col-sm-2 btn btn-info" id="submitbtn" value="Submit" style="display: none;">
+            {{ Form::close() }}
         </div>
     </div>
 </div>
@@ -113,4 +114,51 @@
 @if (config('access.captcha.registration'))
 {!!Captcha::script()!!}
 @endif
+<script>
+    $(document).ready(function () {
+
+        $('.answer_options input').on('click', function () {
+            var check = $(this).data('correct');
+            console.log(check);
+            if ($(this).val() == 'r1') {
+                if (check == 1) {
+                    $('#submitbtn').show();
+                } else {
+                    $('#submitbtn').hide();
+
+                }
+            }
+            if ($(this).val() == 'c1') {
+//                var all = $(this).siblings().data('correct');
+                $(".answer_options input").each(function (index) {
+                    if (index == 1) {
+                        console.log('c1');
+                    }
+                });
+//                if($(this).siblings()){
+//
+//                }
+            }
+        });
+
+        $("#question_set").submit(function (e) {
+            e.preventDefault();
+            var url = $(this).attr('action');
+            console.log(url);
+            $.ajax({
+                type: "post",
+                url: url,
+                data: $(this).serialize(),
+                
+                success: function (response) {
+                    $this.parent().siblings('.each-template').removeClass('success');
+                    $this.parent().addClass('success');
+                },
+                error: function (error) {
+                }
+            });
+        });
+
+    });
+</script>
 @endsection

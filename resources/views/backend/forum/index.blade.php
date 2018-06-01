@@ -28,9 +28,9 @@
                   <th>#</th>
                   <th>Topic</th>
                   <th>Detail</th>
-<!--                  <th>From</th>-->
+                  <th>From</th>
                   <th>Views</th>
-<!--                  <th>Replies</th>-->
+                  <th>Replies</th>
                   <th class="actions">Actions</th>
                </tr>
             </thead>
@@ -40,9 +40,11 @@
                   <td>{{ $index+1 }}</td>
                   <td>{{ $forum->topic }}</td>
                   <td>{{ $forum->detail }}</td> 
+                  <td>{{ $forum->user->first_name }} / {{ $forum->user->email }}</td>
                   <td>{{ $forum->views }}</td>
+                  <td><?php if(!empty($forum->replies) ) { echo $forum->replies->count(); } else { echo 0; } ?></td>
                   <td>
-                     <a class="btn btn-primary bg-blue btn-xs view-icon-btn">
+                      <a href="{{ route('admin.forums.show',$forum->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                         <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
                      </a>
                      <a data-id='{{ $forum->id }}' class="btn btn-danger btn-xs delete-icon-btn">

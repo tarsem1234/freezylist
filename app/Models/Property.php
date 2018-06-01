@@ -31,4 +31,8 @@ class Property extends Model
     {
         return $this->belongsToMany('App\Models\additionalInformationProperty')->withPivot('property_id','additional_information_id');
     }
+    public function city()
+    {
+        return $this->hasOne('App\Models\City');
+    }
 }

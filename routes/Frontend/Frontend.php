@@ -13,10 +13,6 @@ Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
 Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
-Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
-Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
-
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
 Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacations-home');
@@ -66,4 +62,10 @@ Route::group(['middleware' => 'auth'],
 
         Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
         Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
+ 
+        //Learning Center
+        Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+        Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
+        Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
+        Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
 });

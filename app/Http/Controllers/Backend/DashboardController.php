@@ -29,7 +29,7 @@ class DashboardController extends Controller
 
         //get rent property
         $rents    = Property::where('property_type',
-                    config('constant.inverse_property_type.rent'))
+                    config('constant.inverse_property_type.Rent'))
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')
@@ -37,7 +37,7 @@ class DashboardController extends Controller
 
         //get sale property
         $sales = Property::where('property_type',
-                    config('constant.inverse_property_type.sale'))
+                    config('constant.inverse_property_type.Sale'))
                 ->whereHas('architechture')
                 ->whereHas('image')
                 ->whereHas('additional_information')

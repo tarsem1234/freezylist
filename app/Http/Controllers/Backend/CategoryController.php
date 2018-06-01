@@ -17,7 +17,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::get();
+        $categories = Category::latest()->get();
 
         return view('backend.learning_center.category_list',
             ['categories' => $categories]);
@@ -94,7 +94,6 @@ class CategoryController extends Controller
 
     public function deactivate($id)
     {
-
         if ($id) {
             $exist = Category::find($id);
             if ($exist->count() > 0) {

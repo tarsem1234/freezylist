@@ -75,4 +75,8 @@ class User extends Authenticatable
     {
         return $this->hasOne('App\Models\UserProfile');
     }
+
+    public function forums() {
+        return $this->hasMany('App\Models\Forum');
+    }
 }

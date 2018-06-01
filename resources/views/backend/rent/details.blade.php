@@ -48,7 +48,7 @@
     <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
         <?php $notAvailable  = "NA" ?>
 
-        <span class="bld"><b>@if($details->property_name){{ $details->property_name }} @else {{ $notAvailable }} @endif : </b></span>
+        <span class="bld"><b>@if($details->townhouse_apt){{ $details->townhouse_apt }} @else {{ $notAvailable }} @endif : </b></span>
         <span>@if($details->street_address){{ $details->street_address }} @else {{ $notAvailable }} @endif</span>
         <hr>
         <!--if property field is not available-->
@@ -437,7 +437,7 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
-                <a href="{{ route('admin.saleIndex') }}"><button type="button" class="btn btn-primary">Back</button></a><br><br>
+                <a href="{{ route('admin.rentIndex') }}"><button type="button" class="btn btn-primary">Back</button></a><br><br>
             </div>
         </div>
     </div>
