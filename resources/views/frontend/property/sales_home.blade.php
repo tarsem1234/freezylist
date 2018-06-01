@@ -6,16 +6,57 @@
 {{ Html::style(mix('css/home.css')) }}
 @endsection 
 
-@section('content')
+@section('content') 
 <!--<div class="container-fluid">-->
-<div class="row properties-for-sale-bg-img">
-    <img src="/img/frontend/banner.jpg" class="img-responsive" />
-   <div class="properties-sale-text">
-      <a>
-         <h1>Properties For Sale</h1>
-         <p>Listings Will Help You <span>Relax!</span></p>
-      </a>
+<div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
+   <div class="item row properties-for-sale-bg-img ">
+      <img src="/img/frontend/banner.jpg" class="img-responsive" />
+      <div class="properties-sale-text">
+         <a>
+            <h1>Properties For Sale</h1>
+            <p>Listings Will Help You <span>Relax!</span></p>
+         </a>
+      </div>
    </div>
+
+   <div class="item row properties-for-sale-bg-img ">
+      <img src="/img/frontend/banner.jpg" class="img-responsive" />
+      <div class="properties-sale-text">
+         <a>
+            <h1>Properties For Sale</h1>
+            <p>Listings Will Help You <span>Relax!</span></p>
+         </a>
+      </div>
+   </div>
+   <div class="item row properties-for-sale-bg-img ">
+      <img src="/img/frontend/banner.jpg" class="img-responsive" />
+      <div class="properties-sale-text">
+         <a>
+            <h1>Properties For Sale</h1>
+            <p>Listings Will Help You <span>Relax!</span></p>
+         </a>
+      </div>
+   </div>
+
+<!--   <div class="owl-nav disabled">
+      <button type="button" role="presentation" class="owl-prev">
+         <span aria-label="Previous">Prev</span>
+      </button>
+      <button type="button" role="presentation" class="owl-next">
+         <span aria-label="Next">Next</span>
+      </button> 
+   </div>-->
+<!--   <div class="owl-dots">
+      <button role="button" class="owl-dot active">
+         <span></span>
+      </button>
+      <button role="button" class="owl-dot">
+         <span></span>
+      </button>
+      <button role="button" class="owl-dot">
+         <span></span>
+      </button>
+   </div>-->
 </div>
 <div class="row owner-sol-offers-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">
@@ -77,7 +118,7 @@
 </div>
 <div class="row explore-our-listings">
    <div>
-      <a>Explore our Listings</a>
+      <a href="#" class="btn btn-lg">Explore our Listings</a>
    </div>
 </div>
 <div class="row realtors-contractors-bg-img"> 
@@ -87,10 +128,10 @@
          <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
       </div>
       <div class="col-sm-12 col-xs-12 connect-with-us">
-         <a href="#">Connect with us</a>
+         <a href="#" class="btn btn-lg">Connect with us</a>
       </div>
       <div class="col-sm-12 col-xs-12 contact-us">
-         <p>Need some assistance?<a href="#" class="btn-contact-us">Contact us</a></p>
+         <p>Need some assistance?<a href="#" class="btn btn-lg btn-contact-us">Contact us</a></p>
       </div>
    </div>
 </div>
@@ -127,6 +168,7 @@
 @endsection
 
 @section('after-scripts')
+{{ Html::script("js/plugin/owl-carousel/owl-carouse.min.js") }}
 
 <script>
    $(function () {
@@ -135,7 +177,21 @@
          $(".form-we-help-you").toggle();
          e.preventDefault();
       });
-    ;
+
+      $("#owl-carousel").owlCarousel({
+         responsive: {
+            0: {
+               items: 1
+            },
+            600: {
+               items: 1
+            },
+            1000: {
+               items: 1
+            }
+         }
+      });
+
    });
 
 
