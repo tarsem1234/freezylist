@@ -1,99 +1,96 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Sales'))
+@section ('title', ('Landing-Page'))
 
 @section('after-styles')
-{{ Html::style(mix('css/home.css')) }}
+{{ Html::style(mix('css/landing-page.css')) }}
 @endsection 
 
 @section('content')
 <!--<div class="container-fluid">-->
-<div class="row properties-for-sale-bg-img">
-    <img src="/img/frontend/banner.jpg" class="img-responsive" />
-   <div class="properties-sale-text">
-      <a>
-         <h1>Properties For Sale</h1>
-         <p>Listings Will Help You <span>Relax!</span></p>
-      </a>
-   </div>
+<div class="row bg-img">
+   <img src="/img/frontend/banner.jpg" class="img-responsive" />
+   <div class="jquery-carousel">
+
+   </div> 
 </div>
-<div class="row owner-sol-offers-row">
-   <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">
-      <div class="col-sm-12  heading-para">
-         <h3>Our Owner Solutions Offer</h3>
-         <p>Powerful Simplicity, Confidence, and Complete Control</p>
+<div class="row welcome-freezylist-row">
+   <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  welcome-freezylist">
+      <div class="col-sm-12  col-xs-12 heading-para">
+         <h3>Welcome to Freezylist</h3>
+         <p>Save Money & Stress by Hiring a Broker & Listing "By Owner" Simultaneously With Freezylist</p>
          <p class="bottom-para">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
             renters the negotiation power they need to get the best deal on their future home. Because when a homeowner saves on commission, so do 
             potential prospects..it’s a win-win!
          </p>
+         <div class="col-sm-12 col-xs-12 btn-sign-up">
+            <a href="#" class="btn btn-sm">Sign up</a>
+         </div>   
       </div>
+   </div>  
+</div>
+
+
+<div class="row btn-main-support-div">
+   <div class="btn-main-support-row">
+      <!--<div class="grid">-->
+         <a href="#" class="btn btn-sm btn-main">Main</a>
+          <a href="#" class="btn btn-sm btn-support">Support</a>
+         <div class="row images-row">
+            <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+             <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+             <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+             <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+         </div>
+         
+<!--         <div class="grid-item images-row">
+            <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+         </div>
+         <div class="grid-item images-row">
+            <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+         </div>
+         <div class="grid-item images-row">
+            <div class="col-sm-3 col-xs-6 main-support-img">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+         </div>-->
+      </div>
+      <!--<a href="#" class="btn btn-sm btn-support">Support</a>-->
+   </div>
+   <!--   <div class="row images-row">
+         <div class="col-sm-3 col-xs-6 main-support-img">
+            <img src="../../img/frontend/banner.jpg" class="img-responsive">
+         </div>
+         <div class="col-sm-3 col-xs-6 main-support-img">
+            <img src="../../img/frontend/banner.jpg" class="img-responsive">
+         </div>
+         <div class="col-sm-3 col-xs-6 main-support-img ">
+            <img src="../../img/frontend/banner.jpg" class="img-responsive">
+         </div>
+         <div class="col-sm-3 col-xs-6 main-support-img " >
+            <img src="../../img/frontend/banner.jpg" class="img-responsive">
+         </div>
+      </div>-->
+<!--<!--</div>--->
+
+<div class="row need-some-assistance"> 
+   <div class="col-sm-12 col-xs-12">
+      <p>Need some assistance?<a href="#" class="btn btn-lg btn-contact-us">Contact us</a></p>
    </div>
 </div>
-<div class="row col-xs 12 all-icons-row">
-   <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  home-tools-row">
-      <div class="col-sm-4 col-xs-12 img-div">
-         <img src="../../img/frontend/icon1.png" class="img-responsive">
-         <p>Access to free premium home<br>tools</p>
-      </div>
-      <div class="col-sm-4 col-xs-12 img-div">
-         <img src="../../img/frontend/icon2.png" class="img-responsive">
-         <p>Professional home buying & renting<br>guidance.</p>
-      </div>
-      <div class="col-sm-4 col-xs-12 img-div">
-         <img src="../../img/frontend/icon3.png" class="img-responsive">
-         <p>Marketplace of trusted service<br>providers.</p>
-      </div>
-   </div>
-</div>
-<div class="row read-more-bg-black">
-   <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1 read-more-row">
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
-      </div>
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
-      </div>
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
-      </div>
-   </div>
-</div>
-<div class="row recent-listings">
-   <div class="heading-para">
-      <h3>Recent Listings</h3>
-      <p>View our recent listings</p>
-   </div>
-   <div class="row images-row">
-      <div class="col-sm-4 col-xs-12 recent-listings-img">
-         <img src="../../img/frontend/image1.png" class="img-responsive">
-      </div>
-      <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
-         <img src="../../img/frontend/image2.png">
-      </div>
-      <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
-         <img src="../../img/frontend/image3.png">
-      </div>
-   </div>
-</div>
-<div class="row explore-our-listings">
-   <div>
-      <a>Explore our Listings</a>
-   </div>
-</div>
-<div class="row realtors-contractors-bg-img"> 
-   <img src="/img/frontend/contact_image2.png" class="img-responsive" />
-   <div class="realtors-contractors-text">
-      <div class="col-md-8 col-sm-10 col-xs-10 heading">
-         <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
-      </div>
-      <div class="col-sm-12 col-xs-12 connect-with-us">
-         <a href="#">Connect with us</a>
-      </div>
-      <div class="col-sm-12 col-xs-12 contact-us">
-         <p>Need some assistance?<a href="#" class="btn-contact-us">Contact us</a></p>
-      </div>
-   </div>
-</div>
+
 {{ Form::open(['class' => 'form-horizontal form-we-help-you','files' => 'true']) }}
 <div class="form-div">
    <div class="heading">
@@ -135,7 +132,12 @@
          $(".form-we-help-you").toggle();
          e.preventDefault();
       });
-    ;
+//      $.grid.isotope({
+//         filter: '*',
+//         itemSelector: '.grid-item'
+////         layoutMode: 'fitRows'
+//      });
+
    });
 
 

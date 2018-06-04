@@ -45,22 +45,22 @@
       <button type="button" role="presentation" class="owl-next">
          <span aria-label="Next">Next</span>
       </button> 
-   </div>-->
-<!--   <div class="owl-dots">
-      <button role="button" class="owl-dot active">
-         <span></span>
-      </button>
-      <button role="button" class="owl-dot">
-         <span></span>
-      </button>
-      <button role="button" class="owl-dot">
-         <span></span>
-      </button>
-   </div>-->
+   </div> -->
+   <!--            <div class="owl-dots">
+                  <button role="button" class="owl-dot active">
+                     <span></span>
+                  </button>
+                  <button role="button" class="owl-dot">
+                     <span></span>
+                  </button>
+                  <button role="button" class="owl-dot">
+                     <span></span>
+                  </button>
+               </div> -->
 </div>
 <div class="row owner-sol-offers-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">
-      <div class="col-sm-12  heading-para">
+      <div class="col-sm-12 col-xs-12 heading-para">
          <h3>Our Owner Solutions Offer</h3>
          <p>Powerful Simplicity, Confidence, and Complete Control</p>
          <p class="bottom-para">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
@@ -88,14 +88,14 @@
 </div>
 <div class="row read-more-bg-black">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1 read-more-row">
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
+      <div class="col-sm-4 col-xs-4 read-more-info btn-display-none">
+         <a href="#" class="btn">Read More</a>
       </div>
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
+      <div class="col-sm-4 col-xs-12 read-more-info">
+         <a href="#" class="btn">Read More</a>
       </div>
-      <div class="col-sm-4 col-xs-4 read-more-info">
-         <a href="#">Read More</a>
+      <div class="col-sm-4 col-xs-4 read-more-info btn-display-none">
+         <a href="#" class="btn">Read More</a>
       </div>
    </div>
 </div>
@@ -168,7 +168,6 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("js/plugin/owl-carousel/owl-carouse.min.js") }}
 
 <script>
    $(function () {

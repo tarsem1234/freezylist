@@ -1,20 +1,21 @@
 @import "app";
 @import "header";
 @import "footer";
-/*@import "../plugin/owl-carousel/owl-carousel";*/
+@import "../plugin/owl-carousel/_owl-carousel";  
+@import "../plugin/owl-carousel/_owl-carousel-theme";
 
 /*sales-home*/
 body {
    font-family: 'Poppins', sans-serif;
-   background-color: #fff;
+   background-color: #fff; 
 }   
-.owl-carousel {
+.owl-carousel {  
    .owl-item {
-      float:left;
-      margin-left:-30px;
-      margin-right: 30px;  
+      float:left;  
+      /*      margin-left:-30px;
+            margin-right: 30px;   */
       .properties-for-sale-bg-img { 
-         background-image: url("/img/frontend/banner.jpg"); 
+         background-image: url("/img/frontend/banner.jpg");   
          background-repeat: no-repeat;
          background-size: contain;
          position: relative;
@@ -51,6 +52,10 @@ body {
          }
       }
    } 
+   .owl-nav {
+      display: list-item !important;
+      list-style: none;
+   }
 }
 @media screen and (max-width: 1200px) {
    .properties-for-sale-bg-img { 
@@ -168,15 +173,37 @@ body {
             text-decoration: none;
             background-color: #27bbe3;
             color: #fff;
-            padding: 11px 21px;
+            padding: 8px 21px;
             text-transform: uppercase;
             font-size: 12px;
             font-weight: 600;
             line-height: 23px;
+            border-radius: 0;
+            margin: -8px 0px;
+         }
+         a:hover {
+            color: #ece7e7 ;
+            background-color: #049fca;
          }
       }
    }
 }
+@media screen and (max-width: 767px) {
+   .read-more-bg-black {
+      .read-more-row {
+         .btn-display-none {
+            display: none;
+         }
+         .read-more-info {
+            a {
+               padding: 12px 94px; 
+               font-size: 2vw;
+            }
+         }
+      }
+   }
+}
+
 .recent-listings {
    padding: 45px 0;
    .heading-para {
@@ -607,8 +634,8 @@ body {
             }
          }         
       }
-   }
+   } 
 }
-
+ 
 
 /*end*/                
