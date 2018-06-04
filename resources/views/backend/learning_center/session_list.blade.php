@@ -17,7 +17,7 @@
         <h3 class="box-title">All Sessions</h3>
 
         <div class="box-tools pull-right">
-            <a href="{{-- route('admin.sessions.create')--}}" class="btn btn-primary btn-xs">Add Session</a>
+            <!--<a href="{{-- route('admin.sessions.create')--}}" class="btn btn-primary btn-xs">Add Session</a>-->
         </div>
     </div>
     <div class="box-body">
@@ -107,7 +107,7 @@
                             data: {
                                 _method: 'DELETE'
                             },
-                            url: "{{url('/admin/sessions/')}}" + "/" + sessionId,
+                            url: "{{url('/admin/learning-center/sessions/')}}" + "/" + sessionId,
                             success: function (data) {
                                 var msg = '<span>' + data.message + '</span>';
                                 $('#del-success-msg').html(msg);

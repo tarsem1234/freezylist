@@ -27,6 +27,7 @@
                     <tr>
                         <th>#</th>
                         <th>Category Name</th>
+                        <th>Add New Session</th>
                         <th class="actions">Actions</th>
                     </tr>
                 </thead>
@@ -106,7 +107,7 @@
                             data: {
                                 _method: 'DELETE'
                             },
-                            url: "{{url('/admin/categories/')}}" + "/" + categoryId,
+                            url: "{{url('/admin/learning-center/categories/')}}" + "/" + categoryId,
                             success: function (data) {
                                 var msg = '<span>' + data.message + '</span>';
                                 $('#del-success-msg').html(msg);
@@ -123,8 +124,6 @@
                     });
         }
     });
-
-
 </script>
 @endsection
 

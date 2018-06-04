@@ -41,7 +41,12 @@
             {{ Form::open(['route' => 'admin.sessions.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
             @endif
         </div>
+        @if(isset($category))
         {{ Form::hidden('category_id', $category->id) }}
+        @endif
+        @if(isset($categorySession))
+        {{ Form::hidden('category_id', $categorySession->category->id) }}
+        @endif
         <div class="row form-group">
             <div class="col-sm-2">
                 {{ Form::label('name', 'Name:') }}

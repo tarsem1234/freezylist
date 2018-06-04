@@ -21,8 +21,11 @@ class CategorySessionController extends Controller
      */
     public function index()
     {
-        $sessions = CategorySession::with('category')->latest()->get();
+        $sessions = CategorySession::whereHas('category',function($query){
+            $query->where('status', 1)->with('category');
+        })->latest()->get();
 //        dd($sessions->toArray());
+
         return view('backend.learning_center.session_list',
             ['sessions' => $sessions]);
     }
@@ -132,6 +135,7 @@ class CategorySessionController extends Controller
                 $q->whereHas('options')->with('options');
             }])->first();
 //            dd($categorySession->toArray());
+            
             return view('backend.learning_center.session_create',
                 ['categorySession' => $categorySession]);
         }

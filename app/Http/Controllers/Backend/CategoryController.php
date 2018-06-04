@@ -86,7 +86,7 @@ class CategoryController extends Controller
     {
         if ($id) {
             $category = Category::find($id);
-
+            
             return view('backend.learning_center.category_create',
                 ['category' => $category]);
         }

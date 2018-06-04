@@ -16,11 +16,14 @@ Route::delete('forums/reply/delete/{id}', 'ForumController@deleteReply')->name('
 Route::resource('industries', 'IndustryController');
 Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
-Route::resource('categories', 'CategoryController');
-Route::get('categorie/deactivate/{id}', 'CategoryController@deactivate')->name('category.deactivate');
-Route::resource('sessions', 'CategorySessionController');
-Route::get('session/deactivate/{id}', 'CategorySessionController@deactivate')->name('session.deactivate');
-Route::get('sessions/create/{id}', 'CategorySessionController@create')->name('sessionCreate');
+
+Route::resource('learning-center/categories', 'CategoryController');
+Route::get('learning-center/category/activation/{id}', 'CategoryController@deactivate')->name('category.deactivate');
+
+Route::resource('learning-center/sessions', 'CategorySessionController');
+Route::get('learning-center/session/activation/{id}', 'CategorySessionController@deactivate')->name('session.deactivate');
+Route::get('learning-center/sessions/create/{id}', 'CategorySessionController@create')->name('sessionCreate');
+
 Route::resource('document-listing', 'DocumentListingController');
 Route::resource('advertise-images', 'AdvertiseImageController');
 Route::resource('learning-centers', 'LearningCenterController');
