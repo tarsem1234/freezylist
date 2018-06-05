@@ -7,56 +7,37 @@
 @endsection 
 
 @section('content') 
-<!--<div class="container-fluid">-->
-<div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
-   <div class="item row properties-for-sale-bg-img ">
-      <img src="/img/frontend/banner.jpg" class="img-responsive" />
-      <div class="properties-sale-text">
-         <a>
-            <h1>Properties For Sale</h1>
-            <p>Listings Will Help You <span>Relax!</span></p>
-         </a>
+<div class="row">
+   <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
+      <div class="item properties-for-sale-bg-img ">
+         <img src="/img/frontend/banner.jpg" class="img-responsive" />
+         <div class="properties-sale-text">
+            <a>
+               <h1>Properties For Sale</h1>
+               <p>Listings Will Help You <span>Relax!</span></p>
+            </a>
+         </div>
       </div>
-   </div>
 
-   <div class="item row properties-for-sale-bg-img ">
-      <img src="/img/frontend/banner.jpg" class="img-responsive" />
-      <div class="properties-sale-text">
-         <a>
-            <h1>Properties For Sale</h1>
-            <p>Listings Will Help You <span>Relax!</span></p>
-         </a>
+      <div class="item properties-for-sale-bg-img ">
+         <img src="/img/frontend/banner.jpg" class="img-responsive" />
+         <div class="properties-sale-text">
+            <a>
+               <h1>Properties For Sale</h1>
+               <p>Listings Will Help You <span>Relax!</span></p>
+            </a>
+         </div>
+      </div>
+      <div class="item properties-for-sale-bg-img ">
+         <img src="/img/frontend/banner.jpg" class="img-responsive" />
+         <div class="properties-sale-text">
+            <a>
+               <h1>Properties For Sale</h1>
+               <p>Listings Will Help You <span>Relax!</span></p>
+            </a>
+         </div>
       </div>
    </div>
-   <div class="item row properties-for-sale-bg-img ">
-      <img src="/img/frontend/banner.jpg" class="img-responsive" />
-      <div class="properties-sale-text">
-         <a>
-            <h1>Properties For Sale</h1>
-            <p>Listings Will Help You <span>Relax!</span></p>
-         </a>
-      </div>
-   </div>
-
-<!--   <div class="owl-nav disabled">
-      <button type="button" role="presentation" class="owl-prev">
-         <span aria-label="Previous">Prev</span>
-      </button>
-      <button type="button" role="presentation" class="owl-next">
-         <span aria-label="Next">Next</span>
-      </button> 
-   </div> -->
-   <!--            <div class="owl-dots">
-                  <button role="button" class="owl-dot active">
-                     <span></span>
-                  </button>
-                  <button role="button" class="owl-dot">
-                     <span></span>
-                  </button>
-                  <button role="button" class="owl-dot">
-                     <span></span>
-                  </button>
-               </div> -->
 </div>
 <div class="row owner-sol-offers-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">

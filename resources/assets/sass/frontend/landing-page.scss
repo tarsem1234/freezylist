@@ -1,8 +1,8 @@
 @import "app";
 @import "header";
 @import "footer";
-/*@import "../plugin/isotope/_isotope-carousel";*/  
-/*@import "../plugin/owl-carousel/_owl-carousel-theme";*/
+@import "../plugin/jquery-carousel/jquery-carousel";  
+@import "../plugin/jquery-carousel/jquery-carousel-content";
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #fff; 
@@ -18,7 +18,7 @@ body {
       left: 50%;
       transform: translate(-50%,-50%);
       text-align: center;
-
+  
    }
 }
 @media screen and (max-width: 1200px) {
@@ -95,7 +95,7 @@ body {
       text-align: center;
       text-transform:uppercase;
       a {
-         border-radius: 0px;
+         border-radius: 3px;
          color: #ffffff;
          font-size: 15px;
          font-weight: 400;
@@ -104,7 +104,7 @@ body {
       .btn-main {
          background-color: #92c800;
       }
-       .btn-main:hover {
+      .btn-main:hover {
          background-color: #7aa702;
       }
       .btn-support {
@@ -121,6 +121,7 @@ body {
       padding-top: 45px;
       margin-right: 0;
       .main-support-img {
+
          img {
             width: 100%;
          }
