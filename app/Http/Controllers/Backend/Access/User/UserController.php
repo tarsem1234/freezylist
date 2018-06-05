@@ -98,8 +98,8 @@ class UserController extends Controller
      */
     public function edit(User $user, ManageUserRequest $request)
     {
-        $userFullData     = $user->where('id', $user->id)->whereHas('user_users')->with('user_users')->first();
-        $userWithBusiness = $user->where('id', $user->id)->whereHas('business_users')->with('business_users')->first();
+        $userFullData     = $user->where('id', $user->id)->whereHas('user_profile')->with('user_profile')->first();
+        $userWithBusiness = $user->where('id', $user->id)->whereHas('business_profile')->with('business_profile')->first();
 
         $userWithUser     = '';
         $businessIndustry = '';
@@ -109,7 +109,7 @@ class UserController extends Controller
         if ($userWithBusiness) {
             $userWithUser = $userWithBusiness;
 
-            $businessIndustry = Industry::find($userWithBusiness->business_users[0]->industry_id);
+            $businessIndustry = Industry::find($userWithBusiness->business_profile[0]->industry_id);
         }
         $industries = Industry::get();
 
@@ -130,14 +130,14 @@ class UserController extends Controller
     public function update(User $user, UpdateUserRequest $request)
     {
 //        dd($request->all());
-        $userWithBusiness = $user->where('id', $user->id)->whereHas('business_users')->with('business_users')->first();
-        $userFullData     = $user->where('id', $user->id)->whereHas('user_users')->with('user_users')->first();
+        $userWithBusiness = $user->where('id', $user->id)->whereHas('business_profile')->with('business_profile')->first();
+        $userFullData     = $user->where('id', $user->id)->whereHas('user_profile')->with('user_profile')->first();
 
         foreach ($request->assignees_roles as $role) {
             if ($role == config('constant.inverse_user_type.User')) {
                 $input['full_name'] = $request->name;
 
-                if (UserProfile::where('id', $userFullData->user_users->id)->update($input)) {
+                if (UserProfile::where('id', $userFullData->user_profile->id)->update($input)) {
 
                 }
 
@@ -161,7 +161,7 @@ class UserController extends Controller
 
                 $input['company_name'] = $request->company_name;
                 if (BusinessProfile::where('id',
-                        $userWithBusiness->business_users[0]->id)->update($input)) {
+                        $userWithBusiness->business_profile[0]->id)->update($input)) {
 
                 }
                 $this->users->update($user,

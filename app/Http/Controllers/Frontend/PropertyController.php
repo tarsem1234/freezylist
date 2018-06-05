@@ -348,9 +348,71 @@ class PropertyController extends Controller
             });
         }
 
-        $search = $search->with('architechture')->get();
+        $search = $search->with('architechture')->latest()->get();
         dd($search->toArray());
 
         return view('frontend.property.search');
+    }
+
+    public function vacaionSearch()
+    {
+        return view('frontend.property.vacation_search');
+    }
+
+    public function vacaionSearching(Request $request)
+    {
+        dd($request->all());
+
+        $search = new VacationProperty();
+
+        if ($request->category) {
+            if ($request->category == "Timeshare") {
+                $search = $search->where('property_type', 'LIKE',
+                    '%'.config('constant.inverse_vacation_property_type.Timeshare').'%');
+            } elseif ($request->category == "Owner Property") {
+                $search = $search->where('property_type', 'LIKE',
+                    '%'.config('constant.inverse_vacation_property_type.Owner Property').'%');
+            }
+        }
+
+        if ($request->region) {
+            $search = $search->where('region_id', 'LIKE',
+                '%'.$request->region.'%');
+        }
+        if ($request->beds) {
+            $search = $search->where('bedrooms', 'LIKE',
+                '%'.$request->beds.'%');
+        }
+        if ($request->baths) {
+            $search = $search->where('bathrooms', 'LIKE',
+                '%'.$request->baths.'%');
+        }
+
+        if ($request->pricefrom && $request->priceto) {
+            $search = $search->whereBetween('price',
+                [$request->pricefrom, $request->priceto]);
+        }
+//        if ($request->booking_date) {
+//            $search = $search->whereBetween('price',
+//                [$request->pricefrom, $request->priceto]);
+//        }
+
+        if ($request->locks) {
+            $search = $search->where('lock_out_unit', 'LIKE',
+                '%'.config('constant.inverse_lock_out_unit'.$request->locks).'%');
+        }
+        if ($request->exchange_timeshare) {
+            $search = $search->where('exchange_timeshare', 'LIKE',
+                '%'.config('constant.inverse_exchange_timeshare'.$request->exchange_timeshare).'%');
+        }
+        if ($request->is_available_for_sale) {
+            $search = $search->where('is_available_for_sale', 'LIKE',
+                '%'.config('constant.inverse_is_available_for_sale'.$request->is_available_for_sale).'%');
+        }
+
+        $search = $search->latest()->get();
+        dd($search->toArray());
+
+        return view('frontend.property.vacation_search');
     }
 }

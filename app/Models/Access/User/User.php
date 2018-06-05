@@ -66,12 +66,12 @@ class User extends Authenticatable
         $this->table = config('access.users_table');
     }
 
-    public function business_users()
+    public function business_profile()
     {
-        return $this->hasMany('App\Models\BusinessProfile');
+        return $this->hasOne('App\Models\BusinessProfile');
     }
 
-    public function user_users()
+    public function user_profile()
     {
         return $this->hasOne('App\Models\UserProfile');
     }

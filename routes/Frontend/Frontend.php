@@ -16,9 +16,14 @@ Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('load
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
 Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacations-home');
-
+// Rent Sale search
 Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
 Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
+
+// Vacation search
+Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name('vacaionSearch');
+Route::post('property/vacaion/search/view',
+    'PropertyController@vacaionSearching')->name('vacaionSearching');
 
 Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
 /*
@@ -51,21 +56,30 @@ Route::group(['middleware' => 'auth'],
         Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
 
         Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
-
     });
-        //property
-        Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
-        Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
+    //property
+    Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
+    Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
 
-        Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
-        Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
+    Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
+    Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
 
-        Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
-        Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
- 
-        //Learning Center
-        Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-        Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
-        Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
-        Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
+    Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
+    Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
+
+    //Learning Center
+    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+    Route::get('learning-center/learning_topic/{id}',
+        'LearningCenterController@learningTopic')->name('learning.topic');
+    Route::get('learning-center/learning_session/{id}',
+        'LearningCenterController@learningSession')->name('learning.session');
+    Route::post('learning-center/learning_session/submit_answer',
+        'LearningCenterController@submitAnswer')->name('submit.answer');
+
+    //Favorites
+    Route::get('favorite', 'FavoriteController@favoriteStore')->name('favorite.store');
+    //Edit Loggedin Profile
+        Route::get('profile/edit/{id}', 'User\DashboardController@profileEdit')->name('profile.edit');
+        Route::get('profile/update/save', 'User\DashboardController@profileUpdate')->name('profileUpdateSave');
+
 });

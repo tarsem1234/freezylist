@@ -19,13 +19,13 @@ class DashboardController extends Controller
     public function index()
     {
         //get business profile
-        $businessProfiles = User::whereHas('business_users')->with('business_users')->count();
+        $businessProfiles = User::whereHas('business_profile')->with('business_profile')->count();
 
         //deactivated users
         $deactivatedUsers = User::where('status',0)->count();
 
         //get user profile
-        $userUser = User::whereHas('user_users')->with('user_users')->count();
+        $userUser = User::whereHas('user_profile')->with('user_profile')->count();
 
         //get rent property
         $rents    = Property::where('property_type',
