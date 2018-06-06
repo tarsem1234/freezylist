@@ -33,7 +33,7 @@ class RegisterRequest extends Request
             'zip_code' => 'required',
             'phone_no' => 'required',
         ];
-        if ($this->user_type == 'user') {
+        if ($this->user_type == config('constant.user_type.3')) {
             $rules += [
                 'name' => 'required',
                 'address' => 'required',
@@ -42,10 +42,10 @@ class RegisterRequest extends Request
                 'loan_status' => 'required',
                 'first_name' => 'required',
                 'last_name' => 'required',
-//                'secure_code' => 'required',
+                'electronic_signature' => 'required',
             ];
         }
-        if ($this->user_type == 'business') {
+        if ($this->user_type == config('constant.user_type.2')) {
             $rules += [
                 'company_name' => 'required',
                 'company_address' => 'required',

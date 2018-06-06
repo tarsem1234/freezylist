@@ -15,6 +15,7 @@
         <div class="row">
             <div class="col-md-8 col-xs-12 col-sm-9 col-lg-8">
                 {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                 @if($user->user_profile)
                 <div class="form-group">
                     <label for="inputEmail3" class="col-sm-4 control-label">Name</label>
@@ -64,41 +65,26 @@
                 <div class="form-group">
                     <label for="inputEmail3" class="col-sm-4 control-label">State</label>
                     <div class="col-sm-8">
-                        <select class="form-control valid" name="state" id="state" data-rule-required="true" data-msg-required="Please select state" aria-required="true" aria-invalid="false">
-                            <option value="{{ $state->id }}">{{ $state->state }}</option>
-                            @foreach($allStates as $state)
-                            <option id="Alabama" value="{{ $state->id }}">{{ $state->state }}</option>;
-                            @endforeach
-                        </select>
+                        {{ Form::text('state', $state->state, ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="inputEmail3" class="col-sm-4 control-label">County</label>
                     <div class="col-sm-8">
-                        <select class="form-control valid" name="county" id="county" data-rule-required="true" data-msg-required="Please select county" aria-required="true" aria-invalid="false">
-                            <option value="{{ $user->county }}">{{ $user->county }}</option>
-                            @foreach($counties as $county)
-                            <option id="Alabama" value="{{ $county->county }}">{{  $county->county }}</option>;
-                            @endforeach
-                        </select>
+                        {{ Form::text('county', $user->county, ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="inputEmail3" class="col-sm-4 control-label">City</label>
                     <div class="col-sm-8">
-                        <select class="form-control" name="city" id="city" data-rule-required="true" data-msg-required="Please select city" aria-required="true">
-                            <option value="{{ $user->city }}">{{ $user->city }}</option>
-                            @foreach($cities as $city)
-                            <option id="Ackley" value="{{ $city->city }}">{{ $city->city }}</option>;
-                            @endforeach
-                        </select>
+                        {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                     </div>
                 </div>
                 @if(isset($user->user_profile->address))
                 <div class="form-group">
                     <label for="inputEmail3" class="col-sm-4 control-label">Address</label>
                     <div class="col-sm-8">
-                        <textarea id="address" name="address" rows="10" style="width: 100%;">{{ $user->user_profile->address }}</textarea>
+                        {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
                     </div>
                 </div>
                 @endif
@@ -295,16 +281,27 @@
                                 <input type="file" name="photoimg" id="photoimg" class="form-control">
                             </div>
                         </div>
-
                     </form>
                 </div>
 
             </div>
         </div>
-
     </div>
 </div>
 @endsection
 @section('after-scripts')
-
+<script>
+    $(document).ready(function () {
+        $("#fname").blur(function () {
+            $("#mname").blur(function () {
+                $("#lname").blur(function () {
+                    var fname = $("#fname").val(),
+                            mname = $("#mname").val(),
+                            lname = $("#lname").val();
+                    $('#signature').val(fname + ' ' + mname + ' ' + lname);
+                });
+            });
+        });
+    });
+</script>
 @endsection

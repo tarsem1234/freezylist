@@ -17,6 +17,8 @@ use App\Models\SubscribeServices;
 use App\Models\Access\User\User;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\RegisterRequest;
+use App\Http\Requests\Frontend\UpdateRegisterRequest;
+use Auth;
 
 /**
  * Class LanguageController.
@@ -85,19 +87,19 @@ class RegisterController extends Controller
 
 //                    $fullName = implode(' ', $request->full_name);
 
-                    $userProfile->user_id       = $user->id;
-                    $userProfile->full_name     = $data['name'];
-                    $userProfile->address     = $data['address'];
-                    $userProfile->share_profile = config('constant.inverse_share_profile.'.$data['share_profile']);
-                    $userProfile->loan_status   = config('constant.inverse_loan_status.'.$data['loan_status']);
-                    $userProfile->first_name    = $data['first_name'];
-                    $userProfile->middle_name   = $data['middle_name'];
-                    $userProfile->last_name     = $data['last_name'];
+                    $userProfile->user_id              = $user->id;
+                    $userProfile->full_name            = $data['name'];
+                    $userProfile->address              = $data['address'];
+                    $userProfile->share_profile        = config('constant.inverse_share_profile.'.$data['share_profile']);
+                    $userProfile->loan_status          = config('constant.inverse_loan_status.'.$data['loan_status']);
+                    $userProfile->first_name           = $data['first_name'];
+                    $userProfile->middle_name          = $data['middle_name'];
+                    $userProfile->last_name            = $data['last_name'];
                     $userProfile->electronic_signature = $data['electronic_signature'];
 //                    $user->secure_code = $data['phone_no'];
                     if ($userProfile->save()) {
 
-                        $user->attachRole(config('constant.inverse_user_type.user'));   //assign user role
+                        $user->attachRole(config('constant.inverse_user_type.User'));   //assign user role
 
                         foreach ($data['interest'] as $interest) {
                             $userInterest = new UserInterest();
@@ -125,7 +127,7 @@ class RegisterController extends Controller
 
                     if ($businessProfile->save()) {
 
-                        $user->attachRole(config('constant.inverse_user_type.business'));   //assign business role
+                        $user->attachRole(config('constant.inverse_user_type.Business'));   //assign business role
 
                         if ($data['services']) {
                             foreach ($data['services'] as $service) {
@@ -158,8 +160,7 @@ class RegisterController extends Controller
                     $q->with('user_interests');
                 }])->with('business_profile')->first();
 
-        $state     = State::where('id', $user->state_id)->first();
-        $allStates = State::get();
+        $state = State::where('id', $user->state_id)->first();
         if ($user->business_profile) {
             $industry      = Industry::where('id',
                     $user->business_profile->industry_id)->whereHas('services')->with('services')->first();
@@ -169,13 +170,71 @@ class RegisterController extends Controller
         $counties = County::get();
 
 //        dd($user->toArray());
-        return view('frontend.user.profile_edit')->with(compact('allStates',
-                    'user', 'state', 'cities', 'counties', 'allIndustries','industry'));
+        return view('frontend.user.profile_edit')->with(compact('user', 'state',
+                    'cities', 'counties', 'allIndustries', 'industry'));
     }
 
-    public function profileUpdate(Request $request)
+    public function profileUpdate(UpdateRegisterRequest $request)
     {
+//        , $userId, $userProfileId
+        $dd = Auth::id();
+
+        $a = User::where('id',$dd)->with('user_profile')->first();
+        dd($a->toArray());
         dd($request->all());
+
+        $data       = $request->all();
+        $checkState = State::where('state', $data['state'])->first();
+
+        if (!$checkState) {
+            return redirect()->route('frontend.rentCreate')->with('flash_danger',
+                    'State not found.');
+        }
+
+        if ($data['password'] && $data['password_confirmation']) {
+            $this->validate($request,
+                [
+                'password' => 'required|min:6|confirmed',
+            ]);
+            $input['password'] = bcrypt($data['password']);
+        }
+
+        $input['name']     = $data['name'];
+        $input['zip_code'] = $data['zip_code'];
+        $input['county']   = $data['county'];
+        $input['city']     = $data['city'];
+        $input['address']  = $data['address'];
+        $input['phone_no'] = $data['phone_no'];
+
+        if (User::where('id', $userId)->update($input)) {
+
+            if ($data['user_type'] == config('constant.user_type.3')) {
+                $userInput['share_profile']        = config('constant.inverse_share_profile.'.$data['share_profile']);
+                $userInput['loan_status']          = config('constant.inverse_loan_status.'.$data['loan_status']);
+                $userInput['first_name']           = $data['first_name'];
+                $userInput['middle_name']          = $data['middle_name'];
+                $userInput['last_name']            = $data['last_name'];
+                $userInput['electronic_signature'] = $data['electronic_signature'];
+                if (UserProfile::where('id', $userProfileId)->update($userInput)) {
+
+                    foreach ($data['interest'] as $interest) {
+
+                            $userInterest = new UserInterest();
+
+                            $userInterest->user_profile_id = $userProfile->id;
+                            $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                            $userInterest->save();
+                        }
+
+                    return redirect()->route('admin.document-listing.index')->with('flash_success',
+                            'Document listing updated successfully.');
+                }
+            }
+        }
+
+
+
+
 
         return view('frontend.user.profile_edit', ['user' => $user]);
     }
