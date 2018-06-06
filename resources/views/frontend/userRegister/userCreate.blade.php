@@ -104,12 +104,17 @@
                 <div class="form-group">
                     {{ Form::label('Full (Legal) Name', 'Full (Legal) Name', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        {{ Form::text('first_name', null, ['class' => 'form-control', 'placeholder' => 'First Name']) }}
-                        {{ Form::text('middle_name', null, ['class' => 'form-control', 'placeholder' => 'Middle Name']) }}
-                        {{ Form::text('last_name', null, ['class' => 'form-control', 'placeholder' => 'Last Name']) }}
+                        {{ Form::text('first_name', null, ['id'=>'fname', 'class' => 'form-control', 'placeholder' => 'First Name']) }}
+                        {{ Form::text('middle_name', null, ['id'=>'mname', 'class' => 'form-control', 'placeholder' => 'Middle Name']) }}
+                        {{ Form::text('last_name', null, ['id'=>'lname', 'class' => 'form-control', 'placeholder' => 'Last Name']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-
+                <div class="form-group">
+                    <label for="inputEmail3" class="col-md-4 control-label">Signature:</label>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="">
+                    </div>
+                </div>
                 <div class="form-group">
                     <div class="col-md-6 col-md-offset-4">
                         {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
@@ -129,9 +134,20 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 <script>
+$(document).ready(function () {
+    $("#fname").blur(function () {
+        $("#mname").blur(function () {
+            $("#lname").blur(function () {
+                var fname = $("#fname").val(),
+                        mname = $("#mname").val(),
+                        lname = $("#lname").val();
+                $('#signature').val(fname + ' ' + mname + ' ' + lname);
+            });
+        });
+    });
+});
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#postal_code').val('');
@@ -141,14 +157,13 @@ google.maps.event.addDomListener(window, 'load', function () {
         var address = place.formatted_address;
         var mesg = "Address: " + address;
         $('#formatted_address').val(address);
-
         var address_components = place.address_components;
 //        console.log(address_components);
         $.each(address_components, function (index, component, e) {
             var types = component.types;
             $.each(types, function (index, type) {
 
-                if (type == 'locality' || type =='sublocality_level_1') {
+                if (type == 'locality' || type == 'sublocality_level_1') {
                     $('#city').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_1') {

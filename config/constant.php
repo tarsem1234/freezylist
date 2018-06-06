@@ -17,12 +17,12 @@ return[
         'Timeshare rentals' => 4,
     ],
     'share_profile' => [
-        0 => 'No',
         1 => 'Yes',
+        0 => 'No',
     ],
     'inverse_share_profile' => [
-        'No' => 0,
         'Yes' => 1,
+        'No' => 0,
     ],
     'loan_status' => [
         0 => 'Not approved',

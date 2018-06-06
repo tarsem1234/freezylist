@@ -86,13 +86,14 @@ class RegisterController extends Controller
 //                    $fullName = implode(' ', $request->full_name);
 
                     $userProfile->user_id       = $user->id;
-                    $userProfile->full_name          = $data['name'];
+                    $userProfile->full_name     = $data['name'];
+                    $userProfile->address     = $data['address'];
                     $userProfile->share_profile = config('constant.inverse_share_profile.'.$data['share_profile']);
                     $userProfile->loan_status   = config('constant.inverse_loan_status.'.$data['loan_status']);
                     $userProfile->first_name    = $data['first_name'];
                     $userProfile->middle_name   = $data['middle_name'];
                     $userProfile->last_name     = $data['last_name'];
-//                    $user->electronic_signature = $data['phone_no'];
+                    $userProfile->electronic_signature = $data['electronic_signature'];
 //                    $user->secure_code = $data['phone_no'];
                     if ($userProfile->save()) {
 
@@ -147,5 +148,35 @@ class RegisterController extends Controller
 
         return view('frontend.userRegister.UserCreate')->with('flash_danger',
                 'Enter data correctly.');
+    }
+
+    public function profileEdit($id)
+    {
+        $user = User::where('id', $id)->where(function($query) {
+                $query->whereHas('user_profile')->orWhereHas('business_profile');
+            })->with(['user_profile' => function($q) {
+                    $q->with('user_interests');
+                }])->with('business_profile')->first();
+
+        $state     = State::where('id', $user->state_id)->first();
+        $allStates = State::get();
+        if ($user->business_profile) {
+            $industry      = Industry::where('id',
+                    $user->business_profile->industry_id)->whereHas('services')->with('services')->first();
+            $allIndustries = Industry::get();
+        }
+        $cities   = City::get();
+        $counties = County::get();
+
+//        dd($user->toArray());
+        return view('frontend.user.profile_edit')->with(compact('allStates',
+                    'user', 'state', 'cities', 'counties', 'allIndustries','industry'));
+    }
+
+    public function profileUpdate(Request $request)
+    {
+        dd($request->all());
+
+        return view('frontend.user.profile_edit', ['user' => $user]);
     }
 }
