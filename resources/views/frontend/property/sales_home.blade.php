@@ -85,15 +85,17 @@
       <h3>Recent Listings</h3>
       <p>View our recent listings</p>
    </div>
-   <div class="row images-row">
-      <div class="col-sm-4 col-xs-12 recent-listings-img">
-         <img src="../../img/frontend/image1.png" class="img-responsive">
-      </div>
-      <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
-         <img src="../../img/frontend/image2.png">
-      </div>
-      <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
-         <img src="../../img/frontend/image3.png">
+   <div class="col-sm-12 images-row">
+      <div class="row">
+         <div class="col-sm-4 col-xs-12 recent-listings-img">
+            <img src="../../img/frontend/image1.png" class="img-responsive">
+         </div>
+         <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
+            <img src="../../img/frontend/image2.png">
+         </div>
+         <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
+            <img src="../../img/frontend/image3.png">
+         </div>
       </div>
    </div>
 </div>

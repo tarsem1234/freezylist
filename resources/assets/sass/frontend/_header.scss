@@ -28,6 +28,7 @@ header {
       .right-side {
          padding-top: 13px;
          text-align: right;
+         padding-right:0;
          a {
             margin-left: 25px;
             color: #fff;
@@ -53,12 +54,12 @@ header {
       border: 0;
       margin-bottom: 0;
       padding: 0 120px;
-
       .navbar-row {  
          .left-side {
             padding: 12px 0 ;
          }
          .navbar-collapse {
+            padding-right:0;
             .navbar-right {
                padding:32.5px 15px;
                padding-left:0;
@@ -158,13 +159,14 @@ header {
       }
    }
 }  
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 767px) { 
    header { 
       .navbar {
          .navbar-row { 
             button {
                margin-top: 24px;
                border-radius: 0;
+               margin-right:0;
                .icon-bar {
                   background-color: #000;  
                }

@@ -9,11 +9,11 @@
 @section('content')
 <!--<div class="container-fluid">-->
 <div class="row bg-img">
-   <img src="/img/frontend/banner.jpg" class="img-responsive" />
+   <img src="/img/frontend/landing-page.jpg" class="img-responsive" />
    <div class="jquery-carousel">
       <div class="carousel">
-         <div class="slides">
-            <div class="slideItem">
+         <div class="col-sm-12 col-xs-12 slides">
+            <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -21,7 +21,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="slideItem">
+            <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image2.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -29,7 +29,23 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="slideItem">
+            <div class="col-xs-12 slideItem">
+               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <div class="shadow">
+                  <div class="shadowLeft"></div>
+                  <div class="shadowMiddle"></div>
+                  <div class="shadowRight"></div>
+               </div>
+            </div>
+            <div class="col-xs-12 slideItem">
+               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <div class="shadow">
+                  <div class="shadowLeft"></div>
+                  <div class="shadowMiddle"></div>
+                  <div class="shadowRight"></div>
+               </div>
+            </div>
+            <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -45,7 +61,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="slideItem">
+            <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -53,7 +69,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="slideItem">
+            <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -61,33 +77,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
-               <div class="shadow">
-                  <div class="shadowLeft"></div>
-                  <div class="shadowMiddle"></div>
-                  <div class="shadowRight"></div>
-               </div>
-            </div>
-            <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
-               <div class="shadow">
-                  <div class="shadowLeft"></div>
-                  <div class="shadowMiddle"></div>
-                  <div class="shadowRight"></div>
-               </div>
-            </div>
-
-
-
          </div> 
-<!--       <div class="nextButton">
-
-         </div>
-         <div class="prevButton">
-
-         </div>-->
-        
       </div>
    </div> 
 </div>
@@ -106,27 +96,16 @@
       </div>
    </div>  
 </div>
-
-
 <div class="row btn-main-support-div">
    <div class="btn-main-support-row">
       <div class="filter-button-group">
          <a data-filter="main" class="btn btn-sm btn-main">Main</a>
          <a  data-filter="support" class="btn btn-sm btn-support">Support</a>
       </div>
-      <div class="row images-row">
-         <div class="grid">
+      <div class="col-sm-12 images-row">
+         <div class="row grid">
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
-            </div>
-            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
-            </div>
-            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
-            </div>
-            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
                <img src="../../img/frontend/banner.jpg" class="img-responsive">
@@ -139,6 +118,15 @@
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
+            </div>
+            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+            </div>
+            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
+               <img src="../../img/frontend/image3.png" class="img-responsive">
+            </div>
+            <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
+               <img src="../../img/frontend/banner.jpg" class="img-responsive">
             </div>
          </div>
       </div>
@@ -188,26 +176,28 @@
 <script>
    $(function () {
 
+      /*form-open*/
       $(".btn-contact-us").click(function (e) {
          $(".form-we-help-you").toggle();
          e.preventDefault();
       });
 
+      /*isotope-plugin*/
       var $grid = $('.grid').isotope({
          itemSelector: '.main-support-img'
 //                 layoutMode: 'fitRows'
       });
-
       $('.filter-button-group a').on('click', function () {
          var filterValue = $(this).attr('data-filter');
          $grid.isotope({
             filter: function () {
-               return $(this).attr('data-filter') == filterValue;
+               return $(this).attr('data-filter') === filterValue;
             }
          });
       });
       $('.filter-button-group a').first().trigger('click');
 
+      /*jquery-carousel-plugin*/
       $('.carousel').carousel({
          carouselWidth: 930,
          carouselHeight: 330,

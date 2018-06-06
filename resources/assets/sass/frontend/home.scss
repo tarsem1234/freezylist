@@ -228,7 +228,6 @@ body {
    .images-row {
       padding: 0 120px;
       padding-top: 45px;
-      margin-right: 0;
       .recent-listings-img {
          img {
             width: 100%;
@@ -568,8 +567,7 @@ body {
          }
 
          .input-text-row {
-            padding-left: 0;
-            padding-bottom: 22px;
+            padding: 0 0 22px 0;
             .p-left-0 {
                padding-left: 0;
             }
@@ -579,6 +577,7 @@ body {
          }
          .comment-textarea {
             padding-left: 0;
+            padding-right: 0;
          }
          .btn-send {
             padding-left: 15px;
@@ -636,6 +635,6 @@ body {
       }
    } 
 }
- 
+
 
 /*end*/                

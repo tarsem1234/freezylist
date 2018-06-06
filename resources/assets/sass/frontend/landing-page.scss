@@ -8,17 +8,17 @@ body {
    background-color: #fff; 
 } 
 .bg-img { 
-   background-image: url("/img/frontend/banner.jpg");   
-   background-repeat: no-repeat;
+   background-image: url("/img/frontend/landing-page.jpg");   
+   background-repeat: no-repeat; 
    background-size: contain;
    position: relative;
    .jquery-carousel {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%,-50%);
+      transform: translate(-50%,-50%); 
       text-align: center;
-  
+
    }
 }
 @media screen and (max-width: 1200px) {
@@ -119,9 +119,7 @@ body {
    .images-row {
       padding: 0 120px;
       padding-top: 45px;
-      margin-right: 0;
       .main-support-img {
-
          img {
             width: 100%;
          }
@@ -138,15 +136,29 @@ body {
 }
 @media screen and (max-width: 767px) {
    .btn-main-support-div{ 
+      padding-bottom:20px;
+      .btn-main-support-row { 
+         text-align: center;
+         text-transform:uppercase;
+         a {
+            margin-left: 14px; 
+         }
+      }
       .images-row {
          padding-top: 20px;
          margin-left: 0;
          .main-support-img {
-            padding: 25px 0;
+            padding: 25px 15px;
          }
-         /*            .p-bottom-0 {
-                        padding-bottom: 0; 
-                     }*/
+      }
+   }
+}
+@media screen and (max-width: 435px) {
+   .btn-main-support-div{ 
+      .btn-main-support-row { 
+         a {
+            padding: 1vw 7vw;
+         }
       }
    }
 }
@@ -178,8 +190,19 @@ body {
       color: #25bbe2;
       border-color: #fff;
    }
-   a:active {
-      color: #25bbe2;
+   /*   a:active {
+         color: #fff !important;
+      }*/
+}
+@media screen and (max-width: 453px) {
+   .need-some-assistance { 
+      p {
+         font-size: 3.7vw;
+         a {
+            padding: 2.5vw 4.5vw;
+            font-size: 3vw;
+         }
+      }
    }
 }
 
@@ -243,8 +266,7 @@ body {
          }
 
          .input-text-row {
-            padding-left: 0;
-            padding-bottom: 22px;
+            padding: 0 0 22px 0;
             .p-left-0 {
                padding-left: 0;
             }
@@ -254,6 +276,7 @@ body {
          }
          .comment-textarea {
             padding-left: 0;
+            padding-right: 0;
          }
          .btn-send {
             padding-left: 15px;
