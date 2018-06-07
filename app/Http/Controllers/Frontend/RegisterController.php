@@ -176,19 +176,12 @@ class RegisterController extends Controller
 
     public function profileUpdate(UpdateRegisterRequest $request)
     {
-//        , $userId, $userProfileId
-        $dd = Auth::id();
-
-        $a = User::where('id',$dd)->with('user_profile')->first();
-        dd($a->toArray());
-        dd($request->all());
-
+//        dd($request->all());
         $data       = $request->all();
         $checkState = State::where('state', $data['state'])->first();
 
         if (!$checkState) {
-            return redirect()->route('frontend.rentCreate')->with('flash_danger',
-                    'State not found.');
+            return redirect()->back()->with('flash_danger', 'State not found.');
         }
 
         if ($data['password'] && $data['password_confirmation']) {
@@ -199,42 +192,71 @@ class RegisterController extends Controller
             $input['password'] = bcrypt($data['password']);
         }
 
-        $input['name']     = $data['name'];
         $input['zip_code'] = $data['zip_code'];
         $input['county']   = $data['county'];
         $input['city']     = $data['city'];
-        $input['address']  = $data['address'];
         $input['phone_no'] = $data['phone_no'];
 
-        if (User::where('id', $userId)->update($input)) {
+        if (User::where('id', Auth::id())->update($input)) {
 
             if ($data['user_type'] == config('constant.user_type.3')) {
+
+                $loggedInUser = User::where('id', Auth::id())->with('user_profile')->first();
+
+                $userInput['full_name']            = $data['name'];
+                $userInput['address']              = $data['address'];
                 $userInput['share_profile']        = config('constant.inverse_share_profile.'.$data['share_profile']);
                 $userInput['loan_status']          = config('constant.inverse_loan_status.'.$data['loan_status']);
                 $userInput['first_name']           = $data['first_name'];
                 $userInput['middle_name']          = $data['middle_name'];
                 $userInput['last_name']            = $data['last_name'];
                 $userInput['electronic_signature'] = $data['electronic_signature'];
-                if (UserProfile::where('id', $userProfileId)->update($userInput)) {
 
+                if (UserProfile::where('id', $loggedInUser->user_profile->id)->update($userInput)) {
+
+                    $ifInterestExist = UserInterest::where('user_profile_id',
+                            $loggedInUser->user_profile->id)->forcedelete();
                     foreach ($data['interest'] as $interest) {
+                        $userInterest = new UserInterest();
 
-                            $userInterest = new UserInterest();
+                        $userInterest->user_profile_id = $loggedInUser->user_profile->id;
+                        $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                        $userInterest->save();
+                    }
 
-                            $userInterest->user_profile_id = $userProfile->id;
-                            $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
-                            $userInterest->save();
+                    return redirect()->route('frontend.user.dashboard')->with('flash_success',
+                            'User updated successfully.');
+                }
+            }
+
+            if ($data['user_type'] == config('constant.user_type.2')) {
+
+                $loggedInUser = User::where('id', Auth::id())->with('business_profile')->first();
+
+                $businessInput['company_name']    = $data['company_name'];
+                $businessInput['company_address'] = $data['company_address'];
+                $businessInput['company_website'] = $data['company_website'];
+                $businessInput['industry_id']     = $data['industry'];
+                $businessInput['area_of_service'] = $data['area_of_service'];
+
+                if (BusinessProfile::where('id',
+                        $loggedInUser->business_profile->id)->update($businessInput)) {
+                    if ($data['services']) {
+                        foreach ($data['services'] as $service) {
+                            $ifexists                      = SubscribeServices::where('user_id',
+                                    Auth::id())->where('service_id',$service)->forcedelete();
+                            $subscribeServices             = new SubscribeServices;
+                            $subscribeServices->service_id = $service;
+                            $subscribeServices->user_id    = Auth::id();
+                            $subscribeServices->save();
                         }
+                    }
 
-                    return redirect()->route('admin.document-listing.index')->with('flash_success',
-                            'Document listing updated successfully.');
+                    return redirect()->route('frontend.user.dashboard')->with('flash_success',
+                            'User updated successfully.');
                 }
             }
         }
-
-
-
-
 
         return view('frontend.user.profile_edit', ['user' => $user]);
     }

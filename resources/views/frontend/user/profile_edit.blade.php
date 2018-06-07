@@ -1,304 +1,362 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-<div class="row">
-    {{-- dd($user->toArray()) --}}
+{{-- dd($user->toArray()) --}}
 
-    <div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
-        @if(isset($user->user_profile))
-        <h4>Edit User Profile</h4>
-        @endif
-        @if(isset($user->business_profile))
-        <h4>Edit Business Profile</h4>
-        @endif
+<div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
+    @if(isset($user->user_profile))
+    <h4>Edit User Profile</h4>
+    @endif
+    @if(isset($user->business_profile))
+    <h4>Edit Business Profile</h4>
+    @endif
 
-        <div class="row">
-            <div class="col-md-8 col-xs-12 col-sm-9 col-lg-8">
-                {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                {{ Form::hidden('user_type', config('constant.user_type.3')) }}
-                @if($user->user_profile)
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Name</label>
-                    <div class="col-sm-8">
-                        @if(isset($user->user_profile))
-                        <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" data-rule-minlength="1" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
-                        @endif
-                        @if(isset($user->business_profile))
-                        <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" data-rule-minlength="1" id="name" name="name" value="{{ $user->business_profile->company_name }}" aria-required="true">
-                        @endif
-                    </div>
+    <div class="row">
+        <div class="col-sm-8">
+            {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+            @if($user->user_profile)
+            {{ Form::hidden('user_type', config('constant.user_type.3')) }}
+            @endif
+            @if($user->business_profile)
+            {{ Form::hidden('user_type', config('constant.user_type.2')) }}
+            @endif
+            @if($user->user_profile)
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Name</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" data-rule-minlength="1" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
                 </div>
-                @endif
-                @if($user->business_profile)
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Company Name</label>
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" data-rule-required="true" id="bcompany" name="company_name" value="{{ $user->business_profile->company_name }}" aria-required="true">
-                    </div>
-
-                </div>
-                @endif
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Email</label>
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" id="email" data-rule-required="true" data-rule-email="true" data-msg-required="Please enter email" name="email" value="{{ $user->email }}" readonly="readonly" aria-required="true">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">New Password (optional)</label>
-                    <div class="col-sm-8">
-                        <input type="password" class="form-control" id="npassword" data-rule-minlength="5" data-rule-maxlength="20" data-msg-required="Please enter password" name="password" value="">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Confirm Password (optional)</label>
-                    <div class="col-sm-8">
-                        <input type="password" class="form-control" id="ncpassword" data-rule-minlength="5" data-rule-maxlength="20" data-rule-equalto="#npassword" data-msg-equalto="Password and confirm password fields do not match" data-msg-required="Please confirm password" name="password_confirmation" value="">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Zip Code</label>
-                    <div class="col-sm-8">
-                        {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">State</label>
-                    <div class="col-sm-8">
-                        {{ Form::text('state', $state->state, ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">County</label>
-                    <div class="col-sm-8">
-                        {{ Form::text('county', $user->county, ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">City</label>
-                    <div class="col-sm-8">
-                        {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
-                    </div>
-                </div>
-                @if(isset($user->user_profile->address))
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Address</label>
-                    <div class="col-sm-8">
-                        {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
-                    </div>
-                </div>
-                @endif
-                @if(isset($user->business_profile))
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Company Address</label>
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter address" id="address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
-                    </div>
-                </div>
-                @endif
-                @if(isset($user->business_profile))
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Company Website</label>
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" id="burl" name="company_website" value="{{ $user->business_profile->company_website }}">
-                    </div>
-                </div>
-                @endif
-                <!--                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-                                            <input type="hidden" class="form-control" id="latitude" name="latitude" value="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-                                            <input type="hidden" class="form-control" id="longitude" name="longitude" value="">
-                                        </div>
-                                    </div>
-                                </div>-->
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Phone</label>
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
-                    </div>
-                </div>
-
-                @if(isset($user->business_profile))
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Industry:</label>
-                    <div class="col-sm-8">
-                        <select class="form-control valid" name="industry" id="industry">
-                            <option value="">{{ $industry->industry }}</option>
-                            @foreach($allIndustries as $inds)
-                            <option id="" value="{{ $inds->id }}">{{ $inds->industry }}</option>;
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Services:</label>
-                    <div class="col-sm-8" id="businesssignup-checkbox">
-                        <div id="afererror">
-                            <div class="selectBox">
-                                <select style="padding:8px">
-                                    <option disabled="disabled" selected="" hidden="">Select Service</option>
-                                </select>
-                                <div class="overSelect"></div>
-                            </div>
-                            @foreach($industry->services as $service)
-                            <div id="checkboxes" style="padding: 8px; display: block;"><label><input type="checkbox" id="inlineCheckbox1" name="bservices[]" value="{{ $service->id }}"> {{ $service->service }}</label></div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 col-xs-12 control-label">Area of service:</label>
-                    <div class="col-sm-8">
-                        <select id="barea" name="area_of_service" class="form-control valid">
-                            <option value="{{ $user->business_profile }}" selected="selected">{{ config('constant.area_of_service.'.$user->business_profile->area_of_service) }}</option>
-                            @foreach(config('constant.area_of_service') as $area)
-                            <option value="{{ $area }}">{{ $area }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                @endif
-
-                @if(isset($user->user_profile))
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Interests:</label>
-                    <div class="col-sm-8">
-                        <div id="afererror">
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        @foreach(config('constant.interests') as $key=>$interest)
-                                        <td>
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" name="interest[]" data-rule-required="true" data-msg-required="You must check at least 1 box"
-                                                       id="interest" value=" {{$interest}}"
-                                                       <?php
-                                                       foreach ($user->user_profile->user_interests as $savedInterest) {
-                                                           if ($key == $savedInterest->interest_type) {
-                                                               ?> checked="checked" <?php
-                                                           }
-                                                       }
-                                                       ?> aria-required="true">
-                                                {{ $interest }}
-                                            </label>
-                                        </td>
-                                        @endforeach
-                                    </tr>
-                                </tbody></table>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Share Profile:</label>
-                    <div class="col-sm-8">
-                        <div id="afererrorsharep">
-                            <label class="radio-inline">
-                                @foreach(config('constant.share_profile') as $key=>$share)
-                                <input type="radio" name="share_profile" id="sharep" data-rule-required="true" data-msg-required="You must select at least 1 option"
-                                <?php
-                                if ($key == $user->user_profile->share_profile) {
-                                    ?> checked="checked" <?php } ?> value="{{ $share }}" aria-required="true">
-                                {{$share}}
-                            </label>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-4 control-label">Loan Status:</label>
-                    <div class="col-sm-8">
-                        <div id="afererrorlstatus">
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                                <tbody>
-                                    <tr>
-                                        @foreach(config('constant.loan_status') as $key=>$status)
-                                        <td>
-                                            <label class="radio-inline">
-                                                <input type="radio" name="loan_status" data-rule-required="true" data-msg-required="Youmust select at least 1 option" id="lstatus"
-                                                       value="Not Approved" <?php
-                                                       if ($key == $user->user_profile->loan_status) {
-                                                           ?> checked="checked" <?php } ?>   value="{{$status}}"  aria-required="true">
-                                                {{$status}}
-                                            </label>
-                                        </td>
-                                        @endforeach
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-sm-offset-0 col-sm-12">
-                        <p style="padding-top: 0px;">(Pleaseenter yo                                                                                                                    ur full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
-                        </di                                                                                                                                                                                                                   v>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputEmail3" class="col-sm-3 col-                                                                                                                                xs-12 control-label">Full (Legal) Name:</label>
-                        <div class="col-sm-3 col-xs-4">
-                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}" onblur="myFunction()" aria-required="true">
-                        </div>
-                        <div class="col-sm-3 col-xs-4">
-                            <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" onblur="myFunction()" aria-required="true">
-                        </div>
-                        <div class="col-sm-3 col-xs-4">
-                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" onblur="myFunction()" aria-required="true">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputEmail3" class="col-sm-3 col-xs-12 control-label">Signature:</label>
-                        <div class="col-sm-12 col-xs-12">
-                            <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
-                        </div>
-                    </div>
-                </div>
-                @endif
-
-                <div class="form-group">
-                    <div class="col-sm-offset-4 col-sm-8">
-                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
-                        <a href="myprofile.php" class="buttonfie">Cancel</a>
-                    </div>
-                </div>
-                {{ Form::close() }}
             </div>
-            <div class="col-md-4 col-xs-12 col-sm-3 col-lg-4" id="profile-pic-box">
-                <div id="preview">
-                    <img src="http://www.freezylist.com/img/nophoto.jpg" alt="profile photo" class="preview">
+            @endif
+            @if($user->business_profile)
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Company Name</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" data-rule-required="true" id="bcompany" name="company_name" value="{{ $user->business_profile->company_name }}" aria-required="true">
                 </div>
-                <br>
-                <button type="submit" class="btn btn-default" onclick="$('#target').toggle();">Upload</button><br>
 
-                <div id="target" style="display:none;" class="row">
-                    <form id="imageform" method="post" enctype="multipart/form-data" action="ajaximage.php">
-                        <div class="form-group">
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <input type="file" name="photoimg" id="photoimg" class="form-control">
-                            </div>
+            </div>
+            @endif
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Email</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="email" data-rule-required="true" data-rule-email="true" data-msg-required="Please enter email" name="email" value="{{ $user->email }}" readonly="readonly" aria-required="true">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">New Password (optional)</label>
+                <div class="col-sm-8">
+                    <input type="password" class="form-control" id="npassword" data-rule-minlength="5" data-rule-maxlength="20" data-msg-required="Please enter password" name="password" value="">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Confirm Password (optional)</label>
+                <div class="col-sm-8">
+                    <input type="password" class="form-control" id="ncpassword" data-rule-minlength="5" data-rule-maxlength="20" data-rule-equalto="#npassword" data-msg-equalto="Password and confirm password fields do not match" data-msg-required="Please confirm password" name="password_confirmation" value="">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Zip Code</label>
+                <div class="col-sm-8">
+                    {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">State</label>
+                <div class="col-sm-8">
+                    {{ Form::text('state', $state->state, ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">County</label>
+                <div class="col-sm-8">
+                    {{ Form::text('county', $user->county, ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">City</label>
+                <div class="col-sm-8">
+                    {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                </div>
+            </div>
+            @if(isset($user->user_profile->address))
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Address</label>
+                <div class="col-sm-8">
+                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
+                </div>
+            </div>
+            @endif
+            @if(isset($user->business_profile))
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Company Address</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
+                </div>
+            </div>
+            @endif
+            @if(isset($user->business_profile))
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Company Website</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="burl" name="company_website" value="{{ $user->business_profile->company_website }}">
+                </div>
+            </div>
+            @endif
+            <!--                <div class="col-lg-12 col-md-12">
+                                <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                                    <div class="formField form-group">
+                                        <input type="hidden" class="form-control" id="latitude" name="latitude" value="">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                                    <div class="formField form-group">
+                                        <input type="hidden" class="form-control" id="longitude" name="longitude" value="">
+                                    </div>
+                                </div>
+                            </div>-->
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Phone</label>
+                <div class="col-sm-8">
+                    <input type="text" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
+                </div>
+            </div>
+
+            @if(isset($user->business_profile))
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Industry:</label>
+                <div class="col-sm-8">
+                    <select class="form-control valid" name="industry" id="industry">
+                        <option value="{{ $industry->id }}">{{ $industry->industry }}</option>
+                        @foreach($allIndustries as $inds)
+                        <option id="" value="{{ $inds->id }}">{{ $inds->industry }}</option>;
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Services:</label>
+                <div class="col-sm-8" id="businesssignup-checkbox">
+                    <div id="afererror">
+                        <div class="selectBox">
+                            <select style="padding:8px">
+                                <option disabled="disabled" selected="" hidden="">Select Service</option>
+                            </select>
+                            <div class="overSelect"></div>
                         </div>
-                    </form>
+                        <div id="services-checkboxes" style="padding: 2px 0 0 15px; display: block; border: 1px #999 solid;">
+                            @foreach($industry->services as $service)
+                            <div class="service-checkbox"style="padding: 8px; display: block;">
+                                <input type="checkbox" name="services[]" value="{{ $service->id }}"> {{ $service->service }}
+                            </div>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 col-xs-12 control-label">Area of service:</label>
+                <div class="col-sm-8">
+                    <select id="barea" name="area_of_service" class="form-control valid">
+                        <option value="{{ $user->business_profile->area_of_service }}" selected="selected">{{ config('constant.area_of_service.'.$user->business_profile->area_of_service) }}</option>
+                        @foreach(config('constant.area_of_service') as $area)
+                        <option value="{{ $area }}">{{ $area }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            @endif
 
+            @if(isset($user->user_profile))
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Interests:</label>
+                <div class="col-sm-8">
+                    <div id="afererror">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    @foreach(config('constant.interests') as $key=>$interest)
+                                    <td>
+                                        <label class="checkbox-inline">
+                                            <input type="checkbox" name="interest[]" data-rule-required="true" data-msg-required="You must check at least 1 box"
+                                                   value=" {{$interest}}"
+                                                   <?php
+                                                   foreach ($user->user_profile->user_interests as $savedInterest) {
+                                                       if ($key == $savedInterest->interest_type) {
+                                                           ?> checked="checked" <?php
+                                                       }
+                                                   }
+                                                   ?> aria-required="true">
+                                            {{ $interest }}
+                                        </label>
+                                    </td>
+                                    @endforeach
+                                </tr>
+                            </tbody></table>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Share Profile:</label>
+                <div class="col-sm-8">
+                    <div id="afererrorsharep">
+                        <label class="radio-inline">
+                            @foreach(config('constant.share_profile') as $key=>$share)
+                            <input type="radio" name="share_profile" data-rule-required="true" data-msg-required="You must select at least 1 option"
+                            <?php
+                            if ($key == $user->user_profile->share_profile) {
+                                ?> checked="checked" <?php } ?> value="{{ $share }}" aria-required="true">
+                            {{$share}}
+                        </label>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-4 control-label">Loan Status:</label>
+                <div class="col-sm-8">
+                    <div id="afererrorlstatus">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    @foreach(config('constant.loan_status') as $key=>$status)
+                                    <td>
+                                        <label class="radio-inline">
+                                            <input type="radio" name="loan_status" data-rule-required="true" data-msg-required="Youmust select at least 1 option"
+                                                   value="Not Approved" <?php
+                                                   if ($key == $user->user_profile->loan_status) {
+                                                       ?> checked="checked" <?php } ?>   value="{{$status}}"  aria-required="true">
+                                            {{$status}}
+                                        </label>
+                                    </td>
+                                    @endforeach
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-0 col-sm-12">
+                    <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-3 col-                                                                                                                                xs-12 control-label">Full (Legal) Name:</label>
+                <div class="col-sm-3 col-xs-4">
+                    <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}"  aria-required="true">
+                </div>
+                <div class="col-sm-3 col-xs-4">
+                    <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" aria-required="true">
+                </div>
+                <div class="col-sm-3 col-xs-4">
+                    <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" aria-required="true">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputEmail3" class="col-sm-3 col-xs-12 control-label">Signature:</label>
+                <div class="col-sm-12 col-xs-12">
+                    <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
+                </div>
+            </div>
+            @endif
+
+            <div class="form-group">
+                <div class="col-sm-offset-4 col-sm-8">
+                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
+                    <a href="myprofile.php" class="buttonfie">Cancel</a>
+                </div>
+            </div>
+            {{ Form::close() }}
+        </div>
+        <div class="col-sm-3" id="profile-pic-box">
+            <div class="row" id="preview">
+                <img src="http://www.freezylist.com/img/nophoto.jpg" alt="profile photo" class="preview">
+            </div>
+            <br>
+            <button type="submit" class="btn btn-default" onclick="$('#target').toggle();">Upload</button><br>
+
+            <div id="target" style="display:none;" class="row">
+                <form id="imageform" method="post" enctype="multipart/form-data" action="ajaximage.php">
+                    <div class="form-group">
+                        <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                            <input type="file" name="photoimg" id="photoimg" class="form-control">
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 </div>
 @endsection
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 @section('after-scripts')
 <script>
     $(document).ready(function () {
-        $("#fname").blur(function () {
-            $("#mname").blur(function () {
-                $("#lname").blur(function () {
-                    var fname = $("#fname").val(),
-                            mname = $("#mname").val(),
-                            lname = $("#lname").val();
-                    $('#signature').val(fname + ' ' + mname + ' ' + lname);
+
+        $(document).on("change", "#fname, #mname, #lname", function () {
+            var fname = $("#fname").val();
+            var mname = $("#mname").val();
+            var lname = $("#lname").val();
+            $('#signature').val(fname + ' ' + mname + ' ' + lname);
+        });
+    });
+    $(document).ready(function () {
+        $("#industry").change(function (e) {
+            e.preventDefault();
+            var $this = $(this);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.businessServices') }}",
+                data: {
+                    industry_id: parseInt($this.val()),
+                },
+                success: function (response) {
+                    $('#services-checkboxes .service-checkbox').remove();
+                    $('#services-checkboxes').append(response.services);
+                },
+                error: function (error) {
+                }
+            });
+        });
+    });
+    google.maps.event.addDomListener(window, 'load', function () {
+        var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+
+        google.maps.event.addListener(places, 'place_changed', function () {
+            $('#county').val('');
+            $('#postal_code').val('');
+            $('#state').val('');
+            $('#city').val('');
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            var mesg = "Address: " + address;
+            mesg += "\nLatitude: " + latitude;
+            mesg += "\nLongitude: " + longitude;
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            $('#formatted_address').val(address);
+
+            var address_components = place.address_components;
+//            console.log(place);
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
+
+                    if (type == 'locality' || type == 'sublocality_level_1') {
+                        $('#city').val(component.long_name);
+                    }
+                    if (type == "administrative_area_level_1") {
+                        $('#state').val(component.long_name);
+                    }
+                    if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        $('#county').val(component.long_name);
+                    }
                 });
             });
         });

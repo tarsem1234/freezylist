@@ -134,18 +134,13 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 <script>
-$(document).ready(function () {
-    $("#fname").blur(function () {
-        $("#mname").blur(function () {
-            $("#lname").blur(function () {
-                var fname = $("#fname").val(),
-                        mname = $("#mname").val(),
-                        lname = $("#lname").val();
-                $('#signature').val(fname + ' ' + mname + ' ' + lname);
-            });
-        });
-    });
+$(document).on("change", "#fname, #mname, #lname", function () {
+    var fname = $("#fname").val();
+    var mname = $("#mname").val();
+    var lname = $("#lname").val();
+    $('#signature').val(fname + ' ' + mname + ' ' + lname);
 });
+
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
     google.maps.event.addListener(places, 'place_changed', function () {

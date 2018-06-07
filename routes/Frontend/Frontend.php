@@ -79,7 +79,7 @@ Route::group(['middleware' => 'auth'],
     //Favorites
     Route::get('favorite', 'FavoriteController@favoriteStore')->name('favorite.store');
     //Edit Loggedin Profile
-        Route::get('profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
-        Route::post('profile/update/save', 'RegisterController@profileUpdate')->name('profileUpdateSave');
+        Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
+        Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 
 });

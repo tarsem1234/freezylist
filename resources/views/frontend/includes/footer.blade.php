@@ -1,4 +1,4 @@
-<footer>
+<footer style="float: left; width: 100%;">
    <div class="row bg-info">
       <div class="col-sm-3 col-xs-12 comp-information p-left-0">
          <ul>

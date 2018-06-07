@@ -96,7 +96,7 @@
                 <div class="form-group">
                     {{ Form::label('Services', 'Services', ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
-                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services" id="services" aria-required="true">
+                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
                             <option value="" disabled selected hidden>Select Services</option>
                             <div class="overSelect"></div>
                         </select>
@@ -177,24 +177,21 @@ google.maps.event.addDomListener(window, 'load', function () {
         $('#address').val(address);
 
         var address_components = place.address_components;
-        console.log(place);
+//        console.log(place);
         $.each(address_components, function (index, component, e) {
             var types = component.types;
             $.each(types, function (index, type) {
 
-                if (type == 'locality') {
+                if (type == 'locality' || type == 'sublocality_level_1') {
                     $('#city').val(component.long_name);
                 }
-                if (type == 'administrative_area_level_1') {
-                    state = component.short_name;
+                if (type == "administrative_area_level_1") {
                     $('#state').val(component.long_name);
                 }
                 if (type == 'postal_code') {
-                    city = component.long_name;
                     $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
-                    state = component.short_name;
                     $('#county').val(component.long_name);
                 }
             });

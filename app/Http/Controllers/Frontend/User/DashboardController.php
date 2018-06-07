@@ -7,6 +7,8 @@ use App\Models\Access\User\User;
 use App\Models\State;
 use App\Models\City;
 use App\Models\County;
+use App\Models\Backend\UserLearningPoint;
+use Auth;
 
 /**
  * Class DashboardController.
@@ -19,11 +21,17 @@ class DashboardController extends Controller
      */
     public function index()
     {
+        if (Auth::check()) {
+            $user = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
 
-//        $user = access()->user();
-//        dd($user);
+//            $categorySessions = UserLearningPoint::where('user_id', Auth::id())->get();
+//            $points           = 0;
+//            foreach ($categorySessions as $points) {
+//                $points = (int)$points->points + $points;
+//                dd($points);
+//            }
+        }
 
-        return view('frontend.user.dashboard');
+        return view('frontend.user.dashboard')->with(compact('user','points'));
     }
-
 }

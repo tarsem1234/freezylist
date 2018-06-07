@@ -25,12 +25,12 @@ return[
         'No' => 0,
     ],
     'loan_status' => [
-        0 => 'Not approved',
+        0 => 'Not Approved',
         1 => 'Pre-approved',
         2 => 'Pre-qualified',
     ],
     'inverse_loan_status' => [
-        'Not approved' => 0,
+        'Not Approved' => 0,
         'Pre-approved' => 1,
         'Pre-qualified' => 2,
     ],
