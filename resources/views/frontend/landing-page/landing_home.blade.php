@@ -11,7 +11,7 @@
 <div class="row bg-img">
    <img src="/img/frontend/landing-page.jpg" class="img-responsive" />
    <div class="jquery-carousel">
-      <div class="carousel">
+      <div class="carousel" id="jquery-carousel">
          <div class="col-sm-12 col-xs-12 slides">
             <div class="col-xs-12 slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
@@ -198,12 +198,25 @@
       $('.filter-button-group a').first().trigger('click');
 
       /*jquery-carousel-plugin*/
-      $('.carousel').carousel({
+
+      $('#jquery-carousel').carousel({
          carouselWidth: 930,
          carouselHeight: 330,
          directionNav: true,
-         shadow: true,
-         buttonNav: 'bullets'
+         buttonNav: 'bullets',
+         frontWidth: 400,
+         frontHeight: 330,
+         responsive: true,
+         shadow: false,
+//                backOpacity: 1,
+         reflection: false,
+         autoplay: false
+
+//      hMargin: 0.4,
+//      vMargin: 0.2,
+
+
+
       });
    });
 

@@ -18,22 +18,105 @@ body {
       left: 50%;
       transform: translate(-50%,-50%); 
       text-align: center;
-
+      .carousel {
+         .nextButton,.prevButton {
+            top: 145px;
+         }
+      }
    }
 }
 @media screen and (max-width: 1200px) {
    .bg-img { 
+      padding-top: 80px;
       .jquery-carousel {
-
+         .carousel {
+            .slides {
+               transform: scale(0.9);
+            }
+            .nextButton {
+               right: 57px;
+            }
+            .prevButton{
+               left: 57px;
+            }
+         }
 
       }
    }
 }
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 991px) {
    .bg-img { 
+      padding-top: 80px;
       .jquery-carousel {
-
-
+         .carousel {
+            .slides {
+               transform: scale(0.8);
+            }
+            .nextButton {
+               right: 100px;
+            }
+            .prevButton{
+               left: 100px;
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 850px) {
+   .bg-img { 
+      padding-top: 100px;
+   }
+}
+@media screen and (max-width: 767px) {
+   .bg-img {  
+      padding-top: 70px;
+      .jquery-carousel {
+         .carousel {
+            .slides {
+               transform: scale(0.6 );
+               margin-bottom: -48px;
+            }
+            .nextButton {
+               right: 185px;
+            }
+            .prevButton{
+               left: 185px;
+            }
+            .buttonNav {
+               .bullet {
+                  margin-bottom: 67px;
+               }
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 590px) {
+   .bg-img {  
+      .jquery-carousel {
+         .carousel {
+            .slides {
+               transform: scale(0.4);
+               margin-bottom: -79px;
+            }
+            .nextButton {
+               right: 272px;
+            }
+            .prevButton{
+               left:  272px;
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 444px) {
+   .bg-img {  
+      .jquery-carousel {
+         .carousel {
+            .slides {
+               margin-bottom: -92px;
+            }
+         }
       }
    }
 }
@@ -86,6 +169,18 @@ body {
                background-color: #fff;
             }
          } 
+      }
+   }
+}
+@media screen and (max-width: 590px) {
+   .welcome-freezylist-row {
+      .welcome-freezylist {
+         .heading-para {
+            h3 {
+               font-size: 5vw;
+               line-height: 7vw;
+            }
+         }
       }
    }
 }
