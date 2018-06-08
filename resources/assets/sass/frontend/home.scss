@@ -12,8 +12,6 @@ body {
 .owl-carousel {  
    .owl-item {
       float:left;  
-      /*      margin-left:-30px;
-            margin-right: 30px;   */
       .properties-for-sale-bg-img { 
          background-image: url("/img/frontend/banner.jpg");   
          background-repeat: no-repeat;
@@ -52,9 +50,22 @@ body {
          }
       }
    } 
-   .owl-nav {
-      display: list-item !important;
-      list-style: none;
+   /*   .owl-nav {
+         display: list-item !important;
+         list-style: none;
+      }*/
+   .owl-dots {
+      position: absolute;
+      left: 47%;
+      bottom: 5%;
+      /*      .owl-dot {
+               span {
+                  background: #fff !important;
+               }
+               span:hover {
+                  background: #3ecff5 !important;
+               }
+            }*/
    }
 }
 @media screen and (max-width: 1200px) {
@@ -91,8 +102,8 @@ body {
    padding-top: 45px;
    .owner-sol-offers {
       text-align: center;
-      .heading-para {
-         padding: 0 75px;
+      /*.heading-para {*/
+         /*padding: 0 75px;*/
          h3 {
             color: #222222;
             font-size: 32px;
@@ -112,9 +123,9 @@ body {
          .bottom-para {
             text-transform: none;
             line-height: 24px;
-            padding: 10px 0;
+            padding: 10px 77px;
          }
-      }
+      /*}*/
    }
 }
 .all-icons-row {
@@ -128,12 +139,38 @@ body {
             padding-bottom: 20px;
             margin: 0 auto;
          }
+         .img-tools { 
+            padding-bottom: 22px;
+         }
          p {
             color: #222222;
             font-size: 15px;
             font-weight: 600;
             line-height: 23px;
             margin: 0 0 0 ;
+         }
+         .btn-read-more {
+            background-color: #000;
+            padding: 8px 0;
+            margin-top: 33px;
+/*            margin-left: -10px;
+            width: 28vw;*/
+               a {
+               text-decoration: none;
+               background-color: #27bbe3;
+               color: #fff;
+               padding: 8px 21px;
+               text-transform: uppercase;
+               font-size: 12px;
+               font-weight: 600;
+               line-height: 23px;
+               border-radius: 0;
+               margin: -8px 0px;
+            }
+            a:hover {
+               color: #ece7e7 ;
+               background-color: #049fca;
+            }
          }
       }
    }
@@ -160,7 +197,7 @@ body {
    }
 }
 
-.read-more-bg-black {
+/*.read-more-bg-black {
    background-color: #000;
    padding: 8px 0px;
    .read-more-row {
@@ -187,7 +224,7 @@ body {
          }
       }
    }
-}
+}*/
 @media screen and (max-width: 767px) {
    .read-more-bg-black {
       .read-more-row {

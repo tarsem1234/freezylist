@@ -40,34 +40,46 @@
    </div>
 </div>
 <div class="row owner-sol-offers-row">
-   <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  owner-sol-offers">
-      <div class="col-sm-12 col-xs-12 heading-para">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  owner-sol-offers">
+         <!--<div class="col-sm-12 col-xs-12 ">-->
          <h3>Our Owner Solutions Offer</h3>
          <p>Powerful Simplicity, Confidence, and Complete Control</p>
-         <p class="bottom-para">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
-            renters the negotiation power they need to get the best deal on their future home. Because when a homeowner saves on commission, so do 
-            potential prospects..it’s a win-win!
-         </p>
+         <div class="container">
+            <p class="bottom-para">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
+               renters the negotiation power they need to get the best deal on their future home. Because when a homeowner saves on commission, so do 
+               potential prospects..it’s a win-win!
+            </p>
+         </div>
       </div>
    </div>
 </div>
 <div class="row col-xs 12 all-icons-row">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1  home-tools-row">
       <div class="col-sm-4 col-xs-12 img-div">
-         <img src="../../img/frontend/icon1.png" class="img-responsive">
+         <img src="../../img/frontend/icon1.png" class="img-responsive img-tools"> 
          <p>Access to free premium home<br>tools</p>
+         <div class="col-sm-12 col-xs-10 btn-read-more">
+            <a href="#" class="btn">Read More</a>
+         </div>
       </div>
       <div class="col-sm-4 col-xs-12 img-div">
          <img src="../../img/frontend/icon2.png" class="img-responsive">
          <p>Professional home buying & renting<br>guidance.</p>
+         <div class="col-sm-12 col-xs-10 btn-read-more">
+            <a href="#" class="btn">Read More</a>
+         </div>
       </div>
       <div class="col-sm-4 col-xs-12 img-div">
          <img src="../../img/frontend/icon3.png" class="img-responsive">
          <p>Marketplace of trusted service<br>providers.</p>
+         <div class="col-sm-12 col-xs-12 btn-read-more">
+            <a href="#" class="btn">Read More</a>
+         </div>
       </div>
    </div>
 </div>
-<div class="row read-more-bg-black">
+<!--<div class="row read-more-bg-black">
    <div class="col-sm-offset-1 col-sm-10 col-sm-offset-1 read-more-row">
       <div class="col-sm-4 col-xs-4 read-more-info btn-display-none">
          <a href="#" class="btn">Read More</a>
@@ -79,7 +91,7 @@
          <a href="#" class="btn">Read More</a>
       </div>
    </div>
-</div>
+</div>-->
 <div class="row recent-listings">
    <div class="heading-para">
       <h3>Recent Listings</h3>
