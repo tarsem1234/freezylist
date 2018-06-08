@@ -271,16 +271,24 @@
         </div>
         <div class="col-sm-3" id="profile-pic-box">
             <div class="row" id="preview">
-                <img src="http://www.freezylist.com/img/nophoto.jpg" alt="profile photo" class="preview">
+                @if($user->profile_image)
+                <img src="{{ asset('storage'.'/'. $user->profile_image->image )}}" class='img-responsive'alt="profile photo" class="preview">
+                @else
+                <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                @endif
             </div>
             <br>
-            <button type="submit" class="btn btn-default" onclick="$('#target').toggle();">Upload</button><br>
+            @if($user->profile_image)
+            <button id="previewButton" type="submit" class="btn btn-default" >Change</button><br>
+            @else
+            <button id="previewButton" type="submit" class="btn btn-default" >Upload</button><br>
+            @endif
 
             <div id="target" style="display:none;" class="row">
-                <form id="imageform" method="post" enctype="multipart/form-data" action="ajaximage.php">
+                <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                     <div class="form-group">
                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                            <input type="file" name="photoimg" id="photoimg" class="form-control">
+                            <input type="file" name="profile_image" id="profile_image" class="form-control">
                         </div>
                     </div>
                 </form>
@@ -292,74 +300,97 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 @section('after-scripts')
 <script>
-    $(document).ready(function () {
 
-        $(document).on("change", "#fname, #mname, #lname", function () {
-            var fname = $("#fname").val();
-            var mname = $("#mname").val();
-            var lname = $("#lname").val();
-            $('#signature').val(fname + ' ' + mname + ' ' + lname);
+$(document).ready(function () {
+    $('#previewButton').on('click', function () {
+        $('#target').show();
+    });
+    $('#profile_image').on('change', function (e) {
+        e.preventDefault();
+        $("#preview").html('');
+            $("#preview").html('<img src="loader.gif" alt="Uploading...."/>');
+        var url = $("#imageform").attr('action');
+        console.log(url);
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: new FormData($('#imageform')[0]),
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                $("#preview").html("<img class='img-responsive' src='{{ asset('storage')}}/"+response.imageName+"'/>");
+            },
+            error: function (error) {
+            }
         });
     });
-    $(document).ready(function () {
-        $("#industry").change(function (e) {
-            e.preventDefault();
-            var $this = $(this);
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.businessServices') }}",
-                data: {
-                    industry_id: parseInt($this.val()),
-                },
-                success: function (response) {
-                    $('#services-checkboxes .service-checkbox').remove();
-                    $('#services-checkboxes').append(response.services);
-                },
-                error: function (error) {
+
+    $(document).on("change", "#fname, #mname, #lname", function () {
+        var fname = $("#fname").val();
+        var mname = $("#mname").val();
+        var lname = $("#lname").val();
+        $('#signature').val(fname + ' ' + mname + ' ' + lname);
+    });
+});
+$(document).ready(function () {
+    $("#industry").change(function (e) {
+        e.preventDefault();
+        var $this = $(this);
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.businessServices') }}",
+            data: {
+                industry_id: parseInt($this.val()),
+            },
+            success: function (response) {
+                $('#services-checkboxes .service-checkbox').remove();
+                $('#services-checkboxes').append(response.services);
+            },
+            error: function (error) {
+            }
+        });
+    });
+});
+google.maps.event.addDomListener(window, 'load', function () {
+    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+
+    google.maps.event.addListener(places, 'place_changed', function () {
+        $('#county').val('');
+        $('#postal_code').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var mesg = "Address: " + address;
+        mesg += "\nLatitude: " + latitude;
+        mesg += "\nLongitude: " + longitude;
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+        $('#formatted_address').val(address);
+
+        var address_components = place.address_components;
+//            console.log(place);
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
+
+                if (type == 'locality' || type == 'sublocality_level_1') {
+                    $('#city').val(component.long_name);
+                }
+                if (type == "administrative_area_level_1") {
+                    $('#state').val(component.long_name);
+                }
+                if (type == 'postal_code') {
+                    $('#postal_code').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                    $('#county').val(component.long_name);
                 }
             });
         });
     });
-    google.maps.event.addDomListener(window, 'load', function () {
-        var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-
-        google.maps.event.addListener(places, 'place_changed', function () {
-            $('#county').val('');
-            $('#postal_code').val('');
-            $('#state').val('');
-            $('#city').val('');
-            var place = places.getPlace();
-            var address = place.formatted_address;
-            var latitude = place.geometry.location.lat();
-            var longitude = place.geometry.location.lng();
-            var mesg = "Address: " + address;
-            mesg += "\nLatitude: " + latitude;
-            mesg += "\nLongitude: " + longitude;
-            $('#latitude').val(latitude);
-            $('#longitude').val(longitude);
-            $('#formatted_address').val(address);
-
-            var address_components = place.address_components;
-//            console.log(place);
-            $.each(address_components, function (index, component, e) {
-                var types = component.types;
-                $.each(types, function (index, type) {
-
-                    if (type == 'locality' || type == 'sublocality_level_1') {
-                        $('#city').val(component.long_name);
-                    }
-                    if (type == "administrative_area_level_1") {
-                        $('#state').val(component.long_name);
-                    }
-                    if (type == 'postal_code') {
-                        $('#postal_code').val(component.long_name);
-                    }
-                    if (type == 'administrative_area_level_2') {
-                        $('#county').val(component.long_name);
-                    }
-                });
-            });
-        });
-    });
+});
 </script>
 @endsection

@@ -26,6 +26,13 @@ Route::post('property/vacaion/search/view',
     'PropertyController@vacaionSearching')->name('vacaionSearching');
 
 Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
+
+//About Us
+Route::get('about-us', 'AboutUsController@index')->name('aboutUs');
+
+//Terms
+Route::get('terms', 'TermController@index')->name('terms');
+
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
@@ -38,6 +45,7 @@ Route::group(['middleware' => 'auth'],
          * User Dashboard Specific
          */
         Route::get('dashboard', 'DashboardController@index')->name('dashboard');
+
 
         /*
          * User Account Specific
@@ -57,6 +65,9 @@ Route::group(['middleware' => 'auth'],
 
         Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
     });
+    //Change Password
+    Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
+    Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
     //property
     Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
@@ -79,7 +90,7 @@ Route::group(['middleware' => 'auth'],
     //Favorites
     Route::get('favorite', 'FavoriteController@favoriteStore')->name('favorite.store');
     //Edit Loggedin Profile
-        Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
-        Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
-
+    Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
+    Route::post('user/profile/image', 'RegisterController@profileImage')->name('profile.image');
+    Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 });

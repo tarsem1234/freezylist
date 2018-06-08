@@ -13,12 +13,15 @@ use App\Models\ZipCode;
 use App\Models\City;
 use App\Models\Industry;
 use App\Models\Service;
+use App\Models\ProfileImage;
 use App\Models\SubscribeServices;
 use App\Models\Access\User\User;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\RegisterRequest;
 use App\Http\Requests\Frontend\UpdateRegisterRequest;
 use Auth;
+use Illuminate\Support\Facades\Input;
+use Hash;
 
 /**
  * Class LanguageController.
@@ -158,7 +161,7 @@ class RegisterController extends Controller
                 $query->whereHas('user_profile')->orWhereHas('business_profile');
             })->with(['user_profile' => function($q) {
                     $q->with('user_interests');
-                }])->with('business_profile')->first();
+                }])->with('business_profile')->with('profile_image')->first();
 
         $state = State::where('id', $user->state_id)->first();
         if ($user->business_profile) {
@@ -166,12 +169,9 @@ class RegisterController extends Controller
                     $user->business_profile->industry_id)->whereHas('services')->with('services')->first();
             $allIndustries = Industry::get();
         }
-        $cities   = City::get();
-        $counties = County::get();
-
 //        dd($user->toArray());
         return view('frontend.user.profile_edit')->with(compact('user', 'state',
-                    'cities', 'counties', 'allIndustries', 'industry'));
+                    'allIndustries', 'industry'));
     }
 
     public function profileUpdate(UpdateRegisterRequest $request)
@@ -244,7 +244,7 @@ class RegisterController extends Controller
                     if ($data['services']) {
                         foreach ($data['services'] as $service) {
                             $ifexists                      = SubscribeServices::where('user_id',
-                                    Auth::id())->where('service_id',$service)->forcedelete();
+                                    Auth::id())->where('service_id', $service)->forcedelete();
                             $subscribeServices             = new SubscribeServices;
                             $subscribeServices->service_id = $service;
                             $subscribeServices->user_id    = Auth::id();
@@ -259,5 +259,64 @@ class RegisterController extends Controller
         }
 
         return view('frontend.user.profile_edit', ['user' => $user]);
+    }
+
+    public function profileImage(Request $request)
+    {
+        if (Auth::check()) {
+
+            if ($request->hasFile('profile_image')) {
+
+                ProfileImage::where('user_id', Auth::id())->forcedelete();
+
+                $imageName = image_store($request->profile_image);
+
+                $profileImage          = new ProfileImage();
+                $profileImage->user_id = Auth::id();
+                $profileImage->image   = $imageName;
+                if ($profileImage->save()) {
+
+                    return response()->json(['success' => true,
+                            'imageName' => $imageName, 'message' => 'Profile Image saved successfully'],
+                            200);
+                }
+
+                return response()->json(['success' => false, 'message' => 'Profile Image not saved'],
+                        500);
+            }
+        }
+    }
+
+    public function editPassword()
+    {
+        return view('frontend.user.password_change');
+        dd('hello');
+    }
+
+    public function passwordChange(Request $request)
+    {
+        if (Auth::check()) {
+
+            if (!Hash::check($request->old_password, Auth::user()->password)) {
+                return back()->with('flash_danger',
+                        'Please specify the good current password');
+            }
+
+            $this->validate($request,
+                [
+                'old_password' => 'required',
+                'password' => 'required|min:6|confirmed',
+            ]);
+
+            $input['password'] = bcrypt($request->password);
+            if (User::where('id', Auth::id())->update($input)) {
+
+                return redirect()->route('frontend.user.dashboard')->with('flash_success',
+                        'Password updated successfully.');
+            }
+
+            return redirect()->back()->with('flash_success',
+                    'Password Updation Failed.');
+        }
     }
 }

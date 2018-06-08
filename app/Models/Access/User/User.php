@@ -79,4 +79,8 @@ class User extends Authenticatable
     public function forums() {
         return $this->hasMany('App\Models\Forum');
     }
+
+    public function profile_image() {
+        return $this->hasOne('App\Models\ProfileImage');
+    }
 }

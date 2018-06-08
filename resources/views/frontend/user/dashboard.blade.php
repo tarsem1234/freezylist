@@ -46,7 +46,7 @@
                         <td width="50%">fswdq qe q wedwq  wq</td>
                     </tr>
                     <tr>
-                        <th width="30%"><a href="{{-- route('frontend.auth.password.reset.form') --}}">Change Password</a></th>
+                        <th width="30%"><a href="{{ route('frontend.password.edit') }}">Change Password</a></th>
                         <td width="20%">:</td>
                         <th width="50%"><a href="{{ route('frontend.profile.edit',$user->id) }}">Edit Information</a></th>
                     </tr>
