@@ -34,7 +34,7 @@
                </div>
                <div id="navbar-collapse" class="navbar-collapse collapse right-side"> 
                   <ul class="nav navbar-nav navbar-right">
-                     <li class="{{ (Request::is('Home') ? 'active' : '') }}">
+                     <li class="home{{ (Request::is('Home') ? 'active' : '') }}">
                         <a href="{{ url('') }}">Home</a>
                      </li>
                      <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">

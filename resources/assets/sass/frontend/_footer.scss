@@ -1,6 +1,6 @@
 footer {
    .bg-info {
-      padding: 48px 120px;
+      padding: 48px 0px;
       background-color: #27bbe3;
       ul {
          list-style: none;
@@ -32,13 +32,6 @@ footer {
             padding-top: 22px;
          }
       }
-      .comp-information {
-         padding-left: 0;
-      }   
-      .p-right-zero {
-         padding-right: 0;
-      }
-
    }
    .bg-black {
       background-color: #000;
@@ -46,13 +39,12 @@ footer {
       padding: 21px 0;
       span {   
          color: #fff;
-         font-size: 13px; /* Approximation due to font substitution */
+         font-size: 13px; 
          font-weight: 400;
-         line-height: 26px; /* Approximation due to font substitution */
+         line-height: 26px; 
       }
    }
 }
-
 @media screen and (max-width: 991px) {
    footer {
       .bg-info {

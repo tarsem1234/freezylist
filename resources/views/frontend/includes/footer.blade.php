@@ -1,6 +1,7 @@
 <footer style="float: left; width: 100%;">
    <div class="row bg-info">
-      <div class="col-sm-3 col-xs-12 comp-information p-left-0">
+      <div class="container">
+      <div class="col-sm-3 col-xs-12  p-left-0">
          <ul>
             <li><h5>Company Information</h5></li>
             <li><a href="#">About Us</a></li>
@@ -30,7 +31,7 @@
             <li><a href="#">Document Portal</a></li>
          </ul>
       </div>
-      <div class="col-sm-3 col-xs-12 p-left-0 p-right-zero">
+      <div class="col-sm-3 col-xs-12 p-left-0">
          <ul>
             <li><h5>Contact Information</h5></li>
             <li><a href="#">NARWHAL REALTY, INC</a></li>
@@ -41,6 +42,7 @@
             <li class="contact-us"><a href="#">Contact Us</a></li>
          </ul>
       </div>
+   </div>
    </div>
    <div class="row bg-black">
       <span>Copyright 2018 © Narwhal Realty, Inc. All rights reserved.</span>

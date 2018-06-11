@@ -15,7 +15,7 @@ body {
       .properties-for-sale-bg-img { 
          background-image: url("/img/frontend/banner.jpg");   
          background-repeat: no-repeat;
-         background-size: contain;
+         background-size: cwidthontain;
          position: relative;
          .properties-sale-text {
             position: absolute;
@@ -102,34 +102,54 @@ body {
    padding-top: 45px;
    .owner-sol-offers {
       text-align: center;
-      /*.heading-para {*/
-         /*padding: 0 75px;*/
-         h3 {
-            color: #222222;
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 23px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            margin-top: 0
-         }
-         p {
-            color: #727272;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-            text-transform: uppercase;
-         } 
-         .bottom-para {
+      h3 {
+         color: #222222;
+         font-size: 32px;
+         font-weight: 700;
+         line-height: 23px;
+         text-transform: uppercase;
+         margin-bottom: 6px;
+         margin-top: 0
+      }
+      p {
+         color: #727272;
+         font-size: 14px;
+         font-weight: 400;
+         line-height: 23px;
+         text-transform: uppercase;
+      } 
+      .bottom-para {
+         width:100%;
+         p{
             text-transform: none;
             line-height: 24px;
-            padding: 10px 77px;
+            padding-top: 10px;
          }
-      /*}*/
+      }
+   }
+}
+@media screen and (max-width: 803px) {
+   .owner-sol-offers-row {
+      .owner-sol-offers {
+         .heading-para {
+            h3 {
+               font-size: 3.9vw;
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 550px) {
+   .owner-sol-offers-row {
+      .owner-sol-offers {
+         h3 {
+            font-size: 5.5vw;
+         }
+      }
    }
 }
 .all-icons-row {
-   padding: 45px 0;
+   padding-top:45px;
    .home-tools-row  {
       text-align: center;
       .img-div {
@@ -153,9 +173,9 @@ body {
             background-color: #000;
             padding: 8px 0;
             margin-top: 33px;
-/*            margin-left: -10px;
-            width: 28vw;*/
-               a {
+            /*            margin-left: -10px;
+                        width: 28vw;*/
+            a {
                text-decoration: none;
                background-color: #27bbe3;
                color: #fff;
@@ -175,72 +195,52 @@ body {
       }
    }
 }
+
+@media screen and (max-width: 886px) {
+   .all-icons-row {
+      .home-tools-row  {
+         .img-div {
+            p {
+               height: 69px;
+            }
+         }
+      }
+   }
+}
 @media screen and (max-width: 767px) {
    .all-icons-row {
       padding: 0 0;
       .home-tools-row  {
          .img-div {
             padding-bottom: 30px;
-         }
-      }
-   }
-}
-@media screen and (max-width: 803px) {
-   .owner-sol-offers-row {
-      .owner-sol-offers {
-         .heading-para {
-            h3 {
-               font-size: 3.9vw;
+            p {
+               height: auto;
+            }
+            .btn-read-more {
+               background-color: transparent;
+               a {
+                  border-radius: 20px;
+                  box-sizing: border-box;
+                  border: 1px solid #1ac0ec;
+                  color: #fff;
+                  font-size: 13px;
+                  font-weight: 400;
+                  line-height: 10px;
+                  padding: 15px 53px;
+                  text-decoration: none;
+                  text-transform: uppercase;
+                  background-color: #1ac0ec;
+               }
+               a:hover {
+                  color: #1ac0ec;
+                  background-color: #fff;
+                  border: 1px solid #1ac0ec;
+               }
             }
          }
       }
    }
 }
-
-/*.read-more-bg-black {
-   background-color: #000;
-   padding: 8px 0px;
-   .read-more-row {
-      text-align: center;
-      padding: 0 0;
-      .read-more-info {
-         padding-left: 0;
-         padding-right: 0;
-         a {
-            text-decoration: none;
-            background-color: #27bbe3;
-            color: #fff;
-            padding: 8px 21px;
-            text-transform: uppercase;
-            font-size: 12px;
-            font-weight: 600;
-            line-height: 23px;
-            border-radius: 0;
-            margin: -8px 0px;
-         }
-         a:hover {
-            color: #ece7e7 ;
-            background-color: #049fca;
-         }
-      }
-   }
-}*/
-@media screen and (max-width: 767px) {
-   .read-more-bg-black {
-      .read-more-row {
-         .btn-display-none {
-            display: none;
-         }
-         .read-more-info {
-            a {
-               padding: 12px 94px; 
-               font-size: 2vw;
-            }
-         }
-      }
-   }
-}
-
 .recent-listings {
    padding: 45px 0;
    .heading-para {
@@ -263,7 +263,7 @@ body {
       }
    }
    .images-row {
-      padding: 0 120px;
+      /*padding: 0 120px;*/
       padding-top: 45px;
       .recent-listings-img {
          img {
@@ -275,7 +275,6 @@ body {
 @media screen and (max-width: 991px) {
    .recent-listings { 
       .images-row {
-         padding: 0 50px;
          padding-top: 45px;
       }
    }
@@ -286,7 +285,7 @@ body {
          padding-top: 20px;
          margin-left: 0;
          .recent-listings-img {
-            padding: 25px 0;
+            padding: 25px 15px;
          }
          .p-bottom-0 {
             padding-bottom: 0; 
@@ -327,12 +326,11 @@ body {
    }
    .realtors-contractors-text {
       position: absolute;
-      padding: 92px 120px;
+      padding: 92px 0px;
       padding-bottom: 0;
       top:0;
       .heading {
          padding-bottom: 61px;
-         padding-left:0;
          h2 {
             color: #ffffff;
             font-size: 47px;
@@ -341,7 +339,7 @@ body {
          }
       }
       .connect-with-us {
-         padding: 14px 0;
+         padding: 14px 15px;
          a {
             text-decoration: none;
             border-radius: 20px;
@@ -388,7 +386,7 @@ body {
 @media screen and (max-width: 1200px) {
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
-         padding: 30px 120px;
+         padding: 30px 0px;
          .heading {
             padding-bottom: 5px;
             h2 {
@@ -405,48 +403,13 @@ body {
             }
          }
          .connect-with-us{
-            padding: 5px 0;
+            padding: 5px 15px;
          }
       }
    }
 }
-@media screen and (max-width: 991px) {
-   .realtors-contractors-bg-img { 
-      .realtors-contractors-text {
-         padding: 25px 50px;
 
-      }
-   }
-}
-@media screen and (max-width: 850px) {
-   .realtors-contractors-bg-img { 
-      .realtors-contractors-text {
-         padding-bottom:0;
-         .heading {
-            padding-bottom:0;
-            h2 {
-               line-height: 48px;
-               font-size: 3.9vw;
-            }
-         }
-         .contact-us {
-            p {
-               font-size: 1.9vw;
-               a {
-                  padding: .9vw 2vw;
-                  font-size: 1.4vw;
-               }
-            }
-         }
-         .connect-with-us {
-            a{
-               padding: 1vw 5vw;
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 750px) { 
+@media screen and (max-width: 767px) { 
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
          .heading {
@@ -457,18 +420,18 @@ body {
             }
          }
          .contact-us {
-            margin-top:13px;
+            margin-top:40px;
             p {
-               font-size:2vw;
+               font-size:2.5vw;
                a {
                   padding: 1vw 3vw;
-                  font-size: 1.6vw;
+                  font-size: 2vw;
                }
             }
          }
          .connect-with-us {
             a{
-               font-size: 1.9vw;
+               font-size: 2vw;
                padding: 1.4vw 4.8vw;
             }
          }
@@ -478,6 +441,7 @@ body {
 @media screen and (max-width: 635px) {
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
+         padding:15px 0;
          .heading {
             padding-bottom:9px;
             h2 {
@@ -485,65 +449,113 @@ body {
             }
          }
          .contact-us {
-            margin-top: 4px;
+            margin-top: 7px;
             p {
-               font-size: 2.1vw;
+               font-size: 2.7vw;
                a {
-                  font-size: 1.8vw;
+                  font-size: 2.1vw;
                }
             }
          }
          .connect-with-us{
-            padding: 2px 0;
             a {
-               font-size: 2.3vw; 
+               font-size: 2.6vw; 
             }
          }
       }
    }
 }
-
-@media screen and (max-width: 575px) {
+@media screen and (max-width: 480px) {
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
-         .heading {
-
-            h2 {
-               line-height: 24px;
-            }
-         }
-         .contact-us {
-            margin-top: 0px;
-         }
-      }
-   }
-}
-@media screen and (max-width: 470px) {
-   .realtors-contractors-bg-img { 
-      .realtors-contractors-text {
+         padding:10px 0;
          .heading {
             padding-bottom:0px;
             h2 {
-               line-height: 20px;
-               font-size: 3.8vw;
+               line-height: 25px;
             }
          }
          .contact-us {
+            margin-top:0;
             p {
-               font-size: 2.8vw;
+               font-size: 3.5vw;
                a {
-                  font-size: 2.5vw;  
+                  font-size: 2.6vw;  
+                  padding: 1.3vw 3.5vw;
                }
             }
          }
          .connect-with-us{
+            /*padding: 0 15px;*/
             a {
-               font-size: 2.5vw;
+               font-size: 2.8vw;
+               padding: 2vw 5.5vw;
             }
          }
       }
    }
 }
+@media screen and (max-width: 418px) {
+   .realtors-contractors-bg-img { 
+      .realtors-contractors-text {
+         padding:6px 0;
+         .heading {
+            h2 {
+               line-height: 21px;
+            }
+         }
+         .contact-us {
+            margin-top:-2px;
+            /*            p {
+                           font-size: 3.5vw;
+                           a {
+                              font-size: 2.6vw;  
+                              padding: 1.3vw 3.5vw;
+                           }
+                        }*/
+         }
+         .connect-with-us{
+            margin-top: -2px;
+            a {
+               font-size: 2.9vw;
+               /*padding: 2vw 5.5vw;*/
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 400px) {
+   .realtors-contractors-bg-img { 
+      background-size: cover;
+      height: 30vh;
+      .realtors-contractors-text {
+         padding:10px 0;
+         .heading {
+            h2 {
+               line-height: 24px;
+               font-size: 4.7vw;
+            }
+         }
+         .contact-us {
+            p {
+               font-size: 4vw;
+               a {
+                  font-size: 3.3vw;
+                  padding: 1.5vw 3.8vw;
+               }
+            }
+         }
+         .connect-with-us{
+            a {
+               font-size: 4vw;
+               padding: 2.5vw 5.5vw;
+            }
+         }
+      }
+   }
+
+}
+
 .form-we-help-you {
    padding: 45px 0;
    display: none;
@@ -569,7 +581,6 @@ body {
          }
       }
       .inputs-field-textarea {
-         padding: 0 120px;
          input,textarea {
             border-color: #dedede;
             border-radius: 20px;
@@ -602,22 +613,15 @@ body {
             font-weight: 400;
             line-height: 23px;
          }
-
          .input-text-row {
-            padding: 0 0 22px 0;
-            .p-left-0 {
-               padding-left: 0;
-            }
-            .p-right-0 {   
-               padding-right: 0;
-            }
+            padding-bottom: 22px;
          }
-         .comment-textarea {
-            padding-left: 0;
-            padding-right: 0;
+         .textarea-comment {
+            padding: 0 30px;
          }
          .btn-send {
             padding-left: 15px;
+            margin-left: 30px;
             background-color: #25bbe2;
             color: #ffffff;
             font-size: 14px;
@@ -632,13 +636,17 @@ body {
       }
    }
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1200px) {
    .form-we-help-you { 
       .form-div {
          .inputs-field-textarea {
-            padding: 0 50px;
+            .input-text-row {
+               padding: 0 0 22px 0;
+            }
+            .textarea-comment {  
+               padding: 0 15px;
+            }
          }
-
       }
    }
 }
@@ -650,9 +658,8 @@ body {
          }         
          .inputs-field-textarea {
             .input-text-row,.comment-textarea {
-               padding-right:0;
                .input-text {
-                  padding: 0 0 30px 0;
+                  padding-bottom: 30px;
                }
             }
          }
@@ -660,17 +667,23 @@ body {
       }
    }
 }
-@media screen and (max-width: 535px) {
+@media screen and (max-width: 565px) {
    .form-we-help-you { 
       .form-div {
          .heading {
-
             h2 {
-               font-size: 5.5vw;
+               font-size: 5.6vw;
             }
          }         
       }
    } 
+}
+
+/*common-all-containers*/
+@media screen and (max-width: 1200px) {
+   .container{
+      width: 100%;
+   }
 }
 
 

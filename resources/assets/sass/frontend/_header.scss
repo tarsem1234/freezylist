@@ -29,7 +29,7 @@ header {
          }
       }
       .right-side {
-         padding-top: 13px 15px;
+         padding: 13px 15px;
          text-align: right;
          float:right;
          /*padding-right:0;*/
@@ -143,7 +143,7 @@ header {
       }
    }
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1200px) {
    header { 
       .top-of-nav,.navbar {
          .container {
@@ -153,13 +153,20 @@ header {
 
    }
 }
-@media screen and (max-width: 843px) {
+@media screen and (max-width: 803px) {
    header { 
       .navbar {
          .navbar-row {  
             .navbar-collapse {
+               float:left;
                .navbar-right {
                   padding-top: 0;
+                  .home { 
+                     padding-left: 0 !important;
+                  }
+                  li {
+                     padding-left: 30px;
+                  }
 
                }
             }
@@ -174,7 +181,7 @@ header {
             button {
                margin-top: 24px;
                border-radius: 0;
-               margin-right:0;
+               margin-right:15px;
                .icon-bar {
                   background-color: #000;  
                }
@@ -199,7 +206,6 @@ header {
          }
          .right-side {
             padding-left: 0;
-            padding-right: 0;
             a {
                margin-left: 12px;
             }
@@ -208,35 +214,32 @@ header {
 
    }
 }
-@media screen and (max-width: 491px) {
-   header { 
-      .top-of-nav{
-         .left-side{
-            ul li a {
-               padding-right: 10px;
-            }
-         }
 
-      }
-   }
-}
-@media screen and (max-width: 457px) {
+@media screen and (max-width: 426px) {
    header { 
       .top-of-nav{
          .right-side{
-            padding-top: 59px;
-            float: left;
-            text-align: left;
-            margin-left: -126px;
-            padding-bottom: 18px;
-            .btn-sign-up {
-               float: left
-            }
-            .btn-login {
-               float: right;
-               margin-right: -126px;
-            }
+            padding-top: 0;
+            float:left;
+            /*            .btn-sign-up {
+                           float: left
+                        }
+                        .btn-login {
+                           float: right;
+                           margin-left: 33vw;
+                        }*/
          }
       }
    }
 }
+/*@media screen and (max-width: 387px) {
+   header { 
+      .top-of-nav{
+         .right-side{
+            .btn-login {
+               margin-left: 30vw;
+            }
+         }
+      }
+   }
+}*/
