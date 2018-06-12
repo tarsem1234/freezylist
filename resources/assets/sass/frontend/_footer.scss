@@ -45,19 +45,19 @@ footer {
       }
    }
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1200px) {
    footer {
       .bg-info {
-         padding: 48px 50px;
+         .container{
+            width: 100%;
+         }
       }
    }
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 991px) {
    footer {
       .bg-info {
-         .p-left-0 {
-            padding-left: 0;
-         }
+         padding: 48px 0px;  
       }
    }
 }

@@ -1,0 +1,131 @@
+@import "app";
+@import "header";
+@import "footer";
+
+body {
+   font-family: 'Poppins', sans-serif;
+   background-color: #fff; 
+} 
+.terms-conditions-bg-img { 
+   background-image: url("/img/frontend/common_banner.jpg");   
+   background-repeat: no-repeat;
+   background-size: cwidthontain;
+   position: relative;
+   .terms-conditions-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+      a {
+         text-decoration: none;
+         cursor: pointer;
+         h1 {
+            color:  #ffffff;
+            font-size: 55px;
+            font-weight: 600;
+            line-height: 59px;
+         }
+      }
+      a:hover {
+         color: #ece7e7 !important  ;
+      }
+   }
+}
+@media screen and (max-width: 1200px) {
+   .terms-conditions-bg-img { 
+      .terms-conditions-text {
+         a {
+            h1 {
+               font-size: 4.4vw; 
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 791px) {
+   .terms-conditions-bg-img { 
+      .terms-conditions-text{
+         a {
+            h1 {
+               font-size: 4vw;
+            }
+         }
+      }
+   }
+}
+.img-home-icon {
+   padding-top: 45px;
+}
+.narwhal-realaty-heading {
+   padding-top:10px;
+   h2 {
+      color:  #222222;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 23px;
+   }
+}
+@media screen and (max-width: 453px) {
+   .narwhal-realaty-heading {
+      h2 {
+         font-size: 6.9vw;
+      }
+   }
+}
+@media screen and (max-width: 400px) {
+   .narwhal-realaty-heading {
+      h2 {
+         font-size: 6.5vw;
+      }
+   }
+}
+.effective-as-row {
+   padding-top: 12px;
+   .effective-as-div {
+      text-align: left;
+      h3 {
+         color: #222222;
+         font-size: 22px;
+         font-weight: 600;
+         line-height: 23px;
+         padding-bottom: 11px;
+      }
+      p {
+         color:  #727272;
+         font-size: 14px;
+         font-weight: 400;
+         line-height: 24px;
+         border-bottom: 1px solid #e0e0e0;
+         padding-bottom: 30px;
+         a {
+            color:  #25bbe2;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+         }
+         a:hover {
+            color:#0499bf
+         }
+      } 
+      .last-para {
+         margin-bottom: 50px;
+      }
+   }
+}
+@media screen and (max-width: 419px) {
+   .effective-as-row {
+      .effective-as-div {
+         h3 {
+            font-size: 5vw;
+         }
+      }
+   }
+}
+
+/*common-all-containers*/
+@media screen and (max-width: 1200px) {
+   .container{
+      width: 100%;
+   }
+}

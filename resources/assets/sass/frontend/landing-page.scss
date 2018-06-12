@@ -6,7 +6,32 @@
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #fff; 
+   margin: 0 0;
 } 
+.prevButton,.nextButton{
+   background: #ffffff!important;
+   &::after{ 
+      content: "\F104";
+      display: inline-block;
+      font: normal normal normal 14px/1 FontAwesome;
+      font-size: inherit;
+      text-rendering: auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #000;
+      z-index: 1;
+      position: absolute;
+      font-size: 33px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+   }
+}
+.nextButton {
+   &::after{ 
+      content: "\f105";
+   }
+}
 .bg-img { 
    background-image: url("/img/frontend/landing-page.jpg");   
    background-repeat: no-repeat; 
@@ -114,7 +139,17 @@ body {
       .jquery-carousel {
          .carousel {
             .slides {
-               margin-bottom: -92px;
+               transform: scale(0.33);
+               margin-bottom: -111px;
+               top:-15px;
+            }
+            .nextButton{
+               right: 302px;
+               top: 132px;
+            }
+            .prevButton{
+               left:  302px;
+               top: 132px; 
             }
          }
       }

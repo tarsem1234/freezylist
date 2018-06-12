@@ -1,1 +1,110 @@
-terms
+@extends ('frontend.layouts.app')
+
+@section ('title', ('Terms & Conditions'))
+
+@section('after-styles')
+{{ Html::style(mix('css/terms-conditions.css')) }}
+@endsection 
+
+@section('content') 
+<div class="row">
+   <div class="terms-conditions-bg-img">
+      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
+      <div class="terms-conditions-text">
+         <a>
+            <h1>Terms and Conditions</h1>
+         </a>
+      </div>
+   </div>
+</div>
+<div class="row img-home-icon">
+   <div class="container">
+      <div class="col-sm-12">
+         <img src="../../img/frontend/home_icon.png" class="img-responsive">
+      </div>
+   </div>
+</div>
+<div class="row narwhal-realaty-heading">
+   <div class="container">
+      <div class="col-sm-12">
+         <h2>NARWHAL REALATY, INC.</h2>
+      </div>
+   </div>
+</div>
+<div class="row effective-as-row">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  effective-as-div">
+         <h3>(Effective as of 15-March-2016)</h3>
+         <p>Welcome to Freezylist.com (the “Service”).  
+            The following Terms of Use apply when you view or use the Service via our website located 
+            at <a>www.freezylist.com.</a> Please review the following terms carefully.  By accessing or
+            using the Service, you signify your agreement to these Terms of Use.If you do not 
+            agree to these Terms of Use, you may not access or use the Service.
+         </p>
+      </div>
+   </div>
+</div>
+<div class="row effective-as-row">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  effective-as-div">
+         <h3>(Effective as of 15-March-2016)</h3>
+         <p>Welcome to Freezylist.com (the “Service”).  
+            The following Terms of Use apply when you view or use the Service via our website located 
+            at <a>www.freezylist.com.</a> Please review the following terms carefully.  By accessing or
+            using the Service, you signify your agreement to these Terms of Use.If you do not 
+            agree to these Terms of Use, you may not access or use the Service.
+         </p>
+      </div>
+   </div>
+</div>
+<div class="row effective-as-row">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  effective-as-div">
+         <h3>(Effective as of 15-March-2016)</h3>
+         <p>Welcome to Freezylist.com (the “Service”).  
+            The following Terms of Use apply when you view or use the Service via our website located 
+            at <a>www.freezylist.com.</a> Please review the following terms carefully.  By accessing or
+            using the Service, you signify your agreement to these Terms of Use.If you do not 
+            agree to these Terms of Use, you may not access or use the Service.
+         </p>
+      </div>
+   </div>
+</div>
+<div class="row effective-as-row">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  effective-as-div">
+         <h3>(Effective as of 15-March-2016)</h3>
+         <p>Welcome to Freezylist.com (the “Service”).  
+            The following Terms of Use apply when you view or use the Service via our website located 
+            at <a>www.freezylist.com.</a> Please review the following terms carefully.  By accessing or
+            using the Service, you signify your agreement to these Terms of Use.If you do not 
+            agree to these Terms of Use, you may not access or use the Service.
+         </p>
+      </div>
+   </div>
+</div>
+<div class="row effective-as-row">
+   <div class="container">
+      <div class="col-sm-12 col-xs-12  effective-as-div">
+         <h3>(Effective as of 15-March-2016)</h3>
+         <p class="last-para">Welcome to Freezylist.com (the “Service”).  
+            The following Terms of Use apply when you view or use the Service via our website located 
+            at <a>www.freezylist.com.</a> Please review the following terms carefully.  By accessing or
+            using the Service, you signify your agreement to these Terms of Use.If you do not 
+            agree to these Terms of Use, you may not access or use the Service.
+         </p>
+      </div>
+   </div>
+</div>
+@endsection
+
+@section('after-scripts')
+
+<script>
+   $(function () {
+
+   });
+
+
+</script>
+@endsection 

@@ -70,7 +70,7 @@
                <a href="#" class="btn">Read More</a>
             </div>
          </div>
-         <div class="col-sm-4 col-xs-12 img-div">
+         <div class="col-sm-4 col-xs-12 img-div marketplace-div">
             <img src="../../img/frontend/icon3.png" class="img-responsive">
             <p>Marketplace of trusted service<br>providers.</p>
             <div class="col-sm-12 col-xs-12 btn-read-more">
