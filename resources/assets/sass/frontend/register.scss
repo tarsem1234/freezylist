@@ -34,12 +34,15 @@ body {
     ::placeholder {
         color: #000;
         opacity: 1; /* Firefox */
+        text-transform: lowercase;
     }
     :-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     ::-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     .panel {
         margin-bottom: 100px;
@@ -146,6 +149,7 @@ body {
     .rc-anchor-light.rc-anchor-normal {
         border: 1px solid #f0f0f0;
         box-shadow: none;
+        
     }
     /*}*/
     .panel-default > .panel-heading {
@@ -291,8 +295,7 @@ body {
         -webkit-transform: scale(1);
         transform: scale(1);
     }
-
-}    
+}   
 @media screen and (max-width: 480px) {
 
     .register-page{
@@ -315,10 +318,10 @@ body {
             margin-bottom: 20px;
         }
 
-  .panel-default > .panel-heading {
-        font-size: 25px;
+        .panel-default > .panel-heading {
+            font-size: 25px;
+        }
     }
-}
 }
 
 

@@ -59,7 +59,7 @@
 
                         <div class="form-group">
                             <div class="col-md-12">
-                                {{ Form::submit(trans('labels.frontend.auth.login_button'), ['class' => 'btn btn-primary', 'style' => 'margin-right:15px']) }}
+                                {{ Form::submit('Sign In', ['class' => 'btn btn-primary', 'style' => 'margin-right:15px']) }}
 
 
                             </div><!--col-md-12-->
@@ -118,7 +118,7 @@
 
                         <div class="form-group">
                             <div class="col-md-12">
-                                {{ Form::submit(trans('labels.frontend.auth.login_button'), ['class' => 'btn btn-primary', 'style' => 'margin-right:15px']) }}
+                                {{ Form::submit('Sign In', ['class' => 'btn btn-primary', 'style' => 'margin-right:15px']) }}
 
 
                             </div><!--col-md-12-->

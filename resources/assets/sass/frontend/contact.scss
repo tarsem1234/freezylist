@@ -30,12 +30,15 @@ body {
     ::placeholder {
         color: #000;
         opacity: 1; /* Firefox */
+        text-transform: lowercase;
     }
     :-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     ::-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     .head-img{
         background-image: url("/img/frontend/home_icon.png");

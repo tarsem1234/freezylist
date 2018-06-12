@@ -29,12 +29,15 @@ body {
     ::placeholder {
         color: #000;
         opacity: 1; /* Firefox */
+        text-transform: lowercase;
     }
     :-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     ::-ms-input-placeholder {
         color: #000;
+        text-transform: lowercase;
     }
     .panel-heading {
         color: #25bbe2;

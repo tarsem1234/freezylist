@@ -174,7 +174,7 @@
 
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::submit(trans('labels.frontend.auth.register_button'), ['class' => 'btn btn-primary']) }}
+                            {{ Form::submit('create account', ['class' => 'btn btn-primary']) }}
                         </div><!--col-md-12-->
                     </div><!--form-group-->
 
