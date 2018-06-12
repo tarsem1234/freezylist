@@ -35,4 +35,8 @@ class Property extends Model
     {
         return $this->hasOne('App\Models\City');
     }
+    public function offers()
+    {
+        return $this->hasMany('App\Models\Offer');
+    }
 }

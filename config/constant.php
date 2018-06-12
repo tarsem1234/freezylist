@@ -244,5 +244,41 @@ return[
         'Radio' => 1,
         'Checkbox' => 2,
     ],
+    'closing_cost_requested' => [
+        1 => 'Yes',
+        0 => 'NO',
+    ],
+    'inverse_closing_cost_requested' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'any_contingencies' => [
+        1 => 'Yes',
+        0 => 'NO',
+    ],
+    'inverse_any_contingencies' => [
+        'Yes' => 1,
+        'No' => 0,
+    ],
+    'qualification_documents' => [
+        1 => 'Pre Qualified',
+        2 => 'Pre Approved',
+        3 => 'Not Approved',
+        4 => 'Cash Buyer',
+    ],
+    'inverse_qualification_documents' => [
+        'Pre Qualified' => 1,
+        'Pre Approved' => 2,
+        'Not Approved' => 3,
+        'Cash Buyer' => 4,
+    ],
+    'offer_status' => [
+        0 => 'pending',
+        1 => 'accepted',
+    ],
+    'inverseoffer_status' => [
+        'pending' => 0,
+        'accepted' => 1,
+    ],
 ];
 

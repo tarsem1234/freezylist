@@ -12,9 +12,10 @@ class ForumController extends Controller
     
     public function index()
     {
-        dd('index');
-        $forums = Blog::all()->take(10);
+        $forums = Forum::all()->take(10);
+        dump($forums->toArray());
         $count = 10;
+        dump($count);
         return view('frontend.forum.index', compact('forums','count'));
     }
 
@@ -47,11 +48,12 @@ class ForumController extends Controller
     
     public function show(Forum $forum)
     {
-        dump($forum->toarray());
+        dd('vvvv');
         $views = $forum->views;
         $views++;
-        Forum::where('id', $forum->id)->update(['views' => $views]);
-        $forumDetails = Forum::where('id', $forum->id)->with('replies')->first();
+        Forum::where('id', $id)->update(['views' => $views]);
+        $forumDetails = Forum::where('id', $id)->with('replies')->first();
+        dump($forumDetails->toarray());
         
         return view('frontend.forum.show', compact('forumDetails'));
         
@@ -86,7 +88,7 @@ class ForumController extends Controller
     public function loadMoreForums($count) {
         
         $count = $count+10;
-        $forums = Blog::all()->take($count);
+        $forums = Forum::all()->take($count);
         return response()->json($forums, $count);
         
     }

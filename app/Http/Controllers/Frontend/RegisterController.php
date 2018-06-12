@@ -157,7 +157,7 @@ class RegisterController extends Controller
 
     public function profileEdit($id)
     {
-        $user = User::where('id', $id)->where(function($query) {
+        $user = User::where('id', Auth::id())->where(function($query) {
                 $query->whereHas('user_profile')->orWhereHas('business_profile');
             })->with(['user_profile' => function($q) {
                     $q->with('user_interests');

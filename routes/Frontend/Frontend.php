@@ -93,4 +93,11 @@ Route::group(['middleware' => 'auth'],
     Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
     Route::post('user/profile/image', 'RegisterController@profileImage')->name('profile.image');
     Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
+
+    // Property Offers
+    Route::get('make-offer', 'OfferController@makeOffer')->name('offer');
+    Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
+    Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
+    Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
+
 });
