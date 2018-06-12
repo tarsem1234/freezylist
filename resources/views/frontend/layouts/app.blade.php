@@ -15,7 +15,8 @@
 
       <!-- Styles -->
       @yield('before-styles')
-       {{ Html::style(mix('css/home.css')) }}
+      {{ Html::style(mix('css/home.css')) }}
+      
       @yield('after-styles')
 
       <!-- Scripts -->
@@ -31,17 +32,13 @@
          @include('frontend.includes.header')
 
          <!-- Content Wrapper. Contains page content -->
-         <div class="content-wrapper">
-          
-           
-
+         <div class="content-wrapper">                   
             <!-- Main content -->
             <section class="content">
                <div class="loader" style="display: none;">
                   <div class="ajax-spinner ajax-skeleton"></div>
                </div><!--loader-->
-
-            
+           
                @yield('content')
             </section><!-- /.content -->
          </div><!-- /.content-wrapper -->

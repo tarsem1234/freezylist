@@ -1,0 +1,191 @@
+@import "app";
+@import "header";
+@import "footer";
+body {
+    font-family: 'Poppins', sans-serif;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+.login-page{ 
+    .login-banner{
+        background-image:url("/img/frontend/contact-bg.jpg"); 
+        background-repeat:no-repeat;
+        height: 100%;
+        background-size: cover;
+        margin-bottom: 40px;
+        .text{
+            text-align: center;
+            font-size: 55px;
+            font-weight: 700;
+            color: #fff;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+    }
+
+    ::placeholder {
+        color: #000;
+        opacity: 1; /* Firefox */
+    }
+    :-ms-input-placeholder {
+        color: #000;
+    }
+    ::-ms-input-placeholder {
+        color: #000;
+    }
+    .panel-heading {
+        color: #25bbe2;
+        text-align: center;
+        font-size: 32px;
+        font-weight:bold;
+
+        .black-text {
+            color: #000000;
+        }
+    }
+    .panel {
+        margin-bottom: 100px;
+        background-color:transparent;
+        border: 8px solid #f0f0f0;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+        box-shadow: none;
+        padding: 25px;
+        .form-group {
+            margin-bottom: 0;
+            label {
+                font-size: 13px;
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #000;
+                margin-right: 15px;
+            }
+            a{
+                font-size: 14px;
+                font-weight: 500;
+                color: #b3b3b3;
+                text-align: right;
+                text-decoration: underline;
+                margin: 20px 0px 25px;
+                float: right;
+            }
+            .signup-text {
+                font-size: 16px;
+                font-weight: 700;
+                color: #21a0c3;
+                text-align: center;
+                text-decoration: underline;
+                margin: 15px  auto;
+                float: none;
+                display: block;
+            }
+
+            h4 {
+                font-size: 16px;
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #000;
+            }
+            .checkbox label {
+                font-size: 13px;
+                text-transform: uppercase;
+                font-weight: 700;
+                color: #000;
+                margin-right: 18px;
+                margin-bottom: 10px ! important;
+            }
+        }
+
+        .text-bottom{
+            font-weight: 700;
+            margin: 10px 20px 20px 20px;
+        }
+        .blue-text{
+            color: #25bbe2; 
+        }
+        .input-icon {
+            margin-top: 20px;
+            float: left;
+            position: absolute;
+            left: 36px;
+            z-index: 9999;
+            top: -8px;
+            color: #26bbe3;
+        }
+
+        .form-control {
+            border: 1px solid #f0f0f0;
+            border-radius: 30px;
+            text-transform: uppercase;
+            box-shadow: none;
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 20px;
+            padding: 22px 20px;
+            color: #000 ! important;
+            opacity: 1;
+            position: relative;
+            padding-left: 40px;
+        }
+        .form-control:focus {
+            outline: #f0f0f0;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+        input.btn.btn-primary{
+            margin: 0px auto;
+            text-align: center;
+            border-radius: 20px;
+            border: none;
+            background: #25bbe2;
+            text-transform: uppercase;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 11px 20px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #98cbe8;
+        }
+        .form-control:active {
+            border-color: #98cbe8;
+        }
+        input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
+            color: #fff;
+            background-color: #25bbe2;
+            border-color: #25bbe2;
+            outline: none;
+        } 
+    }
+}
+
+@media screen and (min-device-width: 767px) and (max-device-width: 992px) { 
+    .login-page{ 
+
+        .panel {
+            padding: 10px;
+        }
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .login-page{        
+        .login-banner{
+            .text {
+                font-size: 32px;
+            } 
+        }
+        .panel-heading {
+            font-size: 24px;
+        }
+        .panel {
+            padding: 10px;
+            margin-bottom: 40px;
+        }
+    }
+}

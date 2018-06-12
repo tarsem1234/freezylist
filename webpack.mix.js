@@ -1,5 +1,4 @@
 let mix = require('laravel-mix');
-let WebpackRTLPlugin = require('webpack-rtl-plugin');
 
 /*
  |--------------------------------------------------------------------------
@@ -12,24 +11,35 @@ let WebpackRTLPlugin = require('webpack-rtl-plugin');
  |
  */
 
-mix.sass('resources/assets/sass/frontend/app.scss', 'public/css/frontend.css')
-    .sass('resources/assets/sass/backend/app.scss', 'public/css/backend.css')
-    .js([
-        'resources/assets/js/frontend/app.js',
-        'resources/assets/js/plugin/sweetalert/sweetalert.min.js',
-        'resources/assets/js/plugins.js'
-    ], 'public/js/frontend.js')
-    .js([
-        'resources/assets/js/backend/app.js',
-        'resources/assets/js/plugin/sweetalert/sweetalert.min.js',
-        'resources/assets/js/plugins.js'
-    ], 'public/js/backend.js')
-    .webpackConfig({
-        plugins: [
-            new WebpackRTLPlugin('/css/[name].rtl.css')
-        ]
-    });
+mix
+//        .sass('resources/assets/sass/frontend/app.scss', 'public/css/frontend.css')
+        .sass('resources/assets/sass/frontend/home.scss', 'public/css/home.css')
+        .sass('resources/assets/sass/frontend/landing-page.scss', 'public/css/landing-page.css')
+        .sass('resources/assets/sass/frontend/terms-conditions.scss', 'public/css/terms-conditions.css')
+        .sass('resources/assets/sass/frontend/login.scss', 'public/css/login.css')
+        .sass('resources/assets/sass/frontend/contact.scss', 'public/css/contact.css')
+        .sass('resources/assets/sass/frontend/register.scss', 'public/css/register.css')
 
-if(mix.inProduction){
-    mix.version();
+        .js([
+           'resources/assets/js/frontend/app.js',
+           'resources/assets/js/plugin/sweetalert/sweetalert.min.js',
+           'resources/assets/js/plugin/owl-carousel/owl-carousel.min.js',
+           'resources/assets/js/plugin/isotope/isotope.min.js',
+           'resources/assets/js/plugin/jquery-carousel/mousewheel.js',
+           'resources/assets/js/plugin/jquery-carousel/jquery-carousel.min.js',
+           'resources/assets/js/plugins.js'
+        ], 'public/js/frontend.js')
+
+        .sass('resources/assets/sass/backend/app.scss', 'public/css/backend.css')
+
+        .js([
+           'resources/assets/js/backend/app.js',
+           'resources/assets/js/backend/script.js',
+           'resources/assets/js/plugin/sweetalert/sweetalert.min.js',
+           'resources/assets/js/plugins.js'
+        ], 'public/js/backend.js')
+
+        .options({processCssUrls: false});
+if (mix.inProduction) {
+   mix.version();
 }
