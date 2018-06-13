@@ -276,7 +276,7 @@ return[
         0 => 'pending',
         1 => 'accepted',
     ],
-    'inverseoffer_status' => [
+    'inverse_offer_status' => [
         'pending' => 0,
         'accepted' => 1,
     ],

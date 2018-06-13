@@ -51,7 +51,11 @@ class OfferRequest extends Request
         }
         if (!empty($this->userfile)) {
             $rules += [
-                'userfile' => 'image|mimes:pdf|max:1024',
+                'userfile' => 'required|mimes:pdf',
+            ];
+        } else {
+            $rules += [
+                'userfile' => 'required',
             ];
         }
 

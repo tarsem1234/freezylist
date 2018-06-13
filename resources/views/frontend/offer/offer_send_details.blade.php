@@ -5,8 +5,7 @@
 @section('content')
 <div class="container-fluid">
     <div class="col-md-9 col-sm-9">
-        <h4><img src="img/informationarrow1.png" id="informationarrow" alt="Responsive image">Offers Sent By You</h4>
-        <img src="img/bar.png" width="100%" style="margin-bottom: 15px;" class="img-responsive" alt="Responsive image">
+        <h4>Offers Sent By You</h4>
         <div class="table-responsive">
             <table class="tablemsg table-bordered">
                 <thead>
@@ -34,13 +33,20 @@
                         <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                         <td>@if($offer->status == 0)Pending @else Approved @endif</td>
                         <td>
-                            {{ Form::open(['route' => 'frontend.view.offers', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                            {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                             <input type="hidden" name="offer_id" value="{{ $offer->id }}">
                             <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
                             <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
                             <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
-
-                            <button class="btn" type="submit">View &amp; Reply </button>
+                            <style>
+                                .single-btn-offer {
+                                    border: none;
+                                    background: #fff;
+                                    color:red;
+                                    text-decoration: underline;
+                                }
+                            </style>
+                            <button class="single-btn-offer" type="submit">View &amp; Reply </button>
                             {{ Form::close() }}
                         </td>
                     </tr>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\OfferRequest;
 use App\Models\Offer;
+use App\Models\CounterOffer;
 use App\Models\Access\User\User;
 use Auth;
 
@@ -38,22 +39,30 @@ class OfferController extends Controller
 
         $offer = new Offer();
 
-        $offer->tentative_offer_price  = $data['tentative_offer_price'];
-        $offer->property_id            = 7;
-        $offer->sender_id              = 59;
-        $offer->owner_id               = 60;
-        $offer->type                   = config('constant.inverse_property_type.Sale');
-        $offer->agree                  = 1;
-        $offer->tentative_offer_price  = $data['tentative_offer_price'];
-        $offer->percentage_of_price    = $data['percentage_of_price'];
-        $offer->fixed_amount           = $data['fixed_amount'];
-        $offer->any_contingencies      = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
-        $offer->contingencies_explain  = $data['contingencies_explain'];
-        $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
-        $offer->source_of_cash         = $data['source_of_cash'];
-        $offer->optional_message       = $data['optional_message'];
+        $offer->tentative_offer_price = $data['tentative_offer_price'];
+        $offer->property_id           = 7;
+        $offer->sender_id             = Auth::id();
+        $offer->owner_id              = 60;
+        $offer->type                  = config('constant.inverse_property_type.Sale');
+        $offer->agree                 = 1;
+        $offer->percentage_of_price   = $data['percentage_of_price'];
+        $offer->fixed_amount          = $data['fixed_amount'];
+        $offer->contingencies_explain = $data['contingencies_explain'];
+        $offer->source_of_cash        = $data['source_of_cash'];
+        $offer->optional_message      = $data['optional_message'];
 
-        if ($data['userfile']) {
+        if (isset($data['any_contingencies'])) {
+            $offer->any_contingencies = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
+//            $offer->any_contingencies = $data['any_contingencies'];
+        }
+
+        if (isset($data['closing_cost_requested'])) {
+            $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
+        }
+        if (isset($data['qualification_document'])) {
+            $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
+        }
+        if (isset($data['userfile'])) {
 
             $docPath         = document_store($data['userfile']);
             $offer->doc_path = $docPath;
@@ -73,14 +82,8 @@ class OfferController extends Controller
 //        if ($data['fixed_amount']) {
 //            $offer->fixed_amount = $data['fixed_amount'];
 //        }
-//        if ($data['any_contingencies']) {
-//            $offer->any_contingencies = $data['any_contingencies'];
-//        }
 //        if ($data['contingencies_explain']) {
 //            $offer->contingencies_explain = $data['contingencies_explain'];
-//        }
-//        if ($data['percentage_of_price']) {
-//            $offer->qualification_documents = $data['qualification_documents'];
 //        }
 //        if ($data['source_of_cash']) {
 //            $offer->source_of_cash = $data['source_of_cash'];
@@ -94,24 +97,91 @@ class OfferController extends Controller
 
     public function sentOffers()
     {
-        $offers = Offer::where('sender_id',Auth::id())->with(['property','property_owner_user'=>function($query){
-            $query->with('user_profile')->with('business_profile');
-        }])->get();
+        if (Auth::check()) {
+            $offers = Offer::where('sender_id', Auth::id())->with(['property', 'property_owner_user' => function($query) {
+                        $query->with('user_profile')->with('business_profile');
+                    }])->get();
 
 //        dd($offered->toArray());
-        
-        return view('frontend.offer.offer_send_details',['offers'=>$offers]);
+
+            return view('frontend.offer.offer_send_details',
+                ['offers' => $offers]);
+        }
     }
 
+    public function sentViewOffer(Request $request)
+    {
+//        dd($request->toArray());
+
+        if (Auth::check()) {
+            $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
+//        dump($owner->toArray());
+            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+//            dd($offer->toArray());
+
+            return view('frontend.offer.sent_offer_view',
+                ['offer' => $offer, 'owner' => $owner]);
+        }
+    }
     public function viewOffers(Request $request)
     {
 //        dd($request->toArray());
 
-        $owner = User::where('id',$request->owner_id)->with('user_profile')->with('business_profile')->first();
+        if (Auth::check()) {
+            $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 //        dump($owner->toArray());
-        $offer = Offer::where('id',$request->offer_id)->first();
-//        dd($offer->toArray());
+            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+//            dd($offer->toArray());
 
-        return view('frontend.offer.offer_view',['offer'=>$offer,'owner'=>$owner]);
+            return view('frontend.offer.offer_view',
+                ['offer' => $offer, 'owner' => $owner]);
+        }
+    }
+
+    public function recievedOffers()
+    {
+        if (Auth::check()) {
+            $offers = Offer::where('owner_id', Auth::id())->with(['property', 'property_sender_user' => function($query) {
+                        $query->with('user_profile')->with('business_profile');
+                    }])->get();
+
+//        dd($offers->toArray());
+
+            return view('frontend.offer.offer_recieved_details',
+                ['offers' => $offers]);
+        }
+    }
+
+    public function acceptOffer(Request $request)
+    {
+//        dd($request->all());
+        if (Auth::check()) {
+            Offer::where('id', $request->id)->where('owner_id', Auth::id())
+                ->update(['status' => config('constant.inverse_offer_status.accepted')]);
+//        dd($offers->toArray());
+        }
+        return redirect()->back()->withFlashMessage('Owner accepts the offer.');
+    }
+
+    public function counterOffer(Request $request)
+    {
+//        dd($request->all());
+        if (Auth::check()) {
+
+            $counterOffer = new CounterOffer();
+
+            $counterOffer->property_id         = $request->property_id;
+            $counterOffer->type                = $request->type;
+            $counterOffer->offer_id            = $request->offer_id;
+            $counterOffer->counter_offer_price = $request->offer_price;
+            $counterOffer->user_id             = Auth::id();
+            $counterOffer->status              = config('constant.inverse_offer_status.accepted');
+            if ($counterOffer->save()) {
+
+                return redirect()->back()->withFlashMessage('Offer has been accepted.');
+            }
+            return redirect()->back()->withFlashMessage('Offer not accepted.');
+//        dd($offers->toArray());
+        }
     }
 }

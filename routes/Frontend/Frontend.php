@@ -8,6 +8,7 @@ Route::get('/', 'FrontendController@index')->name('index');
 Route::get('macros', 'FrontendController@macros')->name('macros');
 Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
+
 Route::get('blogs', 'BlogController@index')->name('blogs');
 Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
@@ -98,6 +99,14 @@ Route::group(['middleware' => 'auth'],
     Route::get('make-offer', 'OfferController@makeOffer')->name('offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
+    Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
+    Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
+    Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
+    Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
+
+    // Network Portal
+    Route::get('network-search', 'NetworkController@networkSearch')->name('network.search');
+    Route::get('searched-network', 'NetworkController@searchedNetwork')->name('searched.network');
 
 });

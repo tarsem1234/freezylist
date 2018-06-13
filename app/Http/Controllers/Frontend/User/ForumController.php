@@ -46,14 +46,17 @@ class ForumController extends Controller
     }
 
     
-    public function show(Forum $forum)
+    public function show($id)
     {
-        dd('vvvv');
-        $views = $forum->views;
-        $views++;
-        Forum::where('id', $id)->update(['views' => $views]);
-        $forumDetails = Forum::where('id', $id)->with('replies')->first();
-        dump($forumDetails->toarray());
+        $forum = Forum::where('id',$id)->with('replies')->first();
+        dump($forum->toArray());
+////        Forum $forum
+//        $view_id = $forum->views;
+//        $view_id++;
+//        Forum::where('id', $view_id)->update(['views' => $view_id]);
+//        $forumDetails = Forum::where('id', $view_id)->with('replies')->first();
+//
+//        dump($forumDetails);
         
         return view('frontend.forum.show', compact('forumDetails'));
         
@@ -63,6 +66,7 @@ class ForumController extends Controller
     public function edit(Forum $forum)
     {
         $forumDetails = Forum::where('id', $forum->id)->first();
+        dump($forumDetails->toArray());
         return view('frontend.forum.create', compact('forumDetails'));
     }
 
@@ -89,6 +93,7 @@ class ForumController extends Controller
         
         $count = $count+10;
         $forums = Forum::all()->take($count);
+        dd($forums);
         return response()->json($forums, $count);
         
     }
