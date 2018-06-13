@@ -1,0 +1,28 @@
+@import "app";
+@import "header";
+@import "footer";
+@import "login.scss";
+body {
+    background-color: #f6f6f6 !important;
+}
+.password{
+    padding-top: 100px;
+}
+   input { 
+        text-transform: uppercase;
+    }
+    ::-webkit-input-placeholder { /* WebKit browsers */
+        color:#000 !important;
+    }
+    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+        color:#000 !important;
+    }
+    ::-moz-placeholder { /* Mozilla Firefox 19+ */
+        color:#000 !important;
+    }
+    :-ms-input-placeholder { /* Internet Explorer 10+ */
+        color:#000 !important;
+    }
+    ::placeholder { /* Recent browsers */
+        color:#000 !important;
+    }

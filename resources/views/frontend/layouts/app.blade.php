@@ -17,6 +17,7 @@
       @yield('before-styles')
       {{ Html::style(mix('css/home.css')) }}
       
+      
       @yield('after-styles')
 
       <!-- Scripts -->

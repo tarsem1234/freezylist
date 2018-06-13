@@ -1,0 +1,128 @@
+@import "app";
+@import "header";
+@import "footer";
+@import "register.scss";
+body {
+    background-color: #f6f6f6 !important;
+}
+    #myprofile-text {
+    display: none;
+}
+.panel {
+    margin-top: 100px;
+}
+.control-label {
+    text-align: left;
+    text-align: left;
+}
+#profile-pic-box{
+    img{
+        width: 300px;
+        height: 300px;
+        border-radius: 100%;
+        margin: 0px auto;
+    }
+}
+
+.register-page{
+    .form-control {
+        background-color: #fff !important;
+    }
+    #formatted_address {
+        max-height: 140px;
+    }
+.panel-heading {
+    font-weight:bold !important;
+}
+   .left-text {
+    text-align: left;
+    display: block;
+}
+    #previewButton {
+        float: right;
+        margin: 0px;
+        text-align: center;
+        border-radius: 10px;
+        border: none;
+        background: #25bbe2;
+        text-transform: uppercase;
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 20px;
+        color:#fff;
+    }
+
+    #inputbutton{
+        float: none;
+        margin: 0px auto;
+        text-align: center;
+        border-radius: 10px;
+        border: none;
+        background: #25bbe2;
+        text-transform: uppercase;
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 20px;
+        color:#fff;
+    }
+    #profile-pic-box {
+        margin-bottom: 40px;
+    }
+    .buttonfie {
+        float: right;
+        color: #000;
+        font-size: 18px;
+        font-weight: 500;
+        text-decoration: underline;
+    }
+    .form-group label {
+        margin-bottom: 5px;
+    }
+}
+
+
+@media screen and (max-width: 767px) {
+
+    .register-page{
+
+        .register-banner{
+            .text {
+                font-size: 38px;
+            }
+        }
+        #profile-pic-box img {
+            width: 200px;
+            height: 200px; 
+        }
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .register-page{
+
+        .register-banner{
+            .text {
+                font-size: 32px;
+            }
+        }
+
+        .panel-heading {
+            font-size: 22px;
+        }
+
+
+
+
+        .panel {
+            padding:10px;
+            margin-bottom: 20px;
+        }
+
+        .panel-default > .panel-heading {
+            font-size: 25px;
+        }
+    }
+}

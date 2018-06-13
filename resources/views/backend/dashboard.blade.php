@@ -7,6 +7,7 @@
 @endsection
 
 @section('content')
+
 <div id="dashboard"> 
    <div class="row all-panels-row">
       <div class="col-lg-4 col-xs-6 col-md-6 col-sm-6 col-xs-12">

@@ -32,28 +32,28 @@ body {
         }
     }
     input { 
-    text-transform: uppercase;
-}
-::-webkit-input-placeholder { /* WebKit browsers */
-    text-transform: uppercase;
-    color:#000;
-}
-:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-    text-transform: uppercaseuppercaseuppercase;
-     color:#000;
-}
-::-moz-placeholder { /* Mozilla Firefox 19+ */
-    text-transform: uppercase;
-     color:#000;
-}
-:-ms-input-placeholder { /* Internet Explorer 10+ */
-    text-transform: uppercase;
-     color:#000;
-}
-::placeholder { /* Recent browsers */
-    text-transform: uppercase;
-     color:#000;
-}
+        text-transform: uppercase;
+    }
+    ::-webkit-input-placeholder { /* WebKit browsers */
+        text-transform: uppercase;
+        color:#000;
+    }
+    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+        text-transform: uppercaseuppercaseuppercase;
+        color:#000;
+    }
+    ::-moz-placeholder { /* Mozilla Firefox 19+ */
+        text-transform: uppercase;
+        color:#000;
+    }
+    :-ms-input-placeholder { /* Internet Explorer 10+ */
+        text-transform: uppercase;
+        color:#000;
+    }
+    ::placeholder { /* Recent browsers */
+        text-transform: uppercase;
+        color:#000;
+    }
     .panel {
         margin-bottom: 100px;
         background-color: transparent;
@@ -159,9 +159,8 @@ body {
     .rc-anchor-light.rc-anchor-normal {
         border: 1px solid #f0f0f0;
         box-shadow: none;
-        
+
     }
-    /*}*/
     .panel-default > .panel-heading {
         color: #25bbe2;
         background-color: transparent;
@@ -305,34 +304,44 @@ body {
         -webkit-transform: scale(1);
         transform: scale(1);
     }
-}   
-@media screen and (max-width: 480px) {
+}
+
+@media screen and (max-width: 767px) {
 
     .register-page{
 
         .register-banner{
             .text {
-                font-size: 32px;
+                font-size: 38px;
             }
         }
-
-        .panel-heading {
-            font-size: 22px;
-        }
-
-
-
-
-        .panel {
-            padding:10px;
-            margin-bottom: 20px;
-        }
-
-        .panel-default > .panel-heading {
-            font-size: 25px;
-        }
+        
     }
 }
+
+    @media screen and (max-width: 480px) {
+
+        .register-page{
+
+            .register-banner{
+                .text {
+                    font-size: 32px;
+                }
+            }
+
+            .panel-heading {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding:10px;
+                margin-bottom: 20px;
+            }
+            .panel-default > .panel-heading {
+                font-size: 25px;
+            }
+        }
+    }
 
 
 
