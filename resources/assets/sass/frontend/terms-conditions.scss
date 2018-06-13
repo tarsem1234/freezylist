@@ -1,6 +1,3 @@
-@import "app";
-@import "header";
-@import "footer";
 
 body {
    font-family: 'Poppins', sans-serif;
@@ -105,7 +102,7 @@ body {
             cursor: pointer;
          }
          a:hover {
-            color:#0499bf
+            color:#0499bf;
          }
       } 
       .last-para {

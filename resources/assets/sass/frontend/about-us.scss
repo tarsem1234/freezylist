@@ -1,0 +1,131 @@
+body {
+   font-family: 'Poppins', sans-serif;
+   background-color: #fff; 
+}
+.about-us-bg-img { 
+   background-image: url("/img/frontend/common_banner.jpg");   
+   background-repeat: no-repeat;
+   background-size: cwidthontain;
+   position: relative;
+   .about-us-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+      a {
+         text-decoration: none;
+         cursor: pointer;
+         h1 {
+            color:  #ffffff;
+            font-size: 55px;
+            font-weight: 600;
+            line-height: 59px;
+         }
+      }
+      a:hover {
+         color: #ece7e7 !important  ;
+      }
+   }
+}
+@media screen and (max-width: 1200px) {
+   .about-us-bg-img { 
+      .about-us-text {
+         a {
+            h1 {
+               font-size: 4.4vw; 
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 791px) {
+   .about-us-bg-img { 
+      .about-us-text {
+         a {
+            h1 {
+               font-size: 4vw;
+            }
+         }
+      }
+   }
+}
+.img-home-icon {
+   padding-top: 45px;
+   text-align: center;
+   img {
+      margin: 0 auto;
+   }
+}
+.about-freezylist-div {
+   padding-top:10px;
+   text-align: center;
+   text-transform: uppercase;
+   .container {
+      width:100%;      
+      h2 {
+         color:  #222222;
+         font-size: 32px;
+         font-weight: 700;
+         line-height: 23px;
+      }
+      p {
+         color:  #727272;
+         font-size: 14px;
+         font-weight: 400;
+         line-height: 23px;
+         /*       text-transform: uppercase;*/
+      }
+      .bottom-para {
+         p {
+            color:  #727272;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 24px;
+            text-transform:none;
+            a {
+               color:  #25bbe2;
+               font-weight: 600;
+               text-decoration: none;
+            }
+            a:hover {
+               color:#0499bf;
+            }
+         }
+      }
+      .btn-read-more {
+         padding: 15px 0;
+         a {
+            border-radius: 20px;
+            background-color:  #25bbe2;
+            /*         width: 154px;
+                     height: 42px;*/
+            padding: 15px 53px;
+            color:  #ffffff;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 10px;
+         }
+         a:hover {
+            color: #1ac0ec;
+            background-color: #fff;
+            border: 1px solid #1ac0ec;
+         }
+      }
+   }
+}
+
+@media screen and (max-width: 453px) {
+   .about-freezylist-div {
+      h2 {
+         font-size: 6.9vw;
+      }
+   }
+}
+@media screen and (max-width: 400px) {
+   .about-freezylist-div {
+      h2 {
+         font-size: 6.5vw;
+      }
+   }
+}
