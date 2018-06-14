@@ -17,13 +17,7 @@
       </div>
    </div>
 </div>
-<div class="row img-home-icon">
-   <div class="container">
-      <div class="col-sm-12">
-         <img src="../../img/frontend/home_icon.png" class="img-responsive">
-      </div>
-   </div>
-</div>
+@include('frontend.common-home-icon.common_home_icon')
 <div class="row narwhal-realaty-heading">
    <div class="container">
       <div class="col-sm-12">

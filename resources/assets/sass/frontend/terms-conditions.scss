@@ -6,8 +6,12 @@ body {
 .terms-conditions-bg-img { 
    background-image: url("/img/frontend/common_banner.jpg");   
    background-repeat: no-repeat;
-   background-size: cwidthontain;
+   background-size: cover;
    position: relative;
+   img {
+      visibility: hidden;
+   }
+
    .terms-conditions-text {
       position: absolute;
       top: 50%;
@@ -52,10 +56,11 @@ body {
    }
 }
 .img-home-icon {
-   padding-top: 45px;
+   img {
+      margin: 0;
+   }
 }
 .narwhal-realaty-heading {
-   padding-top:10px;
    h2 {
       color:  #222222;
       font-size: 32px;

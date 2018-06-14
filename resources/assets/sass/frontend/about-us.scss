@@ -5,8 +5,11 @@ body {
 .about-us-bg-img { 
    background-image: url("/img/frontend/common_banner.jpg");   
    background-repeat: no-repeat;
-   background-size: cwidthontain;
+   background-size: cover;
    position: relative;
+   img {
+      visibility: hidden;
+   }
    .about-us-text {
       position: absolute;
       top: 50%;
@@ -50,19 +53,12 @@ body {
       }
    }
 }
-.img-home-icon {
-   padding-top: 45px;
-   text-align: center;
-   img {
-      margin: 0 auto;
-   }
-}
+
 .about-freezylist-div {
-   padding-top:10px;
    text-align: center;
    text-transform: uppercase;
    .container {
-      width:100%;      
+      /*width:100%;*/      
       h2 {
          color:  #222222;
          font-size: 32px;
@@ -74,13 +70,11 @@ body {
          font-size: 14px;
          font-weight: 400;
          line-height: 23px;
-         /*       text-transform: uppercase;*/
       }
-      .bottom-para {
+      .about-freezylist-para-div {
+         width:100%;
          p {
-            color:  #727272;
-            font-size: 14px;
-            font-weight: 400;
+            /*text-align: left;*/
             line-height: 24px;
             text-transform:none;
             a {
@@ -92,16 +86,18 @@ body {
                color:#0499bf;
             }
          }
+         .about-freezylist-para {
+            padding-top: 15px;
+         }
       }
       .btn-read-more {
-         padding: 15px 0;
+         padding-top:34px;
+         padding-bottom:45px;
          a {
-            border-radius: 20px;
-            background-color:  #25bbe2;
-            /*         width: 154px;
-                     height: 42px;*/
-            padding: 15px 53px;
-            color:  #ffffff;
+            border-radius: 24px;
+            background-color: #25bbe2;
+            padding: 15px 38px;
+            color: #ffffff;
             font-size: 14px;
             font-weight: 400;
             line-height: 10px;
@@ -127,5 +123,25 @@ body {
       h2 {
          font-size: 6.5vw;
       }
+   }
+}
+
+
+.our-vision-bg-img { 
+   background-image: url("/img/frontend/about_banner.png");   
+   background-repeat: no-repeat;
+   background-size: cover;
+   position: relative;
+   img {
+      visibility: hidden;
+   }
+
+}
+
+
+/*common-all-containers*/
+@media screen and (max-width: 1200px) {
+   .container{
+      width: 100%;
    }
 }

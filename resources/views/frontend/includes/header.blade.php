@@ -2,20 +2,24 @@
    <header class="frontpanel-header">
       <div class="row top-of-nav ">
          <div class="container">
-            <!--<div class="col-sm-12">-->
-               <div class=" left-side">
-                  <ul>
-                     <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                     <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                     <li><a href="#"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
-                     <li><a href="#"><i class="fa fa-wifi" aria-hidden="true"></i></a></li>
-                  </ul>
-               </div>
-               <div class="right-side">
-                  <a href="#" class="btn btn-sign-up">Sign up</a>
-                  <a href="{{ route('frontend.auth.login') }}" class="btn btn-login">Login</a>
-               </div>   
-            <!--</div>-->
+            <div class=" left-side">
+               <ul>
+                  <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
+                  <li><a href="#"><i class="fa fa-wifi" aria-hidden="true"></i></a></li>
+                  <li class="info-freezylist-com">
+                     <a href="#">
+                        <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                        info@freezylist.com
+                     </a>
+                  </li>
+               </ul>
+            </div>
+            <div class="right-side">
+               <a href="#" class="btn btn-sign-up">Sign up</a>
+               <a href="{{ route('frontend.auth.login') }}" class="btn btn-login">Login</a>
+            </div>   
          </div>
       </div>
       <nav role="navigation" class="row navbar navbar-default">

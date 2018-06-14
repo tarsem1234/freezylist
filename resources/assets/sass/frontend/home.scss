@@ -1,6 +1,8 @@
 @import "app";
 @import "header";
 @import "footer";
+@import "form-contact-us";
+@import "common-home-icon";
 @import "../plugin/owl-carousel/_owl-carousel";  
 @import "../plugin/owl-carousel/_owl-carousel-theme";
 
@@ -14,8 +16,11 @@ body {
       .properties-for-sale-bg-img { 
          background-image: url("/img/frontend/banner.jpg");   
          background-repeat: no-repeat;
-         background-size: cwidthontain;
+         background-size: cover;
          position: relative;
+         img {
+            visibility: hidden;
+         }
          .properties-sale-text {
             position: absolute;
             top: 50%;
@@ -113,8 +118,8 @@ body {
       }
    }
 }
+
 .owner-sol-offers-row {
-   padding-top: 45px;
    .owner-sol-offers {
       text-align: center;
       h3 {
@@ -124,7 +129,7 @@ body {
          line-height: 23px;
          text-transform: uppercase;
          margin-bottom: 6px;
-         margin-top: 0
+         /*margin-top: 0*/
       }
       p {
          color: #727272;
@@ -194,18 +199,18 @@ body {
             margin: 0 0 0 ;
          }
          .btn-read-more {
-            padding: 8px 0;
+            padding: 9px 0;
             margin-top: 33px;
             a {
                text-decoration: none;
                background-color: #27bbe3;
                color: #fff;
-               padding: 8px 21px;
+               padding: 9px 45px;
                text-transform: uppercase;
                font-size: 12px;
                font-weight: 600;
                line-height: 23px;
-               border-radius: 0;
+               border-radius: 23px;
                margin: -8px 0px;
             }
             a:hover {
@@ -238,27 +243,6 @@ body {
             p {
                height: auto;
             }
-            .btn-read-more {
-               background-color: transparent;
-               a {
-                  border-radius: 20px;
-                  box-sizing: border-box;
-                  border: 1px solid #1ac0ec;
-                  color: #fff;
-                  font-size: 13px;
-                  font-weight: 400;
-                  line-height: 10px;
-                  padding: 15px 53px;
-                  text-decoration: none;
-                  text-transform: uppercase;
-                  background-color: #1ac0ec;
-               }
-               a:hover {
-                  color: #1ac0ec;
-                  background-color: #fff;
-                  border: 1px solid #1ac0ec;
-               }
-            }
          }
          .marketplace-div {
             padding-bottom: 0;
@@ -267,12 +251,12 @@ body {
    }
 }
 .recent-listings {
-   padding: 45px 0;
+   padding-bottom:45px;
    .heading-para {
       text-align: center;
       text-transform:uppercase;
       h3 {
-         margin-top: 0;
+         /*margin-top: 0;*/
          margin-bottom: 6px;
          color: #222222;
          font-size: 32px;
@@ -343,7 +327,7 @@ body {
 .realtors-contractors-bg-img {
    background-image: url(/img/frontend/contact_image2.png);
    background-repeat: no-repeat;
-   background-size: contain;
+   background-size:cover;
    position: relative;
    img {
       visibility: hidden;
@@ -571,128 +555,6 @@ body {
 
 }
 
-.form-we-help-you {
-   padding: 45px 0;
-   display: none;
-   .form-div {
-      .heading { 
-         text-align: center;
-         text-transform: uppercase;
-         padding-bottom: 60px;
-         h2 {
-            color: #222222;
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 23px;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 7px;
-         }
-         p {
-            color: #615f5f;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-      }
-      .inputs-field-textarea {
-         input,textarea {
-            border-color: #dedede;
-            border-radius: 20px;
-            text-align: left;
-            box-shadow: none;
-            padding: 18px 23px;
-         }
-
-         ::-webkit-input-placeholder { /* Chrome */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         :-ms-input-placeholder { /* IE 10+ */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         ::-moz-placeholder { /* Firefox 19+ */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         :-moz-placeholder { /* Firefox 4 - 18 */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         .input-text-row {
-            padding-bottom: 22px;
-         }
-         .textarea-comment {
-            padding: 0 30px;
-         }
-         .btn-send {
-            padding-left: 15px;
-            margin-left: 30px;
-            background-color: #25bbe2;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-            padding: 7px 44px;
-            margin-top: 30px;
-         }
-         .btn-send:hover {
-            color: #ece7e7 !important;
-         }
-      }
-   }
-}
-@media screen and (max-width: 1200px) {
-   .form-we-help-you { 
-      .form-div {
-         .inputs-field-textarea {
-            .input-text-row {
-               padding: 0 0 22px 0;
-            }
-            .textarea-comment {  
-               padding: 0 15px;
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 767px) {
-   .form-we-help-you { 
-      .form-div {
-         .heading {
-            padding-bottom: 25px;
-         }         
-         .inputs-field-textarea {
-            .input-text-row,.comment-textarea {
-               .input-text {
-                  padding-bottom: 30px;
-               }
-            }
-         }
-
-      }
-   }
-}
-@media screen and (max-width: 565px) {
-   .form-we-help-you { 
-      .form-div {
-         .heading {
-            h2 {
-               font-size: 5.6vw;
-            }
-         }         
-      }
-   } 
-}
 
 /*common-all-containers*/
 @media screen and (max-width: 1200px) {

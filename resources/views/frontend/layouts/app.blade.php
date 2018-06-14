@@ -16,13 +16,13 @@
       <!-- Styles -->
       @yield('before-styles')
       {{ Html::style(mix('css/home.css')) }}
-      
-      
+
+
       @yield('after-styles')
 
       <!-- Scripts -->
       <script>
-         window.Laravel = <?php echo json_encode(['csrfToken' => csrf_token()]);?>
+         window.Laravel = <?php echo json_encode(['csrfToken' => csrf_token()]); ?>
       </script>
    </head>
 
@@ -39,9 +39,10 @@
                <div class="loader" style="display: none;">
                   <div class="ajax-spinner ajax-skeleton"></div>
                </div><!--loader-->
-           
+
                @yield('content')
             </section><!-- /.content -->
+
          </div><!-- /.content-wrapper -->
 
          @include('frontend.includes.footer')
@@ -52,5 +53,5 @@
       {{ Html::script(mix('js/frontend.js')) }}
       @yield('after-scripts')
    </body>
-  
+
 </html>

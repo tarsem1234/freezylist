@@ -10,6 +10,10 @@ body {
    background-repeat: no-repeat; 
    background-size: contain;
    position: relative;
+   overflow:hidden;
+/*   img {
+      visibility: hidden;
+   }*/
    .jquery-carousel {
       position: absolute;
       top: 50%;
@@ -304,14 +308,18 @@ body {
          background-color: #92c800;
       }
       .btn-main:hover {
-         background-color: #7aa702;
+         background-color: #fff;
+         color: #92c800;
+         border-color: #92c800;
       }
       .btn-support {
          background-color:  #25bbe2;
          margin-left: 15px;
       }
       .btn-support:hover {
-         background-color:  #0b9dc3;
+         background-color:  #fff;
+         border-color: #25bbe2;
+         color: #25bbe2;
       }
    }
    .images-row {
@@ -388,9 +396,6 @@ body {
       color: #25bbe2;
       border-color: #fff;
    }
-   /*   a:active {
-         color: #fff !important;
-      }*/
 }
 @media screen and (max-width: 453px) {
    .need-some-assistance { 
@@ -402,129 +407,6 @@ body {
          }
       }
    }
-}
-
-.form-we-help-you {
-   padding: 45px 0;
-   display: none;
-   .form-div {
-      .heading { 
-         text-align: center;
-         text-transform: uppercase;
-         padding-bottom: 60px;
-         h2 {
-            color: #222222;
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 23px;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 7px;
-         }
-         p {
-            color: #615f5f;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-      }
-      .inputs-field-textarea {
-         input,textarea {
-            border-color: #dedede;
-            border-radius: 20px;
-            text-align: left;
-            box-shadow: none;
-            padding: 18px 23px;
-         }
-
-         ::-webkit-input-placeholder { /* Chrome */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         :-ms-input-placeholder { /* IE 10+ */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         ::-moz-placeholder { /* Firefox 19+ */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         :-moz-placeholder { /* Firefox 4 - 18 */
-            color:  #727276;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-         }
-         .input-text-row {
-            padding-bottom: 22px;
-         }
-         .textarea-comment {
-            padding: 0 30px;
-         }
-         .btn-send {
-            padding-left: 15px;
-            margin-left: 30px;
-            background-color: #25bbe2;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 23px;
-            padding: 7px 44px;
-            margin-top: 30px;
-         }
-         .btn-send:hover {
-            color: #ece7e7 !important;
-         }
-      }
-   }
-}
-@media screen and (max-width: 1200px) {
-   .form-we-help-you { 
-      .form-div {
-         .inputs-field-textarea {
-            .input-text-row {
-               padding: 0 0 22px 0;
-            }
-            .textarea-comment {  
-               padding: 0 15px;
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 767px) {
-   .form-we-help-you { 
-      .form-div {
-         .heading {
-            padding-bottom: 25px;
-         }         
-         .inputs-field-textarea {
-            .input-text-row,.comment-textarea {
-               .input-text {
-                  padding-bottom: 30px;
-               }
-            }
-         }
-
-      }
-   }
-}
-@media screen and (max-width: 565px) {
-   .form-we-help-you { 
-      .form-div {
-         .heading {
-            h2 {
-               font-size: 5.6vw;
-            }
-         }         
-      }
-   } 
 }
 
 /*common-all-containers*/
