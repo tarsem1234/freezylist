@@ -280,5 +280,13 @@ return[
         'pending' => 0,
         'accepted' => 1,
     ],
+    'network_request' => [
+        0 => 'pending',
+        1 => 'accepted',
+    ],
+    'inverse_offer_status' => [
+        'pending' => 0,
+        'accepted' => 1,
+    ],
 ];
 

@@ -90,4 +90,9 @@ class User extends Authenticatable
     {
         return $this->hasOne('App\Models\Offer');
     }
+
+    public function lerning_points()
+    {
+        return $this->hasMany('App\Models\Backend\UserLearningPoint');
+    }
 }

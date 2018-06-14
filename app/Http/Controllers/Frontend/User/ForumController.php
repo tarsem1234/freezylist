@@ -13,9 +13,9 @@ class ForumController extends Controller
     public function index()
     {
         $forums = Forum::all()->take(10);
-        dump($forums->toArray());
+//        dump($forums->toArray());
         $count = 10;
-        dump($count);
+//        dump($count);
         return view('frontend.forum.index', compact('forums','count'));
     }
 

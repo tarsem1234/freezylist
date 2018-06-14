@@ -26,6 +26,10 @@ Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name(
 Route::post('property/vacaion/search/view',
     'PropertyController@vacaionSearching')->name('vacaionSearching');
 
+// Network Portal
+Route::get('network-search', 'NetworkController@networkSearch')->name('network.search');
+Route::get('searched-network', 'NetworkController@searchedNetwork')->name('searched.network');
+
 Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
 
 //About Us
@@ -105,8 +109,9 @@ Route::group(['middleware' => 'auth'],
     Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
 
-    // Network Portal
-    Route::get('network-search', 'NetworkController@networkSearch')->name('network.search');
-    Route::get('searched-network', 'NetworkController@searchedNetwork')->name('searched.network');
+    //Network searched user details show
+    Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
+    Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
+    Route::get('network/received-requests', 'NetworkController@receivedRequests')->name('received.requests');
 
 });

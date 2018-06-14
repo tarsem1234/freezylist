@@ -11,8 +11,8 @@
                 <div class="formField">
                     <label>Neighbor or Business Lookup</label>
                     <select class="form-control" name="userfor" id="userfor">
-                        <option value="user" selected="selected">Neighbor</option>
-                        <option value="business">Business</option>
+                        <option value="User" selected="selected">Neighbor</option>
+                        <option value="Business">Business</option>
                     </select>
                 </div>
             </div>
@@ -87,6 +87,50 @@
         {{ Form::close() }}
     </div>
 </div>
+<hr>
+<?php if (isset($search)) { ?>
+@foreach($search as $user)
+{{-- dd($user->toArray()) --}}
+    <div class="col-md-6" id="left-col" style="float: left;">
+        <div class="row" id="home-rent-col">
+            <div class="col-md-5 col-sm-5" style="float: left;">
+                <img src="http://www.freezylist.com/img/no_image_available.jpg" width="303px" class="img-responsive" id="userimage" alt="Responsive image">
+            </div>
+            <div class="col-md-7 col-sm-7" style="float: left;">
+                @if($user->user_profile)
+                <p>{{ $user->user_profile->full_name }}</p>
+                @endif
+                @if($user->business_profile)
+                <p>{{ $user->business_profile->company_name }}</p>
+                @endif
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td colspan="2">City : @if($user->city){{ $user->city }} @else NA @endif</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">State : @if($user->city)<?php echo findState($user->state_id);  ?> @else NA @endif</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Zip : @if($user->city){{ $user->zip_code }} @else NA @endif</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">County : @if($user->city){{ $user->county }} @else NA @endif</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Account Type : @if($user->user_profile) User @else Business @endif</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
+                <div class="col-xs-4 pull-right">
+                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="10%" data-points="0">
+                </div>
+            </div>
+        </div>
+    </div>
+@endforeach
+<?php } ?>
 @endsection
 
 @section('after-scripts')

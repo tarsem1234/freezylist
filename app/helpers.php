@@ -155,9 +155,27 @@ if (!function_exists('homeRoute')) {
     {
         return 1;
     }
+
     function city($id)
     {
-        $city    = App\Models\City::where('id', $id)->first();
+        $city = App\Models\City::where('id', $id)->first();
         return $city;
+    }
+
+    function findState($id)
+    {
+        if ($id) {
+            $state = App\Models\State::where('id', $id)->first();
+            return $state->state;
+        }
+    }
+
+    function findIndustryWIthServices($id)
+    {
+        if ($id) {
+            $industry = App\Models\Industry::where('id', $id)->with('services')->first();
+            
+            return $industry;
+        }
     }
 }
