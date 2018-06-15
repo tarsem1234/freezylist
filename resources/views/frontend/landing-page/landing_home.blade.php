@@ -9,7 +9,7 @@
 @section('content')
 <!--<div class="container-fluid">-->
 <div class="row bg-img">
-   <img src="/img/frontend/landing-page.jpg" class="img-responsive" />
+   <img src="/img/frontend/landing-page.jpg" class="img-responsive img-landing-page" />
    <div class="jquery-carousel">
       <div class="carousel" id="jquery-carousel">
          <div class="col-sm-12 col-xs-12 slides">
@@ -83,6 +83,9 @@
 </div>
 <div class="row welcome-freezylist-row">
    <div class="container">
+      <div class="img-home-icon">
+         <img src="../../img/frontend/white_home.png" class="img-responsive">
+      </div>
       <div class="col-sm-12 welcome-freezylist">
          <div class="col-sm-12  col-xs-12 heading-para">
             <h3>Welcome to Freezylist</h3>
@@ -149,7 +152,7 @@
 </div>
 @include('frontend.form-contact-us.form_contact_us')
 @endsection
- 
+
 @section('after-scripts')
 
 <script>

@@ -8,12 +8,12 @@ body {
 .bg-img { 
    background-image: url("/img/frontend/landing-page.jpg");   
    background-repeat: no-repeat; 
-   background-size: contain;
+   background-size: cover;
    position: relative;
    overflow:hidden;
-/*   img {
+   .img-landing-page {
       visibility: hidden;
-   }*/
+   }
    .jquery-carousel {
       position: absolute;
       top: 50%;
@@ -202,13 +202,12 @@ body {
 }
 .welcome-freezylist-row {
    background-color: #1785a0;
-   padding: 45px 0;
+   padding-bottom: 45px;
    .container {
       width:100%;
       .welcome-freezylist {
          text-align: center;
          .heading-para {
-            /*padding: 0 75px;*/
             text-transform: uppercase;
             color: #ffffff;
             h3 {
@@ -217,7 +216,6 @@ body {
                line-height: 23px;
                text-align: center;
                margin-bottom: 6px;
-               margin-top: 0;
             }
             p {
                font-size: 13.99px;

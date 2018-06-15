@@ -65,7 +65,7 @@ body {
          font-weight: 700;
          line-height: 23px;
       }
-      p {
+      h4 {
          color:  #727272;
          font-size: 14px;
          font-weight: 400;
@@ -74,16 +74,16 @@ body {
       .about-freezylist-para-div {
          width:100%;
          p {
-            /*text-align: left;*/
             line-height: 24px;
+            color:  #727272;
+            font-size: 14px;
+            font-weight: 400;
             text-transform:none;
-            a {
+
+            span {
                color:  #25bbe2;
                font-weight: 600;
                text-decoration: none;
-            }
-            a:hover {
-               color:#0499bf;
             }
          }
          .about-freezylist-para {
@@ -126,19 +126,152 @@ body {
    }
 }
 
+.our-vision-div {
+   .our-vision-bg-img { 
+      background-image: url("/img/frontend/about_banner.png");   
+      background-repeat: no-repeat;
+      background-size: cover;
+      position: relative;
+      .visibility-hidden {
+         visibility: hidden;
+      }
+      .our-vision-text {
+         float: right;
+         position: absolute;
+         right: 0;
+         padding: 71.5px 60px;
+         h2,h4 {
+            text-transform: uppercase;
+            line-height: 23px;
+         }
+         h2 {
+            color:  #222222;
+            font-size: 31.97px;
+            font-weight: 700;
+         }
+         h4 {
+            color:  #727272;
+            font-size: 13.99px;
+            font-weight: 400;
+            transform: scaleX(1.0009);
+         }
+         p {
+            padding-top: 15px;
+            color:  #727272;
+            font-size: 13.99px;
+            font-weight: 400;
+            line-height: 24px;
+            span {
+               color:  #25bbe2;
+               font-weight: 600;
+               transform: scaleX(1.0009);
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 1200px) {
+   .our-vision-div {
+      .our-vision-bg-img { 
+         .our-vision-text {
+            padding: 0 15px;
+         }
+      }
+   }
+}
 
-.our-vision-bg-img { 
-   background-image: url("/img/frontend/about_banner.png");   
+.support-collaboration-row {
+   padding-top: 90px;
+   padding-bottom: 85px;
+   .container {
+      .support-left-para {
+         p {
+            color:  #727272;
+            font-size: 13.99px;
+            font-weight: 400;
+            line-height: 24px;
+
+            span {
+               color:  #25bbe2;
+               font-weight: 600;
+               transform: scaleX(1.0009);
+            }
+         }
+      }
+      .support-right-img {
+         h2 {
+            color:  #222222;
+            font-size: 29px;
+            font-weight: 400;
+            line-height: 24px;
+         }
+      }
+   }
+}
+
+.signup-movement-bg-img {
+   background-image: url(/img/frontend/info_banner.png);
    background-repeat: no-repeat;
-   background-size: cover;
+   background-size:cover;
    position: relative;
    img {
       visibility: hidden;
    }
 
 }
+.about-freezylist-book-div {
+   text-align: center;
+   text-transform: uppercase;
+   .container {
+      /*width:100%;*/      
+      h2 {
+         color:  #222222;
+         font-size: 32px;
+         font-weight: 700;
+         line-height: 23px;
+      }
+      h4 {
+         color:  #727272;
+         font-size: 14px;
+         font-weight: 400;
+         line-height: 23px;
+      }
+      .about-freezylist-book-para-div {
+         width:100%;
+         p {
+            line-height: 24px;
+            color:  #727272;
+            font-size: 14px;
+            font-weight: 400;
+            text-transform:none;
 
+            span {
+               color:  #25bbe2;
+               font-weight: 600;
+               text-decoration: none;
+            }
+         }
+         .about-freezylist-para {
+            padding-top: 15px;
+         }
+      }
+   }
+}
 
+@media screen and (max-width: 453px) {
+   .about-freezylist-div {
+      h2 {
+         font-size: 6.9vw;
+      }
+   }
+}
+@media screen and (max-width: 400px) {
+   .about-freezylist-div {
+      h2 {
+         font-size: 6.5vw;
+      }
+   }
+}
 /*common-all-containers*/
 @media screen and (max-width: 1200px) {
    .container{
