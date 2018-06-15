@@ -129,5 +129,6 @@ Route::group(['middleware' => 'auth'],
     Route::post('signer/store', 'SignerController@store')->name('signer.store');
     Route::post('signer/resend-activation', 'SignerController@resendActivation')->name('resend.activation');
     Route::post('signer/delete', 'SignerController@deleteSigner')->name('delete.signer');
+    Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
 
 });

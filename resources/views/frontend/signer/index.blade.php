@@ -25,9 +25,18 @@
         <?php foreach($signers as $sign){ ?>
             <tbody>
                 <tr>
-                    <td>test signers</td>
-                    <td>testsign222@yopmail.com</td>
+                    @if($sign->invited_users->user_profile)
+                    <td>{{ $sign->invited_users->user_profile->full_name }}</td>
+                    @endif
+                    @if($sign->invited_users->business_profile)
+                    <td>{{$sign->invited_users->business_profile->company_name}}</td>
+                    @endif
+                    <td>{{$sign->invited_users->email}}</td>
+                    @if($sign->status == config('constant.signer_status.1'))
+                    <td><span style="color:red;">Active</span> </td>
+                    @else
                     <td><span style="color:red;">Inactive</span> </td>
+                    @endif
                     <td>
                         <a data-href="my-partners.php?partnerid=241" data-id="1" data-toggle="modal" data-target="#confirm-delete_241" style="cursor:pointer;">Delete</a>
                         /<a data-href="my-partners.php?partnerid=241&amp;msg=resent" data-id="1" data-toggle="modal" data-target="#confirm-resend" style="cursor:pointer;">Re-Send Activation Email </a>
