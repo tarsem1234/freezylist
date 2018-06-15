@@ -14,15 +14,15 @@
                 <div class="row">
                     <div class="contact-banner">
                         <div class="text">Member Forum</div>
-                    </div>
+                    </div><!--content-banner-->
                 </div>
-            </div>
-        </div>
-    </div>
+            </div><!--coi-12-->
+        </div><!--row-->
+    </div><!--content-wrapper-->
     <div class="container location">
         <div class="row">
             <p>In order to maintain a friendly and collaborative environment, please adhere to the following rules:</p>
-            <div class="col-md-4">
+            <div class="col-md-4 col-sm-4">
                 <div class="">             
                     <div class="icon-text">
                         <div class="icon-one">
@@ -32,8 +32,7 @@
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
+            <div class="col-md-4 col-sm-4">
                 <div class="">             
                     <div class="icon-text">
                         <div class="icon-two">
@@ -43,9 +42,7 @@
                     </div>
                 </div>
             </div>
-
-
-            <div class="col-md-4">
+            <div class="col-md-4 col-sm-4">
                 <div class="">             
                     <div class="icon-text">
                         <div class="icon-three">
@@ -55,43 +52,37 @@
                     </div>
                 </div>
             </div>
-
-
         </div>
-    </div>
-
-    
-        <div class="content-wrapper">
+    </div><!--icons-->
+    <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                  <div class="black-div">
-                      <div class="blue-div">see terms & conditions</div>
-                  </div>
+                    <div class="black-div">
+                        <div class="blue-div">see terms & conditions</div>
+                    </div><!--black-div-->
                 </div>
             </div><!-- col-md-12 -->
         </div><!-- row -->
     </div><!--content-wrapper-->
-    
-    
-
-    <div class="row">
-        <div class="container">
+<div id="form_text_main" class="table-responsive">
+    <div class="container">
+        <div class="row">
             <div class="col-md-12">
-                <div id="form_text_main">
+                
                     <div class="row">
                         <div class="head-img">
                         </div>
                     </div>
                     <h2>Forum List</h2>
-                    <table class="table table-striped">
+                    <table class="table table-striped ">
                         <thead>
                             <tr>
                             <th>#</th>
                             <th>Topic</th>
                             <th>Views</th>
                             <th>replies</th>
-                            <th>Date/Time</th>
+                            <th>Date / Time</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -130,32 +121,26 @@
                             <td>2</td>
                             <td>20/04/16 03:07:13</td>
                             </tr>
-
                         </tbody>
-                    </table>
- <nav aria-label="...">
-  <ul class="pagination">
-    <li class="page-item disabled">
-      <a class="page-link" href="#" tabindex="-1">First</a>
-    </li>
-    <li class="page-item"><a class="page-link" href="#">1</a></li>
-    <li class="page-item active">
-      <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
-    </li>
-    <li class="page-item">
-      <a class="page-link" href="#">Last</a>
-    </li>
-  </ul>
-</nav>
-
-                </div><!-- panel -->
+                    </table><!--table-->
+                
+                <div class="pagination pagination-centered">
+                    <ul class="pagination text-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">First</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Last</a>
+                        </li>
+                    </ul>
+                </div><!--pagination-->
             </div><!-- col-md-12 -->
-        </div><!-- container -->
-    </div><!-- row -->
+        </div><!-- row -->
+    </div><!-- container -->
 
-
-</div>
-
-
-
+</div><!--forum-page-->
 @endsection
