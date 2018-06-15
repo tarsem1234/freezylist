@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Sales'))
+@section ('title', ('Associates'))
 
 @section('content')
 

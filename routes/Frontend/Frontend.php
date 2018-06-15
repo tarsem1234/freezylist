@@ -10,9 +10,11 @@ Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
 
 Route::get('blogs', 'BlogController@index')->name('blogs');
+Route::get('blogs/single', 'BlogController@signleBlog')->name('signle.blog');
+Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
+
 Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
-Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
@@ -120,5 +122,12 @@ Route::group(['middleware' => 'auth'],
     Route::get('my-network', 'NetworkController@myNetwork')->name('myNetwork');
     Route::get('network/delete-connection/{id}', 'NetworkController@deleteConnection')->name('delete.connection');
     Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
+
+    //Signers
+    Route::get('signers', 'SignerController@index')->name('signer.index');
+    Route::get('signer/create', 'SignerController@create')->name('signer.create');
+    Route::post('signer/store', 'SignerController@store')->name('signer.store');
+    Route::post('signer/resend-activation', 'SignerController@resendActivation')->name('resend.activation');
+    Route::post('signer/delete', 'SignerController@deleteSigner')->name('delete.signer');
 
 });

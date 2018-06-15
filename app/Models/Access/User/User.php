@@ -100,4 +100,8 @@ class User extends Authenticatable
     {
         return $this->hasOne('App\Models\Network');
     }
+    public function signer()
+    {
+        return $this->hasOne('App\Models\Signer');
+    }
 }

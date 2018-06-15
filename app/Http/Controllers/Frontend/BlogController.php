@@ -12,7 +12,7 @@ class BlogController extends Controller
     public function index()
     {
         $blogs = Blog::skip(0)->take(10)->latest()->get();
-        dump($blogs->toArray());
+//        dump($blogs->toArray());
         $count = 10;
         return view('frontend.blog.index', compact('blogs','count'));
     }
@@ -25,6 +25,11 @@ class BlogController extends Controller
         return response()->json($blogs, $count);
         
     }
+    public function signleBlog()
+    {
+        return view('frontend.blog.single');
+    }
+
     public function create()
     {
         //

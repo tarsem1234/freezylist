@@ -288,5 +288,13 @@ return[
         'pending' => 0,
         'accepted' => 1,
     ],
+    'signer_status' => [
+        0 => 'Inactive',
+        1 => 'Active',
+    ],
+    'inverse_signer_status' => [
+        'Inactive' => 0,
+        'Active' => 1,
+    ],
 ];
 
