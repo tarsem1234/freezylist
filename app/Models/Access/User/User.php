@@ -95,4 +95,9 @@ class User extends Authenticatable
     {
         return $this->hasMany('App\Models\Backend\UserLearningPoint');
     }
+
+    public function network()
+    {
+        return $this->hasOne('App\Models\Network');
+    }
 }

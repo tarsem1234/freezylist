@@ -113,7 +113,7 @@
                     <div class="form-group">
                         <label class="col-sm-4 control-label">Account Standing </label>
                         <div class="col-sm-8">
-                            <h5 style="float: left;">{{ $points }}Pts</h5>
+                            <h5 style="float: left;">{{ $points }} Pts</h5>
                             <span style="position: absolute; padding-left: 40;"><img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="33%"></span>
                         </div>
                     </div>
@@ -135,8 +135,12 @@
             <div class="form-group" id="pan">
 
                 <div class="col-sm-12">
-                    <button id="req_sent" style="margin-right: 15px; width:160px; cursor:auto; display: none">Request Sent</button>
-                    <a href="{{ route('frontend.request.sent',$user->id) }}" class="btn btn-default" style="margin-right: 15px; width:160px; cursor:auto;">Request Sent</a>
+                    <!--<button id="req_sent" style="margin-right: 15px; width:160px; cursor:auto; display: none">Request Sent</button>-->
+                    <?php if ($network) { ?>
+                        <a class="btn btn-default" disabled style="margin-right: 15px; width:160px; cursor:auto;">Request Sent</a>
+                    <?php } else { ?>
+                        <a href="{{ route('frontend.request.sent',$user->id) }}" class="btn btn-default" style="margin-right: 15px; width:160px; cursor:auto;">Add to My Network</a>
+                    <?php } ?>
                     <a href="{{ route('frontend.searched.network') }}" style="cursor:pointer;" class="btn btn-default">Back</a>
                 </div>
             </div>
@@ -149,6 +153,56 @@
         <img src="http://www.freezylist.com/img/no_image_available.jpg" class="img-responsive" id="propertyimage" alt="Responsive image">
         @endif
         <br>
+        <style>
+            #rateit-range-2, #rateit-range-3{
+                width: 80px;
+                position: relative;
+                display: inline-block;
+                height: 16px;
+                outline: none;
+                background: url(http://www.freezylist.com/css/rating/star.gif);
+            }
+            .rateit{
+                display: inline-block;
+                position: relative;
+                user-select: none;
+            }
+        </style>
+        <?php if (isset($user->business_profile)) { ?>
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <div class="row" style="margin-bottom: 25px;">
+                        <div style="margin-top:3px ! important; margin-bottom: 20px; margin-right: 12px;" class="pull-right"><span><i class="fa fa-thumbs-up fa-2x text-primary"></i> &nbsp;<label><strong>You and 0 other recommended this</strong> </label></span></div>
+                        <div class="clearfix"></div>
+                        <div>
+                            <div class="user-rating">
+                                Your Rating:<br>
+                                <div class="rateit" data-rateit-step="1" id="user_rating" data-rateit-resetable="false" data-rateit-value="3">
+                                    <button id="rateit-reset-2" type="button" data-role="none" class="rateit-reset"
+                                            aria-label="reset rating" aria-controls="rateit-range-2" style="display: none;"></button>
+                                    <div id="rateit-range-2" class="rateit-range" tabindex="0" role="slider" aria-label="rating" aria-owns="rateit-reset-2"
+                                         aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" aria-readonly="false" style="width: 80px; height: 16px;">
+                                        <div class="rateit-selected" style="height: 16px; width: 64px; display: block;"></div>
+                                        <div class="rateit-hover" style="height: 16px; width: 0px; display: none;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overall-rating">
+                                Overall Rating:<br>
+                                <div class="rateit" id="overall_rating" data-rateit-value="3.0000" data-rateit-ispreset="true" data-rateit-readonly="true">
+                                    <button id="rateit-reset-3" type="button" data-role="none" class="rateit-reset" aria-label="reset rating" aria-controls="rateit-range-3" style="display: none;"></button>
+                                    <div id="rateit-range-3" class="rateit-range" tabindex="0" role="slider" aria-label="rating" aria-owns="rateit-reset-3" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" aria-readonly="true" style="width: 80px; height: 16px;">
+                                        <div class="rateit-selected rateit-preset" style="height: 16px; width: 64px;"></div>
+                                        <div class="rateit-hover" style="height:16px"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href=""><button type="button" class="btn btn-default" style="margin-left: -20px;">Read Reviews</button></a>
+                </div>
+            </div>
+        <?php } ?>
     </div>
 </div>
 @endsection

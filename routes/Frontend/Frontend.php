@@ -113,5 +113,12 @@ Route::group(['middleware' => 'auth'],
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
     Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
     Route::get('network/received-requests', 'NetworkController@receivedRequests')->name('received.requests');
+    Route::get('network/sent-requests', 'NetworkController@sentRequests')->name('sent.requests');
+    Route::get('network/accept-request/{id}', 'NetworkController@acceptRequest')->name('accept.request');
+    Route::get('network/reject-request/{id}', 'NetworkController@rejectRequest')->name('reject.request');
+    Route::get('network/cancel-request/{id}', 'NetworkController@cancelRequest')->name('cancel.request');
+    Route::get('my-network', 'NetworkController@myNetwork')->name('myNetwork');
+    Route::get('network/delete-connection/{id}', 'NetworkController@deleteConnection')->name('delete.connection');
+    Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
 
 });

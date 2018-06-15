@@ -87,6 +87,20 @@ class NetworkController extends Controller
             compact('states', 'search'));
     }
 
+    public function myNetwork()
+    {
+        $allAssociates = Network::where('from_user_id', Auth::id())
+                ->where('status',
+                    config('constant.inverse_network_request.accepted'))
+                ->with(['request_to_user' => function($query) {
+                        $query->with('user_profile', 'business_profile');
+                    }])->get();
+
+//        dd($allAssociates->toArray());
+        return view('frontend.network_portal.my_network',
+            compact('allAssociates'));
+    }
+
     public function userDetails($id)
     {
         if (Auth::check()) {
@@ -96,8 +110,12 @@ class NetworkController extends Controller
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
-//        dd($user->toArray());
-            return view('frontend.network_portal.user_details', compact('user'));
+            $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
+                    $id)->first();
+
+//            dd($network->toArray());
+            return view('frontend.network_portal.user_details',
+                compact('user', 'network'));
         }
     }
 
@@ -128,11 +146,93 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
 
-            $requests = Network::where('to_user_id', Auth::id())->get();
+            $requests = Network::where('to_user_id', Auth::id())->where('status',
+                    0)->with(['request_from_user' => function($query) {
+                        $query->with('user_profile', 'business_profile');
+                    }])->get();
 
+//        dd(Auth::id());
 //        dd($requests->toArray());
-            return view('frontend.network_portal.recieved_requests', compact('$requests'));
+            return view('frontend.network_portal.recieved_requests',
+                compact('requests'));
         }
         return redirect()->back()->withFlashSuccess('Request already sent.');
+    }
+
+    public function sentRequests()
+    {
+        if (Auth::check()) {
+
+            $requests = Network::where('from_user_id', Auth::id())->where('status',
+                    0)->with(['request_to_user' => function($query) {
+                        $query->with('user_profile', 'business_profile');
+                    }])->get();
+
+            return view('frontend.network_portal.sent_requests',
+                compact('requests'));
+        }
+        return redirect()->back()->withFlashSuccess('Request already sent.');
+    }
+
+    public function acceptRequest($id)
+    {
+        if (Auth::check()) {
+            $input['status'] = config('constant.inverse_network_request.accepted');
+            if (Network::where('to_user_id', Auth::id())
+                    ->where('from_user_id', $id)->update($input)) {
+                return redirect()->back()->withFlashSuccess('Request has been accepted successfully');
+            }
+            return redirect()->back()->withFlashWarning('Request acceptance failed.');
+        }
+    }
+
+    public function rejectRequest($id)
+    {
+        if (Auth::check()) {
+            if (Network::where('to_user_id', Auth::id())
+                    ->where('from_user_id', $id)->forcedelete()) {
+                return redirect()->back()->withFlashSuccess('Request deleted successfully');
+            }
+            return redirect()->back()->withFlashWarning('Request deletion failed.');
+        }
+    }
+
+    public function cancelRequest($id)
+    {
+        if (Auth::check()) {
+            if (Network::where('from_user_id', Auth::id())
+                    ->where('to_user_id', $id)->forcedelete()) {
+                return redirect()->back()->withFlashSuccess('Request canceled successfully');
+            }
+            return redirect()->back()->withFlashWarning('Request cancelation failed.');
+        }
+    }
+
+    public function deleteConnection($id)
+    {
+        if (Auth::check()) {
+            if (Network::where('from_user_id', Auth::id())
+                    ->where('to_user_id', $id)->forcedelete()) {
+                return redirect()->back()->withFlashSuccess('Connection removed successfully');
+            }
+            return redirect()->back()->withFlashWarning('Connection did not removed.');
+        }
+    }
+
+    public function profileRating(Request $request)
+    {
+        if (Auth::check()) {
+
+        $rate = new ProfileRate();
+
+        $rate->from_user_id = Auth::id();
+        $rate->to_user_id = $request->rated_id;
+        $rate->rating = $request->rating;
+
+            if ($rate->save()) {
+                return response(['success'=>true,'messege'=>'Rated successfully.'],200);
+            }
+            return response(['success'=>false,'messege'=>'Rating failed.'],500);
+        }
     }
 }

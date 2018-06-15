@@ -11,7 +11,13 @@ class Network extends Model
 
     protected $table = "networks";
 
-//    public function blog() {
-//        return $this->belongsTo('App\Models\Blog');
-//    }
+    public function request_from_user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User','from_user_id');
+    }
+
+    public function request_to_user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User','to_user_id');
+    }
 }
