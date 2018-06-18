@@ -27,12 +27,12 @@
             organization!
          </h4>
          <div class="about-freezylist-para-div container">
-            <div class="col-sm-12">
-               <p class="about-freezylist-para">Our value proposition is derived from the foundation of <span>“FREE” (Free-zylist)</span>, which is 
+            <div class="col-sm-12 subdiv-freezylist-para">
+               <p>Our value proposition is derived from the foundation of <span>“FREE” (Free-zylist)</span>, which is 
                   commonly interpreted in a financial sense; however, the most significant distinction 
                   is the <span>freedom of choice and the ability to control one’s own path</span>.
                </p>
-               <p class="about-freezylist-para">In alignment to this ideology, we provide our members solutions for <span>Sale,
+               <p>In alignment to this ideology, we provide our members solutions for <span>Sale,
                      Rent, Vacation </span>and Timeshare property transactions!
                </p>
             </div>
@@ -68,15 +68,15 @@
 
 <div class="row support-collaboration-row">
    <div class="container">
-      <div class="col-sm-12">
+      <div class="col-sm-12 subdiv-support-collaboration">
          <div class="col-sm-6 col-xs-12 support-left-para">
-
+            <!--<div class="row">-->
+            <h2></h2>
             <p>
                The function of a Realtor is to deliver a <span>"Ready and Willing Buyer."</span>
                As agents are specialists in marketing real property, they must rely on 
                the support of their network to facilitate the closing process.
             </p>   
-
             <p>
                <span>Our services re-create the Realtor Network model, with Home Owners at the center!</span>
                We provide a marketing interface, a service provider framework, a network of peers 
@@ -89,30 +89,31 @@
                   and with a broker!</span> We challenge Home Owners to leverage this opportunity to strengthen
                agent performance and potentially avoid a large commission.
             </p>
+            <!--</div>-->
          </div>
-         <div class="col-sm-6 col-xs-12 support-right-img">
+         <div class="col-sm-6  col-xs-12 support-right-img">
+            <!--<div class="row">-->
             <h2>Support & Collaboration</h2>
             <img src="../../img/frontend/network_portal.png" class="img-responsive">
          </div>
+         <!--</div>-->
       </div>
    </div>
 </div>
 
-<div class="row signup-movement-bg-img"> 
+<div class="row signup-join-movement-bg-img"> 
    <img src="/img/frontend/info_banner.png" class="img-responsive" />
-   <!--   <div class="container">
-         <div class="realtors-contractors-text">
-            <div class="col-md-8 col-sm-10 col-xs-10 heading">
-               <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
-            </div>
-            <div class="col-sm-12 col-xs-12 connect-with-us">
-               <a href="#" class="btn btn-lg">Connect with us</a>
-            </div>
-            <div class="col-sm-12 col-xs-12 contact-us">
-               <p>Need some assistance?<a href="#" class="btn btn-lg btn-contact-us">Contact us</a></p>
-            </div>
+   <div class="container">
+      <!--<div class="join-movement">-->
+      <div class="col-sm-12">
+         <div class="col-md-offset-4 col-md-8 col-sm-8 col-xs-10 join-movement-heading">
+            <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
+            <a href="#" class="btn btn-lg">Sign Up</a>
          </div>
-      </div>-->
+      </div>
+
+   </div>
+
 </div>
 @include('frontend.common-home-icon.common_home_icon')
 <div class="row about-freezylist-book-div">
@@ -120,20 +121,18 @@
       <div class="col-sm-12">
          <h2>About Freezylist Book</h2>
          <h4>book is titled Animals</h4>
-         <div class="about-freezylist-book-para-div container">
-            <div class="col-sm-12">
+         <div class="about-freezylist-book-para container">
+            <div class="col-sm-12 nestediv-about-freezylist-book">
                <p>
                   In our home, we have an evening ritual of reading stories to our young children.
                   On this particular evening [as we had done so many nights before] we were reading 
                   an illustrative children’s book by one of our favorites, <span>Eric Carle.</span>
                </p>
-
                <p>
                   The book is titled <span>Animals, Animals</span> and in this book are a series of illustrious 
                   paintings and a collection of short poems which seek to capture the essence of each 
                   respective exhibit.
                </p>
-
                <p>
                   While reading this book, my daughter and I played a game to see how many 
                   of the creatures she could recollect. Usually, she was able to name a good portion 
@@ -146,9 +145,15 @@
                   <span> [fueled by a toddler’s unabashed glee]</span>, the elation entrances any fortunate enough to 
                   be nearby, brightening even the darkest of days!
                </p>
-
             </div>
          </div>
+      </div>
+   </div>
+</div>
+<div class="row full-img-link">
+   <div class="container">
+      <div class="col-sm-12 nested-div">
+         <p>Full Image:<a>http://freezylist.com/images/EC Narwhal.jpg</a></p>
       </div>
    </div>
 </div>

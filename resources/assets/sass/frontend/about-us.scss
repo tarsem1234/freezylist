@@ -73,21 +73,22 @@ body {
       }
       .about-freezylist-para-div {
          width:100%;
-         p {
-            line-height: 24px;
-            color:  #727272;
-            font-size: 14px;
-            font-weight: 400;
-            text-transform:none;
-
-            span {
-               color:  #25bbe2;
-               font-weight: 600;
-               text-decoration: none;
+         padding:0 0;
+         .subdiv-freezylist-para {
+            padding:0 0;
+            p {
+               line-height: 24px;
+               color:  #727272;
+               font-size: 14px;
+               font-weight: 400;
+               text-transform:none;
+               padding-top: 15px;
+               span {
+                  color:  #25bbe2;
+                  font-weight: 600;
+                  text-decoration: none;
+               }
             }
-         }
-         .about-freezylist-para {
-            padding-top: 15px;
          }
       }
       .btn-read-more {
@@ -174,7 +175,7 @@ body {
    .our-vision-div {
       .our-vision-bg-img { 
          .our-vision-text {
-            padding: 0 15px;
+            padding: 15px 15px;
          }
       }
    }
@@ -184,32 +185,44 @@ body {
    padding-top: 90px;
    padding-bottom: 85px;
    .container {
-      .support-left-para {
-         p {
-            color:  #727272;
-            font-size: 13.99px;
-            font-weight: 400;
-            line-height: 24px;
-
-            span {
-               color:  #25bbe2;
-               font-weight: 600;
-               transform: scaleX(1.0009);
+      .subdiv-support-collaboration {
+         padding: 0 0;
+         .support-left-para {
+            padding-right:0;
+            p {
+               color:  #727272;
+               font-size: 13.99px;
+               font-weight: 400;
+               line-height: 24px;
+               margin-bottom:0;
+               padding-top:30px;
+               span {
+                  color:  #25bbe2;
+                  font-weight: 600;
+                  transform: scaleX(1.0009);
+               }
             }
          }
-      }
-      .support-right-img {
-         h2 {
-            color:  #222222;
-            font-size: 29px;
-            font-weight: 400;
-            line-height: 24px;
+         .support-right-img {
+            text-align:center;
+            h2 {
+               font-family: StandingRoomOnlyNF;
+               color:  #222222;
+               font-size: 34px;
+               font-weight: 400;
+               line-height: 24px;
+               text-transform: uppercase;
+            }
+            img {
+               margin: 0 auto;
+               padding-top: 30px;
+               width: 100%;
+            }
          }
       }
    }
 }
-
-.signup-movement-bg-img {
+.signup-join-movement-bg-img {
    background-image: url(/img/frontend/info_banner.png);
    background-repeat: no-repeat;
    background-size:cover;
@@ -217,7 +230,40 @@ body {
    img {
       visibility: hidden;
    }
-
+   .container {
+      position: absolute;
+      top: 22px;
+      width: 100%;
+      .join-movement-heading {
+         padding-left:0;
+         h2 {
+            color:  #ffffff;
+            font-size: 49px;
+            font-weight: 400;
+            line-height: 73px;
+            span {
+               color:  #25bbe2;
+            }
+         }
+         a {
+            border-radius: 20px;
+            background-color:  #25bbe2;
+            color:  #ffffff;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 10px;
+            transform: scaleY(1.0001);
+            cursor: pointer;
+            padding: 15px 55.5px;
+            margin-left: 9px;
+         }
+         a:hover {
+            color: #25bbe2;
+            border-color: #25bbe2;
+            background-color: #fff;
+         }
+      }
+   }
 }
 .about-freezylist-book-div {
    text-align: center;
@@ -236,37 +282,38 @@ body {
          font-weight: 400;
          line-height: 23px;
       }
-      .about-freezylist-book-para-div {
+      .about-freezylist-book-para {
          width:100%;
-         p {
-            line-height: 24px;
-            color:  #727272;
-            font-size: 14px;
-            font-weight: 400;
-            text-transform:none;
-
-            span {
-               color:  #25bbe2;
-               font-weight: 600;
-               text-decoration: none;
+         padding:0 0;
+         .nestediv-about-freezylist-book {
+            padding:0 0;
+            p {
+               line-height: 24px;
+               color:  #727272;
+               font-size: 14px;
+               font-weight: 400;
+               text-transform:none;
+               padding-top:15px;
+               span {
+                  color:  #25bbe2;
+                  font-weight: 600;
+                  text-decoration: none;
+               }
             }
-         }
-         .about-freezylist-para {
-            padding-top: 15px;
          }
       }
    }
 }
 
 @media screen and (max-width: 453px) {
-   .about-freezylist-div {
+   .about-freezylist-book-div {
       h2 {
          font-size: 6.9vw;
       }
    }
 }
 @media screen and (max-width: 400px) {
-   .about-freezylist-div {
+   .about-freezylist-book-divv {
       h2 {
          font-size: 6.5vw;
       }
@@ -276,5 +323,26 @@ body {
 @media screen and (max-width: 1200px) {
    .container{
       width: 100%;
+   }
+}
+
+.full-img-link {
+   padding-top:20px;
+   padding-bottom:34px;
+   .container {
+      .nested-div {
+         p {
+            color:  #222222;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 23px;
+            text-align: center;
+            a {
+               color:  #25bbe2;
+               text-decoration: none;
+
+            }
+         }
+      }
    }
 }
