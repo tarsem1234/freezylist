@@ -5,7 +5,7 @@
 body {
     background-color: #f6f6f6 !important;
 }
-    #myprofile-text {
+#myprofile-text {
     display: none;
 }
 .panel {
@@ -17,8 +17,8 @@ body {
 }
 #profile-pic-box{
     img{
-        width: 300px;
-        height: 300px;
+        width: 270px;
+        height: 270px;
         border-radius: 100%;
         margin: 0px auto;
     }
@@ -31,14 +31,14 @@ body {
     #formatted_address {
         max-height: 140px;
     }
-.panel-heading {
-    font-weight:bold !important;
-}
-   .left-text {
-    text-align: left;
-    display: block;
-}
-    #previewButton {
+    .panel-heading {
+        font-weight:bold !important;
+    }
+    .left-text {
+        text-align: left;
+        display: block;
+    }
+    #previewButton, #inputbutton {
         float: right;
         margin: 0px;
         text-align: center;
@@ -52,20 +52,11 @@ body {
         padding: 13px 20px;
         color:#fff;
     }
-
     #inputbutton{
         float: none;
         margin: 0px auto;
-        text-align: center;
-        border-radius: 10px;
-        border: none;
-        background: #25bbe2;
-        text-transform: uppercase;
-        display: block;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 13px 20px;
-        color:#fff;
+        margin-top: 20px;
+        
     }
     #profile-pic-box {
         margin-bottom: 40px;
@@ -82,11 +73,18 @@ body {
     }
 }
 
-
+  /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px) {
-
     .register-page{
+        .panel {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
 
+        #previewButton {
+            font-size: 13px;
+            padding: 7px 10px;
+        }
         .register-banner{
             .text {
                 font-size: 38px;
@@ -100,27 +98,18 @@ body {
 }
 
 @media screen and (max-width: 480px) {
-
     .register-page{
-
         .register-banner{
             .text {
                 font-size: 32px;
             }
         }
-
         .panel-heading {
             font-size: 22px;
         }
-
-
-
-
         .panel {
             padding:10px;
-            margin-bottom: 20px;
         }
-
         .panel-default > .panel-heading {
             font-size: 25px;
         }

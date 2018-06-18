@@ -1,0 +1,73 @@
+@import "contact.scss";
+@import "forum.scss";
+.blog-page{
+    a:hover{
+        text-decoration: none;
+    }
+    .contact-banner {
+        margin-bottom: 80px;
+    }
+    .blog-box {
+        background: #fff;
+        margin-bottom: 40px;
+        .blog-pic {
+            padding: 1px;
+            img {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    }
+    .blog-text{
+        text-align: left;
+        padding:0px 20px 40px; 
+        h4 {
+            font-size: 12px;
+            margin-top: 20px;       
+            font-weight:700 !important;
+            color: #727272;
+        }
+        h5 {
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight:800 !important;
+            color: #000;
+        }
+        p {
+            font-size: 14px; 
+            margin-top: 20px;
+            font-weight:500 !important;
+            min-height: 10px !important;
+            color: #727272;
+        }
+        h6 {
+            font-size: 14px;
+            margin-top: 25px;
+            font-weight:400 !important;
+            color: #25bbe2;
+        }
+
+    }
+}  
+/*--------------------------Responsive-css--------------------------*/
+@media screen and (max-width: 767px){
+    .blog-page{
+        .contact-banner {
+            margin-bottom: 20px;
+        }
+        .blog-text {
+            padding: 10px;
+        }
+        .blog-box {
+            margin-bottom: 20px;
+        }
+
+        .pagination {
+            margin-bottom: 20px;
+        }
+    } 
+
+}
+
+
+

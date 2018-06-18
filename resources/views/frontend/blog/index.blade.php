@@ -2,7 +2,7 @@
 
 @section('title', app_name() . ' | Login')
 @section('after-styles')
-{{ Html::style(mix('css/forum.css')) }}
+{{ Html::style(mix('css/blog.css')) }}
 @endsection 
 @section('content')
 

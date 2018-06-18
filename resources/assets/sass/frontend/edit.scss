@@ -26,3 +26,10 @@ body {
     ::placeholder { /* Recent browsers */
         color:#000 !important;
     }
+    
+  /*--------------------------Responsive-css--------------------------*/
+@media screen and (max-width: 767px){  
+    .password {
+    padding-top: 35px;
+}
+}
