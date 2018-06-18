@@ -6,8 +6,9 @@ ul, ol {
     margin: 0;
     padding: 0;
 }
-a:hover{
-    text-decoration: none;
+
+.pagination{
+    margin-bottom: 60px;
 }
 
 .pagination > li > a, .pagination > li > span {
@@ -21,22 +22,24 @@ a:hover{
     border: none;
     margin-left: -1px;
 }
-.pagination > .disabled > a, .pagination > .disabled > a:hover, .pagination > .disabled > a:focus {
-    color: #b0b0b0;
-    background-color: transparent;
-    border-color: none;
-    cursor: not-allowed;
-    outline: :none;
-}
 .pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus, .pagination > .active > span, .pagination > .active > span:hover, .pagination > .active > span:focus {
-    background-color: #3025bbe297D1;
+    background-color: #25bbe2;
     border:none;
     border-radius: 100%;
     width: 32px;
     height: 32px;
 }
-
-
+.pagination > .disabled > a, .pagination > .disabled > a:hover, .pagination > .disabled > a:focus , .pagination > li > a:hover, .pagination > li > a:focus{
+    color: #777777 !important; 
+    background-color: transparent !important; 
+    border: none !important; 
+    cursor: not-allowed;
+    outline: none !important; 
+}
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus{
+    background-color: #25bbe2 !important;
+    color: #fff !important; 
+}
 
 .forum-page{
 
@@ -60,6 +63,8 @@ a:hover{
     }
     .table {
         margin-top: 40px;
+        margin-bottom: 15px;
+
     }
     .table > tbody > tr > td, .table > thead:first-child > tr:first-child > th{
         padding: 15px;
@@ -138,24 +143,19 @@ a:hover{
     .table-responsive {
         overflow-x: hidden;
     }
-    .pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus, .pagination > .active > span, .pagination > .active > span:hover, .pagination > .active > span:focus{
-        background: #25bbe2;
-        border-radius: 100%;
-        width: 30px;
-        height: 30px;
-        text-align: center;
-        font-weight: bold;
-        outline: none;
-        border: none;
-        color:#fff;
-        padding: 5px;
-        margin: 0;
-    }
 
 }
+/*--------------------------Responsive-css--------------------------*/
 
 @media screen and (max-width: 767px){
     .forum-page {
+        .pagination {
+            margin-bottom: 20px;
+            margin-top: 0px;
+        }
+        .table-responsive {
+            overflow-x: scroll !important;
+        }
         p {
             margin-top: 0;
         }
@@ -176,7 +176,31 @@ a:hover{
 }
 
 
+@media screen and (max-width: 767px){
+    .blog-single-page{
+        .contact-banner {
+            margin-bottom: 20px;
+        }
+        .blog-text {
+            padding: 20px 0px 20px;
+        }
+        .member-button, .click-button {
+            margin: 20px auto;
+            margin-bottom: 20px auto;
+            font-size: 18px;
+            padding:10px;
 
+            .text{
+                font-size: 18px;
+            }
+        }
+        .member-button {
+            margin: 20px auto;
+        }
+
+    } 
+
+}
 
 
 
@@ -189,6 +213,9 @@ a:hover{
 .blog-page{
     a:hover{
         text-decoration: none;
+    }
+    .contact-banner {
+        margin-bottom: 80px;
     }
     .blog-box {
         background: #fff;
@@ -232,17 +259,43 @@ a:hover{
 
     }
 }  
+/*--------------------------Responsive-css--------------------------*/
+@media screen and (max-width: 767px){
+    .blog-page{
+        .contact-banner {
+            margin-bottom: 20px;
+        }
+        .blog-text {
+            padding: 10px;
+        }
+        .blog-box {
+            margin-bottom: 20px;
+        }
+
+        .pagination {
+            margin-bottom: 20px;
+        }
+    } 
+
+}
+
+
+
+
 
 
 
 .blog-single-page{
+    .contact-banner {
+        margin-bottom: 80px;
+    }
     .pagination {
-    margin: 60px 0;
-    disply:inline-block;
-}
+        margin: 60px 0;
+        disply:inline-block;
+    }
     .blog-text {
-    padding: 20px 0px 90px;
-}
+        padding: 20px 0px 90px;
+    }
 
     .blue-text{
         color: #25bbe2;
@@ -273,16 +326,19 @@ a:hover{
         background: #000;
         display: block;
         font-size: 29px;
-        font-weight: 500;
+        font-weight: 700;
         padding: 50px 20px;
         margin-bottom: 0px;
         width: 100%;
         color: #fff;
         border: 8px solid #626060;
         margin-bottom: 80px auto;
+        text-decoration: none;
 
         .text{
             font-size: 23px;
+            display: inline-block;
+            width: 100%;
         }
     }
     .member-button {
@@ -295,24 +351,19 @@ a:hover{
 } 
 
 
-@media screen and (max-width: 992px){
-    .blog-single-page{
-        .member-button, .click-button {
-            font-size: 22px;
-            padding:20px;
 
-            .text{
-                font-size: 22px;
-            }
-        }
-
-    } 
-
-}
-
-
+/*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px){
     .blog-single-page{
+        .contact-banner {
+            margin-bottom: 20px;
+        }
+        .blog-text p, .blog-text h4 {
+            margin-top: 0px;
+        }
+        .blog-text {
+            padding: 20px 0px 20px;
+        }
         .member-button, .click-button {
             margin: 20px auto;
             margin-bottom: 20px auto;
@@ -326,10 +377,19 @@ a:hover{
         .member-button {
             margin: 20px auto;
         }
-
     } 
 
 }
+@media screen and (max-width: 992px){
+    .blog-single-page{
+        .member-button, .click-button {
+            font-size: 22px;
+            padding:20px;
 
+            .text{
+                font-size: 22px;
+            }
+        }
+    } 
 
-
+}

@@ -1,9 +1,7 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Login')
 @section('after-styles')
 {{ Html::style(mix('css/forum.css')) }}
-
 @endsection 
 @section('content')
 
@@ -25,7 +23,7 @@
                 <div class="col-md-12">               
                     <div class="">                        
                             <div class="blog-pic">
-                                <div class="blog-pic-1"><img src="{{asset('img/frontend/blog-pic-4.png')}}"/></div>
+                                <div class="blog-pic-1"><img src="{{asset('img/frontend/single-blog-pic.png')}}"/></div>
                             </div><!--blog-pic-->
                             <div class="blog-text">
                                 <h4>2016-07-09 03:22:21</h4> 

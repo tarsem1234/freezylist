@@ -3,7 +3,6 @@
 @section('title', app_name() . ' | Login')
 @section('after-styles')
 {{ Html::style(mix('css/forum.css')) }}
-
 @endsection 
 @section('content')
 
@@ -19,7 +18,6 @@
             </div><!--coi-12-->
         </div><!--row-->
     </div><!--content-wrapper-->
-
 
     <div class="blog-pics">
         <div class="container">
@@ -99,6 +97,5 @@
             </div><!--row-->
         </div><!--container-->
     </div><!--blog-pics-->
-
 </div>
 @endsection
