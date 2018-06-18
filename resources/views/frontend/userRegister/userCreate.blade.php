@@ -24,7 +24,11 @@
                 <div class="form-group">
                     {{ Form::label('email', trans('validation.attributes.frontend.email'), ['class' => 'col-md-4 control-label']) }}
                     <div class="col-md-6">
+                        <?php if($user){ ?>
+                        {{ Form::email('email', $user->email, ['class' => 'form-control','disabled'=>'disabled', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        <?php } else { ?>
                         {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        <?php } ?>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 

@@ -5,10 +5,10 @@
  * and open the template in the editor.
  */
 
-Route::get('user/create', 'RegisterController@userCreate')->name('userCreate');
+Route::get('signup', 'RegisterController@userCreate')->name('userCreate');
 Route::post('user/store', 'RegisterController@userstore')->name('userStore');
-Route::get('business/create', 'RegisterController@businessCreate')->name('businessCreate');
 //ajax industries --> services
+Route::get('business/create', 'RegisterController@businessCreate')->name('businessCreate');
 Route::get('business/services', 'RegisterController@businessServices')->name('businessServices');
 
 

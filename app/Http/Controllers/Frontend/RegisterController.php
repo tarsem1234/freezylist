@@ -34,9 +34,19 @@ class RegisterController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function userCreate()
+    public function userCreate(Request $request)
     {
-        return view('frontend.userRegister.userCreate');
+
+        $user = User::where('confirmation_code', $request->code)->where('created_at',
+                $request->time)->first();
+
+        if ($user) {
+
+            return view('frontend.userRegister.userCreate', compact('user'));
+        }
+
+        return redirect()->route('frontend.auth.login')->with('flash_danger',
+                'Invalid URL.');
     }
 
     public function businessCreate()
@@ -318,5 +328,11 @@ class RegisterController extends Controller
             return redirect()->back()->with('flash_success',
                     'Password Updation Failed.');
         }
+    }
+
+    public function signerUserUpdate($id, $ifNewUser)
+    {
+        dump($id);
+        dd($ifNewUser);
     }
 }

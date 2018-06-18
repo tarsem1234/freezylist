@@ -127,8 +127,9 @@ Route::group(['middleware' => 'auth'],
     Route::get('signers', 'SignerController@index')->name('signer.index');
     Route::get('signer/create', 'SignerController@create')->name('signer.create');
     Route::post('signer/store', 'SignerController@store')->name('signer.store');
-    Route::post('signer/resend-activation', 'SignerController@resendActivation')->name('resend.activation');
-    Route::post('signer/delete', 'SignerController@deleteSigner')->name('delete.signer');
+    Route::get('signer/resend-activation/{id}', 'SignerController@resendActivation')->name('resend.activation');
+    Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
     Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
+    Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
 
 });

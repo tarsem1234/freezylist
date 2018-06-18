@@ -85,6 +85,8 @@ return [
             'reset_password'            => 'Click here to reset your password',
 
             'click_to_confirm' => 'Click here to confirm your account:',
+            'click_to_login' => 'Click here to login your account:',
+            'click_to_register' => 'Click here to register your account:',
         ],
 
         'contact' => [
