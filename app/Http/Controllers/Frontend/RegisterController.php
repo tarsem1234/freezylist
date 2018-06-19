@@ -36,17 +36,23 @@ class RegisterController extends Controller
      */
     public function userCreate(Request $request)
     {
+        $user = false;
+        if ($request->time && $request->code) {
 
-        $user = User::where('confirmation_code', $request->code)->where('created_at',
-                $request->time)->first();
+            $user = User::where('confirmation_code', $request->code)->where('created_at',
+                    $request->time)->first();
+            if ($user) {
 
-        if ($user) {
+                return view('frontend.userRegister.userCreate', compact('user'));
+            } else {
 
-            return view('frontend.userRegister.userCreate', compact('user'));
+                return redirect()->route('frontend.auth.login')->with('flash_danger',
+                        'Invalid URL.');
+            }
+        } else {
+
+            return view('frontend.userRegister.userCreate');
         }
-
-        return redirect()->route('frontend.auth.login')->with('flash_danger',
-                'Invalid URL.');
     }
 
     public function businessCreate()
@@ -68,18 +74,23 @@ class RegisterController extends Controller
 
     public function userstore(RegisterRequest $request)
     {
+//        dd($request->toArray());
         $data = $request->all();
+
+        // update new signer User
+        $existingUser = User::where('email', $data['email'])->where('created_at',
+                $data['savedTime'])->first();
+        if ($existingUser) {
+            $this->_updateExistingUser($existingUser, $data);
+
+            return redirect()->route('frontend.index')->with('flash_success',
+                    'User profile successfully saved.');
+        }
+
         if ($data['user_type'] == config('constant.user_type.2') || $data['user_type']
             == config('constant.user_type.3')) {
 
-
-            $checkState = State::where('state', $data['state'])->first();
-
-            if (!$checkState) {
-                return redirect()->route('frontend.rentCreate')->with('flash_danger',
-                        'State not found.');
-            }
-
+            $checkState              = $this->_checkState($data);   //find if state exists or not
             $user                    = new User();
             $user->email             = $data['email'];
             $user->password          = bcrypt($data['password']);
@@ -163,6 +174,56 @@ class RegisterController extends Controller
 
         return view('frontend.userRegister.UserCreate')->with('flash_danger',
                 'Enter data correctly.');
+    }
+
+    private function _checkState($data)
+    {
+        $checkState = State::where('state', $data['state'])->first();
+
+        if (!$checkState) {
+            return redirect()->route('frontend.rentCreate')->with('flash_danger',
+                    'State not found.');
+        }
+
+        return $checkState;
+    }
+
+    private function _updateExistingUser($existingUser, $data)
+    {
+        $checkState                 = $this->_checkState($data);   //find if state exists or not
+//        $input['email']             = $data['email'];
+        $input['password']          = bcrypt($data['password']);
+        $input['state_id']          = $checkState->id;
+        $input['confirmation_code'] = $data['code'];
+        $input['county']            = $data['county'];
+        $input['city']              = $data['city'];
+        $input['phone_no']          = $data['phone_no'];
+        $input['zip_code']          = $data['zip_code'];
+        $input['status']            = 1;
+        $input['confirmed']         = 1;
+
+        if (User::where('email', $data['email'])->where('created_at',
+                $data['savedTime'])->update($input)) {
+            $userProfile                       = new UserProfile();
+            $userProfile->user_id              = $existingUser->id;
+            $userProfile->full_name            = $data['name'];
+            $userProfile->address              = $data['address'];
+            $userProfile->share_profile        = config('constant.inverse_share_profile.'.$data['share_profile']);
+            $userProfile->loan_status          = config('constant.inverse_loan_status.'.$data['loan_status']);
+            $userProfile->first_name           = $data['first_name'];
+            $userProfile->middle_name          = $data['middle_name'];
+            $userProfile->last_name            = $data['last_name'];
+            $userProfile->electronic_signature = $data['electronic_signature'];
+
+            if ($userProfile->save()) {
+                foreach ($data['interest'] as $interest) {
+                    $userInterest                  = new UserInterest();
+                    $userInterest->user_profile_id = $userProfile->id;
+                    $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                    $userInterest->save();
+                }
+            }
+        }
     }
 
     public function profileEdit($id)
@@ -300,7 +361,6 @@ class RegisterController extends Controller
     public function editPassword()
     {
         return view('frontend.user.password_change');
-        dd('hello');
     }
 
     public function passwordChange(Request $request)

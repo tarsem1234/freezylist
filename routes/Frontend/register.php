@@ -7,8 +7,8 @@
 
 Route::get('signup', 'RegisterController@userCreate')->name('userCreate');
 Route::post('user/store', 'RegisterController@userstore')->name('userStore');
-//ajax industries --> services
 Route::get('business/create', 'RegisterController@businessCreate')->name('businessCreate');
+//ajax industries --> services
 Route::get('business/services', 'RegisterController@businessServices')->name('businessServices');
 
 

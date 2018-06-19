@@ -25,7 +25,7 @@ class RegisterRequest extends Request
     public function rules()
     {
         $rules = [
-            'email' => 'required|unique:users',
+            'email' => 'required|email',
             'password' => 'required|min:6|confirmed',
             'state' => 'required',
             'county' => 'required',

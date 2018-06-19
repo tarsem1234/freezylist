@@ -8,7 +8,7 @@
     <div class="">
         <div class="jumbotron" id="mydocument-box">
             <div class="container">
-                <div class="col-md-12 col-md-offset-2 col-sm-12">
+                <div class="col-md-12 col-sm-12">
                     <h4>Add New Signers</h4>
 
                     {{ Form::open(['route' => 'frontend.signer.store', 'method'=>'post', 'class' => 'form-horizontal']) }}

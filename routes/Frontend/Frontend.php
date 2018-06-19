@@ -4,6 +4,7 @@
  * All route names are prefixed with 'frontend.'.
  */
 //Route::get('test/User/Create', 'TestController@testUserCreate')->name('testUserCreate');
+
 Route::get('/', 'FrontendController@index')->name('index');
 Route::get('macros', 'FrontendController@macros')->name('macros');
 Route::get('contact', 'ContactController@index')->name('contact');
@@ -120,16 +121,20 @@ Route::group(['middleware' => 'auth'],
     Route::get('network/reject-request/{id}', 'NetworkController@rejectRequest')->name('reject.request');
     Route::get('network/cancel-request/{id}', 'NetworkController@cancelRequest')->name('cancel.request');
     Route::get('my-network', 'NetworkController@myNetwork')->name('myNetwork');
-    Route::get('network/delete-connection/{id}', 'NetworkController@deleteConnection')->name('delete.connection');
+    Route::get('network/delete-connection/{id}',
+        'NetworkController@deleteConnection')->name('delete.connection');
     Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
 
     //Signers
     Route::get('signers', 'SignerController@index')->name('signer.index');
     Route::get('signer/create', 'SignerController@create')->name('signer.create');
-    Route::post('signer/store', 'SignerController@store')->name('signer.store');
-    Route::get('signer/resend-activation/{id}', 'SignerController@resendActivation')->name('resend.activation');
+    Route::post('signer/store', 'SignerController@signStore')->name('signer.store');
+    Route::get('signer/resend-activation/{id}',
+        'SignerController@resendActivation')->name('resend.activation');
     Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
-    Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
     Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
-
 });
+
+Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
+
+

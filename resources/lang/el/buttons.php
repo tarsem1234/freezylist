@@ -34,6 +34,7 @@ return [
     'emails' => [
         'auth' => [
             'confirm_account' => 'Επιβεβαίωσε τον λογαριασμό',
+            'confirm_login' => 'Login the Account',
             'reset_password'  => 'Επαναφορά κωδικού',
         ],
     ],

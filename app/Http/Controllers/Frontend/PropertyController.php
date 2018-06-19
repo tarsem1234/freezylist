@@ -349,7 +349,7 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture')->latest()->get();
-        dd($search->toArray());
+        dump($search->toArray());
 
         return view('frontend.property.search');
     }
@@ -361,7 +361,7 @@ class PropertyController extends Controller
 
     public function vacaionSearching(Request $request)
     {
-        dd($request->all());
+//        dd($request->all());
 
         $search = new VacationProperty();
 
@@ -411,7 +411,7 @@ class PropertyController extends Controller
         }
 
         $search = $search->latest()->get();
-        dd($search->toArray());
+        dump($search->toArray());
 
         return view('frontend.property.vacation_search');
     }

@@ -9,7 +9,7 @@ use App\Models\Signer;
 use App\Models\UserProfile;
 use App\Notifications\Frontend\Auth\SenderNeedsConfirmation;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
-use App\Notifications\Frontend\Auth\ResenderNeedsConfirmation;
+use App\Notifications\Frontend\Auth\RecieverNeedsLogin;
 use App\Notifications\Frontend\Auth\SenderNeedsRegistration;
 use Auth;
 
@@ -32,14 +32,15 @@ class SignerController extends Controller
         return view('frontend.signer.create');
     }
 
-    public function store(Request $request)
+    public function signStore(Request $request)
     {
+//        dd($request->all());
         $this->validate($request,
             [
             'name' => 'required',
             'email' => 'required|email',
         ]);
-        $exists = User::where('email', $request->email)->with('roles')->first();
+        $exists         = User::where('email', $request->email)->with('roles')->first();
         $ifNewUser      = true;
         $ifSignerExists = null;
         if ($exists) {
@@ -50,16 +51,19 @@ class SignerController extends Controller
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
         }
-
-        if ($exists && $exists->id != Auth::id() && Auth::check()
-            && $exists->roles[0]->name == 'User') {
+//        dd($exists->toArray());
+        if ($exists && $exists->id != Auth::id() && Auth::check() && $exists->roles[0]->name
+            == 'User') {
             $this->_storeSigner($exists);
-                $user        = new User();
-                $user->email = $request->email;
-            if ($ifNewUser) {
-                $user->notify(new SenderNeedsRegistration($user->confirmation_code));
+            $newUser                    = new User();
+            $newUser->email             = $exists->email;
+            $newUser->confirmation_code = $exists->confirmation_code;
+            $newUser->created_at        = $exists->created_at;
+//                $newUser->email = $request->email;
+            if ($exists->status == 0) {
+                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
             } else {
-                $user->notify(new SenderNeedsConfirmation($user->confirmation_code));
+                $user->notify(new RecieverNeedsLogin($exists->confirmation_code));
             }
 
             return redirect()->route('frontend.signer.index')->with('flash_success',
@@ -80,16 +84,9 @@ class SignerController extends Controller
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
         $user->save();
         $user->attachRole(config('constant.inverse_user_type.User'));   //assign user role
-        if ($ifNewUser) {
-            $user->notify(new SenderNeedsRegistration($user->confirmation_code));
-        } else {
-            $user->notify(new SenderNeedsConfirmation($user->confirmation_code));
-        }
-//        if ($user->save()) {
-//            $userProfile = new UserProfile();
-//            $userProfile->name  = $request->name;
+//        if ($ifNewUser) {
+//            $user->notify(new SenderNeedsRegistration($user->confirmation_code));
 //        }
-
         return $user;
     }
 
@@ -111,9 +108,9 @@ class SignerController extends Controller
             if ($ifExists) {
                 $input['confirmation_code'] = md5(uniqid(mt_rand(), true));
                 User::where('id', $id)->update($input);
-                $user        = new User();
-                $user->email = $ifExists->email;
-                $user->notify(new SenderNeedsConfirmation($input['confirmation_code'],$resend=true));
+                $user                       = new User();
+                $user->email                = $ifExists->email;
+                $user->notify(new SenderNeedsConfirmation($input['confirmation_code']));
 
                 return redirect()->route('frontend.signer.index')->with('flash_success',
                         'The activation email send successfully.');
@@ -129,15 +126,20 @@ class SignerController extends Controller
 
     public function accountConfirm($token)
     {
-        if (Auth::check()) {
-            $isConfirmed = Signer::where('confirmation_code', $token)->first();
+        if ($token) {
+            $isConfirmed = User::where('confirmation_code', $token)->first();
+
+            if ($isConfirmed->password == null) {
+
+                return redirect()->route('frontend.userCreate');                    // New user needs register all data.
+            }
 
             if ($isConfirmed) {
                 $input['status']    = config('constant.inverse_signer_status.Active');
                 $input['confirmed'] = 1;
-                Signer::where('id', $isConfirmed->id)->update($input);
+                User::where('id', $isConfirmed->id)->update($input);
 
-                return redirect()->route('frontend.signer.index')->with('flash_success',
+                return redirect()->route('frontend.auth.login')->with('flash_success',
                         'Signer activation successfully.');
             }
 
@@ -145,15 +147,14 @@ class SignerController extends Controller
                     'Signer activation failed.');
         }
         return redirect()->route('frontend.index')->with('flash_success',
-                'Something went wrong, please try later.');
+                'Token missing, please try later.');
     }
 
     public function signerView($id)
     {
         if (Auth::check() && $id) {
 
-            $user = User::where('id', $id)->with('business_profile',
-                        'profile_image', 'lerning_points')
+            $user = User::where('id', $id)->with('profile_image','lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
