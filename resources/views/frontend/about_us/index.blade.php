@@ -45,7 +45,7 @@
 </div>
 <div class="row our-vision-div">
    <div class="col-sm-12 col-xs-12 our-vision-bg-img">
-      <div class="col-sm-7 col-xs-12 our-vision-text">
+      <div class="col-sm-7 col-xs-7 our-vision-text">
          <div class="col-sm-12 col-xs-12">
             <img src="../../img/frontend/home_icon.png" class="img-responsive">
 
@@ -62,7 +62,7 @@
                   (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission!</span></p>
          </div>
       </div>
-      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>
+      <!--<img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
    </div>
 </div>
 
@@ -97,7 +97,7 @@
             <img src="../../img/frontend/network_portal.png" class="img-responsive">
          </div>
          <!--</div>-->
-      </div>
+      </div> 
    </div>
 </div>
 
@@ -156,8 +156,45 @@
          <p>Full Image:<a>http://freezylist.com/images/EC Narwhal.jpg</a></p>
       </div>
    </div>
-</div>
+</div> 
+<div class="row upper-footer-row">
+   <div class="container">
+      <div class="col-sm-12 nested-div">
+         <div class="row">
+            <div class="col-sm-4 col-xs-12">
+               <div class="particular-div">
+                  <p>
+                     It was during this moment that we realized the things that invoke passion 
+                     are not built on economics; they are built by the conglomeration of the 
+                     seemingly small moments of joy that surround us in life.
+                  </p>
+               </div>
+            </div>
 
+            <div class="col-sm-4 col-xs-12 ">
+               <div class="particular-div">
+                  <p>
+                     The Narwhal [what it represents] infuses our company with purpose! It serves as 
+                     a constant reminder of our values, creates a deeply personal connection, and
+                     guides the company’s code of ethics and strategy in consideration of families,
+                     much like our own.
+                  </p>
+               </div>
+            </div> 
+            <div class="col-sm-4 col-xs-12 p-bottom-0">
+               <div class="particular-div">
+                  <p>
+                     Today, our company is integrated with philanthropic discussions for the 
+                     advancement of children’s education in reading, supporting the efforts to reduce
+                     the risks to the diminishing Narwhal population, and ways to reduce the financial 
+                     burden of families with at risk properties.
+                  </p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
 
 
 @endsection
