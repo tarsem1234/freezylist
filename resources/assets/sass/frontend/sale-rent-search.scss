@@ -1,0 +1,72 @@
+body {
+   font-family: 'Poppins', sans-serif;
+   background-color: #fff; 
+}
+.rent-listings-bg-img{ 
+   background-image: url("/img/frontend/common_banner.jpg");   
+   background-repeat: no-repeat;
+   background-size: cover;
+   position: relative;
+   img {
+      visibility: hidden;
+   } 
+   .rent-listings-text {
+      position: absolute;  
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      text-align: center;
+      a {
+         text-decoration: none;
+         cursor: pointer;
+         h1 {
+            color:  #ffffff;
+            font-size: 55px;
+            font-weight: 600;
+            line-height: 59px;
+            margin-top: 11px;
+         }
+      }
+      a:hover {
+         color: #ece7e7 !important  ;
+      }
+   }
+}
+@media screen and (max-width: 1200px) {
+   .rent-listings-bg-img { 
+      .rent-listings-text {
+         a {
+            h1 {
+               font-size: 4.4vw; 
+            }
+         }
+      }
+   }
+}
+@media screen and (max-width: 791px) {
+   .about-usrent-listings-bg-img { 
+      .rent-listings-text {
+         a {
+            h1 {
+               font-size: 4vw;
+            }
+         }
+      }
+   }
+}
+ 
+.search-property-row { 
+    background-color: #f7f7f6;
+   .nested-div {
+      background-color: #fff;
+      .bg-black {
+         background-color: #000;
+         .search-property-text {
+            float: left;
+         }
+         .btn-list-map-view {
+            float: right;
+         }
+      }
+   }
+}

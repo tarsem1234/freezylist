@@ -17,7 +17,7 @@
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
-                  <div class="shadowMiddle"></div>
+                  <div class="shadowMiddle"></div> 
                   <div class="shadowRight"></div>
                </div>
             </div>

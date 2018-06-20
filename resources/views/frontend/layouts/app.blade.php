@@ -40,9 +40,9 @@
                   <div class="ajax-spinner ajax-skeleton"></div>
                </div><!--loader-->
 
+            @include('includes.partials.messages')
                @yield('content')
             </section><!-- /.content -->
-
          </div><!-- /.content-wrapper -->
 
          @include('frontend.includes.footer')

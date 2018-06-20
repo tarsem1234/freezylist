@@ -13,8 +13,8 @@
          <img src="/img/frontend/banner.jpg" class="img-responsive" />
          <div class="properties-sale-text">
             <a>
-               <h1>Properties For Sale</h1>
-               <p>Listings Will Help You <span>Relax!</span></p>
+               <h1 class="vacation-heading">Properties For Vacation</h1>
+               <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>
             </a>
          </div>
       </div>
@@ -23,8 +23,8 @@
          <img src="/img/frontend/banner.jpg" class="img-responsive" />
          <div class="properties-sale-text">
             <a>
-               <h1>Properties For Sale</h1>
-               <p>Listings Will Help You <span>Relax!</span></p>
+               <h1 class="vacation-heading">Properties For Vacation</h1>
+               <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>
             </a>
          </div>
       </div>
@@ -32,8 +32,8 @@
          <img src="/img/frontend/banner.jpg" class="img-responsive" />
          <div class="properties-sale-text">
             <a>
-               <h1>Properties For Sale</h1>
-               <p>Listings Will Help You <span>Relax!</span></p>
+               <h1 class="vacation-heading">Properties For Vacation</h1>
+               <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>
             </a>
          </div>
       </div>
