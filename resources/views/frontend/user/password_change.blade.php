@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', app_name() . ' | Login')
+@section ('title', ('Change-Password'))
 @section('after-styles')
 {{ Html::style(mix('css/edit.css')) }}
 @section('content')

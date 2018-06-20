@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', app_name() . ' | Login')
+@section ('title', ('Blog-Single'))
 @section('after-styles')
 {{ Html::style(mix('css/blog-single.css')) }}
 @endsection 

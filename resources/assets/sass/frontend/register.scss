@@ -12,10 +12,9 @@ body {
     .register-banner{
         background-image:url("/img/frontend/contact-bg.jpg"); 
         background-repeat:no-repeat;
-        height: 100%;
         background-size: cover;
         margin-bottom: 40px;
-
+        background-position: right;
         .text{
             text-align: center;
             font-size: 55px;

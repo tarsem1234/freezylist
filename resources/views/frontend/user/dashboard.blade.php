@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Login')
+@section ('title', ('Dashboard'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 

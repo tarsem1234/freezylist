@@ -1,5 +1,5 @@
 @extends('frontend.layouts.app')
-@section('title', app_name() . ' | Register')
+@section ('title', ('Register'))
 
 @section('after-styles')
 {{ Html::style(mix('css/register.css')) }}
@@ -95,7 +95,7 @@
                     </div><!--form-group-->
 
                     <div class="form-group">                       
-                        <div class="col-md-12">
+                        
                             <div class="checkbox">
                                 <h4>Interests</h4>                               
                                 <input class="styled-checkbox" id="styled-checkbox-1" type="checkbox" value="value4">
@@ -109,7 +109,7 @@
                                 <input class="styled-checkbox" id="styled-checkbox-5" type="checkbox" value="value4">
                                 <label for="styled-checkbox-5">Timeshare rentals</label>
                             </div>                                                       
-                        </div><!--col-md-12-->
+                       
                     </div><!--form-group-->
 
                     <div class="form-group">                       

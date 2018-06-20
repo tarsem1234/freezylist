@@ -1,128 +1,88 @@
+
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Contact Us')
-
+@section ('title', ('Sale'))
+@section('after-styles')
+{{ Html::style(mix('css/register.css')) }}
+{{ Html::style(mix('css/property.css')) }}
 @section('content')
-<div class="row">
+
+<div class="register-page rent-page">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="register-banner">
+                        <div class="text">Add Property for Sale</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+      <div class="row">
 
     <div class="col-md-12">
         <div class="panel panel-default">
-            <div class="panel-heading">Add Property for Sale</div>
+            <div class="panel-heading"></div>
             <div class="panel-body">
 
                 {{ Form::open(['route' => 'frontend.saleStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
 
                 {{ Form::hidden('property_type', config('constant.property_type.2')) }}
 
-                <div class="col-lg-12 col-md-12">
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Property ID </label>
-                            <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="127238" aria-required="true">
+               
+                        <div class="col-lg-12 col-md-12">
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Property ID </label>
+                                    <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="127238" aria-required="true">
 
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Zip Code <span style="color: Red;"> * </span></label>
+                                    <input type="text" class="form-control" title="country code" name="zip" id="zip" onchange="initMap()" aria-required="true">
+                                </div>                  
+                            </div>
+
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>City <span style="color: Red;"> * </span></label>
+                                    <input type="text" class="form-control" name="city" id="city" aria-required="true">
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>State <span style="color: Red;"> * </span> </label>
+                                    <input type="text" class="form-control" name="state" id="state" aria-required="true">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>County </label>
+                                    <input type="text" class="form-control" name="county" id="county">
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Townhouse/Apt #  </label>
+                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="" onkeyup="initMap()">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Street Address <span style="color:red"> * (without city/state/zip)</span> :  </label>
+                                    <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" value="" onkeyup="initMap()" aria-required="true">
+
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>State <span style="color: Red;"> * </span> </label>
-                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter state" name="state" id="state" aria-required="true">
-                                <option value="">Select State</option>
-                                <option id="Alabama" value="Alabama">Alabama</option>;
-                                <option id="Alaska" value="Alaska">Alaska</option>;
-                                <option id="Arizona" value="Arizona">Arizona</option>;
-                                <option id="Arkansas" value="Arkansas">Arkansas</option>;
-                                <option id="California" value="California">California</option>;
-                            </select>
-
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>City <span style="color: Red;"> * </span></label>
-                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter city" name="city" id="city" aria-required="true">
-                                <option value="">Select City</option>
-                                <option id="Adona" value="Adona">Adona</option>;
-                                <option id="Alpine" value="Alpine">Alpine</option>;
-                                <option id="Amity" value="Amity">Amity</option>;
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>County </label>
-                            <select class="form-control" name="county" id="county">
-                                <option value="">Select County</option>
-                                <option value="Arkansas County">Arkansas County</option>
-                                <option value="Baxter County">Baxter County</option>
-                            </select>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="col-lg-12 col-md-12">
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Zip Code <span style="color: Red;"> * </span></label>
-                            <select class="form-control" data-rule-required="true" data-msg-required="Please enter zip code" name="zip" id="zip" onchange="initMap()" aria-required="true">
-                                <option value="">Select Zipcode</option>
-                                <option value="72001">72001</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Townhouse/Apt #  </label>
-                            <input type="text" class="form-control" id="townhouse" name="townhouse" value="" onkeyup="initMap()">
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Street Address <span style="color:red"> * (without city/state/zip)</span> :  </label>
-                            <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" value="" onkeyup="initMap()" aria-required="true">
-
-                        </div>
-                    </div>
-                </div>
-                <!----------------------------------------->
-
-                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                    <h1 style="margin-left:14px;font-size:18px;">Price :</h1>
-                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Rent Price $/Month <span style="color: Red;"> * </span> </label>
-                            <input type="text" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
-                        </div>
-                    </div>
-                </div>
-                <!------------------------->
-
-                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                    <h1 style="margin-left:14px;font-size:18px;">Photos &amp; Media :</h1>
-                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Upload Photo :It's always a good idea to upload photos </label>
-                            <label><span style="color: Red;"></span></label>
-
-
-                            <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-
-                            <label><a href="javascript:void(0);" class="add">Add More</a></label>
-                            <div class="contents"></div>
-                            <div class="height10"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--------------------------->
-                <div class="col-lg-12 col-md-12">
-                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                        <div class="formField form-group">
-                            <label>Virtual Tour URL :  </label>
-                            <input type="text" class="form-control" id="vturl" name="vturl" value="">
-                        </div>
-                    </div>
-                </div>
+                        
                 <!--------------------------------->
 
                 <div class="col-lg-12 col-md-12">
@@ -394,9 +354,11 @@
         </div><!-- panel -->
 
     </div><!-- col-md-8 -->
-
-</div><!-- row -->
+      </div><!-- row -->
+</div><!-- container -->
+</div><!-- register-page-->
 @endsection
+
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
 <script>

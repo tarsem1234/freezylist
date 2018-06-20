@@ -5,6 +5,10 @@
 body {
     background-color: #f6f6f6 !important;
 }
+.form-horizontal .form-group {
+    margin-left: 0;
+    margin-right: 0;
+}
 #myprofile-text {
     display: none;
 }
