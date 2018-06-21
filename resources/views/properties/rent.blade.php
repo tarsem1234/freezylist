@@ -20,7 +20,7 @@
     </div>
     <div class="container">
         <div class="row">
-            <div class="col-md-12">
+            <div class="">
                 <div class="panel panel-default">
                     <div class="panel-body">
 
@@ -28,7 +28,7 @@
 
                         {{ Form::hidden('property_type', config('constant.property_type.1')) }}
 
-                        <div class="col-lg-12 col-md-12">
+                        <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Property ID </label>
@@ -78,9 +78,9 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!----------------------------------------->
-                        <div class="col-lg-12 col-md-12">
+                        <div class="">
 
 
                             <div class="form-group">                       
@@ -132,7 +132,7 @@
 
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <h4>Price</h4> 
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="">
                                         <div class="formField form-group">
                                             <label>Rent Price $/Month <span style="color: Red;"> * </span> </label>
                                             <input type="text" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
@@ -141,17 +141,23 @@
                                 </div>
                                 <!------------------------->
 
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <h4>Photos &amp; Media :</h4> 
+                                <div class="">
+
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>Upload Photo :It's always a good idea to upload photos </label>
-                                            <label><span style="color: Red;"></span></label>
+                                            <h4>Photos &amp; Media :</h4> 
+                                            <h6>Upload Photo :It's always a good idea to upload photos </h6>
 
+                                            <div class="choose-button">                                         
+                                                <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                            </div>
 
+                                            <!--<div class="choose-button">
+                                            <label><span style="color: Red;"></span></label>                                           
                                             <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                             </div>-->
 
-                                            <label><a href="javascript:void(0);" class="add">Add More</a></label>
+                                            <div class="more-button"><label><a href="javascript:void(0);" class="add">Add More</a></label></div>
                                             <div class="contents"></div>
                                             <div class="height10"></div>
                                         </div>
@@ -159,7 +165,7 @@
                                 </div>
 
                                 <!--------------------------->
-                                <div class="col-lg-12 col-md-12">
+                                <div class="">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
                                             <label>Virtual Tour URL :  </label>
@@ -169,11 +175,10 @@
                                 </div>
                                 <!--------------------------------->
 
-                                <div class="col-lg-12 col-md-12">
-                                    <h4>Home Type</h4> 
+                                <div class="">
+                                    <h4 style="margin-left: 15px;">Home Type</h4> 
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-
+                                        <div class="formField form-group">                                      
                                             <label>Home Type <span style="color: Red;"> * </span>  </label>
                                             <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                                 <option value="">Select</option>
@@ -205,7 +210,7 @@
 
                                 <!--------------------------------->
 
-                                <div class="col-lg-12 col-md-12">
+                                <div class="">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
                                             <label>Baths <span style="color: Red;"> * </span>  </label>
@@ -254,7 +259,7 @@
                                 </div>
                                 <!--------------------------------->
 
-                                <div class="col-lg-12 col-md-12">
+                                <div class="">
 
                                     <div class="formField form-group col-lg-12 col-md-12">
                                         <label>Describe your home <span style="color: Red;"> * </span>  </label>
@@ -265,7 +270,7 @@
 
                                 <!--------------------------------->
 
-                                <div class="col-lg-12 col-md-12">
+                                <div class="">
                                     <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
                                             <label>Year Built <span style="color: Red;"> * </span>  </label>
@@ -300,7 +305,7 @@
                                     <div class="form-group">                       
 
                                         <h4>Basement</h4>                           
-                                        <input type="radio" id="test8" name="radio-group" checked>
+                                        <input type="radio" id="test8" name="radio-group">
                                         <label for="test8">FINISHED</label>                                                     
                                         <input type="radio" id="test9" name="radio-group">
                                         <label for="test9">PARTIALLY FINISHED</label>
@@ -310,45 +315,53 @@
                                         <label for="test11">none</label>
 
                                     </div>
-                                    <br>
+                                   
                                     @if($AdditionalInformation)
-                                    @foreach($AdditionalInformation as $information)
+                                    @foreach($AdditionalInformation as $key=>$information)
 
                                     @if($information->name != 'Basement' && $information->name != 'Lease Terms Available')
 
-                                    <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
-                                    @foreach($information->children as $cat)
-                                    <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
-                                        <div class="formField form-group">
-                                            <label>
-                                                <input type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
-                                                {{ $cat->name }}
-                                            </label>
-                                        </div>
-                                    </div>
-                                    @endforeach
-                                    @endif
-                                    @endforeach
-                                    @endif
+                                    <div>
+                                        <h4>{{ $information->name }}</h4>
 
+                                        @foreach($information->children as $key=>$cat)
+                                        <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
+                                            <div class="row">
+
+                                                <div class="checkbox">
+                                                    <input class="styled-checkbox" id="styled{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                                    <label for="styled{{$cat->name}}{{$key+1}}">
+                                                        {{ $cat->name }}
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                        @endforeach
+                                        @endif
+                                        @endforeach
+                                        @endif
+                                    </div>
                                 </div>
 
                                 <!--------------------------------->
 
 
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                
+                                    <div class="">
                                         <div class="formField form-group">
                                             <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? </h4>
                                             <input type="text" value="" name="total_rooms" id="total_rooms" class="form-control">
                                         </div>
                                     </div>
-                                </div>
+                                
                                 <!--------------------------------->
 
 
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <div class="">
                                         <div class="formField form-group">
                                             <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? </h4>
                                             <input type="text" id="text-form-input" value="" name="no_of_stories" class="form-control">
@@ -358,8 +371,8 @@
                                 <!--------------------------------->
 
 
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <div class="">
                                         <div class="formField form-group">
                                             <h4>Capacity of Garage (1 Car, 2 Car, etc.)? </h4>
                                             <input type="text" id="capacity_of_garage" value="" name="capacity_of_garage" class="form-control">
@@ -370,10 +383,10 @@
                                 <!--------------------------------->
 
 
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <div class="">
                                         <div class="formField form-group">
-                                            <label>Additional Features : </label>
+                                            <h4>Additional Features : </h4>
                                             <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4"></textarea>
                                         </div>
 
@@ -381,10 +394,10 @@
                                 </div>
                                 <!--------------------------------->
 
-                                <div class="col-lg-12 col-md-12">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                    <div class="">
                                         <div class="formField form-group">
-                                            <label>School District <span style="color: Red;"> * </span> </label>
+                                            <h4>School District <span style="color: Red;"> * </span> </h4>
                                             <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
                                                 <option value="">Select School District</option>
                                                 <option value="LEEDS CITY">LEEDS CITY</option>
@@ -392,9 +405,9 @@
 
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="">
                                         <div class="formField form-group">
-                                            <label>School </label>
+                                            <h4>School </h4>
                                             <div class="multiselect">
                                                 <div class="selectBox">
                                                     <select class="form-control" name="school" data-rule-required="true" id="school" aria-required="true" style="padding:8px">
@@ -415,28 +428,29 @@
                                 <!--------------------------------->
 
 
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <br><label style="padding-left: 15px;"><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.   </label><br><br>
-
-
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="">
+                                   <label style="padding-left: 0px;"><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
+                                    <div class="">
                                         <div class="formField form-group" id="afererror">
                                             <label class="checkbox-inline">
                                                 <input type="checkbox" value="Yes" id="display_phone" name="display_phone">
-                                                Please display the phone number in "My Account" on my listing. </label>
+                                                Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="">
                                         <div class="formField form-group" id="afererroragree">
                                             <label class="checkbox-inline">
                                                 <input type="checkbox" value="Yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
-                                                I agree to the following: (i) I am (or I have authority to act on behalf of) the owner of this home; (ii) I will provide correct information, to the best of my knowledge; (iii) I will not post illegal discriminatory preferences on my listing; and (iv) I will comply with the FreezylistTerms of Use. </label>
+                                                I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
+                                                (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
+                                                (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
+                                                (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12" style="margin:3% 0;">
+                                    <div class="" style="margin:3% 0;">
                                         <div class="formField form-group">
                                             <div class="col-sm-offset-0 col-sm-12">
-                                                <input type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                                                <input class="btn btn-primary" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
                                             </div>
                                         </div>
                                     </div>
@@ -445,6 +459,7 @@
                             <!--------------------------------->
 
                             {{ Form::close() }}
+                        </div>
                         </div><!-- panel body -->
 
                     </div><!-- panel -->

@@ -1,13 +1,106 @@
 body {
     background-color: #fff !important;
 }
+
+.alert-danger {
+    background-color: #fff;
+    border: none;}
+.register-page{ 
+.register-banner {
+    margin-bottom: 40px;
+}
+}
+
+
+
+.checkbox label {
+font-weight: 800 !important;
+    color: #000 !important;
+    font-size: 14px !important;
+            margin-bottom: 10px !important; 
+                margin-right: 5px !important; 
+    }
+.checkbox input[type="checkbox"]{
+    display: none;
+}
 .rent-page{
     .panel {
     border: none !important;
     -webkit-box-shadow:none !important;
     box-shadow: none!important; 
     padding: 0 !important;
+    margin: 0 !important;
 }
+
+.register-page{  
+    
+.register-banner {
+    margin-bottom: 10px !important;
+
+    .panel {
+         margin-bottom: 0;
+         
+        .form-group{
+            h4 {
+                font-size: 18px;
+            }
+
+        }
+    }
+}
+}
+abel {
+    margin-bottom: 10px;
+}
+h6 {
+    font-size: 14px;
+    color: #111;
+}
+.more-button a{
+    background: #000;
+    padding: 6px 20px;
+    color: #fff;
+    display: block;
+    text-align: right;
+    font-size: 12px;
+}
+.more-button {
+    text-align: right;
+}
+.files{
+    opacity:1;
+    position: relative;
+    z-index: 1;
+    
+}
+.files::before {
+    opacity: 1;
+    content: "Browser";
+    display: inline-block;
+    position: absolute;
+    height: auto;
+    left: 0;
+    border-radius: 4px;
+    background-color: #27bbe3;
+    z-index: 11111;
+    color: #fff;
+    padding: 8px 25px;
+    font-size: 14px;
+    font-weight: 800;
+}
+input[type="file"] {
+    width: 52px;
+}
+.choose-button{
+      display: inline-block;
+    width: 100%;
+    float: left;
+    min-height: 40px;
+}
+.files{
+
+}
+
 .m-t{
     margin-top: 10px;
 }
@@ -15,11 +108,12 @@ h4 {
     display: inline-block;
     text-align: left;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 10px;
     font-size: 16px;
     text-transform: uppercase;
     font-weight: 700;
     color: #000;
+    line-height: 24px;
 }
 
 .form-horizontal{ 
@@ -27,5 +121,33 @@ h4 {
     margin-left: 0;
     margin-right: 0;
 }
+}
+}
+
+
+
+
+
+
+
+@media screen and (max-width: 767px) {
+.register-page{ 
+.register-banner {
+    margin-bottom: 20px;
+}
+}
+.panel-body {
+    padding: 15px 0px;
+}
+.col-sm-12 {
+    padding-left: 0  !important;
+    padding-right: 0  !important;
+}
+}
+
+
+@media screen and (max-width:480px) {
+.col-xs-6 {
+    width: 100% ! important;
 }
 }
