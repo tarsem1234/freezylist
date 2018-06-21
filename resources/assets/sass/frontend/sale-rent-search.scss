@@ -54,19 +54,139 @@ body {
       }
    }
 }
- 
+
 .search-property-row { 
-    background-color: #f7f7f6;
+   background-color: #f7f7f6;
    .nested-div {
-      background-color: #fff;
-      .bg-black {
-         background-color: #000;
-         .search-property-text {
-            float: left;
+      padding:0 30px;
+      .bg-white {
+         background-color: #fff !important;
+         margin-top: 49px;
+         .bg-black {
+            background-color: #000;
+            padding:15px 15px;
+            .search-property-text {
+               float: left;
+               h4 {
+                  color:  #ffffff;
+                  font-size: 22px;
+                  font-weight: 600;
+                  line-height: 23px;
+                  text-align: left;
+               }
+            }
+            .btn-list-map-view {
+               float: right;
+               a {
+                  border-radius: 20px;
+                  background-color:  #25bbe2;
+                  color:  #ffffff;
+                  font-size: 12px;
+                  font-weight: 400;
+                  line-height: 10px;
+                  padding: 15px 38px;
+                  cursor: pointer;
+                  text-transform: uppercase;
+               }
+               a:hover {
+                  background-color: #000;
+                  border-color: #25bbe2;
+                  color: #25bbe2;
+               }
+               .btn-Map-view {
+                  margin-left: 15px;
+               }
+            }
          }
-         .btn-list-map-view {
-            float: right;
+         .form-search-property {
+            padding: 55px 0;
+            .nested-div {
+               padding: 0 15px 10px 0;
+               .formItem {
+                  padding-right: 0;
+                  .formField,.form-content {
+                     select,input {
+                        border-radius: 20px;
+                        border: 1px solid #dedede;
+                        box-sizing: border-box;
+                        background-color: rgba(26, 192, 236, 0);
+                        height: 41px;
+                        color: #727276;
+                        font-size: 14px; 
+                        font-weight: 400; 
+                        line-height: 23px;
+                        box-shadow: none;   
+                     }
+
+                  }
+               }
+            }
+            .btn-search {
+               text-align: center;
+               padding-top: 35px;
+               button {
+                  border-radius: 20px;
+                  background-color: #92c800;
+                  padding: 8px 97px;
+                  color: #ffffff;
+                  font-size: 13px;
+                  font-weight: 500;
+                  line-height: 23px;
+                  text-transform: uppercase;
+               }
+               button:hover {
+                  background-color: #fff;
+                  border-color: #92c800;
+                  color: #92c800;
+               }
+            }
          }
       }
+      .btn-clear-less-more-filetrs {
+         float: right;
+         padding-bottom: 49px;
+         padding-top: 10px;
+         a {
+            color:#fff;
+            margin-left: 10px;
+            border-radius: 0;
+            padding: 3.5px 7px;
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 23px;
+         }
+         .btn-clear-filters {
+            background-color: #25bade;
+         }
+         .btn-clear-filters:hover {
+            background-color: transparent;
+            border-color: #25bade;
+            color: #25bade;
+         }
+         .btn-less-filters {
+            background-color: #222222;
+         }
+         .btn-less-filters:hover {
+            background-color: transparent;
+            border-color: #222222;
+            color: #222222;
+         }
+         .btn-more-filters {
+            background-color: #91c815;
+         }
+         .btn-more-filters:hover {
+            background-color: transparent;
+            border-color: #91c815;
+            color: #91c815;
+         }
+      }
+   }
+}
+.images-row {
+   .img-map {
+      padding: 0 0;
+   }
+   .img-house {
+
    }
 }
