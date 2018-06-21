@@ -10,6 +10,15 @@ use Auth;
 class FavoriteController extends Controller
 {
 
+    public function index()
+    {
+        if(Auth::check()){
+            $favorites = Favorite::where('user_id',Auth::id())->with('property','user')->get();
+
+            return view('frontend.favorite.index', compact('favorites'));
+        }
+    }
+
     public function favoriteStore(Request $request)
     {
         if (Auth::check()) {
@@ -17,7 +26,6 @@ class FavoriteController extends Controller
             $favorite              = new Favorite();
             $favorite->user_id     = access()->user()->id;
             $favorite->property_id = $request->property_id;
-            $favorite->type        = $request->property_type;
 
             if ($favorite->save) {
 
@@ -30,6 +38,6 @@ class FavoriteController extends Controller
         }
 
         return response()->json(['success' => FALSE, 'message' => 'Please login'],
-                    500);
+                500);
     }
 }

@@ -154,7 +154,7 @@ class SignerController extends Controller
     {
         if (Auth::check() && $id) {
 
-            $user = User::where('id', $id)->with('profile_image','lerning_points')
+            $user = User::where('id', $id)->with('lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();

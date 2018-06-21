@@ -48,25 +48,25 @@
                             <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">
                                 <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                                 <ul class="dropdown-menu" role="menu">
-                                    <li><a href="#">For sale</a></li>
-                                    <li><a href="#">For rent</a></li>
+                                    <li><a href="{{route('frontend.propertySearch')}}">For sale</a></li>
+                                    <li><a href="{{route('frontend.propertySearch')}}">For rent</a></li>
                                     <li class="last-li"><a href="#">Timeshares/VRBO</a></li>
                                 </ul>
                             </li>
                             <li class="{{ (Request::is('Blog') ? 'active' : '') }}">
-                                <a href="{{ url('') }}">Blog</a>
+                                <a href="{{ route('frontend.blogs') }}">Blog</a>
                             </li>
                             <li class="{{ (Request::is('Forum') ? 'active' : '') }}">
-                                <a href="{{ url('') }}">Forum</a>
+                                <a href="{{ url('/forums') }}">Forum</a>
                             </li>
                             <li class="{{ (Request::is('Contact Us ') ? 'active' : '') }}">
-                                <a href="{{ url('') }}">Contact Us</a>
+                                <a href="{{ route('frontend.contact') }}">Contact Us</a>
                             </li>
                             <li class="dropdown-{{ (Request::is('Network Portal') ? 'active' : '') }}">
                                 <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Network Portal<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                                 <ul class="dropdown-menu" role="menu">
-                                    <li><a href="#">User Network</a></li>
-                                    <li class="last-li"><a href="#">Bussiness Network</a></li>
+                                    <li><a href="{{route('frontend.network.search')}}">User Network</a></li>
+                                    <li class="last-li"><a href="{{route('frontend.network.search')}}">Bussiness Network</a></li>
                                 </ul>
                             </li>
                         </ul>

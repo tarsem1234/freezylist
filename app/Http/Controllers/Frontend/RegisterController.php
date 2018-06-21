@@ -29,11 +29,17 @@ use Hash;
 class RegisterController extends Controller
 {
 
-    /**
-     * @param $lang
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     */
+    public function profile()
+    {
+        if (Auth::check()) {
+            $user = User::where('id', Auth::id())->first();
+
+            return view('frontend.userRegister.profile_view', compact($user));
+        }
+        return redirect()->route('frontend.auth.login')->with('flash_warning',
+                'Please login to view your profile');
+    }
+
     public function userCreate(Request $request)
     {
         $user = false;
@@ -232,7 +238,7 @@ class RegisterController extends Controller
                 $query->whereHas('user_profile')->orWhereHas('business_profile');
             })->with(['user_profile' => function($q) {
                     $q->with('user_interests');
-                }])->with('business_profile')->with('profile_image')->first();
+                }])->with('business_profile')->first();
 
         $state = State::where('id', $user->state_id)->first();
         if ($user->business_profile) {
@@ -335,26 +341,28 @@ class RegisterController extends Controller
     public function profileImage(Request $request)
     {
         if (Auth::check()) {
-
+            $this->validate($request,
+                [
+                'profile_image' => 'required|mimes:jpeg,jpg,png|max:1000',
+            ]);
             if ($request->hasFile('profile_image')) {
 
-                ProfileImage::where('user_id', Auth::id())->forcedelete();
 
                 $imageName = image_store($request->profile_image);
 
-                $profileImage          = new ProfileImage();
-                $profileImage->user_id = Auth::id();
-                $profileImage->image   = $imageName;
-                if ($profileImage->save()) {
+                $Input['image'] = $imageName;
+                if (User::where('id', Auth::id())->update($Input)) {
 
                     return response()->json(['success' => true,
-                            'imageName' => $imageName, 'message' => 'Profile Image saved successfully'],
+                            'imageName' => $imageName, 'message' => 'Profile Image saved successfully.'],
                             200);
                 }
 
-                return response()->json(['success' => false, 'message' => 'Profile Image not saved'],
+                return response()->json(['success' => false, 'message' => 'Profile Image not saved.'],
                         500);
             }
+            return response()->json(['success' => false, 'message' => 'Please enter a valid image.'],
+                    500);
         }
     }
 

@@ -106,7 +106,7 @@ class NetworkController extends Controller
         if (Auth::check()) {
 
             $user = User::where('id', $id)->with('business_profile',
-                        'profile_image', 'lerning_points')
+                        'lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
@@ -223,16 +223,18 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
 
-        $rate = new ProfileRate();
+            $rate = new ProfileRate();
 
-        $rate->from_user_id = Auth::id();
-        $rate->to_user_id = $request->rated_id;
-        $rate->rating = $request->rating;
+            $rate->from_user_id = Auth::id();
+            $rate->to_user_id   = $request->rated_id;
+            $rate->rating       = $request->rating;
 
             if ($rate->save()) {
-                return response(['success'=>true,'messege'=>'Rated successfully.'],200);
+                return response(['success' => true, 'messege' => 'Rated successfully.'],
+                    200);
             }
-            return response(['success'=>false,'messege'=>'Rating failed.'],500);
+            return response(['success' => false, 'messege' => 'Rating failed.'],
+                500);
         }
     }
 }

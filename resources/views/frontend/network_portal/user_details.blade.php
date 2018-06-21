@@ -147,8 +147,8 @@
         </div>
     </div>
     <div class="col-md-4" id="profile-pic-box">
-        @if($user->profile_image)
-        <img src="{{ asset('storage' . '/' . $user->profile_image->image) }}" class="img-responsive" id="propertyimage" alt="Profile image">
+        @if($user->image)
+        <img src="{{ asset('storage' . '/' . $user->image) }}" class="img-responsive" id="propertyimage" alt="Profile image">
         @else
         <img src="http://www.freezylist.com/img/no_image_available.jpg" class="img-responsive" id="propertyimage" alt="Responsive image">
         @endif

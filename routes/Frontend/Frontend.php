@@ -20,14 +20,6 @@ Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
 Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacations-home');
-// Rent Sale search
-Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
-Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
-
-// Vacation search
-Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name('vacaionSearch');
-Route::post('property/vacaion/search/view',
-    'PropertyController@vacaionSearching')->name('vacaionSearching');
 
 // Network Portal
 Route::get('network-search', 'NetworkController@networkSearch')->name('network.search');
@@ -41,6 +33,14 @@ Route::get('about-us', 'AboutUsController@index')->name('aboutUs');
 //Terms
 Route::get('terms', 'TermController@index')->name('terms');
 
+// Rent Sale search
+Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
+Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
+
+// Vacation search
+Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name('vacaionSearch');
+Route::post('property/vacaion/search/view',
+    'PropertyController@vacaionSearching')->name('vacaionSearching');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
@@ -96,8 +96,10 @@ Route::group(['middleware' => 'auth'],
         'LearningCenterController@submitAnswer')->name('submit.answer');
 
     //Favorites
-    Route::get('favorite', 'FavoriteController@favoriteStore')->name('favorite.store');
+    Route::get('favorites', 'FavoriteController@index')->name('favorites');
+    Route::get('favorite/store', 'FavoriteController@favoriteStore')->name('favorite.store');
     //Edit Loggedin Profile
+    Route::get('profile/', 'RegisterController@profile')->name('profile.view');
     Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
     Route::post('user/profile/image', 'RegisterController@profileImage')->name('profile.image');
     Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
