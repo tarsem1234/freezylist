@@ -24,7 +24,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-6">               
                     <div class="blog-box"> 
-                        <a href="#">
+                        <a href="{{ route('frontend.signle.blog') }}">
                             <div class="blog-pic">
                                 <div class="blog-pic-1"><img src="img/frontend/blog-pic-1.png" alt"blog-pic"/></div>
                             </div><!--blog-pic-->

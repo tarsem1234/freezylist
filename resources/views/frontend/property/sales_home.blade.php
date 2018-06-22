@@ -94,10 +94,10 @@
                <img src="../../img/frontend/image1.png" class="img-responsive">
             </div>
             <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
-               <img src="../../img/frontend/image2.png">
+               <img src="../../img/frontend/image2.png" class="img-responsive">
             </div>
             <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
-               <img src="../../img/frontend/image3.png">
+               <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
          </div>
       </div>

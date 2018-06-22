@@ -1,6 +1,6 @@
 body {
    font-family: 'Poppins', sans-serif;
-   background-color: #fff; 
+   background-color: #f7f7f6;
 }
 .rent-listings-bg-img{ 
    background-image: url("/img/frontend/common_banner.jpg");   
@@ -56,7 +56,6 @@ body {
 }
 
 .search-property-row { 
-   background-color: #f7f7f6;
    .nested-div {
       padding:0 30px;
       .bg-white {
@@ -144,7 +143,7 @@ body {
       }
       .btn-clear-less-more-filetrs {
          float: right;
-         padding-bottom: 49px;
+         /*padding-bottom: 49px;*/
          padding-top: 10px;
          a {
             color:#fff;
@@ -183,10 +182,75 @@ body {
    }
 }
 .images-row {
+   padding:65px 0;
    .img-map {
       padding: 0 0;
    }
-   .img-house {
+   .house-images-row {
+      .properties-for-sale-heading {
+         text-align:center;
+         text-transform:uppercase;
+         img {
+            padding-bottom: 5px;
+            margin: 0 auto;
+         }
+         h2 {
+            color:  #222222;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 23px;
+         }
+         h4 {
+            color:  #727272;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 23px;
+         }
 
+      }
+      .nested-divs {
+         padding:0 0;
+         padding-top:25px;
+         .left-img {
+            padding-right: 5px;
+
+         }
+         .right-img {
+            padding-left: 5px;
+         }
+         .img-bottom-div {
+            padding: 0 0;
+            .nested-all-divs {
+               padding: 6px 0px;
+               p {
+                  color: #ffffff;
+                  font-size: 13px;
+                  font-weight: 600;
+                  line-height: 22px;
+                  margin: 0;
+                  i {
+                     /*color: #222222;*/
+                     font-size: 16px;
+                     font-weight: 400;
+                     line-height: 20px;
+                     padding-right: 5px;
+                     padding-left: 7px;
+                  }
+                  .color-black {
+                     color: #222222;
+                  }
+                  .color-green {
+                     color: #91c815;
+                  }
+               }
+            }
+            .bg-green {
+               background-color: #91c815;
+            }
+            .bg-black {
+               background-color:#222222;
+            }
+         }
+      }
    }
 }
