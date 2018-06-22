@@ -22,13 +22,20 @@ body{
         color: #727272;
         font-size: 14px;
         line-height: 32px;
+    }   
+    .featureList, .featureList ul {
+        margin-top: 0;
+        padding-left: 18px;
+        list-style-type: none;
     }
-    li:before{
-        content: “\f00c”;
-        font-family: 'FontAwesome';
-        float: left;
-        margin-left: -1.5em;
-        color: #0074D9;
+    .featureList li:before {
+        position: absolute;
+        margin-left: -1.3em;
+        font-weight: bold;
+    }
+    .featureList li.tick:before {
+        content: "\2713";
+        color: #27bbe3;
     }
     .blog-pic-1{
         img {
@@ -67,6 +74,20 @@ body{
 } 
 
 /*--------------------------Responsive-css--------------------------*/
+
+@media screen and (max-width: 992px){
+    .blog-single-page{
+        .member-button, .click-button {
+            font-size: 22px;
+            padding:20px;
+
+            .text{
+                font-size: 22px;
+            }
+        }
+    } 
+}
+
 @media screen and (max-width: 767px){
     .blog-single-page{
         .contact-banner {
@@ -81,31 +102,22 @@ body{
         .member-button, .click-button {
             margin: 20px auto;
             margin-bottom: 20px auto;
-            font-size: 18px;
+            font-size: 16px;
             padding:10px;
 
             .text{
-                font-size: 18px;
+                font-size: 16px;
             }
         }
         .member-button {
             margin: 20px auto;
         }
+        h4 {
+    font-size: 14px;
+}
     } 
 
 }
-@media screen and (max-width: 992px){
-    .blog-single-page{
-        .member-button, .click-button {
-            font-size: 22px;
-            padding:20px;
 
-            .text{
-                font-size: 22px;
-            }
-        }
-    } 
-
-}
 
 

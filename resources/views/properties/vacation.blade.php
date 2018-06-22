@@ -20,15 +20,13 @@
     </div>
     <div class="container">
         <div class="row">
-
             <div class="col-md-12">
                 <div class="panel panel-default">
                     <div class="panel-body">
                         <div class="panel-heading"></div>
                         {{ Form::open(['route' => 'frontend.vacationStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         {{ Form::hidden('property_type', config('constant.property_type.3')) }}
-                        <div class="row">
-                            <div class="">
+                        <div class="row">                          
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label>Property Name : </label>
@@ -55,11 +53,8 @@
                                         </div>
                                     </div>
                                 </div>
-
-                            </div>
-
-
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                        </div>  
+                            <div class="row">
                                 <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label>Region</label>
@@ -81,7 +76,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 ">
+                            <div class="row">
                                 <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label> USA State : </label>
@@ -106,20 +101,15 @@
                                     </div>
                                 </div>
                             </div>
-
-
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
                                 <div class="col-lg-12 col-md-12">
                                     <div class="form-group sksk akak" style="display:none;">
                                         <label>Address :</label>
                                         <textarea type="text" rows="4" class="form-control" id="address" data-msg-required="Please enter address" data-rule-required="true" name="address" disabled="disabled" aria-required="true"></textarea>
-
                                     </div>
                                 </div>
-
                             </div>
-
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">                                  
+                            <div class="row">                                  
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <h4>For Timeshare Information</h4>
                                     <label>Points Based Vacation Rentals?</label>
@@ -141,7 +131,7 @@
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                                     <h4 style="font-size:16px;">Is this a lock-out unit?</h4>
-                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="">
                                         <div class="formField form-group">
                                             <div id="afererrorlock">
                                                 <input type="radio" value="{{ config('constant.pets_welcome.0') }}" id="test3" name="radio-group" name="pets_welcome">
@@ -166,9 +156,7 @@
                                     </div>
                                 </div>
                             </div>
-
-
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <h4>(Lockout units are two separate condos, which share a common exterior security door)</h4>
                                     <label>Variable Weeks?(Please be as specific as possible with availability.)</label>
@@ -191,7 +179,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label>Available Timeshare Week(s) :  </label>
@@ -223,8 +211,7 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label>Willing to exchange this vacation rentals with other owners:</label>
                                     <div class="formField form-group">
@@ -244,7 +231,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label>If Yes, what locations would you want to go to?  </label>
@@ -252,8 +239,7 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="col-lg-12 col-md-12">
+                            <div class="row">
 
 
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 m-t-md">
@@ -386,7 +372,7 @@
                                             <h4>Available for sale?</h4>
                                             <div class="formField form-group">
 
-                                                <input type="radio" value="{{ config('constant.pets_welcome.0') }}" id="test11" name="radio-group" name="pets_welcome">
+                                                <input type="radio" value="{{ config('constant.is_available_for_sale.1') }}" name="is_available_for_sale" id="test11">
                                                 <label for="test11">yes</label>                                                     
                                                 <input type="radio" value="{{ config('constant.pets_welcome.0') }}" id="test22" name="radio-group" name="pets_welcome">
                                                 <label for="test22">no</label>
@@ -443,7 +429,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12" style="margin:3% 0;">
+                                        <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group">
                                                 <div class="col-sm-offset-0 col-sm-12">
                                                     <input class="btn btn-primary" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
@@ -453,7 +439,7 @@
                                     </div>
                                 </div>
                                 {{ Form::close() }}
-
+                            </div>
                             </div><!-- panel -->
                         </div><!-- panel -->
                     </div><!-- col-md-8 -->
@@ -461,7 +447,6 @@
             </div><!-- container -->
         </div><!-- register-page-->
         @endsection
-
         <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
         @section('after-scripts')
         <script>

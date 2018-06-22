@@ -170,12 +170,10 @@
                         <!--------------------------------->
 
                         <div class="">
-
                             <div class="formField form-group col-lg-12 col-md-12">
                                 <label>Describe your home <span style="color: Red;"> * </span>  </label>
                                 <textarea rows="4" type="text" class="form-control" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true"></textarea>
                             </div>
-
                         </div>
 
                         <!--------------------------------->
@@ -201,9 +199,9 @@
                             </div>
                         </div>
                         <!--------------------------------->
+                        
                         <!-- additional information -->
                         <div class="">
-
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <h4 style="font-size: 18px">Additional Information</h4>
                                 <!--<div class="formField form-group">
@@ -214,7 +212,6 @@
                                 </div>-->
 
                                 <div class="form-group">                       
-
                                     <h4>Basement</h4>                           
                                     <input type="radio" id="test8" name="radio-group">
                                     <label for="test8">FINISHED</label>                                                     
@@ -227,7 +224,7 @@
 
                                 </div>
                             </div>
-                            <br>
+                            
                             @if($AdditionalInformation)
                             @foreach($AdditionalInformation as $information)
 
@@ -257,131 +254,186 @@
                         <!--------------------------------->
 
 
-                                
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? </h4>
-                                            <input type="text" value="" name="total_rooms" id="total_rooms" class="form-control">
-                                        </div>
-                                    </div>
-                                
-                                <!--------------------------------->
+
+                        <div class="col-lg-12">
+                            <div class="formField form-group">
+                                <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? </h4>
+                                <input type="text" value="" name="total_rooms" id="total_rooms" class="form-control">
+                            </div>
+                        </div>
+
+                        <!--------------------------------->
 
 
-                                <div class="">
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? </h4>
-                                            <input type="text" id="text-form-input" value="" name="no_of_stories" class="form-control">
-                                        </div>
-                                    </div>
+                        <div class="">
+                            <div class="col-lg-12">
+                                <div class="formField form-group">
+                                    <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? </h4>
+                                    <input type="text" id="text-form-input" value="" name="no_of_stories" class="form-control">
                                 </div>
-                                <!--------------------------------->
+                            </div>
+                        </div>
+                        <!--------------------------------->
 
 
-                                <div class="">
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>Capacity of Garage (1 Car, 2 Car, etc.)? </h4>
-                                            <input type="text" id="capacity_of_garage" value="" name="capacity_of_garage" class="form-control">
-                                        </div>
-                                    </div>
+                        <div class="">
+                            <div class="col-lg-12">
+                                <div class="formField form-group">
+                                    <h4>Capacity of Garage (1 Car, 2 Car, etc.)? </h4>
+                                    <input type="text" id="capacity_of_garage" value="" name="capacity_of_garage" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--------------------------------->
+
+
+                        <div class="">
+                            <div class="col-lg-12">
+                                <div class="formField form-group">
+                                    <h4>Additional Features : </h4>
+                                    <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4"></textarea>
                                 </div>
 
-                                <!--------------------------------->
+                            </div>
+                        </div>
+                        <!--------------------------------->
 
+                        <div class="">
+                            <div class="col-lg-12">
+                                <div class="formField form-group">
+                                    <h4>School District <span style="color: Red;"> * </span> </h4>
+                                    <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                        <option value="">Select School District</option>
+                                        <option value="LEEDS CITY">LEEDS CITY</option>
+                                    </select>
 
-                                <div class="">
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>Additional Features : </h4>
-                                            <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4"></textarea>
-                                        </div>
-
-                                    </div>
                                 </div>
-                                <!--------------------------------->
-
-                                <div class="">
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>School District <span style="color: Red;"> * </span> </h4>
-                                            <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
-                                                <option value="">Select School District</option>
-                                                <option value="LEEDS CITY">LEEDS CITY</option>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="formField form-group">
+                                    <h4>School </h4>
+                                    <div class="multiselect">
+                                        <div class="selectBox">
+                                            <select class="form-control" name="school" data-rule-required="true" id="school" aria-required="true" style="padding:8px">
+                                                <option>Select School</option>
+                                                <option value="ALA AVENUE MIDDLE SCH">ALA AVENUE MIDDLE SCH</option>
                                             </select>
-
+                                            <div class="overSelect"></div>
                                         </div>
-                                    </div>
-                                    <div class="">
-                                        <div class="formField form-group">
-                                            <h4>School </h4>
-                                            <div class="multiselect">
-                                                <div class="selectBox">
-                                                    <select class="form-control" name="school" data-rule-required="true" id="school" aria-required="true" style="padding:8px">
-                                                        <option>Select School</option>
-                                                        <option value="ALA AVENUE MIDDLE SCH">ALA AVENUE MIDDLE SCH</option>
-                                                    </select>
-                                                    <div class="overSelect"></div>
-                                                </div>
-                                                <div id="checkboxes" style="padding: 8px; display: block;">
-                                                        <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
-                                                        <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
-                                                        <label for="three"><input type="checkbox" id="three" name="service"/> Third checkbox</label>-->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!--------------------------------->
-
-
-                                <div class="">
-                                   <label style="padding-left: 0px;"><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
-                                    <div class="">
-                                        <div class="formField form-group" id="afererror">
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" value="Yes" id="display_phone" name="display_phone">
-                                                Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label>
-                                        </div>
-                                    </div>
-                                    <div class="">
-                                        <div class="formField form-group" id="afererroragree">
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" value="Yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
-                                                I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
-                                                (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
-                                                (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
-                                                (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
-                                        </div>
-                                    </div>
-                                    <div class="" style="margin:3% 0;">
-                                        <div class="formField form-group">
-                                            <div class="col-sm-offset-0 col-sm-12">
-                                                <input class="btn btn-primary" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
-                                            </div>
+                                        <div id="checkboxes" style="padding: 8px; display: block;">
+                                                <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
+                                                <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
+                                                <label for="three"><input type="checkbox" id="three" name="service"/> Third checkbox</label>-->
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <!--------------------------------->
+                        </div>
+                        <!--------------------------------->
 
-                            {{ Form::close() }}
-                        
-                        </div><!-- panel body -->
 
-                    </div><!-- panel -->
-                
-            </div><!-- row -->
-        </div>
-    </div><!-- register-page-->
+                        <div  class="col-lg-12 info-box-rent form-group">
+                            <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
+                            <!--<div class="">
+                                <div class="formField form-group" id="afererror">
+                                    <label class="checkbox-inline">
+                                        <input type="checkbox" value="Yes" id="display_phone" name="display_phone">
+                                        Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label>
+                                </div>
+                            </div>
+                            <div class="">
+                                <div class="formField form-group" id="afererroragree">
+                                    <label class="checkbox-inline">
+                                        <input type="checkbox" value="Yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
+                                        I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
+                                        (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
+                                        (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
+                                        (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
+                                </div>
+                            </div>-->
 
+                            <div class="checkbox">
+                                <input class="styled-checkbox" id="styled-checkbox-1" type="checkbox" value="value4">
+                                <label for="styled-checkbox-1">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
+                                <input class="styled-checkbox" id="styled-checkbox-2" type="checkbox" value="value4">
+                                <label for="styled-checkbox-2">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
+                                    (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
+                                    (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
+                                    (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
+                            </div> 
+
+                            <div>
+                                <div class="formField form-group">
+                                    <div class="col-sm-offset-0 col-sm-12">
+                                        <input class="btn btn-primary" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    <!--------------------------------->
+
+                    {{ Form::close() }}
+            </div><!-- panel body -->
+        </div><!-- panel -->
+    </div><!-- col-md-12 -->
+</div><!-- row -->
+</div><!-- container-->
+</div><!-- register-page-->
+@endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
 <script>
-                        //var getIndustryService = "{{ route('frontend.businessCreate') }}";
-                        $(document).ready(function () {}
+                                    //var getIndustryService = "{{ route('frontend.businessCreate') }}";
+                                    $(document).ready(function () {
+
+
+                                    });
 </script>
+<!--<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+<script>
+$(document).on("change", "#fname, #mname, #lname", function () {
+var fname = $("#fname").val();
+var mname = $("#mname").val();
+var lname = $("#lname").val();
+$('#signature').val(fname + ' ' + mname + ' ' + lname);
+});
+
+google.maps.event.addDomListener(window, 'load', function () {
+var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+google.maps.event.addListener(places, 'place_changed', function () {
+    $('#county').val('');
+    $('#postal_code').val('');
+    $('#state').val('');
+    $('#city').val('');
+    var place = places.getPlace();
+    var address = place.formatted_address;
+    var mesg = "Address: " + address;
+    $('#formatted_address').val(address);
+    var address_components = place.address_components;
+//        console.log(address_components);
+    $.each(address_components, function (index, component, e) {
+        var types = component.types;
+        $.each(types, function (index, type) {
+
+            if (type == 'locality' || type == 'sublocality_level_1') {
+                $('#city').val(component.long_name);
+            }
+            if (type == 'administrative_area_level_1') {
+                $('#state').val(component.long_name);
+            }
+            if (type == 'postal_code') {
+                $('#postal_code').val(component.long_name);
+            }
+            if (type == 'administrative_area_level_2') {
+                $('#county').val(component.long_name);
+            }
+        });
+    });
+});
+});
+</script>-->
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif

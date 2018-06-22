@@ -178,15 +178,27 @@ body {
 
 @media screen and (min-device-width: 767px) and (max-device-width: 992px) { 
     .login-page{ 
-
         .panel {
             padding: 10px;
+            margin-bottom: 20px;
         }
     }
 }
 
 @media screen and (max-width: 480px) {
-    .login-page{        
+    .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .col-lg-12 {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .login-page{  
+        .form-control {
+            padding-left: 15px !important;
+
+        }
         .login-banner{
             .text {
                 font-size: 32px;
@@ -194,10 +206,14 @@ body {
         }
         .panel-heading {
             font-size: 24px;
+            margin-top: 10px;
         }
         .panel {
-            padding: 10px;
-            margin-bottom: 40px;
+            padding: 10px 0px;
+            margin-bottom: 20px !important;
+            .input-icon {
+                display: none;
+            }
         }
     }
 }

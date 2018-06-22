@@ -29,7 +29,17 @@ body {
     
   /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px){  
+    .form-control {
+    padding-left: 15px !important;
+
+}
     .password {
-    padding-top: 35px;
+    padding-top: 20px;
+}
+.panel-heading {
+    margin-top: 0 !important;
+}
+.panel-body {
+    padding: 0 !important;
 }
 }

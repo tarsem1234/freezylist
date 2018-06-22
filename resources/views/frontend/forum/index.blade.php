@@ -66,16 +66,15 @@
         </div><!-- row -->
     </div><!--content-wrapper-->
     <div class="content-wrapper">
-        <div id="form_text_main" class="table-responsive">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-
-                        <div class="row">
-                            <div class="head-img">
-                            </div>
+        <div class="container">
+            <div id="form_text_main"  class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="head-img">
                         </div>
-                        <h2>Forum List</h2>
+                    </div>
+                    <h2>Forum List</h2>
+                    <div class="table-responsive">
                         <table class="table table-striped ">
                             <thead>
                                 <tr>

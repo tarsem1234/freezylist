@@ -60,7 +60,6 @@ body {
         padding: 25px;
         .form-group {
             margin-bottom: 0;
-
             label {
                 font-size: 13px;
                 text-transform: uppercase;
@@ -82,7 +81,6 @@ body {
                 font-weight: 700;
                 color: #000;
             }
-
             .checkbox label {
                 font-size: 13px;
                 text-transform: uppercase;
@@ -93,7 +91,6 @@ body {
             }
 
         }
-
         .text-bottom{
             font-weight: 700;
             margin: 10px 20px 20px 20px;
@@ -101,8 +98,6 @@ body {
         .blue-text{
             color: #25bbe2; 
         }
-
-
         .form-control {
             border: 1px solid #f0f0f0;
             border-radius: 30px;
@@ -173,16 +168,14 @@ body {
         margin-top: 50px;
     }
     .styled-checkbox {
-        position: absolute; // take it out of document flow
-        opacity: 0; // hide it
+        position: absolute;
+        opacity: 0;
 
         & + label {
             position: relative;
             cursor: pointer;
             padding: 0;
         }
-
-        // Box.
         & + label:before {
             content: '';
             margin-right: 5px;
@@ -193,35 +186,23 @@ body {
             background: white;
             border:1px solid #ddd;
         }
-
-        // Box hover
         &:hover + label:before {
             background: #276993;
         }
-
-        // Box focus
         &:focus + label:before {
             box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
         }
-
-        // Box checked
         &:checked + label:before {
             background: #276993;
         }
-
-        // Disabled state label.
         &:disabled + label {
             color: #b8b8b8;
             cursor: auto;
         }
-
-        // Disabled box.
         &:disabled + label:before {
             box-shadow: none;
             background: #ddd;
         }
-
-        // Checkmark. Could be replaced with an image
         &:checked + label:after {
             content: '';
             position: absolute;
@@ -309,36 +290,50 @@ body {
 
         .register-banner{
             .text {
-                font-size: 38px;
+                font-size: 26px !important;
+                padding: 50px 20px !important;
             }
         }
-        
+
     }
 }
 
-    @media screen and (max-width: 480px) {
-
-        .register-page{
-
-            .register-banner{
-                .text {
-                    font-size: 32px;
-                }
+@media screen and (max-width: 480px) {
+    .register-page
+    label {
+        float: none;
+        width: 100%;
+    }
+    .register-banner{
+        .text {
+            font-size: 25px;
+        }
+    }
+    .panel-heading {
+        font-size: 22px;
+    }
+    .panel {
+        padding:10px;
+        margin-bottom: 20px;
+        .form-group 
+        .checkbox{
+            label{
+                width: 100%;
+                margin-bottom: 15px;
             }
-
-            .panel-heading {
-                font-size: 22px;
-            }
-
-            .panel {
-                padding:10px;
-                margin-bottom: 20px;
-            }
-            .panel-default > .panel-heading {
-                font-size: 25px;
-            }
+        }
+        [type="radio"] + label {
+            width: 100% !important;
+            margin-bottom: 15px;
         }
     }
 
-
+    .panel-default > .panel-heading {
+        font-size: 22px;
+    }
+    [type="radio"] + label {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
 

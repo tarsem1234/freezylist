@@ -135,18 +135,6 @@
                         </div>
                     </div>
                     @endif
-                    <!--                <div class="col-lg-12 col-md-12">
-                                        <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                            <div class="formField form-group">
-                                                <input type="hidden" class="form-control" id="latitude" name="latitude" value="">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
-                                            <div class="formField form-group">
-                                                <input type="hidden" class="form-control" id="longitude" name="longitude" value="">
-                                            </div>
-                                        </div>
-                                    </div>-->
                     <div class="form-group">
                         <label for="inputEmail3" class=" control-label">Phone</label>
                         <div class="">
@@ -201,7 +189,7 @@
 
                     @if(isset($user->user_profile))
                     <div class="form-group">
-                        <div class="col-md-12">
+                        <div class="">
                             <div class="checkbox">
                                 <h4>Interests</h4>
                                 @foreach(config('constant.interests') as $key=>$interest)
@@ -221,7 +209,7 @@
 
 
                     <div class="form-group">
-                        <div class="col-md-12">
+                        <div class="">
                             <h4>Share Profile </h4>
                             @foreach(config('constant.share_profile') as $key=>$share)
                             <input type="radio" id="share{{$key+1}}" name="share_profile" <?php
@@ -233,7 +221,7 @@
                     </div>
 
                     <div class="form-group">
-                        <div class="col-md-12">
+                        <div class="">
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
                             <input type="radio" id="status{{$key+1}}" name="loan_status" <?php
@@ -245,32 +233,38 @@
                     </div>
 
                     <div class="form-group">
-                        <div class="col-sm-offset-0 col-sm-12">
+                        <div class="">
                             <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="inputEmail3" class="col-sm-12 col-xs-12 control-label"><span class="left-text">Full (Legal) Name:</span></label>
-                        <div class="col-sm-4 col-xs-4">
+                        <div class="col-sm-12 col-xs-12">  
+                            <div class="row"> 
+                        <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
+                            </div>
+                        </div>
+                         <div class="row"> 
+                        <div class="col-sm-4 col-xs-12">
                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}"  aria-required="true">
                         </div>
-                        <div class="col-sm-4 col-xs-4">
+                        <div class="col-sm-4 col-xs-12">
                             <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" aria-required="true">
                         </div>
-                        <div class="col-sm-4 col-xs-4">
+                        <div class="col-sm-4 col-xs-12">
                             <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" aria-required="true">
                         </div>
+                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="inputEmail3" class="col-sm-3 col-xs-12 control-label">Signature:</label>
-                        <div class="col-sm-12 col-xs-12">
+                        <label for="inputEmail3" class="control-label">Signature:</label>
+                        <div class="">
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
                         </div>
                     </div>
                     @endif
 
                     <div class="form-group">
-                        <div class="col-sm-12">
+                        <div class="">
                             <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
                             <a href="myprofile.php" class="buttonfie">Cancel</a>
                         </div>

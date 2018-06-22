@@ -24,7 +24,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('frontend.profile.ed                    it',$user->id) }}">
+                                    <a href="{{ route('frontend.profile.edit',$user->id) }}">
                                         <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                                     </a>
                                 </li>
