@@ -23,6 +23,7 @@ use App\Models\Access\User\User;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\TestUserRequest;
 use Illuminate\Support\Facades\Redirect;
+use Auth;
 
 /**
  * Class LanguageController.
@@ -109,6 +110,7 @@ class PropertyController extends Controller
 
             $property->property_name    = $data['property_id'];
             $property->state_id         = $isState->id;
+            $property->user_id          = Auth::id();
             $property->property_type    = config('constant.inverse_property_type.'.$data['property_type']);
             $property->city_id          = $isCity->id;
             $property->county_id        = $isCounty->id;
@@ -380,8 +382,7 @@ class PropertyController extends Controller
                 '%'.$request->region.'%');
         }
         if ($request->beds) {
-            $search = $search->where('bedrooms', 'LIKE',
-                '%'.$request->beds.'%');
+            $search = $search->where('bedrooms', 'LIKE', '%'.$request->beds.'%');
         }
         if ($request->baths) {
             $search = $search->where('bathrooms', 'LIKE',

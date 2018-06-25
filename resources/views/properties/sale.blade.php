@@ -44,7 +44,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Zip Code <span style="color: Red;"> * </span></label>
-                                    <input type="text" class="form-control" title="country code" name="zip" id="zip" onchange="initMap()" aria-required="true">
+                                    <input type="text" class="form-control" title="country code" name="zip" id="postal_code" aria-required="true">
                                 </div>                  
                             </div>
 
@@ -71,14 +71,46 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Townhouse/Apt #  </label>
-                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="" onkeyup="initMap()">
+                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Street Address <span style="color:red"> * (without city/state/zip)</span> :  </label>
-                                    <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" value="" onkeyup="initMap()" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" value="" aria-required="true">
 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <h4>Price</h4>
+                            <div class="">
+                                <div class="formField form-group">
+                                    <label>Rent Price $/Month <span style="color: Red;"> * </span> </label>
+                                    <input type="text" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="">
+
+                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <h4>Photos &amp; Media :</h4>
+                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+
+                                    <div class="choose-button">
+                                        <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                    </div>
+
+                                    <!--<div class="choose-button">
+                                    <label><span                style="color: Red;"></span></label>
+                                    <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" ari                a-required="true">
+                                     </div>-->
+
+                                    <div class="more-button"><label><a href="javascript:void(0);" class="add">Add More</a></label></div>
+                                    <div            class="contents"></div>
+                                    <div class="height10"></div>
                                 </div>
                             </div>
                         </div>
@@ -199,32 +231,20 @@
                             </div>
                         </div>
                         <!--------------------------------->
-                        
+
                         <!-- additional information -->
                         <div class="">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <h4 style="font-size: 18px">Additional Information</h4>
-                                <!--<div class="formField form-group">
-                                    @foreach(config('constant.basement') as $base)
-                                    <label>{{ $base }}</label>
-                                    <input type="radio" name="basement" value="{{ $base }}">
-                                    @endforeach
-                                </div>-->
-
                                 <div class="form-group">                       
-                                    <h4>Basement</h4>                           
-                                    <input type="radio" id="test8" name="radio-group">
-                                    <label for="test8">FINISHED</label>                                                     
-                                    <input type="radio" id="test9" name="radio-group">
-                                    <label for="test9">PARTIALLY FINISHED</label>
-                                    <input type="radio" id="test10" name="radio-group">
-                                    <label for="test10">UNFINISHED</label>
-                                    <input type="radio" id="test11" name="radio-group">
-                                    <label for="test11">none</label>
-
+                                    <h4>Basement</h4>
+                                    @foreach(config('constant.basement') as $base)
+                                    <input type="radio" id="basement-{{$base}}" name="basement">
+                                    <label for="basement-{{$base}}">{{$base}}</label>
+                                    @endforeach
                                 </div>
                             </div>
-                            
+
                             @if($AdditionalInformation)
                             @foreach($AdditionalInformation as $information)
 
@@ -236,8 +256,8 @@
                                 <div class="">
 
                                     <div class="checkbox">
-                                        <input class="styled-checkbox" id="styled{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
-                                        <label for="styled{{$cat->name}}{{$key+1}}">
+                                        <input class="styled-checkbox" id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                        <label for="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}">
                                             {{ $cat->name }}
                                         </label>
                                     </div>
@@ -335,33 +355,16 @@
 
                         <div  class="col-lg-12 info-box-rent form-group">
                             <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
-                            <!--<div class="">
-                                <div class="formField form-group" id="afererror">
-                                    <label class="checkbox-inline">
-                                        <input type="checkbox" value="Yes" id="display_phone" name="display_phone">
-                                        Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label>
-                                </div>
-                            </div>
-                            <div class="">
-                                <div class="formField form-group" id="afererroragree">
-                                    <label class="checkbox-inline">
-                                        <input type="checkbox" value="Yes" id="agree" data-rule-required="true" data-msg-required="You must select option" name="agree" aria-required="true">
-                                        I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
-                                        (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
-                                        (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
-                                        (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
-                                </div>
-                            </div>-->
 
                             <div class="checkbox">
-                                <input class="styled-checkbox" id="styled-checkbox-1" type="checkbox" value="value4">
-                                <label for="styled-checkbox-1">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
-                                <input class="styled-checkbox" id="styled-checkbox-2" type="checkbox" value="value4">
-                                <label for="styled-checkbox-2">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span> 
-                                    (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span> 
-                                    (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span> 
+                                <input class="styled-checkbox" name="display_phone" id="display_phone" type="checkbox" value="Yes">
+                                <label for="display_phone">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
+                                <input class="styled-checkbox" id="agree" type="checkbox" value="Yes" name="agree">
+                                <label for="agree">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
+                                    (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span>
+                                    (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span>
                                     (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
-                            </div> 
+                            </div>
 
                             <div>
                                 <div class="formField form-group">
@@ -372,69 +375,56 @@
                             </div>
                         </div>
 
-                    <!--------------------------------->
+                        <!--------------------------------->
 
-                    {{ Form::close() }}
-            </div><!-- panel body -->
-        </div><!-- panel -->
-    </div><!-- col-md-12 -->
-</div><!-- row -->
-</div><!-- container-->
+                        {{ Form::close() }}
+                    </div><!-- panel body -->
+                </div><!-- panel -->
+            </div><!-- col-md-12 -->
+        </div><!-- row -->
+    </div><!-- container-->
 </div><!-- register-page-->
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
+<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 <script>
-                                    //var getIndustryService = "{{ route('frontend.businessCreate') }}";
-                                    $(document).ready(function () {
-
-
-                                    });
-</script>
-<!--<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
-<script>
-$(document).on("change", "#fname, #mname, #lname", function () {
-var fname = $("#fname").val();
-var mname = $("#mname").val();
-var lname = $("#lname").val();
-$('#signature').val(fname + ' ' + mname + ' ' + lname);
-});
-
 google.maps.event.addDomListener(window, 'load', function () {
-var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-google.maps.event.addListener(places, 'place_changed', function () {
-    $('#county').val('');
-    $('#postal_code').val('');
-    $('#state').val('');
-    $('#city').val('');
-    var place = places.getPlace();
-    var address = place.formatted_address;
-    var mesg = "Address: " + address;
-    $('#formatted_address').val(address);
-    var address_components = place.address_components;
+    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+    google.maps.event.addListener(places, 'place_changed', function () {
+        $('#county').val('');
+        $('#postal_code').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var mesg = "Address: " + address;
+        $('#formatted_address').val(address);
+        var address_components = place.address_components;
 //        console.log(address_components);
-    $.each(address_components, function (index, component, e) {
-        var types = component.types;
-        $.each(types, function (index, type) {
+        console.log(place);
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
 
-            if (type == 'locality' || type == 'sublocality_level_1') {
-                $('#city').val(component.long_name);
-            }
-            if (type == 'administrative_area_level_1') {
-                $('#state').val(component.long_name);
-            }
-            if (type == 'postal_code') {
-                $('#postal_code').val(component.long_name);
-            }
-            if (type == 'administrative_area_level_2') {
-                $('#county').val(component.long_name);
-            }
+                if (type == 'locality' || type == 'sublocality_level_1') {
+                    $('#city').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_1') {
+                    $('#state').val(component.long_name);
+                }
+                if (type == 'postal_code') {
+                    $('#postal_code').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                    $('#county').val(component.long_name);
+                }
+                if (type == "street_number") {
+                    $('#street_address').val(component.long_name);
+                }
+            });
         });
     });
 });
-});
-</script>-->
-@if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
-@endif
+</script>
 @endsection

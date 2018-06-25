@@ -35,7 +35,7 @@ class RegisterController extends Controller
             $user = User::where('id', Auth::id())->with('user_profile','business_profile')->first();
 //            dump($user->toArray());
 
-            return view('frontend.userRegister.profile_view', compact($user));
+            return view('frontend.userRegister.profile_view', compact('user'));
         }
         return redirect()->route('frontend.auth.login')->with('flash_warning',
                 'Please login to view your profile');
