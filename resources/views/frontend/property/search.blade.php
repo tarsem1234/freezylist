@@ -243,37 +243,37 @@
          <h2>Properties For sale</h2>
          <h4>Search your House</h4>
       </div>
-      <div class="col-sm-12 nested-divs">
+      <div class="col-sm-12 nested-divs first-img-row">
          <div class="col-sm-6 left-img">
             <img src="../../img/frontend/house-1.jpg" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
-               </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               </div> 
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>
          </div>
          <div class="col-sm-6 right-img">
             <img src="../../img/frontend/house-2.jpg" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>
@@ -282,34 +282,34 @@
       <div class="col-sm-12 nested-divs">
          <div class="col-sm-6 left-img">
             <img src="../../img/frontend/home.png" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>
          </div>
          <div class="col-sm-6 right-img">
             <img src="../../img/frontend/house-4.jpg" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>
@@ -318,34 +318,34 @@
       <div class="col-sm-12 nested-divs">
          <div class="col-sm-6 left-img">
             <img src="../../img/frontend/house-5.jpg" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>
          </div>
          <div class="col-sm-6 right-img">
             <img src="../../img/frontend/house-6.jpg" class="img-responsive">
-            <div class="col-sm-12 img-bottom-div">
-               <div class="col-sm-3 nested-all-divs bg-green">
+            <div class="img-bottom-div">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-square color-black" aria-hidden="true"></i>500 sqft</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs bg-black p-left">
                   <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2 Bed</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-green">
+               <div class="nested-all-divs bg-green p-left">
                   <p><i class="fa fa-bath color-black" aria-hidden="true"></i>2 Bath</p>
                </div>
-               <div class="col-sm-3 nested-all-divs bg-black">
+               <div class="nested-all-divs price-div p-left">
                   <p><i class="fa fa-usd color-green" aria-hidden="true"></i>1,000,000</p>
                </div>
             </div>

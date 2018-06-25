@@ -97,7 +97,7 @@ header {
                   padding-left:35px;
                   text-transform: uppercase;
                   a {
-                     color: #222222 !important;
+                     color: #222222;
                      font-size: 13px;
                      font-weight: 400;
                      padding: 0px 0;
@@ -229,25 +229,7 @@ header {
 
    }
 }
-/*@media screen and (max-width: 581px) {
-   header { 
-      .top-of-nav{
-         .left-side {
-            padding-right: 0;
-            ul {
-               padding-right: 0;
-            }
-         }
-         .right-side {
-            padding-left: 0;
-            a {
-               margin-left: 12px;
-            }
-         }
-      }
 
-   }
-}*/
 @media screen and (max-width: 582px) {
    header { 
       .top-of-nav{
