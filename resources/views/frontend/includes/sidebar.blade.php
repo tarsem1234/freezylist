@@ -23,7 +23,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.profile.edit',$user->id) }}">
+                                <a href="{{ route('frontend.profile.edit',Auth::id()) }}">
                                     <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                                 </a>
                             </li>
@@ -134,7 +134,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('frontend.profile.edit',$user->id) }}">
+                            <a href="{{ route('frontend.profile.edit',Auth::id()) }}">
                                 <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                             </a>
                         </li>
@@ -215,7 +215,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('frontend.auth.logout') }}">
+                            <a href="{{ route('frontend.auth.logout') }}" >
                                 <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout
                             </a>
                         </li>
