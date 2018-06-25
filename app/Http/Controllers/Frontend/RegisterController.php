@@ -32,7 +32,8 @@ class RegisterController extends Controller
     public function profile()
     {
         if (Auth::check()) {
-            $user = User::where('id', Auth::id())->first();
+            $user = User::where('id', Auth::id())->with('user_profile','business_profile')->first();
+//            dump($user->toArray());
 
             return view('frontend.userRegister.profile_view', compact($user));
         }

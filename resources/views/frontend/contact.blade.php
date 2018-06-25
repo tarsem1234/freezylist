@@ -71,12 +71,12 @@
                         </div><!--form-group-->
                         <div class="form-group address">               
                             <div class="col-md-12">
-                                {{ Form::text('phone', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.address')]) }}
+                                {{ Form::text('address', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.address')]) }}
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         <div class="form-group">               
                             <div class="col-md-12">
-                                {{ Form::textarea('message', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.comment')]) }}
+                                {{ Form::textarea('comment', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.comment')]) }}
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         @if (config('access.captcha.registration'))

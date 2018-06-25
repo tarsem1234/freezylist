@@ -18,6 +18,7 @@
                 </div>
                 <div class="right-side">
                     <?php if (Auth::check()) { ?>
+                        <a href="{{ route('frontend.user.dashboard') }}" class="btn btn-login">Dashboard</a>
                         <a href="{{ route('frontend.auth.logout') }}" class="btn btn-login">Logout</a>
                     <?php } else { ?>
                         <a href="#" class="btn btn-sign-up">Sign up</a>

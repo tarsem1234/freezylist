@@ -34,22 +34,17 @@
                             </li>
 
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#network">
+                                <a data-toggle="collapse" data-target="#network">
                                     <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-network">7</span>
                                 </a>
                                 <ul id="network" class="collapse">
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
+                                    <li><a href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
+                                    <li><a href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
+                                    <li><a href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                                 </ul>
                             </li>
-
-
-
-
-
 
                             <li class="dropdown">
                                 <a href="javascript:void(0);" data-toggle="collapse" data-target="#Listing">
@@ -58,9 +53,9 @@
                                     <span class="div-listing">4</span>
                                 </a>
                                 <ul id="Listing" class="collapse">
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i> Rent</a></li>
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i> Sale</a></li>
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
+                                    <li><a href="{{route('frontend.rents-home')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
+                                    <li><a href="{{route('frontend.sales-home')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
+                                    <li><a href="{{route('frontend.vacations-home')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
                                 </ul>
                             </li>
 
@@ -156,9 +151,9 @@
                                 <span class="div-network">7</span>
                             </a>
                             <ul id="submenu-network" class="collapse">
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
+                                <li><a href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
+                                <li><a href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
+                                <li><a href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                             </ul>
                         </li>
 
@@ -169,9 +164,9 @@
                                 <span class="div-listing">4</span>
                             </a>
                             <ul id="submenu-Listing" class="collapse">
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Rent</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Sale</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
+                                <li><a href="{{route('frontend.rents-home')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
+                                <li><a href="{{route('frontend.sales-home')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
+                                <li><a href="{{route('frontend.vacations-home')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
                             </ul>
                         </li>
 
@@ -210,8 +205,8 @@
                                 <span class="div-offer">4</span>
                             </a>
                             <ul id="submenu-Offer" class="collapse">
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Received</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Send</a></li>
+                                <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
+                                <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
                             </ul>
                         </li>
                         <li>

@@ -1,0 +1,33 @@
+@extends ('frontend.layouts.app')
+
+@section ('title', ('Help'))
+
+@section('after-styles')
+{{ Html::style(mix('css/terms-conditions.css')) }}
+@endsection
+
+@section('content')
+<div class="row">
+   <div class="terms-conditions-bg-img">
+      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
+      <div class="terms-conditions-text">
+         <a>
+            <h1>Help</h1>
+         </a>
+      </div>
+   </div>
+</div>
+@include('frontend.common-home-icon.common_home_icon')
+
+@endsection
+
+@section('after-scripts')
+
+<script>
+    $(function () {
+
+    });
+
+
+</script>
+@endsection

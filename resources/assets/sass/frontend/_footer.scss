@@ -2,6 +2,10 @@ footer {
    .bg-info {
       padding: 48px 0px;
       background-color: #27bbe3;
+      .contact_information li{
+          color: #fff !important;
+          cursor: text !important;
+      }
       ul {
          list-style: none;
          padding-left: 0; 

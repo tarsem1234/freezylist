@@ -33,6 +33,12 @@ Route::get('about-us', 'AboutUsController@index')->name('aboutUs');
 //Terms
 Route::get('terms', 'TermController@index')->name('terms');
 
+Route::get('corporate', 'CorporateController@index')->name('corporate');
+Route::get('privacy-policy', 'PrivacyPolicyController@index')->name('privacyPolicy');
+Route::get('E-sign-act-disclosure', 'ESignActDisclosureController@index')->name('ESignActDisclosure');
+Route::get('help', 'HelpController@index')->name('help');
+Route::get('document-portal', 'DocumentPortalController@index')->name('documentPortal');
+
 // Rent Sale search
 Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
 Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
