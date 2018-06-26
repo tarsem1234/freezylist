@@ -252,11 +252,11 @@
                                         <div class="modal fade" id="myModal" role="dialog">
                                             <div class="modal-dialog">
                                                 <!-- Modal content-->
-                                                <div class="modal-content">
+                                                <div class="modal-content text-center">
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to re-send the activation email to signer?</p>
                                                     </div>
-                                                    <div class="modal-footer">
+                                                    <div class="modal-footer text-center">
                                                         <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
                                                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                                                     </div>

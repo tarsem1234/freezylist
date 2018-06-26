@@ -34,7 +34,7 @@
                                 <a class="member-button">Member Comments</a>
                                 <?php if($blog->comments->count()){ ?>
                                 @foreach($blog->comments as $comment)
-                                <div>
+                                <div class="comment-box">
                                     @if($comment->user->user_profile)
                                     <h4>{{$comment->user->user_profile->full_name}}</h4>
                                     @endif
@@ -52,7 +52,7 @@
                             @if(Auth::check())
                             <div id="form_text_main">                   
                                 <div class="form-group">                                         
-                                    <h5 class="chat-text">What's on your mind?</h5>
+                                    <h4 class="chat-text">What's on your mind?</h4>
                                     {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                                     <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10"></textarea>
                                     <input type="hidden"name="blog_id" value="{{$blog->id}}">

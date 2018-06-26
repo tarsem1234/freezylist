@@ -7,6 +7,9 @@ a:hover, a:focus, a:active{
     cursor: pointer !important;
 }
 .dashboard-page{
+    .mar-top {
+    margin-top: 30px;
+}
     .dropdown{
         li{
             margin-top: 10px;
@@ -345,7 +348,11 @@ a:hover, a:focus, a:active{
 
 
 /***************************     profile-view    ****************************/
-
+.btn-default {
+    color: #fff;
+    background-color: #25bbe2;
+    border-color: #25bbe2;
+}
 
 .profile-userpic {
     width: 150px;
@@ -437,7 +444,15 @@ a:hover, a:focus, a:active{
     background: #fff;
     min-height: 460px;
 }
-
+.modal-body {
+    padding: 25px 0px 0px;
+}
+.modal-footer {
+        padding-top: 0px;
+    padding-bottom: 25px;
+    text-align: center;
+    border-top: 0px solid #e5e5e5;
+}
 
 /***************************     signer-page    ****************************/
 
@@ -482,7 +497,7 @@ a:hover, a:focus, a:active{
         float: right;
     }
     .icon-btn{
-        padding: 6px 9px  !important;
+        padding: 6px 6px  !important;
         font-size: 15px  !important;
         line-height: 1.3333333  !important;
         border-radius: 6px  !important;
@@ -514,15 +529,24 @@ a:hover, a:focus, a:active{
     .profile-sidebar {
         background: #fbfbfb !important;
         padding: 20px !important;
+            margin-bottom: 20px;
     }
     .right-dashboard-div {
         width: 100%;
         margin: 40px 0px;
     }
     .profile-userpic {
-    margin-top: 10px;
+    margin-top: 30px;
         width: 110px;
     height: 110px;
+}
+.cross-div{
+    float: right;
+}
+.cross{
+    font-size: 38px;
+    color:#fb9678;
+    line-height: 38px;
 }
 .profile-userbuttons .btn {
     margin: 10px auto;

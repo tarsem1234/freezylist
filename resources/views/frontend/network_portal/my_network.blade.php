@@ -9,17 +9,34 @@
 <div class="dashboard-page associates">    
     <div class="container">
         <div class="row content">
-            <div class="col-md-3 col-sm-4 sidenav hidden-xs">
+            <div class="col-lg-3 col-md-4 col-sm-12 sidenav hidden-xs">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-md-9 col-sm-8">
+            <div class="col-lg-9 col-md-8 col-sm-12">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
+                        <div class="row">
                         <div class="col-md-6 col-sm-6">
-                        <div class="profile-sidebar">
+                        <div class="profile-sidebar">                           
+                            <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal"><i class="fa fa-times-circle"></i></span></div>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                             <!-- SIDEBAR USERPIC -->
                             <div class="profile-userpic">
-
+                                <img src="http://freezylist.lusites.xyz/storage/2018-06-22-09-41-05/gGEiTLSm4klNgzyTxKqf3tfU5WxcepjBsd1eGgix.jpeg" class="img-responsive" alt="profile photo">
                             </div>
 
                             <div class="profile-usermenu">
@@ -68,7 +85,78 @@
                             </div>
                         </div><!--profile-sidebar--> 
                         </div>
+                     <div class="col-md-6 col-sm-6 ">
+                        <div class="profile-sidebar">                           
+                            <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal"><i class="fa fa-times-circle"></i></span></div>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                            <!-- SIDEBAR USERPIC -->
+                            <div class="profile-userpic">
+                                <img src="http://freezylist.lusites.xyz/storage/2018-06-22-09-41-05/gGEiTLSm4klNgzyTxKqf3tfU5WxcepjBsd1eGgix.jpeg" class="img-responsive" alt="profile photo">
+                            </div>
+
+                            <div class="profile-usermenu">
+                                <ul class="nav">
+                                    <li>
+                                        <p>
+                                            <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                            test111@yopmail.com </p>
+                                    </li>
+
+                                    <li>
+                                        <p>
+                                            <i class="fa fa-phone" aria-hidden="true"></i>
+                                            1234567890 </p>
+                                    </li>
+
+                                    <li>
+                                        <p>
+                                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+
+                                            NARWHAL REALTY, INC Resident Agents Inc. 8 The Green, STE R Dover, DE 19901
+
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            <i class="fa fa-globe"></i>
+
+                                            NA
+
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>
+                                            <i class="fa fa-user"></i>
+
+                                            user
+
+                                        </p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- END MENU -->
+                            <div class="profile-userbuttons text-center">
+                                <a href="#" type="button" class="btn btn-default">MORE INFO</a>
+                            </div>
+                        </div><!--profile-sidebar--> 
+                        </div>
+                        </div>
                     
+                        
                     
                     </div>
                 </div>

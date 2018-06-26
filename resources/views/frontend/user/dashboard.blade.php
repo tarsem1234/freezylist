@@ -23,7 +23,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12">
+                        <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12 mar-top">
                             <div class="right-dashboard-div-text">
                                 <h4>Account Information</h4>
                                 <div class="pro-pic">
