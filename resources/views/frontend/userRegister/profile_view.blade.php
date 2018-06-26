@@ -62,13 +62,15 @@
                             <div class="profile-userbuttons text-center">
                                 <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">Edit Profile</a>
                             </div>
+                        </div><!--profile-sidebar-->   
                         </div>
-                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
+                   
+                </div<!--right-dashboard-div-->           
+        </div><!--col-9-->
+    </div><!--row-->
+</div><!--container-->
+</div><!--dashboard-->
 @endsection
 
 @section('after-scripts')

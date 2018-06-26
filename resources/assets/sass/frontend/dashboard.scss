@@ -2,9 +2,9 @@ body {
     background-color: #f6f6f6 !important;
 }
 a:hover, a:focus, a:active{
-    text-decoration: none;
-    outline: none;
-    cursor: pointer;
+    text-decoration: none !important;
+    outline: none !important;
+    cursor: pointer !important;
 }
 .dashboard-page{
     .dropdown{
@@ -38,8 +38,9 @@ a:hover, a:focus, a:active{
     .right-dashboard-div-text {
         width: 100%;
         background: #fff;
-        margin-top: 30px;
+        margin-top: 0px;
         padding: 30px;
+        display: inline-block;
     }
     .right-dashboard-div-table {
         width: 100%;
@@ -97,7 +98,7 @@ a:hover, a:focus, a:active{
         margin-bottom: 37px;
         width: 100%;
         font-size: 13px;
-        border: 2px solid #fff;
+        border: 2px solid transparent;
     }
     li:focus{
         outline: none;
@@ -106,6 +107,9 @@ a:hover, a:focus, a:active{
     a:focus{
         outline: none;
         border: none;
+    }
+    .fa.fa-angle-double-right {
+        margin-right: 7px;
     }
     a{
         color:#727272;
@@ -301,9 +305,9 @@ a:hover, a:focus, a:active{
 
         .left-dashboard-div {
             padding: 15px;
-    margin: 20px 0px 0px;
-    background: #03a9f3;
-    margin-top: 0px;
+            margin: 20px 0px 0px;
+            background: #03a9f3;
+            margin-top: 0px;
         }
         .right-dashboard-div {
             padding: 0px;
@@ -311,7 +315,13 @@ a:hover, a:focus, a:active{
         }
     }
 }
-
+@media screen and (minax-width: 1300px) {
+.dashboard-page {
+.right-dashboard-div-text {
+    min-height: 787px;
+}
+}
+}
 @media screen and (max-width: 480px) {
     .dashboard-page {
         th {
@@ -338,10 +348,10 @@ a:hover, a:focus, a:active{
 
 
 .profile-userpic {
-    width: 170px;
-    height: 170px;
+    width: 150px;
+    height: 150px;
     margin: 0px auto;
-    background: black;
+    background: #f6f6f6;
     border-radius: 100%;
     margin-top: 55px;
 }
@@ -350,28 +360,29 @@ a:hover, a:focus, a:active{
     border-radius: 100%;
 }
 .profile-usertitle {
-  text-align: center;
-  margin-top: 20px;
+    text-align: center;
+    margin-top: 20px;
 }
 
 .profile-usertitle-name {
-  color: #5a7391;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 7px;
+    color: #5a7391;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 7px;
 }
 
 .profile-usertitle-job {
-  text-transform: uppercase;
-  color: #5b9bd1;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 40px;
+    text-transform: uppercase;
+    color: #5b9bd1;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 40px;
 }
 
 .profile-userbuttons {
-  text-align: center;
-  margin-top: 10px;
+    text-align: center;
+    margin: 10px auto;
+    display: table;
 }
 
 .profile-userbuttons .btn {
@@ -384,73 +395,144 @@ a:hover, a:focus, a:active{
     display: block;
     font-size: 14px;
     font-weight: 600;
-    padding: 13px 20px;
+    padding: 8px 20px;
     color: #fff;
-        max-width: 20%;
-    margin-left: 40%;
-margin-right: 40%;
 }
 .profile-userbuttons .btn:hover {
-     background: #25bbe2;
-     color: #fff;
+    background: #25bbe2;
+    color: #fff;
 }
 .profile-userbuttons .btn:last-child {
-  margin-right: 0px;
+    margin-right: 0px;
 }
-    
+
 .profile-usermenu {
-  margin-top: 30px;
+    margin-top: 30px;
 }
 
 .profile-usermenu ul li {
-  border-bottom: 1px solid #f0f4f7;
+    border-bottom: 1px solid #f0f4f7;
 }
 
 .profile-usermenu ul li:last-child {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .profile-usermenu p {
-  color: #000;
-  font-size: 14px;
-  font-weight: 400;
+    color: #000;
+    font-size: 14px;
+    font-weight: 400;
 }
 
 .profile-usermenu ul li  i {
-  margin-right: 8px;
-  font-size: 14px;
-  color: #03a9f3;
+    margin-right: 8px;
+    font-size: 14px;
+    color: #03a9f3;
 }
 
 
 /* Profile Content */
 .profile-content {
-  padding: 20px;
-  background: #fff;
-  min-height: 460px;
-}
-
-th {
-    padding: 15px 5px !important;
-    border-top: 0px solid #fff;
-    font-weight: 600;
-    font-size: 14px !important;
-    color: #fff !important;
-    min-width: 105px;
-}
-td {
-    font-size: 14px;
-}
-
-.btn-info {
-    color: #fff;
-    background-color: transparent;
-    border: 7px sononelid #000;
-    color: #000;
-    text-decoration: underline;
-    padding: 6px 9px;
-    font-size: 14px;
+    padding: 20px;
+    background: #fff;
+    min-height: 460px;
 }
 
 
+/***************************     signer-page    ****************************/
 
+
+
+
+
+.signer-page{
+    th {
+        padding: 15px 5px !important;
+        border-top: 0px solid #fff;
+        font-weight: 600;
+        font-size: 14px !important;
+        color: #fff !important;
+        min-width: 105px;
+    }
+    td {
+        font-size: 14px;
+    }
+
+    .btn-info {
+        color: #fff;
+        background-color: transparent;
+        border: 7px sononelid #000;
+        color: #000;
+        text-decoration: underline;
+        padding: 6px 9px;
+        font-size: 14px;
+    }
+
+    #addlisting-btn {
+        text-align: center;
+        border-radius: 10px;
+        border: 2px solid #25bbe2;
+        background: #fff;
+        text-transform: uppercase;
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 9px 12px;
+        color: #25bbe2;
+        float: right;
+    }
+    .icon-btn{
+        padding: 6px 9px  !important;
+        font-size: 15px  !important;
+        line-height: 1.3333333  !important;
+        border-radius: 6px  !important;
+        background: #25bbe2;
+
+        .fa{
+            color: #fff;
+        }
+    }
+    .inactive{
+        color: #fe1919;
+    }
+    h4 {
+        margin-bottom: 0;
+        margin-top: 10px;
+    }
+
+    .table {
+        margin-top: 32px  !important;
+
+    }
+}
+
+
+
+
+/***************************     my-network (associates)  ****************************/
+.associates{
+    .profile-sidebar {
+        background: #fbfbfb !important;
+        padding: 20px !important;
+    }
+    .right-dashboard-div {
+        width: 100%;
+        margin: 40px 0px;
+    }
+    .profile-userpic {
+    margin-top: 10px;
+        width: 110px;
+    height: 110px;
+}
+.profile-userbuttons .btn {
+    margin: 10px auto;
+        margin-bottom: 0px;
+}
+.profile-usermenu li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+.profile-userbuttons{
+    margin: 0px auto;
+}
+}

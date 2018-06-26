@@ -5,13 +5,12 @@
 {{ Html::style(mix('css/forum.css')) }}
 @section('content')
 
-<div class="dashboard-page contact-page forum-page">    
+<div class="dashboard-page signer-page forum-page">    
     <div class="container">
         <div class="row content">
             <div class="col-md-3 col-sm-4 sidenav hidden-xs">
                 @include('frontend.includes.sidebar')
             </div>
-
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
@@ -23,7 +22,6 @@
                             <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6" style="text-align:right; padding:0px!important">
                                 <a href="{{ route('frontend.signer.create') }}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Signers </button></a>
                             </div>
-
                         </div>
                         <div class="row">
                             <div class="table-responsive">
@@ -40,39 +38,232 @@
                                         <tr>
                                         <td>xxxxxx</td>
                                         <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
-                                        <td>Inactive</td>
-                                        <td><span><i class="fa fa-trash-o"></i> </span>
-                                            <span><button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Re-Send Email</button>
-
-                                            <!-- Modal -->
-                                            <div class="modal fade" id="myModal" role="dialog">
-                                                <div class="modal-dialog">
-
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                      
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            <p>Are you sure you want to re-send the activation email to signer?</p>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                                                        </div>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
                                                     </div>
-</div>
-                                                </div></span>
-
-
-                                            
-
-
-
-
-
-
-                                       </td>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="active">Active</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="active">Active</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="active">Active</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="inactive">Inactive</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td>xxxxxx</td>
+                                        <td class="blue-text">xxxxxx.luminoguruz@gmail.com</td>
+                                        <td class="active">Active</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-trash-o"></i> </span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-paper-plane"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
                                         </tr>
                                     </tbody>
                                 </table><!--table-->
@@ -82,13 +273,7 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-
-
-
-<div class="col-md-9 col-sm-9 col-lg-9 col-xs-12" id="myprofile-text">
+  <!--<div class="col-md-9 col-sm-9 col-lg-9 col-xs-12" id="myprofile-text">
     <div class="">
         <?php if ($signers->count()) { ?>
             <table class="tablemsg table-bordered">
@@ -175,16 +360,13 @@
                 </tbody>
             </table>
         <?php } ?>
-
     </div>
-
-
+</div>-->           
+        </div>
+    </div>
 </div>
-
 @endsection
-
 @section('after-scripts')
-
 <script>
     $(document).ready(function () {
 
