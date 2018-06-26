@@ -71,7 +71,7 @@ Route::group(['middleware' => 'auth'],
          */
         Route::patch('profile/update', 'ProfileController@update')->name('profile.update');
 
-        Route::post('comments', 'CommentsController@saveComment')->name('saveComment');
+        Route::post('blog-comment', 'CommentController@storeComment')->name('storeComment');
 
         Route::resource('forums', 'ForumController');
 

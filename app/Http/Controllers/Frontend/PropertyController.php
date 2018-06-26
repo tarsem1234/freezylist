@@ -349,9 +349,9 @@ class PropertyController extends Controller
                     [$request->builtYear, $request->builtmax]);
             });
         }
-
-        $search = $search->with('architechture','property_images')->latest()->get();
-        dd($search->toArray());
+ 
+        $search = $search->with('architechture','image')->latest()->get();
+        dump($search->toArray());
 
         return view('frontend.property.search', compact('search'));
     }

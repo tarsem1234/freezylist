@@ -34,9 +34,11 @@ class BlogController extends Controller
     public function signleBlog($id)
     {
         if ($id) {
-            $blog = Blog::find($id);
+            $blog = Blog::where('id',$id)->with(['comments.user'=>function($query){
+                $query->with('user_profile','business_profile');
+            }])->first();
             if ($blog) {
-                
+//                dd($blog->toArray());
                 return view('frontend.blog.single', compact('blog'));
             }
             return redirect()->back()->with('flash_messgae','Blog not found');

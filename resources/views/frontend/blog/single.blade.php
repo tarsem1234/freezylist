@@ -32,17 +32,35 @@
                             <p>After going through the underwater issue ourselves, and using Owners.com with no success (and a mountain of paperwork...), we built a platform that addresses ALL the needs of real people, with common sense solutions.</p>
                             <div class="blog-button-div">                                  
                                 <a class="member-button">Member Comments</a>
+                                <?php if($blog->comments->count()){ ?>
+                                @foreach($blog->comments as $comment)
+                                <div>
+                                    @if($comment->user->user_profile)
+                                    <h4>{{$comment->user->user_profile->full_name}}</h4>
+                                    @endif
+                                    @if($comment->user->business_profile)
+                                    <h4>{{$comment->user->business_profile->company_name}}</h4>
+                                    @endif
+                                    <p>{{$comment->comment}}</p>
+                                </div>
+                                @endforeach
+                                <?php } ?>
                                 @if(!Auth::check())
                                 <a class="click-button" href="#">What's on your mind<span class="text">must be signed in to comment. <span class="blue-text">Click Here to Login/Create a Free Account.</span></span></a>
                                 @endif
                             </div>
+                            @if(Auth::check())
                             <div id="form_text_main">                   
                                 <div class="form-group">                                         
                                     <h5 class="chat-text">What's on your mind?</h5>
+                                    {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                                     <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10"></textarea>
-                                    <input class="btn btn-primary" type="submit" value="Submit">                          
+                                    <input type="hidden"name="blog_id" value="{{$blog->id}}">
+                                    <input class="btn btn-primary" type="submit" value="Submit">
+                                    {{ Form::close()}}
                                 </div>                           
                             </div>
+                            @endif
                         </div><!--blog-text-->    
                     </div><!--blog-box-->
                 </div><!--col-6-->
