@@ -48,6 +48,14 @@
         }
 
     }
+    #blog-pagination ul li a{
+
+        cursor: pointer !important;
+    }
+    #blog-pagination{
+
+        text-align: center;
+    }
 }  
 /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px){

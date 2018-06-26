@@ -21,81 +21,65 @@
 
     <div class="blog-pics">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6 col-sm-6">               
-                    <div class="blog-box"> 
-                        <a href="{{ route('frontend.signle.blog') }}">
-                            <div class="blog-pic">
-                                <div class="blog-pic-1"><img src="img/frontend/blog-pic-1.png" alt"blog-pic"/></div>
-                            </div><!--blog-pic-->
-                            <div class="blog-text">
-                                <h4>2016-07-09 03:22:21</h4> 
-                                <h5>Is your home</h5>
-                                <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p>
-                                <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
-                            </div><!--blog-text-->
-                        </a>
-                    </div><!--blog-box-->
-                </div><!--col-6-->
-                <div class="col-md-6 col-sm-6">               
-                    <div class="blog-box"> 
-                        <a href="#">
-                            <div class="blog-pic">
-                                <div class="blog-pic-2"><img src="img/frontend/blog-pic-2.png" alt"blog-pic"/></div>
-                            </div><!--blog-pic-->
-                            <div class="blog-text">
-                                <h4>2016-07-09 03:22:21</h4> 
-                                <h5>Is your home</h5>
-                                <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p>
-                                <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
-                            </div><!--blog-text-->
-                        </a>
-                    </div><!--blog-box-->
-                </div><!--col-6-->
-                <div class="col-md-6 col-sm-6">               
-                    <div class="blog-box"> 
-                        <a href="#">
-                            <div class="blog-pic">
-                                <div class="blog-pic-3"><img src="img/frontend/blog-pic-3.png" alt"blog-pic"/></div>
-                            </div><!--blog-pic-->
-                            <div class="blog-text">
-                                <h4>2016-07-09 03:22:21</h4> 
-                                <h5>Is your home</h5>
-                                <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p>
-                                <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
-                            </div><!--blog-text-->
-                        </a>
-                    </div><!--blog-box-->
-                </div><!--col-6-->
-                <div class="col-md-6 col-sm-6">               
-                    <div class="blog-box"> 
-                        <a href="#">
-                            <div class="blog-pic">
-                                <div class="blog-pic-4"><img src="img/frontend/blog-pic-4.png" alt"blog-pic"/></div>
-                            </div><!--blog-pic-->
-                            <div class="blog-text">
-                                <h4>2016-07-09 03:22:21</h4> 
-                                <h5>Is your home</h5>
-                                <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p>
-                                <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
-                            </div><!--blog-text-->
-                        </a>
-                    </div><!--blog-box-->
-                </div><!--col-6-->
-                <div class="text-center">
-                    <ul class="pagination">
-                        <li class="page-item disabled">
-                            <a class="page-link" href="#" tabindex="-1">First</a>
-                        </li>
-                        <li><a href="?p=0" data-original-title="" title="">1</a></li> 
-                        <li class="active"><a href="?p=1" data-original-title="" title="">2</a></li> 
-                        <li class="page-item">
-                            <a class="page-link" href="#">Last</a>
-                        </li>
-                    </ul>
-                </div><!--pagination-->
+            <div class="row" id="blog-data-append">
+                <?php
+                // dump($blogs);
+                if ($blogs) {
+                    ?>
+                    @foreach($blogs as $blog)
+                    <div class="col-md-6 col-sm-6">
+                        <div class="blog-box">
+                            <a href="{{ route('frontend.signle.blog',$blog->id) }}">
+                                <div class="blog-pic">
+                                    <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}" style="height: 309px;" alt="blog-pic"/></div>
+                                </div><!--blog-pic-->
+                                <div class="blog-text">
+                                    <h4>{{date("d F Y", strtotime($blog->created_at))}}</h4>
+                                    <h5>{{$blog->title}}</h5>
+                                    <p>{{$blog->content}}</p>
+                                    <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
+                                </div><!--blog-text-->
+                            </a>
+                        </div><!--blog-box-->
+                    </div><!--col-6-->
+                    @endforeach
+                <?php } else { ?>
+                    <h2>No Blog Found.</h2>
+                <?php } ?>
+                <div class="col-md-12" id="blog-pagination">
+                    {{ $blogs->links() }}
+                </div>
             </div><!--row-->
+
         </div><!--container-->
     </div><!--blog-pics-->
 </div>
+@endsection
+
+@section('after-scripts')
+<!--<script>
+    $(document).ready(function () {
+        $('#blog-data-append').on('click','#blog-pagination ul li a', function (e) {
+            e.preventDefault();
+
+
+
+                    url = "{{route('frontend.loadMoreBlogs')}}?page="+$(this).text();
+            $.ajax({
+                type: 'GET',
+//                dataType: 'json',
+                url: url,
+                success: function (data) {
+                    console.log(data);
+                    $('#blog-data-append').html(data);
+//                    $('#blog-next').attr('data-count', page);
+//                    $('#blog-previous').attr('data-count', page--);
+//                    $("#blog-data-append").html(data.blogs);
+                },
+                error: function (data) {
+                }
+            });
+        });
+    });
+</script>-->
 @endsection

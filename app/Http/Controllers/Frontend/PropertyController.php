@@ -350,10 +350,10 @@ class PropertyController extends Controller
             });
         }
 
-        $search = $search->with('architechture')->latest()->get();
-        dump($search->toArray());
+        $search = $search->with('architechture','property_images')->latest()->get();
+        dd($search->toArray());
 
-        return view('frontend.property.search');
+        return view('frontend.property.search', compact('search'));
     }
 
     public function vacaionSearch()

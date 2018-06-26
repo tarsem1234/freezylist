@@ -8,26 +8,39 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    
+
     public function index()
     {
-        $blogs = Blog::skip(0)->take(10)->latest()->get();
-//        dump($blogs->toArray());
-        $count = 10;
-        return view('frontend.blog.index', compact('blogs','count'));
+        $blogs = Blog::paginate(5);
+
+        return view('frontend.blog.index', compact('blogs'));
     }
 
-    public function loadMoreBlogs($count) {
-        
-        $count = $count+10;
-        $blogs = Blog::take($count)->latest()->get();
-        
-        return response()->json($blogs, $count);
-        
-    }
-    public function signleBlog()
+    public function loadMoreBlogs(Request $request)
     {
-        return view('frontend.blog.single');
+//        $limit = 10;
+//        $skip  = ($request->page * $limit) - $limit;
+//        $allblogs = Blog::get();
+//        $count = $allblogs->count();
+//        $blogs = Blog::skip($skip)->take($limit)->latest()->get();
+        $blogs = Blog::paginate(5);
+//
+        $blogs = view('frontend.blog.render_blogs', compact('blogs'))->render();
+//        $page = $request->page + 1;
+        return $blogs;
+//        return response()->json(['blogs'=>$blogs, 'count'=>$count],200);
+    }
+
+    public function signleBlog($id)
+    {
+        if ($id) {
+            $blog = Blog::find($id);
+            if ($blog) {
+                
+                return view('frontend.blog.single', compact('blog'));
+            }
+            return redirect()->back()->with('flash_messgae','Blog not found');
+        }
     }
 
     public function create()
@@ -35,33 +48,28 @@ class BlogController extends Controller
         //
     }
 
-   
     public function store(Request $request)
     {
         //
     }
 
-    
     public function show($slug)
     {
-        $blog = Blog::where('slug',$slug)->with('comments')->first();
+        $blog = Blog::where('slug', $slug)->with('comments')->first();
         dump($blog->toArray());
         return view('frontend.blog.show', compact('blog'));
     }
 
-    
     public function edit(Blog $blog)
     {
         //
     }
 
-    
     public function update(Request $request, Blog $blog)
     {
         //
     }
 
-    
     public function destroy(Blog $blog)
     {
         //

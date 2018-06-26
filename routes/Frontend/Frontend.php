@@ -11,8 +11,8 @@ Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
 
 Route::get('blogs', 'BlogController@index')->name('blogs');
-Route::get('blogs/single', 'BlogController@signleBlog')->name('signle.blog');
-Route::get('blogs/loadMore/{count}', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
+Route::get('blogs/single/{id}', 'BlogController@signleBlog')->name('signle.blog');
+Route::get('blogs/loadMore/', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
 
 Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
 Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');

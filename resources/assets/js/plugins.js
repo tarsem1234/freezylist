@@ -34,7 +34,7 @@ $(function(){
         $loading.show();
     }).ajaxError(function (event, jqxhr, settings, thrownError) {
         $loading.hide();
-        location.reload();
+//        location.reload();
     }).ajaxStop(function () {
         $loading.hide();
     }).ajaxComplete(function () {

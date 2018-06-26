@@ -38,7 +38,7 @@
                <li>Resident Agents Inc</li>
                <li>8 The Green, STE R</li>
                <li>Dover, DE 19901</li>
-               <li>Email : <a href="#">info@freezylist.com</a></li>
+               <li>Email : <a>info@freezylist.com</a></li>
                <li class="contact-us"><a href="{{route('frontend.contact')}}">Contact Us</a></li>
             </ul>
          </div>
