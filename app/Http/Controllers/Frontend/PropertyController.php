@@ -9,6 +9,7 @@ use App\Models\ZipCode;
 use App\Models\Property;
 use App\Models\State;
 use App\Models\County;
+use App\Models\Country;
 use App\Models\City;
 use App\Models\SchoolDistrict;
 use App\Models\School;
@@ -179,8 +180,8 @@ class PropertyController extends Controller
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
 //            $isState  = State::where('state', $data['state'])->first();
 //            $isCity   = City::where('city', $data['city'])->first();
-//            $isCounty = County::where('county', $data['country'])->first();
-//
+//            $isCountry = Country::where('country', $data['country'])->first();
+////
 //            if (!$isState) {
 //                return redirect()->route('frontend.rentCreate')->with('flash_danger',
 //                        'State not found.');
@@ -189,7 +190,7 @@ class PropertyController extends Controller
 //                return redirect()->route('frontend.rentCreate')->with('flash_danger',
 //                        'City not found.');
 //            }
-//            if (!$isCounty) {
+//            if (!$isCountry) {
 //                return redirect()->route('frontend.rentCreate')->with('flash_danger',
 //                        'County not found.');
 //            }
