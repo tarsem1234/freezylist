@@ -5,12 +5,10 @@
 {{ Html::style(mix('css/forum.css')) }}
 @section('content')
 
-<div class="dashboard-page signer-page forum-page">    
+<div class="forum-page dashboard-page signer-page associates">    
     <div class="container">
         <div class="row content">
-            <div class="col-md-3 col-sm-4 sidenav hidden-xs">
-                @include('frontend.includes.sidebar')
-            </div>
+                @include('frontend.includes.sidebar')           
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">

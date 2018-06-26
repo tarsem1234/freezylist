@@ -9,9 +9,7 @@
 <div class="dashboard-page associates">    
     <div class="container">
         <div class="row content">
-            <div class="col-lg-3 col-md-4 col-sm-12 sidenav hidden-xs">
                 @include('frontend.includes.sidebar')
-            </div>
             <div class="col-lg-9 col-md-8 col-sm-12">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">

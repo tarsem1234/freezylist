@@ -117,8 +117,7 @@
     </div>
 </nav>
 
-<div class="container">
-    <div class="row content">
+
         <div class="col-md-3 col-sm-4 sidenav hidden-xs">
             <div  class="left-dashboard-div">
                 <div class="collapse navbar-collapse" id="myNavbar">
@@ -223,5 +222,3 @@
                 </div>
             </div>
         </div>
-    </div>
-</div>

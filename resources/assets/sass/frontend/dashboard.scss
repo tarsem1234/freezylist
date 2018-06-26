@@ -4,12 +4,11 @@ body {
 a:hover, a:focus, a:active{
     text-decoration: none !important;
     outline: none !important;
-    cursor: pointer !important;
 }
 .dashboard-page{
     .mar-top {
-    margin-top: 30px;
-}
+        margin-top: 30px;
+    }
     .dropdown{
         li{
             margin-top: 10px;
@@ -41,9 +40,9 @@ a:hover, a:focus, a:active{
     .right-dashboard-div-text {
         width: 100%;
         background: #fff;
-        margin-top: 0px;
         padding: 30px;
         display: inline-block;
+        margin: 0;
     }
     .right-dashboard-div-table {
         width: 100%;
@@ -72,7 +71,10 @@ a:hover, a:focus, a:active{
         font-weight: 400;
         padding-left: 30px;
         text-align: left;
-
+        padding-left: 10px;
+    }
+    td {
+        padding-right: 10px;
     }
     .pro-pic {
         width: 120px;
@@ -230,14 +232,9 @@ a:hover, a:focus, a:active{
         }
     }
 }
-@media screen and (max-width: 992px) {
-    .left-dashboard-div {
-        padding: 30px 6px;
-    }
-}
-
 
 @media screen and (max-width: 992px) {
+
     .dashboard-page {
         .button-div {
             margin: 40px auto;
@@ -251,6 +248,9 @@ a:hover, a:focus, a:active{
         }
         .right-dashboard-div-table {
             padding-top: 20px;
+        }
+        .left-dashboard-div {
+            padding: 30px 6px;
         }
     }
 }
@@ -319,27 +319,14 @@ a:hover, a:focus, a:active{
     }
 }
 @media screen and (minax-width: 1300px) {
-.dashboard-page {
-.right-dashboard-div-text {
-    min-height: 787px;
-}
-}
-}
-@media screen and (max-width: 480px) {
     .dashboard-page {
-        th {
-            padding-left: 10px;
-        }
-        td {
-            padding-right: 10px;
-        }
         .right-dashboard-div-text {
-            padding: 10px;
-            margin-top: 20px;  
+            min-height: 787px;
         }
-
-    }  
+    }
 }
+@media screen and (max-width: 480px) { 
+
 
 
 
@@ -348,6 +335,7 @@ a:hover, a:focus, a:active{
 
 
 /***************************     profile-view    ****************************/
+.profile-view{
 .btn-default {
     color: #fff;
     background-color: #25bbe2;
@@ -436,7 +424,7 @@ a:hover, a:focus, a:active{
     font-size: 14px;
     color: #03a9f3;
 }
-
+}
 
 /* Profile Content */
 .profile-content {
@@ -444,11 +432,15 @@ a:hover, a:focus, a:active{
     background: #fff;
     min-height: 460px;
 }
+
+.modal-dialog {
+    margin-top: 110px !important;
+}
 .modal-body {
     padding: 25px 0px 0px;
 }
 .modal-footer {
-        padding-top: 0px;
+    padding-top: 0px;
     padding-bottom: 25px;
     text-align: center;
     border-top: 0px solid #e5e5e5;
@@ -529,34 +521,34 @@ a:hover, a:focus, a:active{
     .profile-sidebar {
         background: #fbfbfb !important;
         padding: 20px !important;
-            margin-bottom: 20px;
+        margin-bottom: 20px;
     }
     .right-dashboard-div {
         width: 100%;
         margin: 40px 0px;
     }
     .profile-userpic {
-    margin-top: 30px;
+        margin-top: 30px;
         width: 110px;
-    height: 110px;
-}
-.cross-div{
-    float: right;
-}
-.cross{
-    font-size: 38px;
-    color:#fb9678;
-    line-height: 38px;
-}
-.profile-userbuttons .btn {
-    margin: 10px auto;
+        height: 110px;
+    }
+    .cross-div{
+        float: right;
+    }
+    .cross{
+        font-size: 38px;
+        color:#fb9678;
+        line-height: 38px;
+    }
+    .profile-userbuttons .btn {
+        margin: 10px auto;
         margin-bottom: 0px;
-}
-.profile-usermenu li {
-    list-style: none;
-    margin-bottom: 10px;
-}
-.profile-userbuttons{
-    margin: 0px auto;
-}
+    }
+    .profile-usermenu li {
+        list-style: none;
+        margin-bottom: 10px;
+    }
+    .profile-userbuttons{
+        margin: 0px auto;
+    }
 }
