@@ -3,9 +3,10 @@
 @section ('title', ('Signer'))
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
+
 @section('content')
 
-<div class="forum-page dashboard-page signer-page associates">    
+<div class="forum-page signer-page dashboard-page associates profile-view">    
     <div class="container">
         <div class="row content">
                 @include('frontend.includes.sidebar')           

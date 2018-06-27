@@ -128,7 +128,7 @@
     <div class="container">
         <div class="col-sm-12 col-xs-12  effective-as-div">
             <h3>VII. CONTACT US</h3>
-            <p>If you have any questions regarding this Privacy Policy or the practices of this Site, please contact us by sending an email to <a href="">info@freezylist.com.</a><br>
+            <p class="effective-as-div-last">If you have any questions regarding this Privacy Policy or the practices of this Site, please contact us by sending an email to <a href="">info@freezylist.com.</a><br>
                 <strong>Last Updated: This Privacy Policy was last updated on June 1, 2016.</strong></p>
     </div>
 </div>

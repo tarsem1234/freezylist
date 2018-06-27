@@ -6,7 +6,6 @@ ul, ol {
     margin: 0;
     padding: 0;
 }
-
 .pagination{
     margin-bottom: 60px;
 }
@@ -45,7 +44,17 @@ ul, ol {
 }
 
 .forum-page{
-
+    .pagination > .disabled > span, .pagination > .disabled > span:hover{
+        color: #777777;
+        background-color:transparent;
+    }
+    .input-btn{
+    float: right;
+    background: transparent;
+    color: #25bbe2;
+    border: 2px solid #25bbe2;
+    margin: 0px;
+    }
     h5{
         text-align: center;
         font-weight:800 !important;
@@ -152,6 +161,9 @@ ul, ol {
 
 @media screen and (max-width: 767px){
     .forum-page {
+        .input-btn{
+            margin-bottom: 20px !important;
+        }
         .pagination {
             margin-bottom: 20px;
             margin-top: 0px;

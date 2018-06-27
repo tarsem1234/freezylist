@@ -2,7 +2,24 @@
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #fff; 
-} 
+} li{
+        list-style: none !important;
+}
+ .featureList ul {
+        margin-top: 0;
+        padding-left: 18px;
+        list-style-type: none;
+    }
+    .featureList li:before {
+        position: absolute;
+        margin-left: -1.3em;
+        font-weight: bold;
+    }
+    .featureList li.tick:before {
+        content: "\2713";
+        color: #27bbe3;
+    }
+
 .terms-conditions-bg-img { 
    background-image: url("/img/frontend/common_banner.jpg");   
    background-repeat: no-repeat;
@@ -33,6 +50,10 @@ body {
          color: #ece7e7 !important  ;
       }
    }
+}
+ .effective-as-div-last{
+    border-bottom: 0px !important  ;
+    margin-bottom: 20px;
 }
 @media screen and (max-width: 1200px) {
    .terms-conditions-bg-img { 

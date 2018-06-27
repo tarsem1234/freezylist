@@ -20,7 +20,7 @@
     <div class="blog-pics">
         <div class="container">
             <div class="row">                
-                <div class="col-md-12">               
+                <div class="col-md-12"> 
                     <div class="">                        
                         <div class="blog-pic">
                             <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}"/></div>

@@ -6,11 +6,11 @@
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
-<div class="dashboard-page associates">    
+<div class="dashboard-page associates profile-view">    
     <div class="container">
         <div class="row content">
                 @include('frontend.includes.sidebar')
-            <div class="col-lg-9 col-md-8 col-sm-12">
+            <div class="col-lg-9 col-md-9 col-sm-12">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row">
@@ -158,7 +158,6 @@
                     
                     </div>
                 </div>
-
             </div<!--right-dashboard-div-->           
         </div><!--col-9-->
     </div><!--row-->

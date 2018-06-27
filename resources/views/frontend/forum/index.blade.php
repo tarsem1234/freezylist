@@ -74,28 +74,37 @@
                         </div>
                     </div>
                     <h2>Forum List</h2>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <a href="{{route('frontend.user.reply.create')}}"class="btn btn-primary input-btn">Create New Topic</a>
+                        </div>
+                    </div>
                     <?php if ($forums->count()) { ?>
                         <div class="table-responsive">
                             <table class="table table-striped ">
                                 <thead>
                                     <tr>
-                                        <th>#</th>
-                                        <th>Topic</th>
-                                        <th>Views</th>
-                                        <th>replies</th>
-                                        <th>Date / Time</th>
+                                    <th>#</th>
+                                    <th>Topic</th>
+                                    <th>Views</th>
+                                    <th>replies</th>
+                                    <th>Date / Time</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($forums as $index=>$forum)
                                     <tr>
-                                        <td>{{$index+1}}</td>
-                                        <td class="blue-text">
-                                            <a href="{{route('frontend.forumReplies.show',$forum->id)}}">{{ $forum->topic }}</a>
-                                        </td>
-                                        <td>{{$forum->views}}</td>
-                                        <td><?php if($forum->replies->count()) { echo count($forum->replies); } else { echo "NA"; }  ?></td>
-                                        <td>{{date("d F Y", strtotime($forum->created_at))}}</td>
+                                    <td>{{$index+1}}</td>
+                                    <td class="blue-text">
+                                        <a href="{{route('frontend.forumReplies.show',$forum->id)}}">{{ $forum->topic }}</a>
+                                    </td>
+                                    <td>{{$forum->views}}</td>
+                                    <td><?php if ($forum->replies->count()) {
+                        echo count($forum->replies);
+                    } else {
+                        echo "NA";
+                    } ?></td>
+                                    <td>{{date("d F Y", strtotime($forum->created_at))}}</td>
                                     </tr>
                                     @endforeach
                                 </tbody>
@@ -106,9 +115,9 @@
                             </div>
 
                         </div><!-- col-md-12 -->
-                    <?php } else { ?>
+<?php } else { ?>
                         <h3>No forum found.</h3>
-                    <?php } ?>
+<?php } ?>
                 </div><!-- row -->
             </div><!-- container -->
         </div>

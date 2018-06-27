@@ -27,7 +27,7 @@
                             <div class="right-dashboard-div-text">
                                 <h4>Account Information</h4>
                                 <div class="pro-pic">
-                                    @if($user->image)
+                                    @if($user->images)
                                     <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
                                     @else
                                     <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
