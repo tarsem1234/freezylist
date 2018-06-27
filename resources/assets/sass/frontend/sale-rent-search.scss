@@ -307,6 +307,24 @@ body {
                   }
                   .beds {
                      width:30%;
+                     p {
+                        padding-left: 13px; 
+                     }
+                  }
+                  .baths {
+                     padding-left: 18px;
+                     p {
+                        margin-left:-15px;
+                     }
+                  }
+                  .price-div {  
+                     background-color:#222222;
+                     display: table-cell;
+                     vertical-align: middle;
+                     padding-left: 11px;
+                     p {
+                        padding-left: 10px;
+                     }
                   }
                   .bg-green{
                      background-color: #91c815;
@@ -355,12 +373,7 @@ body {
                      top: 0;
                      left: 0;
                   }
-                  .price-div {  
-                     background-color:#222222;
-                     display: table-cell;
-                     vertical-align: middle;
-                     padding-left: 11px;
-                  }
+
 
                }
             }
@@ -375,3 +388,43 @@ body {
 .less-filter {
    display: none;
 }
+
+
+/*details-page*/
+.all-details-div {
+   border: 1px solid #d2cece;
+   border-radius: 5px;
+   background-color: #fff;
+   .price-heading {
+      border-bottom: 1px solid #dddddd;
+      h4 {
+         color: #000;
+         font-size: 22px;
+         font-weight: 600;
+         line-height: 23px;
+         float: left;
+         span {
+            font-weight: 100;
+         }
+      }
+      a {
+         float: right;
+         border-radius: 20px;
+         background-color: #25bbe2;
+         color: #ffffff;
+         font-size: 11px;
+         font-weight: 400;
+         line-height: 10px;
+         padding: 10px 22px;
+         cursor: pointer;
+         text-transform: uppercase;
+         margin: 9px 0;
+      }
+      a:hover {
+         background-color: transparent;
+         border-color: #25bbe2;
+         color: #25bbe2;
+      }
+   }
+}
+

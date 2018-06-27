@@ -6,6 +6,7 @@
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
 
+
 @section('content')
 <div class="row">
    <div class="rent-listings-bg-img">
@@ -32,7 +33,7 @@
          <div class="col-sm-12 img-filter">
             <img src="../../img/frontend/filter.jpg" class="img-responsive">
          </div>
-         {{ Form::open(['route' => 'frontend.searchedProperty', 'class' => 'form-horizontal']) }}
+         {{ Form::open(['route' => 'frontend.searchedProperty', 'class' => 'form-horizontal', 'method'=>'get']) }}
          <div class="col-sm-12 form-search-property">
             <div class="col-sm-12 nested-div">
                <div class="col-sm-2 formItem">
@@ -236,9 +237,11 @@
          @if( isset($search) )
          @foreach($search as $srch)
          <div class="col-sm-6 images">
-            <img src="{{ asset("uploads".'/'.$srch->image->image) }}" class="img-responsive">
+            @foreach($srch->images as $image)
+            <img src="{{ asset("uploads".'/'.$image->image) }}" class="img-responsive">
+            @endforeach
             <div class="more-info">
-               <a href="#"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
+               <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
             </div>
             <div class="col-sm-12 adress-home-type">
                <ul>
@@ -256,7 +259,7 @@
                         <td class="nested-all-divs bg-black beds">
                            <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds}}</p>
                         </td>
-                        <td class="nested-all-divs bg-green">
+                        <td class="nested-all-divs bg-green baths">
                            <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->architechture->baths}}</p>
                         </td>
                         <td class="nested-all-divs price-div">
@@ -294,6 +297,7 @@
                               });
                            }
                            initMap();
+
 
                            $(".btn-less-filters").click(function () {
                               $(".less-filter").hide();
