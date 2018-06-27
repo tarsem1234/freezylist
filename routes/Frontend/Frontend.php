@@ -42,6 +42,11 @@ Route::get('document-portal', 'DocumentPortalController@index')->name('documentP
 // Rent Sale search
 Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
 Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
+Route::get('property/details/{id}', 'PropertyController@propertyDetails')->name('propertyDetails');
+
+//Forum
+Route::resource('forums', 'ForumController');
+Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name('forumReplies.show');
 
 // Vacation search
 Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name('vacaionSearch');
@@ -73,7 +78,6 @@ Route::group(['middleware' => 'auth'],
 
         Route::post('blog-comment', 'CommentController@storeComment')->name('storeComment');
 
-        Route::resource('forums', 'ForumController');
 
         Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
 

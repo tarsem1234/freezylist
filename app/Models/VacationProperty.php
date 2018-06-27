@@ -10,7 +10,7 @@ class VacationProperty extends Model
     use SoftDeletes;
     protected $table = "vacation_properties";
 
-    public function image()
+    public function images()
     {
         return $this->hasOne('App\Models\VacationImage');
     }

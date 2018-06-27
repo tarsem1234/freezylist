@@ -249,7 +249,7 @@
                             <div class="tab-pane fade"  id="profile-pills">
                                 <h4>Photo Gallery</h4>
                                 <div class="col-xs-6 col-md-4">
-                                    <a class="thumbnail"> <img src="{{ asset('uploads' . '/' . $vacationDetails->image->image) }}" alt=""> </a>
+                                    <a class="thumbnail"> <img src="{{ asset('uploads' . '/' . $vacationDetails->images->image) }}" alt=""> </a>
                                 </div>
                             </div>
                         </div>

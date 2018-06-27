@@ -17,9 +17,9 @@ class Property extends Model
         return $this->hasOne('App\Models\PropertyArchitecture', 'property_id');
     }
 
-    public function image()
+    public function images()
     {
-        return $this->hasOne('App\Models\PropertyImage', 'property_id');
+        return $this->hasMany('App\Models\PropertyImage', 'property_id');
     }
 
     public function additional_information()

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend\User;
+namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Forum;
@@ -12,11 +12,10 @@ class ForumController extends Controller
     
     public function index()
     {
-        $forums = Forum::all()->take(10);
+        $forums = Forum::with('replies')->latest()->paginate(2);
 //        dump($forums->toArray());
-        $count = 10;
-//        dump($count);
-        return view('frontend.forum.index', compact('forums','count'));
+        
+        return view('frontend.forum.index', compact('forums'));
     }
 
     public function create()
@@ -96,5 +95,14 @@ class ForumController extends Controller
         dd($forums);
         return response()->json($forums, $count);
         
+    }
+    public function forumRepliesShow($id) {
+
+        if($id){
+        $forum = Forum::where('id',$id)->with('replies')->first();
+
+        return view('frontend.forum.forum_replies',['forum'=>$forum]);
+        }
+
     }
 }

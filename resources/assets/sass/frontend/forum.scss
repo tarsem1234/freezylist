@@ -10,6 +10,9 @@ ul, ol {
 .pagination{
     margin-bottom: 60px;
 }
+#forum-pagination ul li a{
+    cursor: pointer !important;
+}
 
 .pagination > li > a, .pagination > li > span {
     position: relative;

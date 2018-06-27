@@ -416,8 +416,8 @@
                         <hr>
                         <div class="col-xs-6 col-md-4">
                             <a class="thumbnail">
-                                @if($details->image)
-                                <img src="{{ asset('storage' . '/' . $details->image->image) }}" alt="">
+                                @if($details->images)
+                                <img src="{{ asset('storage' . '/' . $details->images->image) }}" alt="">
                                 @else
                                 <p>NA</p>
                                 @endif

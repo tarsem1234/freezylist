@@ -74,70 +74,41 @@
                         </div>
                     </div>
                     <h2>Forum List</h2>
-                    <div class="table-responsive">
-                        <table class="table table-striped ">
-                            <thead>
-                                <tr>
-                                <th>#</th>
-                                <th>Topic</th>
-                                <th>Views</th>
-                                <th>replies</th>
-                                <th>Date / Time</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                <td>1</td>
-                                <td class="blue-text">Welcome to Freezylist!</td>
-                                <td>16745</td>
-                                <td>2</td>
-                                <td>20/04/16 03:07:13</td>
-                                </tr>
-                                <tr>
-                                <td>1</td>
-                                <td>2</td>
-                                <td>16745</td>
-                                <td>2</td>
-                                <td>20/04/16 03:07:13</td>
-                                </tr>
-                                <tr>
-                                <td>1</td>
-                                <td class="blue-text">Welcome to Freezylist!</td>
-                                <td>16745</td>
-                                <td>2</td>
-                                <td>20/04/16 03:07:13</td>
-                                </tr>
-                                <tr>
-                                <td>1</td>
-                                <td>2</td>
-                                <td>16745</td>
-                                <td>2</td>
-                                <td>20/04/16 03:07:13</td>
-                                </tr>
-                                <tr>
-                                <td>1</td>
-                                <td class="blue-text">Welcome to Freezylist!</td>
-                                <td>16745</td>
-                                <td>2</td>
-                                <td>20/04/16 03:07:13</td>
-                                </tr>
-                            </tbody>
-                        </table><!--table-->
+                    <?php if ($forums->count()) { ?>
+                        <div class="table-responsive">
+                            <table class="table table-striped ">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Topic</th>
+                                        <th>Views</th>
+                                        <th>replies</th>
+                                        <th>Date / Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($forums as $index=>$forum)
+                                    <tr>
+                                        <td>{{$index+1}}</td>
+                                        <td class="blue-text">
+                                            <a href="{{route('frontend.forumReplies.show',$forum->id)}}">{{ $forum->topic }}</a>
+                                        </td>
+                                        <td>{{$forum->views}}</td>
+                                        <td><?php if($forum->replies->count()) { echo count($forum->replies); } else { echo "NA"; }  ?></td>
+                                        <td>{{date("d F Y", strtotime($forum->created_at))}}</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table><!--table-->
 
-                        <div class="text-center">
-                            <ul class="pagination">
-                                <li class="page-item disabled">
-                                    <a class="page-link" href="#" tabindex="-1">First</a>
-                                </li>
-                                <li><a href="?p=0" data-original-title="" title="">1</a></li> 
-                                <li class="active"><a href="?p=1" data-original-title="" title="">2</a></li> 
-                                <li class="page-item">
-                                    <a class="page-link" href="#">Last</a>
-                                </li>
-                            </ul>
-                        </div><!--pagination-->
+                            <div class="text-center" id="forum-pagination">
+                                {{ $forums->links() }}<!--pagination-->
+                            </div>
 
-                    </div><!-- col-md-12 -->
+                        </div><!-- col-md-12 -->
+                    <?php } else { ?>
+                        <h3>No forum found.</h3>
+                    <?php } ?>
                 </div><!-- row -->
             </div><!-- container -->
         </div>

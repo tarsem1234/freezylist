@@ -424,11 +424,13 @@
                         <hr>
                         <div class="col-xs-6 col-md-4">
                             <a class="thumbnail">
-                                @if($details->image)
-                                <img src="{{ asset('storage' . '/' . $details->image->image) }}" alt="">
-                                @else
+                                <?php if($details->images) { ?>
+                                @foreach($details->images as $image)
+                                <img src="{{ asset('storage' . '/' . $image->image) }}" alt="">
+                                @endforeach
+                                <?php } else {?>
                                 <p>NA</p>
-                                @endif
+                                <?php } ?>
                             </a>
                         </div>
                     </div>

@@ -350,9 +350,8 @@ class PropertyController extends Controller
                     [$request->builtYear, $request->builtmax]);
             });
         }
- 
-        $search = $search->with('architechture','image')->latest()->get();
-        dump($search->toArray());
+
+        $search = $search->with('architechture', 'images')->latest()->get();
 
         return view('frontend.property.search', compact('search'));
     }
@@ -416,5 +415,15 @@ class PropertyController extends Controller
         dump($search->toArray());
 
         return view('frontend.property.vacation_search');
+    }
+
+    public function propertyDetails($id)
+    {
+        if ($id) {
+            $property = Property::where('id', $id)->with('architechture',
+                    'images', 'additional_information')->first();
+            
+            return view("frontend.property.details", compact('property'));
+        }
     }
 }

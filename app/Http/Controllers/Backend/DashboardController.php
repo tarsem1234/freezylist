@@ -31,21 +31,21 @@ class DashboardController extends Controller
         $rents    = Property::where('property_type',
                     config('constant.inverse_property_type.Rent'))
                 ->whereHas('architechture')
-                ->whereHas('image')
+                ->whereHas('images')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->count();
+                ->with(['architechture', 'images', 'additional_information'])->count();
 
         //get sale property
         $sales = Property::where('property_type',
                     config('constant.inverse_property_type.Sale'))
                 ->whereHas('architechture')
-                ->whereHas('image')
+                ->whereHas('images')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->count();
+                ->with(['architechture', 'images', 'additional_information'])->count();
 
         //get vacation property
-        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeeks')
-                ->with('image', 'availableWeeks')->get()->count();
+        $vacations = VacationProperty::whereHas('images')->whereHas('availableWeeks')
+                ->with('images', 'availableWeeks')->get()->count();
 
         return view('backend.dashboard',
             ['businessProfiles' => $businessProfiles, 'userUser' => $userUser,

@@ -29,9 +29,9 @@ class PropertyController extends Controller
         $rents = Property::where('property_type',
                     config('constant.inverse_property_type.Rent'))
                 ->whereHas('architechture')
-                ->whereHas('image')
+                ->whereHas('images')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->latest()->get();
+                ->with(['architechture', 'images', 'additional_information'])->latest()->get();
 
         return view('backend.rent.index', ['rents' => $rents]);
     }
@@ -41,9 +41,9 @@ class PropertyController extends Controller
         $sales = Property::where('property_type',
                     config('constant.inverse_property_type.Sale'))
                 ->whereHas('architechture')
-                ->whereHas('image')
+                ->whereHas('images')
                 ->whereHas('additional_information')
-                ->with(['architechture', 'image', 'additional_information'])->latest()->get();
+                ->with(['architechture', 'images', 'additional_information'])->latest()->get();
 
 //        $city    = City::where('id', $sales->city_id)->first();
 
@@ -52,8 +52,8 @@ class PropertyController extends Controller
 
     public function vacationIndex()
     {
-        $vacations = VacationProperty::whereHas('image')->whereHas('availableWeeks')
-                ->with('image', 'availableWeeks')->latest()->get();
+        $vacations = VacationProperty::whereHas('images')->whereHas('availableWeeks')
+                ->with('images', 'availableWeeks')->latest()->get();
 
         return view('backend.vacation.index', ['vacations' => $vacations]);
     }
@@ -63,7 +63,7 @@ class PropertyController extends Controller
     {
         $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Sale'))
-                ->with(['architechture', 'image', 'additional_information' => function($q) {
+                ->with(['architechture', 'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
                             'a_i_2.id', '=', 'additional_information.parent_id');
@@ -76,7 +76,7 @@ class PropertyController extends Controller
         $city    = City::where('id', $details->city_id)->first();
         $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
         $school  = School::where('id', $details->architechture->school_id)->first();
-
+        
         return view('backend.sale.details',
             ['details' => $details, 'school' => $school, 'state' => $state,
             'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
@@ -86,7 +86,7 @@ class PropertyController extends Controller
     {
         $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Rent'))
-                ->with(['architechture', 'image', 'additional_information' => function($q) {
+                ->with(['architechture', 'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
                             'a_i_2.id', '=', 'additional_information.parent_id');
@@ -108,7 +108,7 @@ class PropertyController extends Controller
     public function vacationDetail($id)
     {
         $vacationDetails = VacationProperty::where('id', $id)
-                ->with('image', 'availableWeeks')->first();
+                ->with('images', 'availableWeeks')->first();
 //        dd($vacationDetails->toArray());
 
         $state  = State::where('id', $vacationDetails->state_id)->first();
