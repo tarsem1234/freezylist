@@ -27,8 +27,10 @@ Route::get('searched-network', 'NetworkController@searchedNetwork')->name('searc
 
 Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
 
+// footer pages
+Route::get('about-us', 'PageController@aboutUs')->name('aboutUs');
+//
 //About Us
-Route::get('about-us', 'AboutUsController@index')->name('aboutUs');
 
 //Terms
 Route::get('terms', 'TermController@index')->name('terms');
@@ -41,7 +43,7 @@ Route::get('document-portal', 'DocumentPortalController@index')->name('documentP
 
 // Rent Sale search
 Route::get('property/search', 'PropertyController@propertySearch')->name('propertySearch');
-Route::post('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
+Route::get('property/search/view', 'PropertyController@searchedProperty')->name('searchedProperty');
 Route::get('property/details/{id}', 'PropertyController@propertyDetails')->name('propertyDetails');
 
 //Forum
@@ -81,19 +83,21 @@ Route::group(['middleware' => 'auth'],
 
         Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
 
-        Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
     });
+        Route::post('forum/topic/store', 'ForumController@store')->name('forum.topic.store');
+        Route::get('forum/reply/create', 'ForumReplyController@replyCreate')->name('reply.create');
+        Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
     //Change Password
     Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
     Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
     //property
-    Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
+    Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
 
-    Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
+    Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
 
-    Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
+    Route::get('vacation/create/{id?}', 'PropertyController@vacationCreate')->name('vacationCreate');
     Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
 
     //Learning Center

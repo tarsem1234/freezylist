@@ -28,4 +28,10 @@ class PageController extends Controller
 
         return view('frontend.information', compact('page'));
     }
+    public function aboutUs()
+    {
+        $page = Page::where('title','About Us')->first();
+//        dump($page->toArray());
+        return view('frontend.about_us.index', compact('page'));
+    }
 }

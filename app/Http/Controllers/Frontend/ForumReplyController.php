@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Frontend;
 
-use App\Models\ForumReply;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\ForumReply;
+use Auth;
 
 class ForumReplyController extends Controller
 {
@@ -20,7 +22,11 @@ class ForumReplyController extends Controller
         $forumReply->forum_id = $input['forum_id'];
         $forumReply->reply = $input['forum_reply'];
         $forumReply->save();
-        return redirect()->route('forntend.user.forums.index');
+        
+        return redirect()->back();
     }
-
+    public function replyCreate(Request $request)
+    {
+        return view('frontend.forum.create');
+    }
 }

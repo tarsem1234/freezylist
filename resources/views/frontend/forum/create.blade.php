@@ -15,33 +15,32 @@
 
                     <div id="form_text_main">
                         <div class="col-md-12">
-                            <form>
-
+                            {{ Form::open(['route' => ['frontend.forum.topic.store'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                             <div class="form-group">
                                 <label for="" class=" control-label">Topic</label>
                                 <div class="">
-                                    <input id="" class="form-control" type="text">
+                                    <input id="" name="forum_topic" class="form-control" type="text">
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <label for="" class=" control-label">Your Details</label>
                                 <div class="">
-                                    <textarea class="form-control textarea-height"></textarea>                        
+                                    <textarea name="forum_detail" class="form-control textarea-height"></textarea>
                                 </div>
                             </div>
 
 
                             <div class="form-group">
                                 <div class="col-md-12">
-                                   <div class="text-center">
-                                                        <button type="button" class="btn submit" data-dismiss="modal">submit</button>
-                                                        <button type="button" class="btn reset" data-dismiss="modal">Reset</button>
-                                                    </div>
+                                    <div class="text-center">
+                                        <button type="submit" class="btn submit" data-dismiss="modal">submit</button>
+                                        <button type="button" class="btn reset" data-dismiss="modal">Reset</button>
+                                    </div>
                                 </div><!--col-md-12-->
                             </div><!--form-group-->
-                            
-                           </form>
+
+                            {{ Form::close() }}
                         </div><!-- panel body -->
                     </div><!-- panel -->
                 </div><!-- col-md-12 -->

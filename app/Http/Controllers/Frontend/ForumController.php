@@ -39,8 +39,8 @@ class ForumController extends Controller
         $forum->topic = $input['forum_topic'];
         $forum->detail = $input['forum_detail'];
         $forum->save();
-        dd('yes');
-        return redirect()->route('forntend.user.forums.index');
+
+        return redirect()->route('frontend.forums.index')->with(['flash_success'=>'Forum saved successfully']);
         
     }
 
@@ -99,7 +99,12 @@ class ForumController extends Controller
     public function forumRepliesShow($id) {
 
         if($id){
-        $forum = Forum::where('id',$id)->with('replies')->first();
+        $forum = Forum::where('id',$id)->with(['replies.user'=>function($query1){
+            $query1->with('user_profile','business_profile');
+        },'user'=>function($query2){
+            $query2->with('user_profile','business_profile');
+        }])->first();
+//        dd($forum->toArray());
 
         return view('frontend.forum.forum_replies',['forum'=>$forum]);
         }

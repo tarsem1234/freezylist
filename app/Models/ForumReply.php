@@ -14,4 +14,8 @@ class ForumReply extends Model {
         return $this->belongsTo('App\Models\Forum');
     }
 
+    public function user() {
+        return $this->belongsTo('App\Models\Access\User\User');
+    }
+
 }
