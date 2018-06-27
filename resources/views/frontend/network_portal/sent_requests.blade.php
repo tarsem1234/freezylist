@@ -1,82 +1,283 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Sales'))
+@section ('title', ('Send Requests'))
+{{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/forum.css')) }}
 
 @section('content')
-<div class="col-md-9 col-sm-9">
-    <h4>My Received Requests</h4>
-    <div class="">
-        <div id="previewmessage" style="margin:10px; text-align:center;"></div>
-        <?php if (!$requests->count()) { ?>
-            <div class="row" id="home-rent-col" style="min-height:30px;">
-                <div class="col-md-7 col-sm-7" align="center" style="width:100%!important;">
-                    You don't have any new requests pending for approval.&nbsp;</div>
-            </div>
-        <?php } else { ?>
-            <table class="tablemsg table-bordered">
-                <thead>
-                    <tr>
-                        <th>Request Sent to</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th colspan="2" style="width: 30px; text-align:center;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($requests as $request)
-                    <tr>
-                        <td>
-                            @if($request->request_to_user->user_profile)
-                            <a href="{{route('frontend.network.userDetails',$request->request_to_user->id)}}">{{$request->request_to_user->user_profile->full_name}}</a>
-                            @endif
-                            @if($request->request_to_user->business_profile)
-                            <a href="{{route('frontend.network.userDetails',$request->request_to_user->id)}}">{{$request->request_to_user->business_profile->company_name}}</a>
-                            @endif
-                        </td>
-                        <td>{{$request->created_at}}</td>
-                        <td>@if($request->status==0) Pending @else Accepted @endif</td>
-                        <td>
-                            <a data-toggle="modal" data-target="#confirm-reject" style="cursor:pointer;">Cancel Request</a>
-                            <div class="modal fade" id="confirm-reject" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="err" id="add_err_fav_con"></div>
-                                                <div class="col-md-12 col-sm-12" id="favdiv">
-                                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
-                                                        <div id="usersignip-form">
-                                                            <div class="form-group">
-                                                                <div>
-                                                                    <p>Are you sure you want to cancel this request?</p>
-                                                                    <a href="{{ route('frontend.cancel.request',$request->to_user_id) }}" class="btn btn-default" style="width: 100px;">Confirm</a>
-                                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </form>
+
+<div class="forum-page signer-page dashboard-page associates profile-view">    
+    <div class="container">
+        <div class="row content">
+                @include('frontend.includes.sidebar')           
+            <div class="col-md-9 col-sm-8">
+                <div class="right-dashboard-div">
+                    <div class="profile right-dashboard-div-text">
+                        <div class="row"> 
+                            <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                <h4>Send Requests</h4>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive">
+                                <table class="table table-striped ">
+                                    <thead>
+                                        <tr>
+                                        <th>My Request Send</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        <?php } ?>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                         <tr>
+                                        <td>xxxxxx</td>
+                                        <td>2018-06-19 / 07:54:06</td>
+                                        <td>Pending</td>
+                                        <td><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                    </div>
+                                                    <div class="modal-footer text-center">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </td>
+                                        </tr>
+                                        
+                                    </tbody>
+                                </table><!--table-->
+
+                            </div><!-- col-md-12 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
     </div>
 </div>
 @endsection
-
 @section('after-scripts')
-
 <script>
     $(document).ready(function () {
 
 
-
+    });
 </script>
 @endsection

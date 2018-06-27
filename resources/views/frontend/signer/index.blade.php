@@ -13,7 +13,6 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-
                         <div class="row"> 
                             <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6">
                                 <h4>My Signer</h4>
