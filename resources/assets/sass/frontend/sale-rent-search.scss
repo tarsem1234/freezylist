@@ -193,6 +193,7 @@ body {
    display:none;
    .img-map {
       padding: 0 0;
+      height: 600px;
    }
    .house-images-row {
       .properties-for-sale-heading {
@@ -391,10 +392,19 @@ body {
 
 
 /*details-page*/
+.btn {
+   text-transform: uppercase;
+   border-radius: 22px;
+   background-clip: border-box;
+   outline: 0;
+   text-decoration: none;
+   cursor: pointer;
+}
 .all-details-div {
    border: 1px solid #d2cece;
    border-radius: 5px;
    background-color: #fff;
+   margin: 0 15px;
    .price-heading {
       border-bottom: 1px solid #dddddd;
       h4 {
@@ -412,19 +422,136 @@ body {
          border-radius: 20px;
          background-color: #25bbe2;
          color: #ffffff;
-         font-size: 11px;
-         font-weight: 400;
+         font-weight: 600;
          line-height: 10px;
          padding: 10px 22px;
-         cursor: pointer;
-         text-transform: uppercase;
          margin: 9px 0;
+         font-size: 13px;
       }
       a:hover {
          background-color: transparent;
          border-color: #25bbe2;
          color: #25bbe2;
       }
+   }
+   .property-info-tabs {
+      background-color: #222;
+      ul {
+         border-bottom: none;
+         margin: 0;
+         padding-left: 0;
+         /*margin-bottom: 0;*/
+         list-style: none;
+         li {
+            margin-left: 20px;
+            margin-bottom: 0;
+            float: left;
+            position: relative;
+            display: block;
+            margin-left:0;
+            a {
+               background-color: #92c800;
+               color: #fff;
+               border: solid 2px #92c800;
+               border-radius: 22px;
+               margin: 10px 5px;
+               padding: 11.5px 36px;
+               font-size: 13px;
+               font-weight: 500;
+               line-height: 1.42857143;
+
+            }
+            a:hover {  
+               color:#92c800;
+               border: solid 2px #92c800;
+               background-color: transparent;
+            }
+            a:focus {  
+               background-color: #92c800;
+               color: #fff;
+               border: solid 2px #92c800;
+            }
+            .overview {
+               margin-left:0 !important;
+            } 
+         }
+      }
+   }
+   #overview,#schools,#photos {
+      .overview-headings-values {
+         h2 {
+            color: #222222;
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 23px;
+            margin-top: 18px;
+            text-transform: uppercase;
+         }
+         p {
+            color: #727272;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 23px;
+            margin-bottom: 18px;
+         }
+      }
+      .general-information {
+         h2 {
+            margin-bottom: 18px;
+         }
+      }
+      .general-information-li {
+         padding: 30px 0;
+         .left-div {
+            padding-right: 0;
+         }
+         .right-div {
+            padding-left: 0;
+         }
+      }
+      .bg-grey {
+         background-color: #f7f7f6;
+         border:1px solid #f7f7f6;
+      }
+      .btn-favorite {
+         a {
+            color: #fff;
+            border: 1px solid #25bbe2;
+            border-radius: 22px;
+            background-color: #25bbe2;
+            float: left;
+            padding: 11.5px 36px;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.42857143;
+            margin: 30px 0;
+         }
+         a:hover {
+            color:  #25bbe2;
+            border-color:  #25bbe2;
+            background-color: transparent;
+         }
+      }
+   }
+}
+.btn-back {
+   padding: 11.5px 15px;
+   a {
+      color: #fff;
+      border: 1px solid #25bbe2;
+      border-radius: 22px;
+      background-color: #25bbe2;
+      float: left;
+      padding: 11.5px 36px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.42857143;
+
+   }
+   a:hover {
+      color:  #25bbe2;
+      border-color:  #25bbe2;
+      background-color: transparent;
    }
 }
 

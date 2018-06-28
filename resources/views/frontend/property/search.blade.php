@@ -6,7 +6,6 @@
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
 
-
 @section('content')
 <div class="row">
    <div class="rent-listings-bg-img">
@@ -283,12 +282,10 @@
 
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&callback=initMap"
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"
 ></script>
 <script>
-//   $(function () {
                         $(document).ready(function () {
-
                            var map;
                            function initMap() {
                               map = new google.maps.Map(document.getElementById('map'), {
@@ -297,23 +294,24 @@
                               });
                            }
                            initMap();
-
-
                            $(".btn-less-filters").click(function () {
                               $(".less-filter").hide();
                            });
                            $(".btn-more-filters").click(function () {
                               $(".less-filter").show();
                            });
-                           $(".btn-search").click(function (e) {
-                              e.preventDefault();
+<?php if (isset($search)) { ?>
                               $(".images-row").show();
-                           });
+                              $(".btn-search").click(function (e) {
+                                 e.preventDefault();
+                                 $(".images-row").show();
+                              });
+<?php } ?>
+
+
                         });
 
-//   });
-
-
 </script>
+
 
 @endsection 
