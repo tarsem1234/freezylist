@@ -21,7 +21,7 @@
                     <time class="comment__time">{{date("d F Y", strtotime($forum->created_at))}}</time>
 
                 </div>
-                <?php if ($forum->replies) { ?>
+                <?php if ($forum->replies->count()) { ?>
                     <div class="reply-text">Total Reply : {{$forum->replies->count()}}</div>
                     @foreach($forum->replies as $reply)
                     <div class="depth-1 comment">
@@ -50,6 +50,7 @@
                 <?php } else { ?>
                     <h4>No Replies.</h4>
                 <?php } ?>
+                @if(Auth::check())
                 <div class="panel-heading"><span class="black-text">Leave</span> Reply</div>
                 <div class="panel-body">
 
@@ -76,6 +77,7 @@
                         </div><!-- panel body -->
                     </div><!-- panel -->
                 </div><!-- col-md-12 -->
+                @endif
             </div><!-- con-md-12 -->
         </div><!-- row -->
     </div>
