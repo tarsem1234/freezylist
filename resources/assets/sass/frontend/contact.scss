@@ -145,10 +145,10 @@ body {
         font-weight: 700;
         font-size: 12px;
         margin-bottom: 15px;
-        padding: 2px 20px !important;
+        padding: 12px 20px !important;
         color: #000 !important;
         opacity: 1;
-        height: 45px !important;
+        min-height: 45px !important;
     }
     .form-control:focus {
         outline: #f0f0f0;
@@ -162,14 +162,14 @@ body {
     input.btn.btn-primary{
         margin: 50px auto;
         text-align: center;
-        border-radius: 10px;
+        border-radius: 20px;
         border: none;
         background: #25bbe2;
         margin-bottom: 120px;
         text-transform: uppercase;
         display: block;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 4600;
         padding: 13px 20px;
     }
     input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
@@ -258,25 +258,26 @@ body {
             line-height: 28px;
             padding: 30px 30px;
         }
-    
 
-    .btn-primary {
-        margin: 20px auto;
-        background: #25bbe2;
-        margin-bottom: 80px  !important;
-    }
-}
 
-@media screen and (max-width: 767px) {
-     #form_text_main{ 
-         p {
-            margin-bottom: 10px;
-            line-height: 28px;
-            padding: 10px 0px;
+        .btn-primary {
+            margin: 20px auto;
+            background: #25bbe2;
+            margin-bottom: 80px  !important;
         }
     }
 
-    .btn-primary {
-        margin-bottom: 20px;
+    @media screen and (max-width: 767px) {
+        #form_text_main{ 
+            p {
+                margin-bottom: 10px;
+                line-height: 28px;
+                padding: 10px 0px;
+            }
+        }
+
+        .btn-primary {
+            margin-bottom: 20px;
+        }
     }
 }

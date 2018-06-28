@@ -2,8 +2,14 @@
 @section ('title', ('User-Profile'))
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
+<style>
+    .panel {
+    margin: 10px 0px 0px !important;
+    }
+</style>
 @section('content')
 {{-- dd($user->toArray()) --}}
+
 
 <div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
     @if(isset($user->user_profile))
@@ -13,9 +19,20 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
+
+
+
+<div class="dashboard-page profile-view">    
+    <div class="container">
+        <div class="row content">
+            @include('frontend.includes.sidebar')
+            <div class="col-md-9 col-sm-8">
+
+
+
 <div class="register-page">
-    <div class="row">
-        <div class="col-md-6 col-md-offset-3">
+                    <div class="right-dashboard-div">
+                    <div class="profile right-dashboard-div-text">
             <div class="panel panel-default">
                 <div class="panel-heading"><span class="black-text">Edit</span>Profile</div>
                 <div class="panel-body">
@@ -264,8 +281,13 @@
                     @endif
 
                     <div class="form-group">
-                        <div class="">
+                        <div class="text-center">
                             <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="text-center">
                             <a href="myprofile.php" class="buttonfie">Cancel</a>
                         </div>
                     </div>
@@ -276,7 +298,14 @@
     </div>
 </div>
 
-@endsection
+        </div><!--col-9-->
+    </div><!--row-->
+</div><!--container-->
+</div><!--dashboard-->
+                
+                
+ 
+                @endsection
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 @section('after-scripts')
 <script>

@@ -9,7 +9,7 @@
 <div class="forum-page signer-page dashboard-page associates profile-view">    
     <div class="container">
         <div class="row content">
-                @include('frontend.includes.sidebar')           
+            @include('frontend.includes.sidebar')           
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
@@ -30,7 +30,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                      <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -53,7 +53,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -76,7 +76,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -99,7 +99,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -122,7 +122,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -145,7 +145,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -168,7 +168,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -191,7 +191,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -214,7 +214,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -237,7 +237,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                         <td>xxxxxx</td>
                                         <td>2018-06-19 / 07:54:06</td>
                                         <td>Pending</td>
@@ -260,7 +260,7 @@
                                         </div>
                                         </td>
                                         </tr>
-                                        
+
                                     </tbody>
                                 </table><!--table-->
 
@@ -269,7 +269,7 @@
                     </div>
                 </div>
             </div>
-          </div>
+        </div>
     </div>
 </div>
 @endsection
