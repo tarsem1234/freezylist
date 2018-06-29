@@ -212,9 +212,8 @@ class NetworkController extends Controller
 
     public function deleteConnection($id)
     {
-        if (Auth::check()) {
-            if (Network::where('from_user_id', Auth::id())
-                    ->where('to_user_id', $id)->forcedelete()) {
+        if (Auth::check() && $id) {
+            if (Network::where('id', $id)->forcedelete()) {
                 return redirect()->back()->withFlashSuccess('Connection removed successfully');
             }
             return redirect()->back()->withFlashWarning('Connection did not removed.');

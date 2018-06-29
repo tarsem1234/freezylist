@@ -2,11 +2,17 @@
 
 @section ('title', ('network-portal'))
 {{ Html::style(mix('css/contact.css')) }}
+{{ Html::style(mix('css/dashboard.css')) }}
+<style>
+    body {
+    background-color: #fff !important;
+}
+</style>
 @section('content')
 
 
 
-<div class="contact-page body-color network"> 
+<div class="contact-page body-color">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -131,44 +137,69 @@
 <?php if (isset($search)) { ?>
 @foreach($search as $user)
 {{-- dd($user->toArray()) --}}
-    <div class="col-md-6" id="left-col" style="float: left;">
-        <div class="row" id="home-rent-col">
-            <div class="col-md-5 col-sm-5" style="float: left;">
-                <img src="http://www.freezylist.com/img/no_image_available.jpg" width="303px" class="img-responsive" id="userimage" alt="Responsive image">
+<div class="container network dashboard-page associates profile-view"> 
+    
+        <div class="row">
+          <div class="col-md-6" id="left-col" class="profile-sidebar">
+              
+            <div class="col-md-3 col-sm-12 profile-userpics">
+                <img src="http://www.freezylist.com/img/no_image_available.jpg"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
             </div>
-            <div class="col-md-7 col-sm-7" style="float: left;">
+            <div class="col-md-6 col-sm-12">
                 @if($user->user_profile)
                 <p>{{ $user->user_profile->full_name }}</p>
                 @endif
                 @if($user->business_profile)
                 <p>{{ $user->business_profile->company_name }}</p>
                 @endif
-                <table class="table">
-                    <tbody>
-                        <tr>
-                            <td colspan="2">City : @if($user->city){{ $user->city }} @else NA @endif</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">State : @if($user->city)<?php echo findState($user->state_id);  ?> @else NA @endif</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">Zip : @if($user->city){{ $user->zip_code }} @else NA @endif</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">County : @if($user->city){{ $user->county }} @else NA @endif</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">Account Type : @if($user->user_profile) User @else Business @endif</td>
-                        </tr>
-                    </tbody>
-                </table>
+              
+                <p><span class="heading-head">City :</span> @if($user->city){{ $user->city }} @else NA @endif</p>
+                            <p><span class="heading-head">State :</span> @if($user->city)<?php echo findState($user->state_id);  ?> @else NA @endif</p>
+                            <p><span class="heading-head">Zip :</span> @if($user->city){{ $user->zip_code }} @else NA @endif</p>                           
+                            <p><span class="heading-head">County :</span> @if($user->city){{ $user->county }} @else NA @endif</p>
+                            <p><span class="heading-head">Account Type :</span> @if($user->user_profile) User @else Business @endif</p>
+                           
                 <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
-                <div class="col-xs-4 pull-right">
-                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="10%" data-points="0">
-                </div>
+                
             </div>
+              
+              <div class="col-xs-3 pull-right">
+                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="100%" data-points="0">
+                </div>
+        
         </div>
-    </div>
+
+          <div class="col-md-6" id="left-col" class="profile-sidebar">
+              
+            <div class="col-md-3 col-sm-12 profile-userpics">
+                <img src="http://www.freezylist.com/img/no_image_available.jpg" class="img-responsive img-circle" id="userimage" alt="Responsive image">
+            </div>
+            <div class="col-md-6 col-sm-12">
+                @if($user->user_profile)
+                <p>{{ $user->user_profile->full_name }}</p>
+                @endif
+                @if($user->business_profile)
+                <p>{{ $user->business_profile->company_name }}</p>
+                @endif
+              
+                <p><span class="heading-head">City :</span> @if($user->city){{ $user->city }} @else NA @endif</p>
+                            <p><span class="heading-head">State :</span> @if($user->city)<?php echo findState($user->state_id);  ?> @else NA @endif</p>
+                            <p><span class="heading-head">Zip :</span> @if($user->city){{ $user->zip_code }} @else NA @endif</p>                           
+                            <p><span class="heading-head">County :</span> @if($user->city){{ $user->county }} @else NA @endif</p>
+                            <p><span class="heading-head">Account Type :</span> @if($user->user_profile) User @else Business @endif</p>
+                           
+                <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
+                
+            </div>
+              
+              <div class="col-xs-3 pull-right">
+                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="100%" data-points="0">
+                </div>
+        
+        </div>
+
+        </div>
+     </div>
 @endforeach
 <?php } ?>
 @endsection

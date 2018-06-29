@@ -162,15 +162,15 @@ body {
     input.btn.btn-primary{
         margin: 50px auto;
         text-align: center;
-        border-radius: 20px;
+        border-radius: 20px  !important;
         border: none;
         background: #25bbe2;
-        margin-bottom: 120px;
+        margin-bottom: 100px;
         text-transform: uppercase;
         display: block;
         font-size: 14px;
         font-weight: 4600;
-        padding: 13px 20px;
+        padding: 5px 27px  !important;
     }
     input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
         color: #fff;
