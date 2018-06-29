@@ -17,7 +17,7 @@
                                 @if($user->image)
                                 <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
                                 @else
-                                <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                <img src="{{ asset('img/frontend/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
                             </div>
                             <div class="profile-usertitle">
@@ -61,10 +61,14 @@
                             <!-- END MENU -->
                     
                     <div class="signer-buttons">
-                       <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button"class="btn btn-default">Friend</a>
-                       <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">Send Message</a>
-                       <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">back</a>
-                       
+                    <?php  if ($network) { ?>
+                       <a type="button"class="btn btn-default">Friend</a>
+                    <?php } else { ?>
+                       <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
+                    <?php } ?>
+                       <a type="button" class="btn btn-default">Send Message</a>
+                       <a href="{{route('frontend.searched.network')}}" type="button" class="btn btn-default">back</a>
+
                     </div>
                         </div><!--profile-sidebar-->
                     </div>

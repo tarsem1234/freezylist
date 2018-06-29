@@ -112,6 +112,7 @@ Route::group(['middleware' => 'auth'],
     //Favorites
     Route::get('favorites', 'FavoriteController@index')->name('favorites');
     Route::get('favorite/store', 'FavoriteController@favoriteStore')->name('favorite.store');
+    Route::get('favorite/delete/{$id}', 'FavoriteController@favoriteDelete')->name('favorite.delete');
     //Edit Loggedin Profile
     Route::get('profile/', 'RegisterController@profile')->name('profile.view');
     Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
@@ -127,6 +128,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
     Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
+    Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
 
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
