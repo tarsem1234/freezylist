@@ -111,22 +111,22 @@
    </div>
    <div class="col-sm-12 property-info-tabs">
       <ul id="ere-features-tabs" class="nav nav-tabs hidden-xs">
-         <li><a href="#overview" class="overview" data-toggle="tab" aria-expanded="true">Overview</a>
+         <li><a href="#" class="overview btn" data-toggle="tab" aria-expanded="true">Overview</a>
          </li>
-         <li><a href="#schools" data-toggle="tab" aria-expanded="false">Schools</a>
+         <li><a href="#" class="schools btn" data-toggle="tab" aria-expanded="false">Schools</a>
          </li>
-         <li><a href="#photos" data-toggle="tab" aria-expanded="false">Photos</a>
+         <li><a href="#" class="photos btn" data-toggle="tab" aria-expanded="false">Photos</a>
          </li>
       </ul>
    </div>
    <!--<div class="tab-content">-->
 
-   <div class="col-sm-12" id="overview">
-      <div class="overview-details overview-headings-values">
+   <div class="col-sm-12" id="overview-details">
+      <div class="all-headings-values">
          <h2>Property Details</h2>
          <p>@if($property->architechture->describe_your_home){{ $property->architechture->describe_your_home }} @else {{ $notAvailable }}  @endif</p>
       </div>
-      <div class="row general-information overview-headings-values bg-grey">
+      <div class="row general-information all-headings-values bg-grey">
          <div class="col-sm-12">
             <h2>General Information</h2>
          </div>
@@ -348,7 +348,7 @@
             </div>
          </div>
       </div>
-      <div class="row interior-features overview-headings-values bg-grey">
+      <div class="row interior-features all-headings-values bg-grey">
          <div class="col-sm-12">
             <h2>Interior Features</h2>
             <span>
@@ -368,7 +368,7 @@
          </div>
       </div>
 
-      <div class="row exterior-features overview-headings-values">
+      <div class="row exterior-features all-headings-values">
          <div class="col-sm-12">
             <h2>Exterior</h2>
             <span>
@@ -387,7 +387,7 @@
             </span>
          </div>
       </div>
-      <div class="row appliances overview-headings-values bg-grey">
+      <div class="row appliances all-headings-values bg-grey">
          <div class="col-sm-12">
             <h2>Appliances</h2>
             <span>
@@ -406,7 +406,7 @@
             </span>
          </div>
       </div>
-      <div class="row parkings overview-headings-values">
+      <div class="row parkings all-headings-values">
          <div class="col-sm-12">
             <h2>Parkings</h2>
             <span>
@@ -425,7 +425,7 @@
             </span>
          </div>
       </div>
-      <div class="row additional-features overview-headings-values bg-grey">
+      <div class="row additional-features all-headings-values bg-grey">
          <div class="col-sm-12">
             <h2>Additional Features</h2>
             <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
@@ -435,9 +435,8 @@
          <a href="#" class="btn">Favorites</a>
       </div>
    </div>
-
-   <div class="col-sm-12" id="schools">
-      <div class="overview-headings-values">
+   <div id="schools-details">
+      <div class="col-sm-12 bg-grey all-headings-values">
          <h2>Nearby Schools</h2>
          <p>School District:-<span>@if($school){{ $school->school_district }} @else {{ $notAvailable }} @endif</span></p>
          <p>
@@ -445,11 +444,10 @@
          </p>
       </div>
    </div>
-
-   <div class="col-sm-12" id="photos">
-      <div class="overview-headings-values">
+   <div id="photos-details">
+      <div class="col-sm-12 bg-grey all-headings-values">
          <h2>Photo Gallery</h2>
-         <div class="col-sm-6">
+         <div class="col-sm-6 img-photo-gallery">
             <a class="thumbnail">
                <?php if ($property->images) { ?>
                   @foreach($property->images as $image)
@@ -462,9 +460,7 @@
          </div>
       </div>
    </div>
-   <!--</div>-->
-   <!--</div>-->
-</div>
+</div> 
 <div class="col-sm-12 btn-back">
    <a href="{{ route('frontend.propertySearch') }}" class="btn">Back</a>
 </div>
@@ -476,5 +472,16 @@
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
+   $(document).ready(function () {
+      $(".overview").click(function () {
+         $("#overview-details").show();
+      });
+      $(".schools").click(function () {
+         $("#schools-details").show().$("#overview-details").hide();
+      });
+      $(".photos").click(function () {
+         $("#photos-details").show();
+      });
+   });
 </script>
 @endsection

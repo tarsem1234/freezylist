@@ -477,8 +477,8 @@ body {
          }
       }
    }
-   #overview,#schools,#photos {
-      .overview-headings-values {
+   #overview-details,#schools-details,#photos-details {
+      .all-headings-values {
          h2 {
             color: #222222;
             font-size: 26px;
@@ -500,13 +500,22 @@ body {
             margin-bottom: 18px;
          }
       }
-      .general-information-li {
+      .general-information-li {  
          padding: 30px 0;
          .left-div {
             padding-right: 0;
          }
          .right-div {
             padding-left: 0;
+         }
+         .left-div,.right-div {
+            table{
+               tr {
+                  th {
+                     width: 50%;
+                  }
+               }
+            }
          }
       }
       .bg-grey {
@@ -533,6 +542,34 @@ body {
          }
       }
    }
+   #schools-details {
+      display:none;
+      .bg-grey {
+         background-color: #f7f7f6;
+         border:1px solid #f7f7f6;
+
+         p {
+            color: #000; 
+            span {
+               color: #727272;
+            }
+            a {
+               text-decoration: none;
+            }
+         }
+      }
+   }
+
+   #photos-details {
+      display:none;
+      .bg-grey {
+         background-color: #f7f7f6;
+         border:1px solid #f7f7f6;
+         .img-photo-gallery { 
+            padding: 0 0;
+         }
+      }
+   }
 }
 .btn-back {
    padding: 11.5px 15px;
@@ -554,4 +591,5 @@ body {
       background-color: transparent;
    }
 }
+
 
