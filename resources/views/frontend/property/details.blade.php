@@ -1,6 +1,6 @@
-{{ dump($additional_information->toArray()) }}
+{{-- dump($additional_information->toArray()) --}}
 @extends ('frontend.layouts.app')
-@section ('title', ('Details')))
+@section ('title', ('Details'))
 
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -9,118 +9,91 @@
 
 @section('content')
 
-<!--<style>
-   .table-heading{
-      width: 125px;
-      border-left: 1px solid #ccc;
-   }
-   td, th{
-      border-right: 1px solid #ccc;
-      border-bottom: 1px solid #ccc;
-      text-align: left;
-      border-top: 1px solid #ddd !important;
-   }  
-   th{
-   }
-   #overview h3{
-      padding: 0 0 0 15px;
-   }
-   #schools p{
-      padding: 0 0 0 15px;
-   }
-   .bld {
-      font-size: 22px;
-   }
-   hr {
-      border: #999 1px solid !important;
-   }
-   #settings-pills,#photos hr {
-      margin-left: 20px;
-      margin-right: 20px;
-   }
-
-</style>-->
-
-<div class="row">
-   <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
-      <?php $notAvailable = "NA" ?>
-
-
-      <span>@if($property->street_address){{ $property->street_address }} @else {{ $notAvailable }} @endif</span>
-      <hr>
-      <!--if property field is not available-->
-      <div class="row">
-         <div class="col-md-6">
-            <table class="table">
-               <tbody>
-                  <tr>
-                     <th class="table-heading">Baths</th>
-                     <td>@if($property->architechture->baths){{ $property->architechture->baths }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">Year Built</th>
-                     <td>@if($property->architechture->year_built){{ $property->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">City</th>
-                     <td>@if($city){{ $city->city }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">County</th>
-                     <td>@if($county){{ $county->county }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-               </tbody>
-            </table>
-         </div>
-         <div class="col-md-6">
-            <table class="table">
-               <tbody>
-                  <tr>
-                     <th class="table-heading">Beds</th>
-                     <td>@if($property->architechture->beds){{ $property->architechture->beds }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">Plot Size(Sq Ft)</th>
-                     <td>@if($property->architechture->plot_size){{ $property->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">State</th>
-                     <td>@if($state->state){{ $state->state }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">Zip Code</th>
-                     <td>@if($zipCode){{ $zipCode->zipcode }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-                  <tr>
-                     <th class="table-heading">Townhouse/APT#</th>
-                     <td>@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
-                  </tr>
-               </tbody>
-            </table>
-         </div>
+<div class="row img-slider-row bg-white-border">
+   <?php $notAvailable = "NA" ?>
+   <div class="col-sm-4 left-div-img">
+      <a class="thumbnail">
+         <?php if ($property->images) { ?>
+            @foreach($property->images as $image)
+            <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="">
+            @endforeach
+         <?php } else { ?>
+            <p>NA</p>
+         <?php } ?>
+      </a>
+   </div>
+   <div class="col-sm-8 right-div-data">
+      <div class="col-sm-12 additional-features-row">
+      <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
+      <h3>Days on Market :<span>29 days</span> </h3>
       </div>
+      <div class="col-sm-4">
+         <table class="table">
+            <tbody>
+               <tr>
+                  <th class="table-heading">Baths</th>
+                  <td>@if($property->architechture->baths){{ $property->architechture->baths }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">Year Built</th>
+                  <td>@if($property->architechture->year_built){{ $property->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">City</th>
+                  <td>@if($city){{ $city->city }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">County</th>
+                  <td>@if($county){{ $county->county }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">Beds</th>
+                  <td>@if($property->architechture->beds){{ $property->architechture->beds }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+      <div class="col-sm-4">
+         <table class="table">
+            <tbody>
+               <tr>
+                  <th class="table-heading">Plot Size(Sq Ft)</th>
+                  <td>@if($property->architechture->plot_size){{ $property->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">State</th>
+                  <td>@if($state->state){{ $state->state }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">Zip Code</th>
+                  <td>@if($zipCode){{ $zipCode->zipcode }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+               <tr>
+                  <th class="table-heading">Townhouse/APT#</th>
+                  <td>@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
+               </tr>
+            </tbody>
+         </table>
+   </div>
    </div>
 </div>
 
-
-
-<div class="row all-details-div">
+<div class="row all-details-div bg-white-border">
    <div class="col-sm-12 price-heading">
       <h4 class="bld">Price :<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
       <a href="#" class="btn btn-contact-seller">Contact Seller</a>
    </div>
    <div class="col-sm-12 property-info-tabs">
       <ul id="ere-features-tabs" class="nav nav-tabs hidden-xs">
-         <li><a href="#" class="overview btn" data-toggle="tab" aria-expanded="true">Overview</a>
+         <li><a href="#" class="overview btn" data-show="overview-details" data-toggle="tab" aria-expanded="true">Overview</a>
          </li>
-         <li><a href="#" class="schools btn" data-toggle="tab" aria-expanded="false">Schools</a>
+         <li><a href="#" class="schools btn" data-show="schools-details" data-toggle="tab" aria-expanded="false">Schools</a>
          </li>
-         <li><a href="#" class="photos btn" data-toggle="tab" aria-expanded="false">Photos</a>
+         <li><a href="#" class="photos btn" data-show="photos-details" data-toggle="tab" aria-expanded="false">Photos</a>
          </li>
       </ul>
    </div>
    <!--<div class="tab-content">-->
-
    <div class="col-sm-12" id="overview-details">
       <div class="all-headings-values">
          <h2>Property Details</h2>
@@ -473,14 +446,9 @@
 
 <script>
    $(document).ready(function () {
-      $(".overview").click(function () {
-         $("#overview-details").show();
-      });
-      $(".schools").click(function () {
-         $("#schools-details").show().$("#overview-details").hide();
-      });
-      $(".photos").click(function () {
-         $("#photos-details").show();
+      $('#ere-features-tabs a').on('click', function () {
+         var $this = $(this);
+         $('#' + $this.attr('data-show')).show().siblings().hide();
       });
    });
 </script>
