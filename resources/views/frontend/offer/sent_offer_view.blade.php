@@ -14,62 +14,54 @@
     <div class="container offers-page">
     <div class="col-lg-12"> <h4>Offer To : aman chandra</h4></div>
             <div class="col-lg-12" id="mymessagesviewreply-box">
-        
-        
-        
-        
-        
         <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
             <tbody>
                 <tr>
-                    <td><p><strong>Offer Price :</strong> <span>12</span></p></td>
-                 
-                   
+                    <td><p><strong>Offer Price :</strong> <span>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </span></p></td>
                 </tr>
                  <tr>
-                   
-                    <td><p><strong>Listing Type :</strong> <span> Sale</span> </p>
+                    <td><p><strong>Listing Type :</strong> <span> @if( $offer->type) {{ config('constant.property_type.'. $offer->type) }} @endif</span> </p>
                     </td>
                 </tr>
                 <tr>
-                    <td><p><strong>Any Closing Cost Assistance Requested? :</strong> <span> Yes</span> </p></td>
-                  
+                    <td><p><strong>Any Closing Cost Assistance Requested? :</strong> <span> @if( $offer->closing_cost_requested) {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested) }} @else NA @endif</span> </p></td>
                 </tr>
                 <tr>
-                    <td><p><strong>Percentage of Price :</strong> <span> NA </span></p></td>
-                   
+                    <td><p><strong>Percentage of Price :</strong> <span> @if( $offer->percentage_of_price) {{  $offer->percentage_of_price }} @else NA @endif </span></p></td>
                 </tr>
                 <tr>
-                    
-                    <td><p><strong>Fixed $ Amount :</strong> <span> 22 </span></p></td>
+                    <td><p><strong>Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
                 </tr>
                 <tr>
-                    <td><p><strong>Any Contingencies :</strong> <span> Yes</span> </p></td>
-                    
+                    <td><p><strong>Any Contingencies :</strong> <span> @if( $offer->any_contingencies) {{ config('constant.any_contingencies.'. $offer->any_contingencies) }} @else NA @endif</span> </p></td>
                 </tr>
                 <tr class="details_text">
-                    <td colspan="2"><p><strong>Details :</strong>    </p></td>
+                    <td colspan="2"><p><strong>Details :</strong>  @if( $offer->contingencies_explain) {{ config('constant.any_contingencies.'. $offer->contingencies_explain) }} @else NA @endif  </p></td>
                 </tr>
                 <tr>
                     <td colspan="2"><p><strong>Loan Status :</strong><span> Not Approved</span></p></td>
                 </tr>
                 <tr>
-                    <td colspan="2"><p><strong>Source of cash :</strong>  <span>dd</span> </p></td>
+                    <td colspan="2"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
                 </tr>
                 <tr>
-                    <td colspan="2"><p><strong>Optional Message to Seller/Buyer :</strong> <span> sdfsdf</span> </p></td>
+                    <td colspan="2"><p><strong>Optional Message to Seller/Buyer :</strong> <span> @if( $offer->optional_message) {{  $offer->optional_message }} @else NA @endif</span> </p></td>
                 </tr>
                 <tr>
-                    <td> <p><strong>Status :</strong>  <span> Pending</span> </p></td>
+                    <td> <p><strong>Status :</strong>  <span> @if( $offer->status == config('constant.offer_status.pending'))  Pending @else Approved @endif</span> </p></td>
                 </tr>
                  <tr>
-                    <td><p><strong>Offer Date :</strong> <span>2018-06-13 08:16:42</span></p></td>
+                    <td><p><strong>Offer Date :</strong> <span>{{  $offer->created_at }}</span></p></td>
                 </tr>
                 <tr>
                     <td colspan="2">
                         <p><strong>Attached Qualification Document :</strong>&nbsp;
-                                                        <a class="download_btn" href="http://freezylist.lusites.xyz/storage/2018-06-12-06-56-28/CgFd1fNs8EFuvslGXu9hInAqiFTFnunDqybTvT2z.jpeg" target="_blank">Download</a>
-                                                    </p>
+                            @if( $offer->doc_path)
+                            <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" class="download_btn">Download</a>
+                            @else
+                            NA
+                            @endif
+                        </p>
                     </td>
                 </tr>
             </tbody>
@@ -77,8 +69,13 @@
         
         
         <div class="bottom_btns" style="text-align: right;">
-            <a href="http://freezylist.lusites.xyz/sent-offers"> <button type="button" class="btn btn-default submit">Back</button></a>
-            <a href="http://www.freezylist.com/salesdetails.php?listingid=182" target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
+            <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
+            <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
+            <?php if($offer->status == 0) { ?>
+            <!--<a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>-->
+            <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
+            <a href="{{route('frontend.offer')}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>
+            <?php } ?>
         </div>
     </div>
 </div>

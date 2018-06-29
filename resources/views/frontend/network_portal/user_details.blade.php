@@ -17,7 +17,7 @@
                                 @if($user->image)
                                 <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
                                 @else
-                                <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                <img src="{{ asset('img/frontend/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
                             </div>
                             <div class="profile-usertitle">
@@ -28,18 +28,18 @@
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
-                                        <p>Name:<span></span>{{$user->user_profile->full_name}}</p>
+                                        <p><span class="heading-head">Name:</span>{{$user->user_profile->full_name}}</p>
                                     </li>
                                     <li>
-                                        <p> Interests:
+                                        <p> <span class="heading-head">Interests:</span>
                                             @foreach($user->user_profile->user_interests as $interest)
-                                            <span class="alert alert-info" style="padding:6px;margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                            <span class="alert alert-info" style="padding:4px 21px; margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
                                             @endforeach
                                         </p>
                                     </li>
 
                                     <li>
-                                        <p>Member Since: {{date("d F Y", strtotime($user->created_at))}}</p>
+                                        <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
                                     </li>
 
                                     <li>
@@ -51,19 +51,25 @@
                                             }
                                         }
                                         ?>
-                                        <p>Account Standing: {{$points}}</p>
+                                        <p><span class="heading-head">Account Standing:</span>  {{$points}}</p>
                                     </li>
                                     <li>
-                                        <p>Total Connections: 0</p>
+                                        <p><span class="heading-head">Total Connections:</span> Total Connections: 0</p>
                                     </li>
                                 </ul>
                             </div>
                             <!-- END MENU -->
-                            <div class="profile-userbuttons text-center">
-                                <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button"class="btn btn-default">Friend</a>
-                                <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">Send Message</a>
-                                <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">back</a>
-                            </div>
+                    
+                    <div class="signer-buttons">
+                    <?php  if ($network) { ?>
+                       <a type="button"class="btn btn-default">Friend</a>
+                    <?php } else { ?>
+                       <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
+                    <?php } ?>
+                       <a type="button" class="btn btn-default">Send Message</a>
+                       <a href="{{route('frontend.searched.network')}}" type="button" class="btn btn-default">back</a>
+
+                    </div>
                         </div><!--profile-sidebar-->
                     </div>
                 </div>

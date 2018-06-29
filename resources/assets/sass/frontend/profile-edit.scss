@@ -5,6 +5,29 @@
 body {
     background-color: #f6f6f6 !important;
 }
+  input { 
+        text-transform: uppercase;
+    }
+    ::-webkit-input-placeholder { /* WebKit browsers */
+        text-transform: uppercase;
+        color:#000  !important;
+    }
+    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+        text-transform: uppercaseuppercaseuppercase;
+        color:#000  !important;
+    }
+    ::-moz-placeholder { /* Mozilla Firefox 19+ */
+        text-transform: uppercase;
+        color:#000  !important;
+    }
+    :-ms-input-placeholder { /* Internet Explorer 10+ */
+        text-transform: uppercase;
+        color:#000  !important;
+    }
+    ::placeholder { /* Recent browsers */
+        text-transform: uppercase;
+        color:#000  !important;
+    }
 .form-horizontal .form-group {
     margin-left: 0;
     margin-right: 0;
@@ -60,6 +83,9 @@ body {
     .left-text {
         text-align: left;
         display: block;
+    }
+    label {
+        text-align: left ! important;
     }
     #previewButton, #inputbutton {
         float: right;
@@ -923,9 +949,9 @@ a:hover, a:focus, a:active{
     }
     .user-div p {
         color: #222;
-        font-weight: bold;
+        font-weight: 400 !important;
         text-transform: capitalize;
-        font-size: 16px;
+        font-size: 14px;
         margin-bottom: 4px;
     }
     .user-div p {

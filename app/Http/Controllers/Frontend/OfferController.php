@@ -184,4 +184,15 @@ class OfferController extends Controller
 //        dd($offers->toArray());
         }
     }
+    public function rejectOffer($id)
+    {
+        if (Auth::check()) {
+
+            if (Offer::where('id',$id)->delete()) {
+
+                return redirect()->route('frontend.offer')->withFlashMessage('Offer has been rejected.');
+            }
+            return redirect()->back()->withFlashMessage('Offer not rejected.');
+        }
+    }
 }

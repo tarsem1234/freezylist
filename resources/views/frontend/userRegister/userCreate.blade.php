@@ -1,9 +1,9 @@
 @extends('frontend.layouts.app')
 
 @section('title', app_name() . ' | Contact Us')
-
+{{ Html::style(mix('css/profile-edit.css')) }}
 @section('content')
-<div class="row">
+<div class="register-page">
 
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
@@ -15,15 +15,15 @@
                 {{ Form::hidden('user_type', config('constant.user_type.3')) }}
 
                 <div class="form-group">
-                    {{ Form::label('name', trans('validation.attributes.frontend.name'), ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('name', trans('validation.attributes.frontend.name'), ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.name')]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 
                 <div class="form-group">
-                    {{ Form::label('email', trans('validation.attributes.frontend.email'), ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('email', trans('validation.attributes.frontend.email'), ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         <?php if(isset($user)){ ?>
                         <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
                         <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
@@ -34,99 +34,172 @@
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 
+                
                 <div class="form-group">
-                    {{ Form::label('password', 'Password', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
-                        {{ Form::password('password', null, ['class' => 'form-control', 'placeholder' => 'Password']) }}
+                    {{ Form::label('password', 'Password', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
+                        {{ Form::text('password', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
+                
                 <div class="form-group">
-                    {{ Form::label('password_confirmation', 'Password Confirmation', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
-                        {{ Form::password('password_confirmation', null, ['class' => 'form-control', 'placeholder' => 'Verify Password']) }}
+                    {{ Form::label('password_confirmation', 'Password Confirmation', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
+                        {{ Form::text('password_confirmation', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
+                
+               
+                
                 <div class="form-group">
-                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::number('zip_code', null, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('state', 'State', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('state', 'State', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('county', 'county', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('county', 'county', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('city', 'City', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('city', 'City', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('Address', 'Address', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Address', 'Address', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('Phone No', 'Phone No', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Phone No', 'Phone No', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::number('phone_no', null, ['class' => 'form-control', 'placeholder' => 'Phone No']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-                <div class="form-group">
-                    {{ Form::label('Share Profile', 'Share Profile', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+<!--                <div class="form-group">
+                    {{ Form::label('Share Profile', 'Share Profile', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::radio('share_profile', config('constant.share_profile.1'), true, ['class' => 'field']) }}
                         {{ Form::radio('share_profile', config('constant.share_profile.0'), null, ['class' => 'field']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
+                    </div>col-md-6
+                </div>form-group
                 <div class="form-group">
-                    {{ Form::label('Loan Status', 'Loan Status', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Loan Status', 'Loan Status', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::radio('loan_status', config('constant.loan_status.0'), true, ['class' => 'field']) }}
                         {{ Form::radio('loan_status', config('constant.loan_status.1'), null, ['class' => 'field']) }}
                         {{ Form::radio('loan_status', config('constant.loan_status.2'), null, ['class' => 'field']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
+                    </div>col-md-6
+                </div>form-group
                 <div class="form-group">
-                    {{ Form::label('Interests', 'Interests', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Interests', 'Interests', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::checkbox('interest[]', config('constant.interests.0'), null, ['class' => 'field']) }}
                         {{ Form::checkbox('interest[]', config('constant.interests.1'), null, ['class' => 'field']) }}
                         {{ Form::checkbox('interest[]', config('constant.interests.2'), null, ['class' => 'field']) }}
                         {{ Form::checkbox('interest[]', config('constant.interests.3'), null, ['class' => 'field']) }}
                         {{ Form::checkbox('interest[]', config('constant.interests.4'), null, ['class' => 'field']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
+                    </div>col-md-6
+                </div>form-group
                 <div class="form-group">
-                    {{ Form::label('Full (Legal) Name', 'Full (Legal) Name', ['class' => 'col-md-4 control-label']) }}
-                    <div class="col-md-6">
+                    {{ Form::label('Full (Legal) Name', 'Full (Legal) Name', ['class' => 'col-md-12 control-label']) }}
+                    <div class="col-md-12">
                         {{ Form::text('first_name', null, ['id'=>'fname', 'class' => 'form-control', 'placeholder' => 'First Name']) }}
                         {{ Form::text('middle_name', null, ['id'=>'mname', 'class' => 'form-control', 'placeholder' => 'Middle Name']) }}
                         {{ Form::text('last_name', null, ['id'=>'lname', 'class' => 'form-control', 'placeholder' => 'Last Name']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
+                    </div>col-md-6
+                </div>form-group
                 <div class="form-group">
-                    <label for="inputEmail3" class="col-md-4 control-label">Signature:</label>
-                    <div class="col-md-6">
+                    <label for="inputEmail3" class="col-md-12 control-label">Signature:</label>
+                    <div class="col-md-12">
                         <input type="text" class="form-control" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="">
                     </div>
                 </div>
                 <div class="form-group">
-                    <div class="col-md-6 col-md-offset-4">
+                    <div class="col-md-12">
                         {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
+                    </div>col-md-6
+                </div>form-group-->
 
+                    <div class="form-group">
+                        <div class="">
+                            <div class="checkbox">
+                                <h4>Interests</h4>
+                                @foreach(config('constant.interests') as $key=>$interest)
+                                <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">
+                                <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
+                                @endforeach
+                            </div>
+                        </div><!--col-md-12-->
+                    </div><!--form-group-->
+
+
+                    <div class="form-group">
+                        <div class="">
+                            <h4>Share Profile </h4>
+                            @foreach(config('constant.share_profile') as $key=>$share)
+                            <input type="radio" id="share{{$key+1}}" name="share_profile"  value="{{$share}}">
+                            <label for="share{{$key+1}}">{{$share}}</label>
+                            @endforeach
+                        </div><!--col-md-12-->
+                    </div>
+
+                    <div class="form-group">
+                        <div class="">
+                            <h4>Loan Status </h4>
+                            @foreach(config('constant.loan_status') as $key=>$status)
+                            <input type="radio" id="status{{$key+1}}" name="loan_status"  value="{{$status}}">
+                            <label for="status{{$key+1}}">Not approved</label>
+                            @endforeach
+                        </div><!--col-md-12-->
+                    </div>
+
+                    <div class="form-group">
+                        <div class="">
+                            <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-12 col-xs-12">  
+                            <div class="row"> 
+                        <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
+                            </div>
+                        </div>
+                         <div class="row"> 
+                        <div class="col-sm-4 col-xs-12">
+                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true">
+                        </div>
+                        <div class="col-sm-4 col-xs-12">
+                            <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true">
+                        </div>
+                        <div class="col-sm-4 col-xs-12">
+                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true">
+                        </div>
+                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEmail3" class="control-label">Signature:</label>
+                        <div class="">
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="" aria-invalid="false">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="text-center">
+                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Create">
+                        </div>
+                    </div>
                 {{ Form::close() }}
             </div><!-- panel body -->
 

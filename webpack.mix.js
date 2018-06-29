@@ -16,9 +16,18 @@ mix
         .sass('resources/assets/sass/frontend/home.scss', 'public/css/home.css')
         .sass('resources/assets/sass/frontend/landing-page.scss', 'public/css/landing-page.css')
         .sass('resources/assets/sass/frontend/terms-conditions.scss', 'public/css/terms-conditions.css')
+        .sass('resources/assets/sass/frontend/about-us.scss', 'public/css/about-us.css')
+        .sass('resources/assets/sass/frontend/sale-rent-search.scss', 'public/css/sale-rent-search.css')
         .sass('resources/assets/sass/frontend/login.scss', 'public/css/login.css')
         .sass('resources/assets/sass/frontend/contact.scss', 'public/css/contact.css')
         .sass('resources/assets/sass/frontend/register.scss', 'public/css/register.css')
+        .sass('resources/assets/sass/frontend/profile-edit.scss', 'public/css/profile-edit.css')
+        .sass('resources/assets/sass/frontend/edit.scss', 'public/css/edit.css')
+        .sass('resources/assets/sass/frontend/dashboard.scss', 'public/css/dashboard.css')
+        .sass('resources/assets/sass/frontend/forum.scss', 'public/css/forum.css')
+        .sass('resources/assets/sass/frontend/blog.scss', 'public/css/blog.css')
+        .sass('resources/assets/sass/frontend/blog-single.scss', 'public/css/blog-single.css')
+        .sass('resources/assets/sass/frontend/property.scss', 'public/css/property.css')
 
         .js([
            'resources/assets/js/frontend/app.js',

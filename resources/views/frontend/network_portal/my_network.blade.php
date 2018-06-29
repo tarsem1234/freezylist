@@ -18,17 +18,17 @@
                                 @foreach($allAssociates as $associate)
                                 <div class="col-md-6 col-sm-12">
                                     <div class="profile-sidebar">
-                                        <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal"><i class="fa fa-times-circle"></i></span></div>
+                                        <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$associate->id}}"><i class="fa fa-times-circle"></i></span></div>
                                         <!-- Modal -->
-                                        <div class="modal fade" id="myModal" role="dialog">
+                                        <div class="modal fade" id="myModal-{{$associate->id}}" role="dialog">
                                             <div class="modal-dialog">
                                                 <!-- Modal content-->
                                                 <div class="modal-content text-center">
                                                     <div class="modal-body">
-                                                        <p>Are you sure you want to re-send the activation email to signer?</p>
+                                                        <p>Are you sure you want to remove this user from your network list?</p>
                                                     </div>
                                                     <div class="modal-footer text-center">
-                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Confirm</button>
+                                                        <a href="{{ route('frontend.delete.connection',$associate->id) }}" class="btn btn-default">Confirm</a>
                                                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                                                     </div>
                                                 </div>
