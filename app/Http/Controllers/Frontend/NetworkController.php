@@ -89,7 +89,7 @@ class NetworkController extends Controller
 
     public function myNetwork()
     {
-        $allAssociates = Network::where('from_user_id', Auth::id())
+        $allAssociates = Network::where('from_user_id', Auth::id())->orWhere('to_user_id',Auth::id())
                 ->where('status',
                     config('constant.inverse_network_request.accepted'))
                 ->with(['request_to_user' => function($query) {
@@ -169,6 +169,7 @@ class NetworkController extends Controller
                         $query->with('user_profile', 'business_profile');
                     }])->get();
 
+//        dd($requests->toArray());
             return view('frontend.network_portal.sent_requests',
                 compact('requests'));
         }

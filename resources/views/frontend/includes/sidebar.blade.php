@@ -13,7 +13,7 @@
                     <div  class="left-dashboard-div">
                         <ul>
                             <li>
-                                <a>
+                                <a href="{{ route('frontend.user.dashboard') }}">
                                     <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="bold">Dashboard </span>
                                 </a>
                             </li>
@@ -123,7 +123,7 @@
                 <div class="collapse navbar-collapse" id="myNavbar">
                     <ul>
                         <li>
-                            <a>
+                            <a href="{{ route('frontend.user.dashboard') }}">
                                 <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="bold">Dashboard </span>
                             </a>
                         </li>

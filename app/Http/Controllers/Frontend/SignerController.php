@@ -172,12 +172,14 @@ class SignerController extends Controller
 
     public function deleteSigner($id)
     {
-        if (Signer::where('id', $id)->delete()) {
+        if ($id && Auth::check()) {
+            if (Signer::where('id', $id)->delete()) {
 
-            return redirect()->route('frontend.signer.index')->with('flash_success',
-                    'Signer deleted successfully.');
+                return redirect()->route('frontend.signer.index')->with('flash_success',
+                        'Signer deleted successfully.');
 //            return response()->json(['success' => true, 'message' => 'Signer deleted successfully'],
 //                    200);
+            }
         }
 
         return redirect()->route('frontend.signer.index')->with('flash_success',

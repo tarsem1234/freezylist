@@ -32,7 +32,7 @@
                     <div class="signer-buttons">
                         <input type="submit" class="btn btn-default" name="submit" id="" value="Submit">
                         <input type="reset" class="btn btn-default" id="" value="Reset">
-                        <a href="my-partners.php"><button type="button" id="" class="btn btn-default">Cancel</button></a>
+                        <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="btn btn-default">Cancel</button></a>
                     </div>
    
                 </div>

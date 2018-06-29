@@ -49,8 +49,8 @@
                                                     @else
                                                     <td class="inactive">Inactive</td>
                                                     @endif
-                                                    <td><span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}"><i class="fa fa-trash-o"></i> </span>
-                                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$sign->invited_users->id}}"><i class="fa fa-paper-plane"></i></span>
+                                                    <td><span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}" title="Delete"><i class="fa fa-trash-o"></i> </span>
+                                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$sign->invited_users->id}}" title="Re-send confirmation mail"><i class="fa fa-paper-plane"></i></span>
                                                         <!-- Modal -->
                                                         <div class="modal fade" id="myModal-{{$sign->invited_users->id}}" role="dialog">
                                                             <div class="modal-dialog">
@@ -60,7 +60,7 @@
                                                                         <p>Are you sure you want to re-send the activation email to signer?</p>
                                                                     </div>
                                                                     <div class="modal-footer">
-                                                                        <a href="{{ route('frontend.resend.activation',$sign->invited_users->id) }}" type="button" class="btn btn-default" data-dismiss="modal">Confirm</a>
+                                                                        <a href="{{ route('frontend.resend.activation',$sign->invited_users->id) }}" type="button" class="btn btn-default">Confirm</a>
                                                                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                                                                     </div>
                                                                 </div>
@@ -77,7 +77,7 @@
                                                                                   <div class="form-group">
                                                                                       <div>
                                                                                           <p>Are you sure you want to delete this partner from your list?</p>
-                                                                                          <a href="{{ route('frontend.delete.signer',$sign->invited_users->id) }}" class="btn btn-default" id="" style="width: 100px;">Confirm</a>
+                                                                                          <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-default" id="" style="width: 100px;">Confirm</a>
                                                                                           <a href="" class="btn btn-default" data-dismiss="modal" style="width: 100px;">Cancel</a>
                                                                                       </div>
                                                                                   </div>

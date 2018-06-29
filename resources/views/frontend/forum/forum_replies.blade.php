@@ -12,9 +12,11 @@
                     <p><?php echo $forum->detail; ?></p>
                     @if($forum->user->user_profile)
                     <h5>By: {{$forum->user->user_profile->full_name}}</h5>
-                    @endif
-                    @if($forum->user->business_profile)
+                    
+                    @elseif($forum->user->business_profile)
                     <h4>By: {{$forum->user->business_profile->company_name}}</h4>
+                    @else
+                    <h4>By: {{$forum->user->full_name}}</h4>
                     @endif
                     <time class="comment_time">{{date("d F Y", strtotime($forum->created_at))}}</time>
 

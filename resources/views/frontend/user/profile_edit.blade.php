@@ -288,7 +288,7 @@
                     
                     <div class="form-group">
                         <div class="text-center">
-                            <a href="myprofile.php" class="buttonfie">Cancel</a>
+                            <a href="{{ route('frontend.user.dashboard') }}" class="buttonfie">Cancel</a>
                         </div>
                     </div>
                     {{ Form::close() }}

@@ -37,9 +37,10 @@
                                 <div class="comment-box">
                                     @if($comment->user->user_profile)
                                     <h4>{{$comment->user->user_profile->full_name}}</h4>
-                                    @endif
-                                    @if($comment->user->business_profile)
+                                    @elseif($comment->user->business_profile)
                                     <h4>{{$comment->user->business_profile->company_name}}</h4>
+                                    @else
+                                    <h4>{{$comment->user->full_name}}</h4>
                                     @endif
                                     <p>{{$comment->comment}}</p>
                                 </div>
