@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Sale Rent Search'))
+@section ('title', ('Search Map View'))
 
 @section('after-styles')
 {{ Html::style(mix('css/sale-rent-search.css')) }}

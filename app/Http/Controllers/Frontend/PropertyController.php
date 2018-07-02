@@ -325,10 +325,16 @@ class PropertyController extends Controller
     }
 
     public function propertySearch()
-    {
+    { 
 //        dd('hh');
         $states = State::get();
-        return view('frontend.property.search', ['states' => $states]);
+        return view('frontend.property.search_map_view', ['states' => $states]);
+    }
+     public function propertySearchListView()
+    { 
+//        dd('hh');
+        $states = State::get();
+        return view('frontend.property.search_list_view', ['states' => $states]);
     }
 
     public function searchedProperty(Request $request)
@@ -401,7 +407,7 @@ class PropertyController extends Controller
 
         $search = $search->with('architechture', 'images')->latest()->get();
 
-        return view('frontend.property.search', compact('search'));
+        return view('frontend.property.search_map_view', compact('search'));
     }
 
     public function vacaionSearch()
