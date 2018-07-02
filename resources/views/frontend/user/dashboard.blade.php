@@ -7,10 +7,8 @@
 @section('content')
 <div class="dashboard-page">    
     <div class="container">
-        <div class="row content">
-          
-           @include('frontend.includes.sidebar')
-           
+        <div class="row content">          
+           @include('frontend.includes.sidebar')          
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="right-dashboard-div-text">
@@ -22,8 +20,9 @@
                             <h5>From your My Account Dashboard you have the ability to view a snapshot of your recent account activity and update your account information. Select a link below to view or edit information.</h5>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="">
                         <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12 mar-top">
+                            <div class="row">
                             <div class="right-dashboard-div-text">
                                 <h4>Account Information</h4>
                                 <div class="pro-pic">
@@ -76,6 +75,7 @@
                                     </tbody>
                                 </table>
                             </div>
+                        </div>
                         </div>
                         <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12 button-div">
                             <a class="change-button" href="{{ route('frontend.password.edit') }}">Change Password</a>

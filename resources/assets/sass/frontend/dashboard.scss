@@ -27,9 +27,11 @@ a:hover, a:focus, a:active{
         padding: 30px 30px 15px;
     }
     .navbar-inverse {
-        background-color: #ccc;
-        border-color: #ccc;;
-        padding: 0px 10px;
+        background-color: transparent;
+        border-color: transparent;
+        padding: 0;
+        margin-top: 10px;
+        margin-bottom: 0px ! important;
     }
 
     .navbar-collapse {
@@ -113,10 +115,6 @@ a:hover, a:focus, a:active{
         border: 2px solid transparent;
     }
     li:focus{
-        outline: none;
-        border: none;
-    }
-    a:focus{
         outline: none;
         border: none;
     }
@@ -270,13 +268,9 @@ a:hover, a:focus, a:active{
 
 @media screen and (max-width: 767px){
 
-    .container-fluid {
-        padding-left: 0;
-        padding-right: 0;
-    }
     .dashboard-page { 
         .right-dashboard-div-text {
-            padding: 0  !important;
+            padding: 10px  !important;
             margin: 0  !important;
         }
         .navbar-toggle {
@@ -305,15 +299,15 @@ a:hover, a:focus, a:active{
             margin: 10px auto;
             margin-bottom: 22px;
         }
-
+        .right-dashboard-div-text {
+            padding: 10px;
+        }
         li {
             margin-bottom: 20px;
             a{
                 color: #fff;
             }
         }
-
-
         .left-dashboard-div {
             padding: 15px;
             margin: 20px 0px 0px;
@@ -322,7 +316,7 @@ a:hover, a:focus, a:active{
         }
         .right-dashboard-div {
             padding: 0px;
-            margin: 20px 0px 0px;
+            margin: 10px 0px;
         }
     }
 }
@@ -333,19 +327,16 @@ a:hover, a:focus, a:active{
         }
     }
 }
-@media screen and (max-width: 480px) {} 
-
-
-
-
-
-
-
+@media screen and (max-width: 480px){
+    .right-dashboard-div-text {
+        padding: 5px;
+    }
+}
 
 /***************************     profile-view    ****************************/
 .profile-view{
     .btn-default {
-        margin-left:5px;
+        margin-left:0px;
         color: #fff;
         text-transform: uppercase;
         font-size: 13px;
@@ -466,31 +457,14 @@ a:hover, a:focus, a:active{
     border-top: 0px solid #e5e5e5;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 /***************************     my-network (associates)  ****************************/
 .associates{
-
     .profile-sidebar {
         background: #fbfbfb !important;
         padding: 20px !important;
         margin-bottom: 20px;
         display: inline-block;
         width: 100%;
-    }
-    .right-dashboard-div {
-        width: 100%;
-        margin: 40px 0px;
     }
     .profile-userpic {
         margin-top: 30px;
@@ -518,23 +492,7 @@ a:hover, a:focus, a:active{
     }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /***************************     signer-page    ****************************/
-
-
-
 .signer-page{
     tr:nth-of-type(even) {
         background-color: #f5f5f5 !important;
@@ -618,7 +576,6 @@ a:hover, a:focus, a:active{
 
 
 }
-
 @media screen and (max-width: 480px) {
     .signer-page{
         h4 {
@@ -633,7 +590,45 @@ a:hover, a:focus, a:active{
             margin: 0px auto;
         }
     }
+}
 
+
+
+.search{
+    .btn-primary{
+        margin-bottom: 20px ! important;
+        margin: 10px auto ! important;
+    }
+}
+
+#left-col {
+    background: #fbfafa;
+    display: inline-block;;
+    margin: 20px auto;
+    padding: 20px;
+    padding: 20px;
+    width: 47%;
+    margin: 0px auto;
+    margin: 20px 1%;
+    position: relative;
+}
+.bonus-pic {
+    position: absolute;
+    right: 0;
+    top: 0;
+    max-width: 90px;
+    margin: 10px;
+}
+
+.heading-head {
+    font-weight: bold;
+    min-width: 200px;
+}
+.profile-userpics{
+    img{
+        width: 90px;
+        height: 90px;
+    }
 }
 
 .view{
@@ -669,9 +664,6 @@ a:hover, a:focus, a:active{
 .approved{
     color: green !important;
 }
- 
-
-
 .signer-buttons {
     text-align: center !important;
     margin: 20px 0px;
@@ -699,6 +691,7 @@ a:hover, a:focus, a:active{
 
 
 
+/***************************   offers-page  ****************************/
 .offers-page{
     margin-top: 40px;
     .details_text {
@@ -706,6 +699,11 @@ a:hover, a:focus, a:active{
     }
     .bottom_btns {
         margin: 30px 0px;
+    }
+    .bottom_btns{
+        a{
+            margin: 30px 0px;
+        }
     }
     h4 {
         background: #222;
@@ -780,37 +778,37 @@ a:hover, a:focus, a:active{
         text-decoration: none;
         text-transform: uppercase;
         padding: 5px 25px;
+        min-width: 170px;
+        margin: 0px auto;
+        margin-bottom: 10px;
     }
     .related_listing {
         background-color: #92c800;
         border-color: #92c800;
 
     }
-
-}
-
-
-#left-col {
-    background: #f6f6f6;
-    display: block;
-    margin: 20px auto;
-    padding: 20px;
-    padding: 20px;
-    width: 48%;
-    margin: 20px 1%;
-}
-.heading-head {
-    font-weight: bold;
-    min-width: 200px;
-}
-.profile-userpics{
-    img{
-        width: 90px;
-        height: 90px;
+    @media screen and (max-width:768px) {
+        .bottom_btns {
+            margin: 30px 0px;
+            margin: 15px auto;
+            text-align: center !important;
+            min-width: 200px;
+        }
     }
+
 }
 
+/***************************   listing-page  ****************************/
 .listing{
+
+    .right-dashboard-div-text {
+        padding: 0 ! important;
+    }
+    .cross-div {
+        margin-right: 10px;
+    }
+
+
     .profile-usermenu {
         margin-top: 0 !important;
     }
@@ -853,6 +851,9 @@ a:hover, a:focus, a:active{
         width: 100%;
         margin-top: 15px;
     }
+    .listing-div-img {
+        margin-bottom: 20px;
+    }
     .icon-listing-div {
         background-color: #91c815;
         p {
@@ -878,11 +879,37 @@ a:hover, a:focus, a:active{
 
 @media screen and (max-width: 480px) {
     .listing{
-           .green, .black {
-        position: inherit;
-           }
+        .green, .black {
+            position: inherit;
+        }
     }
     .listing .green::before {
-    position: inherit;
+        position: inherit;
+    }
+
+    .signer-buttons{
+        .btn-default {
+            margin-left: 0;
+            padding: 10px 21px;
+            width: 60%;
+            margin-bottom: 10px;
+        }
+    }
+}
+@media screen and (max-width: 768px) {
+    #left-col {
+        width: 47%  !important;
+
+    }
+}
+@media screen and (max-width: 680px) {
+    #left-col {
+        background: #f6f6f6;
+        display: inline-block;
+        margin: 20px auto;
+        padding: 20px;
+        padding: 10px 5px;
+        width: 100%  !important;
+        margin-top: 20px;
     }
 }

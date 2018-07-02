@@ -103,14 +103,6 @@
 <div class="row effective-as-row">
     <div class="container">
         <div class="col-sm-12 col-xs-12  effective-as-div">
-            <h3>Non-Personal Information</h3>
-        <p>In general, we use Non-P</p>
-    </div>
-</div>
- </div>
-<div class="row effective-as-row">
-    <div class="container">
-        <div class="col-sm-12 col-xs-12  effective-as-div">
             <h3>V.LINKS TO OTHER WEBSITES</h3>
         <p>As part of the Service, we may provide links to or compatibility with other websites or applications.  However, we are not responsible for the privacy practices employed by those websites or the information or content they contain.  This Privacy Policy applies solely to information collected by us through the Site and the Service.  Therefore, this Privacy Policy does not apply to your use of a third party website accessed by selecting a link on our Site or via our Service.  To the extent that you access or use the Service through or on another website or application, then the privacy policy of that other website or application will apply to your access or use of that site or application.  We encourage our users to read the privacy statements of other websites before proceeding to use them.</p>
     </div>

@@ -10,7 +10,7 @@
     <div class="container">
         <div class="row content">
             @include('frontend.includes.sidebar')
-            <div class="col-md-9 col-sm-8">
+            <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row"> 
@@ -21,7 +21,7 @@
                                 <a href="{{ route('frontend.signer.create') }}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Signers </button></a>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="">
                             <?php if ($signers->count()) { ?>
                                 <div class="table-responsive">
                                     <table class="table table-striped ">

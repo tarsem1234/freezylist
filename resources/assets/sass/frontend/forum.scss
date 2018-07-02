@@ -161,9 +161,11 @@ ul, ol {
 
 @media screen and (max-width: 767px){
     .forum-page {
-        .input-btn{
-            margin-bottom: 20px !important;
-        }
+         .input-btn {
+                float: none;
+                margin: 10px auto;
+                margin-bottom: 0px;
+            }
         .pagination {
             margin-bottom: 20px;
             margin-top: 0px;
@@ -185,7 +187,7 @@ ul, ol {
         .pagination {
             ul {
                 left: 28%;
-            }
+            }          
         }
     }
 }

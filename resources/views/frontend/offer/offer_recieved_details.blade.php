@@ -10,7 +10,7 @@
     <div class="container">
         <div class="row content">
             @include('frontend.includes.sidebar')           
-            <div class="col-md-9 col-sm-8">
+            <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row"> 
@@ -18,7 +18,7 @@
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="">
                             <?php if($offers->count()) { ?>
                             <div class="table-responsive">
                                 <table class="table table-striped ">

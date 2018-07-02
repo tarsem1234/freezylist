@@ -1,6 +1,6 @@
 <nav class="navbar navbar-inverse visible-xs">
-    <div class="row">
-        <div class="container-fluid">
+    <div class="">
+        <div class="">
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
                     <span class="icon-bar"></span>
@@ -116,8 +116,6 @@
         </div>
     </div>
 </nav>
-
-
         <div class="col-md-3 col-sm-4 sidenav hidden-xs">
             <div  class="left-dashboard-div">
                 <div class="collapse navbar-collapse" id="myNavbar">
@@ -142,7 +140,6 @@
                                 <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                             </a>
                         </li>
-
                         <li class="dropdown">
                             <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-network">
                                 <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
@@ -155,7 +152,6 @@
                                 <li><a href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                             </ul>
                         </li>
-
                         <li class="dropdown">
                             <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Listing">
                                 <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listing
@@ -168,7 +164,6 @@
                                 <li><a href="{{route('frontend.vacations-home')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
                             </ul>
                         </li>
-
                         <li class="dropdown">
                             <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Messages">
                                 <span class="icons-dashboard"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>My Messages
@@ -184,8 +179,7 @@
                             <a href="{{ route('frontend.favorites') }}">
                                 <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                             </a>
-                        </li>
-                        
+                        </li>                        
                         <li class="dropdown">
                             <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Documents">
                                 <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents

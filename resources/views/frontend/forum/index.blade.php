@@ -75,7 +75,7 @@
                     </div>
                     <h2>Forum List</h2>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 text-center">
                             <a href="{{route('frontend.reply.create')}}"class="btn btn-primary input-btn">Create New Topic</a>
                         </div>
                     </div>

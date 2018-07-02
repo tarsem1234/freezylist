@@ -2,6 +2,7 @@
 @section ('title', ('Blog-Single'))
 @section('after-styles')
 {{ Html::style(mix('css/blog-single.css')) }}
+{{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
 
@@ -34,7 +35,7 @@
                                 <a class="member-button">Member Comments</a>
                                 <?php if($blog->comments->count()){ ?>
                                 @foreach($blog->comments as $comment)
-                                <div class="comment-box">
+<!--                                <div class="comment-box">
                                     @if($comment->user->user_profile)
                                     <h4>{{$comment->user->user_profile->full_name}}</h4>
                                     @elseif($comment->user->business_profile)
@@ -43,7 +44,15 @@
                                     <h4>{{$comment->user->full_name}}</h4>
                                     @endif
                                     <p>{{$comment->comment}}</p>
+                                </div>-->
+                            <div class="comment-page panel-box panel-default">
+                                <div class="user-div" style="text-align: left;">
+                                    <h1 style="color: #25bbe2;">first topic</h1>
+                                    <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p><p></p>
+                                    <h5>By: sukhjit singh sukhy</h5>
+                                    <time class="comment_time">27 June 2018</time>
                                 </div>
+                            </div>
                                 @endforeach
                                 <?php } ?>
                                 @if(!Auth::check())
@@ -51,6 +60,8 @@
                                 @endif
                             </div>
                             @if(Auth::check())
+                            
+                            
                             <div id="form_text_main">                   
                                 <div class="form-group">                                         
                                     <h4 class="chat-text">What's on your mind?</h4>

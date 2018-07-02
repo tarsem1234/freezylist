@@ -7,7 +7,7 @@
     <div class="container">
         <div class="row content">
             @include('frontend.includes.sidebar')
-            <div class="col-md-9 col-sm-8">
+            <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="profile-sidebar">
@@ -28,28 +28,28 @@
                                 <ul class="nav">
                                     <li>
                                         <p>
-                                            <i class="fa fa-user-circle" aria-hidden="true"></i>
+                                           <span><i class="fa fa-user-circle" aria-hidden="true"></i></span>
                                             {{$user->user_profile->full_name}}
                                         </p>
                                     </li>
                                     <li>
                                         <p>
-                                            <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                            <span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
                                              {{$user->email}}
                                         </p>
                                     </li>
 
                                     <li>
                                         <p>
-                                            <i class="fa fa-phone" aria-hidden="true"></i>
+                                            <span><i class="fa fa-phone" aria-hidden="true"></i></span>
                                              {{$user->phone_no}}
                                         </p>
                                     </li>
 
                                     <li>
                                         <p>
-                                            <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                                             {{$user->user_profile->address}}
+                                            <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                             <span class="fdcfg">{{$user->user_profile->address}}</span>
                                         </p>
                                         </li>
                                 </ul>

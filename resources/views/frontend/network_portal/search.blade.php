@@ -9,10 +9,7 @@
     }
 </style>
 @section('content')
-
-
-
-<div class="contact-page body-color">
+<div class="contact-page body-color search">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -141,13 +138,16 @@
         <div class="row">
             @foreach($search as $user)
             <div class="col-md-6" id="left-col" class="profile-sidebar">
-
+                    <div class="bonus-pic">
+                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="100%" data-points="0">
+                </div>
                 <div class="col-md-3 col-sm-12 profile-userpics">
                     @if($user->image)
                     <img src="{{asset("storage/".$user->image)}}"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
                     @else
                     <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
                     @endif
+              
                 </div>
                 <div class="col-md-6 col-sm-12">
                     @if($user->user_profile)
@@ -167,9 +167,7 @@
 
                 </div>
 
-                <div class="col-xs-3 pull-right">
-                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="100%" data-points="0">
-                </div>
+                
 
             </div>
                 @endforeach
