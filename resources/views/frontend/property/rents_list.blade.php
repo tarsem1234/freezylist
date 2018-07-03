@@ -1,18 +1,26 @@
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Favorites')
+@section('title', app_name() . ' | Rent-Listings')
 {{ Html::style(mix('css/dashboard.css')) }}
 @section('content')
-<div class="dashboard-page associates profile-view listing">    
+<div class="dashboard-page associates profile-view listing signer-page">    
     <div class="container">
         <div class="row content">
             @include('frontend.includes.sidebar')
             <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="right-dashboard-div-text">
+                        <div class="row padding-space"> 
+                            <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6">
+                                <h4>My Rent Listings</h4>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6">
+                                <a href="{{route('frontend.rentCreate')}}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Listing </button></a>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12 main-listing-div">
-                                <div class="">
+                                <div class="listing-box">
                                     <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
                                     <!-- Modal -->
                                     <div class="modal fade" id="myModal-2" role="dialog">
@@ -30,12 +38,12 @@
                                         </div>
                                     </div>
                                     <!-- SIDEBAR USERPIC -->
-                                    <div class="col-md-6 col-sm-12">
+                                    <div class="col-md-6 col-sm-12 no-padding">
                                         <div class="listing-div-img">
-                                            <img src="http://freezylist.lusites.xyz/uploads/08-05-18-10-57-03-baby-foxes-pictur33es-7.jpg" class="img-responsive" alt="profile photo">
+                                            <img src="{{url('../../img/frontend/image1.png')}}" class="img-responsive" alt="photo">
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-sm-12">
+                                    <div class="col-md-6 col-sm-12 no-padding">
                                         <div class="listing-div">
                                             <h4>sdg4</h4>
                                             <p>State : Alabama</p>
@@ -72,23 +80,21 @@
                                         
                                         
                                     </div>
-                                    <div class="col-md-12 col-sm-12">
+                                    <div class="col-md-12 col-sm-12 no-padding">
                                         <div class="text-center">
-                                                        <a href="#" class="btn btn-default">PREVIEW LISTING</a>
-                                                        <a href="#" class="btn btn-default">EDIT</a>
-                                                        <a href="#" class="btn btn-default">MANAGE AVAILABILITY</a>
-                                                        <a href="#" class="btn btn-default">ADD DISCLOSURE</a>
-                                                        <a href="#" class="btn btn-default">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
+                                                        <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
+                                                        <a href="#" class="btn btn-default link-button2">EDIT</a>
+                                                        <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                        <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
+                                                        <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
                                         </div>
                                     </div>
                                 </div><!--profile-sidebar-->
                             </div>
                         </div>
-                    
-                    
                         <div class="row">
                             <div class="col-md-12 col-sm-12 main-listing-div">
-                                <div class="">
+                                <div class="listing-box">
                                     <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
                                     <!-- Modal -->
                                     <div class="modal fade" id="myModal-2" role="dialog">
@@ -106,12 +112,12 @@
                                         </div>
                                     </div>
                                     <!-- SIDEBAR USERPIC -->
-                                    <div class="col-md-6 col-sm-12">
+                                    <div class="col-md-6 col-sm-12 no-padding">
                                         <div class="listing-div-img">
-                                            <img src="http://freezylist.lusites.xyz/uploads/08-05-18-10-57-03-baby-foxes-pictur33es-7.jpg" class="img-responsive" alt="profile photo">
+                                            <img src="{{url('../../img/frontend/image3.png')}}" class="img-responsive" alt="photo">
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-sm-12">
+                                    <div class="col-md-6 col-sm-12 no-padding">
                                         <div class="listing-div">
                                             <h4>sdg4</h4>
                                             <p>State : Alabama</p>
@@ -148,21 +154,18 @@
                                         
                                         
                                     </div>
-                                    <div class="col-md-12 col-sm-12">
+                                    <div class="col-md-12 col-sm-12 no-padding">
                                         <div class="text-center">
-                                                        <a href="#" class="btn btn-default link-button">PREVIEW LISTING</a>
-                                                        <a href="#" class="btn btn-default link-button">EDIT</a>
-                                                        <a href="#" class="btn btn-default link-button">MANAGE AVAILABILITY</a>
-                                                        <a href="#" class="btn btn-default link-button">ADD DISCLOSURE</a>
-                                                        <a href="#" class="btn btn-default link-button">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
+                                                        <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
+                                                        <a href="#" class="btn btn-default link-button2">EDIT</a>
+                                                        <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                        <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
+                                                        <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
                                         </div>
                                     </div>
                                 </div><!--profile-sidebar-->
                             </div>
                         </div>
-                    
-                    
-                    
                     </div>
                 </div>
             </div<!--right-dashboard-div-->           

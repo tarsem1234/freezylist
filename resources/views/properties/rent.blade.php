@@ -409,9 +409,8 @@
                             {{ Form::close() }}
                         </div><!-- panel body -->
                     </div><!-- panel -->
-                </div><!-- col-md-12 -->
-            </div><!-- row -->
-        </div><!-- container-->
+                </div><!-- panel-default -->
+                </div><!-- row -->
     </div><!-- register-page-->
 </div><!-- register-page-->
 </div><!-- register-page-->

@@ -349,11 +349,20 @@ td.active {
         font-weight: bold;
         border: none;
     }
-    .link-button{
-        background: #fff !important;
-        border:2px solid #91c815  !important;
-        color:#91c815  !important;
-
+    .link-button1{
+        background: #91c815 !important;
+    }
+    .link-button2{
+        background: #0074b9 !important;
+    }
+    .link-button3{
+        background: #ffb463 !important;
+    }
+    .link-button4{
+        background: #fb9678 !important;
+    }
+    .link-button5{
+        background: #57c5e7 !important;
     }
     .btn-default:hover, .btn-default:focus,  .btn-default:active  {
         color: #fff;
@@ -547,7 +556,9 @@ td.active {
         padding: 6px 9px;
         font-size: 14px;
     }
-
+    .padding-space{
+        padding: 20px 20px 0px;
+    }
     #addlisting-btn {
         text-align: center;
         border-radius: 20px;
@@ -815,7 +826,17 @@ td.active {
 
 /***************************   listing-page  ****************************/
 .listing{
-        .table{
+    .listing-box {
+        background: #fbfafa;
+        display: inline-block;
+        padding: 20px 0 10px;
+        margin: 0 20px;
+    }
+    .btn-default {
+        padding: 5px 15px  !important;
+        margin-bottom: 10px  !important;
+    }
+    .table{
         tbody {
             th{
                 td{
@@ -877,6 +898,7 @@ td.active {
     table {
         width: 100%;
         margin-top: 15px;
+        margin-bottom: 20px;
     }
     .listing-div-img {
         margin-bottom: 20px;
@@ -912,6 +934,9 @@ td.active {
     }
     .listing .green::before {
         position: inherit;
+        border-bottom: 0 solid #91c815;
+        border-right: 0 solid transparent;
+        top: 0;
     }
 
     .signer-buttons{
@@ -943,5 +968,11 @@ td.active {
         width: 100%  !important;
         margin-top: 20px;
         min-height: 40px;
+    }
+}
+@media screen and (max-width: 480px) {
+ .listing-box {
+        padding: 0  !important;
+        margin: 0  !important;
     }
 }
