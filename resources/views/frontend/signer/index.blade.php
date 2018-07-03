@@ -49,8 +49,13 @@
                                                     @else
                                                     <td class="inactive">Inactive</td>
                                                     @endif
-                                                    <td><span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}" title="Delete"><i class="fa fa-trash-o"></i> </span>
+                                                    <td>
+                                                        @if($sign->invited_users->status == config('constant.inverse_signer_status.Active'))
+                                                        <a href="{{route('frontend.signer.view',$sign->invited_users->id)}}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                                        @else
                                                         <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$sign->invited_users->id}}" title="Re-send confirmation mail"><i class="fa fa-paper-plane"></i></span>
+                                                        @endif
+                                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}" title="Delete"><i class="fa fa-trash-o"></i> </span>
                                                         <!-- Modal -->
                                                         <div class="modal fade" id="myModal-{{$sign->invited_users->id}}" role="dialog">
                                                             <div class="modal-dialog">

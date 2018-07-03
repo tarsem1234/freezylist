@@ -59,17 +59,23 @@
                                 </ul>
                             </div>
                             <!-- END MENU -->
-                    
-                    <div class="signer-buttons">
-                    <?php  if ($network) { ?>
-                       <a type="button"class="btn btn-default">Friend</a>
-                    <?php } else { ?>
-                       <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
-                    <?php } ?>
-                       <a type="button" class="btn btn-default">Send Message</a>
-                       <a href="{{route('frontend.searched.network')}}" type="button" class="btn btn-default">back</a>
 
-                    </div>
+                            <div class="signer-buttons">
+                                <?php if ($network) { ?>
+                                    <?php
+                                    if ($network->status != 0) {
+                                        ?>
+                                        <a type="button"class="btn btn-default">Friend</a>
+                                    <?php } else { ?>
+                                        <a type="button" disabled="disabled" class="btn btn-default">Request Sent</a>
+                                    <?php } ?>
+                                <?php } else { ?>
+                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
+                                <?php } ?>
+                                <a type="button" class="btn btn-default">Send Message</a>
+                                <a href="{{route('frontend.searched.network')}}" type="button" class="btn btn-default">back</a>
+
+                            </div>
                         </div><!--profile-sidebar-->
                     </div>
                 </div>

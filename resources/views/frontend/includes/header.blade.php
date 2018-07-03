@@ -62,7 +62,7 @@
                         <span class="icon-bar"></span>
                     </button>
                     <div class="left-side navbar-header">
-                        <a href="#">
+                        <a href="{{route('frontend.index')}}">
                             <img src="../../img/frontend/logo.png" class="img-responsive" alt="logo-img">
                         </a>
                     </div>

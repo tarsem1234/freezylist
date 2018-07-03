@@ -13,10 +13,10 @@
                         <div class="profile-sidebar">
                             <!-- SIDEBAR USERPIC -->
                             <div class="profile-userpic">
-                                <img src="user.jpg" class="img-responsive img-circle" alt="">@if($user->image)
-                                <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
+                                @if($user->image)
+                                <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
                                 @else
-                                <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                <img src="http://www.freezylist.com/img/nophoto.jpg" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
                             </div>
                             <div class="profile-usertitle">

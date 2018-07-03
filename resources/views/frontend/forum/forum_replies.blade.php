@@ -5,8 +5,8 @@
 @section('content')
 <div class="register-page comment-page">
     <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-default">
+        <div class="col-md-10 col-md-offset-1 panel panel-default">
+            <div class="">
                 <div class="user-div"style="text-align: left;">
                     <h1 style="color: #25bbe2;">{{$forum->topic}}</h1>
                     <p><?php echo $forum->detail; ?></p>
@@ -45,7 +45,9 @@
                     </div> <!-- end comment level 1 -->
                     @endforeach
                 <?php } else { ?>
-                    <h4>No Replies.</h4>
+                    <div class="reply-text">
+                    <h2>No Replies.</h2>
+                    </div>
                 <?php } ?>
                 @if(Auth::check())
                 <div class="panel-heading border-text"><span class="black-text">Leave</span> Reply</div>

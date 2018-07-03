@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Access\User\User;
 use App\Models\Signer;
+use App\Models\Network;
 use App\Models\UserProfile;
 use App\Notifications\Frontend\Auth\SenderNeedsConfirmation;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
@@ -162,12 +163,12 @@ class SignerController extends Controller
                     $id)->first();
 
 //            dd($network->toArray());
-            return view('frontend.network_portal.user_details',
+            return view('frontend.signer.user_details',
                 compact('user', 'network'));
 
-//        return redirect()->route('frontend.index')->with('flash_success',
-//                'Something went wrong, please try later.');
         }
+        return redirect()->route('frontend.index')->with('flash_success',
+                'Something went wrong, please try later.');
     }
 
     public function deleteSigner($id)

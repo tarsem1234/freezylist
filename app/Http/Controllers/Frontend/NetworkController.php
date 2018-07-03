@@ -114,7 +114,7 @@ class NetworkController extends Controller
             $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
                     $id)->first();
 
-            dump($user->toArray());
+//            dump($user->toArray());
 //            dd($network->toArray());
             return view('frontend.network_portal.user_details',
                 compact('user', 'network'));

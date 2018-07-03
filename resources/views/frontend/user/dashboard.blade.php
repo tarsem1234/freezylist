@@ -27,9 +27,9 @@
                                 <h4>Account Information</h4>
                                 <div class="pro-pic">
                                     @if($user->images)
-                                    <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
+                                    <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
                                     @else
-                                    <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                    <img src="http://www.freezylist.com/img/nophoto.jpg" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                     @endif
                                 </div>
                                 <h3>FOLLOW</h3>

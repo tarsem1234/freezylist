@@ -33,35 +33,29 @@
                             <p>After going through the underwater issue ourselves, and using Owners.com with no success (and a mountain of paperwork...), we built a platform that addresses ALL the needs of real people, with common sense solutions.</p>
                             <div class="blog-button-div">                                  
                                 <a class="member-button">Member Comments</a>
-                                <?php if($blog->comments->count()){ ?>
-                                @foreach($blog->comments as $comment)
-<!--                                <div class="comment-box">
-                                    @if($comment->user->user_profile)
-                                    <h4>{{$comment->user->user_profile->full_name}}</h4>
-                                    @elseif($comment->user->business_profile)
-                                    <h4>{{$comment->user->business_profile->company_name}}</h4>
-                                    @else
-                                    <h4>{{$comment->user->full_name}}</h4>
-                                    @endif
-                                    <p>{{$comment->comment}}</p>
-                                </div>-->
-                            <div class="comment-page panel-box panel-default">
-                                <div class="user-div" style="text-align: left;">
-                                    <h1 style="color: #25bbe2;">first topic</h1>
-                                    <p>To make matters worse, when moving to sell your home, the real estate commissions (6-8%) account for thousands of dollars more!</p><p></p>
-                                    <h5>By: sukhjit singh sukhy</h5>
-                                    <time class="comment_time">27 June 2018</time>
-                                </div>
-                            </div>
-                                @endforeach
+                                <?php if ($blog->comments->count()) { ?>
+                                    @foreach($blog->comments as $comment)
+                                    <div class="comment-page panel-box panel-default">
+                                        <div class="user-div" style="text-align: left;">
+                                            <!--<h1 style="color: #25bbe2;">first topic</h1>-->
+                                            <p>{{$comment->comment}}</p><p></p>
+                                            @if($comment->user->user_profile)
+                                            <h5>By: {{$comment->user->user_profile->full_name}}</h5>
+                                            @elseif($comment->user->business_profile)
+                                            <h5>By: {{$comment->user->business_profile->company_name}}</h5>
+                                            @else
+                                            <h5>By: {{$comment->user->full_name}}</h5>
+                                            @endif
+                                            <time class="comment_time">{{date("d F Y", strtotime($comment->created_at))}}</time>
+                                        </div>
+                                    </div>
+                                    @endforeach
                                 <?php } ?>
                                 @if(!Auth::check())
-                                <a class="click-button" href="#">What's on your mind<span class="text">must be signed in to comment. <span class="blue-text">Click Here to Login/Create a Free Account.</span></span></a>
+                                <a class="click-button" href="{{route('frontend.auth.login')}}">What's on your mind<span class="text">must be signed in to comment. <span class="blue-text">Click Here to Login/Create a Free Account.</span></span></a>
                                 @endif
                             </div>
                             @if(Auth::check())
-                            
-                            
                             <div id="form_text_main">                   
                                 <div class="form-group">                                         
                                     <h4 class="chat-text">What's on your mind?</h4>
