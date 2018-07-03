@@ -172,6 +172,7 @@ ul, ol {
         }
         .table-responsive {
             overflow-x: scroll !important;
+            z-index: -99 !important;
         }
         p {
             margin-top: 0;

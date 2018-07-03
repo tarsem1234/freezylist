@@ -4,12 +4,10 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 @section('content')
 <div class="row register-page">
-
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
             <div class="panel-heading">Business User</div>
             <div class="panel-body">
-
                 {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
 
                 {{ Form::hidden('user_type', config('constant.user_type.2')) }}
@@ -31,13 +29,13 @@
                 <div class="form-group">
                     {{ Form::label('password', 'Password', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
-                        {{ Form::text('password', null, ['class' => 'form-control', 'placeholder' => 'Password']) }}
+                        {{ Form::password('password', ['class' => 'form-control', 'placeholder' => 'Password']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     {{ Form::label('password_confirmation', 'Password Confirmation', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
-                        {{ Form::text('password_confirmation', null, ['class' => 'form-control', 'placeholder' => 'Verify Password']) }}
+                        {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">

@@ -434,6 +434,10 @@ a:hover, a:focus, a:active{
         margin-right: 8px;
         font-size: 14px;
         color: #03a9f3;
+        padding-bottom: 25px;
+        display: inline-block;
+        float: left;
+        margin-top: 5px;
     }
 }
 
@@ -504,6 +508,7 @@ a:hover, a:focus, a:active{
         padding: 25px 0px 0px;
         p{
             margin: 0px 0px 20px;
+            white-space: initial;
         }
     }
     .modal-footer {
@@ -656,7 +661,7 @@ a:hover, a:focus, a:active{
     padding: 80px;
     color: lightgray;
     font-size: 18px;
-    font-weight: 400;
+    font-weight:400 !important
 }
 .form-horizontal {
     margin-bottom: 0px;
@@ -890,13 +895,17 @@ a:hover, a:focus, a:active{
     .signer-buttons{
         .btn-default {
             margin-left: 0;
-            padding: 10px 21px;
-            width: 60%;
+            padding: 6px 16px;
+            width: auto;
             margin-bottom: 10px;
+
         }
     }
 }
 @media screen and (max-width: 768px) {
+    .no-data {
+    padding: 40px 0px;
+    }
     #left-col {
         width: 47%  !important;
 

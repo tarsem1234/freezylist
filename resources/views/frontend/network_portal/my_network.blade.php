@@ -46,16 +46,18 @@
                                         <div class="profile-usermenu">
                                             <ul class="nav">
                                                 <li>
-                                                    <p><i class="fa fa-envelope-o" aria-hidden="true"></i>{{$associate->request_to_user->email}}</p>
+                                                    <i class="fa fa-envelope-o pull-left" aria-hidden="true"></i>
+                                                    <p>{{$associate->request_to_user->email}}</p>
                                                 </li>
 
                                                 <li>
-                                                    <p><i class="fa fa-phone" aria-hidden="true"></i>{{$associate->request_to_user->phone_no}} </p>
+                                                    <i class="fa fa-phone" aria-hidden="true"></i>
+                                                    <p>{{$associate->request_to_user->phone_no}} </p>
                                                 </li>
 
                                                 <li>
-                                                    <p>
-                                                        <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                                    <p>                                                        
                                                         @if($associate->request_to_user->user_profile)
                                                         {{$associate->request_to_user->user_profile->address}}
                                                         @endif
@@ -65,16 +67,16 @@
                                                     </p>
                                                 </li>
                                                 <li>
-                                                    <p>
-                                                        <i class="fa fa-globe"></i>
+                                                    <i class="fa fa-globe"></i>
 
+                                                    <p>
                                                         {{$associate->request_to_user->county}}
 
                                                     </p>
                                                 </li>
                                                 <li>
+                                                    <i class="fa fa-user"></i>
                                                     <p>
-                                                        <i class="fa fa-user"></i>
                                                         @if($associate->request_to_user->user_profile)
                                                         User
                                                         @endif

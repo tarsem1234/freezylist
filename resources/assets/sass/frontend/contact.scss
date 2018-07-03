@@ -7,6 +7,10 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 }
+.formField select icon {
+     -webkit-appearance: none ! important;
+     -moz-appearance: none ! important; 
+  }
 .body-color{
     background-color: #fff !important;
 }

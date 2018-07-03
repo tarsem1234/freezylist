@@ -133,7 +133,7 @@
                 </div>form-group-->
 
                     <div class="form-group">
-                        <div class="">
+                        <div class="col-md-12">
                             <div class="checkbox">
                                 <h4>Interests</h4>
                                 @foreach(config('constant.interests') as $key=>$interest)
@@ -146,7 +146,7 @@
 
 
                     <div class="form-group">
-                        <div class="">
+                        <div class="col-md-12">
                             <h4>Share Profile </h4>
                             @foreach(config('constant.share_profile') as $key=>$share)
                             <input type="radio" id="share{{$key+1}}" name="share_profile"  value="{{$share}}">
@@ -156,7 +156,7 @@
                     </div>
 
                     <div class="form-group">
-                        <div class="">
+                        <div class="col-md-12">
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
                             <input type="radio" id="status{{$key+1}}" name="loan_status"  value="{{$status}}">
@@ -166,17 +166,15 @@
                     </div>
 
                     <div class="form-group">
-                        <div class="">
+                        <div class="col-md-12">
                             <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                         </div>
                     </div>
                     <div class="form-group">
-                        <div class="col-sm-12 col-xs-12">  
-                            <div class="row"> 
-                        <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
-                            </div>
+                         <div class="row col-md-12 "> 
+                        <div class="col-sm-12 col-xs-12">
+                             <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
                         </div>
-                         <div class="row"> 
                         <div class="col-sm-4 col-xs-12">
                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true">
                         </div>
@@ -188,7 +186,7 @@
                         </div>
                          </div>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group col-md-12">
                         <label for="inputEmail3" class="control-label">Signature:</label>
                         <div class="">
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="" aria-invalid="false">

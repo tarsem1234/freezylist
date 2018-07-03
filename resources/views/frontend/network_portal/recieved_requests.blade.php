@@ -69,7 +69,7 @@
 
                                 </div><!-- col-md-12 -->
                             <?php } else { ?>
-                                <h4>You don't have any new requests pending for approval. </h4>
+                                <h4 class="no-data">You don't have any new requests pending for approval. </h4>
                             <?php } ?>
                         </div>
                     </div>
