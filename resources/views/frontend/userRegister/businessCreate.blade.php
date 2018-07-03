@@ -97,14 +97,13 @@
                     {{ Form::label('Services', 'Services', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
-                            <option value="" disabled selected hidden>Select Services</option>
-                            <div class="overSelect"></div>
+                                <option value="" disabled selected hidden>Select Services</option>
+                                <div class="overSelect"></div>
                         </select>
-<!--                        <div id="services-checkboxes" style="padding: 2px 0 0 15px; display: block; border: 1px #999 solid;">
-                            <input type="checkbox" name="services[]" data-rule-required="true" value="28"> Flood Insurance
-                        </div>-->
+                            <div id="services-checkboxes">
+                            </div>
                     </div><!--col-md-6-->
-                </div><!--form-group-->
+                </div><!--col-md-6-->
                 <div class="form-group">
                     {{ Form::label('Area of service', 'Area of service', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
@@ -117,17 +116,17 @@
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 
-<!--                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
-                    </div>col-md-6
-                </div>form-group-->
-                
-                 <div class="form-group">
-                        <div class="text-center">
-                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Send Information">
-                        </div>
+                <!--                <div class="form-group">
+                                    <div class="col-md-12">
+                                        {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
+                                    </div>col-md-6
+                                </div>form-group-->
+
+                <div class="form-group">
+                    <div class="text-center">
+                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Send Information">
                     </div>
+                </div>
 
                 {{ Form::close() }}
             </div><!-- panel body -->
@@ -149,12 +148,12 @@ $(document).ready(function () {
         var $this = $(this);
         $.ajax({
             type: "get",
-            url:  "{{ route('frontend.businessServices') }}",
+            url: "{{ route('frontend.businessServices') }}",
             data: {
                 industry_id: parseInt($this.val()),
             },
             success: function (response) {
-                $('#services-checkboxes').find('input').remove();
+                $('#services-checkboxes').children('.service-checkbox').remove();
                 $('#services-checkboxes').append(response.services);
             },
             error: function (error) {

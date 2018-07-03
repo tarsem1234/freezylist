@@ -160,7 +160,7 @@
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
                             <input type="radio" id="status{{$key+1}}" name="loan_status"  value="{{$status}}">
-                            <label for="status{{$key+1}}">Not approved</label>
+                            <label for="status{{$key+1}}">{{$status}}</label>
                             @endforeach
                         </div><!--col-md-12-->
                     </div>

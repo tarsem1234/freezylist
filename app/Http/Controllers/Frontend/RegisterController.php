@@ -32,7 +32,8 @@ class RegisterController extends Controller
     public function profile()
     {
         if (Auth::check()) {
-            $user = User::where('id', Auth::id())->with('user_profile','business_profile')->first();
+            $user = User::where('id', Auth::id())->with('user_profile',
+                    'business_profile')->first();
 //            dump($user->toArray());
 
             return view('frontend.userRegister.profile_view', compact('user'));
@@ -85,13 +86,15 @@ class RegisterController extends Controller
         $data = $request->all();
 
         // update new signer User
-        $existingUser = User::where('email', $data['email'])->where('created_at',
-                $data['savedTime'])->first();
-        if ($existingUser) {
-            $this->_updateExistingUser($existingUser, $data);
+        if (isset($data['savedTime'])) {
+            $existingUser = User::where('email', $data['email'])->where('created_at',
+                    $data['savedTime'])->first();
+            if ($existingUser) {
+                $this->_updateExistingUser($existingUser, $data);
 
-            return redirect()->route('frontend.index')->with('flash_success',
-                    'User profile successfully saved.');
+                return redirect()->route('frontend.index')->with('flash_success',
+                        'User profile successfully saved.');
+            }
         }
 
         if ($data['user_type'] == config('constant.user_type.2') || $data['user_type']
