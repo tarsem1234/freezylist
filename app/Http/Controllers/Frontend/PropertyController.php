@@ -37,6 +37,21 @@ class PropertyController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
+    public function rentsList(Request $request)
+    {
+        return view('frontend.property.rents_list');
+    }
+    public function salesList(Request $request)
+    {
+
+        return view('frontend.property.sales_list');
+    }
+    public function vacationsList(Request $request)
+    {
+
+        return view('frontend.property.vacations_list');
+    }
+
     public function rentCreate(Request $request)
     {
         if (!$request->id) {

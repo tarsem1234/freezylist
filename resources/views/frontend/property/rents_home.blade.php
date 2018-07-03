@@ -105,7 +105,7 @@
 </div>
 <div class="row explore-our-listings">
    <div>
-      <a href="#" class="btn btn-lg">Explore our Listings</a>
+      <a href="{{route('frontend.property.rentsList')}}" class="btn btn-lg">Explore our Listings</a>
    </div>
 </div>
 <div class="row realtors-contractors-bg-img"> 

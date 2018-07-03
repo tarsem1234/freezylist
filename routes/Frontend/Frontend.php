@@ -46,6 +46,9 @@ Route::get('property/search-map-view', 'PropertyController@propertySearch')->nam
 Route::get('property/search-map-view/view', 'PropertyController@searchedProperty')->name('searchedProperty');
 Route::get('property/details/{id}', 'PropertyController@propertyDetails')->name('propertyDetails');
 Route::get('property/search-list-view', 'PropertyController@propertySearchListView')->name('propertySearchListView');
+Route::get('property/rents-list', 'PropertyController@rentsList')->name('property.rentsList');
+Route::get('property/sales-list', 'PropertyController@salesList')->name('property.salesList');
+Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
 
 //Forum
 Route::resource('forums', 'ForumController');

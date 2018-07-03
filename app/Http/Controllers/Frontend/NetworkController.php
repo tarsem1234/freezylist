@@ -41,16 +41,14 @@ class NetworkController extends Controller
                 * sin(radians(latitude))))";
 
         $search = new User();
-
-        $search = $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-            ->whereRaw("{$haversine} < ?", [$radius]);
+        
+        if ($request->radius) {
+            $search = $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
+                ->whereRaw("{$haversine} < ?", [$radius]);
+        }
 
         if ($request->state) {
             $search = $search->where('state_id', $request->state);
-        }
-        if ($request->type) {
-            $search = $search->where('property_type',
-                config('constant.inverse_property_type.'.$request['type']));
         }
         if ($request->userfor == config('constant.user_type.3')) {
             if ($request->name) {
@@ -59,10 +57,6 @@ class NetworkController extends Controller
                     $query->whereHas('user_profile',
                         function($query1) use($request) {
                         $query1->where('full_name', 'LIKE',
-                            '%'.$request->name.'%');
-                    })->orWhereHas('business_profile',
-                        function($query2) use($request) {
-                        $query2->where('company_name', 'LIKE',
                             '%'.$request->name.'%');
                     });
                 });
@@ -79,9 +73,9 @@ class NetworkController extends Controller
 //                $query->where('service_id', 'LIKE', '%'.$request->industry.'%');
 //            }]);
 //        }
-        $search = $search->where('id','!=',Auth::id());
+        $search = $search->where('id', '!=', Auth::id());
 
-        $search = $search->with('user_profile', 'business_profile')->latest()->get();
+        $search = $search->with('user_profile')->latest()->get();
 //        dd($search->toArray());
 
         return view('frontend.network_portal.search',
@@ -90,7 +84,8 @@ class NetworkController extends Controller
 
     public function myNetwork()
     {
-        $allAssociates = Network::where('from_user_id', Auth::id())->orWhere('to_user_id',Auth::id())
+        $allAssociates = Network::where('from_user_id', Auth::id())->orWhere('to_user_id',
+                    Auth::id())
                 ->where('status',
                     config('constant.inverse_network_request.accepted'))
                 ->with(['request_to_user' => function($query) {
