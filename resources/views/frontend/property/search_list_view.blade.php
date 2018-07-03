@@ -231,20 +231,71 @@
                <h4>Search your House</h4>
             </div>
             <div class="col-sm-9 left-div">
-               <div class="col-sm-12">
-                  <div class="col-sm-6">
+               <div class="col-sm-12 left-div-row">
+                  <div class="col-sm-7 image-div">
                      <img src="../../img/frontend/list-home.jpg" class="img-responsive">
                   </div>
-                  <div class="col-sm-6">
+                  <div class="col-sm-5 text-div">
+                     <img src="../../img/frontend/list-home.jpg" class="img-responsive">
+                  </div>
+               </div>
+               <div class="col-sm-12 left-div-row">
+                  <div class="col-sm-7 image-div">
+                     <img src="../../img/frontend/list-home.jpg" class="img-responsive">
+                  </div>
+                  <div class="col-sm-5 text-div">
                      <img src="../../img/frontend/list-home.jpg" class="img-responsive">
                   </div>
                </div>
             </div>
             <div class="col-sm-3 right-div">
-               <img src="../../img/frontend/banner-2.jpg" class="img-responsive">  
+               <div class="col-sm-12 nested-div">
+                  <div class="explore-products">
+                     <div class="col-sm-12 bg-black">
+                        <h2>Explore other &nbsp;<span>Products</span></h2>
+                     </div>
+                     <div class="col-sm-12 bg-white">
+                        <div class="text">
+                           <p><i class="fa fa-key" aria-hidden="true"></i>
+                              For Sale Products</p>
+                        </div>
+                        <div class="text m-bottom">
+                           <p><i class="fa fa-key" aria-hidden="true"></i>
+                              Timeshares / VRBO</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-sm-12 nested-div">
+                  <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
+                  <div class="buyers-div">
+                     <h2>Buyers</h2>
+                     <p>Find your dream home with us</p>
+                     <div class="btn-more-info">
+                        <a href="#" class="btn">More Info</a>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-sm-12 nested-div p-bottom-0">
+                  <img src="../../img/frontend/banner-2.png" class="img-responsive">  
+                    <div class="sellers-div">
+                     <h2>Sellers</h2>
+                     <div class="btn-more-info">
+                        <a href="#" class="btn">More Info</a>
+                     </div>
+                  </div>
+                  <div class="bg-blue">
+                     <p>It's Free & Easy To List Your&nbsp;<span>Properties</span></p>
+                  </div>
+               </div>
             </div>
          </div>
       </div>
+   </div>
+</div>
+<div class="row how-it-works-row">
+   <div class="col-sm-12">
+      @include('frontend.common-home-icon.common_home_icon')
    </div>
 </div>
 

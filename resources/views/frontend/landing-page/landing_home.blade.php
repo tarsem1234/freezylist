@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Landing-Page'))
+@section ('title', ('Home Page'))
 
 @section('after-styles')
 {{ Html::style(mix('css/landing-page.css')) }}

@@ -11,7 +11,7 @@
    <div class="rent-listings-bg-img">
       <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
       <div class="rent-listings-text">
-         <a>
+         <a href="#">
             <h1>Rent Listings</h1>
          </a>
       </div>
@@ -236,9 +236,11 @@
          @if( isset($search) )
          @foreach($search as $srch)
          <div class="col-sm-6 images">
-            @foreach($srch->images as $image)
-            <img src="{{ asset("uploads".'/'.$image->image) }}" class="img-responsive">
-            @endforeach
+            <?php if ($srch->images->count()) { ?>
+               <img src="{{ asset("uploads".'/'.$srch->images[0]->image) }}" class="img-responsive">
+            <?php } else { ?>
+               <img src="{{ asset("img/frontend/no_image_availabla.jpg") }}" class="img-responsive">
+            <?php } ?>
             <div class="more-info">
                <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
             </div>
@@ -267,8 +269,6 @@
                      </tr>
                   </tbody>
                </table>
-
-
             </div>
          </div>
          @endforeach    

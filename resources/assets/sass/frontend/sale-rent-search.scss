@@ -407,8 +407,12 @@ body {
 .img-slider-row {
    margin: 40px 15px;
    .left-div-img {
+      padding: 22px 15px;
       padding-right:0;
       #owl-carousel {
+         img {
+            min-height: 298px;
+         }
          .owl-dots {
             display: none;
          }
@@ -416,7 +420,7 @@ body {
             display: inherit;
             margin-top: 0px;
             position: absolute;
-            color: #000;
+            color: #f8f7f7;
             font-size: 4.3vw;
             top: 50%;
             left: 50%;
@@ -431,7 +435,7 @@ body {
          }
          button:hover {
             background-color: transparent;
-            color: #fff;
+            color: #000;
             outline: 0;
          }
          button:focus {
@@ -623,8 +627,23 @@ body {
          display: none;
       }
       #photos-details {
-         .img-photo-gallery {
-            padding: 0 0;
+         .all-headings-values {
+            margin-bottom:22px;
+            h2 {
+               margin: 22px 0;
+            }
+            .img-photo-gallery {
+               padding-left: 0;
+               img {
+                  min-height: 298px;
+               }
+            }
+            .all-headings-values:last-chlid {
+               padding-right: 0;
+            }
+         }
+         .p-right-0 {
+            padding-right: 0;
          }
       }
    }
@@ -677,14 +696,158 @@ body {
             }
          }
          .left-div {
-
+            .left-div-row {
+               background-color: #fff;
+               padding: 0 0;
+               margin-bottom:50px;
+               .image-div {
+                  img {
+                     width: 100%;
+                  }
+               }
+               .text-div {
+               }
+               .image-div,.text-div {
+                  padding: 15px 15px;
+               }
+            }
          }
          .right-div {
-
+            .nested-div {
+               padding: 0 0;
+               padding-bottom: 20px;
+               .explore-products {
+                  .bg-black {
+                     text-align: center;
+                     background-color:#000;
+                     h2 {
+                        margin-top: 11px;
+                        line-height: 31px;
+                        color:  #ffffff;
+                        font-family: Impact;
+                        font-size: 30px;
+                        font-weight: 400;
+                        span {
+                           color:  #25bbe2;
+                        }
+                     }
+                  }
+                  .bg-white {
+                     background-color:#fff;
+                     .text {
+                        text-align: left;
+                        border-bottom: 2px dashed #25bbe2;
+                        p {
+                           color:  #222222;
+                           font-size: 15px;
+                           font-weight: 500;
+                           line-height: 23px;
+                           text-transform: uppercase;
+                           margin: 7px 0;
+                           i {
+                              color:  #25bbe2;
+                              font-size: 16px;
+                              font-weight: 400;
+                              line-height: 38px;
+                              padding-right: 5px;
+                           }
+                        }
+                     }
+                     .m-bottom {
+                        margin-bottom: 20px;
+                     }
+                  }
+               }
+               .buyers-div,.sellers-div {
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  text-align: right;
+                  right: -35%;
+                  h2 {
+                     color:  #ffffff;
+                     font-size: 43px;
+                     font-weight: 400;
+                     line-height: 20px;
+                     font-family: Impact;
+                  }
+                  p {
+                     font-family: 'Times New Roman';
+                     color:  #ffffff;
+                     font-size: 25px;
+                     font-weight: 700;
+                     line-height: 20px;
+                     margin: 30px 0;
+                  }
+                  .btn-more-info {
+                     margin-bottom: -20px;
+                     a {
+                        border-radius: 22px;
+                        background-color:  #ffffff;
+                        color:  #096aa9;
+                        font-size: 13px;
+                        font-weight: 500;
+                        line-height: 23px;
+                        padding: 8px 35.5px;
+                        border:1px solid #096aa9;
+                     }
+                     a:hover {
+                        background-color: #096aa9;
+                        border-color: #096aa9;
+                        color: #fff;
+                     }
+                  }
+               }
+               .sellers-div { 
+                  text-align: center;
+                  h2 {
+                     margin-top: 11px;
+                     color:  #004681;
+                  }
+                  .btn-more-info {
+                     margin-bottom: 0;
+                     a {
+                        background-color:  #004681;
+                        border:1px solid  #004681;
+                        color: #fff;
+                     }
+                     a:hover {
+                        background-color: #fff;
+                        border-color:#004681;
+                        color:  #004681;
+                     }
+                  }
+               }
+               .bg-blue {
+                  text-align: center;
+                  background-color:  #004681;
+                  text-transform: uppercase;
+                  padding: 6px 0;
+                  p {
+                     color:  #ffffff;
+                     font-size: 15px;
+                     font-weight: 600;
+                     line-height: 18px;
+                     margin-bottom:0;
+                     span {
+                        color:  #25b4d9;
+                     }
+                  }
+               }
+            }
+            .p-bottom-0 {
+               padding-bottom: 0;
+            }
+         }
+         .left-div,.right-div {
+            margin: 65px 0;
          }
       }
    }
 }
+
+
 
 
 /*end*/

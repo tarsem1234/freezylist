@@ -1,6 +1,5 @@
-{{-- dump($additional_information->toArray()) --}}
 @extends ('frontend.layouts.app')
-@section ('title', ('Details'))
+@section ('title', ('Property Details'))
 
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -14,24 +13,13 @@
    <!--<div class="row">-->
    <div class="col-sm-4 left-div-img">
       <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
-         <a class="thumbnail"> 
-            <?php if ($property->images) { ?>
-               @foreach($property->images as $image)
-               <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="">
-               @endforeach
-            <?php } else { ?>
-               <p>NA</p>
-            <?php } ?>
-         </a>
-         <a class="thumbnail"> 
-            <?php if ($property->images) { ?>
-               @foreach($property->images as $image)
-               <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="">
-               @endforeach
-            <?php } else { ?>
-               <p>NA</p>
-            <?php } ?>
-         </a>
+         <?php if ($property->images) { ?>
+            @foreach($property->images as $image)
+            <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="" class="img-responsive">
+            @endforeach
+         <?php } else { ?>
+            <p>NA</p>
+         <?php } ?>    
       </div>
    </div>
 
@@ -424,12 +412,14 @@
             </div>
          </div>
          <!--<div class="row">-->
+         <?php // if($property->favorites->count()){ ?>
          <div class="btn-favorite"> 
-            <a href="#" class="btn">Favorites</a>
+            <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
          </div>  
+         <?php // } ?>
       </div>
       <div id="schools-details">
-         <div class="col-sm-12 bg-grey all-headings-values">
+         <div class="col-sm-12 all-headings-values">
             <h2>Nearby Schools</h2>
             <p>School District:-<span>@if($school){{ $school->school_district }} @else {{ $notAvailable }} @endif</span></p>
             <p>
@@ -438,19 +428,17 @@
          </div>
       </div>
       <div id="photos-details">
-         <div class="col-sm-12 bg-grey all-headings-values">
+         <div class="col-sm-12 all-headings-values p-right-0">
             <h2>Photo Gallery</h2>
-            <div class="col-sm-4 img-photo-gallery">
-               <a class="thumbnail">
-                  <?php if ($property->images) { ?>
-                     @foreach($property->images as $image)
-                     <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="">
-                     @endforeach
-                  <?php } else { ?>
-                     <p>NA</p>
-                  <?php } ?>
-               </a>
-            </div> 
+            <?php if ($property->images) { ?>
+               @foreach($property->images as $image)
+               <div class="col-sm-4 img-photo-gallery">
+                  <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="" class="img-responsive">
+               </div> 
+               @endforeach
+            <?php } else { ?>
+               <p>NA</p>
+            <?php } ?>    
          </div>
       </div>
    </div> 
