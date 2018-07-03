@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Sales'))
+@section ('title', ('Sent Offers'))
 {{ Html::style(mix('css/dashboard.css')) }}
 <style>
     p{
@@ -79,8 +79,8 @@
                     <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
                     <?php if ($offer->status == 0) { ?>
                         <!--<a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>-->
-                        <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
-                        <a href="{{route('frontend.offer')}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>
+<!--                        <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
+                        <a href="{{route('frontend.offer')}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>-->
                     <?php } ?>
                 </div>
             </div>

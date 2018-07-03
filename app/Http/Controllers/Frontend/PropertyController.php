@@ -489,7 +489,7 @@ class PropertyController extends Controller
     public function propertyDetails($id)
     {
         if ($id) {
-            $property = Property::where('id', $id)->with(['architechture', 'images', 'additional_information' => function($q) {
+            $property = Property::where('id', $id)->with(['favorites','architechture', 'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
                             'a_i_2.id', '=', 'additional_information.parent_id');

@@ -19,42 +19,47 @@
                             </div>
                         </div>
                         <div class="">
-                            <?php if($offers->count()) { ?>
+                            <?php if ($offers->count()) { ?>
                             <div class="table-responsive">
                                 <table class="table table-striped ">
                                     <thead>
                                         <tr>
-                                        <th>Offer To</th>
-                                        <th>Offer Price</th>
-                                        <th>Offer Date</th>
-                                        <th>Listing Type</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
+                                            <th>Offer To</th>
+                                            <th>Offer Price</th>
+                                            <th>Offer Date</th>
+                                            <th>Listing Type</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach($offers as $offer)
                                         <tr>
-                                            <?php if ($offer->property_owner_user->user_profile) { ?>
+                                            <?php if ($offer->property_sender_user->user_profile) { ?>
 
-                                            <td>{{ $offer->property_owner_user->user_profile->full_name }}</td>
-                                        <?php } ?>
-                                        <?php if ($offer->property_owner_user->business_profile) { ?>
-                                            <td>{{ $offer->property_owner_user->business_profile->company_name }}</td>
-                                        <?php } ?>
-                                        <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
-                                        <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                        <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
-                                        <td>@if($offer->status == 0)Pending @else Approved @endif</td>
-                                        <td>
-                                            {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
-                                            <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                            <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
-                                            <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
-                                            <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
-                                        <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
-                                        {{ Form::close() }}
-                                        </td>                                   
+                                            <td>{{ $offer->property_sender_user->user_profile->full_name }}</td>
+                                            <?php } else if ($offer->property_sender_user->business_profile) { ?>
+                                            <td>{{ $offer->property_sender_user->business_profile->company_name }}</td>
+                                            <?php } elseif($offer->property_sender_user) { ?>
+                                            {{$offer->property_sender_user}}
+                                            <?php
+                                            } else {
+                                            echo "NA";
+                                            }
+                                            ?>
+                                            <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
+                                            <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
+                                            <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
+                                            <td>@if($offer->status == 0)Pending @else Approved @endif</td>
+                                            <td>
+                                                {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                                                <input type="hidden" name="offer_id" value="{{ $offer->id }}">
+                                                <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
+                                                <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
+                                                <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
+                                                <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
+                                                {{ Form::close() }}
+                                            </td>
                                         </tr>
                                         @endforeach
                                     </tbody>
@@ -62,9 +67,9 @@
 
                             </div><!-- col-md-12 -->
                         </div>
-                            <?php } else {?>
-                        <h4 class="no-data">No Offer recieved</h4>
-                            <?php } ?>
+                        <?php } else { ?>
+                            <h4 class="no-data">No Offer recieved</h4>
+                        <?php } ?>
                     </div>
                 </div>
             </div>

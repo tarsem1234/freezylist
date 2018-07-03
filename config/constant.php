@@ -35,10 +35,12 @@ return[
         'Pre-qualified' => 2,
     ],
     'user_type' => [
+        1 => 'Administrator',
         2 => 'Business',
         3 => 'User',
     ],
     'inverse_user_type' => [
+        'Administrator' => 1,
         'Business' => 2,
         'User' => 3,
     ],

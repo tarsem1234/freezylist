@@ -158,10 +158,11 @@ class SignerController extends Controller
             $user = User::where('id', $id)->with('lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
-                        }])->first();
+                        },'business_profile'])->first();
             $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
                     $id)->first();
 
+//            dump($user->toArray());
 //            dd($network->toArray());
             return view('frontend.signer.user_details',
                 compact('user', 'network'));

@@ -21,20 +21,19 @@ class FavoriteController extends Controller
         }
     }
 
-    public function favoriteStore(Request $request)
+    public function favoriteStore($id)
     {
-        if (Auth::check()) {
-
+        if (Auth::check() && $id) {
             $favorite              = new Favorite();
-            $favorite->user_id     = access()->user()->id;
-            $favorite->property_id = $request->property_id;
+            $favorite->user_id     = Auth::id();
+            $favorite->property_id = $id;
 
-            if ($favorite->save) {
+            if ($favorite->save()) {
 
-                return redirect()->back()->with(['flash_success'=>'Favorite property removed.']);
+                return redirect()->back()->with(['flash_success'=>'Property added to favorite list.']);
             }
 
-                return redirect()->back()->with(['flash_warning'=>'Favorite property not removed.']);
+                return redirect()->back()->with(['flash_warning'=>'Property not added to favorite list.']);
         }
 
         return response()->json(['success' => FALSE, 'message' => 'Please login'],

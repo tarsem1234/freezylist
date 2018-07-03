@@ -123,6 +123,20 @@ class OfferController extends Controller
                 ['offer' => $offer, 'owner' => $owner]);
         }
     }
+    public function recievedViewOffer(Request $request)
+    {
+//        dd($request->toArray());
+
+        if (Auth::check()) {
+            $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
+//        dump($owner->toArray());
+            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+//            dd($offer->toArray());
+
+            return view('frontend.offer.recieved_offer_view',
+                ['offer' => $offer, 'owner' => $owner]);
+        }
+    }
     public function viewOffers(Request $request)
     {
 //        dd($request->toArray());
@@ -190,7 +204,7 @@ class OfferController extends Controller
 
             if (Offer::where('id',$id)->delete()) {
 
-                return redirect()->route('frontend.offer')->withFlashMessage('Offer has been rejected.');
+                return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
             }
             return redirect()->back()->withFlashMessage('Offer not rejected.');
         }

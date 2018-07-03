@@ -48,17 +48,17 @@ class NetworkController extends Controller
             $search->whereHas('roles',
                 function($query) {
                 $query
-                    ->where('name', '!=', 'Administrator')
-                    ->where('name', '!=', 'Business')
-                    ->where('name', 'User');
+                    ->where('name', '!=', config('constant.user_type.1'))
+                    ->where('name', '!=', config('constant.user_type.2'))
+                    ->where('name', config('constant.user_type.3'));
             });
         }else if($request->userfor == config('constant.user_type.2')){
             $search->whereHas('roles',
                 function($query) {
                 $query
-                    ->where('name', '!=', 'Administrator')
-                    ->where('name', 'Business')
-                    ->where('name', '!=','User');
+                    ->where('name', '!=', config('constant.user_type.1'))
+                    ->where('name', config('constant.user_type.2'))
+                    ->where('name', '!=', config('constant.user_type.3'));
             });
         }
 
@@ -125,7 +125,7 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
 
-            $user = User::where('id', $id)->with('business_profile',
+            $user = User::where('id', $id)->with('roles','business_profile',
                         'lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');

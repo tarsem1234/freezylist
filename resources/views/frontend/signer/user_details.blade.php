@@ -13,55 +13,82 @@
                             <!-- SIDEBAR USERPIC -->
                             <div class="profile-userpic">
                                 @if($user->image)
-                                <img src="" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
+                                <img src="{{asset('storage/'.$user->image)}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
                                 @else
                                 <img src="{{asset('img/frontend/no_image_available.jpg')}}" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
                             </div>
                             <div class="profile-usertitle">
                                 <div class="profile-usertitle-name">
-                                    Bhavna
+                                    @if($user->user_profile)
+                                    {{$user->user_profile->full_name}}
+                                    @elseif($user->business_profile)
+                                    {{$user->business_profile->company_name}}
+                                    @else
+                                    {{$user->full_name}}
+                                    @endif
                                 </div>
                             </div>
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
                                         <p>
-                                    <span><i class="fa fa-user-circle" aria-hidden="true"></i></span>
-                                    Bhavna Singh
-                                    </p>
+                                            <span><i class="fa fa-user-circle" aria-hidden="true"></i></span>
+                                            @if($user->user_profile)
+                                            {{$user->user_profile->full_name}}
+                                            @elseif($user->business_profile)
+                                            {{$user->business_profile->company_name}}
+                                            @else
+                                            {{$user->full_name}}
+                                            @endif
+                                        </p>
                                     </li>
                                     <li>
                                         <p>
-                                    <span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
-                                    bhavnasingh@yopmail.com
-                                    </p>
+                                            <span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+                                            {{$user->email}}
+                                        </p>
                                     </li>
 
                                     <li>
                                         <p>
-                                    <span><i class="fa fa-phone" aria-hidden="true"></i></span>
-                                    1234567890
-                                    </p>
+                                            <span><i class="fa fa-phone" aria-hidden="true"></i></span>
+                                            @if($user->phone_no){{$user->phone_no}} @else NA @endif
+                                        </p>
                                     </li>
 
                                     <li>
                                         <p>
-                                    <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i></span>
-                                    <span class="fdcfg">Galot, Abbeville, 36310, Alabama</span>
-                                    </p>
+                                            <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i></span>
+                                            @if($user->user_profile)
+                                            <span class="fdcfg">{{$user->user_profile->address}}</span>
+                                            @elseif($user->business_profile)
+                                            <span class="fdcfg">{{$user->business_profile->company_address}}</span>
+                                            @else
+                                            NA
+                                            @endif
+                                        </p>
                                     </li>
+
+                                    @if($user->user_profile)
                                     <li>
-                                        <p>
-                                    <span><i class="fa fa-heart" aria-hidden="true"></i></span>
-                                    <span class="fdcfg">Buying, Selling, Renting, leasing, Timesharerentals</span>
-                                    </p>
+                                        <p> <span class="heading-head">Interests:</span>
+                                            <?php if ($user->user_profile->user_interests->count()) { ?>
+                                                @foreach($user->user_profile->user_interests as $interest)
+                                                <span class="alert alert-info" style="padding:4px 21px; margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                                @endforeach
+                                            <?php } else { ?>
+                                                NA
+                                            <?php } ?>
+                                        </p>
                                     </li>
+                                    @endif
+
                                 </ul>
                             </div>
                             <!-- END MENU -->
                             <div class="profile-userbuttons text-center">
-                                <a href="#" type="button" class="btn btn-default">Back</a>
+                                <a href="{{route('frontend.signer.index')}}" type="button" class="btn btn-default">Back</a>
                             </div>
                         </div><!--profile-sidebar-->   
                     </div>

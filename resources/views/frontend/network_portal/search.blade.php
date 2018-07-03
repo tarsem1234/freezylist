@@ -150,6 +150,7 @@
 
                 </div>
                 <div class="col-md-6 col-sm-12">
+                    <?php // dump($user->toArray());?>
                     @if($user->user_profile)
                     <p>{{ $user->user_profile->full_name }}</p>
                     @elseif($user->business_profile)
@@ -161,7 +162,8 @@
                     <p><span class="heading-head">State :</span> @if($user->city)<?php echo findState($user->state_id); ?> @else NA @endif</p>
                     <p><span class="heading-head">Zip :</span> @if($user->city){{ $user->zip_code }} @else NA @endif</p>
                     <p><span class="heading-head">County :</span> @if($user->city){{ $user->county }} @else NA @endif</p>
-                    <p><span class="heading-head">Account Type :</span> <?php echo $user->roles[0]->name; ?></p>
+                    <p><span class="heading-head">Account Type :</span> 
+                        <?php if(count($user->roles)>1){ echo $user->roles[1]->name; } else { echo $user->roles[0]->name; } ?></p>
 
                     <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
 
