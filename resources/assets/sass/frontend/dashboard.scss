@@ -8,6 +8,9 @@ a:hover, a:focus, a:active{
     text-decoration: none !important;
     outline: none !important;
 }
+td.active {
+    background: transparent ! important;
+}
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
@@ -340,11 +343,17 @@ a:hover, a:focus, a:active{
         color: #fff;
         text-transform: uppercase;
         font-size: 13px;
-        padding: 5px 21px;
+        padding: 5px 18px;
         border-radius: 18px;
         background: #25bbe2 !important;
         font-weight: bold;
         border: none;
+    }
+    .link-button{
+        background: #fff !important;
+        border:2px solid #91c815  !important;
+        color:#91c815  !important;
+
     }
     .btn-default:hover, .btn-default:focus,  .btn-default:active  {
         color: #fff;
@@ -452,13 +461,13 @@ a:hover, a:focus, a:active{
     margin-top: 110px !important;
 }
 .modal-body {
-    padding: 25px 0px 0px;
+    padding: 30px 10px 10px !important;
 }
 .modal-footer {
-    padding-top: 0px;
-    padding-bottom: 25px;
-    text-align: center;
-    border-top: 0px solid #e5e5e5;
+    padding-top: 0px  !important;
+    padding-bottom: 25px  !important;
+    text-align: center  !important;
+    border-top: 0px solid #e5e5e5  !important;
 }
 
 /***************************     my-network (associates)  ****************************/
@@ -616,6 +625,7 @@ a:hover, a:focus, a:active{
     margin: 0px auto;
     margin: 20px 1%;
     position: relative;
+    min-height: 275px;
 }
 .bonus-pic {
     position: absolute;
@@ -805,7 +815,19 @@ a:hover, a:focus, a:active{
 
 /***************************   listing-page  ****************************/
 .listing{
+        .table{
+        tbody {
+            th{
+                td{
+                    padding-right: 10px;
+                    .active{
+                        background: transparent !important;
+                    }
 
+                }
+            }
+        }
+    }
     .right-dashboard-div-text {
         padding: 0 ! important;
     }
@@ -846,7 +868,7 @@ a:hover, a:focus, a:active{
         position: absolute;
         top: 0;
         right: -21px;
-        z-index: 9999;
+        z-index: 99;
     }
     .listing-div-icons {
         display: inline-block;
@@ -904,7 +926,7 @@ a:hover, a:focus, a:active{
 }
 @media screen and (max-width: 768px) {
     .no-data {
-    padding: 40px 0px;
+        padding: 40px 0px;
     }
     #left-col {
         width: 47%  !important;
@@ -920,5 +942,6 @@ a:hover, a:focus, a:active{
         padding: 10px 5px;
         width: 100%  !important;
         margin-top: 20px;
+        min-height: 40px;
     }
 }

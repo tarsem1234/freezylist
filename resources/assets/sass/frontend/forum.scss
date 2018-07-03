@@ -76,7 +76,9 @@ ul, ol {
     .table {
         margin-top: 40px;
         margin-bottom: 15px;
-
+    }
+    .table > tbody > tr > td.active{
+          background-color: transparent !important;  
     }
     .table > tbody > tr > td, .table > thead:first-child > tr:first-child > th{
         padding: 15px;
