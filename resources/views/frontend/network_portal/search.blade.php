@@ -138,8 +138,8 @@
         <div class="row">
             @foreach($search as $user)
             <div class="col-md-6" id="left-col" class="profile-sidebar">
-                    <div class="bonus-pic">
-                    <img src="http://www.freezylist.com/learning_center/user_level_images/Novice.png" width="100%" data-points="0">
+                <div class="bonus-pic">
+                    <img src="{{asset('img/frontend/Novice.png')}}" width="100%" data-points="0">
                 </div>
                 <div class="col-md-3 col-sm-12 profile-userpics">
                     @if($user->image)
@@ -147,30 +147,30 @@
                     @else
                     <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
                     @endif
-              
+
                 </div>
                 <div class="col-md-6 col-sm-12">
                     @if($user->user_profile)
                     <p>{{ $user->user_profile->full_name }}</p>
-                    @endif
-                    @if($user->business_profile)
+                    @elseif($user->business_profile)
                     <p>{{ $user->business_profile->company_name }}</p>
+                    @else
+                    <p>NA</p>
                     @endif
-
                     <p><span class="heading-head">City :</span> @if($user->city){{ $user->city }} @else NA @endif</p>
                     <p><span class="heading-head">State :</span> @if($user->city)<?php echo findState($user->state_id); ?> @else NA @endif</p>
                     <p><span class="heading-head">Zip :</span> @if($user->city){{ $user->zip_code }} @else NA @endif</p>
                     <p><span class="heading-head">County :</span> @if($user->city){{ $user->county }} @else NA @endif</p>
-                    <p><span class="heading-head">Account Type :</span> @if($user->user_profile) User @else Business @endif</p>
+                    <p><span class="heading-head">Account Type :</span> <?php echo $user->roles[0]->name; ?></p>
 
                     <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
 
                 </div>
 
-                
+
 
             </div>
-                @endforeach
+            @endforeach
 
         </div>
     </div>

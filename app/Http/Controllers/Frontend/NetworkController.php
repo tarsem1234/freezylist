@@ -40,8 +40,30 @@ class NetworkController extends Controller
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
 
-        $search = new User();
-        
+//        $search = new User();
+        $search = User::with(['roles','user_profile'])->where('id', '!=', Auth::id());
+
+
+        if($request->userfor == config('constant.user_type.3')){
+            $search->whereHas('roles',
+                function($query) {
+                $query
+                    ->where('name', '!=', 'Administrator')
+                    ->where('name', '!=', 'Business')
+                    ->where('name', 'User');
+            });
+        }else if($request->userfor == config('constant.user_type.2')){
+            $search->whereHas('roles',
+                function($query) {
+                $query
+                    ->where('name', '!=', 'Administrator')
+                    ->where('name', 'Business')
+                    ->where('name', '!=','User');
+            });
+        }
+
+
+//        $search->hasRole('User');
         if ($request->radius) {
             $search = $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$radius]);
@@ -62,6 +84,8 @@ class NetworkController extends Controller
                 });
             }
         }
+
+                
         if ($request->industry && $request->userfor == config('constant.user_type.2')) {
             $search = $search->with(['business_profile' => function($query) use($request) {
                     $query->where('industry_id', 'LIKE',
@@ -73,11 +97,11 @@ class NetworkController extends Controller
 //                $query->where('service_id', 'LIKE', '%'.$request->industry.'%');
 //            }]);
 //        }
-        $search = $search->where('id', '!=', Auth::id());
+        
 
-        $search = $search->with('user_profile')->latest()->get();
+        $search = $search->latest()->get();
 //        dd($search->toArray());
-
+//dd($search->get()->toArray());
         return view('frontend.network_portal.search',
             compact('states', 'search'));
     }
