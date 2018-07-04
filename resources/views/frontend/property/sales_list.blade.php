@@ -18,154 +18,102 @@
                                 <a href="{{route('frontend.saleCreate')}}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Listing </button></a>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 col-sm-12 main-listing-div">
-                                <div class="listing-box">
-                                    <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="myModal-2" role="dialog">
-                                        <div class="modal-dialog">
-                                            <!-- Modal content-->
-                                            <div class="modal-content text-center">
-                                                <div class="modal-body">
-                                                    <p>Are you sure you want to remove this user from your favorite list?</p>
-                                                </div>
-                                                <div class="modal-footer text-center">
-                                                    <a href="#" class="btn btn-default">Confirm</a>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- SIDEBAR USERPIC -->
-                                    <div class="col-md-6 col-sm-12 no-padding">
-                                        <div class="listing-div-img">
-                                            <img src="{{url('../../img/frontend/image2.png')}}" class="img-responsive" alt="photo">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-12 no-padding">
-                                        <div class="listing-div">
-                                            <h4>sdg4</h4>
-                                            <p>State : Alabama</p>
-                                            <p>Home Type : Single Family Home</p>
-                                            <p>Built Year : 2112</p>
-                                        </div>
-                                        <div class="listing-div-icons">
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2</p>
-                                            </span>
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-square color-black" aria-hidden="true"></i>3500</p>
-                                            </span>
-
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-bath color-black" aria-hidden="true"></i>1</p>
-                                            </span>
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-usd color-green" aria-hidden="true"></i>10000</p>
-                                            </span>
-                                        </div>
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                <td class="green">
-                                                    List Price : 10000
-                                                </td>
-                                                <td class="black">
-                                                    <a href="">more info</a>
-                                                </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        
-                                        
-                                    </div>
-                                    <div class="col-md-12 col-sm-12 no-padding">
-                                        <div class="text-center">
-                                                        <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
-                                                        <a href="#" class="btn btn-default link-button2">EDIT</a>
-                                                        <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
-                                                        <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
-                                                        <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
-                                        </div>
-                                    </div>
-                                </div><!--profile-sidebar-->
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12 col-sm-12 main-listing-div">
-                                <div class="listing-box">
-                                    <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
-                                    <!-- Modal -->
-                                    <div class="modal fade" id="myModal-2" role="dialog">
-                                        <div class="modal-dialog">
-                                            <!-- Modal content-->
-                                            <div class="modal-content text-center">
-                                                <div class="modal-body">
-                                                    <p>Are you sure you want to remove this user from your favorite list?</p>
-                                                </div>
-                                                <div class="modal-footer text-center">
-                                                    <a href="#" class="btn btn-default">Confirm</a>
-                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <?php
+                        if ($properties->count()) {
+                            foreach ($properties as $property) {
+                                ?>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12 main-listing-div">
+                                        <div class="listing-box">
+                                            <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
+                                            <!-- Modal -->
+                                            <div class="modal fade" id="myModal-2" role="dialog">
+                                                <div class="modal-dialog">
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content text-center">
+                                                        <div class="modal-body">
+                                                            <p>Are you sure you want to remove this user from your favorite list?</p>
+                                                        </div>
+                                                        <div class="modal-footer text-center">
+                                                            <a href="#" class="btn btn-default">Confirm</a>
+                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <!-- SIDEBAR USERPIC -->
-                                    <div class="col-md-6 col-sm-12 no-padding">
-                                        <div class="listing-div-img">
-                                            <img src="{{url('../../img/frontend/image3.png')}}" class="img-responsive" alt="photo">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-12 no-padding">
-                                        <div class="listing-div">
-                                            <h4>sdg4</h4>
-                                            <p>State : Alabama</p>
-                                            <p>Home Type : Single Family Home</p>
-                                            <p>Built Year : 2112</p>
-                                        </div>
-                                        <div class="listing-div-icons">
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2</p>
-                                            </span>
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-square color-black" aria-hidden="true"></i>3500</p>
-                                            </span>
+                                            <!-- SIDEBAR USERPIC -->
+                                            <div class="col-md-6 col-sm-12 no-padding">
+                                                <div class="listing-div-img">
+                                                    <?php if ($property->images->count()) { ?>
+                                                        <img src="{{asset('storage/'.$property->images[0]->image)}}" class="img-responsive" alt="Property Image">
+                                                    <?php } else { ?>
+                                                        <img src="{{url('../../img/frontend/image1.png')}}" class="img-responsive" alt="photo">
+                                                    <?php } ?>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-sm-12 no-padding">
+                                                <div class="listing-div">
+                                                    <h4>{{$property->street_address??'NA'}}</h4>
+                                                    <h4>{{$property->townhouse_apt??'NA'}}</h4>
+                                                    <p>State : <?php echo findState($property->state_id); ?></p>
+                                                    <p>Home Type : {{ config('constant.home_type.'.$property->architechture['home_type'])??'NA' }}</p>
+                                                    <p>Built Year : {{ $property->architechture->year_built??'NA' }}</p>
+                                                </div>
+                                                <div class="listing-div-icons">
+                                                    <span class="icon-listing-div">
+                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$property->architechture->beds??'NA'}}</p>
+                                                    </span>
+                                                    <span class="icon-listing-div">
+                                                        <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$property->architechture->plot_size??'NA'}}</p>
+                                                    </span>
 
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-bath color-black" aria-hidden="true"></i>1</p>
-                                            </span>
-                                            <span class="icon-listing-div">
-                                                <p><i class="fa fa-usd color-green" aria-hidden="true"></i>10000</p>
-                                            </span>
-                                        </div>
-                                        <table>
-                                            <tbody>
-                                                <tr>
-                                                <td class="green">
-                                                    List Price : 10000
-                                                </td>
-                                                <td class="black">
-                                                    <a href="">more info</a>
-                                                </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        
-                                        
+                                                    <span class="icon-listing-div">
+                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$property->architechture->baths??'NA'}}</p>
+                                                    </span>
+                                                    <span class="icon-listing-div">
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>
+                                                    </span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="green">
+                                                                List Price : {{$property->price??'NA'}}
+                                                            </td>
+                                                            <td class="black">
+                                                                <a href="">more info</a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+
+                                            </div>
+                                            <div class="col-md-12 col-sm-12 no-padding">
+                                                <div class="text-center">
+                                                    <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
+                                                    <a href="{{route('frontend.saleCreate',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
+                                                    <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                    <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
+                                                    <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>
+                                                </div>
+                                            </div>
+                                        </div><!--profile-sidebar-->
                                     </div>
-                                    <div class="col-md-12 col-sm-12 no-padding">
-                                        <div class="text-center">
-                                                        <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
-                                                        <a href="#" class="btn btn-default link-button2">EDIT</a>
-                                                        <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
-                                                        <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
-                                                        <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>                                                   
-                                        </div>
-                                    </div>
-                                </div><!--profile-sidebar-->
+                                </div>
+                                <?php
+                            }
+                        } else {
+                            ?>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12 main-listing-div">
+                                    <div class="listing-box">
+                                        <h2>No Listing Found.</h2>
+                                    </div><!--profile-sidebar-->
+                                </div>
                             </div>
-                        </div>
+
+                        <?php } ?>
                     </div>
                 </div>
             </div<!--right-dashboard-div-->           
@@ -177,6 +125,3 @@
 @section('after-scripts')
 </script>
 @endsection
-
-
-

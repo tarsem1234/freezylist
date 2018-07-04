@@ -88,6 +88,7 @@ Route::group(['middleware' => 'auth'], function () {
    Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
    //property
    Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
+   Route::get('rent/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
    Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
 
    Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');

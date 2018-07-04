@@ -39,9 +39,9 @@ class PropertyController extends Controller
      */
     public function rentsList()
     {
-        $properties = Property::where('property_type',
+        $properties = Property::where('user_id', Auth::id())->where('property_type',
                 config('constant.inverse_property_type.Rent'))
-            ->with(['user','architechture', 'images', 'additional_information'])
+            ->with(['user', 'architechture', 'images', 'additional_information'])
             ->get();
         dump($properties->toArray());
 
@@ -49,9 +49,22 @@ class PropertyController extends Controller
             ['properties' => $properties]);
     }
 
+    public function schoolSearch(Request $request)
+    {
+        $schools   = School::where('school_district', $request->district_id)->get();
+        $school_id = $request->school_id;
+        if ($schools) {
+            $schools = view('properties.append_schools',
+                compact('schools', 'school_id'))->render();
+            return response(['schools' => $schools, 'success' => true], 200);
+        }
+
+        return response(['schools' => '', 'success' => false], 500);
+    }
+
     public function salesList()
     {
-        $properties = Property::where('property_type',
+        $properties = Property::where('user_id', Auth::id())->where('property_type',
                 config('constant.inverse_property_type.Sale'))->get();
         dump($properties->toArray());
 
@@ -72,10 +85,10 @@ class PropertyController extends Controller
     public function rentCreate(Request $request)
     {
         if (!$request->id) {
-            $properties = Property::where('property_type',
-                config('constant.inverse_property_type.Rent'))
-            ->with(['user','architechture', 'images', 'additional_information'])
-            ->get();
+            $properties            = Property::where('property_type',
+                    config('constant.inverse_property_type.Rent'))
+                ->with(['user', 'architechture', 'images', 'additional_information'])
+                ->get();
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
 
             return view('properties.rent',
@@ -96,19 +109,21 @@ class PropertyController extends Controller
 //            dd($property->toArray());
             $additional_information = $property->additional_information->groupBy('parent_name');
 
-            $state   = State::where('id', $property->state_id)->first();
-            $county  = County::where('id', $property->county_id)->first();
-            $city    = City::where('id', $property->city_id)->first();
-            $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
-            $school  = School::where('id', $property->architechture->school_id)->first();
+            $state        = State::where('id', $property->state_id)->first();
+            $county       = County::where('id', $property->county_id)->first();
+            $city         = City::where('id', $property->city_id)->first();
+            $zipCode      = ZipCode::where('id', $property->zip_code_id)->first();
+            $school       = School::where('id',
+                    $property->architechture->school_id)->first();
+            $allDistricts = SchoolDistrict::get();
 
             return view('properties.rent',
                 ['property' => $property, 'school' => $school, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
-                'AdditionalInformation' => $AdditionalInformation]);
+                'AdditionalInformation' => $AdditionalInformation, 'allDistricts' => $allDistricts]);
         }
 
-        return redirect()->back()->with(['flash_warning'=>'Something went wrong.']);
+        return redirect()->back()->with(['flash_warning' => 'Something went wrong.']);
     }
 
     public function saleCreate(Request $request)
@@ -119,21 +134,31 @@ class PropertyController extends Controller
             return view('properties.sale',
                 ['AdditionalInformation' => $AdditionalInformation]);
         }
-        if ($request->type == config('constant.inverse_property_type.2')) {                      //Sale
-            $property = Property::where('id', $request->id)->where('property_type',
+        if ($request->type == config('constant.inverse_property_type.2') && $request->id) {
+            $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get(); //Sale
+            $property              = Property::where('id', $request->id)->where('property_type',
                         config('constant.inverse_property_type.Sale'))
-                    ->with(['architechture', 'images', 'additional_information'])->first();
+                    ->with(['architechture', 'images', 'additional_information' => function($q) {
+                            $q->select('additional_information.*',
+                                'a_i_2.name as parent_name')->join('additional_information as a_i_2',
+                                'a_i_2.id', '=',
+                                'additional_information.parent_id');
+                        }])->first();
 //            dd($property->toArray());
+            $additional_information = $property->additional_information->groupBy('parent_name');
 
-            $state   = State::where('id', $property->state_id)->first();
-            $county  = County::where('id', $property->county_id)->first();
-            $city    = City::where('id', $property->city_id)->first();
-            $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
-            $school  = School::where('id', $property->architechture->school_id)->first();
+            $state        = State::where('id', $property->state_id)->first();
+            $county       = County::where('id', $property->county_id)->first();
+            $city         = City::where('id', $property->city_id)->first();
+            $zipCode      = ZipCode::where('id', $property->zip_code_id)->first();
+            $school       = School::where('id',
+                    $property->architechture->school_id)->first();
+            $allDistricts = SchoolDistrict::get();
 
             return view('properties.rent',
                 ['property' => $property, 'school' => $school, 'state' => $state,
-                'county' => $county, 'city' => $city, 'zipCode' => $zipCode]);
+                'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'AdditionalInformation' => $AdditionalInformation,
+                'additional_information' => $additional_information, 'allDistricts' => $allDistricts]);
         }
     }
 
@@ -392,7 +417,7 @@ class PropertyController extends Controller
 
         $search = new Property();
 //        if ($request->zip && $request->radius) {
-        $search = $search->selectRaw("id,street_address,price,lease_term, {$haversine} AS distance")
+        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
 //        }
         if ($request->pricefrom && $request->priceto) {

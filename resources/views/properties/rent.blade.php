@@ -309,7 +309,9 @@
                                             <input class="styled-checkbox" <?php
                                             if (isset($property)) {
                                                 foreach ($property->additional_information as $savedInterest) {
-                                                    if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
+                                                    if ($savedInterest->name == $cat->name
+                                                        && $savedInterest->parent_name
+                                                        == $information->name) {
                                                         ?> checked="checked" <?php
                                                            }
                                                        }
@@ -378,7 +380,15 @@
                                         <h4>School District <span style="color: Red;"> * </span> </h4>
                                         <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
                                             <option value="">Select School District</option>
-                                            <option value="LEEDS CITY">LEEDS CITY</option>
+                                            @foreach($allDistricts as $key=>$district)
+                                            <option  <?php
+                                            if (isset($property)) {
+                                                if ($key == $property->architechture->school_district_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                }
+                                                ?>  value="{{$key}}">{{$district->district}}</option>
+                                            @endforeach
                                         </select>
 
                                     </div>
@@ -388,9 +398,8 @@
                                         <h4>School </h4>
                                         <div class="multiselect">
                                             <div class="selectBox">
-                                                <select class="form-control" name="school" data-rule-required="true" id="school" aria-required="true" style="padding:8px">
+                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id}}" data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                     <option>Select School</option>
-                                                    <option value="ALA AVENUE MIDDLE SCH">ALA AVENUE MIDDLE SCH</option>
                                                 </select>
                                                 <div class="overSelect"></div>
                                             </div>
@@ -409,9 +418,17 @@
                                 <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
 
                                 <div class="checkbox">
-                                    <input class="styled-checkbox" name="display_phone" id="display_phone" type="checkbox" value="Yes">
+                                    <input class="styled-checkbox" name="display_phone" id="display_phone" type="checkbox"
+                                    <?php
+                                    if (isset($property)) {
+                                        if ($property->agree == 1) {
+                                            ?>
+                                                   checked="checked" <?php
+                                               }
+                                           }
+                                           ?>  value="Yes">
                                     <label for="display_phone">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
-                                    <input class="styled-checkbox" id="agree" type="checkbox" value="Yes" name="agree">
+                                    <input class="styled-checkbox" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
                                     <label for="agree">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
                                         (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span>
                                         (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span>
@@ -445,7 +462,47 @@
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
 
+    var isSelected = $('#school_district option').filter(':selected').val();
+//    console.log(isSelected);
+    if (isSelected) {
+//        e.preventDefault();
+        var school_id = $("#school-select").attr('data-district_id');
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.schoolSearch') }}",
+            data: {
+                district_id: parseInt(isSelected),
+                school_id: parseInt(school_id),
+            },
+            success: function (response) {
+                console.log(response);
+                $('#school-select').children('option').remove();
+                $('#school-select').append(response.schools);
+            },
+            error: function (error) {
+            }
+        });
+    } else {
+        $("#school_district").change(function (e) {
+            e.preventDefault();
 
+            var $this = $(this);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.schoolSearch') }}",
+                data: {
+                    district_id: parseInt($this.val()),
+                },
+                success: function (response) {
+                    console.log(response);
+                    $('#school-select').children('option').remove();
+                    $('#school-select').append(response.schools);
+                },
+                error: function (error) {
+                }
+            });
+        });
+    }
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
