@@ -1,19 +1,18 @@
 body {
     background-color: #f6f6f6 !important;
 }
-.btn{
-    border-radius: 20px !important;
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+   .green::before {border-bottom: 33px solid #91c815 !important;color:red;}
 }
-a:hover, a:focus, a:active{
-    text-decoration: none !important;
-    outline: none !important;
-}
-td.active {
-    background: transparent ! important;
-}
+
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
+    }
+    .table-responsive {
+        overflow-x: scroll !important;
+        z-index: -99 !important;
     }
     .dropdown{
         li{
@@ -140,7 +139,7 @@ td.active {
         display: block;
         font-size: 14px;
         font-weight: 500;
-        padding: 11px 20px;
+        padding: 8px 20px;
         margin-bottom: 0px;
         width: 100%;
         color:#fff;
@@ -236,11 +235,9 @@ td.active {
             margin-bottom: 0;
         }
     }
-}
 
-@media screen and (max-width: 992px) {
 
-    .dashboard-page {
+    @media screen and (max-width: 992px) {
         .button-div {
             margin: 40px auto;
             margin-bottom: 10px;
@@ -258,23 +255,23 @@ td.active {
             padding: 30px 6px;
         }
     }
-}
 
-@media screen and (max-width: 992px) and (min-width: 767px){
-    .dashboard-page {
+
+    @media screen and (max-width: 992px) and (min-width: 767px){
+
         .left-dashboard-div {
             padding: 30px 6px;
             padding-left: 10px;
         }
     }
-}
 
-@media screen and (max-width: 767px){
 
-    .dashboard-page { 
+    @media screen and (max-width: 767px){
+
+
         .right-dashboard-div-text {
             padding: 10px  !important;
-            margin: 0  !important;
+            margin: 0px;
         }
         .navbar-toggle {
             margin-right: auto !important;
@@ -322,18 +319,20 @@ td.active {
             margin: 10px 0px;
         }
     }
-}
-@media screen and (minax-width: 1300px) {
-    .dashboard-page {
+
+    @media screen and (minax-width: 1300px) {
+
         .right-dashboard-div-text {
             min-height: 787px;
         }
     }
-}
-@media screen and (max-width: 480px){
-    .right-dashboard-div-text {
-        padding: 5px;
+
+    @media screen and (max-width: 480px){
+        .right-dashboard-div-text {
+            padding: 5px;
+        }
     }
+
 }
 
 /***************************     profile-view    ****************************/
@@ -465,7 +464,9 @@ td.active {
     background: #fff;
     min-height: 460px;
 }
-
+td.active {
+    background: transparent ! important;
+}
 .modal-dialog {
     margin-top: 110px !important;
 }
@@ -600,24 +601,22 @@ td.active {
     }
 
 
-}
-@media screen and (max-width: 480px) {
-    .signer-page{
-        h4 {
-            margin-top: 0 !important;
-            text-align: center !important;
-            margin-bottom: 20px !important;
+
+    @media screen and (max-width: 480px) {
+            h4 {
+                margin-top: 0 !important;
+                text-align: center !important;
+                margin-bottom: 0px !important;
+            }
+            #addlisting-btn {
+                float: none  !important;
+                margin: 10px auto  !important;
+                margin-bottom: 0px  !important;
+            }
         }
+    
 
-
-        #addlisting-btn {
-            float: none;
-            margin: 0px auto;
-        }
-    }
 }
-
-
 
 .search{
     .btn-primary{
@@ -855,13 +854,14 @@ td.active {
     .cross-div {
         margin-right: 10px;
     }
-
-
     .profile-usermenu {
         margin-top: 0 !important;
     }
     .main-listing-div{
         margin-top: 20px;
+    }
+    .listing-div-img {
+        padding: 5px 0px;
     }
     .green, .black {
         color: #fff;
@@ -884,11 +884,11 @@ td.active {
         display: block;
         width: 0;
         height: 0;
-        border-bottom: 33px solid #91c815;
-        border-right: 21px solid transparent;
+        border-bottom: 34px solid #91c815;
+        border-right: 20px solid transparent;
         position: absolute;
         top: 0;
-        right: -21px;
+        right: -20px;
         z-index: 99;
     }
     .listing-div-icons {
@@ -924,28 +924,24 @@ td.active {
             }
         }
     }
-}
 
-@media screen and (max-width: 480px) {
-    .listing{
-        .green, .black {
-            position: inherit;
+
+    @media screen and (max-width: 480px) {
+        .listing{
+            .green, .black {
+                position: inherit;
+            }        
         }
-    }
-    .listing .green::before {
-        position: inherit;
-        border-bottom: 0 solid #91c815;
-        border-right: 0 solid transparent;
-        top: 0;
-    }
-
-    .signer-buttons{
-        .btn-default {
-            margin-left: 0;
-            padding: 6px 16px;
-            width: auto;
-            margin-bottom: 10px;
-
+        .listing .green::before {
+            position: inherit;
+            border-bottom: 0 solid #91c815;
+            border-right: 0 solid transparent;
+            top: 0;
+        }
+        h4 {
+            margin-bottom: 5px;
+            margin-top: 0px;
+            text-align: center;
         }
     }
 }
@@ -955,8 +951,10 @@ td.active {
     }
     #left-col {
         width: 47%  !important;
-
     }
+    .cross-div {
+    margin: 10px  !important;
+   }
 }
 @media screen and (max-width: 680px) {
     #left-col {
@@ -971,8 +969,17 @@ td.active {
     }
 }
 @media screen and (max-width: 480px) {
- .listing-box {
+    .listing-box {
         padding: 0  !important;
         margin: 0  !important;
+    }
+    .signer-buttons{
+        .btn-default {
+            margin-left: 0;
+            padding: 8px 16px;
+            width: auto;
+            margin-bottom: 10px;
+
+        }
     }
 }

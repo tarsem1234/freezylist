@@ -27,31 +27,8 @@ body {
             }
         }
     }
-    input { 
-        text-transform: uppercase;
-    }
-    ::-webkit-input-placeholder { /* WebKit browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-        text-transform: uppercaseuppercaseuppercase;
-        color:#000;
-    }
-    ::-moz-placeholder { /* Mozilla Firefox 19+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-ms-input-placeholder { /* Internet Explorer 10+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    ::placeholder { /* Recent browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
     .panel {
-        margin-bottom: 100px;
+        margin-bottom: 40px;
         background-color: transparent;
         border: 8px solid #f0f0f0;
         border-radius: 4px;

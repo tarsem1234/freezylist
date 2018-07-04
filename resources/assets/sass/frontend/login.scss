@@ -25,35 +25,11 @@ body {
         }
 
     }
-    input { 
-        text-transform: uppercase;
-    }
-    ::-webkit-input-placeholder { /* WebKit browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-        text-transform: uppercaseuppercaseuppercase;
-        color:#000;
-    }
-    ::-moz-placeholder { /* Mozilla Firefox 19+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-ms-input-placeholder { /* Internet Explorer 10+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    ::placeholder { /* Recent browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
     .panel-heading {
         color: #25bbe2;
         text-align: center;
         font-size: 32px;
         font-weight:bold;
-
         .black-text {
             color: #000000;
         }
@@ -140,7 +116,7 @@ body {
             color: #000 ! important;
             opacity: 1;
             position: relative;
-            padding-left: 40px;
+            padding-left: 40px ! important;
         }
         .form-control:focus {
             outline: #f0f0f0;

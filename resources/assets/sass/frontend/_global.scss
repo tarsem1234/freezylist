@@ -4,3 +4,58 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 }
+.form-control {
+    padding: 12px 20px !important;
+    min-height: 45px !important;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+}
+.btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus, a:hover, a:focus, a:active{
+   text-decoration: none !important;
+    outline: none !important; 
+}
+input { 
+    text-transform: uppercase;
+}
+input, button, select, textarea {
+
+    font-family: 'Poppins', sans-serif !important;
+}
+::-webkit-input-placeholder { /* WebKit browsers */
+    text-transform: uppercase;
+    color:#000  !important;
+}
+:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+    text-transform: uppercaseuppercaseuppercase;
+    color:#000  !important;
+}
+::-moz-placeholder { /* Mozilla Firefox 19+ */
+    text-transform: uppercase;
+    color:#000  !important;
+}
+:-ms-input-placeholder { /* Internet Explorer 10+ */
+    text-transform: uppercase;
+    color:#000  !important;
+}
+::placeholder { /* Recent browsers */
+    text-transform: uppercase;
+    color:#000  !important;
+}
+input {
+    -moz-appearance: textfield;
+    -moz-user-select: text;
+    background-color: -moz-field;
+    border: 2px inset threedface;
+    color: -moz-fieldtext;
+    cursor: text;
+    font: -moz-field;
+    letter-spacing: normal;
+    line-height: normal !important;
+    padding: 1px 0;
+    text-align: start;
+    text-indent: 0;
+    text-rendering: optimizelegibility;
+    text-shadow: none;
+    text-transform: none;
+    word-spacing: normal;
+}

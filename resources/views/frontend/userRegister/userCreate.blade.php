@@ -1,28 +1,33 @@
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Contact Us')
+@section('title', app_name() . ' | User')
 {{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/contact.css')) }}
 @section('content')
-<div class="register-page">
-
-    <div class="col-md-8 col-md-offset-2">
+<div class="register-page contact-page">    
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="contact-banner">
+                        <div class="text">User</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-md-offset-3">
         <div class="panel panel-default">
             <div class="panel-heading">User</div>
             <div class="panel-body">
-
                 {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
-
                 {{ Form::hidden('user_type', config('constant.user_type.3')) }}
-
                 <div class="form-group">
-                    {{ Form::label('name', trans('validation.attributes.frontend.name'), ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.name')]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-
                 <div class="form-group">
-                    {{ Form::label('email', trans('validation.attributes.frontend.email'), ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         <?php if(isset($user)){ ?>
                         <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
@@ -32,57 +37,43 @@
                         {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
                         <?php } ?>
                     </div><!--col-md-6-->
-                </div><!--form-group-->
-
-                
+                </div><!--form-group-->               
                 <div class="form-group">
-                    {{ Form::label('password', 'Password', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
-                        {{ Form::text('password', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password']) }}
+                        {{ Form::password('password', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password']) }}
                     </div><!--col-md-6-->
-                </div><!--form-group-->
-                
+                </div><!--form-group-->               
                 <div class="form-group">
-                    {{ Form::label('password_confirmation', 'Password Confirmation', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
-                        {{ Form::text('password_confirmation', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password']) }}
+                        {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password']) }}
                     </div><!--col-md-6-->
-                </div><!--form-group-->
-                
-               
-                
+                </div><!--form-group-->                                             
                 <div class="form-group">
-                    {{ Form::label('Zip Code', 'Zip Code', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::number('zip_code', null, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('state', 'State', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('county', 'county', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('city', 'City', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('Address', 'Address', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
-                    {{ Form::label('Phone No', 'Phone No', ['class' => 'col-md-12 control-label']) }}
                     <div class="col-md-12">
                         {{ Form::number('phone_no', null, ['class' => 'form-control', 'placeholder' => 'Phone No']) }}
                     </div><!--col-md-6-->
@@ -131,7 +122,6 @@
                         {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
                     </div>col-md-6
                 </div>form-group-->
-
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="checkbox">
@@ -143,8 +133,6 @@
                             </div>
                         </div><!--col-md-12-->
                     </div><!--form-group-->
-
-
                     <div class="form-group">
                         <div class="col-md-12">
                             <h4>Share Profile </h4>
@@ -154,7 +142,6 @@
                             @endforeach
                         </div><!--col-md-12-->
                     </div>
-
                     <div class="form-group">
                         <div class="col-md-12">
                             <h4>Loan Status </h4>
@@ -164,7 +151,6 @@
                             @endforeach
                         </div><!--col-md-12-->
                     </div>
-
                     <div class="form-group">
                         <div class="col-md-12">
                             <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
@@ -192,7 +178,6 @@
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="" aria-invalid="false">
                         </div>
                     </div>
-
                     <div class="form-group">
                         <div class="text-center">
                             <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Create">

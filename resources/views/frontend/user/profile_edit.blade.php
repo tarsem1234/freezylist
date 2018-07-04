@@ -2,9 +2,11 @@
 @section ('title', ('User-Profile'))
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/dashboard.css')) }}
 <style>
     .panel {
-        margin: 10px 0px 0px !important;
+        margin: 10px 0px 0px ! important;
+        border:0px ! important;
     }
 </style>
 @section('content')

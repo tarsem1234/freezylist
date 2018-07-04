@@ -30,29 +30,6 @@ body {
         }
 
     }
-    input { 
-        text-transform: uppercase;
-    }
-    ::-webkit-input-placeholder { /* WebKit browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-        text-transform: uppercaseuppercaseuppercase;
-        color:#000;
-    }
-    ::-moz-placeholder { /* Mozilla Firefox 19+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    :-ms-input-placeholder { /* Internet Explorer 10+ */
-        text-transform: uppercase;
-        color:#000;
-    }
-    ::placeholder { /* Recent browsers */
-        text-transform: uppercase;
-        color:#000;
-    }
     .head-img{
         background-image: url("/img/frontend/home_icon.png");
         background-repeat: no-repeat;
@@ -174,7 +151,7 @@ body {
         display: block;
         font-size: 14px;
         font-weight: 4600;
-        padding: 5px 27px  !important;
+        padding: 8px 27px  !important;
     }
     input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
         color: #fff;
