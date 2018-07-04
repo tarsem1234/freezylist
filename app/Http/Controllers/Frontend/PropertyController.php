@@ -37,24 +37,45 @@ class PropertyController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function rentsList(Request $request)
+    public function rentsList()
     {
-        return view('frontend.property.rents_list');
-    }
-    public function salesList(Request $request)
-    {
+        $properties = Property::where('property_type',
+                config('constant.inverse_property_type.Rent'))
+            ->with(['user','architechture', 'images', 'additional_information'])
+            ->get();
+        dump($properties->toArray());
 
-        return view('frontend.property.sales_list');
+        return view('frontend.property.rents_list',
+            ['properties' => $properties]);
     }
-    public function vacationsList(Request $request)
-    {
 
-        return view('frontend.property.vacations_list');
+    public function salesList()
+    {
+        $properties = Property::where('property_type',
+                config('constant.inverse_property_type.Sale'))->get();
+        dump($properties->toArray());
+
+        return view('frontend.property.sales_list',
+            ['properties' => $properties]);
+    }
+
+    public function vacationsList()
+    {
+        $properties = Property::where('property_type',
+                config('constant.inverse_property_type.Vacation'))->get();
+        dump($properties->toArray());
+
+        return view('frontend.property.vacations_list',
+            ['properties' => $properties]);
     }
 
     public function rentCreate(Request $request)
     {
         if (!$request->id) {
+            $properties = Property::where('property_type',
+                config('constant.inverse_property_type.Rent'))
+            ->with(['user','architechture', 'images', 'additional_information'])
+            ->get();
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
 
             return view('properties.rent',
@@ -62,7 +83,7 @@ class PropertyController extends Controller
         }
 //        dd($request->id);
 
-        if ($request->type == config('constant.inverse_property_type.1')) {                      //rent
+        if ($request->type == config('constant.inverse_property_type.1') && $request->id) {                      //rent
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
             $property              = Property::where('id', $request->id)->where('property_type',
                         config('constant.inverse_property_type.Rent'))
@@ -86,6 +107,8 @@ class PropertyController extends Controller
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
                 'AdditionalInformation' => $AdditionalInformation]);
         }
+
+        return redirect()->back()->with(['flash_warning'=>'Something went wrong.']);
     }
 
     public function saleCreate(Request $request)
@@ -340,13 +363,14 @@ class PropertyController extends Controller
     }
 
     public function propertySearch()
-    { 
+    {
 //        dd('hh');
         $states = State::get();
         return view('frontend.property.search_map_view', ['states' => $states]);
     }
-     public function propertySearchListView()
-    { 
+
+    public function propertySearchListView()
+    {
 //        dd('hh');
         $states = State::get();
         return view('frontend.property.search_list_view', ['states' => $states]);
@@ -489,7 +513,8 @@ class PropertyController extends Controller
     public function propertyDetails($id)
     {
         if ($id) {
-            $property = Property::where('id', $id)->with(['favorites','architechture', 'images', 'additional_information' => function($q) {
+            $property = Property::where('id', $id)->with(['favorites', 'architechture',
+                    'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
                             'a_i_2.id', '=', 'additional_information.parent_id');
@@ -503,8 +528,9 @@ class PropertyController extends Controller
             $additional_information = $property->additional_information->groupBy('parent_name');
 //        dump($property->toArray());
 
-            return view("frontend.property.details", ['property'=>$property,'school' => $school, 'state' => $state,
-                'county' => $county, 'city' => $city, 'zipCode' => $zipCode,'additional_information'=>$additional_information]);
+            return view("frontend.property.details",
+                ['property' => $property, 'school' => $school, 'state' => $state,
+                'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
         }
     }
 }

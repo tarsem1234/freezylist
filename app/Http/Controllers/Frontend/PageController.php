@@ -31,7 +31,47 @@ class PageController extends Controller
     public function aboutUs()
     {
         $page = Page::where('title','About Us')->first();
-//        dump($page->toArray());
-        return view('frontend.about_us.index', compact('page'));
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.about_us', compact('page'));
+    }
+    public function corporate()
+    {
+        $page = Page::where('title','Corporate')->first();
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.corporate', compact('page'));
+    }
+    public function termOfUse()
+    {
+        $page = Page::where('title','Term of Use & Limited Liability')->first();
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.terms', compact('page'));
+    }
+    public function privacyPolicy()
+    {
+        $page = Page::where('title','Privacy Policy')->first();
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.privacy_policy', compact('page'));
+    }
+    public function eSign()
+    {
+        $page = Page::where('title','E-Sign Act Disclosure')->first();
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.e-sign_act_disclosure', compact('page'));
+    }
+    public function help()
+    {
+        $page = Page::where('title','Help')->first();
+//        dump($aboutUs->toArray());
+
+        return view('frontend.pages.help', compact('page'));
+    }
+    public function documentPortal()
+    {
+        return view('frontend.pages.document_portal');
     }
 }

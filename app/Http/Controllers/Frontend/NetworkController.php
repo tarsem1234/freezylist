@@ -41,10 +41,11 @@ class NetworkController extends Controller
                 * sin(radians(latitude))))";
 
 //        $search = new User();
-        $search = User::with(['roles','user_profile'])->where('id', '!=', Auth::id());
+        $search = User::with(['roles', 'user_profile'])->where('id', '!=',
+            Auth::id());
 
 
-        if($request->userfor == config('constant.user_type.3')){
+        if ($request->userfor == config('constant.user_type.3')) {
             $search->whereHas('roles',
                 function($query) {
                 $query
@@ -52,7 +53,7 @@ class NetworkController extends Controller
                     ->where('name', '!=', config('constant.user_type.2'))
                     ->where('name', config('constant.user_type.3'));
             });
-        }else if($request->userfor == config('constant.user_type.2')){
+        } else if ($request->userfor == config('constant.user_type.2')) {
             $search->whereHas('roles',
                 function($query) {
                 $query
@@ -85,7 +86,7 @@ class NetworkController extends Controller
             }
         }
 
-                
+
         if ($request->industry && $request->userfor == config('constant.user_type.2')) {
             $search = $search->with(['business_profile' => function($query) use($request) {
                     $query->where('industry_id', 'LIKE',
@@ -97,7 +98,7 @@ class NetworkController extends Controller
 //                $query->where('service_id', 'LIKE', '%'.$request->industry.'%');
 //            }]);
 //        }
-        
+
 
         $search = $search->latest()->get();
 //        dd($search->toArray());
@@ -108,33 +109,43 @@ class NetworkController extends Controller
 
     public function myNetwork()
     {
-        $allAssociates = Network::where('from_user_id', Auth::id())->orWhere('to_user_id',
-                    Auth::id())
-                ->where('status',
+//        dd(config('constant.inverse_network_request.accepted'));
+
+        $allAssociates = Network::where(function($query) {
+                    $query
+                    ->where('from_user_id', Auth::id())
+                    ->orWhere('to_user_id', Auth::id());
+                })->where('status',
                     config('constant.inverse_network_request.accepted'))
                 ->with(['request_to_user' => function($query) {
                         $query->with('user_profile', 'business_profile');
                     }])->get();
+
 
 //        dump($allAssociates->toArray());
         return view('frontend.network_portal.my_network',
             compact('allAssociates'));
     }
 
-    public function userDetails($id)
+    public function userDetails(Request $request, $id)
     {
+
         if (Auth::check()) {
 
-            $user = User::where('id', $id)->with('roles','business_profile',
-                        'lerning_points')
+            $user = User::where('id', $id)
+                    ->with('roles', 'business_profile', 'lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
-            $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
-                    $id)->first();
+            $network = Network::where(function($query) {
+                    $query
+                        ->where('from_user_id', Auth::id())
+                        ->orWhere('to_user_id', Auth::id());
+                })->where('status',
+                    config('constant.inverse_network_request.accepted'))->first();
 
 //            dump($user->toArray());
-//            dd($network->toArray());
+//            dump($network);
             return view('frontend.network_portal.user_details',
                 compact('user', 'network'));
         }

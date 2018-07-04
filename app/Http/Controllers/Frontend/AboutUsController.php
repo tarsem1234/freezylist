@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Page;
 
 class AboutUsController extends Controller
 {
@@ -15,8 +16,10 @@ class AboutUsController extends Controller
      */
     public function index()
     {
+        $aboutUs = Page::where('title','About Us')->first();
+        dd($aboutUs);
 
-        return view('frontend.about_us.index');
+        return view('frontend.about_us.index',['aboutUs'=>$aboutUs]);
     }
 
 }

@@ -30,16 +30,12 @@ Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page
 
 // footer pages
 Route::get('about-us', 'PageController@aboutUs')->name('aboutUs');
-//
-//About Us
-//Terms
-Route::get('terms', 'TermController@index')->name('terms');
-
-Route::get('corporate', 'CorporateController@index')->name('corporate');
-Route::get('privacy-policy', 'PrivacyPolicyController@index')->name('privacyPolicy');
-Route::get('E-sign-act-disclosure', 'ESignActDisclosureController@index')->name('ESignActDisclosure');
-Route::get('help', 'HelpController@index')->name('help');
-Route::get('document-portal', 'DocumentPortalController@index')->name('documentPortal');
+Route::get('term-of-use-&-limited-liability','PageController@termOfUse')->name('terms');
+Route::get('corporate', 'PageController@corporate')->name('corporate');
+Route::get('privacy', 'PageController@privacyPolicy')->name('privacyPolicy');
+Route::get('e-sign-act-disclosure', 'PageController@eSign')->name('ESignActDisclosure');
+Route::get('help', 'PageController@help')->name('help');
+Route::get('document-portal', 'PageController@documentPortal')->name('documentPortal');
 
 // Rent Sale search
 Route::get('property/search-map-view', 'PropertyController@propertySearch')->name('propertySearch');

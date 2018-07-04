@@ -61,15 +61,13 @@
                                             <p> <span class="heading-head">Zip Code: </span>@if($user->zip_code){{ $user->zip_code }} @else NA @endif</p>
                                         </li>
                                         <?php
+                                        $industry = findIndustryWIthServices($user->business_profile->industry_id);
 
-                                            $industry = findIndustryWIthServices($user->business_profile->industry_id);
-
-                                            foreach ($industry->services as $service) {
-                                                $arrServices[] = $service->service;
-                                            }
-                                            $exploadedServices = implode(', ',
-                                                $arrServices);
-
+                                        foreach ($industry->services as $service) {
+                                            $arrServices[] = $service->service;
+                                        }
+                                        $exploadedServices = implode(', ',
+                                            $arrServices);
                                         ?>
                                         <li>
                                             <p> <span class="heading-head">Industry: </span>@if($user->business_profile->industry_id) {{ $industry->industry }} @else NA @endif</p>
@@ -80,57 +78,57 @@
                                         <li>
                                             <p> <span class="heading-head">Company Website: </span>@if($user->business_profile->company_website) {{ $user->business_profile->company_website }} @else NA @endif</p>
                                         </li>
-                                        <?php } ?>
-
-                                        @if($user->user_profile)
-                                        <li>
-                                            <p> <span class="heading-head">Interests:</span>
-                                                <?php if ($user->user_profile->user_interests->count()) { ?>
-                                                    @foreach($user->user_profile->user_interests as $interest)
-                                                    <span class="alert alert-info" style="padding:4px 21px; margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
-                                                    @endforeach
-                                                <?php } else { ?>
-                                                    NA
-                                                <?php } ?>
-                                            </p>
-                                        </li>
-                                        <li>
-                                            <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
-                                        </li>
-                                        <li>
-                                            <?php
-                                            $points = 0;
-                                            if (isset($user->lerning_points)) {
-                                                foreach ($user->lerning_points as $point) {
-                                                    $points = $point->points + $points;
-                                                }
-                                            }
-                                            ?>
-                                            <p><span class="heading-head">Account Standing:</span>  {{$points}}</p>
-                                        </li>
-                                        <li>
-                                            <p><span class="heading-head">Total Connections:</span> Total Connections: 0</p>
-                                        </li>
-                                        @endif
-
-                                    </ul>
-                                </div>
-                                <!-- END MENU -->
-
-                                <div class="signer-buttons">
-                                    <?php if ($network) { ?>
-                                        <?php
-                                        if ($network->status != 0) {
-                                            ?>
-                                            <a type="button"class="btn btn-default">Friend</a>
-                                        <?php } else { ?>
-                                            <a type="button" disabled="disabled" class="btn btn-default">Request Sent</a>
-                                        <?php } ?>
-                                    <?php } else { ?>
-                                        <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
                                     <?php } ?>
-                                <a type="button" class="btn btn-default">Send Message</a>
-                                <a href="{{route('frontend.searched.network')}}" type="button" class="btn btn-default">back</a>
+
+                                    @if($user->user_profile)
+                                    <li>
+                                        <p> <span class="heading-head">Interests:</span>
+                                            <?php if ($user->user_profile->user_interests->count()) { ?>
+                                                @foreach($user->user_profile->user_interests as $interest)
+                                                <span class="alert alert-info" style="padding:4px 21px; margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                                @endforeach
+                                            <?php } else { ?>
+                                                NA
+                                            <?php } ?>
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
+                                    </li>
+                                    <li>
+                                        <?php
+                                        $points = 0;
+                                        if (isset($user->lerning_points)) {
+                                            foreach ($user->lerning_points as $point) {
+                                                $points = $point->points + $points;
+                                            }
+                                        }
+                                        ?>
+                                        <p><span class="heading-head">Account Standing:</span>  {{$points}}</p>
+                                    </li>
+                                    <li>
+                                        <p><span class="heading-head">Total Connections:</span> Total Connections: 0</p>
+                                    </li>
+                                    @endif
+
+                                </ul>
+                            </div>
+                            <!-- END MENU -->
+
+                            <div class="signer-buttons">
+                                <?php if ($network) { ?>
+                                    <?php
+                                    if ($network->status != 0) {
+                                        ?>
+                                        <a type="button"class="btn btn-default">Friend</a>
+                                        <a type="button" class="btn btn-default">Send Message</a>
+                                    <?php } else { ?>
+                                        <a type="button" disabled="disabled" class="btn btn-default">Request Sent</a>
+                                    <?php } ?>
+                                <?php } else { ?>
+                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
+                                <?php } ?>
+                                <a href="{{ URL::previous() }}" type="button" class="btn btn-default">back</a>
 
                             </div>
                         </div><!--profile-sidebar-->

@@ -43,4 +43,8 @@ class Property extends Model
     {
         return $this->hasMany('App\Models\Favorite');
     }
+    public function user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User');
+    }
 }
