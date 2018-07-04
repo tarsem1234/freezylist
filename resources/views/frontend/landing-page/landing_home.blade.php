@@ -98,7 +98,8 @@
                </p>
             </div>
             <div class="col-sm-12 col-xs-12 btn-sign-up">
-               <a href="#" class="btn btn-sm">Sign up</a>
+               <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Signup For User </a>
+               <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Signup For Business</a>
             </div>   
          </div>
       </div>  

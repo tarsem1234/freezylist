@@ -25,8 +25,8 @@
                <h4>Search Property</h4>
             </div>
             <div class="btn-list-map-view">
-               <a href="#" class="btn btn-list-view">List View</a>
-               <a href="#" class="btn btn-Map-view">Map View</a>
+               <a href="{{ route('frontend.propertySearchListView') }}" class="btn btn-list-view">List View</a>
+               <a href="{{ route('frontend.propertySearch') }}" class="btn btn-Map-view">Map View</a>
             </div>
          </div> 
          <div class="col-sm-12 img-filter">
@@ -215,16 +215,15 @@
          {{ Form::close() }}
       </div>
       <div class="btn-clear-less-more-filetrs">
-         <a href="#" class="btn btn-clear-filters">Clear Filters</a>
-         <a href="#" class="btn btn-less-filters">Less Filters</a>
-         <a href="#" class="btn btn-more-filters">More Filters</a>
+         <a class="btn btn-clear-filters">Clear Filters</a>
+         <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
+         <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
       </div>
    </div> 
 </div>
 <div class="row images-row">
    <div class="col-sm-5 img-map">
-      <!--<img src="../../img/frontend/map.jpg" class="img-responsive">-->
-      <div id="map" style="height:100%;"></div>
+      <div id="map"></div>
    </div>
    <div class="col-sm-7 house-images-row"> 
       <div class="col-sm-12 properties-for-sale-heading">
@@ -246,8 +245,13 @@
             </div>
             <div class="col-sm-12 adress-home-type">
                <ul>
-                  <li class="address">{{ $srch->street_address }}</li>
-                  <li class="home-type">{{ config('constant.home_type.'.$srch->architechture->home_type) }}</li>
+                  <div class="left-text">
+                     <li class="address">{{ $srch->street_address }}</li>
+                     <li class="address">{{ $srch->townhouse_apt }}</li>
+                  </div>
+                  <div class="right-text">
+                     <li class="home-type">{{ config('constant.home_type.'.$srch->architechture->home_type) }}</li>
+                  </div>
                </ul>
             </div>
             <div class="col-sm-12 img-bottom-div">
@@ -294,6 +298,12 @@
                               });
                            }
                            initMap();
+//
+                           $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+                              var $this = $(this);
+                              $('.' + $this.attr('data-show')).hide().siblings().show();
+                           });
+
                            $(".btn-less-filters").click(function () {
                               $(".less-filter").hide();
                            });

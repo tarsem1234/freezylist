@@ -232,17 +232,32 @@ body {
             }
             .btn-sign-up {
                a {
-                  color: #ffffff;
                   font-size: 14px;
                   font-weight: 400;
-                  border-radius: 20px;
-                  background-color: #014050;
-                  padding: 9.5px 55px;
+                  border-radius: 22px;
+                  padding: 10px 30px;
                   margin-top: 40px;
                }
-               a:hover {
-                  color: #014050;
+               .btn-user {
+                  background-color: #014050;
+                  border-color: #014050;
+                  color: #ffffff;
+               }
+               .btn-user:hover {
+                  color:#014050;
                   background-color: #fff;
+                  border-color: #014050;
+               }
+               .btn-business {
+                  background-color: #92c800;
+                  border-color: #92c800;
+                  color: #ffffff;
+                  margin-left: 15px;
+               }
+               .btn-business:hover {
+                  color: #92c800;
+                  background-color: #fff;
+                  border-color: #92c800;
                }
             } 
          }

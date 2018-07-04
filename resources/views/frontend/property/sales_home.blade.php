@@ -10,8 +10,8 @@
 <div class="row">
    <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
       <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+         <img src="/img/frontend/sale.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1>Properties For Sale</h1>
                <p>Listings Will Help You <span>Relax!</span></p>
@@ -20,8 +20,8 @@
       </div>
 
       <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+         <img src="/img/frontend/sale.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1>Properties For Sale</h1>
                <p>Listings Will Help You <span>Relax!</span></p>
@@ -29,8 +29,8 @@
          </div>
       </div>
       <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+         <img src="/img/frontend/sale.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1>Properties For Sale</h1>
                <p>Listings Will Help You <span>Relax!</span></p>

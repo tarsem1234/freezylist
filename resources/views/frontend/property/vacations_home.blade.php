@@ -9,9 +9,9 @@
 @section('content') 
 <div class="row">
    <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
-      <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+      <div class="item properties-for-vacation-bg-img ">
+         <img src="/img/frontend/vacation.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1 class="vacation-heading">Properties For Vacation</h1>
                <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>
@@ -19,18 +19,18 @@
          </div>
       </div>
 
-      <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+      <div class="item properties-for-vacation-bg-img ">
+         <img src="/img/frontend/vacation.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1 class="vacation-heading">Properties For Vacation</h1>
                <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>
             </a>
          </div>
       </div>
-      <div class="item properties-for-sale-bg-img ">
-         <img src="/img/frontend/banner.jpg" class="img-responsive" />
-         <div class="properties-sale-text">
+      <div class="item properties-for-vacation-bg-img ">
+         <img src="/img/frontend/vacation.jpg" class="img-responsive" />
+         <div class="text-heading">
             <a>
                <h1 class="vacation-heading">Properties For Vacation</h1>
                <p class="vacation-para">Listings Will Help You <span>Relax!</span></p>

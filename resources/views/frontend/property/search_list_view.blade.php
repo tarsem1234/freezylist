@@ -25,8 +25,8 @@
                <h4>Search Property</h4>
             </div>
             <div class="btn-list-map-view">
-               <a href="#" class="btn btn-list-view">List View</a>
-               <a href="#" class="btn btn-Map-view">Map View</a>
+               <a href="{{ route('frontend.propertySearchListView') }}" class="btn btn-list-view">List View</a>
+               <a href="{{ route('frontend.propertySearch') }}" class="btn btn-Map-view">Map View</a>
             </div>
          </div> 
          <div class="col-sm-12 img-filter">
@@ -215,9 +215,9 @@
          {{ Form::close() }}
       </div>
       <div class="btn-clear-less-more-filetrs">
-         <a href="#" class="btn btn-clear-filters">Clear Filters</a>
-         <a href="#" class="btn btn-less-filters">Less Filters</a>
-         <a href="#" class="btn btn-more-filters">More Filters</a>
+         <a class="btn btn-clear-filters">Clear Filters</a>
+         <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
+         <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
       </div>
    </div> 
 </div>
@@ -236,7 +236,35 @@
                      <img src="../../img/frontend/list-home.jpg" class="img-responsive">
                   </div>
                   <div class="col-sm-5 text-div">
-                     <img src="../../img/frontend/list-home.jpg" class="img-responsive">
+                     <div class="address-townhouse">
+                        <h3 class="street-address">914 Leach Avenue, APT # 2D</h3>
+                        <h3 class="townhouse">Thomasville, NC 27284</h3>
+                     </div>
+                     <div class="state-plot-home">
+                        <p>State:<span>Alaska</span></p>
+                        <p>Plot Size:<span>4 acres</span></p>
+                        <p>Home Type:<span>single family home</span></p>
+                     </div>
+                     <div class="img-bottom-div">
+                        <table>
+                           <tbody>
+                              <tr>
+                                 <td class="nested-all-divs bg-green">
+                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>plot size</p>
+                                 </td>
+                                 <td class="nested-all-divs bg-black beds">
+                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>beds</p>
+                                 </td>
+                                 <td class="nested-all-divs bg-green baths">
+                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>baths</p>
+                                 </td>
+                                 <td class="nested-all-divs price-div">
+                                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i>price</p>
+                                 </td>
+                              </tr>
+                           </tbody>
+                        </table>
+                     </div>
                   </div>
                </div>
                <div class="col-sm-12 left-div-row">
@@ -278,7 +306,7 @@
                </div>
                <div class="col-sm-12 nested-div p-bottom-0">
                   <img src="../../img/frontend/banner-2.png" class="img-responsive">  
-                    <div class="sellers-div">
+                  <div class="sellers-div">
                      <h2>Sellers</h2>
                      <div class="btn-more-info">
                         <a href="#" class="btn">More Info</a>
@@ -294,8 +322,11 @@
    </div>
 </div>
 <div class="row how-it-works-row">
-   <div class="col-sm-12">
+   <div class="col-sm-12 nested-div">
       @include('frontend.common-home-icon.common_home_icon')
+      <h2>How it works</h2>
+      <h4>Simple Solution - Amazing Results!</h4>
+      <img src="../../img/frontend/work.jpg" class="img-responsive img-work">  
    </div>
 </div>
 
@@ -311,6 +342,11 @@
       });
       $(".btn-more-filters").click(function () {
          $(".less-filter").show();
+      });
+
+      $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+         var $this = $(this);
+         $('.' + $this.attr('data-show')).hide().siblings().show();
       });
 <?php if (isset($search)) { ?>
          $(".images-row").show();

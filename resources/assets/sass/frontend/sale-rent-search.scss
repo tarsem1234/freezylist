@@ -116,17 +116,32 @@ body {
                         border: 1px solid #dedede;
                         box-sizing: border-box;
                         background-color: rgba(26, 192, 236, 0);
-                        height: 41px;
+                        height: 41px; 
                         color: #727276;
                         font-size: 14px; 
                         font-weight: 400; 
                         line-height: 23px;
                         box-shadow: none;   
+                        text-transform: none;
+                     }
+                     ::placeholder {
+                        color: #727276 !important;
+                        text-transform: none;
+                     }
+
+                     :-ms-input-placeholder { /* Internet Explorer 10-11 */
+                        color: #727276 !important;
+                        text-transform: none;
+                     }
+
+                     ::-ms-input-placeholder { /* Microsoft Edge */
+                        color: #727276 !important;
+                        text-transform: none;
                      }
 
                   }
                }
-            }
+            } 
             .btn-search {
                text-align: center;
                padding-top: 35px;
@@ -174,11 +189,13 @@ body {
          }
          .btn-less-filters {
             background-color: #222222;
+            display: none;
+            padding: 7px 7px;
          }
          .btn-less-filters:hover {
             background-color: transparent;
             border-color: #222222;
-            color: #222222;
+            color: #222222; 
          }
          .btn-more-filters {
             background-color: #91c815;
@@ -197,6 +214,9 @@ body {
    .img-map {
       padding: 0 0;
       height: 600px;
+      #map {
+         height: 100% !important;
+      } 
    }
    .house-images-row {
       .properties-for-sale-heading {
@@ -258,20 +278,24 @@ body {
                }
             }
             .adress-home-type {
-               top: 76%;
+               top: 71%;
                text-decoration: none;
                position: absolute;
                color: #fff;
                padding-right: 30px;
                padding-left: 10px;
+               padding-bottom: 7px;
                ul {
                   list-style: none;
                   display: inline;
-                  .address {
-                     float: left
+                  margin-bottom:0;
+                  .left-text {
+                     float: left;
                   }
-                  .home-type {
-                     float: right;
+                  .right-text { 
+                     li {
+                        float: right;
+                     }
                   }
                }
             }
@@ -446,7 +470,7 @@ body {
          margin: 22px 0;
       }
    }
-   .right-div-data {
+   .right-div-data { 
       padding: 22px 30px;
       .additional-features-row {
          background-color: #000;
@@ -706,6 +730,132 @@ body {
                   }
                }
                .text-div {
+                  .address-townhouse {
+                     text-align: left;
+                     line-height: 23px;   
+                     h3 {
+                        font-size: 18px;
+                        font-weight: 600;
+                     }
+                     .street-address {
+                        color:  #25bbe2;
+                     }
+                     .townhouse {
+                        color:  #222222 !important;
+                        font-weight: 700 !important;
+                     }
+                     .img-bottom-div {
+                        padding: 0 0;
+                        table {
+                           width:100%;
+                           .nested-all-divs {
+                              padding: 6px 10px;
+                              position:relative;
+                              p {
+                                 color: #ffffff;
+                                 font-size: 13px;
+                                 font-weight: 600;
+                                 line-height: 22px;
+                                 margin: 0;
+                                 display: inline-block;
+                                 float: left;
+                                 i {
+                                    font-size: 16px;
+                                    font-weight: 400;
+                                    line-height: 20px;
+                                    padding-right: 5px;
+                                 }
+                                 .color-black {
+                                    color: #222222;
+                                 }
+                                 .color-green {
+                                    color: #91c815;
+                                 }
+                              }
+                           }
+                           .beds {
+                              width:30%;
+                              p {
+                                 padding-left: 13px; 
+                              }
+                           }
+                           .baths {
+                              padding-left: 18px;
+                              p {
+                                 margin-left:-15px;
+                              }
+                           }
+                           .price-div {  
+                              background-color:#222222;
+                              display: table-cell;
+                              vertical-align: middle;
+                              padding-left: 11px;
+                              p {
+                                 padding-left: 10px;
+                              }
+                           }
+                           .bg-green{
+                              background-color: #91c815;
+
+                           }
+                           .bg-black {
+                              background-color:#222222;
+                              text-align: right;   
+                              padding-right: 20px;
+                              white-space: nowrap; 
+                           }
+                           .bg-green,.bg-black {
+                              display: table-cell;
+                           }
+                           .bg-black::before {
+                              content: '';
+                              display: block;
+                              width: 0;
+                              height: 0;
+                              border-bottom: 35px solid #91c815;
+                              border-left: 20px solid transparent;
+                              position: absolute;
+                              top: 0;
+                              right: 0;
+                           }  
+                           .bg-black::after {
+                              content: '';
+                              display: block;
+                              width: 0;
+                              height: 0;
+                              border-top: 35px solid #91c815;
+                              border-right: 20px solid transparent;
+                              position: absolute;
+                              top: 0;
+                              left: 0;
+                           }
+                           .nested-all-divs:last-child::after { 
+                              content: '';
+                              display: block;
+                              width: 0;
+                              height: 0;
+                              border-top: 35px solid #91c815;
+                              border-right: 20px solid transparent;
+                              position: absolute;
+                              top: 0;
+                              left: 0;
+                           }
+                        }
+                     }
+                  }
+                  .state-plot-home {
+                     p {
+                        color:  #727272;
+                        font-size: 13.99px;
+                        font-weight: 500;
+                        line-height: 22px;
+                        text-align: left;
+                        span {
+
+                        }
+                     }
+                  }
+
                }
                .image-div,.text-div {
                   padding: 15px 15px;
@@ -801,6 +951,11 @@ body {
                }
                .sellers-div { 
                   text-align: center;
+                  background-color: #bfbfbf;
+                  opacity: 0.5;
+                  margin-right: 35px;
+                  padding: 18px 0px;
+                  top:45%;
                   h2 {
                      margin-top: 11px;
                      color:  #004681;
@@ -818,6 +973,10 @@ body {
                         color:  #004681;
                      }
                   }
+               }
+               .sellers-div:hover {
+                  opacity: 1.0;
+                  background-color: transparent;
                }
                .bg-blue {
                   text-align: center;
@@ -846,7 +1005,35 @@ body {
       }
    }
 }
-
+.how-it-works-row {
+   background-color: #fff;
+   .nested-div {
+      text-align: center;
+      line-height: 23px;
+      text-transform:uppercase;
+      .img-home-icon {
+         padding-top: 60px;
+      }
+      h2 {
+         color:  #222222;
+         font-size: 32.01px;
+         font-weight: 700;
+         margin-bottom: 0;
+      }
+      h4 {
+         color:  #727272;
+         font-size: 14px;
+         font-weight: 400;
+         transform: scaleY(1.0042);
+         margin-top: 5px;
+         margin-bottom: 0;
+      }
+      .img-work {
+         margin: 0 auto;
+         padding: 70px 0;
+      }
+   }
+}
 
 
 
