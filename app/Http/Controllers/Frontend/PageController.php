@@ -51,15 +51,15 @@ class PageController extends Controller
     }
     public function privacyPolicy()
     {
-        $page = Page::where('title','Privacy Policy')->first();
-//        dump($aboutUs->toArray());
+        $page = Page::where('title','Privacy')->first();
+//        dump($page->toArray());
 
         return view('frontend.pages.privacy_policy', compact('page'));
     }
     public function eSign()
     {
         $page = Page::where('title','E-Sign Act Disclosure')->first();
-//        dump($aboutUs->toArray());
+//        dump($page->toArray());
 
         return view('frontend.pages.e-sign_act_disclosure', compact('page'));
     }

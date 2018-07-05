@@ -24,11 +24,14 @@ class PropertyRequest extends Request
      */
     public function rules()
     {
+        $rules = [
+            'property_type' => 'required',
+            'city' => 'required',
+        ];
         if ($this->property_type == config('constant.property_type.1') || $this->property_type
             == config('constant.property_type.2')) {
-            $rules = [
+            $rules += [
                 'state' => 'required',
-                'city' => 'required',
                 'zip' => 'required',
                 'street_address' => 'required',
                 'price' => 'required',
@@ -40,15 +43,15 @@ class PropertyRequest extends Request
                 'builtyear' => 'required',
                 'school_district' => 'required',
                 'agree' => 'required',
+                'basement' => 'required',
             ];
         }
         if ($this->property_type == config('constant.property_type.3')) {
-            $rules = [
+            $rules += [
                 'resort_name' => 'required',
                 'region' => 'required',
                 'subregion' => 'required',
                 'country' => 'required',
-                'city' => 'required',
                 'point_based_timeshare' => 'required',
                 'lock_out_unit' => 'required',
                 'variable' => 'required',
@@ -59,16 +62,22 @@ class PropertyRequest extends Request
                 'sleeps' => 'required',
             ];
         }
-        if (!empty($this->images)) {
-            foreach ($this->file('images') as $key => $image) {
+        if ($this->property_submit == 'update') {
+            if (!empty($this->images)) {
                 $rules += [
-                    $key => 'image|mimes:jpeg,jpg,png|max:1024',
+                    'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
                 ];
             }
         } else {
-            $rules += [
-                'images' => 'required',
-            ];
+            if (!empty($this->images)) {
+                    $rules += [
+                        'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
+                    ];
+            } else {
+                $rules += [
+                    'images' => 'required',
+                ];
+            }
         }
 
         return $rules;

@@ -24,11 +24,15 @@
                 <div class="panel panel-default">
                     <div class="panel-heading"></div>
                     <div class="panel-body">
-
+                        @if(isset($property))
+                        {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
+                        {{ Form::hidden('property_submit', 'update') }}
+                        {{ Form::hidden('property_table_id', $property->id) }}
+                        {{ Form::hidden('property_architecture_table_id', $property->architechture->id) }}
+                        @else
                         {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
-
+                        @endif
                         {{ Form::hidden('property_type', config('constant.property_type.1')) }}
-
                         <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
@@ -286,7 +290,7 @@
                                         <input type="radio" <?php
                                         if (isset($property)) {
                                             if ($key == $property->architechture->basement) {
-                                                ?> selected="selected" <?php
+                                                ?> checked="checked" <?php
                                                    }
                                                }
                                                ?>  id="basement-{{$base}}" name="basement">
@@ -398,7 +402,7 @@
                                         <h4>School </h4>
                                         <div class="multiselect">
                                             <div class="selectBox">
-                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id}}" data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                     <option>Select School</option>
                                                 </select>
                                                 <div class="overSelect"></div>

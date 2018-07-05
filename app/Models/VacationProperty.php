@@ -12,7 +12,7 @@ class VacationProperty extends Model
 
     public function images()
     {
-        return $this->hasOne('App\Models\VacationImage');
+        return $this->hasMany('App\Models\VacationImage');
     }
     public function availableWeeks()
     {

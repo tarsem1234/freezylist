@@ -8,6 +8,8 @@ use App\Http\Requests\Frontend\PropertyRequest;
 use App\Models\ZipCode;
 use App\Models\Property;
 use App\Models\State;
+use App\Models\Region;
+use App\Models\SubRegion;
 use App\Models\County;
 use App\Models\Country;
 use App\Models\City;
@@ -43,7 +45,7 @@ class PropertyController extends Controller
                 config('constant.inverse_property_type.Rent'))
             ->with(['user', 'architechture', 'images', 'additional_information'])
             ->get();
-        dump($properties->toArray());
+//        dump($properties->toArray());
 
         return view('frontend.property.rents_list',
             ['properties' => $properties]);
@@ -66,7 +68,7 @@ class PropertyController extends Controller
     {
         $properties = Property::where('user_id', Auth::id())->where('property_type',
                 config('constant.inverse_property_type.Sale'))->get();
-        dump($properties->toArray());
+//        dump($properties->toArray());
 
         return view('frontend.property.sales_list',
             ['properties' => $properties]);
@@ -74,8 +76,7 @@ class PropertyController extends Controller
 
     public function vacationsList()
     {
-        $properties = Property::where('property_type',
-                config('constant.inverse_property_type.Vacation'))->get();
+        $properties = VacationProperty::where('user_id', Auth::id())->with('images','availableWeeks')->get();
         dump($properties->toArray());
 
         return view('frontend.property.vacations_list',
@@ -90,9 +91,10 @@ class PropertyController extends Controller
                 ->with(['user', 'architechture', 'images', 'additional_information'])
                 ->get();
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
+             $allDistricts = SchoolDistrict::get();
 
             return view('properties.rent',
-                ['AdditionalInformation' => $AdditionalInformation]);
+                ['AdditionalInformation' => $AdditionalInformation,'allDistricts'=>$allDistricts]);
         }
 //        dd($request->id);
 
@@ -130,9 +132,10 @@ class PropertyController extends Controller
     {
         if (!$request->id) {
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
+             $allDistricts = SchoolDistrict::get();
 
             return view('properties.sale',
-                ['AdditionalInformation' => $AdditionalInformation]);
+                ['AdditionalInformation' => $AdditionalInformation, 'allDistricts' => $allDistricts]);
         }
         if ($request->type == config('constant.inverse_property_type.2') && $request->id) {
             $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get(); //Sale
@@ -155,7 +158,7 @@ class PropertyController extends Controller
                     $property->architechture->school_id)->first();
             $allDistricts = SchoolDistrict::get();
 
-            return view('properties.rent',
+            return view('properties.sale',
                 ['property' => $property, 'school' => $school, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'AdditionalInformation' => $AdditionalInformation,
                 'additional_information' => $additional_information, 'allDistricts' => $allDistricts]);
@@ -372,6 +375,138 @@ class PropertyController extends Controller
         }
     }
 
+    public function propertyUpdate(PropertyRequest $request)
+    {
+        $data = $request->all();
+
+        if ($request->images) {
+            $storedImageCount  = PropertyImage::where('property_id',
+                    $data['property_table_id'])->count();
+            $commingImageCount = count($request->images);
+            $totalImages       = $storedImageCount + $commingImageCount;
+            if ($totalImages >= 15) {
+                return redirect()->back()->with('flash_danger',
+                        'Images count is greater then 15.');
+            }
+        }
+        if ($data['property_submit'] && $data['property_table_id'] && $data['property_architecture_table_id']) {                       // Updating a property sale/rent
+            $isState          = State::where('state', $data['state'])->first();
+            $isCity           = City::where('city', $data['city'])->first();
+            $isCounty         = County::where('county', $data['county'])->first();
+            $isZip            = ZipCode::where('zipcode', $data['zip'])->first();
+            $isSchoolDistrict = SchoolDistrict::where('id',
+                    $data['school_district'])->first();
+            $isSchool         = School::where('id', $data['school'])->first();
+            if (!$isState) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'State not found.');
+            }
+            if (!$isCity) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'City not found.');
+            }
+            if (!$isCounty) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'County not found.');
+            }
+            if (!$isZip) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'Zip code not found.');
+            }
+            if (!$isSchoolDistrict) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'SchoolDistrict not found.');
+            }
+            if (!$isSchool) {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'School not found.');
+            }
+
+            if ($request->property_type == config('constant.property_type.1')) {
+                $input['pets'] = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
+            }
+            if ($request->property_type == config('constant.property_type.1')) {
+                $input['lease_term'] = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
+            }
+
+
+            $input['property_name']    = $data['property_id'];
+            $input['state_id']         = $isState->id;
+            $input['user_id']          = Auth::id();
+            $input['property_type']    = config('constant.inverse_property_type.'.$data['property_type']);
+            $input['city_id']          = $isCity->id;
+            $input['county_id']        = $isCounty->id;
+            $input['zip_code_id']      = $isZip->id;
+            $input['townhouse_apt']    = $data['townhouse'];
+            $input['street_address']   = $data['street_address'];
+            $input['price']            = $data['price'];
+            $input['virtual_tour_url'] = $data['vturl'];
+            $input['display_phone']    = config('constant.inverse_display_phone.'.$data['display_phone']);
+            $input['agree']            = config('constant.inverse_agree.'.$data['agree']);
+
+            if (Property::where('id', $data['property_table_id'])->where('user_id',
+                    Auth::id())->update($input)) {
+                if ($request->images) {
+                    foreach ($request->images as $img) {
+                        $imageName = image_store($img);
+                        $propertyImage              = new PropertyImage();
+                        $propertyImage->property_id = $data['property_table_id'];
+                        $propertyImage->image       = $imageName;
+                        $propertyImage->save();
+                    }
+                }
+                $architectureInput['property_id']         = $data['property_table_id'];
+                $architectureInput['school_district_id']  = $isSchoolDistrict->id;
+                $architectureInput['school_id']           = $isSchool->id;
+                $architectureInput['home_type']           = config('constant.inverse_home_type.'.$data['home_type']);
+                $architectureInput['beds']                = $data['beds'];
+                $architectureInput['baths']               = $data['baths'];
+                $architectureInput['plot_size']           = $data['plotsize'];
+                $architectureInput['describe_your_home']  = $data['description'];
+                $architectureInput['year_built']          = $data['builtyear'];
+                $architectureInput['year_updated']        = $data['updatedyear'];
+                $architectureInput['HOA_dues']            = $data['hoadues'];
+                $architectureInput['total_rooms']         = $data['total_rooms'];
+                $architectureInput['stories']             = $data['no_of_stories'];
+                $architectureInput['basement']            = config('constant.inverse_basement.'.$data['basement']);
+                $architectureInput['garage_capacity']     = $data['capacity_of_garage'];
+                $architectureInput['additional_features'] = $data['additional_features'];
+
+                if (PropertyArchitecture::where('id',
+                            $data['property_architecture_table_id'])
+                        ->where('property_id', $data['property_table_id'])->update($architectureInput)) {
+
+                    if ($data['additional_information']) {
+                        additionalInformationProperty::where('property_id',
+                                $data['property_table_id'])
+                            ->where('additional_information_id',
+                                $data['property_architecture_table_id'])->forcedelete();
+
+                        foreach ($data['additional_information'] as $information) {
+                            $additionalInfo                            = new additionalInformationProperty();
+                            $additionalInfo->additional_information_id = $information;
+                            $additionalInfo->property_id               = $data['property_table_id'];
+                            $additionalInfo->save();
+                        }
+                    }
+                }
+                if ($data['property_type'] == config('constant.property_type.1')) {
+
+                    return redirect()->route('frontend.property.rentsList')->with('flash_success',
+                            'Property updated successfully.');
+                }
+                if ($data['property_type'] == config('constant.property_type.2')) {
+
+                    return redirect()->route('frontend.property.salesList')->with('flash_success',
+                            'Property updated successfully.');
+                }
+            } else {
+                return redirect()->route('frontend.saleCreate')->with('flash_danger',
+                        'property not updated.');
+            }
+        }
+    }
+
     public function salesHome()
     {
         return view('frontend.property.sales_home');
@@ -391,14 +526,7 @@ class PropertyController extends Controller
     {
 //        dd('hh');
         $states = State::get();
-        return view('frontend.property.search_map_view', ['states' => $states]);
-    }
-
-    public function propertySearchListView()
-    {
-//        dd('hh');
-        $states = State::get();
-        return view('frontend.property.search_list_view', ['states' => $states]);
+        return view('frontend.property.search_view', ['states' => $states]);
     }
 
     public function searchedProperty(Request $request)
@@ -417,7 +545,7 @@ class PropertyController extends Controller
 
         $search = new Property();
 //        if ($request->zip && $request->radius) {
-        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt, {$haversine} AS distance")
+        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
 //        }
         if ($request->pricefrom && $request->priceto) {
@@ -471,15 +599,15 @@ class PropertyController extends Controller
 
         $search = $search->with('architechture', 'images')->latest()->get();
 
-        return view('frontend.property.search_map_view', compact('search'));
+        return view('frontend.property.search_view', compact('search'));
     }
 
-    public function vacaionSearch()
+    public function vacationSearch()
     {
         return view('frontend.property.vacation_search');
     }
 
-    public function vacaionSearching(Request $request)
+    public function vacationSearching(Request $request)
     {
 //        dd($request->all());
 
@@ -535,8 +663,20 @@ class PropertyController extends Controller
         return view('frontend.property.vacation_search');
     }
 
-    public function propertyDetails($id)
+    public function propertyDetails($id, $type="")
     {
+        if($type == "vacation" && $id) { 
+            $vacation = VacationProperty::where('id', $id)->with(['images','availableWeeks'])->first();
+            $state   = State::where('id', $vacation->state_id)->first();
+            $region   = Region::where('id', $vacation->region_id)->first();
+            $subRegion   = SubRegion::where('id', $vacation->subregion_id)->first();
+            $country   = Country::where('id', $vacation->country_id)->first();
+
+            return view("frontend.property.details",
+                ['vacation' => $vacation, 'region' => $region, 'state' => $state,
+                'subRegion' => $subRegion, 'country' => $country]);
+        }
+
         if ($id) {
             $property = Property::where('id', $id)->with(['favorites', 'architechture',
                     'images', 'additional_information' => function($q) {

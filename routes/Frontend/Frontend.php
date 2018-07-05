@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Frontend Controllers
  * All route names are prefixed with 'frontend.'.
@@ -30,7 +29,7 @@ Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page
 
 // footer pages
 Route::get('about-us', 'PageController@aboutUs')->name('aboutUs');
-Route::get('term-of-use-&-limited-liability','PageController@termOfUse')->name('terms');
+Route::get('term-of-use-&-limited-liability', 'PageController@termOfUse')->name('terms');
 Route::get('corporate', 'PageController@corporate')->name('corporate');
 Route::get('privacy', 'PageController@privacyPolicy')->name('privacyPolicy');
 Route::get('e-sign-act-disclosure', 'PageController@eSign')->name('ESignActDisclosure');
@@ -38,112 +37,122 @@ Route::get('help', 'PageController@help')->name('help');
 Route::get('document-portal', 'PageController@documentPortal')->name('documentPortal');
 
 // Rent Sale search
-Route::get('property/search-map-view', 'PropertyController@propertySearch')->name('propertySearch');
-Route::get('property/search-map-view/view', 'PropertyController@searchedProperty')->name('searchedProperty');
-Route::get('property/details/{id}', 'PropertyController@propertyDetails')->name('propertyDetails');
-Route::get('property/search-list-view', 'PropertyController@propertySearchListView')->name('propertySearchListView');
-Route::get('property/rents-list', 'PropertyController@rentsList')->name('property.rentsList');
-Route::get('property/sales-list', 'PropertyController@salesList')->name('property.salesList');
-Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
+Route::get('property/search-view', 'PropertyController@propertySearch')->name('propertySearch');
+Route::get('property/searched-view',
+    'PropertyController@searchedProperty')->name('searchedProperty');
+Route::get('property/details/{id}/{type?}', 'PropertyController@propertyDetails')->name('propertyDetails');
 
 //Forum
 Route::resource('forums', 'ForumController');
 Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name('forumReplies.show');
 
 // Vacation search
-Route::get('property/vacaion/search', 'PropertyController@vacaionSearch')->name('vacaionSearch');
-Route::post('property/vacaion/search/view', 'PropertyController@vacaionSearching')->name('vacaionSearching');
+Route::get('property/vacation/search', 'PropertyController@vacationSearching')->name('vacationSearch');
+Route::post('property/vacaion/search/view',
+    'PropertyController@vacationSearching')->name('vacationSearching');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
  */
-Route::group(['middleware' => 'auth'], function () {
-   Route::group(['namespace' => 'User', 'as' => 'user.'], function () {
-      /*
-       * User Dashboard Specific
-       */
-      Route::get('dashboard', 'DashboardController@index')->name('dashboard');
+Route::group(['middleware' => 'auth'],
+    function () {
+    Route::group(['namespace' => 'User', 'as' => 'user.'],
+        function () {
+        /*
+         * User Dashboard Specific
+         */
+        Route::get('dashboard', 'DashboardController@index')->name('dashboard');
 
 
-      /*
-       * User Account Specific
-       */
-      Route::get('account', 'AccountController@index')->name('account');
+        /*
+         * User Account Specific
+         */
+        Route::get('account', 'AccountController@index')->name('account');
 
-      /*
-       * User Profile Specific
-       */
-      Route::patch('profile/update', 'ProfileController@update')->name('profile.update');
+        /*
+         * User Profile Specific
+         */
+        Route::patch('profile/update', 'ProfileController@update')->name('profile.update');
 
-      Route::post('blog-comment', 'CommentController@storeComment')->name('storeComment');
+        Route::post('blog-comment', 'CommentController@storeComment')->name('storeComment');
 
 
-      Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
-   });
-   Route::post('forum/topic/store', 'ForumController@store')->name('forum.topic.store');
-   Route::get('forum/reply/create', 'ForumReplyController@replyCreate')->name('reply.create');
-   Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
-   //Change Password
-   Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
-   Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
-   //property
-   Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
-   Route::get('rent/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
-   Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
+        Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
+    });
+    Route::post('forum/topic/store', 'ForumController@store')->name('forum.topic.store');
+    Route::get('forum/reply/create', 'ForumReplyController@replyCreate')->name('reply.create');
+    Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');
+    //Change Password
+    Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
+    Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
+    //property
+    Route::get('rent/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
+    Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
+    Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
+    Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
 
-   Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
-   Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
+    Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
+    Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
+    //property listing
+    Route::get('property/rents-list', 'PropertyController@rentsList')->name('property.rentsList');
+    Route::get('property/sales-list', 'PropertyController@salesList')->name('property.salesList');
+    Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
 
-   Route::get('vacation/create/{id?}', 'PropertyController@vacationCreate')->name('vacationCreate');
-   Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
+    Route::get('vacation/create/{id?}', 'PropertyController@vacationCreate')->name('vacationCreate');
+    Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
 
-   //Learning Center
-   Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-   Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
-   Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
-   Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
+    //Learning Center
+    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+    Route::get('learning-center/learning_topic/{id}',
+        'LearningCenterController@learningTopic')->name('learning.topic');
+    Route::get('learning-center/learning_session/{id}',
+        'LearningCenterController@learningSession')->name('learning.session');
+    Route::post('learning-center/learning_session/submit_answer',
+        'LearningCenterController@submitAnswer')->name('submit.answer');
 
-   //Favorites
-   Route::get('favorites', 'FavoriteController@index')->name('favorites');
-   Route::get('favorite/store/{id}', 'FavoriteController@favoriteStore')->name('favorite.store');
-   Route::get('favorite/delete/{id}', 'FavoriteController@favoriteDelete')->name('favorite.delete');
-   //Edit Loggedin Profile
-   Route::get('profile/', 'RegisterController@profile')->name('profile.view');
-   Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
-   Route::post('user/profile/image', 'RegisterController@profileImage')->name('profile.image');
-   Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
+    //Favorites
+    Route::get('favorites', 'FavoriteController@index')->name('favorites');
+    Route::get('favorite/store/{id}', 'FavoriteController@favoriteStore')->name('favorite.store');
+    Route::get('favorite/delete/{id}', 'FavoriteController@favoriteDelete')->name('favorite.delete');
+    //Edit Loggedin Profile
+    Route::get('profile/', 'RegisterController@profile')->name('profile.view');
+    Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
+    Route::post('user/profile/image', 'RegisterController@profileImage')->name('profile.image');
+    Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 
-   // Property Offers
-   Route::get('make-offer', 'OfferController@makeOffer')->name('offer');
-   Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
-   Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
-   Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
-   Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
-   Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
-   Route::get('recieved-view-offer', 'OfferController@recievedViewOffer')->name('recieved.view.offer');
-   Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
-   Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
-   Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
+    // Property Offers
+    Route::get('make-offer', 'OfferController@makeOffer')->name('offer');
+    Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
+    Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
+    Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
+    Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
+    Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
+    Route::get('recieved-view-offer', 'OfferController@recievedViewOffer')->name('recieved.view.offer');
+    Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
+    Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
+    Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
 
-   //Network searched user details show
-   Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
-   Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
-   Route::get('network/received-requests', 'NetworkController@receivedRequests')->name('received.requests');
-   Route::get('network/sent-requests', 'NetworkController@sentRequests')->name('sent.requests');
-   Route::get('network/accept-request/{id}', 'NetworkController@acceptRequest')->name('accept.request');
-   Route::get('network/reject-request/{id}', 'NetworkController@rejectRequest')->name('reject.request');
-   Route::get('network/cancel-request/{id}', 'NetworkController@cancelRequest')->name('cancel.request');
-   Route::get('my-network', 'NetworkController@myNetwork')->name('myNetwork');
-   Route::get('network/delete-connection/{id}', 'NetworkController@deleteConnection')->name('delete.connection');
-   Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
+    //Network searched user details show
+    Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
+    Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
+    Route::get('network/received-requests', 'NetworkController@receivedRequests')->name('received.requests');
+    Route::get('network/sent-requests', 'NetworkController@sentRequests')->name('sent.requests');
+    Route::get('network/accept-request/{id}', 'NetworkController@acceptRequest')->name('accept.request');
+    Route::get('network/reject-request/{id}', 'NetworkController@rejectRequest')->name('reject.request');
+    Route::get('network/cancel-request/{id}', 'NetworkController@cancelRequest')->name('cancel.request');
+    Route::get('my-network', 'NetworkController@myNetwork')->name('myNetwork');
+    Route::get('network/delete-connection/{id}',
+        'NetworkController@deleteConnection')->name('delete.connection');
+    Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
 
-   //Signers
-   Route::get('signers', 'SignerController@index')->name('signer.index');
-   Route::get('signer/create', 'SignerController@create')->name('signer.create');
-   Route::post('signer/store', 'SignerController@signStore')->name('signer.store');
-   Route::get('signer/resend-activation/{id}', 'SignerController@resendActivation')->name('resend.activation');
-   Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
-   Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
+    //Signers
+    Route::get('signers', 'SignerController@index')->name('signer.index');
+    Route::get('signer/create', 'SignerController@create')->name('signer.create');
+    Route::post('signer/store', 'SignerController@signStore')->name('signer.store');
+    Route::get('signer/resend-activation/{id}',
+        'SignerController@resendActivation')->name('resend.activation');
+    Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
+    Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
 });
 
 Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');

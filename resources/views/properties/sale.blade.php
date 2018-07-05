@@ -25,10 +25,15 @@
                     <div class="panel-heading"></div>
                     <div class="panel-body">
 
+                        @if(isset($property))
+                        {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
+                        {{ Form::hidden('property_submit', 'update') }}
+                        {{ Form::hidden('property_table_id', $property->id) }}
+                        {{ Form::hidden('property_architecture_table_id', $property->architechture->id) }}
+                        @else
                         {{ Form::open(['route' => 'frontend.saleStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
-
+                        @endif
                         {{ Form::hidden('property_type', config('constant.property_type.2')) }}
-
                         <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
@@ -94,8 +99,25 @@
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>Photos &amp; Media :</h4>
-                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                    @if(isset($property))
+                                    <div class="col-md-12">
+                                        Existing property photos, If you want to delete photos of this property then click on X button of specific image
+                                    </div>
+                                    @foreach($property->images as $key=>$image)
+                                    <div class="col-xs-6 col-md-3" id="stored-photos" align="center">
+                                        <a class="">
+                                            <img src="{{asset("storage/".$image->image)}}" alt="">
+                                        </a>
 
+                                        <button type="button" id="stored-photos-btn" class="btn btn-default">
+                                            <i class="fa fa-times" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    @endforeach
+                                    @endif
+                                    <div class="upload_photo_property pull-left">
+                                        <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                    </div>
                                     <div class="choose-button">
                                         <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                     </div>
@@ -113,6 +135,15 @@
                         </div>
 
                         <!--------------------------------->
+                        <div class="">
+                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Virtual Tour URL :  </label>
+                                    <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
+                                </div>
+                            </div>
+                        </div>
+                        <!--------------------------------->
 
                         <div class="">
                             <h4 style="margin-left:14px;font-size:18px;">Home Facts</h4>
@@ -121,7 +152,7 @@
                                     <label>Home Type <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                         <option value="">Select</option>
-                                        @foreach(config('constant.home_type') as $home)
+                                        @foreach(config('constant.home_type') as $key=>$home)
                                         <option  <?php
                                         if (isset($property)) {
                                             if ($key == $property->architechture->home_type) {
@@ -237,14 +268,15 @@
                                 <h4 style="font-size: 18px">Additional Information</h4>
                                 <div class="form-group">                       
                                     <h4>Basement</h4>
-                                    @foreach(config('constant.basement') as $base)
+                                    @foreach(config('constant.basement') as $key=>$base)
                                     <input type="radio" <?php
                                     if (isset($property)) {
+
                                         if ($key == $property->architechture->basement) {
-                                            ?> selected="selected" <?php
+                                            ?> checked="checked" <?php
                                                }
                                            }
-                                           ?>  id="basement-{{$base}}" name="basement">
+                                           ?> value="{{$base}}" id="basement-{{$base}}" name="basement">
                                     <label for="basement-{{$base}}">{{$base}}</label>
                                     @endforeach
                                 </div>
@@ -358,7 +390,7 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                            <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option>Select School</option>
                                             </select>
                                             <div class="overSelect"></div>
