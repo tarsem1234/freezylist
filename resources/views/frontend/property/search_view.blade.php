@@ -1,6 +1,7 @@
+
 @extends ('frontend.layouts.app')
 
-@section ('title', ('Search Map View'))
+@section ('title', ('Search Map-List View'))
 
 @section('after-styles')
 {{ Html::style(mix('css/sale-rent-search.css')) }}
@@ -24,11 +25,12 @@
             <div class=" search-property-text">
                <h4>Search Property</h4>
             </div>
+            <!--</div>-->
             <div class="btn-list-map-view">
-               <a href="{{ route('frontend.propertySearchListView') }}" class="btn btn-list-view">List View</a>
-               <a href="{{ route('frontend.propertySearch') }}" class="btn btn-Map-view">Map View</a>
+               <a class="btn btn-list-view abc" data-show="list-view-section">List View</a>
+               <a class="btn btn-Map-view abc" data-show="images-row">Map View</a> 
             </div>
-         </div> 
+         </div>  
          <div class="col-sm-12 img-filter">
             <img src="../../img/frontend/filter.jpg" class="img-responsive">
          </div>
@@ -236,9 +238,9 @@
          @foreach($search as $srch)
          <div class="col-sm-6 images">
             <?php if ($srch->images->count()) { ?>
-               <img src="{{ asset("uploads".'/'.$srch->images[0]->image) }}" class="img-responsive">
+               <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
             <?php } else { ?>
-               <img src="{{ asset("img/frontend/no_image_availabla.jpg") }}" class="img-responsive">
+               <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
             <?php } ?>
             <div class="more-info">
                <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
@@ -259,7 +261,7 @@
                   <tbody>
                      <tr>
                         <td class="nested-all-divs bg-green">
-                           <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size}}</p>
+                           <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size}}&nbsp;SqFt</p>
                         </td>
                         <td class="nested-all-divs bg-black beds">
                            <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds}}</p>
@@ -280,6 +282,130 @@
       </div>
    </div>
 </div> 
+
+
+<div class="list-view-section">
+   <div class="row properties-for-rent-row">
+      <div class="container">
+         <div class="row">
+            <div class="col-sm-12  properties-for-rent-div">
+               <div class="col-sm-12 properties-for-rent-text">
+                  <img src="../../img/frontend/home_icon.png" class="img-responsive">
+                  <h2>Properties For Rent</h2>
+                  <h4>Search your House</h4>
+               </div>
+
+               <div class="col-sm-9 left-div">
+                  @if( isset($search) )
+                  @foreach($search as $srch)
+                  <div class="col-sm-12 left-div-row">
+                     <div class="col-sm-7 image-div">
+                        <?php if ($srch->images->count()) { ?>
+                           <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
+                        <?php } else { ?>
+                           <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
+                        <?php } ?>
+                        <div class="more-info">
+                           <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
+                        </div>
+                     </div>
+                     <div class="col-sm-5 text-div">
+                        <div class="address-townhouse">
+                           <h3 class="street-address">{{ $srch->street_address }}</h3>
+                           <h3 class="townhouse">{{ $srch->townhouse_apt }}</h3>
+                        </div>
+                        <div class="state-plot-home">
+                           <p>State :&nbsp;<span><?php echo findState($srch->state_id); ?></span></p>
+                           <p>Lot Size :&nbsp;<span>4 acres</span></p>
+                           <p>Home Type :&nbsp;<span>{{ config('constant.home_type.'.$srch->architechture->home_type) }}</span></p>
+                        </div>
+                        <div class="beds-baths-row">
+                           <table> 
+                              <tbody>
+                                 <tr>
+                                    <td>
+                                       <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds}}</p>
+                                    </td>
+                                    <td>
+                                       <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->architechture->baths}}</p>
+                                    </td>
+                                    <td>
+                                       <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size}}&nbsp;SqFt</p>
+                                    </td>
+                                    <td class="last-child">
+                                       <p><span>Pets :&nbsp</span>allowed</p>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                        </div>
+                        <div class="col-sm-12 rent-list-price">
+                           <div class="col-sm-6 rent">
+                              <p>For Rent</p>
+                           </div>
+                           <div class="col-sm-6 list-price">
+                              <p>List Price :&nbsp;<span>${{$srch->price}}</span></p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  @endforeach    
+                  @endif
+               </div>
+               <div class="col-sm-3 right-div">
+                  <div class="col-sm-12 nested-div">
+                     <div class="explore-products">
+                        <div class="col-sm-12 bg-black">
+                           <h2>Explore other &nbsp;<span>Products</span></h2>
+                        </div>
+                        <div class="col-sm-12 bg-white">
+                           <div class="text">
+                              <p><i class="fa fa-key" aria-hidden="true"></i>
+                                 For Sale Products</p>
+                           </div>
+                           <div class="text m-bottom">
+                              <p><i class="fa fa-key" aria-hidden="true"></i>
+                                 Timeshares / VRBO</p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-sm-12 nested-div">
+                     <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
+                     <div class="buyers-div">
+                        <h2>Buyers</h2>
+                        <p>Find your dream home with us</p>
+                        <div class="btn-more-info">
+                           <a href="#" class="btn">More Info</a>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-sm-12 nested-div p-bottom-0">
+                     <img src="../../img/frontend/banner-2.png" class="img-responsive">  
+                     <div class="sellers-div">
+                        <h2>Sellers</h2>
+                        <div class="btn-more-info">
+                           <a href="#" class="btn">More Info</a>
+                        </div>
+                     </div>
+                     <div class="bg-blue">
+                        <p>It's Free & Easy To List Your&nbsp;<span>Properties</span></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   <div class="row how-it-works-row">
+      <div class="col-sm-12 nested-div">
+         @include('frontend.common-home-icon.common_home_icon')
+         <h2>How it works</h2>
+         <h4>Simple Solution - Amazing Results!</h4>
+         <img src="../../img/frontend/work.jpg" class="img-responsive img-work">  
+      </div>
+   </div>
+</div>
 
 
 
@@ -310,11 +436,15 @@
                            $(".btn-more-filters").click(function () {
                               $(".less-filter").show();
                            });
+                           $('.abc').on('click', function () {
+                              var $this = $(this);
+                              $('.' + $this.attr('data-show')).show().siblings().hide();
+                           });
 <?php if (isset($search)) { ?>
-                              $(".images-row").show();
+                              $(".images-row,list-view-section").show();
                               $(".btn-search").click(function (e) {
                                  e.preventDefault();
-                                 $(".images-row").show();
+                                 $(".images-row,list-view-section").show();
                               });
 <?php } ?>
 
@@ -324,4 +454,4 @@
 </script>
 
 
-@endsection 
+@endsection   
