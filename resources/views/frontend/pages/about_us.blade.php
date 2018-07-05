@@ -19,7 +19,10 @@
 </div>
 
 @include('frontend.common-home-icon.common_home_icon')
-<div class="row about-freezylist-div">
+
+<?php echo $page->content; ?>
+
+<!--<div class="row about-freezylist-div">
    <div class="container">
       <div class="col-sm-12">
          <h2>About Freezylist</h2>
@@ -62,7 +65,7 @@
                   (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission!</span></p>
          </div>
       </div>
-      <!--<img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
+      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>
    </div>
 </div>
 
@@ -70,7 +73,7 @@
    <div class="container">
       <div class="col-sm-12 subdiv-support-collaboration">
          <div class="col-sm-6 col-xs-12 support-left-para">
-            <!--<div class="row">-->
+            <div class="row">
             <h2></h2>
             <p>
                The function of a Realtor is to deliver a <span>"Ready and Willing Buyer."</span>
@@ -89,14 +92,14 @@
                   and with a broker!</span> We challenge Home Owners to leverage this opportunity to strengthen
                agent performance and potentially avoid a large commission.
             </p>
-            <!--</div>-->
+            </div>
          </div>
          <div class="col-sm-6  col-xs-12 support-right-img">
-            <!--<div class="row">-->
+            <div class="row">
             <h2>Support & Collaboration</h2>
             <img src="../../img/frontend/network_portal.png" class="img-responsive">
          </div>
-         <!--</div>-->
+         </div>
       </div> 
    </div>
 </div>
@@ -104,7 +107,7 @@
 <div class="row signup-join-movement-bg-img"> 
    <img src="/img/frontend/info_banner.png" class="img-responsive" />
    <div class="container">
-      <!--<div class="join-movement">-->
+      <div class="join-movement">
       <div class="col-sm-12">
          <div class="col-md-offset-4 col-md-8 col-sm-8 col-xs-10 join-movement-heading">
             <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
@@ -194,7 +197,7 @@
          </div>
       </div>
    </div>
-</div>
+</div>-->
 
 
 @endsection

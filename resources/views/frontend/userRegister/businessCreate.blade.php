@@ -79,7 +79,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control" data-rule-required="true" name="industry" id="industry" aria-required="true">
+                        <select class="form-control orderby" data-rule-required="true" name="industry" id="industry" aria-required="true">
                             <option value="">Select Industry</option>
                             @foreach($industries as $key => $ind)
                             <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
@@ -89,7 +89,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
+                        <select class="form-control orderby" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
                                 <option value="" disabled selected hidden>Select Services</option>
                                 <div class="overSelect"></div>
                         </select>
@@ -99,7 +99,7 @@
                 </div><!--col-md-6-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
+                        <select class="form-control orderby" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
                             <option value="">Miles of zip</option>
                             @foreach(config('constant.area_of_service') as $area)
                             <option value="{{ $area }}">{{ $area }}</option>

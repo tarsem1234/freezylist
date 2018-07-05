@@ -11,15 +11,17 @@ body {
     text-transform: uppercase;
 }
 .btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus, a:hover, a:focus, a:active{
-   text-decoration: none !important;
+    text-decoration: none !important;
     outline: none !important; 
 }
 input { 
     text-transform: uppercase;
 }
 input, button, select, textarea {
-
     font-family: 'Poppins', sans-serif !important;
+}
+select{
+    text-transform: uppercase;
 }
 ::-webkit-input-placeholder { /* WebKit browsers */
     text-transform: uppercase;
@@ -40,22 +42,4 @@ input, button, select, textarea {
 ::placeholder { /* Recent browsers */
     text-transform: uppercase;
     color:#000  !important;
-}
-input {
-    -moz-appearance: textfield;
-    -moz-user-select: text;
-    background-color: -moz-field;
-    border: 2px inset threedface;
-    color: -moz-fieldtext;
-    cursor: text;
-    font: -moz-field;
-    letter-spacing: normal;
-    line-height: normal !important;
-    padding: 1px 0;
-    text-align: start;
-    text-indent: 0;
-    text-rendering: optimizelegibility;
-    text-shadow: none;
-    text-transform: none;
-    word-spacing: normal;
 }
