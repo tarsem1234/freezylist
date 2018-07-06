@@ -259,6 +259,11 @@ body {
         -webkit-transform: scale(1);
         transform: scale(1);
     }
+    .files {
+    min-width: 264px;
+    float: left;
+
+}
 }
 
 @media screen and (max-width: 767px) {

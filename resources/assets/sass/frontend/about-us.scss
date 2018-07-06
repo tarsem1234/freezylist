@@ -2,6 +2,12 @@ body {
    font-family: 'Poppins', sans-serif;
    background-color: #fff; 
 }
+.nested-div {
+    display: inline-block;
+    width: 100%;
+    position: inherit;
+    clear: both;
+}
 .about-us-bg-img { 
    background-image: url("/img/frontend/common_banner.jpg");   
    background-repeat: no-repeat;
@@ -32,28 +38,6 @@ body {
       }
    }
 }
-@media screen and (max-width: 1200px) {
-   .about-us-bg-img { 
-      .about-us-text {
-         a {
-            h1 {
-               font-size: 4.4vw; 
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 791px) {
-   .about-us-bg-img { 
-      .about-us-text {
-         a {
-            h1 {
-               font-size: 4vw;
-            }
-         }
-      }
-   }
-}
 
 .about-freezylist-div {
    text-align: center;
@@ -64,7 +48,7 @@ body {
          color:  #222222;
          font-size: 32px;
          font-weight: 700;
-         line-height: 23px;
+         line-height: 36px;
       }
       h4 {
          color:  #727272;
@@ -112,17 +96,6 @@ body {
       }
    }
 }
-
-@media screen and (max-width: 359px) {
-   .about-freezylist-div {
-      .container {
-      h2 {
-         font-size: 6.5vw;
-      }
-      }
-   }
-}
-
 
 .our-vision-div {
    .our-vision-bg-img { 
@@ -208,14 +181,9 @@ body {
       .our-vision-bg-img { 
          .our-vision-text {
             padding: 9px 0px;
-            /*width:62%;*/
-            /*            p {
-                           font-size: 1.4vw;
-                           margin-bottom: 2px;
-                        }*/
             h2 {
                margin-top: 5px;
-               font-size: 2.5vw;
+               
             }
             h4 {
 
@@ -225,26 +193,6 @@ body {
       }
    }
 }
-/*@media screen and (max-width: 767px) {
-   .our-vision-div {
-      .our-vision-bg-img { 
-         .our-vision-text {
-            padding: 5px 0px;
-     
-            h2 {
-              margin-top: 5px;
-    font-size: 2.5vw;
-            }
-            h4 {
-               
-              margin-bottom: 0px;
-            }
-         }
-      }
-   }
-}*/
-
-
 .support-collaboration-row {
    padding-top: 90px;
    padding-bottom: 85px;
@@ -298,7 +246,7 @@ body {
          .subdiv-support-collaboration {
             .support-right-img {
                h2 {
-                  font-size: 3vw; 
+                  
                }
             }
          }
@@ -405,14 +353,16 @@ body {
    }
 }
 
-@media screen and (max-width: 457px) {
-   .about-freezylist-book-div {
+@media screen and (max-width: 768px) {
       .container {
       h2 {
-         font-size: 6.5vw;
+         heading h2 {
+        font-size: 16px;
+        line-height: 22;
+}
       }
       }
-   }
+
 }
 /*@media screen and (max-width: 400px) {
    .about-freezylist-book-divv {
@@ -530,4 +480,105 @@ body {
    .container{
       width: 100%;
    }
+}
+
+@media screen and (max-width: 1200px) {
+.support-right-img
+{
+ img {
+    margin: 0 auto;
+    padding-top: 30px;
+    width: 100%;
+    max-width: 395px;
+}   
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .about-style{
+
+        .img-home-icon img {
+            float: none;
+            margin: 20px auto;
+        }
+    }
+
+    .join-movement-heading {
+        h2 {
+            font-size: 22px;
+            line-height: 35px;
+            text-align: center;
+        }
+
+        a {
+            margin-left: 0;
+            margin: 0px auto;
+            float: none;
+            display: block;
+            max-width: 158px;
+            text-align: center;
+
+        }
+
+    }
+
+    .support-right-img{
+        img {
+            margin: 0 auto;
+            padding-top: 30px;
+            width: 100%;
+            max-width: 395px;
+        }  
+    }
+
+/*    .layer {
+        background-color: rgba(248, 247, 216, 0.7);
+        position: ;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }*/
+    .our-vision-bg-img{
+        position: relative;
+    }
+    
+    
+    
+    
+    
+    
+.signup-join-movement-bg-img {
+   .container { 
+       img {
+    min-height: 300px;
+}
+      .join-movement-heading {
+         padding-left:0;
+     
+          h2 {
+            font-size: 22px;
+            line-height: 35px;
+            text-align: center;
+        }
+
+        a {
+            margin-left: 0;
+            margin: 0px auto;
+            float: none;
+            display: block;
+            max-width: 158px;
+            text-align: center;
+
+        }
+      
+      }
+   }
+}
+
+
+
+
+}
 }

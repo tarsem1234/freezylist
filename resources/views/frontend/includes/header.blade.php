@@ -22,7 +22,7 @@
                   <a href="{{ route('frontend.auth.logout') }}" class="btn btn-login">Logout</a>
                <?php } else { ?>
                   <div class="sign-up-dropdown dropdown">
-                     <button class="btn btn-primary dropdown-toggle" class="btn btn-sign-up" type="button" data-toggle="dropdown">Sign up
+                  <button class="btn dropdown-toggle btn-sign-up" class="btn btn-sign-up" type="button" data-toggle="dropdown">Sign up
                      </button>
                      <ul class="dropdown-menu">
                         <li><a href="{{ route('frontend.userCreate') }}">Signup for User</a></li>

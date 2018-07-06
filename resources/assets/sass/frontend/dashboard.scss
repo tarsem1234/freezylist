@@ -1,11 +1,14 @@
 body {
     background-color: #f6f6f6 !important;
 }
-
 @media screen and (-webkit-min-device-pixel-ratio:0) {
-   .green::before {border-bottom: 33px solid #91c815 !important;color:red;}
+    .green::before {border-bottom: 33px solid #91c815 !important;color:red;}
 }
-
+.active{
+  color:#000  !important;
+  font-weight: bold  !important;
+}
+    
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
@@ -90,7 +93,6 @@ body {
             background: transparent !important;
         }
     }
-
     .pro-pic {
         width: 120px;
         height: 120px;
@@ -222,6 +224,7 @@ body {
     }
     .bold{
         font-weight: bold;
+            color: #000;
     }
     h3{
         font-size: 18px;
@@ -239,8 +242,6 @@ body {
             margin-bottom: 0;
         }
     }
-
-
     @media screen and (max-width: 992px) {
         .button-div {
             margin: 40px auto;
@@ -259,8 +260,6 @@ body {
             padding: 30px 6px;
         }
     }
-
-
     @media screen and (max-width: 992px) and (min-width: 767px){
 
         .left-dashboard-div {
@@ -268,11 +267,7 @@ body {
             padding-left: 10px;
         }
     }
-
-
     @media screen and (max-width: 767px){
-
-
         .right-dashboard-div-text {
             padding: 10px  !important;
             margin: 0px;
@@ -336,7 +331,6 @@ body {
             padding: 5px;
         }
     }
-
 }
 
 /***************************     profile-view    ****************************/
@@ -372,7 +366,6 @@ body {
         outline: none !important;
         background: #25bbe2 !important;
     }
-
     .profile-userpic {
         width: 150px;
         height: 150px;
@@ -381,7 +374,6 @@ body {
         border-radius: 100%;
         margin-top: 55px;
     }
-
     .profile-userpic img {
         border-radius: 100%;
     }
@@ -389,14 +381,12 @@ body {
         text-align: center;
         margin-top: 20px;
     }
-
     .profile-usertitle-name {
         color: #5a7391;
         font-size: 16px;
         font-weight: 600;
         margin-bottom: 7px;
     }
-
     .profile-usertitle-job {
         text-transform: uppercase;
         color: #5b9bd1;
@@ -404,13 +394,11 @@ body {
         font-weight: 600;
         margin-bottom: 40px;
     }
-
     .profile-userbuttons {
         text-align: center;
         margin: 10px auto;
         display: table;
     }
-
     .profile-userbuttons .btn {
         margin: 30px auto;
         text-align: center;
@@ -432,25 +420,20 @@ body {
     .profile-userbuttons .btn:last-child {
         margin-right: 0px;
     }
-
     .profile-usermenu {
         margin-top: 30px;
     }
-
     .profile-usermenu ul li {
         border-bottom: 1px solid #f0f4f7;
     }
-
     .profile-usermenu ul li:last-child {
         border-bottom: none;
     }
-
     .profile-usermenu p {
         color: #000;
         font-size: 14px;
         font-weight: 400;
     }
-
     .profile-usermenu ul li  i {
         margin-right: 8px;
         font-size: 14px;
@@ -462,27 +445,27 @@ body {
     }
 }
 
-/* Profile Content */
-.profile-content {
-    padding: 20px;
-    background: #fff;
-    min-height: 460px;
-}
-td.active {
-    background: transparent ! important;
-}
-.modal-dialog {
-    margin-top: 110px !important;
-}
-.modal-body {
-    padding: 30px 10px 10px !important;
-}
-.modal-footer {
-    padding-top: 0px  !important;
-    padding-bottom: 25px  !important;
-    text-align: center  !important;
-    border-top: 0px solid #e5e5e5  !important;
-}
+    /* Profile Content */
+    .profile-content {
+        padding: 20px;
+        background: #fff;
+        min-height: 460px;
+    }
+    td.active {
+        background: transparent ! important;
+    }
+    .modal-dialog {
+        margin-top: 110px !important;
+    }
+    .modal-body {
+        padding: 30px 10px 10px !important;
+    }
+    .modal-footer {
+        padding-top: 0px  !important;
+        padding-bottom: 25px  !important;
+        text-align: center  !important;
+        border-top: 0px solid #e5e5e5  !important;
+    }
 
 /***************************     my-network (associates)  ****************************/
 .associates{
@@ -604,21 +587,19 @@ td.active {
 
     }
 
-
-
     @media screen and (max-width: 480px) {
-            h4 {
-                margin-top: 0 !important;
-                text-align: center !important;
-                margin-bottom: 0px !important;
-            }
-            #addlisting-btn {
-                float: none  !important;
-                margin: 10px auto  !important;
-                margin-bottom: 0px  !important;
-            }
+        h4 {
+            margin-top: 0 !important;
+            text-align: center !important;
+            margin-bottom: 0px !important;
         }
-    
+        #addlisting-btn {
+            float: none  !important;
+            margin: 10px auto  !important;
+            margin-bottom: 0px  !important;
+        }
+    }
+
 
 }
 
@@ -789,8 +770,6 @@ td.active {
         border: 1px solid #ddd;
         padding-left: 15px;
     }
-
-
     .download_btn {
         color: #27bbe3;
         font-weight: bold;
@@ -930,7 +909,7 @@ td.active {
     }
 
 
-    @media screen and (max-width: 480px) {
+@media screen and (max-width: 480px) {
         .listing{
             .green, .black {
                 position: inherit;
@@ -957,8 +936,8 @@ td.active {
         width: 47%  !important;
     }
     .cross-div {
-    margin: 10px  !important;
-   }
+        margin: 10px  !important;
+    }
 }
 @media screen and (max-width: 680px) {
     #left-col {
@@ -989,106 +968,114 @@ td.active {
 }
 
 .select {
-	position: relative;
-	display: inline-block;
-	width: 100%;
+    position: relative;
+    display: inline-block;
+    width: 100%;
 }
 
 .select select {
-	display: inline-block;
-	width: 100%;
-	padding: 10px 15px;
-	cursor: pointer;
-	color: #7b7b7b;
-	border: 0;
-	border-radius: 0;
-	outline: 0;
-	background: #fff;
-	appearance: none;
-	-webkit-appearance: none;
-	-moz-appearance: none;
+    display: inline-block;
+    width: 100%;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: #7b7b7b;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
 }
 
 .select select::-ms-expand {
-	display: none;
+    display: none;
 }
 .select select:hover,
 .select select:focus {
-	color: #000;
-	background: #fff;
+    color: #000;
+    background: #fff;
 }
 
 .select select:disabled {
-	pointer-events: none;
-	opacity: .5;
+    pointer-events: none;
+    opacity: .5;
 }
 
 .select__arrow {
-	position: absolute;
-	top: 48px;
-	right: 24px;
-	width: 0;
-	height: 0;
-	pointer-events: none;
-	border-width: 8px 5px 0 5px;
-	border-style: solid;
-	border-color: #000 transparent transparent transparent;
+    position: absolute;
+    top: 48px;
+    right: 24px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    border-width: 8px 5px 0 5px;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
 }
 .select select:hover ~ .select__arrow,
 .select select:focus ~ .select__arrow {
-	border-top-color: #fff;
+    border-top-color: #fff;
 }
 
 .select select:disabled ~ .select__arrow {
-	border-top-color: #fff;
+    border-top-color: #fff;
 }
 .user{
     .select__arrow {
-	position: absolute;
-	top: 20px;
-	right: 30px;
+        position: absolute;
+        top: 20px;
+        right: 30px;
     }
-    
+
 }
 
-.document portal{
-.ere-package-item, .panel, .panel-default, .center {
-    text-align: center;
-    padding-bottom: 23px;
-}
-.download-box{
-    border-color: #d3e0e9;
-    text-align: center;
-    padding: 10px;
-    background: #fff;
-    border: 1px solid #ccc;
-}
-.center {
-    color: #424242;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 23px;
-    padding-bottom: 5px;
-    margin-top: 10px;
-    text-align: center;
-}
-.btn-search {
-    background: #92c800;
-    border: indianred;
-    color: #FFF;
-    padding: 0 15px;
-    margin: 0 auto;
-    overflow: hidden;
-}
-i.fa.fa-download {
+/***************************   document-portal  ****************************/
+.document-portal{
+    margin: 50px 0px 30px;
     display: inline-block;
-    line-height: 30px;
-    margin-right: 10px;
-}
-.downloadbtn {
-    display: inline-block;
-    background: inherit;
-    padding: 0;
-    line-height: 28px;
-}
+    width: 100%;
+
+    .center {
+        text-align: center;
+        padding-bottom: 23px;
+        color: #424242;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 23px;
+        padding-bottom: 10px;
+        background: #fff;
+        border: 1px solid #f0f0f0;
+        margin-bottom: 20px;
+        padding-top: 10px;
+        max-width: 300px;
+        margin: 10px auto;
+    }
+    h2, .center {
+        color: #424242;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 23px;
+        padding-bottom: 10px;
+        margin-top: 10px;
+    }
+    .btn-search {
+        background: #92c800;
+        border: indianred;
+        color: #FFF;
+        padding: 0 15px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+    i.fa.fa-download {
+        display: inline-block;
+        line-height: 30px;
+        margin-right: 10px;
+    }
+    .downloadbtn {
+        display: inline-block;
+        background: inherit;
+        padding: 0;
+        line-height: 28px;
+    }
 }

@@ -13,8 +13,8 @@
                     <div  class="left-dashboard-div">
                         <ul>
                             <li>
-                                <a href="{{ route('frontend.user.dashboard') }}">
-                                    <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="bold">Dashboard </span>
+                                <a class="active" href="{{ route('frontend.user.dashboard') }}">
+                                    <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="active">Dashboard </span>
                                 </a>
                             </li>
                             <li>
@@ -216,3 +216,12 @@
                 </div>
             </div>
         </div>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.2/jquery.min.js"></script>
+	<script>
+            $(document).ready(function(){
+              $('ul li a').click(function(){
+                $('li a').removeClass("active");
+                $(this).addClass("active");
+            });
+            });
+            </script>

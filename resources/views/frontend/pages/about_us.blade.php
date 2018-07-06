@@ -4,25 +4,24 @@
 
 @section('after-styles')
 {{ Html::style(mix('css/about-us.css')) }}
+{{ Html::style(mix('css/contact.css')) }}
 @endsection 
 
 @section('content') 
-<div class="row">
-   <div class="about-us-bg-img">
-      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
-      <div class="about-us-text">
-         <a>
-            <h1>About Us</h1>
-         </a>
-      </div>
-   </div>
-</div>
+<div class="contact-page about-style"> 
+<div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="contact-banner">
+                        <div class="text">About Us</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-@include('frontend.common-home-icon.common_home_icon')
-<div class="container margin-bottom">
-<?php echo $page->content; ?>
-</div>
-<!--<div class="row about-freezylist-div">
+<div class="row about-freezylist-div">
    <div class="container">
       <div class="col-sm-12">
          <h2>About Freezylist</h2>
@@ -48,7 +47,7 @@
 </div>
 <div class="row our-vision-div">
    <div class="col-sm-12 col-xs-12 our-vision-bg-img">
-      <div class="col-sm-7 col-xs-7 our-vision-text">
+      <div class="col-sm-7 col-xs-12 our-vision-text">
          <div class="col-sm-12 col-xs-12">
             <img src="../../img/frontend/home_icon.png" class="img-responsive">
 
@@ -65,7 +64,7 @@
                   (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission!</span></p>
          </div>
       </div>
-      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>
+<!--      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
    </div>
 </div>
 
@@ -109,7 +108,7 @@
    <div class="container">
       <div class="join-movement">
       <div class="col-sm-12">
-         <div class="col-md-offset-4 col-md-8 col-sm-8 col-xs-10 join-movement-heading">
+         <div class="col-md-offset-4 col-md-8 col-sm-12 col-xs-12 join-movement-heading">
             <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
             <a href="#" class="btn btn-lg">Sign Up</a>
          </div>
@@ -117,6 +116,7 @@
 
    </div>
 
+</div>
 </div>
 @include('frontend.common-home-icon.common_home_icon')
 <div class="row about-freezylist-book-div">
@@ -153,7 +153,7 @@
       </div>
    </div>
 </div>
-<div class="row full-img-link">
+<div class="row full-img-link layer">
    <div class="container">
       <div class="col-sm-12 nested-div">
          <p>Full Image:<a>http://freezylist.com/images/EC Narwhal.jpg</a></p>
@@ -197,9 +197,9 @@
          </div>
       </div>
    </div>
-</div>-->
+</div>
 
-
+</div>
 @endsection
 
 @section('after-scripts')

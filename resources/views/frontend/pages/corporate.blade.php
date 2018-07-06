@@ -3,26 +3,28 @@
 @section ('title', ('Corporate'))
 
 @section('after-styles')
-{{ Html::style(mix('css/terms-conditions.css')) }}
+{{ Html::style(mix('css/contact.css')) }}
 @endsection
 
 @section('content')
-<div class="row">
-   <div class="terms-conditions-bg-img">
-      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
-      <div class="terms-conditions-text">
-         <a>
-            <h1>Corporate</h1>
-         </a>
-      </div>
-   </div>
-</div>
+<div class="contact-page"> 
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="contact-banner">
+                        <div class="text">Corporate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @include('frontend.common-home-icon.common_home_icon')
 
 <div class="container margin-bottom">
 <?php echo $page->content; ?>
 </div>
-
+</div>
 @endsection
 
 @section('after-scripts')

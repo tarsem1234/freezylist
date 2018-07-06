@@ -4,13 +4,7 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #fff;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
-.formField select icon {
-     -webkit-appearance: none ! important;
-     -moz-appearance: none ! important; 
-  }
 .body-color{
     background-color: #fff !important;
 }
@@ -216,7 +210,7 @@ body {
 
         .contact-banner{
             .text {
-                font-size: 32px;
+                font-size: 28px;
             }
         }
 
@@ -227,6 +221,15 @@ body {
             text-align: center;
             font-size: 24px;
         }
+    }
+    .img-home-icon {
+        img {
+            margin: 0;
+        }
+    }
+    .img-home-icon {
+        padding-top: 0px;
+        padding-bottom: 0px;
     }
 }
 
@@ -239,8 +242,6 @@ body {
             line-height: 28px;
             padding: 30px 30px;
         }
-
-
         .btn-primary {
             margin: 20px auto;
             background: #25bbe2;
@@ -260,5 +261,50 @@ body {
         .btn-primary {
             margin-bottom: 20px;
         }
+    }
+}
+
+.margin-bottom {
+    margin-bottom: 40px;
+}
+.margin-bottom img{
+    max-width: 100% !important;
+    overflow: hidden;
+}
+h3 {
+    color: #222222;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 23px;
+    padding-bottom: 5px;
+    margin-top:30px; 
+}
+h2{
+    color: #424242;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 23px;
+    padding-bottom: 5px;
+    margin-top:10px; 
+}
+p {
+    color:  #727272;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    padding-bottom: 5px;
+    a {
+        color:  #25bbe2;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    a:hover {
+        color:#0499bf;
+    }
+} 
+.img-home-icon {
+    img {
+        float: left;
     }
 }
