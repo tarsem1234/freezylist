@@ -28,7 +28,7 @@
             <!--</div>-->
             <div class="btn-list-map-view">
                <a class="btn btn-list-view abc" data-show="list-view-section">List View</a>
-               <a class="btn btn-Map-view abc" data-show="images-row">Map View</a> 
+               <a class="btn btn-map-view abc" data-show="images-row">Map View</a> 
             </div>
          </div>  
          <div class="col-sm-12 img-filter">
@@ -424,7 +424,6 @@
                               });
                            }
                            initMap();
-//
                            $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
                               var $this = $(this);
                               $('.' + $this.attr('data-show')).hide().siblings().show();
@@ -436,10 +435,21 @@
                            $(".btn-more-filters").click(function () {
                               $(".less-filter").show();
                            });
-                           $('.abc').on('click', function () {
-                              var $this = $(this);
-                              $('.' + $this.attr('data-show')).show().siblings().hide();
+
+                           $(document).on('click', '.btn-list-view', function () {
+                              $(".list-view-section").show();
+                              $(".images-row").hide();
                            });
+                           $(document).on('click', '.btn-map-view', function () {
+                              console.log('div')
+                              $(".images-row").show();
+                              $(".list-view-section").hide();
+                           });
+//                           $('.btn-list-map-view a').on('click', function () {
+//                              var $this = $(this);
+//                              $('.' + $this.attr('data-show')).show().siblings().hide();
+//                           });
+
 <?php if (isset($search)) { ?>
                               $(".images-row,list-view-section").show();
                               $(".btn-search").click(function (e) {

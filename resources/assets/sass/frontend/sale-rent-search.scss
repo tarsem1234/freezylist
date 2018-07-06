@@ -93,7 +93,7 @@ body {
                   border-color: #25bbe2;
                   color: #25bbe2;
                }
-               .btn-Map-view {
+               .btn-map-view {
                   margin-left: 15px;
                }
             }
@@ -756,6 +756,7 @@ body {
       padding-right:0;
       #owl-carousel {
          img {
+            max-height: 298px;
             min-height: 298px;
          }
          .owl-dots {
@@ -833,6 +834,75 @@ body {
          }
       }
    }
+   .all-buttons {
+      text-align:center;
+      padding-top:22px;
+      .first-div{
+         padding-left: 0;
+      }
+      .last-div {
+         padding-right: 0;
+      }
+      a {
+
+         border-radius: 22px;
+         padding: 10.5px 0px;
+         font-size: 13px;
+         font-weight: 500;
+         line-height: 1.42857143; 
+         width: 100%;
+      }
+      .make-an-offer,.get-directions {
+         a {
+            background-color: #f8f7f7;
+            color:#000;
+            border: 1px solid  #f8f7f7;
+         }
+         a:hover {
+            background-color: #fff;
+            border: 1px solid  #000;
+         }
+      }
+      .back-to-listings {
+         a {
+            background-color: #fff;
+            color:  #000;
+            border: 1px solid #000;
+         }
+         a:hover {
+            background-color: #f8f7f7;
+            border: 1px solid  #f8f7f7;
+         }
+      }
+      /*         .get-directions {
+                  
+               }*/
+      .schedule-a-viewing {
+         a {
+            background-color: #92c800;
+            color: #fff;
+            border: solid 1px #92c800;
+         }
+         a:hover {
+            background-color: #fff;
+            color:#92c800;
+            border: solid 1px #92c800;
+         }
+      }
+      .phone {
+         a {
+            background-color:#25bbe2;
+            color: #fff;
+            border: solid 1px #25bbe2;
+         }
+         a:hover {
+            background-color:#fff;
+            color:#25bbe2;
+            border: solid 1px #25bbe2;
+         }
+      }
+   }  
+
 }
 .all-details-div {
    .price-property-info-tabs {
@@ -980,6 +1050,8 @@ body {
                padding-left: 0;
                img {
                   min-height: 298px;
+                  max-height: 298px;
+                  width:100%;
                }
             }
             .all-headings-values:last-chlid {

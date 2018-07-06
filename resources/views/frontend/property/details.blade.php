@@ -15,7 +15,7 @@
       <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
          <?php if ($property->images) { ?>
             @foreach($property->images as $image)
-            <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="" class="img-responsive">
+            <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
             @endforeach
          <?php } else { ?>
             <p>NA</p>
@@ -81,6 +81,28 @@
          </table>
       </div>
    </div>
+   <!--<div class="row">-->
+   <div class="col-sm-12 all-buttons">
+      <div class="col-sm-2 first-div make-an-offer"> 
+         <a href="#" class="btn">Make an Offer</a>
+      </div>
+      <div class="col-sm-2 back-to-listings">
+         <a href="#" class="btn">Back to Listings</a>
+      </div>
+      <div class="col-sm-2 last-div get-directions">
+         <a href="#" class="btn">Get Directions</a>
+      </div>
+   </div>
+   <!--<div class="col-sm-12 all-buttons">-->
+   <div class="col-sm-2 first-div schedule-a-viewing">
+      <a href="#" class="btn">Schedule a Viewing</a>
+   </div>
+   <div class="col-sm-2 last-div phone">
+      <a href="#" class="btn">Phone:(784)512-9630</a>
+   </div>
+   <!--</div>-->
+   <!--</div>-->
+</div>
 </div>
 <div class="row all-details-div bg-white-border">
    <div class="price-property-info-tabs">
@@ -433,7 +455,7 @@
             <?php if ($property->images) { ?>
                @foreach($property->images as $image)
                <div class="col-sm-4 img-photo-gallery">
-                  <img src="{{ asset('uploads' . '/' . $image->image) }}" alt="" class="img-responsive">
+                  <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
                </div> 
                @endforeach
             <?php } else { ?>
@@ -441,7 +463,7 @@
             <?php } ?>    
          </div>
       </div>
-   </div> 
+   </div>  
 </div>
 <div class="col-sm-12 btn-back">
    <a href="{{ route('frontend.propertySearch') }}" class="btn">Back</a>
