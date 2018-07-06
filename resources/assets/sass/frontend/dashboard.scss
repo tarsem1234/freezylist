@@ -14,6 +14,10 @@ body {
         overflow-x: scroll !important;
         z-index: -99 !important;
     }
+    label{
+        text-transform: uppercase !important;
+        color: #000  !important;
+    }
     .dropdown{
         li{
             margin-top: 10px;
@@ -982,4 +986,109 @@ td.active {
 
         }
     }
+}
+
+.select {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+}
+
+.select select {
+	display: inline-block;
+	width: 100%;
+	padding: 10px 15px;
+	cursor: pointer;
+	color: #7b7b7b;
+	border: 0;
+	border-radius: 0;
+	outline: 0;
+	background: #fff;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.select select::-ms-expand {
+	display: none;
+}
+.select select:hover,
+.select select:focus {
+	color: #000;
+	background: #fff;
+}
+
+.select select:disabled {
+	pointer-events: none;
+	opacity: .5;
+}
+
+.select__arrow {
+	position: absolute;
+	top: 48px;
+	right: 24px;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	border-width: 8px 5px 0 5px;
+	border-style: solid;
+	border-color: #000 transparent transparent transparent;
+}
+.select select:hover ~ .select__arrow,
+.select select:focus ~ .select__arrow {
+	border-top-color: #fff;
+}
+
+.select select:disabled ~ .select__arrow {
+	border-top-color: #fff;
+}
+.user{
+    .select__arrow {
+	position: absolute;
+	top: 20px;
+	right: 30px;
+    }
+    
+}
+
+.document portal{
+.ere-package-item, .panel, .panel-default, .center {
+    text-align: center;
+    padding-bottom: 23px;
+}
+.download-box{
+    border-color: #d3e0e9;
+    text-align: center;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+.center {
+    color: #424242;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 23px;
+    padding-bottom: 5px;
+    margin-top: 10px;
+    text-align: center;
+}
+.btn-search {
+    background: #92c800;
+    border: indianred;
+    color: #FFF;
+    padding: 0 15px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+i.fa.fa-download {
+    display: inline-block;
+    line-height: 30px;
+    margin-right: 10px;
+}
+.downloadbtn {
+    display: inline-block;
+    background: inherit;
+    padding: 0;
+    line-height: 28px;
+}
 }

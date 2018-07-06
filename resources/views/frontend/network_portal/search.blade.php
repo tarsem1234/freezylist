@@ -45,16 +45,17 @@
                 {{ Form::open(['route' => 'frontend.searched.network', 'method'=>'get', 'class' => 'form-horizontal']) }}
                 <div class="col-md-12 col-lg-12 col-xs-12 col-sm-12" style="margin-top:2%;">
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                        <div class="formField">
+                        <div class="select formField">
                             <label>Neighbor or Business Lookup</label>
                             <select class="form-control orderby" name="userfor" id="userfor">
                                 <option value="User" selected="selected">Neighbor</option>
                                 <option value="Business">Business</option>
                             </select>
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                        <div class="formField">
+                        <div class="select formField">
                             <label>State</label>
                             <select class="form-control orderby" name="state" id="state">
                                 <option value="">Select State</option>
@@ -63,6 +64,7 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <div class="formField">
@@ -71,7 +73,7 @@
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                        <div class="formField">
+                        <div class="select formField">
                             <label>Radius of search</label>
                             <select id="radius" name="radius" class="form-control orderby">
                                 <option value="" selected="selected">Miles of zip</option>
@@ -81,9 +83,10 @@
                                 <option value="100">100 Miles</option>
                             </select>
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="" id="limit">
-                        <div class="formField">
+                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="" id="limit">
+                        <div class="select formField">
                             <label>Results per page</label>
                             <select class="form-control orderby" name="limit" id="limit">
                                 <option value="10">10</option>
@@ -92,9 +95,10 @@
                                 <option value="100">100</option>
                             </select>
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="" id="serve">
-                        <div class="formField">
+                        <div class="select formField">
                             <label>Industry</label>
                             <select class="form-control orderby" name="industry" id="industry">
                                 <option  value="">Select Industry</option>
@@ -104,15 +108,17 @@
                             </select>
                             <input type="hidden" id="industry_selected" value="0">
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display:none;" id="services_container">
-                        <div class="formField">
+                        <div class="select formField">
                             <label>Services</label>
                             <select class="form-control" name="service" id="service">
                                 <option value="">Select Service</option>
                             </select>
                             <input type="hidden" id="service_selected" value="0">
                         </div>
+                        <div class="select__arrow"></div>
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-top:25px;">
@@ -120,9 +126,6 @@
                             <input type="submit" class="btn btn-primary" name="submit" id="inputbutton" value="Search">
                         </div>
                     </div>
-
-
-
                 </div>
                 {{ Form::close() }}
             </div>

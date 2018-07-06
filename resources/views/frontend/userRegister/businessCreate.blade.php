@@ -1,10 +1,11 @@
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Business')
+@section('title', app_name() . ' | Business User')
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
+{{ Html::style(mix('css/dashboard.css')) }}
 @section('content')
-<div class="register-page contact-page">   
+<div class="register-page contact-page user">   
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -44,7 +45,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('zip_code', null, ['id'=>'postal_code','class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::text('zip_code', null, ['id'=>'postal_code','class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -69,7 +70,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('phone_no', null, ['class' => 'form-control', 'placeholder' => 'Phone No']) }}
+                        {{ Form::text('phone_no', null, ['class' => 'form-control', 'placeholder' => 'Phone No']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -79,32 +80,41 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control orderby" data-rule-required="true" name="industry" id="industry" aria-required="true">
+                        <div class="select formField">
+                        <select class="form-control" data-rule-required="true" name="industry" id="industry" aria-required="true">
                             <option value="">Select Industry</option>
                             @foreach($industries as $key => $ind)
                             <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
                             @endforeach
                         </select>
+                        </div>    
+                        <div class="select__arrow"></div>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control orderby" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
+                        <div class="select formField">
+                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
                                 <option value="" disabled selected hidden>Select Services</option>
-                                <div class="overSelect"></div>
+                              <div class="overSelect"></div>
                         </select>
+                        </div>
+                        <div class="select__arrow"></div>
                             <div id="services-checkboxes">
                             </div>
                     </div><!--col-md-6-->
                 </div><!--col-md-6-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        <select class="form-control orderby" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
+                        <div class="select formField">
+                        <select class="form-control" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
                             <option value="">Miles of zip</option>
                             @foreach(config('constant.area_of_service') as $area)
                             <option value="{{ $area }}">{{ $area }}</option>
                             @endforeach
                         </select>
+                        </div>
+                        <div class="select__arrow"></div>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">

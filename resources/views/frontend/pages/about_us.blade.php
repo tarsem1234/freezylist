@@ -19,9 +19,9 @@
 </div>
 
 @include('frontend.common-home-icon.common_home_icon')
-
+<div class="container margin-bottom">
 <?php echo $page->content; ?>
-
+</div>
 <!--<div class="row about-freezylist-div">
    <div class="container">
       <div class="col-sm-12">

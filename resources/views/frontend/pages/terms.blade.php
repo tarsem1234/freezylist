@@ -18,7 +18,10 @@
    </div>
 </div>
 @include('frontend.common-home-icon.common_home_icon')
-<div class="row narwhal-realaty-heading">
+<div class="container margin-bottom">
+<?php echo $page->content; ?>
+</div>
+<!--<div class="row narwhal-realaty-heading">
    <div class="container">
       <div class="col-sm-12">
          <h2>NARWHAL REALATY, INC.</h2>
@@ -89,7 +92,7 @@
          </p>
       </div>
    </div>
-</div>
+</div>-->
 @endsection
 
 @section('after-scripts')

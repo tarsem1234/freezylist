@@ -18,7 +18,10 @@
     </div>
 </div>
 @include('frontend.common-home-icon.common_home_icon')
-<div class="row narwhal-realaty-heading">
+<div class="container margin-bottom">
+    <?php echo $page->content; ?>
+</div>
+<!--<div class="row narwhal-realaty-heading">
     <div class="container">
         <div class="col-sm-12">
         </div>
@@ -124,7 +127,7 @@
                 <strong>Last Updated: This Privacy Policy was last updated on June 1, 2016.</strong></p>
     </div>
 </div>
- </div>
+ </div>-->
 @endsection
 
 @section('after-scripts')

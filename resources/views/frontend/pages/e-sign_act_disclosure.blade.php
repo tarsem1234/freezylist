@@ -18,7 +18,10 @@
     </div>
 </div>
 @include('frontend.common-home-icon.common_home_icon')
-<div class="row effective-as-row">
+<div class="container margin-bottom">
+<?php echo $page->content; ?>
+</div>
+<!--<div class="row effective-as-row">
     <div class="container">
         <div class="col-sm-12 col-xs-12  effective-as-div">
             <h3>E-SIGN ACT DISCLOSURE</h3>
@@ -146,7 +149,7 @@
             <p class="effective-as-div-last">By agreeing to the terms of an account requiring electronic signature, you hereby give your affirmative consent to provide electronic communications to you as described herein. You further agree that your computer satisfies the hardware and software requirements specified above and that you have provided us with a current e-mail address at which we may send electronic Communications to you.</p>
         </div>
     </div>
-</div>
+</div>-->
 @endsection
 
 @section('after-scripts')

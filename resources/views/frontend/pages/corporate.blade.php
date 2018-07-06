@@ -18,12 +18,9 @@
    </div>
 </div>
 @include('frontend.common-home-icon.common_home_icon')
-<div class="row narwhal-realaty-heading">
-   <div class="container">
-      <div class="col-sm-12">
-         <h2>Coming Soon</h2>
-      </div>
-   </div>
+
+<div class="container margin-bottom">
+<?php echo $page->content; ?>
 </div>
 
 @endsection
