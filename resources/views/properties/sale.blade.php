@@ -368,9 +368,9 @@
 
                         <div class="">
                             <div class="col-lg-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <h4>School District <span style="color: Red;"> * </span> </h4>
-                                    <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                    <select class="select form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
                                         <option value="">Select School District</option>
                                         @foreach($allDistricts as $key=>$district)
                                         <option  <?php
@@ -382,8 +382,9 @@
                                             ?>  value="{{$key}}">{{$district->district}}</option>
                                         @endforeach
                                     </select>
-
+                                <div class="select__arrow"></div>
                                 </div>
+                                
                             </div>
                             <div class="col-lg-12">
                                 <div class="formField form-group">

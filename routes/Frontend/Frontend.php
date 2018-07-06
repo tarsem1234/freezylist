@@ -86,17 +86,19 @@ Route::group(['middleware' => 'auth'],
     Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
     Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
     //property
-    Route::get('rent/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
+    Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
     Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
     Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
 
+    Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
     Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
     //property listing
     Route::get('property/rents-list', 'PropertyController@rentsList')->name('property.rentsList');
     Route::get('property/sales-list', 'PropertyController@salesList')->name('property.salesList');
     Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
+    Route::post('vacation/update', 'PropertyController@vacationUpdate')->name('vacationUpdate');
 
     Route::get('vacation/create/{id?}', 'PropertyController@vacationCreate')->name('vacationCreate');
     Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
