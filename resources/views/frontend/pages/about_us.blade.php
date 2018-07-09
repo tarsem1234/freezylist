@@ -3,8 +3,8 @@
 @section ('title', ('About Us'))
 
 @section('after-styles')
-{{ Html::style(mix('css/about-us.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
+{{ Html::style(mix('css/about-us.css')) }}
 @endsection 
 
 @section('content') 
@@ -20,7 +20,9 @@
             </div>
         </div>
     </div>
-
+    <div class="text-center">
+@include('frontend.common-home-icon.common_home_icon')
+</div>
 <div class="row about-freezylist-div">
    <div class="container">
       <div class="col-sm-12">
@@ -45,9 +47,12 @@
       </div>
    </div>
 </div>
+
+    
+    
 <div class="row our-vision-div">
    <div class="col-sm-12 col-xs-12 our-vision-bg-img">
-      <div class="col-sm-7 col-xs-12 our-vision-text">
+      <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
          <div class="col-sm-12 col-xs-12">
             <img src="../../img/frontend/home_icon.png" class="img-responsive">
 
@@ -70,10 +75,14 @@
 
 <div class="row support-collaboration-row">
    <div class="container">
-      <div class="col-sm-12 subdiv-support-collaboration">
-         <div class="col-sm-6 col-xs-12 support-left-para">
-            <div class="row">
-            <h2></h2>
+      <div class="subdiv-support-collaboration">
+         <div class="col-md-6 col-md-push-6 support-right-img">
+            <h2>Support & Collaboration</h2>
+            <img src="../../img/frontend/network_portal.png" class="img-responsive">
+         </div>
+                     
+         <div class="col-md-6 col-md-pull-6 support-left-para">
+           
             <p>
                The function of a Realtor is to deliver a <span>"Ready and Willing Buyer."</span>
                As agents are specialists in marketing real property, they must rely on 
@@ -91,33 +100,20 @@
                   and with a broker!</span> We challenge Home Owners to leverage this opportunity to strengthen
                agent performance and potentially avoid a large commission.
             </p>
-            </div>
-         </div>
-         <div class="col-sm-6  col-xs-12 support-right-img">
-            <div class="row">
-            <h2>Support & Collaboration</h2>
-            <img src="../../img/frontend/network_portal.png" class="img-responsive">
-         </div>
+         
          </div>
       </div> 
    </div>
 </div>
-
-<div class="row signup-join-movement-bg-img"> 
-   <img src="/img/frontend/info_banner.png" class="img-responsive" />
-   <div class="container">
-      <div class="join-movement">
-      <div class="col-sm-12">
-         <div class="col-md-offset-4 col-md-8 col-sm-12 col-xs-12 join-movement-heading">
-            <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
-            <a href="#" class="btn btn-lg">Sign Up</a>
-         </div>
-      </div>
-
-   </div>
-
-</div>
-</div>
+    
+    <div class="row signup-join-div signup-join-banner">
+        <div class="col-md-12"> 
+            <div class="col-md-offset-4 col-md-8 col-sm-12 col-xs-12 join-movement-heading">
+                <h2>Our services allow you to be the </br>expert and we invite you to join the </br><span>movement!</span></h2>
+                <a href="#" class="btn btn-lg">Sign Up</a>
+            </div>           
+        </div>
+    </div>  
 @include('frontend.common-home-icon.common_home_icon')
 <div class="row about-freezylist-book-div">
    <div class="container">
