@@ -991,11 +991,11 @@ body {
 .select select::-ms-expand {
     display: none;
 }
-.select select:hover,
+/*.select select:hover,
 .select select:focus {
     color: #000;
     background: #fff;
-}
+}*/
 
 .select select:disabled {
     pointer-events: none;
@@ -1013,14 +1013,14 @@ body {
     border-style: solid;
     border-color: #000 transparent transparent transparent;
 }
-.select select:hover ~ .select__arrow,
+/*.select select:hover ~ .select__arrow,
 .select select:focus ~ .select__arrow {
     border-top-color: #fff;
 }
 
 .select select:disabled ~ .select__arrow {
     border-top-color: #fff;
-}
+}*/
 .user{
     .select__arrow {
         position: absolute;

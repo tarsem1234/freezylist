@@ -2,6 +2,7 @@
 
 @section ('title', ('Vacation'))
 @section('after-styles')
+{{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/register.css')) }}
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
@@ -75,49 +76,53 @@
                         </div>
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Region</label>
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                         <option value="">Choose an item</option>
                                         <?php foreach ($regions as $key => $region) { ?>
-                                            <option  <?php
+                                            <option  <?php if(isset($property)) {
                                             if ($region->id == $property->region_id) {
                                                 ?> selected="selected" <?php
                                                 }
                                                 ?>  value="{{ $region->id }}">{{ $region->region }}</option>
-                                            <?php } ?>
+                                        <?php } } ?>
                                     </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Subregion : </label>
-                                    <select class="form-control" id="subregion" data-msg-required="Please select region" data-rule-required="true" name="subregion" aria-required="true">
+                                    <select class="select form-control" id="subregion" data-msg-required="Please select region" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Choose an item</option>
                                         <?php foreach ($subRegions as $key => $sRegion) { ?>
-                                            <option  <?php
+                                            <option  <?php if(isset($property)) {
                                             if ($sRegion->id == $property->subregion_id) {
                                                 ?> selected="selected" <?php
                                                 }
                                                 ?>  value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
-                                            <?php } ?>
+                                        <?php } } ?>
                                     </select>
+                                    <div class="select__arrow"></div>
 
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Country : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select region" data-rule-required="true" name="country" aria-required="true">
                                         <option value="">Choose an item</option>
-                                        <?php foreach ($countries as $key => $country) { ?>
+                                        <?php if(isset($property)) {
+                                        foreach ($countries as $key => $country) { ?>
                                             <option  <?php
                                             if ($country->id == $property->country_id) {
                                                 ?> selected="selected" <?php
                                                 }
                                                 ?>  value="{{ $country->id }}">{{ $country->country }}</option>
-                                            <?php } ?>
+                                        <?php } } ?>
                                     </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                         </div>
@@ -264,7 +269,9 @@
                                     @endif
                                     <label>Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
-                                    <textarea rows="1" input="" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12}     [Enter Week Number(s) Only - See Calendar Above]" aria-required="true">{{$weeks?$weeks:""}}</textarea>
+                                    <textarea rows="1" input="" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12}     [Enter Week Number(s) Only - See Calendar Above]" aria-required="true">
+                                        <?php if(isset($weeks)){ echo $weeks; } else { echo ""; } ?>
+                                    </textarea>
                                     <div class="col-sm-12">
                                     </div>
                                 </div>
@@ -272,7 +279,7 @@
 
 
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Check-In Day : </label>
                                     <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
                                         <option value="">Choose an item</option>
@@ -286,6 +293,7 @@
                                             ?>  value="{{ $key }}">{{ $week }}</option>
                                         @endforeach
                                     </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                         </div>
@@ -349,13 +357,22 @@
                                         @endforeach
                                     <?php } ?>
 
-                                    <h6>Upload photos (You can add not more than 15 files)</h6>
+<!--                                    <h6>Upload photos (You can add not more than 15 files)</h6>
 
                                     <div class="choose-button">
                                         <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
 
                                     </div>
-                                    <span style="color: Red;">No files upload</span>
+                                    <span style="color: Red;">No files upload</span>-->
+                                    
+                                    <div class="row">
+                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                    <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                </div>
+                            </div>
+                        </div>
 
                                     <!--<div class="choose-button">
                                     <label><span style="color: Red;"></span></label>
@@ -380,7 +397,7 @@
                                 </div>
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
+                                        <div class="select formField form-group">
                                             <label>Bathrooms: </label>
                                             <select class="form-control" name="bathrooms" data-msg-required="Please select the Bathrooms" data-rule-required="true" id="bathrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
@@ -394,10 +411,11 @@
                                                     ?> value="{{$key}}">{{$bath}}</option>
                                                 @endforeach
                                             </select>
+                                            <div class="select__arrow"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
+                                        <div class="select formField form-group">
                                             <label>Bedrooms: </label>
                                             <select class="form-control" name="bedrooms" data-msg-required="Please select the Bedrooms" data-rule-required="true" id="bedrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
@@ -411,13 +429,14 @@
                                                     ?> value="{{$key}}">{{$bed}}</option>
                                                 @endforeach
                                             </select>
+                                            <div class="select__arrow"></div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
+                                        <div class="select formField form-group">
                                             <label>Sleeps :  </label>
                                             <select class="form-control" id="sleeps" data-msg-required="Please select the Sleeps" data-rule-required="true" name="sleeps" aria-required="true">
                                                 <option value="">Choose an item</option>
@@ -431,6 +450,7 @@
                                                     ?> value="{{$key}}">{{$sleep}}</option>
                                                 @endforeach
                                             </select>
+                                            <div class="select__arrow"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
@@ -502,7 +522,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
+                                        <div class="select formField form-group">
                                             <label>Ownership Type:  </label>
                                             <select class="form-control" id="ownership_type" name="ownership_type">
                                                 <option value="">Choose an item</option>
@@ -516,6 +536,7 @@
                                                     ?> value="{{$key}}">{{$sleep}}</option>
                                                 @endforeach
                                             </select>
+                                            <div class="select__arrow"></div>
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">

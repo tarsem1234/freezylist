@@ -2,6 +2,7 @@
 
 @section ('title', ('Rent'))
 @section('after-styles')
+{{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/register.css')) }}
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
@@ -129,11 +130,20 @@
 
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <h4>Photos &amp; Media :</h4>
+<!--                                        <h4>Photos &amp; Media :</h4>
                                         <h6>Upload Photo :It's always a good idea to upload photos </h6>
 
                                         <div class="choose-button">
                                             <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                        </div>-->
+
+                                        <div class="row">
+                                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="formField form-group">
+                                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                                    <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <!--<div class="choose-button">
@@ -162,7 +172,7 @@
                             <div class="">
                                 <h4 style="margin-left: 15px;">Home Type</h4>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                    <div class="formField form-group">
+                                    <div class="select formField form-group">
                                         <label>Home Type <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                             <option value="">Select</option>
@@ -176,10 +186,11 @@
                                                 ?>   value="{{ $home }}">{{ $home }}</option>
                                             @endforeach
                                         </select>
+                                        <div class="select__arrow"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                    <div c                          lass="formField form-group">
+                                    <div class="select formField form-group">
                                         <label>Beds <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="beds" data-rule-required="true" data-msg-required="Please select beds" id="beds" aria-required="true">
                                             <option value="">Select</option>
@@ -195,13 +206,14 @@
                                                     }
                                                     ?> value="<?php
                                                     if ($i == 10) {
-                                                        echo $i."+";
+                                                        echo $i . "+";
                                                     } else {
                                                         echo $i;
                                                     }
                                                     ?>">@if($i==10){{$i}}+ @else {{$i}} @endif</option>
                                                 <?php } ?>
                                         </select>
+                                        <div class="select__arrow"></div>
                                     </div>
                                 </div>
                             </div>
@@ -210,7 +222,7 @@
 
                             <div class="">
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                    <div class="formField form-group">
+                                    <div class="select formField form-group">
                                         <label>Baths <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="baths" data-rule-required="true" data-msg-required="Please select baths" id="baths" aria-required="true">
                                             <option value="">Select</option>
@@ -224,10 +236,11 @@
                                                 ?> value="{{$bath}}">{{$bath}}</option>
                                             @endforeach
                                         </select>
+                                        <div class="select__arrow"></div>
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                    <div class="formField form-group">
+                                    <div class="select formField form-group">
                                         <label>Plot Size (SqFt) <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="plotsize" data-rule-required="true" data-msg-required="Please select lot size" id="lotsize" aria-required="true">
                                             <option value="">Select</option>
@@ -241,7 +254,7 @@
                                                 ?> value="{{$key}}">{{$plotSize}}</option>
                                             @endforeach
                                         </select>
-
+                                        <div class="select__arrow"></div>
                                     </div>
                                 </div>
                             </div>
@@ -313,14 +326,12 @@
                                             <input class="styled-checkbox" <?php
                                             if (isset($property)) {
                                                 foreach ($property->additional_information as $savedInterest) {
-                                                    if ($savedInterest->name == $cat->name
-                                                        && $savedInterest->parent_name
-                                                        == $information->name) {
+                                                    if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
                                                         ?> checked="checked" <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?> id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                                    }
+                                                }
+                                            }
+                                            ?> id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
                                             <label for="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}">
                                                 {{ $cat->name }}
                                             </label>
@@ -380,33 +391,35 @@
 
                             <div class="">
                                 <div class="col-lg-12">
-                                    <div class="formField form-group">
+                                    <div class="select formField form-group">
                                         <h4>School District <span style="color: Red;"> * </span> </h4>
                                         <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
                                             <option value="">Select School District</option>
                                             @foreach($allDistricts as $key=>$district)
                                             <option  <?php
-                                            if (isset($property)) {
-                                                if ($key == $property->architechture->school_district_id) {
+                                                   if (isset($property)) {
+                                                       if ($key == $property->architechture->school_district_id) {
                                                     ?> selected="selected" <?php
-                                                    }
                                                 }
-                                                ?>  value="{{$key}}">{{$district->district}}</option>
+                                            }
+                                            ?>  value="{{$key}}">{{$district->district}}</option>
                                             @endforeach
                                         </select>
-
+                                        <div class="select__arrow" style="margin-top: 15px;"></div>
                                     </div>
                                 </div>
                                 <div class="col-lg-12">
-                                    <div class="formField form-group">
+                                    <div class="select formField form-group">
                                         <h4>School </h4>
                                         <div class="multiselect">
                                             <div class="selectBox">
                                                 <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                     <option>Select School</option>
                                                 </select>
+                                                <div class="select__arrow" style="margin-top: 15px;"></div>
                                                 <div class="overSelect"></div>
                                             </div>
+
                                             <div id="checkboxes" style="padding: 8px; display: block;">
                                                     <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
                                                     <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
@@ -423,14 +436,14 @@
 
                                 <div class="checkbox">
                                     <input class="styled-checkbox" name="display_phone" id="display_phone" type="checkbox"
-                                    <?php
-                                    if (isset($property)) {
-                                        if ($property->agree == 1) {
-                                            ?>
+<?php
+if (isset($property)) {
+    if ($property->agree == 1) {
+        ?>
                                                    checked="checked" <?php
-                                               }
-                                           }
-                                           ?>  value="Yes">
+                                        }
+                                    }
+                                    ?>  value="Yes">
                                     <label for="display_phone">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
                                     <input class="styled-checkbox" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
                                     <label for="agree">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>

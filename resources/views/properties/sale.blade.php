@@ -2,6 +2,7 @@
 
 @section ('title', ('Sale'))
 @section('after-styles')
+{{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/register.css')) }}
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
@@ -113,14 +114,28 @@
                                             <i class="fa fa-times" aria-hidden="true"></i>
                                         </button>
                                     </div>
+                                    
                                     @endforeach
                                     @endif
-                                    <div class="upload_photo_property pull-left">
-                                        <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                    
+                                    <!--------------------------------->
+                        <div class="row">
+                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                    <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                </div>
+                            </div>
+                        </div>
+                        <!--------------------------------->
+                        
+                        
+<!--                                    <div class="upload_photo_property pull-left">
+                                        
                                     </div>
                                     <div class="choose-button">
                                         <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                    </div>
+                                    </div>-->
 
                                     <!--<div class="choose-button">
                                     <label><span                style="color: Red;"></span></label>
@@ -128,7 +143,7 @@
                                      </div>-->
 
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add">Add More</a></label></div>
-                                    <div            class="contents"></div>
+                                    <div  class="contents"></div>
                                     <div class="height10"></div>
                                 </div>
                             </div>
@@ -148,7 +163,7 @@
                         <div class="">
                             <h4 style="margin-left:14px;font-size:18px;">Home Facts</h4>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Home Type <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                         <option value="">Select</option>
@@ -162,12 +177,15 @@
                                             ?>  value="{{ $home }}">{{ $home }}</option>
                                         @endforeach
                                     </select>
+                                    <div class="select__arrow"></div>
+                                    
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Beds <span style="color: Red;"> * </span>  </label>
-                                    <select class="form-control" name="beds" data-rule-required="true" data-msg-required="Please select beds" id="beds" aria-required="true">
+                                    <select class="form-control" name="beds" data-rule-required="true" data-m
+                            </div>sg-required="Please select beds" id="beds" aria-required="true">
                                         <option value="">Select</option>
                                         <?php
                                         $i;
@@ -188,6 +206,7 @@
                                                 ?>">@if($i==10){{$i}}+ @else {{$i}} @endif</option>
                                             <?php } ?>
                                     </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                         </div>
@@ -196,7 +215,7 @@
 
                         <div class="">
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Baths <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="baths" data-rule-required="true" data-msg-required="Please select baths" id="baths" aria-required="true">
                                         @foreach(config('constant.baths') as $key=>$bath)
@@ -209,10 +228,11 @@
                                             ?> value="{{$bath}}">{{$bath}}</option>
                                         @endforeach
                                     </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <label>Plot Size (SqFt) <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="plotsize" data-rule-required="true" data-msg-required="Please select lot size" id="lotsize" aria-required="true">
                                         @foreach(config('constant.plot_size') as $key=>$plotSize)
@@ -225,6 +245,7 @@
                                             ?> value="{{$key}}">{{$plotSize}}</option>
                                         @endforeach
                                     </select>
+                                    <div class="select__arrow"></div>
 
                                 </div>
                             </div>
@@ -382,18 +403,19 @@
                                             ?>  value="{{$key}}">{{$district->district}}</option>
                                         @endforeach
                                     </select>
-                                <div class="select__arrow"></div>
+                                <div class="select__arrow" style="margin-top: 15px;"></div>
                                 </div>
                                 
                             </div>
                             <div class="col-lg-12">
-                                <div class="formField form-group">
+                                <div class="select formField form-group">
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
                                             <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option>Select School</option>
                                             </select>
+                                            <div class="select__arrow" style="margin-top: 15px;"></div>
                                             <div class="overSelect"></div>
                                         </div>
                                         <div id="checkboxes" style="padding: 8px; display: block;">
