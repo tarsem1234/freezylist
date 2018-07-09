@@ -11,7 +11,7 @@
 <div class="row img-slider-row bg-white-border">
    <?php $notAvailable = "NA" ?>
    <!--<div class="row">-->
-   <div class="col-sm-4 left-div-img">
+   <div class="col-sm-4 col-xs-12 left-div-img">
       <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
          <?php if ($property->images) { ?>
             @foreach($property->images as $image)
@@ -23,12 +23,12 @@
       </div>
    </div>
 
-   <div class="col-sm-8 right-div-data">
+   <div class="col-sm-8 col-xs-12 right-div-data">
       <div class="col-sm-12 additional-features-row">
          <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
          <h3>Days on Market :<span>29 days</span> </h3>
       </div>
-      <div class="col-sm-6 left-div">
+      <div class="col-md-6 col-sm-12 left-div">
          <table class="table">
             <tbody>
                <tr class="bg-grey">
@@ -54,7 +54,7 @@
             </tbody>
          </table>
       </div>
-      <div class="col-sm-6 right-div">
+      <div class="col-md-6 col-sm-12 right-div">
          <table class="table">
             <tbody>
                <tr>
@@ -73,36 +73,27 @@
                   <th class="table-heading">Townhouse/APT#</th>
                   <td>@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
                </tr>
-               <tr>
-                  <th class="table-heading"></th>
-                  <td></td>
-               </tr>
             </tbody>
          </table>
       </div>
    </div>
-   <!--<div class="row">-->
-   <div class="col-sm-12 all-buttons">
-      <div class="col-sm-2 first-div make-an-offer"> 
+   <div class="col-sm-12 col-xs-12 all-buttons">
+      <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
          <a href="#" class="btn">Make an Offer</a>
       </div>
-      <div class="col-sm-2 back-to-listings">
+      <div class="col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn">
          <a href="#" class="btn">Back to Listings</a>
       </div>
-      <div class="col-sm-2 last-div get-directions">
+      <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
          <a href="#" class="btn">Get Directions</a>
       </div>
+      <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
+         <a href="#" class="btn">Schedule a Viewing</a>
+      </div>
+      <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
+         <a href="#" class="btn">Phone:(784)512-9630</a>
+      </div>
    </div>
-   <!--<div class="col-sm-12 all-buttons">-->
-   <div class="col-sm-2 first-div schedule-a-viewing">
-      <a href="#" class="btn">Schedule a Viewing</a>
-   </div>
-   <div class="col-sm-2 last-div phone">
-      <a href="#" class="btn">Phone:(784)512-9630</a>
-   </div>
-   <!--</div>-->
-   <!--</div>-->
-</div>
 </div>
 <div class="row all-details-div bg-white-border">
    <div class="price-property-info-tabs">
@@ -111,7 +102,7 @@
          <a href="#" class="btn btn-contact-seller">Contact Seller</a>
       </div>
       <div class="col-sm-12 property-info-tabs">
-         <ul id="ere-features-tabs" class="nav nav-tabs hidden-xs">
+         <ul id="ere-features-tabs" class="nav nav-tabs ">
             <li><a href="" class="overview btn" data-show="overview-details" data-toggle="tab" aria-expanded="true">Overview</a>
             </li>
             <li><a href="" class="schools btn" data-show="schools-details" data-toggle="tab" aria-expanded="false">Schools</a>
@@ -121,6 +112,7 @@
          </ul>
       </div>
    </div>
+   
    <div class="overview-schools-photos">
       <div class="col-sm-12" id="overview-details">
          <div class="all-headings-values">
@@ -134,7 +126,7 @@
          </div>
          <div class="row general-information-li">
             <div class="col-sm-12">
-               <div class="col-sm-6 left-div">
+               <div class="col-lg-6 col-md-12 left-div">
                   <div id="ere-overview" class="tab-pane fade in active">                           
                      <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                         <tbody>
@@ -237,7 +229,7 @@
                      </table>
                   </div>
                </div>
-               <div class="col-sm-6 right-div">
+               <div class="col-lg-6 col-md-12 right-div">
                   <div id="ere-overview" class="tab-pane fade in active">                           
                      <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                         <tbody>
@@ -248,7 +240,7 @@
                               @else
                               <td>{{ $notAvailable }}</td>
                               @endif
-                           </tr>
+                           </tr> 
                            <tr class="bg-grey">
                               <th class="table-heading">Home Type</th>
                               <td>@if($property->architechture->home_type){{ config('constant.home_type.' . $property->architechture->home_type) }} @endif</td>

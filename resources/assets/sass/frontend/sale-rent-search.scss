@@ -793,11 +793,12 @@ body {
       }
    }
    .right-div-data { 
-      padding: 22px 30px;
+      padding: 22px 15px;
+      padding-bottom:0;
       .additional-features-row {
          background-color: #000;
          color: #fff;
-         padding: 20px 15px;
+         padding: 15px 15px;
          p {
             font-size: 18px;
             font-weight: 400;
@@ -820,6 +821,7 @@ body {
       .left-div,.right-div{
          padding: 0;
          table {
+            border: 1px solid #f8f7f7;
             margin-bottom:0;
             tr {
                th {
@@ -833,51 +835,47 @@ body {
             }
          }
       }
+      .left-div {
+         padding-right: 6px;
+      }
+      .right-div {
+         padding-left: 6px;
+      }
    }
    .all-buttons {
       text-align:center;
-      padding-top:22px;
+      padding-bottom:22px;
+      .particular-btn {
+         width:20%;
+         padding-top:22px;
+         a {
+            border-radius: 22px;
+            padding: 11px 0px;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.42857143; 
+            width: 100%;
+         }
+      }
       .first-div{
          padding-left: 0;
       }
       .last-div {
          padding-right: 0;
       }
-      a {
-
-         border-radius: 22px;
-         padding: 10.5px 0px;
-         font-size: 13px;
-         font-weight: 500;
-         line-height: 1.42857143; 
-         width: 100%;
-      }
-      .make-an-offer,.get-directions {
+      .get-directions {
          a {
-            background-color: #f8f7f7;
-            color:#000;
-            border: 1px solid  #f8f7f7;
+            background-color: #014050;
+            border-color: #014050;
+            color: #ffffff;
          }
          a:hover {
             background-color: #fff;
-            border: 1px solid  #000;
+            border: 1px solid #014050;
+            color: #014050;
          }
       }
-      .back-to-listings {
-         a {
-            background-color: #fff;
-            color:  #000;
-            border: 1px solid #000;
-         }
-         a:hover {
-            background-color: #f8f7f7;
-            border: 1px solid  #f8f7f7;
-         }
-      }
-      /*         .get-directions {
-                  
-               }*/
-      .schedule-a-viewing {
+      .make-an-offer,.schedule-a-viewing {
          a {
             background-color: #92c800;
             color: #fff;
@@ -889,7 +887,7 @@ body {
             border: solid 1px #92c800;
          }
       }
-      .phone {
+      .back-to-listings ,.phone {
          a {
             background-color:#25bbe2;
             color: #fff;
@@ -902,12 +900,138 @@ body {
          }
       }
    }  
-
 }
+@media screen and (max-width: 991px) {
+   .img-slider-row {
+      .left-div-img {
+         #owl-carousel {
+            img {
+               height: auto;
+               width: auto;
+            }
+         }
+      }
+      .right-div-data { 
+         .left-div {
+            padding-right: 0px;
+         }
+         .right-div {
+            padding-left: 0px;
+         }
+      }
+      .all-buttons {
+         .particular-btn {
+            width:33.33%;
+         }
+         .get-directions {
+            padding-right: 0;
+         }
+         .schedule-a-viewing {
+            padding-left: 0;
+            /*padding-top: 22px;*/
+         }
+         .phone {
+            padding-right: 15px;
+            /*padding-top: 22px;*/
+         }
+      }  
+   }
+} 
+@media screen and (max-width: 767px) {
+   .img-slider-row {
+      .left-div-img {
+         padding-right:15px;
+         #owl-carousel {
+            img {
+               margin: 0 auto;
+               width: 100%;
+            }
+         }
+      }
+      .right-div-data { 
+         padding-top:0;
+         .additional-features-row {
+            padding-bottom: 35px;
+         }
+
+      }
+      .all-buttons {
+         .particular-btn {
+            width:50%;
+         }
+         .get-directions {
+            padding-right: 15px;
+         }
+         .make-an-offer {
+
+         }
+         .schedule-a-viewing {
+            padding-left: 15px;
+         }
+         .back-to-listings,.schedule-a-viewing {
+            padding-right: 0;
+
+         }
+         .phone,.get-directions {
+            padding-left: 0;
+         }
+      }  
+   }
+}
+@media screen and (max-width: 479px) {
+   .img-slider-row {
+      .right-div-data { 
+         .additional-features-row {
+            p {
+               font-size: 3.8vw;
+            }
+            h3 {
+               font-size: 4vw;
+            }
+         }
+      }
+      .all-buttons {
+         .particular-btn {
+            width:100%;
+         }
+         .make-an-offer,.get-directions,.phone {
+            padding-right: 0
+         }
+         .back-to-listings,.schedule-a-viewing {
+            padding-left: 0
+         }
+      }  
+   }
+} 
+@media screen and (max-width: 359px) {
+   .img-slider-row {
+      .right-div-data { 
+         .additional-features-row {
+            padding-bottom:62px;
+
+            h3 {
+               float: left;
+            }
+         }
+      }
+      .all-buttons {
+         .particular-btn {
+            width:100%;
+         }
+         .make-an-offer,.get-directions,.phone {
+            padding-right: 0
+         }
+         .back-to-listings,.schedule-a-viewing {
+            padding-left: 0
+         }
+      }  
+   }
+}
+
 .all-details-div {
    .price-property-info-tabs {
       .price-heading {
-         border-bottom: 1px solid #dddddd;
+         /*border-bottom: 1px solid #dddddd;*/
          padding: 15px 15px;
          h4 {
             color: #000;
@@ -1006,6 +1130,7 @@ body {
             .left-div,.right-div {
                padding:0 0;
                table{
+                  border: 1px solid #f8f7f7;
                   tr {
                      th {
                         width: 50%;
@@ -1016,6 +1141,12 @@ body {
                      } 
                   }
                }
+            }
+            .left-div {
+               padding-right: 6px;
+            }
+            .right-div {
+               padding-left: 6px;
             }
          }
          .btn-favorite {
@@ -1064,6 +1195,121 @@ body {
       }
    }
 }
+@media screen and (max-width: 767px) { 
+   .all-details-div {
+      .price-property-info-tabs {
+         .property-info-tabs {
+            margin-top:40px;
+            ul {
+               li {
+                  a {
+                     padding: 10.5px 20px;
+                  }
+               }
+            }
+         }
+      }
+
+   }
+}
+@media screen and (max-width: 439px) { 
+   .all-details-div {
+      .price-property-info-tabs {
+         .price-heading {
+            a {
+               padding: 14px 13px;
+               font-size: 12px;
+            }
+         }  
+         .property-info-tabs {
+            ul {
+               li {
+                  a {
+                     padding: 8.5px 12px;
+                     font-size: 3.1vw;
+                  }
+               }
+            }
+         }
+      }
+
+   }
+}
+@media screen and (max-width: 405px) { 
+   .all-details-div {
+
+      .overview-schools-photos {
+         #overview-details,#schools-details,#photos-details {
+            .all-headings-values {
+               h2 {
+                  font-size: 6vw;
+               }
+
+            }
+            /*         .general-information {
+                        h2 {
+                           margin-bottom: 18px;
+                        }
+                     }*/
+            /*         .general-information-li {  
+                        padding: 30px 0;
+                        .left-div,.right-div {
+                           padding:0 0;
+                           table{
+                              border: 1px solid #f8f7f7;
+                              tr {
+                                 th {
+                                    width: 50%;
+                                    font-size: 16px;
+                                 }
+                                 td {
+                                    font-size: 16px; 
+                                 } 
+                              }
+                           }
+                        }
+                        .left-div {
+                           padding-right: 6px;
+                        }
+                        .right-div {
+                           padding-left: 6px;
+                        }
+                     }*/
+
+         }
+
+
+      }
+
+   }
+}
+@media screen and (max-width: 370px) { 
+   .all-details-div {
+      .price-property-info-tabs {
+         .price-heading {
+            a {
+               padding: 12px 10px;
+               font-size: 11.5px;
+            }
+            h4 {
+               font-size: 6vw;
+            }
+         }  
+         .property-info-tabs {
+            ul {
+               li {
+                  a {
+                     padding: 4.5px 9px;
+                     font-size: 3vw;
+                     margin: 10px 3px; 
+                  }
+               }
+            }
+         }
+      }
+
+   }
+}
 
 .btn-back { 
    padding: 35px 15px;
@@ -1083,6 +1329,11 @@ body {
       color:  #25bbe2;
       border-color:  #25bbe2;
       background-color: transparent;
+   }
+}
+@media screen and (max-width: 767px) { 
+   .btn-back { 
+      margin-bottom:40px;
    }
 }
 /*end*/
