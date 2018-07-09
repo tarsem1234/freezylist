@@ -13,6 +13,7 @@ use App\Models\SubRegion;
 use App\Models\County;
 use App\Models\Country;
 use App\Models\City;
+use App\Models\NonUsCity;
 use App\Models\SchoolDistrict;
 use App\Models\School;
 use App\Models\VacationAvailableCheckin;
@@ -67,24 +68,68 @@ class PropertyController extends Controller
     public function countrySearch(Request $request)
     {
         if ($request->region_id || $request->subregion_id || $request->country_id) {
-            
+
             $countries  = Country::where('subregion_id', $request->subregion_id)->get();
-            $subregions  = SubRegion::where('region_id', $request->region_id)->get();
-            
-            $country_id = $request->country_id;
+            $subregions = SubRegion::where('region_id', $request->region_id)->get();
+
+            $country_id   = $request->country_id;
             $subregion_id = $request->subregion_id;
 
             if ($countries) {
-                $countries = view('properties.append_countries',
+                $countries  = view('properties.append_countries',
                     compact('countries', 'country_id'))->render();
                 $subregions = view('properties.append_subregions',
                     compact('subregions', 'subregion_id'))->render();
-                return response(['countries' => $countries, 'subregions'=>$subregions , 'success' => true],
-                    200);
+                return response(['countries' => $countries, 'subregions' => $subregions,
+                    'success' => true], 200);
             }
         }
 
-        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+        return response(['message' => 'Something went wrong.', 'success' => false],
+            500);
+    }
+
+    public function stateSearch(Request $request)
+    {
+        if ($request->state_id) {
+            $states   = State::get();
+            $state_id = $request->state_id;
+
+            if ($states) {
+                $states = view('properties.append_us_states',
+                    compact('states', 'state_id'))->render();
+                return response(['states' => $states,
+                    'success' => true], 200);
+            }
+        }
+
+        return response(['message' => 'Something went wrong.', 'success' => false],
+            500);
+    }
+
+    public function citySearch(Request $request)
+    {
+        if ($request->country_id) {
+
+            $country = Country::where('id', $request->country_id)->first();
+            if ($request->country == 227) {
+
+                $cities = City::where('state_id', $request->state_id)->get();
+            } else {
+                $cities = NonUsCity::where('city_code', $country->city_code)->limit(10)->get();
+            }
+//            dump($cities->toArray());
+            $cityName = $request->city_name;
+            if ($cities) {
+                $cities = view('properties.append_cities',
+                    compact('cities', 'cityName'))->render();
+                return response(['cities' => $cities, 'success' => true], 200);
+            }
+        } else {
+
+            return response(['message' => 'Something went wrong.', 'success' => false],
+                500);
+        }
     }
 
     public function salesList()
@@ -191,37 +236,34 @@ class PropertyController extends Controller
 
     public function vacationCreate(Request $request)
     {
-        if (!$request->id) {
-
-            $states     = State::get();
-            $regions    = Region::get();
-            $subRegions = SubRegion::get();
-            $countries  = Country::get();
-
-
-            return view('properties.vacation',
-                compact('regions', 'subRegions', 'countries', 'states'));
-        }
-
-        $property   = VacationProperty::where('id', $request->id)->with('images',
-                'availableWeeks')->first();
         $states     = State::get();
+//        $cities     = City::get();
+        $cities     = [];
         $regions    = Region::get();
         $subRegions = SubRegion::get();
         $countries  = Country::get();
+        if (!$request->id) {
+
+            return view('properties.vacation',
+                compact('regions', 'subRegions', 'countries', 'states', 'cities'));
+        }
+
+        $property = VacationProperty::where('id', $request->id)->with('images',
+                'availableWeeks')->first();
+        if ($property) {
 //        dump($property->toArray());
-        $state      = State::where('id', $property->state_id)->first();
-        $region     = Region::where('id', $property->region_id)->first();
-        $subRegion  = SubRegion::where('id', $property->subregion_id)->first();
-        $country    = Country::where('id', $property->country_id)->first();
+            $state     = State::where('id', $property->state_id)->first();
+            $region    = Region::where('id', $property->region_id)->first();
+            $subRegion = SubRegion::where('id', $property->subregion_id)->first();
+            $country   = Country::where('id', $property->country_id)->first();
 
-        return view("properties.vacation",
-            compact('regions', 'subRegions', 'countries', 'states'),
-            ['property' => $property, 'region' => $region, 'state' => $state,
-            'subRegion' => $subRegion, 'country' => $country]);
-
-
-//        return view('properties.vacation', compact('property'));
+            return view("properties.vacation",
+                compact('regions', 'subRegions', 'countries', 'states', 'cities'),
+                ['property' => $property, 'region' => $region, 'state' => $state,
+                'subRegion' => $subRegion, 'country' => $country]);
+        }
+        return view('properties.vacation',
+            compact('regions', 'subRegions', 'countries', 'states', 'cities'));
     }
 
     public function propertyStore(PropertyRequest $request)
@@ -344,37 +386,47 @@ class PropertyController extends Controller
                         'property not saved.');
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
-//            $isState  = State::where('state', $data['state'])->first();
-//            $isCity   = City::where('city', $data['city'])->first();
-//            $isCountry = Country::where('country', $data['country'])->first();
-////
-//            if (!$isState) {
-//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
-//                        'State not found.');
-//            }
-//            if (!$isCity) {
-//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
-//                        'City not found.');
-//            }
-//            if (!$isCountry) {
-//                return redirect()->route('frontend.rentCreate')->with('flash_danger',
-//                        'County not found.');
-//            }
+            dd($data->toArray());
+            $isState     = State::where('state', $data['state'])->first();
+            $isCity      = City::where('city', $data['city'])->first();
+            $isCountry   = Country::where('country', $data['country'])->first();
+            $isRegion    = Region::where('region', $data['region'])->first();
+            $isSubRegion = SubRegion::where('subregion', $data['subregion'])->first();
+            if (!$isState) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'State not found.');
+            }
+            if (!$isCity) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'City not found.');
+            }
+            if (!$isCountry) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'County not found.');
+            }
+            if (!$isRegion) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'Region not found.');
+            }
+            if (!$isSubRegion) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'Subregion not found.');
+            }
 //            dd($request->all());
 //            dd('else');
 //            dd(explode(',', $available_weeks));
             $vacationProperty = new VacationProperty();
 
-            $vacationProperty->country                 = $data['country'];
-            $vacationProperty->state                   = $data['state'];
+            $vacationProperty->country_id              = $isCountry->id;
+            $vacationProperty->state_id                = $isState->id;
             $vacationProperty->city                    = $data['city'];
             $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
             $vacationProperty->property_name           = $data['resort_name'];
-            $vacationProperty->region                  = $data['region'];
-            $vacationProperty->subregion               = $data['subregion'];
+            $vacationProperty->region_id               = $isRegion->id;
+            $vacationProperty->subregion_id            = $isSubRegion->id;
             $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
-            $vacationProperty->lock_out_unit           = config('constant.inverse_variable.'.$data['variable']);
-            $vacationProperty->variable                = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
+            $vacationProperty->lock_out_unit           = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
+            $vacationProperty->variable                = config('constant.inverse_variable.'.$data['variable']);
             $vacationProperty->exchange_timeshare      = config('constant.inverse_exchange_timeshare.'.$data['exchange_timeshare']);
             $vacationProperty->locations               = $data['locations'];
             $vacationProperty->bathrooms               = $data['bathrooms'];
@@ -573,55 +625,85 @@ class PropertyController extends Controller
                         'Images count is greater then 15.');
             }
         }
+
+        $isState     = State::where('state', $data['state'])->first();
+        $isCity      = City::where('city', $data['city'])->first();
+        $isCountry   = Country::where('country', $data['country'])->first();
+        $isRegion    = Region::where('region', $data['region'])->first();
+        $isSubRegion = SubRegion::where('subregion', $data['subregion'])->first();
+        if (!$isState) {
+            return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                    'State not found.');
+        }
+        if (!$isCity) {
+            return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                    'City not found.');
+        }
+        if (!$isCountry) {
+            return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                    'County not found.');
+        }
+        if (!$isRegion) {
+            return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                    'Region not found.');
+        }
+        if (!$isSubRegion) {
+            return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                    'Subregion not found.');
+        }
+
+
         $ifExists = VacationProperty::where('id', $data['property_id'])->where('user_id',
                 Auth::id())->first();
 
         if ($data['property_submit'] && $data['property_id'] && $ifExists) {
 
-            $input['street_address'] = $data['street_address'];
-            $input['price']          = $data['price'];
+            $input['country_id']              = $isCountry->id;
+            $input['state_id']                = $isState->id;
+            $input['city']                    = $data['city'];
+            $input['property_name']           = $data['resort_name'];
+            $input['property_type']           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
+            $input['region_id']               = $isRegion->id;
+            $input['subregion_id']            = $isSubRegion->id;
+            $input['resort_name']             = $data['resort_name'];
+            $input['point_based_timeshare']   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
+            $input['lock_out_unit']           = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
+            $input['variable']                = config('constant.inverse_variable.'.$data['variable']);
+            $input['exchange_timeshare']      = config('constant.inverse_exchange_timeshare.'.$data['exchange_timeshare']);
+            $input['locations']               = $data['locations'];
+            $input['bathrooms']               = $data['bathrooms'];
+            $input['bedrooms']                = $data['bedrooms'];
+            $input['sleeps']                  = $data['sleeps'];
+            $input['price']                   = $data['price'];
+            $input['rental_price_negotiable'] = config('constant.inverse_rental_price_negotiable.'.$data['rental_price_negotiable']);
+            $input['property_description']    = $data['property_description'];
+            $input['is_available_for_sale']   = config('constant.inverse_is_available_for_sale.'.$data['is_available_for_sale']);
+            $input['ownership_type']          = config('constant.inverse_ownership_type.'.$data['ownership_type']);
+            $input['sale_price']              = $data['sale_price'];
+            $input['lease_expire_year']       = $data['lease_expire_year'];
+            $input['how_many_points']         = $data['how_many_points'];
+            $input['annual_maintenance_fees'] = $data['annual_maintenance_fees'];
         }
-        $vacationProperty->country                 = $data['country'];
-        $vacationProperty->state                   = $data['state'];
-        $vacationProperty->city                    = $data['city'];
-        $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
-        $vacationProperty->property_name           = $data['resort_name'];
-        $vacationProperty->region                  = $data['region'];
-        $vacationProperty->subregion               = $data['subregion'];
-        $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
-        $vacationProperty->lock_out_unit           = config('constant.inverse_variable.'.$data['variable']);
-        $vacationProperty->variable                = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
-        $vacationProperty->exchange_timeshare      = config('constant.inverse_exchange_timeshare.'.$data['exchange_timeshare']);
-        $vacationProperty->locations               = $data['locations'];
-        $vacationProperty->bathrooms               = $data['bathrooms'];
-        $vacationProperty->bedrooms                = $data['bedrooms'];
-        $vacationProperty->sleeps                  = $data['sleeps'];
-        $vacationProperty->price                   = $data['price'];
-        $vacationProperty->rental_price_negotiable = config('constant.inverse_rental_price_negotiable.'.$data['rental_price_negotiable']);
-        $vacationProperty->property_description    = $data['property_description'];
-        $vacationProperty->ownership_type          = config('constant.inverse_ownership_type.'.$data['ownership_type']);
-        $vacationProperty->is_available_for_sale   = config('constant.inverse_is_available_for_sale.'.$data['is_available_for_sale']);
-        $vacationProperty->sale_price              = $data['sale_price'];
-        $vacationProperty->lease_expire_year       = $data['lease_expire_year'];
-        $vacationProperty->how_many_points         = $data['how_many_points'];
-        $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
-
-        if ($vacationProperty->save()) {
+//        if (Property::where('id', $data['property_table_id'])->where('user_id',
+//                    Auth::id())->update($input)) {
+        if (VacationProperty::where('id', $data['property_id'])->where('user_id',
+                Auth::id())->update($input)) {
             if ($request->images) {                         //store vacation images
                 foreach ($request->images as $img) {
-                    $imageName = image_store($img);
-
+                    $imageName                           = image_store($img);
                     $vacationImage                       = new VacationImage();
-                    $vacationImage->vacation_property_id = $vacationProperty->id;
+                    $vacationImage->vacation_property_id = $data['property_id'];
                     $vacationImage->image                = $imageName;
                     if ($vacationImage->save()) {
 
+                        VacationAvailableCheckin::where('id',
+                            $data['property_id'])->forcedelete();
                         $available_weeks = $data['available_weeks'];
                         $weeks           = explode(',', $available_weeks);
                         foreach ($weeks as $week) {
                             $vacationCheckin = new VacationAvailableCheckin();
 
-                            $vacationCheckin->vacation_property_id = $vacationProperty->id;
+                            $vacationCheckin->vacation_property_id = $data['property_id'];
                             $vacationCheckin->available_week       = $week;
                             $vacationCheckin->checkin_day          = config('constant.inverse_available_weeks.'.$data['checkin_day']);
                             $vacationCheckin->save();

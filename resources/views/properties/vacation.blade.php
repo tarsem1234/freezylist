@@ -81,12 +81,16 @@
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                         <option value="">Choose an item</option>
                                         <?php foreach ($regions as $key => $region) { ?>
-                                            <option  <?php if(isset($property)) {
-                                            if ($region->id == $property->region_id) {
-                                                ?> selected="selected" <?php
+                                            <option  <?php
+                                            if (isset($property)) {
+                                                if ($region->id == $property->region_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                    ?>  value="{{ $region->id }}">{{ $region->region }}</option>
+                                                    <?php
                                                 }
-                                                ?>  value="{{ $region->id }}">{{ $region->region }}</option>
-                                        <?php } } ?>
+                                            }
+                                            ?>
                                     </select>
                                     <div class="select__arrow"></div>
                                 </div>
@@ -97,12 +101,16 @@
                                     <select class="select form-control" id="subregion" data-msg-required="Please select region" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Choose an item</option>
                                         <?php foreach ($subRegions as $key => $sRegion) { ?>
-                                            <option  <?php if(isset($property)) {
-                                            if ($sRegion->id == $property->subregion_id) {
-                                                ?> selected="selected" <?php
+                                            <option  <?php
+                                            if (isset($property)) {
+                                                if ($sRegion->id == $property->subregion_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                    ?>  value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
+                                                    <?php
                                                 }
-                                                ?>  value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
-                                        <?php } } ?>
+                                            }
+                                            ?>
                                     </select>
                                     <div class="select__arrow"></div>
 
@@ -113,36 +121,74 @@
                                     <label>Country : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select region" data-rule-required="true" name="country" aria-required="true">
                                         <option value="">Choose an item</option>
-                                        <?php if(isset($property)) {
-                                        foreach ($countries as $key => $country) { ?>
-                                            <option  <?php
-                                            if ($country->id == $property->country_id) {
-                                                ?> selected="selected" <?php
+                                        <?php
+                                        if (isset($property)) {
+                                            foreach ($countries as $key => $country) {
+                                                ?>
+                                                <option  <?php
+                                                if ($country->id == $property->country_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                    ?>  value="{{ $country->id }}">{{ $country->country }}</option>
+                                                    <?php
                                                 }
-                                                ?>  value="{{ $country->id }}">{{ $country->country }}</option>
-                                        <?php } } ?>
+                                            }
+                                            ?>
                                     </select>
                                     <div class="select__arrow"></div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-lg-4 col-md-4 col-sm-12col-xs-12">
-                                <div class="formField form-group">
-                                    <label> USA State : </label>
-                                    <input class="form-control" disabled="disabled" value="{{$state->state??''}}" data-rule-required="true" data-msg-required="Please select state" name="state" id="state" aria-required="true">
+                            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="select formField form-group">
+                                    <label>USA State : </label>
+                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-state_id="{{$property->state_id??""}}" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
+                                        <option value="">Choose a state</option>
+                                        <?php
+                                        if (isset($property)) {
+                                            foreach ($states as $key => $state) {
+                                                ?>
+                                                <option  <?php
+                                                if ($state->id == $property->state_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                    ?>  value="{{ $state->id }}">{{ $state->state }}</option>
+                                                    <?php
+                                                }
+                                            }
+                                            ?>
+                                    </select>
+                                    <div class="select__arrow"></div>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                                <div class="form-group" id="ctytxt">
-                                    <label>City :</label>
-                                   <!--<input type="text" class="form-control" id="city" name="city" disabled="disabled">-->
-                                    <input data-rule-required="true" value="{{$property->city??''}}" class="form-control" name="city" id="city" aria-required="true">
+                                <div class="select formField form-group">
+                                    <label>City </label>
+                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
+                                        <option value="">Choose a city</option>
+                                        <?php
+//                                        if (isset($property)) {
+//                                            foreach ($cities as $key => $city) {
+//
+                                        ?>
+                                        <!--<option-->
+                                        <?php
+//                                                if ($city->id == $property->city_id) {
+                                        ?>
+                                        <!--selected="selected"-->
+                                        <?php
+//                                                    }
+//
+                                        ?>
+                                        <!--value="{{-- $city->id --}}">{{-- $city->city --}}</option>-->
+                                        //<?php
+//                                                }
+//                                            }
+                                        ?>
+                                    </select>
+                                    <div class="select__arrow"></div>
                                 </div>
-                                <!--                                    <div class="form-group" id="ctydrop" style="display: none">
-                                                                                                                                                                          <label>City :</label>
-                                             <input data-rule-required="true" class="form-control" name="city1" id="city1" aria-required="true">
-                                                                                                                                                                      </div>-->
                             </div>
                             <!--                                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                                             <div class="form-group sksk akak" style="display:                                                    none;">
@@ -270,7 +316,13 @@
                                     <label>Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
                                     <textarea rows="1" input="" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12}     [Enter Week Number(s) Only - See Calendar Above]" aria-required="true">
-                                        <?php if(isset($weeks)){ echo $weeks; } else { echo ""; } ?>
+                                        <?php
+                                        if (isset($weeks)) {
+                                            echo $weeks;
+                                        } else {
+                                            echo "";
+                                        }
+                                        ?>
                                     </textarea>
                                     <div class="col-sm-12">
                                     </div>
@@ -357,22 +409,22 @@
                                         @endforeach
                                     <?php } ?>
 
-<!--                                    <h6>Upload photos (You can add not more than 15 files)</h6>
+                                    <!--                                    <h6>Upload photos (You can add not more than 15 files)</h6>
 
-                                    <div class="choose-button">
-                                        <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                                        <div class="choose-button">
+                                                                            <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
 
-                                    </div>
-                                    <span style="color: Red;">No files upload</span>-->
-                                    
+                                                                        </div>
+                                                                        <span style="color: Red;">No files upload</span>-->
+
                                     <div class="row">
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
-                                    <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                </div>
-                            </div>
-                        </div>
+                                        <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                            <div class="formField form-group">
+                                                <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                                <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                            </div>
+                                        </div>
+                                    </div>
 
                                     <!--<div class="choose-button">
                                     <label><span style="color: Red;"></span></label>
@@ -593,10 +645,11 @@
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
 
-    var subregionId = $('#subregion option').filter(':selected').val();
     var regionId = $('#region option').filter(':selected').val();
-    if(subregionId){
-         var country_id = $("#country").attr('data-country_id');
+    var subregionId = $('#subregion option').filter(':selected').val();
+    var city_name = $('#city').attr('data-city_name');
+    if (subregionId) {
+        var country_id = $('#country option').filter(':selected').val();
         $.ajax({
             type: "get",
             url: "{{ route('frontend.countrySearch') }}",
@@ -606,18 +659,54 @@ $(document).ready(function () {
                 country_id: parseInt(country_id),
             },
             success: function (response) {
-                $('#country').children('option').remove();
                 $('#subregion').children('option').remove();
-                $('#country').append(response.countries);
+                $('#country').children('option').remove();
                 $('#subregion').append(response.subregions);
+                $('#country').append(response.countries);
             },
             error: function (error) {
             }
         });
+        // US staes AJAX
+        if (country_id != "" && country_id == 227) {
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.stateSearch') }}",
+                data: {
+                    country_id: parseInt(country_id),
+                },
+                success: function (response) {
+                    $('#state').children('option').remove();
+                    $('#state').append(response.states);
+                },
+                error: function (error) {
+                }
+            });
+        }
+        if (country_id != "") {
+            $('#state').prop('disabled', true);
+
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.citySearch') }}",
+                data: {
+                    country_id: parseInt(country_id),
+                    city_name: city_name,
+                },
+                success: function (response) {
+                    $('#city').children('option').remove();
+                    $('#city').append(response.cities);
+                },
+                error: function (error) {
+                }
+            });
+        }
     }
 
     $("#subregion").change(function (e) {
         e.preventDefault();
+        $('#city').prop('disabled', true);
+        $('#country').prop('disabled', false);
         var $this = $(this);
         $.ajax({
             type: "get",
@@ -627,14 +716,77 @@ $(document).ready(function () {
             },
             success: function (response) {
                 $('#country').children('option').remove();
-                $('#region').prop('selectedIndex',0);
+//                $('#region').prop('selectedIndex',0);
                 $('#country').append(response.countries);
             },
             error: function (error) {
             }
         });
     });
+    $("#state").change(function (e) {
+        e.preventDefault();
+        var stored_state_id = $('#state').attr('data-state_id');
+        $('#city').prop('disabled', true);
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.citySearch') }}",
+            data: {
+                existing_state_id: stored_state_id,
+                state_id: parseInt($('#state option').filter(':selected').val()),
+                country_id: parseInt($('#country option').filter(':selected').val()),
+                city_name: city_name,
+            },
+            success: function (response) {
+                $('#city').prop('disabled', false);
+                $('#city').children('option').remove();
+                $('#city').append(response.cities);
+            },
+            error: function (error) {
+            }
+        });
+    });
+    $("#country").change(function (e) {
+        e.preventDefault();
+
+        var usCountryExists = $('#country option').filter(':selected').val();
+        if (usCountryExists == 227) {
+
+            $('#city').prop('disabled', false);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.stateSearch') }}",
+                data: {
+                    state_id: parseInt(usCountryExists),
+                },
+                success: function (response) {
+                    $('#state').prop('disabled', false);
+                    $('#state').children('option').remove();
+                    $('#state').append(response.states);
+                },
+                error: function (error) {
+                }
+            });
+        } else {
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.citySearch') }}",
+                data: {
+                    country_id: parseInt($('#country option').filter(':selected').val()),
+                },
+                success: function (response) {
+                    $('#city').prop('disabled', false);
+                    $('#city').children('option').remove();
+                    $('#city').append(response.cities);
+                },
+                error: function (error) {
+                }
+            });
+        }
+    });
     $("#region").change(function (e) {
+        $('#country').prop('disabled', true);
+        $('#state').prop('disabled', true);
+        $('#city').prop('disabled', true);
         e.preventDefault();
         var $this = $(this);
         $.ajax({

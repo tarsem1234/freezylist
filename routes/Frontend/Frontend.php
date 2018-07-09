@@ -86,12 +86,16 @@ Route::group(['middleware' => 'auth'],
     Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
     Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
     //property
-    Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
     Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
     Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
 
+    //property ajax
+    Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
     Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
+    Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
+    Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
+
     Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
     //property listing
