@@ -97,10 +97,12 @@
                   potential prospects..it’s a win-win!
                </p>
             </div>
+            <?php if(!Auth::check()) { ?>
             <div class="col-sm-12 col-xs-12 btn-sign-up">
                <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Signup For User </a>
                <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Signup For Business</a>
-            </div>   
+            </div>
+            <?php } ?>
          </div>
       </div>  
    </div>

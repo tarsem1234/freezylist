@@ -1,4 +1,4 @@
-<option>Select Country</option>
+<option>Select Subregion</option>
 @foreach($subregions as $subregion)
 <option <?php
 if (!empty($subregion_id)) {

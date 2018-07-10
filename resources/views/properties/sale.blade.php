@@ -43,34 +43,58 @@
 
                                 </div>
                             </div>
-
-                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <label>Zip Code <span style="color: Red;"> * </span></label>
-                                    <input type="text" value="{{$zipCode->zipcode??''}}" class="form-control" title="country code" name="zip" id="postal_code" aria-required="true">
-                                </div>                  
-                            </div>
-
-                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <label>City <span style="color: Red;"> * </span></label>
-                                    <input type="text" value="{{$city->city??''}}"  class="form-control" name="city" id="city" aria-required="true">
-                                </div>
-                            </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State <span style="color: Red;"> * </span> </label>
-                                    <input type="text" class="form-control" value="{{$state->state??''}}" name="state" id="state" aria-required="true">
+                                    <select class="form-control" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
+                                        <option value="">Choose a state</option>
+                                        <?php foreach ($states as $key => $state) { ?>
+                                            <option  <?php
+                                            if (isset($property)) {
+                                                if ($state->id == $property->state_id) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                }
+                                                ?>value="{{ $state->id }}">{{ $state->state }}</option>
+                                            <?php }
+                                            ?>
+                                    </select>
                                 </div>
                             </div>
-
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>City <span style="color: Red;"> * </span></label>
+                                    <select class="form-control" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
+                                        <option value="">Choose a City</option>
+                                        <?php foreach ($cities as $city) { ?>
+                                            <option  <?php
+                                            if (isset($property)) {
+                                                if ($city->city == $property->city) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                }
+                                                ?>value="{{ $city->id }}">{{ $city->city }}</option>
+                                            <?php }
+                                            ?>
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>County </label>
-                                    <input type="text" class="form-control" value="{{$county->county??''}}" name="county" id="county">
+                                    <select class="form-control" id="county" data-msg-required="Please select county" data-rule-required="true" name="county" aria-required="true">
+                                        <option value="">Choose a County</option>
+                                    </select>
                                 </div>
                             </div>
-
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                                <div class="formField form-group">
+                                    <label>Zip Code <span style="color: Red;"> * </span></label>
+                                    <select class="form-control" id="postal_code" data-msg-required="Please select Zip Code" data-rule-required="true" name="zip" aria-required="true">
+                                        <option value="">Choose a County</option>
+                                    </select>
+                                </div>                  
+                            </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Townhouse/Apt #  </label>
@@ -470,11 +494,18 @@
     </div><!-- container-->
 </div><!-- register-page-->
 @endsection
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/css/select2.min.css" rel="stylesheet" />
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+
 <script>
 $(document).ready(function () {
+
+     $('#state').select2();
+     $('#city').select2();
+     $('#county').select2();
+     $('#postal_code').select2();
+
 
     var isSelected = $('#school_district option').filter(':selected').val();
     if (isSelected) {
@@ -514,46 +545,51 @@ $(document).ready(function () {
                 }
             });
         });
-    }
-});
 
 
-google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-    google.maps.event.addListener(places, 'place_changed', function () {
-        $('#county').val('');
-        $('#postal_code').val('');
-        $('#state').val('');
-        $('#city').val('');
-        var place = places.getPlace();
-        var address = place.formatted_address;
-        var mesg = "Address: " + address;
-        $('#formatted_address').val(address);
-        var address_components = place.address_components;
-//        console.log(address_components);
-        console.log(place);
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
+        $("#state").change(function (e) {
+            e.preventDefault();
 
-                if (type == 'locality' || type == 'sublocality_level_1') {
-                    $('#city').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_1') {
-                    $('#state').val(component.long_name);
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
-                }
-                if (type == "street_number") {
-                    $('#street_address').val(component.long_name);
+            var $this = $(this);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.citySearch') }}",
+                data: {
+                    state_id: parseInt($this.val()),
+                },
+                success: function (response) {
+                    console.log(response);
+                    $('#city').children('option').remove();
+                    $('#city').append(response.cities);
+                },
+                error: function (error) {
                 }
             });
         });
-    });
+        $("#city").change(function (e) {
+            e.preventDefault();
+            var $this = $('#city option').filter(':selected').val();
+            var usStateExists = $('#state option').filter(':selected').val();
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.countySearch') }}",
+                data: {
+                    city_id: parseInt($this),
+                    state_id: parseInt(usStateExists),
+                },
+                success: function (response) {
+                    console.log(response);
+                    $('#county').children('option').remove();
+                    $('#county').append(response.counties);
+                    $('#postal_code').children('option').remove();
+                    $('#postal_code').append(response.zipCodes);
+                },
+                error: function (error) {
+                }
+            });
+        });
+
+    }
 });
 </script>
 @endsection

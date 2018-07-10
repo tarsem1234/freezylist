@@ -79,17 +79,16 @@
                                 <div class="select formField form-group">
                                     <label>Region</label>
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
-                                        <option value="">Choose an item</option>
+                                        <option value="">Choose a Region</option>
                                         <?php foreach ($regions as $key => $region) { ?>
                                             <option  <?php
                                             if (isset($property)) {
                                                 if ($region->id == $property->region_id) {
                                                     ?> selected="selected" <?php
                                                     }
-                                                    ?>  value="{{ $region->id }}">{{ $region->region }}</option>
-                                                    <?php
                                                 }
-                                            }
+                                                ?>value="{{ $region->id }}">{{ $region->region }}</option>
+                                            <?php }
                                             ?>
                                     </select>
                                     <div class="select__arrow"></div>
@@ -106,10 +105,8 @@
                                                 if ($sRegion->id == $property->subregion_id) {
                                                     ?> selected="selected" <?php
                                                     }
-                                                    ?>  value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
-                                                    <?php
-                                                }
-                                            }
+                                                }?> value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
+                                            <?php }
                                             ?>
                                     </select>
                                     <div class="select__arrow"></div>
@@ -120,20 +117,7 @@
                                 <div class="select formField form-group">
                                     <label>Country : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select region" data-rule-required="true" name="country" aria-required="true">
-                                        <option value="">Choose an item</option>
-                                        <?php
-                                        if (isset($property)) {
-                                            foreach ($countries as $key => $country) {
-                                                ?>
-                                                <option  <?php
-                                                if ($country->id == $property->country_id) {
-                                                    ?> selected="selected" <?php
-                                                    }
-                                                    ?>  value="{{ $country->id }}">{{ $country->country }}</option>
-                                                    <?php
-                                                }
-                                            }
-                                            ?>
+                                        <option value="">Choose a country</option>
                                     </select>
                                     <div class="select__arrow"></div>
                                 </div>
@@ -153,10 +137,8 @@
                                                 if ($state->id == $property->state_id) {
                                                     ?> selected="selected" <?php
                                                     }
-                                                    ?>  value="{{ $state->id }}">{{ $state->state }}</option>
-                                                    <?php
-                                                }
-                                            }
+                                                }?>value="{{ $state->id }}">{{ $state->state }}</option>
+                                            <?php }
                                             ?>
                                     </select>
                                     <div class="select__arrow"></div>
@@ -167,44 +149,11 @@
                                     <label>City </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
                                         <option value="">Choose a city</option>
-                                        <?php
-//                                        if (isset($property)) {
-//                                            foreach ($cities as $key => $city) {
-//
-                                        ?>
-                                        <!--<option-->
-                                        <?php
-//                                                if ($city->id == $property->city_id) {
-                                        ?>
-                                        <!--selected="selected"-->
-                                        <?php
-//                                                    }
-//
-                                        ?>
-                                        <!--value="{{-- $city->id --}}">{{-- $city->city --}}</option>-->
-                                        //<?php
-//                                                }
-//                                            }
-                                        ?>
                                     </select>
                                     <div class="select__arrow"></div>
                                 </div>
                             </div>
-                            <!--                                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                                                            <div class="form-group sksk akak" style="display:                                                    none;">
-                                                    <label>Zip :</label>
-                                            <input type="text" data-rule-required="true" data-msg-required="Please enter zipcode" class="form-control" id="zip" name="zip" disabled="disabled" aria-required="true">
-                                        </div>
-                                    </div>-->
                         </div>
-                        <!--                                <div class="row">
-                                                    <div class="col-lg-12col-md-12">
-                                                        <div class="form-group skskakak" style="display:none;">
-                                                                                                    <label>Address :</label>
-                                                            <textarea type="text" rows="4" class="form-control" id="address" data-msg-required="Please enter address" data-rule-required="true" name="address" disabled="disabled" aria-required="true"></textarea>
-                                                        </div>
-                                                    </div>
-                                                </div>-->
                         <div class="row">
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <h4>For Timeshare Information</h4>
@@ -644,6 +593,10 @@
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
+    $('#subregion').prop('disabled', true);
+    $('#country').prop('disabled', true);
+    $('#state').prop('disabled', true);
+    $('#city').prop('disabled', true);
 
     var regionId = $('#region option').filter(':selected').val();
     var subregionId = $('#subregion option').filter(':selected').val();
@@ -796,6 +749,7 @@ $(document).ready(function () {
                 region_id: parseInt($this.val()),
             },
             success: function (response) {
+                $('#subregion').prop('disabled', false);
                 $('#subregion').children('option').remove();
                 $('#subregion').append(response.subregions);
             },

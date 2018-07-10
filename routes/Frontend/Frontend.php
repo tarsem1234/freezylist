@@ -48,6 +48,7 @@ Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name(
 
 // Vacation search
 Route::get('property/vacation/search', 'PropertyController@vacationSearching')->name('vacationSearch');
+Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
 Route::post('property/vacaion/search/view',
     'PropertyController@vacationSearching')->name('vacationSearching');
 /*
@@ -95,6 +96,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
     Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
     Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
+    Route::get('property/county/search', 'PropertyController@countySearch')->name('countySearch');
 
     Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
