@@ -22,13 +22,12 @@
          <?php } ?>    
       </div>
    </div>
-
-   <div class="col-sm-8 col-xs-12 right-div-data">
+   <div class="col-sm-8 col-xs-12 right-div-data"> 
       <div class="col-sm-12 additional-features-row">
          <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
          <h3>Days on Market :<span>29 days</span> </h3>
       </div>
-      <div class="col-md-6 col-sm-12 left-div">
+      <div class="col-md-6 col-sm-12 left-div table-responsive">
          <table class="table">
             <tbody>
                <tr class="bg-grey">
@@ -54,7 +53,7 @@
             </tbody>
          </table>
       </div>
-      <div class="col-md-6 col-sm-12 right-div">
+      <div class="col-md-6 col-sm-12 right-div table-responsive"> 
          <table class="table">
             <tbody>
                <tr>
@@ -112,7 +111,7 @@
          </ul>
       </div>
    </div>
-   
+
    <div class="overview-schools-photos">
       <div class="col-sm-12" id="overview-details">
          <div class="all-headings-values">
@@ -126,7 +125,7 @@
          </div>
          <div class="row general-information-li">
             <div class="col-sm-12">
-               <div class="col-lg-6 col-md-12 left-div">
+               <div class="col-lg-6 col-md-12 left-div table-responsive">
                   <div id="ere-overview" class="tab-pane fade in active">                           
                      <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                         <tbody>
@@ -225,15 +224,7 @@
                                  <td>{{ $notAvailable }}</td>
                               <?php } ?>
                            </tr>
-                        </tbody>
-                     </table>
-                  </div>
-               </div>
-               <div class="col-lg-6 col-md-12 right-div">
-                  <div id="ere-overview" class="tab-pane fade in active">                           
-                     <table class="table" id="detail-inner-table" style="width:100%; float:left;">
-                        <tbody>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Virtual Tour</th>
                               @if($property->virtual_tour_url)
                               <td>{{ $property->virtual_tour_url }}</td>
@@ -241,19 +232,27 @@
                               <td>{{ $notAvailable }}</td>
                               @endif
                            </tr> 
-                           <tr class="bg-grey">
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <div class="col-lg-6 col-md-12 right-div table-responsive">
+                  <div id="ere-overview" class="tab-pane fade in active">                           
+                     <table class="table" id="detail-inner-table" style="width:100%; float:left;">
+                        <tbody>
+                           <tr>
                               <th class="table-heading">Home Type</th>
                               <td>@if($property->architechture->home_type){{ config('constant.home_type.' . $property->architechture->home_type) }} @endif</td>
                            </tr>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Updated Year</th>
                               <td>@if($property->architechture->year_updated){{ $property->architechture->year_updated }} @else {{ $notAvailable }} @endif</td>
                            </tr>
-                           <tr class="bg-grey">
+                           <tr>
                               <th class="table-heading">HOA dues/mo ($)</th>
                               <td>@if($property->architechture->HOA_dues){{ $property->architechture->HOA_dues }} @else {{ $notAvailable }} @endif</td>
                            </tr>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Floor Covering</th>
                               <?php
                               if (isset($additional_information['Floor Covering'])) {
@@ -268,7 +267,7 @@
                                  <td>{{ $notAvailable }}</td>
                               <?php } ?>
                            </tr>
-                           <tr class="bg-grey">
+                           <tr>
                               <th class="table-heading">Heating Fuel</th>
                               <?php
                               if (isset($additional_information['Heating Fuel'])) {
@@ -283,7 +282,7 @@
                                  <td>{{ $notAvailable }}</td>
                               <?php } ?>
                            </tr>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Building/Development Amenities</th>
                               <?php
                               if (isset($additional_information['Building/Development Amenities'])) {
@@ -298,7 +297,7 @@
                                  <td>{{ $notAvailable }}</td>
                               <?php } ?>
                            </tr>
-                           <tr class="bg-grey">
+                           <tr>
                               <th class="table-heading">Architectural Style</th>
                               <?php
                               if (isset($additional_information['Architectural Style'])) {
@@ -313,15 +312,15 @@
                                  <td>{{ $notAvailable }}</td>
                               <?php } ?>
                            </tr>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Number of Stories</th>
                               <td>@if($property->architechture->stories){{ $property->architechture->stories }} @endif</td>
                            </tr>
-                           <tr class="bg-grey">
+                           <tr>
                               <th class="table-heading">Basement</th>
                               <td>@if($property->architechture->basement){{ config('constant.basement.'.$property->architechture->basement) }} @else {{ $notAvailable }} @endif</td>
                            </tr>
-                           <tr>
+                           <tr class="bg-grey">
                               <th class="table-heading">Roof Type</th>
                               <?php
                               if (isset($additional_information['Roof Type'])) {
