@@ -945,6 +945,15 @@ body {
          #owl-carousel {
             img {
                margin: 0 auto;
+               max-height: inherit;
+               min-height: 298px;
+            }
+            .owl-nav {
+               top:45%;
+               .owl-prev,.owl-next {
+                  font-size: 80px;
+               }
+
             }
          }
       }
