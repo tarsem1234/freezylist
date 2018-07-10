@@ -4,7 +4,7 @@
 @section ('title', ('Signer Create'))
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
-
+@endsection
 @section('content')
 
 <div class="register-page">

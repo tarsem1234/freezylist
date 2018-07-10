@@ -1,8 +1,12 @@
 @extends ('frontend.layouts.app')
 
 @section ('title', ('network-portal'))
+@section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
+@endsection 
+@section('content')
+
 <style>
     body {
         background-color: #fff !important;

@@ -9,6 +9,7 @@
         border:0px ! important;
     }
 </style>
+@endsection 
 @section('content')
 {{-- dd($user->toArray()) --}}
 
@@ -304,8 +305,9 @@
 
 
 
-@endsection
+
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+@endsection
 @section('after-scripts')
 <script>
 

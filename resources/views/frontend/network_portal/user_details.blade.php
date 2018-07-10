@@ -1,7 +1,9 @@
 @extends('frontend.layouts.app')
 
 @section('title', app_name() . ' | User Details')
+@section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+@endsection 
 @section('content')
 <div class="dashboard-page profile-view">
     <div class="container">

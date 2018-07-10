@@ -2,16 +2,64 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color:red; 
 }
-.vacation-rental{
-.select__arrow {
-    position: absolute;
-    top: 21px;
-    right: 15px;
+.list-view-section{
+  p {
+    margin-bottom: 7px;
+}  
 }
-.form-control {
-    padding: 12px 12px !important;
+.images-row{
+    p {
+    margin-bottom: 0px;
+    padding-bottom: 3px;
 }
-.formItem {
-    margin-top: 20px;
 }
+
+
+.list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .address-townhouse .townhouse {
+    margin-bottom: 0 !important;
+}
+.list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .beds-baths-row {
+    padding: 15px 0 !important;
+}
+.images-row .house-images-row .first-img-row {
+    margin-top: 20px  !important;
+}
+.list-view-section .properties-for-rent-row .container .row .left-div .left-div-row {
+    margin-bottom: 20px  !important;
+}
+.images-row .house-images-row .nested-divs .images .img-bottom-div table .nested-all-divs p {
+    line-height: 15px !important;
+}
+
+.vacation-rental{  
+    .right-text {
+        float: right 
+    }
+    .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .list-price p {
+        line-height: 15px !important;
+    }
+    .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .rent p{
+        line-height: 15px !important;
+    }
+
+    .select__arrow {
+        position: absolute;
+        top: 21px;
+        right: 15px;
+    }
+    .form-control {
+        padding: 12px 12px !important;
+    }
+    .formItem {
+        margin-top: 20px;
+    }
+
+}
+.images-row {
+    padding-bottom:65px;
+    display:block  !important;
+}
+
+.list-view-section {
+    display:block  !important;
 }

@@ -1,9 +1,9 @@
 body {
     background-color: #f6f6f6 !important;
 }
-@media screen and (-webkit-min-device-pixel-ratio:0) {
-    .green::before {border-bottom: 33px solid #91c815 !important;color:red;}
-}
+/*@media screen and (-webkit-min-device-pixel-ratio:0) {
+    .green::before {border-bottom: 33px solid #91c815 !important;}
+}*/
 .active{
   color:#000  !important;
   font-weight: bold  !important;

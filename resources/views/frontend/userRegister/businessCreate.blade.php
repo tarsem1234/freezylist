@@ -1,9 +1,11 @@
 @extends('frontend.layouts.app')
 
 @section('title', app_name() . ' | Business User')
+@section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
+@endsection 
 @section('content')
 <div class="register-page contact-page user">   
     <div class="content-wrapper">

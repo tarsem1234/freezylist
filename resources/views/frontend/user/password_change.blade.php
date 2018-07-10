@@ -2,7 +2,9 @@
 @section ('title', ('Change-Password'))
 @section('after-styles')
 {{ Html::style(mix('css/edit.css')) }}
+@endsection 
 @section('content')
+
 <div class="login-page password">
     <div class="container">
         <div class="row">

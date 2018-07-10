@@ -1,8 +1,11 @@
 @extends ('frontend.layouts.app')
 
 @section ('title', ('Recieved Offers'))
+@section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
+
+@endsection 
 
 @section('content')
 

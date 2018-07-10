@@ -1,9 +1,9 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Signer'))
+@section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
-
+@endsection 
 @section('content')
 
 <div class="forum-page signer-page dashboard-page associates profile-view">    

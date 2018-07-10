@@ -8,7 +8,7 @@
                     <span class="icon-bar"></span>                        
                 </button>
             </div>
-            <div class="collapse navbar-collapse" id="myNavbar">
+            <div class="collapse navbar-collapse">
                 <div class="col-md-3 col-sm-4">
                     <div  class="left-dashboard-div">
                         <ul>
@@ -217,11 +217,20 @@
             </div>
         </div>
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.2/jquery.min.js"></script>
-	<script>
+<!--	<script>
             $(document).ready(function(){
-              $('ul li a').click(function(){
-                $('li a').removeClass("active");
-                $(this).addClass("active");
+              $('#myNavbar ul li a').click(function(){
+//             alert('fdf');
+                $('#myNavbar ul li a').toggleClass('active');
             });
             });
-            </script>
+            </script>-->
+        
+       <script> 
+        $(document).ready(function(){
+  $('#myNavbar ul li a').click(function(){
+    $('#myNavbar li a').removeClass("active");
+    $(this).addClass("active");
+});
+});
+</script>
