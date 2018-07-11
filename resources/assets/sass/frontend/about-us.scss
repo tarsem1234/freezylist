@@ -15,75 +15,6 @@ body {
 .signup-join-div{
 
 }
-
-
-.signup-join-banner{
-    background-image: url(/img/frontend/info_banner.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-    margin-bottom: 40px;
-    padding: 4px 0px 60px;
-    background-position: right top;
-    h2 {
-        color:  #ffffff;
-        font-size: 40px; 
-        font-weight: 400;
-        line-height: 60px;
-        margin-top:30px;
-
-        span {
-            color:  #25bbe2;
-        }
-    }
-    a {
-        border-radius: 20px;
-        background-color:  #25bbe2;
-        color:  #ffffff;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 10px;
-        transform: scaleY(1.0001);
-        cursor: pointer;
-        padding: 15px 55.5px;
-        margin-left: 9px;
-    }
-    a:hover {
-        color: #25bbe2;
-        border-color: #25bbe2;
-        background-color: #fff;
-    }
-}
-.about-us-bg-img { 
-    background-image: url("/img/frontend/common_banner.jpg");   
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-    img {
-        visibility: hidden;
-    }
-    .about-us-text {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%,-50%);
-        text-align: center;
-        a {
-            text-decoration: none;
-            cursor: pointer;
-            h1 {
-                color:  #ffffff;
-                font-size: 55px;
-                font-weight: 600;
-                line-height: 59px;
-                margin-top: 11px;
-            }
-        }
-        a:hover {
-            color: #ece7e7 !important  ;
-        }
-    }
-}
-
 .about-freezylist-div {
     .img-home-icon img {
         float: none;
@@ -91,7 +22,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     .container {
-        /*width:100%;*/      
+        width:100%;      
         h2 {
             color:  #222222;
             font-size: 32px;
@@ -250,7 +181,7 @@ body {
                 h2 {
                     font-family: StandingRoomOnlyNF;
                     color:  #222222;
-                    font-size: 22px;
+                    font-size: 30px;
                     font-weight: 800;
                     line-height: 22px;
                     text-transform: uppercase;
@@ -312,7 +243,6 @@ body {
 
     }
 }
-
 .about-freezylist-book-div {
     text-align: center;
     text-transform: uppercase;
@@ -511,124 +441,265 @@ body {
         }   
     }
 
+}
 
-    
-     @media screen and (max-width: 1280px) {
+@media screen and (max-width: 1280px) {
 
-        .join-movement-heading {
-            h2 {
-                font-size: 28px;
-                line-height: 35px;
-                text-align: left;
-                margin-top: 40px;
-            }
+    .join-movement-heading {
+        h2 {
+            font-size: 28px;
+            line-height: 35px;
+            text-align: left;
+            margin-top: 40px;
+        }
 
-            a {
-                margin-left: 0;
-                margin: 0px auto;
-                float: none;
-                max-width: 158px;
-
-            }
+        a {
+            margin-left: 0;
+            margin: 0px auto;
+            float: none;
+            max-width: 158px;
 
         }
 
-    } 
-    @media screen and (max-width: 992px) {
+    }
 
-        .join-movement-heading {
-            h2 {
-                text-align: center;
-            }
+} 
+@media screen and (max-width: 992px) {
 
-            a {
-                display: block;
-                text-align: center;
+    .join-movement-heading {
+        h2 {
+            text-align: center;
+        }
 
-            }
+        a {
+            display: block;
+            text-align: center;
 
         }
 
-    } 
+    }
 
-    @media screen and (max-width: 768px) {
+} 
 
-        .signup-join-banner {
-            background:#000 ! important;
-            padding: 4px 0px 40px;
+@media screen and (max-width: 767px) {
+
+    .signup-join-banner {
+
+        padding: 4px 0px 40px;
+    }
+
+    .about-style{
+
+        .img-home-icon img {
+            float: none;
+            margin: 20px auto;
+        }
+    }
+
+    .join-movement-heading {
+        h2 {
+            font-size: 22px;
+            line-height: 35px;
+            text-align: center;
         }
 
-        .about-style{
-
-            .img-home-icon img {
-                float: none;
-                margin: 20px auto;
-            }
-        }
-
-        .join-movement-heading {
-            h2 {
-                font-size: 22px;
-                line-height: 35px;
-                text-align: center;
-            }
-
-            a {
-                margin-left: 0;
-                margin: 0px auto;
-                float: none;
-                display: block;
-                max-width: 158px;
-                text-align: center;
-
-            }
+        a {
+            margin-left: 0;
+            margin: 0px auto;
+            float: none;
+            display: block;
+            max-width: 158px;
+            text-align: center;
 
         }
 
-        .support-right-img{
+    }
+
+    .support-right-img{
+        img {
+            margin: 0 auto;
+            padding-top: 30px;
+            width: 100%;
+            max-width: 395px;
+        }  
+    }
+    .our-vision-bg-img{
+        position: relative;
+    }
+    .signup-join-movement-bg-img {
+        .container { 
             img {
-                margin: 0 auto;
-                padding-top: 30px;
-                width: 100%;
-                max-width: 395px;
-            }  
-        }
-        .our-vision-bg-img{
-            position: relative;
-        }
+                min-height: 300px;
+            }
+            .join-movement-heading {
+                padding-left:0;
 
-
-
-
-
-
-        .signup-join-movement-bg-img {
-            .container { 
-                img {
-                    min-height: 300px;
+                h2 {
+                    font-size: 22px;
+                    line-height: 35px;
+                    text-align: center;
                 }
-                .join-movement-heading {
-                    padding-left:0;
 
-                    h2 {
-                        font-size: 22px;
-                        line-height: 35px;
-                        text-align: center;
-                    }
-
-                    a {
-                        margin-left: 0;
-                        margin: 0px auto;
-                        float: none;
-                        display: block;
-                        max-width: 158px;
-                        text-align: center;
-
-                    }
+                a {
+                    margin-left: 0;
+                    margin: 0px auto;
+                    float: none;
+                    display: block;
+                    max-width: 158px;
+                    text-align: center;
 
                 }
+
             }
         }
     }
 }
 
+
+
+
+
+.signup-join-banner {
+    background-image: url(/img/frontend/black-bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-bottom: 40px;
+    padding: 0;
+    background-position: right top;
+    height: 432px;
+
+    h2 {
+        color:  #ffffff;
+        font-size: 40px; 
+        font-weight: 400;
+        line-height: 60px;
+        margin-top:30px;
+
+        span {
+            color:  #25bbe2;
+        }
+    }
+    a {
+        border-radius: 20px;
+        background-color:  #25bbe2;
+        color:  #ffffff;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 10px;
+        transform: scaleY(1.0001);
+        cursor: pointer;
+        padding: 15px 55.5px;
+        margin-left: 9px;
+    }
+    a:hover {
+        color: #25bbe2;
+        border-color: #25bbe2;
+        background-color: #fff;
+    }
+}
+.row.signup-join-div.signup-join-banner .container {
+    height: 100% !important;
+}
+.signup-join-banner .col-md-12 {
+    height: 100%;
+    left: 0;
+}
+.col-md-3.col-sm-3.col-xs-12.join-movement-heading {
+    position: relative;
+    height: 100%;
+    left: 0;
+    padding: 0;
+}
+.div_class {
+    padding: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+}
+.col-md-9.col-sm-9.col-xs-12.join-movement-heading {
+    padding-left: 0;
+    height: 100%;
+}
+.innerdiv {
+    bottom: 23%;
+    position: absolute;
+    left: 6%;
+}
+
+.join-movement-heading h2 {
+    font-size: 40px;
+    line-height: 60px;
+    text-align: left;
+    margin-top: 40px;
+}
+
+.join-movement-heading a {
+    margin-left: 0;
+    margin: 0px auto;
+    float: none;
+    max-width: 158px;
+}
+
+@media screen and (max-width: 767px) {
+    .col-md-9.col-sm-9.col-xs-12.join-movement-heading {
+        padding-left: 0;
+        height: 100%;
+        padding-right: 0;
+        text-align: center;
+    }
+    .innerdiv {
+        bottom: inherit;
+        position: inherit;
+        left: inherit;
+        text-align: center;
+    }
+    .join-movement-heading h2 {
+        font-size: 24px;
+        line-height: 50px;
+        text-align: left;
+        margin-top: 40px;
+        text-align: center;
+    }
+    .signup-join-banner {
+        height: inherit;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .div_class {
+        position: inherit;
+        display: none;
+    }
+    .mobile-hide {
+        display: none;  
+    }
+}
+@media screen and (min-width: 1024px) and (max-width: 1280px) {
+    .innerdiv {
+ width:83%;
+   
+}
+ 
+}
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+.innerdiv {
+
+    bottom: 23%;
+    position: absolute;
+    right: 0;
+    width: 70%;
+    left: inherit;
+
+}
+.join-movement-heading h2 {
+    font-size: 31px;
+    line-height: 38px;
+ }
+ .join-movement-heading a {
+
+    margin: inherit;
+    float: none;
+ 
+
+}
+ }

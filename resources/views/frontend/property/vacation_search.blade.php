@@ -2,10 +2,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Vacation Rental'))
 @section('after-styles')
-{{ Html::style(mix('css/contact.css')) }}
-{{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/vacation-search.css')) }}
-{{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
 @section('content')
 <div class="vacation-rental">

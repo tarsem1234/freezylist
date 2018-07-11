@@ -201,7 +201,7 @@ header {
         .navbar {
             .navbar-row {  
                 .navbar-collapse {
-                    float:left;
+                    float:none !important;
                     .navbar-right {
                         padding-top: 0;
                         .home { 

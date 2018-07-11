@@ -1,23 +1,26 @@
+@import "contact";
+@import "dashboard";
+@import "sale-rent-search";
 body {
     font-family: 'Poppins', sans-serif;
     background-color:red; 
 }
 .list-view-section{
-  p {
-    margin-bottom: 7px;
-}  
+    p {
+        margin-bottom: 7px;
+    }  
 }
 .images-row{
     p {
-    margin-bottom: 0px;
-    padding-bottom: 3px;
-}
+        margin-bottom: 0px;
+        padding-bottom: 3px;
+    }
 }
 .no-padding {
     padding: 0  !important  ;
 }
 
- .table > tbody > tr > td{
+.table > tbody > tr > td{
     border-top: 0px solid #ddd  !important;
 }
 .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .address-townhouse .townhouse {
@@ -38,12 +41,12 @@ body {
 
 .vacation-rental{ 
     .text-color{
-    padding: 5px 10px  !important;
-    background: green  !important;
-    border-radius: 20px  !important;
-    margin-left: 11px !important;
-    font-size: 16px !important;
-}
+        padding: 5px 10px  !important;
+        background: green  !important;
+        border-radius: 20px  !important;
+        margin-left: 11px !important;
+        font-size: 16px !important;
+    }
     .right-text {
         float: right 
     }
@@ -83,4 +86,28 @@ body {
 .list-view-section .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2 {
     font-size: 24px;
     line-height: 31px;
+}
+
+
+@media screen and (max-width: 767px) {
+
+.list-view-section .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2,.list-view-section .how-it-works-row .nested-div h2,.images-row .house-images-row .properties-for-sale-heading h2 {
+    font-size: 22px ! important;
+    font-weight: 700  ! important;
+}
+.list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .image-div, .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div {
+    padding: 0px 0px  ! important;
+}
+    .images-row{
+
+        .house-images-row {
+            .properties-for-sale-heading {
+                h2 {
+                    font-size: 22px;
+                    line-height: 26px;
+                }
+            }
+        }
+    }
+
 }
