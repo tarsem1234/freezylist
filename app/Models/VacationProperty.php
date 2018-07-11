@@ -18,4 +18,8 @@ class VacationProperty extends Model
     {
         return $this->hasMany('App\Models\VacationAvailableCheckin');
     }
+    public function user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User');
+    }
 }

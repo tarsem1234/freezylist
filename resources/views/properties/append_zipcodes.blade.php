@@ -1,8 +1,8 @@
-<option>Select County</option>
+<option>Select ZipCode</option>
 @foreach($zipCodes as $zipCode)
 <option <?php
-if (!empty($school_id)) {
-    if ($zipCode->id == $state_id) {
+if (!empty($zip_id)) {
+    if ($zipCode->id == $zip_id) {
         ?>
             selected="selected"
             <?php

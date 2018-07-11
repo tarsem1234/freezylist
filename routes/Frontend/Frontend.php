@@ -47,10 +47,9 @@ Route::resource('forums', 'ForumController');
 Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name('forumReplies.show');
 
 // Vacation search
-Route::get('property/vacation/search', 'PropertyController@vacationSearching')->name('vacationSearch');
+Route::get('property/vacation/search', 'PropertyController@vacationSearch')->name('vacationSearch');
 Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
-Route::post('property/vacaion/search/view',
-    'PropertyController@vacationSearching')->name('vacationSearching');
+Route::get('property/vacaion/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
@@ -94,9 +93,10 @@ Route::group(['middleware' => 'auth'],
     //property ajax
     Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
     Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
+    Route::get('property/zip/search', 'PropertyController@zipSearch')->name('zipSearch');
     Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
     Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
-    Route::get('property/county/search', 'PropertyController@countySearch')->name('countySearch');
+    Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
 
     Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
@@ -129,7 +129,7 @@ Route::group(['middleware' => 'auth'],
     Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 
     // Property Offers
-    Route::get('make-offer', 'OfferController@makeOffer')->name('offer');
+    Route::get('sale-offer', 'OfferController@makeOffer')->name('offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
     Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');

@@ -111,22 +111,18 @@ class PropertyController extends Controller
     {
         if ($request->country_id) {
             $country = Country::where('id', $request->country_id)->first();
-            if ($request->country == 227) {
+            if ($request->country_id == 227) {
 
-                $cities = City::where('state_id', $request->state_id)->get();
-            } else {
-                $cities = NonUsCity::where('city_code', $country->city_code)->limit(10)->get();
-            }
-//            dump($cities->toArray());
-            $cityName = $request->city_name;
-            if ($cities) {
-                $cities = view('properties.append_cities',
-                    compact('cities', 'cityName'))->render();
+                $cities  = City::where('state_id', $request->state_id)->get();
+                $city_id = '';
+                $cities  = view('properties.append_cities',
+                    compact('cities', 'city_id'))->render();
                 return response(['cities' => $cities, 'success' => true], 200);
+            } else {
+                $cities = NonUsCity::where('city_code', $country->city_code)->get();
             }
-        } elseif ($request->state_id) {
-            $cities = City::where('state_id', $request->state_id)->get();
-            $cities = view('properties.append_cities',
+            $cityName = $request->city_name;
+            $cities   = view('properties.append_cities',
                 compact('cities', 'cityName'))->render();
             return response(['cities' => $cities, 'success' => true], 200);
         } else {
@@ -136,20 +132,38 @@ class PropertyController extends Controller
         }
     }
 
-    public function countySearch(Request $request)
+    public function cityCountySearch(Request $request)
     {
-        if ($request->state_id && $request->city_id) {
-            $counties   = County::where('id', $request->state_id)->get();
-            $zipCodes   = ZipCode::where('city_id', $request->city_id)->get();
-            $county_id = $request->state_id;
+        if ($request->state_id) {
+            $counties  = County::where('state_id', $request->state_id)->get();
+            $cities    = City::where('state_id', $request->state_id)->get();
+            $city_id   = $request->city_id;
+            $county_id = $request->county_id;
 
-            if ($counties) {
-                $counties = view('properties.append_counties',
-                    compact('counties', 'county_id'))->render();
+            $cities   = view('properties.append_cities',
+                compact('cities', 'city_id'))->render();
+            $counties = view('properties.append_counties',
+                compact('counties', 'county_id'))->render();
+
+            return response(['cities' => $cities, 'counties' => $counties, 'success' => true],
+                200);
+        } else {
+
+            return response(['message' => 'Something went wrong.', 'success' => false],
+                500);
+        }
+    }
+
+    public function zipSearch(Request $request)
+    {
+        if ($request->city_id) {
+            $zipCodes = ZipCode::where('city_id', $request->city_id)->get();
+            $zip_id   = $request->zip_id;
+            if ($zipCodes) {
                 $zipCodes = view('properties.append_zipcodes',
-                    compact('zipCodes', 'city_id'))->render();
-                return response(['counties' => $counties,'zipCodes'=>$zipCodes,
-                    'success' => true], 200);
+                    compact('zipCodes', 'zip_id'))->render();
+                return response(['zipCodes' => $zipCodes, 'success' => true],
+                    200);
             }
         }
 
@@ -179,6 +193,12 @@ class PropertyController extends Controller
 
     public function rentCreate(Request $request)
     {
+        $states   = State::get();
+//        $cities     = City::get();
+        $cities   = [];
+        $zipCodes = ZipCode::get();
+        $counties = County::get();
+
         if (!$request->id) {
             $properties            = Property::where('property_type',
                     config('constant.inverse_property_type.Rent'))
@@ -188,6 +208,7 @@ class PropertyController extends Controller
             $allDistricts          = SchoolDistrict::get();
 
             return view('properties.rent',
+                compact('zipCodes', 'counties', 'states', 'cities'),
                 ['AdditionalInformation' => $AdditionalInformation, 'allDistricts' => $allDistricts]);
         }
 //        dd($request->id);
@@ -214,6 +235,7 @@ class PropertyController extends Controller
             $allDistricts = SchoolDistrict::get();
 
             return view('properties.rent',
+                compact('zipCodes', 'counties', 'states', 'cities'),
                 ['property' => $property, 'school' => $school, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
                 'AdditionalInformation' => $AdditionalInformation, 'allDistricts' => $allDistricts]);
@@ -260,6 +282,7 @@ class PropertyController extends Controller
             $allDistricts = SchoolDistrict::get();
 
             return view('properties.sale',
+                compact('zipCodes', 'counties', 'states', 'cities'),
                 ['property' => $property, 'school' => $school, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'AdditionalInformation' => $AdditionalInformation,
                 'additional_information' => $additional_information, 'allDistricts' => $allDistricts]);
@@ -860,7 +883,6 @@ class PropertyController extends Controller
 //        dd($request->all());
 
         $search = new VacationProperty();
-
         if ($request->category) {
             if ($request->category == "Timeshare") {
                 $search = $search->where('property_type', 'LIKE',
@@ -905,16 +927,16 @@ class PropertyController extends Controller
                 '%'.config('constant.inverse_is_available_for_sale'.$request->is_available_for_sale).'%');
         }
 
-        $search = $search->latest()->get();
-        dump($search->toArray());
+        $search = $search->with('images','availableWeeks')->latest()->get();
+//        dump($search->toArray());
 
-        return view('frontend.property.vacation_search');
+        return view('frontend.property.vacation_search',compact('search'));
     }
 
     public function propertyDetails($id, $type = "")
     {
         if ($type == "vacation" && $id) {
-            $vacation  = VacationProperty::where('id', $id)->with(['images', 'availableWeeks'])->first();
+            $vacation  = VacationProperty::where('id', $id)->with(['images','user', 'availableWeeks'])->first();
             $state     = State::where('id', $vacation->state_id)->first();
             $region    = Region::where('id', $vacation->region_id)->first();
             $subRegion = SubRegion::where('id', $vacation->subregion_id)->first();
@@ -926,7 +948,7 @@ class PropertyController extends Controller
         }
 
         if ($id) {
-            $property = Property::where('id', $id)->with(['favorites', 'architechture',
+            $property = Property::where('id', $id)->with(['user','favorites', 'architechture',
                     'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
