@@ -3,7 +3,7 @@ body {
    background-color: #f7f7f6;
 }
 .no-padding {
-    padding: 0 !important  ; 
+   padding: 0 !important  ; 
 }
 
 /*search-map-view*/
@@ -1057,24 +1057,40 @@ body {
             font-weight: 600;
             line-height: 23px;
             float: left;
+            padding-right:15px;
             span {
                font-weight: 100;
             }
          }
-         a {
+         .btns-price-row {
             float: right;
-            border-radius: 20px;
-            background-color: #25bbe2;
-            color: #ffffff;
-            font-weight: 600;
-            line-height: 10px;
-            padding: 15px 22px;
-            font-size: 13px;
-         }
-         a:hover {
-            background-color: transparent;
-            border-color: #25bbe2;
-            color: #25bbe2;
+            a {
+               border-radius: 20px;
+               font-weight: 600;
+               line-height: 10px;
+               padding: 15px 22px;
+               font-size: 13px;
+            }
+            .btn-contact-seller {
+               background-color: #25bbe2;
+               color: #fff;
+               margin-left: 15px;
+            } 
+            .btn-contact-seller:hover {
+               background-color: transparent;
+               border-color: #25bbe2;
+               color: #25bbe2;
+            }
+            .btn-your-own-property {
+               background-color: #92c800;
+               color: #fff;
+               border: solid 1px #92c800;
+            }
+            .btn-your-own-property:hover {
+               background-color: #fff;
+               color: #92c800;
+               border: solid 1px #92c800;
+            }
          }
       }
       .property-info-tabs {
@@ -1223,7 +1239,6 @@ body {
       .overview-schools-photos {
          #overview-details,#schools-details,#photos-details {
             .general-information-li {  
-
                .left-div {
                   padding-right: 0px;
                }
@@ -1253,15 +1268,35 @@ body {
 
    }
 }
-@media screen and (max-width: 439px) { 
+@media screen and (max-width: 593px) { 
    .all-details-div {
       .price-property-info-tabs {
          .price-heading {
-            a {
-               padding: 14px 13px;
-               font-size: 12px;
-            }
-         }  
+            .btns-price-row {
+               float: left;
+               padding-bottom: 30px;
+
+            }  
+         }
+
+      }
+
+   }
+}
+@media screen and (max-width: 461px) { 
+   .all-details-div {
+      .price-property-info-tabs {
+         .price-heading {
+            .btns-price-row {
+               a {
+                  padding: 14px 13px;
+                  font-size: 12px;
+               }
+               .btn-contact-seller {
+                  margin-left:5px;
+               } 
+            }  
+         }
          .property-info-tabs {
             ul {
                li {
@@ -1273,35 +1308,19 @@ body {
             }
          }
       }
-
    }
 }
-@media screen and (max-width: 405px) { 
-   .all-details-div {
-      .overview-schools-photos {
-         #overview-details,#schools-details,#photos-details {
-            .all-headings-values {
-               h2 {
-                  font-size: 6vw;
-               }
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 370px) { 
+@media screen and (max-width: 406px) { 
    .all-details-div {
       .price-property-info-tabs {
          .price-heading {
-            a {
-               padding: 12px 10px;
-               font-size: 11.5px;
-               /*float: left;*/
-            }
-            h4 {
-               font-size: 6vw;
-            }
-         }  
+            .btns-price-row {
+               a {
+                  padding: 12px 10px;
+                  font-size: 11.5px;
+               }
+            }  
+         }
          .property-info-tabs {
             ul {
                li {
@@ -1314,16 +1333,36 @@ body {
             }
          }
       }
-
+      .overview-schools-photos {
+         #overview-details,#schools-details,#photos-details {
+            .all-headings-values {
+               h2 {
+                  font-size: 6vw;
+               }
+            }
+         }
+      }
    }
 }
-@media screen and (max-width: 329px) { 
+@media screen and (max-width: 374px) { 
    .all-details-div {
       .price-property-info-tabs {
          .price-heading {
-            padding-bottom:70px;
-            a {
-               float: left;
+            .btns-price-row {
+               a {
+                  padding: 12px 10px;
+                  font-size: 11.5px;
+                  width:100%;
+               }
+               .btn-contact-seller {
+                  margin-left:0px;
+               }
+               .btn-your-own-property {
+                  margin-bottom: 15px;
+               }
+            } 
+            h4 {
+               font-size: 6vw;
             }
          }  
       }

@@ -78,10 +78,10 @@
    </div>
    <div class="col-sm-12 col-xs-12 all-buttons">
       <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
-         <a href="#" class="btn">Make an Offer</a>
+         <a href="{{route('frontend.offer')}}" class="btn">Make an Offer</a>
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn">
-         <a href="#" class="btn">Back to Listings</a>
+         <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
          <a href="#" class="btn">Get Directions</a>
@@ -90,7 +90,7 @@
          <a href="#" class="btn">Schedule a Viewing</a>
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
-         <a href="#" class="btn">Phone:(784)512-9630</a>
+         <a href="#" class="btn">Phone: {{$property->user->phone_no??""}}</a>
       </div>
    </div>
 </div>
@@ -98,7 +98,12 @@
    <div class="price-property-info-tabs">
       <div class="col-sm-12 price-heading">
          <h4 class="bld">Price :<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
-         <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+         <div class="btns-price-row">
+            @if(Auth::id() == $property->user->id)
+            <a href="#" class="btn btn-your-own-property">Your Own Property</a>
+            @endif
+            <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+         </div>
       </div>
       <div class="col-sm-12 property-info-tabs">
          <ul id="ere-features-tabs" class="nav nav-tabs ">
