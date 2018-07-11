@@ -6,6 +6,13 @@ if (!empty($cityName)) {
         ?>
             selected="selected"
             <?php
+        } ?>value="{{$city->city}}">{{$city->city}}</option>
+    <?php } ?>
+        <?php if(!empty($city_id)){
+        if ($city->id == $city_id) {
+        ?>
+            selected="selected"
+            <?php
         }
     }
     ?> value="{{$city->id}}">{{$city->city}}</option>
