@@ -44,7 +44,6 @@ header {
                         color: #fff;  
                         padding-right: 16px;
                         text-decoration: none;
-                        font-family: FontAwesome5BrandsRegular;
                         font-size: 14px;
                         font-weight: 400;
                     } 
@@ -120,6 +119,7 @@ header {
                     .dropdown- {
                         .dropdown-menu {
                             right: auto !important;
+                            border: none;
                         }
                     }
                     li {
@@ -271,3 +271,18 @@ header {
         }
     }
 }
+
+header .navbar .navbar-row .navbar-collapse .navbar-right li .dropdown-menu li {
+    width: 100%;
+    display: block;
+    padding: 0;
+    float: left;
+}
+header .navbar .navbar-row .navbar-collapse .navbar-right li .dropdown-menu li a {
+    width: 100%;
+    float: left;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+

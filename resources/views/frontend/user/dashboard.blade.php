@@ -3,6 +3,7 @@
 @section ('title', ('Dashboard'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>#dashboard{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="dashboard-page">    
@@ -87,4 +88,8 @@
         </div>
     </div>
 </div>
+<style>
+    
+    
+</style>
 @endsection

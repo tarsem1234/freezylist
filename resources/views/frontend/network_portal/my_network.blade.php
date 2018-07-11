@@ -4,6 +4,7 @@
 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view">    

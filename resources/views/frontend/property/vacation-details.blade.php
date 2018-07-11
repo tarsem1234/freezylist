@@ -23,10 +23,10 @@
     </div>
     <div class="col-sm-8 col-xs-12 right-div-data"> 
         <div class="col-sm-12 additional-features-row">
-            <p>vacation </p>
-            <h3>Rental Price : $12,345 Negotiable ?<span>No</span> </h3>
+            <h3 style="float: left;">vacation </h3>
+            <h3>Rental Price : $12,345 Negotiable ?<span class="text-color">No</span> </h3>
         </div>
-        <div class="col-md-6 col-sm-12 left-div table-responsive">
+        <div class="col-md-6 col-sm-12 left-div table-responsive  no-padding">
             <table class="table">
                 <tbody>
                     <tr class="bg-grey">
@@ -49,7 +49,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="col-md-6 col-sm-12 right-div table-responsive">
+        <div class="col-md-6 col-sm-12 right-div table-responsive no-padding">
             <table class="table">
                 <tbody>
                     <tr>
@@ -70,9 +70,9 @@
                     </tr>
                 </tbody>
             </table>
+            
         </div>
-    </div>
-    <div class="col-sm-12 col-xs-12 all-buttons">
+            <div class="col-sm-12 col-xs-12 all-buttons right-div table-responsive no-padding">
         <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
             <a href="#" class="btn">View Availability</a>
         </div>
@@ -80,6 +80,8 @@
             <a href="#" class="btn">Back to Listings</a>
         </div>
     </div>
+    </div>
+
 </div>
 
 
@@ -116,7 +118,7 @@
             </div>
             <div class="row general-information-li">
                 <div class="col-sm-12">
-                    <div class="col-lg-6 col-md-12 left-div table-responsive">
+                    <div class="col-lg-6 col-md-12 left-div table-responsive  no-padding">
                         <div id="ere-overview" class="tab-pane fade in active">                           
                             <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                                 <tbody>
@@ -148,7 +150,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="col-lg-6 col-md-12 right-div table-responsive">
+                    <div class="col-lg-6 col-md-12 right-div table-responsive  no-padding">
                         <div id="ere-overview" class="tab-pane fade in active">                           
                             <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                                 <tbody>
@@ -187,8 +189,8 @@
                 <div class="col-sm-12">
                     <h2>Exchange Locations</h2>
                     <span>
-                        <p>Willing to exchange :No</p>
-                        <p>Noted Exchange Locations :kale panni</p>
+                        <p>Willing to exchange :No</br>
+                        Noted Exchange Locations :kale panni</p>
                     </span>
                 </div>
             </div>

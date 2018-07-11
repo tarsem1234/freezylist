@@ -8,6 +8,7 @@
         margin: 10px 0px 0px ! important;
         border:0px ! important;
     }
+    #editprofile{ font-weight: bold;color: #000;}
 </style>
 @endsection 
 @section('content')

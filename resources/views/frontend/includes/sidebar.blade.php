@@ -13,41 +13,42 @@
                     <div  class="left-dashboard-div">
                         <ul>
                             <li>
-                                <a class="active" href="{{ route('frontend.user.dashboard') }}">
+                                <a id="dashboard_menu" class="active" href="{{ route('frontend.user.dashboard') }}"> 
                                     <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="active">Dashboard </span>
                                 </a>
                             </li>
+                            <li>rtdty</li>
                             <li>
-                                <a href="{{ route('frontend.profile.view') }}">
+                                <a id="profile_menu" href="{{ route('frontend.profile.view') }}">
                                     <span class="icons-dashboard"><i class="fa fa-user-circle"></i></span>My Profile
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.profile.edit',Auth::id()) }}">
+                                <a id="editprofile_menu" href="{{ route('frontend.profile.edit',Auth::id()) }}">
                                     <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.signer.index') }}">
+                                <a id="signer_menu" href="{{ route('frontend.signer.index') }}">
                                     <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                                 </a>
                             </li>
 
                             <li class="dropdown">
-                                <a data-toggle="collapse" data-target="#network">
+                                <a id="network_menu" data-toggle="collapse" data-target="#network">
                                     <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-network">7</span>
                                 </a>
                                 <ul id="network" class="collapse">
-                                    <li><a href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                    <li><a href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
-                                    <li><a href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
+                                    <li><a id="network_menu" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
+                                    <li><a id="receive_menu" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
+                                    <li><a id="sent_menu" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                                 </ul>
                             </li>
 
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#Listing">
+                                <a id="listing_menu" href="javascript:void(0);" data-toggle="collapse" data-target="#Listing">
                                     <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listing
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-listing">4</span>
@@ -60,7 +61,7 @@
                             </li>
 
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#Messages">
+                                <a id="msg_menu" href="javascript:void(0);" data-toggle="collapse" data-target="#Messages">
                                     <span class="icons-dashboard"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>My Messages
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-message">4</span>
@@ -71,13 +72,13 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.favorites') }}">
-                                    <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
+                                <a id="favorites_menu" href="{{ route('frontend.favorites') }}">
+                                    <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites  
                                 </a>
                             </li>
                             <li>
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#Documents">
+                                <a id="Document_menu" href="javascript:void(0);" data-toggle="collapse" data-target="#Documents">
                                     <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-document">4</span>
@@ -88,7 +89,7 @@
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#Offer">
+                                <a id="offer_menu" href="javascript:void(0);" data-toggle="collapse" data-target="#Offer">
                                     <span class="icons-dashboard"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span>My Offer
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-offer">4</span>
@@ -100,12 +101,12 @@
                             </li>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.learning.center') }}">
+                                <a id="learning_menu" href="{{ route('frontend.learning.center') }}">
                                     <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.auth.logout') }}">
+                                <a id="logout_menu" href="{{ route('frontend.auth.logout') }}">
                                     <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout
                                 </a>
                             </li>
@@ -121,35 +122,36 @@
                 <div class="collapse navbar-collapse" id="myNavbar">
                     <ul>
                         <li>
-                            <a href="{{ route('frontend.user.dashboard') }}">
-                                <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="bold">Dashboard </span>
+                            <a id="dashboard" href="{{ route('frontend.user.dashboard') }}">
+                                <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="">Dashboard </span>
                             </a>
                         </li>
+                       
                         <li>
-                            <a href="{{ route('frontend.profile.view') }}">
+                            <a id="myprofile" href="{{ route('frontend.profile.view') }}">
                                 <span class="icons-dashboard"><i class="fa fa-user-circle"></i></span>My Profile
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('frontend.profile.edit',Auth::id()) }}">
+                            <a id="editprofile" href="{{ route('frontend.profile.edit',Auth::id()) }}">
                                 <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('frontend.signer.index') }}">
+                            <a id="mysigner" href="{{ route('frontend.signer.index') }}">
                                 <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                             </a>
                         </li>
                         <li class="dropdown">
-                            <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-network">
+                            <a id="myassociates" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-network">
                                 <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                 <span class="div-network">7</span>
                             </a>
                             <ul id="submenu-network" class="collapse">
-                                <li><a href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                <li><a href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
-                                <li><a href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
+                                <li><a class="my_network1" id="myassociates" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
+                                <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
+                                <li><a id="sentrequest" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                             </ul>
                         </li>
                         <li class="dropdown">
@@ -176,7 +178,7 @@
                             </ul>
                         </li>
                         <li>
-                            <a href="{{ route('frontend.favorites') }}">
+                            <a id="myfavorites" href="{{ route('frontend.favorites') }}">
                                 <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                             </a>
                         </li>                        

@@ -2,6 +2,7 @@
 @extends ('frontend.layouts.app')
 
 @section ('title', ('Signer Create'))
+@section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection
@@ -52,10 +53,10 @@ $(document).ready(function(){
     });
 });
 </script>
-<script>
-    $(document).ready(function () {
+<!--<script>
+    $(document).ready(function () 
 
 
 
-</script>
+</script>-->
 @endsection

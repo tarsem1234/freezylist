@@ -11,6 +11,13 @@ body {
    background-color: #fff; 
 }   
 /*common-sale-rent-vacation*/
+.btn:hover, .btn:focus, .btn.focus {
+    text-decoration: none;
+    box-shadow: none ! important;
+}
+.dropdown-menu {
+    border: none;
+}
 .owl-carousel {  
    .owl-item {
       float:left;  
