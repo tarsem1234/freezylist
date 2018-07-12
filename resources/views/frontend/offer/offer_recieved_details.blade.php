@@ -6,7 +6,6 @@
 {{ Html::style(mix('css/forum.css')) }}
 
 @endsection 
-
 @section('content')
 
 <div class="forum-page signer-page dashboard-page associates profile-view">    

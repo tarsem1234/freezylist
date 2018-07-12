@@ -7,7 +7,7 @@
                   <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
                   <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
                   <li><a href="#"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
-                  <li><a href="#"><i class="fa fa-wifi" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
                   <li class="info-freezylist-com">
                      <a href="#">
                         <i class="fa fa-envelope-o" aria-hidden="true"></i>
