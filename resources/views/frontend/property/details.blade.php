@@ -76,9 +76,14 @@
          </table>
       </div>
    </div>
+
    <div class="col-sm-12 col-xs-12 all-buttons">
       <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
-         <a href="{{route('frontend.offer')}}" class="btn">Make an Offer</a>
+         <?php if ($property->property_type == config('constant.property_type.Rent')) { ?>
+            <a href="{{route('frontend.rent.offer')}}" class="btn">Make an Offer</a>
+         <?php } else { ?>
+            <a href="{{route('frontend.sale.offer')}}" class="btn">Make an Offer</a>
+         <?php } ?>
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn">
          <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>

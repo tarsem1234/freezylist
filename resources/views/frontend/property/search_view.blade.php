@@ -1,4 +1,4 @@
-
+ 
 @extends ('frontend.layouts.app')
 
 @section ('title', ('Search Map-List View'))
@@ -48,7 +48,7 @@
                <div class="col-sm-2 formItem">
                   <div class="formField">
                      <select class="form-control" name="radius" id="radius">
-                        <option value="">Miles of zip</option>
+                        <option value selected ="selected">Miles of zip</option>
                         <option value="10">10 Miles</option>
                         <option value="25">25 Miles</option>
                         <option value="50">50 Miles</option>
@@ -59,7 +59,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select class="form-control" name="beds" id="beds">
-                        <option value="">Beds</option>
+                        <option value selected ="selected">Beds</option>
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
@@ -85,7 +85,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select class="form-control" name="baths" id="baths">
-                        <option value="">Baths</option>
+                        <option value selected ="selected">Baths</option>
                         <option value="0.5">.5</option>
                         <option value="1">1</option>
                         <option value="1.5">1.5</option>
@@ -100,7 +100,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="form-content">
                      <select name="proptype" class="form-control">
-                        <option value="">Property Type</option>
+                        <option value selected ="selected">Property Type</option>
                         <option value="Single Family Home">Single Family Home</option>
                         <option value="Condominium">Condominium</option>
                         <option value="Modular">Modular</option>
@@ -115,7 +115,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="form-content">
                      <select id="plotsize" name="plotsize" class="form-control">
-                        <option value="">Plot Size &gt;</option>
+                        <option value selected ="selected">Plot Size &gt;</option>
                         <option value="250">250-500</option>
                         <option value="500">500-750</option>
                         <option value="750">750-1000</option>
@@ -137,7 +137,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select name="pricefrom" class="form-control" id="pricefrom" onchange="mylength(pricefrom)">
-                        <option value="">Min Price</option>
+                        <option value selected ="selected">Min Price</option>
                         <option value="10000">$10000</option>
                         <option value="20000">$20000</option>
                         <option value="30000">$30000</option>
@@ -152,7 +152,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select name="priceto" class="form-control">
-                        <option value="">Max Price</option>
+                        <option value selected ="selected">Max Price</option>
                         <option value="10000">$10000</option>
                         <option value="20000">$20000</option>
                         <option value="30000">$30000</option>
@@ -180,7 +180,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select class="form-control" name="limit" id="limit">
-                        <option value="">Results per page</option>
+                        <option value selected ="selected">Results per page</option>
                         <option value="10">10</option>
                         <option value="25">25</option>
                         <option value="50">50</option>
@@ -192,7 +192,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select class="form-control" name="pets" id="pets">
-                        <option selected="selected" value="">Pets Welcome</option>
+                        <option value selected ="selected">Pets Welcome</option>
                         <option value="Yes">Yes</option>
                         <option value="No">No</option>
                      </select>
@@ -201,7 +201,7 @@
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
                      <select class="form-control" name="lease" id="lease">
-                        <option selected="selected" value="">Lease Terms</option>
+                        <option value selected ="selected">Lease Terms</option>
                         <option value="Month To Month">Month-To-Month</option>
                         <option value="Less than 6 Months"> &lt; 6 Months  </option>
                         <option value="6 to 12 Months"> 6-12 Month</option>
@@ -223,6 +223,7 @@
       </div>
    </div> 
 </div>
+@if(isset($search) )
 <div class="row images-row">
    <div class="col-sm-5 img-map">
       <div id="map"></div>
@@ -230,11 +231,15 @@
    <div class="col-sm-7 house-images-row"> 
       <div class="col-sm-12 properties-for-sale-heading">
          <img src="../../img/frontend/home_icon.png" class="img-responsive">
-         <h2>Properties For sale</h2>
+         <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
+            <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
+         <?php } else { ?>
+            <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
+         <?php } ?>
          <h4>Search your House</h4>
       </div>
       <div class="col-sm-12 nested-divs first-img-row">
-         @if( isset($search) )
+
          @foreach($search as $srch)
          <div class="col-sm-6 images">
             <?php if ($srch->images->count()) { ?>
@@ -249,10 +254,10 @@
                <ul>
                   <div class="left-text">
                      <li class="address">{{ $srch->street_address }}</li>
-                     <li class="address">{{ $srch->townhouse_apt }}</li>
+                     <li class="townhouse">{{ $srch->townhouse_apt }}</li>
                   </div>
                   <div class="right-text">
-                     <li class="home-type">{{ config('constant.home_type.'.$srch->architechture->home_type) }}</li>
+                     <li class="home-type">{{ config('constant.home_type.'.$srch->architechture->home_type)??"" }}</li>
                   </div>
                </ul>
             </div>
@@ -278,10 +283,10 @@
             </div>
          </div>
          @endforeach    
-         @endif
       </div>
    </div>
 </div> 
+@endif
 
 
 <div class="list-view-section">
@@ -291,7 +296,11 @@
             <div class="col-sm-12  properties-for-rent-div">
                <div class="col-sm-12 properties-for-rent-text">
                   <img src="../../img/frontend/home_icon.png" class="img-responsive">
-                  <h2>Properties For Rent</h2>
+                  <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
+                     <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
+                  <?php } else { ?>
+                     <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
+                  <?php } ?>
                   <h4>Search your House</h4>
                </div>
 
