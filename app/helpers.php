@@ -178,4 +178,12 @@ if (!function_exists('homeRoute')) {
             return $industry;
         }
     }
+    function findCountry($id)
+    {
+        if ($id) {
+            $country = App\Models\Country::where('id', $id)->first();
+
+            return $country->country;
+        }
+    }
 }

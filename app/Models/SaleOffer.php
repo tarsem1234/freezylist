@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Offer extends Model
+class SaleOffer extends Model
 {
 
     use SoftDeletes;
-    protected $table = "offers";
+    protected $table = "sale_offers";
 
     public function property()
     {
@@ -26,8 +26,8 @@ class Offer extends Model
         return $this->belongsTo('App\Models\Access\User\User', 'sender_id');
     }
 
-    public function counter_offers()
+    public function sale_counter_offers()
     {
-        return $this->hasMany('App\Models\CounterOffer');
+        return $this->hasMany('App\Models\CounterSaleOffer');
     }
 }

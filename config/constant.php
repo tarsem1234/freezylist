@@ -282,6 +282,16 @@ return[
         'pending' => 0,
         'accepted' => 1,
     ],
+    'counter_offer_status' => [
+        1 => 'counter',
+        2 => 'declined',
+        3 => 'accepted',
+    ],
+    'inverse_counter_offer_status' => [
+        'counter' => 1,
+        'declined' => 2,
+        'accepted' => 3,
+    ],
     'network_request' => [
         0 => 'pending',
         1 => 'accepted',

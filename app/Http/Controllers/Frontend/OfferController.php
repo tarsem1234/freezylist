@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\OfferRequest;
-use App\Models\Offer;
-use App\Models\CounterOffer;
+use App\Models\SaleOffer;
+use App\Models\CounterSaleOffer;
 use App\Models\Access\User\User;
 use Auth;
 
@@ -26,9 +26,13 @@ class OfferController extends Controller
 //            ['categories' => $categories]);
     }
 
-    public function makeOffer()
+    public function makeSaleOffer()
     {
-        return view('frontend.offer.make_offer');
+        return view('frontend.offer.make_sale_offer');
+    }
+    public function makeRentOffer()
+    {
+        return view('frontend.offer.make_rent_offer');
     }
 
     public function saveOffer(OfferRequest $request)
@@ -98,7 +102,7 @@ class OfferController extends Controller
     public function sentOffers()
     {
         if (Auth::check()) {
-            $offers = Offer::where('sender_id', Auth::id())->with(['property', 'property_owner_user' => function($query) {
+            $offers = SaleOffer::where('sender_id', Auth::id())->with(['property', 'property_owner_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
                     }])->get();
 
@@ -116,13 +120,14 @@ class OfferController extends Controller
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 //        dump($owner->toArray());
-            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+            $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
 //            dd($offer->toArray());
 
             return view('frontend.offer.sent_offer_view',
                 ['offer' => $offer, 'owner' => $owner]);
         }
     }
+
     public function recievedViewOffer(Request $request)
     {
 //        dd($request->toArray());
@@ -130,13 +135,14 @@ class OfferController extends Controller
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 //        dump($owner->toArray());
-            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+            $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
 //            dd($offer->toArray());
 
             return view('frontend.offer.recieved_offer_view',
                 ['offer' => $offer, 'owner' => $owner]);
         }
     }
+
     public function viewOffers(Request $request)
     {
 //        dd($request->toArray());
@@ -144,7 +150,7 @@ class OfferController extends Controller
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 //        dump($owner->toArray());
-            $offer = Offer::where('id', $request->offer_id)->with('counter_offers')->first();
+            $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
 //            dd($offer->toArray());
 
             return view('frontend.offer.offer_view',
@@ -155,7 +161,7 @@ class OfferController extends Controller
     public function recievedOffers()
     {
         if (Auth::check()) {
-            $offers = Offer::where('owner_id', Auth::id())->with(['property', 'property_sender_user' => function($query) {
+            $offers = SaleOffer::where('owner_id', Auth::id())->with(['property', 'property_sender_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
                     }])->get();
 
@@ -170,11 +176,22 @@ class OfferController extends Controller
     {
 //        dd($request->all());
         if (Auth::check()) {
-            Offer::where('id', $request->id)->where('owner_id', Auth::id())
+            SaleOffer::where('id', $request->id)->where('owner_id', Auth::id())
                 ->update(['status' => config('constant.inverse_offer_status.accepted')]);
 //        dd($offers->toArray());
         }
         return redirect()->back()->withFlashMessage('Owner accepts the offer.');
+    }
+
+    public function rejectOffer($id)
+    {
+        if (Auth::check()) {
+            if (SaleOffer::where('id', $id)->delete()) {
+
+                return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
+            }
+            return redirect()->back()->withFlashMessage('Offer not rejected.');
+        }
     }
 
     public function counterOffer(Request $request)
@@ -182,14 +199,14 @@ class OfferController extends Controller
 //        dd($request->all());
         if (Auth::check()) {
 
-            $counterOffer = new CounterOffer();
+            $counterOffer = new CounterSaleOffer();
 
             $counterOffer->property_id         = $request->property_id;
-            $counterOffer->type                = $request->type;
             $counterOffer->offer_id            = $request->offer_id;
             $counterOffer->counter_offer_price = $request->offer_price;
-            $counterOffer->user_id             = Auth::id();
-            $counterOffer->status              = config('constant.inverse_offer_status.accepted');
+            $counterOffer->owner_id            = $request->owner_id;
+            $counterOffer->buyer_id            = Auth::id();
+            $counterOffer->status              = config('constant.inverse_counter_offer_status.counter');
             if ($counterOffer->save()) {
 
                 return redirect()->back()->withFlashMessage('Offer has been accepted.');
@@ -198,11 +215,23 @@ class OfferController extends Controller
 //        dd($offers->toArray());
         }
     }
-    public function rejectOffer($id)
-    {
-        if (Auth::check()) {
 
-            if (Offer::where('id',$id)->delete()) {
+    public function acceptCounterOffer($id)
+    {
+        if (Auth::check() && $id) {
+            if (CounterSaleOffer::where('id', $id)->where('owner_id', Auth::id())
+                    ->update(['status' => config('constant.inverse_counter_offer_status.accepted')])) {
+
+                return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
+            }
+            return redirect()->back()->withFlashMessage('Offer not rejected.');
+        }
+    }
+
+    public function rejectCounterOffer($id)
+    {
+        if (Auth::check() && $id) {
+            if (CounterSaleOffer::where('id', $id)->delete()) {
 
                 return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
             }

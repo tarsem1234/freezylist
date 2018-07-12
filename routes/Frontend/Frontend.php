@@ -129,7 +129,8 @@ Route::group(['middleware' => 'auth'],
     Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 
     // Property Offers
-    Route::get('sale-offer', 'OfferController@makeOffer')->name('offer');
+    Route::get('sale-offer', 'OfferController@makeSaleOffer')->name('sale.offer');
+    Route::get('rent-offer', 'OfferController@makeRentOffer')->name('rent.offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
     Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
@@ -137,8 +138,10 @@ Route::group(['middleware' => 'auth'],
     Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
     Route::get('recieved-view-offer', 'OfferController@recievedViewOffer')->name('recieved.view.offer');
     Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
-    Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
     Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
+    Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
+    Route::post('counter-offer/accept', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
+    Route::post('counter-offer/reject', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');

@@ -813,10 +813,13 @@ class PropertyController extends Controller
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
-
-        $search = new Property();
+        if($request->type == config('constant.property_type.1')){
+            $search = Property::where('property_type',config('constant.inverse_property_type.Rent'));
+        } else {
+            $search = Property::where('property_type',config('constant.inverse_property_type.Sale'));
+        }
 //        if ($request->zip && $request->radius) {
-        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id, {$haversine} AS distance")
+        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
 //        }
         if ($request->pricefrom && $request->priceto) {
@@ -830,10 +833,6 @@ class PropertyController extends Controller
         if ($request->lease) {
             $search = $search->where('lease_term', 'LIKE',
                 '%'.config('constant.inverse_lease_terms_available'.$request->lease).'%');
-        }
-        if ($request->type) {
-            $search = $search->where('property_type',
-                config('constant.inverse_property_type.'.$request['type']));
         }
         if ($request->beds) {
             $search = $search->whereHas('architechture',
@@ -869,7 +868,7 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture', 'images')->latest()->get();
-
+        dump($search);
         return view('frontend.property.search_view', compact('search'));
     }
 
