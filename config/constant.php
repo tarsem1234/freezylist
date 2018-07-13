@@ -2,6 +2,20 @@
 return[
     'property_image_path' => '/uploads/',
     'document_path' => '/documents/',
+    'property_status' => [
+        1 => 'Rented',
+        2 => 'Available',
+        3 => 'Sold',
+        4 => 'In Progress',
+        5 => 'Unavailable',
+    ],
+    'inverse_property_status' => [
+        'Rented' => 1,
+        'Available' => 2,
+        'Sold' => 3,
+        'In Progress' => 4,
+        'Unavailable' => 5,
+    ],
     'interests' => [
         0 => 'Buying',
         1 => 'Selling',
@@ -420,5 +434,16 @@ return[
 //        4750 => 4750-5000,
 //        5000 => "5000-5250+",
 //    ],
+
+    'pets_type' => [
+        1 => 'Dogs',
+        2 => 'Cats',
+        3 => 'Other',
+    ],
+    'inverse_pets_type' => [
+        'Cats' => 1,
+        'Dogs' => 2,
+        'Other' => 3,
+    ],
 ];
 

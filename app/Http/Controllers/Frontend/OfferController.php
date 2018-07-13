@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\OfferRequest;
 use App\Models\SaleOffer;
+use App\Models\RentOffer;
+use App\Models\Property;
 use App\Models\CounterSaleOffer;
 use App\Models\Access\User\User;
 use Auth;
@@ -26,85 +28,105 @@ class OfferController extends Controller
 //            ['categories' => $categories]);
     }
 
-    public function makeSaleOffer()
+    public function makeSaleOffer($id)
     {
-        return view('frontend.offer.make_sale_offer');
+        return view('frontend.offer.make_sale_offer', compact('id'));
     }
-    public function makeRentOffer()
+
+    public function makeRentOffer($id)
     {
-        return view('frontend.offer.make_rent_offer');
+        return view('frontend.offer.make_rent_offer', compact('id'));
     }
 
     public function saveOffer(OfferRequest $request)
     {
 //        dd($request->all());
-
+//        dd(Auth::id());
         $data = $request->all();
+        if ($data['property_id']) {
+            $notOwnProperty  = Property::where('user_id', Auth::id())->first();
+            $existigProperty = Property::where('id', $data['property_id'])->first();
 
-        $offer = new Offer();
+            if ($notOwnProperty) {
+                if ($notOwnProperty->id == $data['property_id']) {
+                    return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
+                }
+            }
+            if ($data['type'] == config('constant.property_type.2')) {
+                $offer = new SaleOffer();
 
-        $offer->tentative_offer_price = $data['tentative_offer_price'];
-        $offer->property_id           = 7;
-        $offer->sender_id             = Auth::id();
-        $offer->owner_id              = 60;
-        $offer->type                  = config('constant.inverse_property_type.Sale');
-        $offer->agree                 = 1;
-        $offer->percentage_of_price   = $data['percentage_of_price'];
-        $offer->fixed_amount          = $data['fixed_amount'];
-        $offer->contingencies_explain = $data['contingencies_explain'];
-        $offer->source_of_cash        = $data['source_of_cash'];
-        $offer->optional_message      = $data['optional_message'];
+                $offer->tentative_offer_price = $data['tentative_offer_price'];
+                $offer->property_id           = $data['property_id'];
+                $offer->sender_id             = Auth::id();
+                $offer->owner_id              = $existigProperty->user_id;
+                $offer->agree                 = 1;
+                $offer->percentage_of_price   = $data['percentage_of_price'];
+                $offer->fixed_amount          = $data['fixed_amount'];
+                $offer->contingencies_explain = $data['contingencies_explain'];
+                $offer->source_of_cash        = $data['source_of_cash'];
+                $offer->optional_message      = $data['optional_message'];
 
-        if (isset($data['any_contingencies'])) {
-            $offer->any_contingencies = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
+                if (isset($data['any_contingencies'])) {
+                    $offer->any_contingencies = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
 //            $offer->any_contingencies = $data['any_contingencies'];
+                }
+
+                if (isset($data['closing_cost_requested'])) {
+                    $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
+                }
+                if (isset($data['qualification_document'])) {
+                    $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
+                }
+                if (isset($data['userfile'])) {
+
+                    $docPath         = document_store($data['userfile']);
+                    $offer->doc_path = $docPath;
+                }
+
+                if ($offer->save()) {
+
+                    return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
+                }
+            } else if ($data['type'] == config('constant.property_type.1')) {
+                if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
+                    $pets_type = implode(", ", $data['pets_type']);
+                }
+                $offer                    = new RentOffer();
+                $offer->rent_price        = $data['rent_price'];
+                $offer->property_id       = $data['property_id'];
+                $offer->buyer_id          = Auth::id();
+                $offer->owner_id          = $existigProperty->user_id;
+                $offer->name              = $data['name'];
+                $offer->email             = $data['email'];
+                $offer->phone             = $data['phone'];
+                $offer->lease_term        = config('constant.inverse_lease_terms_available.'.$data['lease_term']);
+                $offer->date_of_occupancy = $data['date_of_occupancy'];
+                $offer->month_count       = $data['month_count'];
+                $offer->pets_welcome      = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
+                if (isset($pets_type)) {
+                    $offer->pets_type = $pets_type;
+                }
+                $offer->pet_other_explanation = $data['pet_other_explanation'];
+                $offer->agree                 = 1;
+                $offer->status                = config('constant.inverse_offer_status.pending');
+
+                if ($offer->save()) {
+
+                    return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
+                }
+            }
         }
 
-        if (isset($data['closing_cost_requested'])) {
-            $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
-        }
-        if (isset($data['qualification_document'])) {
-            $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
-        }
-        if (isset($data['userfile'])) {
-
-            $docPath         = document_store($data['userfile']);
-            $offer->doc_path = $docPath;
-        }
-
-        if ($offer->save()) {
-            dd('s');
-        }
-        dd('f');
-
-//        if ($data['tentative_offer_price']) {
-//            $offer->tentative_offer_price = $data['tentative_offer_price'];
-//        }
-//        if ($data['percentage_of_price']) {
-//            $offer->percentage_of_price = $data['percentage_of_price'];
-//        }
-//        if ($data['fixed_amount']) {
-//            $offer->fixed_amount = $data['fixed_amount'];
-//        }
-//        if ($data['contingencies_explain']) {
-//            $offer->contingencies_explain = $data['contingencies_explain'];
-//        }
-//        if ($data['source_of_cash']) {
-//            $offer->source_of_cash = $data['source_of_cash'];
-//        }
-//        if ($data['optional_message']) {
-//            $offer->optional_message = $data['optional_message'];
-//        }
-
-        return view('frontend.offer.make_offer');
+        return redirect()->back()->with(['flash_danger' => 'Offer not sent.']);
     }
 
     public function sentOffers()
     {
         if (Auth::check()) {
-            $offers = SaleOffer::where('sender_id', Auth::id())->with(['property', 'property_owner_user' => function($query) {
+            $offers = SaleOffer::where('sender_id', Auth::id())->with(['property',
+                    'property_owner_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
-                    }])->get();
+                    }])->latest()->get();
 
 //        dd($offered->toArray());
 
@@ -161,7 +183,8 @@ class OfferController extends Controller
     public function recievedOffers()
     {
         if (Auth::check()) {
-            $offers = SaleOffer::where('owner_id', Auth::id())->with(['property', 'property_sender_user' => function($query) {
+            $offers = SaleOffer::where('owner_id', Auth::id())->with(['property',
+                    'property_sender_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
                     }])->get();
 

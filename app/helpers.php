@@ -186,4 +186,20 @@ if (!function_exists('homeRoute')) {
             return $country->country;
         }
     }
+    function findRegion($id)
+    {
+        if ($id) {
+            $region = App\Models\Region::where('id', $id)->first();
+
+            return $region->region;
+        }
+    }
+    function findSubRegion($id)
+    {
+        if ($id) {
+            $subRegion = App\Models\SubRegion::where('id', $id)->first();
+
+            return $subRegion->subregion;
+        }
+    }
 }

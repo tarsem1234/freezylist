@@ -58,15 +58,15 @@
                                                 <label for="month">Month-To-Month</label>                                            
                                             </div>
                                             <div class="col-md-6">
-                                                <input type="radio"  name="lease_term" id="six-month" value="Less than 6 Months">
+                                                <input type="radio"  name="lease_term" id="six-month" value="< 6 Months">
                                                 <label for="six-month">&lt; 6 Months </label> 
                                             </div>
                                             <div class="col-md-6">
-                                                <input type="radio"  name="lease_term" id="twelve" value="6 to 12 Months">
+                                                <input type="radio"  name="lease_term" id="twelve" value="6 - 12 Months">
                                                 <label for="twelve">6 to 12 Months </label> 
                                             </div>
                                             <div class="col-md-6">
-                                                <input type="radio"  name="lease_term" id="one" value="More than 1 Year">
+                                                <input type="radio"  name="lease_term" id="one" value="> 1 Year">
                                                 <label for="one">More than 1 Year</label> 
                                             </div>                                           
                                         </div>

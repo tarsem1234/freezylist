@@ -25,46 +25,101 @@ class OfferRequest extends Request
     public function rules()
     {
         $rules = [
-            'tentative_offer_price' => 'required',
-            'agree' => 'required',
+            'property_id' => 'required',
+            'type' => 'required',
         ];
-        if (empty($this->percentage_of_price)) {
-            $rules += [
-                'fixed_amount' => 'required',
-            ];
-        }
-        if (empty($this->fixed_amount)) {
-            $rules += [
-                'percentage_of_price' => 'required',
-            ];
-        }
-        if (empty($this->fixed_amount) && empty($this->percentage_of_price)) {
-            $rules += [
-                'fixed_amount' => 'required',
-                'percentage_of_price' => 'required',
-            ];
-        }
-        if (!empty($this->fixed_amount) && !empty($this->percentage_of_price)) {
-            $rules += [
-                'fixed_amount' => 'required',
-            ];
-        }
-        if (!empty($this->userfile)) {
-            $rules += [
-                'userfile' => 'required|mimes:pdf',
-            ];
-        } else {
-            $rules += [
-                'userfile' => 'required',
-            ];
-        }
 
+        // rent
+        if ($this->type == config('constant.property_type.1')) {
+            $rules += [
+                'rent_price' => 'required',
+                'name' => 'required',
+                'email' => 'required|email',
+                'phone' => 'required',
+                'lease_term' => 'required',
+                'date_of_occupancy' => 'required|date',
+                'month_count' => 'required',
+                'pets_welcome' => 'required',
+            ];
+            if ($this->pets_welcome == "Yes") {
+                $rules += [
+                    'pets_type.*' => 'required',
+                ];
+                if (isset($this->pets_type['Other'])) {
+                    if ($this->pets_type['Other'] == "Other") {
+                        $rules += [
+                            'pet_other_explanation' => 'required',
+                        ];
+                    }
+                }
+            }
+        } elseif ($this->type == config('constant.property_type.2')) {      //sale
+            $rules += [
+                'tentative_offer_price' => 'required',
+                'closing_cost_requested' => 'required',
+                'any_contingencies' => 'required',
+                'qualification_documents' => 'required',
+            ];
+            if ($this->closing_cost_requested == "Yes") {
+                if (empty($this->percentage_of_price) && empty($this->fixed_amount)) {
+                    $rules += [
+                        'percentage_of_price' => 'required',
+                    ];
+                } else if (empty($this->percentage_of_price) && !empty($this->fixed_amount)
+                    && isset($this->both_amount_filled)) {
+                    $rules += [
+                        'percentage_of_price' => 'required',
+                    ];
+                }
+            }
+            if ($this->any_contingencies == "Yes") {
+                $rules += [
+                    'contingencies_explain' => 'required',
+                ];
+            }
+            if ($this->qualification_documents == "Pre Qualified" || $this->qualification_documents
+                == "Pre-Approved") {
+                $rules += [
+                    'userfile' => 'required|mimes:pdf',
+                ];
+            }
+            if ($this->qualification_documents == "Cash Buyer") {
+                $rules += [
+                    'source_of_cash' => 'required',
+                ];
+            }
+        }
         return $rules;
     }
 
     public function messages()
     {
-        return [
-        ];
+        $messages = [];
+        if ($this->type == config('constant.property_type.2')) {
+            if (empty($this->percentage_of_price) && !empty($this->fixed_amount)
+                && isset($this->both_amount_filled)) {
+                $messages += [
+                    'percentage_of_price.required' => 'Please enter either percentage of price or fixed amount.',
+                ];
+            }
+        }
+        return $messages;
+    }
+
+    public function all()
+    {
+        $data = parent::all();
+
+        if (isset($data['type']) && $data['type'] == config('constant.property_type.2')) {
+            if (isset($data['closing_cost_requested']) && $data['closing_cost_requested'] == "Yes") {
+
+                if (isset($data['percentage_of_price']) && isset($data['fixed_amount']) && !empty($data['percentage_of_price']) && !empty($data['fixed_amount'])) {
+                    $data['percentage_of_price'] = NULL;
+                    $data['both_amount_filled']  = 'Please enter either percentage of price or fixed amount.';
+                }
+            }
+        }
+
+        return $data;
     }
 }

@@ -129,8 +129,8 @@ Route::group(['middleware' => 'auth'],
     Route::post('user/profile/update', 'RegisterController@profileUpdate')->name('profileUpdateSave');
 
     // Property Offers
-    Route::get('sale-offer', 'OfferController@makeSaleOffer')->name('sale.offer');
-    Route::get('rent-offer', 'OfferController@makeRentOffer')->name('rent.offer');
+    Route::get('sale-offer/{id}', 'OfferController@makeSaleOffer')->name('sale.offer');
+    Route::get('rent-offer/{id}', 'OfferController@makeRentOffer')->name('rent.offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
     Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
