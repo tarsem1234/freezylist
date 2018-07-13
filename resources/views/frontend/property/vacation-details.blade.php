@@ -10,41 +10,47 @@
 @section('content')
 
 <div class="row img-slider-row bg-white-border">
-   <!--<div class="row">-->
+   <?php $notAvailable = "NA" ?>
+
    <div class="col-sm-4 col-xs-12 left-div-img">
-      <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag">
-
-
-
-         <div class="owl-stage-outer">
-            <div class="owl-stage" style="transform: translate3d(-414px, 0px, 0px); transition: 0.25s; width: 828px;">
-               <div class="owl-item" style="width: 414px;"><img src="http://freezylist.lusites.xyz/storage/2018-07-05-07-20-22/MOlFFnE2U0WGzn8FuCcueB0DTNoYeIORYpXefS23.png" alt="" class="img-responsive"></div><div class="owl-item active" style="width: 414px;"><img src="http://freezylist.lusites.xyz/storage/2018-07-05-08-25-57/c8V5d8yrROqv5cni8NzYq8EFchjbxvgFNUC41I8t.jpeg" alt="" class="img-responsive"></div></div></div><div class="owl-nav disabled"><button type="button" role="presentation" class="owl-prev"><span aria-label="Previous">‹</span></button><button type="button" role="presentation" class="owl-next"><span aria-label="Next">›</span></button></div><div class="owl-dots"><button role="button" class="owl-dot"><span></span></button><button role="button" class="owl-dot active"><span></span></button>
-         </div>
+      <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
+         <?php if ($vacation->images) { ?>
+            @foreach($vacation->images as $image)
+            <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+            @endforeach
+         <?php } else { ?>
+            <p>NA</p>
+         <?php } ?>    
       </div>
    </div>
+
    <div class="col-sm-8 col-xs-12 right-div-data"> 
+      @if( isset($vacation) )
       <div class="col-sm-12 additional-features-row">
-         <h3 style="float: left;">vacation </h3>
-         <h3>Rental Price : $12,345 Negotiable ?<span class="text-color">No</span> </h3>
+         <h3 style="float: left;">{{$vacation->property_name}}</h3>
+         <h3>Rental Price :<span>$&nbsp;{{$vacation->price}}</span> </h3>
+         <h3>Negotiable ?<span class="text-color">{{config('constant.rental_price_negotiable.'.$vacation->rental_price_negotiable)??""}}</span></h3>
       </div>
+      @endif
+
       <div class="col-md-6 col-sm-12 left-div table-responsive  no-padding">
          <table class="table">
             <tbody>
                <tr class="bg-grey">
                   <th class="table-heading">Property Type</th>
-                  <td>Timeshare </td>
+                  <td>@if($vacation->property_type){{config('constant.property_type.'.$vacation->property_type)??""}} @else {{ $notAvailable }} @endif</td>
                </tr>
                <tr>
                   <th class="table-heading">Sub-Region</th>
-                  <td>Oceania </td>
+                  <td>@if($vacation->subregion_id)<?php echo findSubRegion($vacation->subregion_id); ?> @else {{ $notAvailable }} @endif </td>
                </tr>
                <tr class="bg-grey">
                   <th class="table-heading">City</th>
-                  <td>Flying Fish Cove </td>
+                  <td>@if($vacation->city){{$vacation->city}} @else {{ $notAvailable }} @endif</td>
                </tr>
                <tr>
                   <th class="table-heading">Address</th>
-                  <td>NA </td>
+                  <td>@if($vacation->address){{$vacation->address}} @else {{ $notAvailable }} @endif</td>
                </tr>
 
             </tbody>
@@ -55,19 +61,19 @@
             <tbody>
                <tr>
                   <th class="table-heading">Region</th>
-                  <td>Asia </td>
+                  <td>@if($vacation->region_id)<?php echo findRegion($vacation->region_id); ?> @else {{ $notAvailable }} @endif </td>
                </tr>
                <tr class="bg-grey">
                   <th class="table-heading">Country</th>
-                  <td>Christmas Island </td>
+                  <td>@if($vacation->country_id)<?php echo findCountry($vacation->country_id); ?> @else {{ $notAvailable }} @endif </td>
                </tr>
                <tr>
                   <th class="table-heading">Zip Code</th>
-                  <td>NA</td>
+                  <td>@if($vacation->zip_code){{$vacation->zip_code}} @else {{ $notAvailable }} @endif</td>
                </tr>
                <tr class="bg-grey">
                   <th class="table-heading">Available Week(s)</th>
-                  <td>1,2,3</td>
+                  <td>@if($vacation->availableWeeks){{$vacation->availableWeeks[0]->available_week}} @else {{ $notAvailable }} @endif</td>
                </tr>
             </tbody>
          </table>
@@ -78,23 +84,23 @@
             <a href="#" class="btn">View Availability</a>
          </div>
          <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
-            <a href="#" class="btn">Back to Listings</a>
+            <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
          </div>
       </div>
    </div>
-
 </div>
-
-
-
-
-
 
 <div class="row all-details-div bg-white-border">
    <div class="price-property-info-tabs">
       <div class="col-sm-12 price-heading">
-         <h4 class="bld">Price :<span>11000  </span></h4>
-         <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+         <h4 class="bld">Price :<span>$&nbsp;@if($vacation->price){{ $vacation->price }} @else {{ $notAvailable }} @endif </span></h4>
+          <div class="btns-price-row">
+            @if(Auth::id() == $vacation->user_id)
+            <a href="#" class="btn btn-your-own-property">Your Own Property</a>
+            @endif
+            <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+         </div>
+         
       </div>
       <div class="col-sm-12 property-info-tabs">
          <ul id="ere-features-tabs" class="nav nav-tabs ">
@@ -110,7 +116,7 @@
       <div class="col-sm-12" id="overview-details" style="">
          <div class="all-headings-values">
             <h2>Property Description</h2>
-            <p>The lorem ipsum text is typically a scrambled section of De finibus bonorum et malorum, a 1st-century BC Latin text by Cicero, with words altered, added, and removed to make it nonsensical, improper Latin. </p>
+            <p>@if($vacation->property_description){{ $vacation->property_description }} @else {{ $notAvailable }} @endif </p>
          </div>
          <div class="row general-information all-headings-values bg-grey">
             <div class="col-sm-12">
@@ -125,27 +131,27 @@
                         <tbody>
                            <tr class="bg-grey">
                               <th class="table-heading">Beds</th>
-                              <td>2 </td>
+                              <td>@if($vacation->bedrooms){{ $vacation->bedrooms }} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr>
                               <th class="table-heading">Baths</th>
-                              <td>1 </td>
+                              <td>@if($vacation->bathrooms){{ $vacation->bathrooms }} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="bg-grey">
                               <th class="table-heading">Sleeps</th>
-                              <td>4-6 </td>
+                              <td>@if($vacation->sleeps){{ $vacation->sleeps }} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="">
                               <th class="table-heading">Lock-out Unit? :</th>
-                              <td>Yes</td>
+                              <td>@if($vacation->lock_out_unit){{config('constant.lock_out_unit.'.$vacation->lock_out_unit)??""}} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="bg-grey">
                               <th class="table-heading">Variable Booking Dates?</th>
-                              <td>No</td>
+                              <td>@if($vacation->variable == "0"){{config('constant.variable.'.$vacation->variable)??""}} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="">
-                              <th class="table-heading">Check-In Day :</th>
-                              <td>Monday</td>
+                              <th class="table-heading">Check-In Day:</th>
+                              <td>@if($vacation->availableWeeks){{$vacation->availableWeeks[0]->checkin_day}} @endif </td>
                            </tr>
                         </tbody>
                      </table>

@@ -12,9 +12,15 @@
    <div class="rent-listings-bg-img">
       <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
       <div class="rent-listings-text">
-         <a href="#">
-            <h1>Rent Listings</h1>
-         </a>
+         @if(isset($search))
+         <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
+            <h1>{{ config('constant.property_type.2') }}&nbsp;Listings</h1>
+         <?php } else { ?>
+            <h1>{{ config('constant.property_type.1') }}&nbsp;Listings</h1>
+         <?php } ?>
+         @else
+         <h1>Listings</h1>
+         @endif
       </div>
    </div>
 </div>
@@ -287,8 +293,7 @@
    </div>
 </div> 
 @endif
-
-
+@if( isset($search) )
 <div class="list-view-section">
    <div class="row properties-for-rent-row">
       <div class="container">
@@ -305,7 +310,6 @@
                </div>
 
                <div class="col-sm-9 left-div">
-                  @if( isset($search) )
                   @foreach($search as $srch)
                   <div class="col-sm-12 left-div-row">
                      <div class="col-sm-7 image-div">
@@ -359,7 +363,6 @@
                      </div>
                   </div>
                   @endforeach    
-                  @endif
                </div>
                <div class="col-sm-3 right-div">
                   <div class="col-sm-12 nested-div">
@@ -415,10 +418,7 @@
       </div>
    </div>
 </div>
-
-
-
-
+@endif
 @endsection
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"

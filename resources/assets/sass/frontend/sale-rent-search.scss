@@ -21,19 +21,12 @@ body {
       left: 50%;
       transform: translate(-50%,-50%);
       text-align: center;
-      a {
-         text-decoration: none;
-         cursor: pointer;
-         h1 {
-            color:  #ffffff;
-            font-size: 55px;
-            font-weight: 600;
-            line-height: 59px;
-            margin-top: 11px;
-         }
-      }
-      a:hover {
-         color: #ece7e7 !important  ;
+      h1 {
+         color:  #ffffff;
+         font-size: 55px;
+         font-weight: 600;
+         line-height: 59px;
+         margin-top: 11px;
       }
    }
 }

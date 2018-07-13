@@ -1,4 +1,3 @@
-{{ dump($search) }}
 @extends ('frontend.layouts.app')
 @section ('title', ('Vacation Rental'))
 @section('after-styles')
@@ -215,8 +214,7 @@
       </div> 
    </div>
 </div>
-
-
+{{ dump($search->toArray()) }}
 @if(isset($search) )
 <div class="row images-row" style="display: block;">
    <div class="col-sm-5 img-map">
@@ -247,7 +245,7 @@
                   </div>
                   <div style="float:right;" class="right-text">
                      <li class="home-type">{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</li>
-                     <li class="address">{{ $srch->city }}</li>
+                     <li class="city">{{ $srch->city }}</li>
                   </div>
                </ul>
             </div>
@@ -265,7 +263,7 @@
                            <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms}}</p>
                         </td>
                         <td class="nested-all-divs price-div">
-                           <p><i class="fa fa-calendar" aria-hidden="true"></i>{{$srch->availableWeeks->beds}}</p>
+                           <p><i class="fa fa-calendar" aria-hidden="true"></i>{{config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day)??""}}</p>
                         </td>
                      </tr>
                   </tbody>
@@ -275,15 +273,13 @@
          @endforeach  
       </div>
    </div>
-</div>
+</div> 
 @endif
 
-
-
-
+@if( isset($search) )
 <div class="list-view-section">
    <div class="row properties-for-rent-row">
-      <div class="container">
+      <div class="container">    
          <div class="row">
             <div class="col-sm-12  properties-for-rent-div">
                <div class="col-sm-12 properties-for-rent-text">
@@ -292,7 +288,6 @@
                </div>
 
                <div class="col-sm-9 left-div">
-                  @if( isset($search) )
                   @foreach($search as $srch)
                   <div class="col-sm-12 left-div-row">
                      <div class="col-sm-7 image-div">
@@ -307,32 +302,28 @@
                      </div>
                      <div class="col-sm-5 text-div">
                         <div class="address-townhouse">
-                           <!--                                    <h3 class="street-address">street</h3>-->
-                           <h3 class="townhouse">vacation</h3>
-                           <p>Flying Fish Cove,Christmas Island,Asia</p>
+                           <h3 class="townhouse">{{ $srch->property_name }}</h3>
+                           <p>{{ $srch->city }},<?php echo findCountry($srch->country_id); ?>,<?php echo findRegion($srch->region_id); ?></p>
                         </div>
                         <div class="state-plot-home">
-                           <p>Is this a lock-out unit ? : &nbsp;<span>Yes</span></p>
-                           <p>Points Based Timeshare ? : &nbsp;<span>No</span></p>
-                           <p>	Available Weeks ? : &nbsp;<span>2</span></p>
-                           <p>Willing to exchange ? : &nbsp;<span>No</span></p>
-                           <p>	Ownership Type ? : &nbsp;<span>Deed</span></p>
+                           <p>Is this a lock-out unit ? : &nbsp;<span>{{config('constant.lock_out_unit.'.$srch->lock_out_unit)??""}}</span></p>
+                           <p>Points Based Timeshare ? : &nbsp;<span>{{config('constant.point_based_timeshare.'.$srch->point_based_timeshare)??""}}</span></p>
+                           <p>	Available Week(S)  : &nbsp;<span>{{ $srch->availableWeeks[0]->available_week }}</span></p>
+                           <p>Willing to exchange  : &nbsp;<span>{{config('constant.exchange_timeshare.'.$srch->exchange_timeshare)??""}}</span></p>
+                           <p>	Ownership Type  : &nbsp;<span>{{config('constant.ownership_type.'.$srch->ownership_type)??""}}</span></p>
                         </div>
                         <div class="beds-baths-row">
                            <table> 
                               <tbody>
                                  <tr>
                                     <td>
-                                       <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2</p>
+                                       <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms}}</p>
                                     </td>
                                     <td>
-                                       <p><i class="fa fa-bath color-black" aria-hidden="true"></i>1</p>
+                                       <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms}}</p>
                                     </td>
                                     <td>
-                                       <p><i class="fa fa-square color-black" aria-hidden="true"></i>500&nbsp;SqFt</p>
-                                    </td>
-                                    <td class="last-child">
-                                       <p><span>Pets :&nbsp;</span>allowed</p>
+                                       <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->sleeps}}</p>
                                     </td>
                                  </tr>
                               </tbody>
@@ -343,111 +334,58 @@
                               <p>For Rent</p>
                            </div>
                            <div class="col-sm-6 list-price">
-                              <p>$12,345.00</span></p>
+                              <p>$&nbsp;{{$srch->price}}</p>
                            </div>
                         </div>
                      </div>
                   </div>
                   @endforeach    
-                  @endif
                </div>
-
-               <!--                  <div class="col-sm-12 left-div-row">
-                                    <div class="col-sm-7 image-div">
-                                       <img src="../../img/frontend/house-2.jpg" class="img-responsive">
-                                       <div class="more-info">
-                                          <a href="{{ route('frontend.vacationDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
-                                       </div>
-                                    </div>
-                                    <div class="col-sm-5 text-div">
-                                       <div class="address-townhouse">
-                                                                              <h3 class="street-address">street</h3>
-                                          <h3 class="townhouse">vacation</h3>
-                                          <p>Flying Fish Cove,Christmas Island,Asia</p>
-                                       </div>
-                                       <div class="state-plot-home">
-                                          <p>Is this a lock-out unit ? : &nbsp;<span>Yes</span></p>
-                                          <p>Points Based Timeshare ? : &nbsp;<span>No</span></p>
-                                          <p>	Available Weeks ? : &nbsp;<span>2</span></p>
-                                          <p>Willing to exchange ? : &nbsp;<span>No</span></p>
-                                          <p>	Ownership Type ? : &nbsp;<span>Lease</span></p>
-                                       </div>
-                                       <div class="beds-baths-row">
-                                          <table> 
-                                             <tbody>
-                                                <tr>
-                                                   <td>
-                                                      <p><i class="fa fa-bed color-green" aria-hidden="true"></i>2</p>
-                                                   </td>
-                                                   <td>
-                                                      <p><i class="fa fa-bath color-black" aria-hidden="true"></i>1</p>
-                                                   </td>
-                                                   <td>
-                                                      <p><i class="fa fa-square color-black" aria-hidden="true"></i>500&nbsp;SqFt</p>
-                                                   </td>
-                                                   <td class="last-child">
-                                                      <p><span>Pets :&nbsp;</span>allowed</p>
-                                                   </td>
-                                                </tr>
-                                             </tbody>
-                                          </table>
-                                       </div>
-                                       <div class="col-sm-12 rent-list-price">
-                                          <div class="col-sm-6 rent">
-                                             <p>For Rent</p>
-                                          </div>
-                                          <div class="col-sm-6 list-price">
-                                             <p>$12,345.00</span></p>
-                                          </div>
-                                       </div>
-                                    </div>
-                                 </div>-->
-            </div>
-            <div class="col-sm-3 right-div">
-               <div class="col-sm-12 nested-div">
-                  <div class="explore-products">
-                     <div class="col-sm-12 bg-black">
-                        <h2>Explore other &nbsp;<span>Products</span></h2>
-                     </div>
-                     <div class="col-sm-12 bg-white">
-                        <div class="text">
-                           <p><i class="fa fa-key" aria-hidden="true"></i>
-                              For Sale Products</p>
+               <div class="col-sm-3 right-div">
+                  <div class="col-sm-12 nested-div">
+                     <div class="explore-products">
+                        <div class="col-sm-12 bg-black">
+                           <h2>Explore other &nbsp;<span>Products</span></h2>
                         </div>
-                        <div class="text m-bottom">
-                           <p><i class="fa fa-key" aria-hidden="true"></i>
-                              Timeshares / VRBO</p>
+                        <div class="col-sm-12 bg-white">
+                           <div class="text">
+                              <p><i class="fa fa-key" aria-hidden="true"></i>
+                                 For Sale Products</p>
+                           </div>
+                           <div class="text m-bottom">
+                              <p><i class="fa fa-key" aria-hidden="true"></i>
+                                 Timeshares / VRBO</p>
+                           </div>
                         </div>
                      </div>
                   </div>
-               </div>
-               <div class="col-sm-12 nested-div">
-                  <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
-                  <div class="buyers-div">
-                     <h2>Buyers</h2>
-                     <p>Find your dream home with us</p>
-                     <div class="btn-more-info">
-                        <a href="#" class="btn">More Info</a>
+                  <div class="col-sm-12 nested-div">
+                     <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
+                     <div class="buyers-div">
+                        <h2>Buyers</h2>
+                        <p>Find your dream home with us</p>
+                        <div class="btn-more-info">
+                           <a href="#" class="btn">More Info</a>
+                        </div>
                      </div>
                   </div>
-               </div>
-               <div class="col-sm-12 nested-div p-bottom-0">
-                  <img src="../../img/frontend/banner-2.png" class="img-responsive">  
-                  <div class="sellers-div">
-                     <h2>Sellers</h2>
-                     <div class="btn-more-info">
-                        <a href="#" class="btn">More Info</a>
+                  <div class="col-sm-12 nested-div p-bottom-0">
+                     <img src="../../img/frontend/banner-2.png" class="img-responsive">  
+                     <div class="sellers-div">
+                        <h2>Sellers</h2>
+                        <div class="btn-more-info">
+                           <a href="#" class="btn">More Info</a>
+                        </div>
                      </div>
-                  </div>
-                  <div class="bg-blue">
-                     <p>It's Free & Easy To List Your&nbsp;<span>Properties</span></p>
+                     <div class="bg-blue">
+                        <p>It's Free & Easy To List Your&nbsp;<span>Properties</span></p>
+                     </div>
                   </div>
                </div>
             </div>
          </div>
       </div>
    </div>
-
    <div class="row how-it-works-row">
       <div class="col-sm-12 nested-div">
          @include('frontend.common-home-icon.common_home_icon')
@@ -457,7 +395,7 @@
       </div>
    </div>
 </div>
-
+@endif
 
 @endsection
 @section('after-scripts')
