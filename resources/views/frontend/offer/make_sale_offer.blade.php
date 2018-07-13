@@ -19,14 +19,16 @@
                                 <h4>Make an Offer (Sale)</h4>
                             </div>
                         </div>
-                        <div class="panel"> 
+                        <div class="panel">
 
                             <!--<form class="form-horizontal" role="form" id="make-an-offer-form" method="post" enctype="multipart/form-data" action="{{-- route('frontend.make.offer.save') --}}" novalidate="novalidate">-->
                             {{ Form::open(['route' => 'frontend.make.offer.save', 'class' => 'form-horizontal','enctype'=>'multipart/form-data']) }}
+                            <input type="hidden" value="{{$id}}" name="property_id">
+                            <input type="hidden" value="Sale" name="type">
                             <div class="form-group">
                                 <div class="col-sm-12">
                                     <label for="inputEmail3">Tentative Offer Price:</label>                                
-                                    <input type="text" class="form-control" id="tentative_offer_price" data-rule-required="true" data-msg-required="Please enter the tentative offer price" data-rule-number="true" data-msg-number="Please enter valid price" data-rule-digits="true" data-msg-digits="Please only enter numbers!" class="form-control" name="tentative_offer_price">
+                                    <input type="number" class="form-control" id="tentative_offer_price" data-rule-required="true" data-msg-required="Please enter the tentative offer price" data-rule-number="true" data-msg-number="Please enter valid price" data-rule-digits="true" data-msg-digits="Please only enter numbers!" class="form-control" name="tentative_offer_price">
                                 </div>
                             </div>
 
@@ -49,7 +51,7 @@
                                 <div class="form-group">
                                     <label for="inputEmail3" class="col-sm-12">Percentage of Price</label>
                                     <div class="col-sm-12">
-                                        <input style="margin-bottom: 2px;"  type="text" data-rule-notboth="input[name=&quot;fixed_amount&quot;]" data-msg-notboth="Please enter Percentage of Price or Fixed $ Amount only, do not fill out both fields" id="percentage_of_price" class="form-control span8" name="percentage_of_price">
+                                        <input style="margin-bottom: 2px;"  type="number" data-rule-notboth="input[name=&quot;fixed_amount&quot;]" data-msg-notboth="Please enter Percentage of Price or Fixed $ Amount only, do not fill out both fields" id="percentage_of_price" class="form-control span8" name="percentage_of_price">
                                     </div>
                                     <label for="inputEmail3" class="col-sm-12 offer-text">(Usually &lt; 1%)</label>
                                 </div>
@@ -60,7 +62,7 @@
                                 <div class="form-group">
                                     <label for="inputEmail3" class="col-sm-12">Fixed $ Amount</label>
                                     <div class="col-sm-12">
-                                        <input style="margin-bottom: 2px;"  type="text" id="fixed_amount" data-rule-notboth="input[name=&quot;percentage_of_price&quot;]" data-msg-notboth="Please enter Percentage of Price or Fixed $ Amount only, do not fill out both fields" class="form-control ps span8" name="fixed_amount">
+                                        <input style="margin-bottom: 2px;"  type="number" id="fixed_amount" data-rule-notboth="input[name=&quot;percentage_of_price&quot;]" data-msg-notboth="Please enter Percentage of Price or Fixed $ Amount only, do not fill out both fields" class="form-control ps span8" name="fixed_amount">
                                     </div>
                                     <label for="inputEmail3" class="col-sm-12 offer-text">(Usually &lt; 1% of Selling Price)</label>
                                 </div>    
@@ -139,7 +141,7 @@
                                     <input type="text" id="document-title-input" class="form-control" name="source_of_cash">
                                 </div>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="inputEmail3" class="col-sm-12 offer-text"><b>Helpful Hint! –</b>If you require bank financing and are not currently pre-qualified for a loan, you should speak with a lender before entering any contracts for real estate!</label>
                             </div>
@@ -170,14 +172,8 @@
                                 </div>
                             </div>
 
-
-
-
-
-
                             {{ Form::close() }}
                             <!--</form>-->
-
                         </div>
                     </div>
                 </div>
@@ -189,40 +185,32 @@
 @section('after-scripts')
 
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
-<script type="text/javascript">
-                                        $(function () {
-                                            $("input[name='closing_cost_requested']").click(function () {
-                                                if ($("#chkYes").is(":checked")) {
-                                                    $("#cost").show();
-                                                } else {
-                                                    $("#cost").hide();
-                                                }
-                                            });
-                                        });
-</script>
-
-<script type="text/javascript">
-    $(function () {
-        $("input[name='qualification_documents']").click(function () {
-            if ($("#cashYes").is(":checked")) {
-                $("#cash").show();
-            } else {
-                $("#cash").hide();
-            }
-        });
+<script>
+$(document).ready(function () {
+    $("input[name='closing_cost_requested']").click(function () {
+        if ($("#chkYes").is(":checked")) {
+            $("#cost").show();
+        } else {
+            $("#cost").hide();
+        }
     });
-</script>
 
-<script type="text/javascript">
-    $(function () {
-        $("input[name='any_contingencies']").click(function () {
-            if ($("#contingenciesyes").is(":checked")) {
-                $("#contingencies").show();
-            } else {
-                $("#contingencies").hide();
-            }
-        });
+
+    $("input[name='qualification_documents']").click(function () {
+        if ($("#cashYes").is(":checked")) {
+            $("#cash").show();
+        } else {
+            $("#cash").hide();
+        }
     });
+    $("input[name='any_contingencies']").click(function () {
+        if ($("#contingenciesyes").is(":checked")) {
+            $("#contingencies").show();
+        } else {
+            $("#contingencies").hide();
+        }
+    });
+});
 </script>
 
 @endsection
