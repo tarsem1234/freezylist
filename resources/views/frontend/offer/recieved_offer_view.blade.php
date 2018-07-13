@@ -18,11 +18,419 @@
     <!--    <h4>Offer To : {{ $owner->user_profile->full_name }}</h4>-->
     @endif
 
-    <div class="container offers-page">
-        <div class="row">
-            <div class=""> <h4>Offer To : aman chandra</h4></div>
-            <div class="" id="mymessagesviewreply-box">
-                <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+
+                
+                
+                
+        <div class="container offers-page">
+            <div class="row">
+                <div class=""> <h4>Recieved To : aman chandra</h4></div>
+                <div class="" id="mymessagesviewreply-box">
+                    <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0"></table>
+
+    <div>
+
+        <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+
+            <tbody>
+                <tr>
+
+                <td>  <p><strong>Tentative Rent/Month Price Offer :</strong> $12,222</p></td>
+
+                <td><p><strong>Listing Type :</strong> rent</p></td>
+
+                </tr>
+
+                <tr>
+
+                <td><p><strong>Name :</strong> rent</p></td>
+
+                <td>&nbsp;</td>
+
+                </tr>
+
+                <tr>
+                <td><p><strong>Email :</strong> rent@rent.com</p></td>
+                </tr>
+                
+                <tr>
+                 <td><p><strong>Phone :</strong> 234567654</p></td>
+                </tr>
+
+                <tr>
+                <td><p><strong>Lease Term:</strong> Less than 6 Months</p></td>
+                </tr>
+
+                <tr>
+               <td style="vertical-align:top"> <b>Information on the Rental Process and Tenant Screening:</b><a href="#" target="_blank" style="color:#2261a0;">Rental Process Guidance</a></td>
+                </tr>
+                <tr>
+                <td><p><strong>Desired Date of Occupancy:</strong> 2018/07/27 13:50</p></td>
+               </tr>
+
+                <tr>
+                <td><p><strong>Total months to lease the property :</strong> 5</p></td>
+                </tr>
+
+                <tr>
+                <td><p><strong>Have Pet(s)? :</strong> Yes</p></td>
+                </tr>
+
+                <tr>
+                <td colspan="2"><p><strong>Pet Type(s) :</strong> Dogs, Cats</p></td>
+                </tr>
+
+                <tr>
+                <td colspan="2"><p><strong>Other Details :</strong> NA</p></td>
+                </tr>
+
+                <tr>
+                <td> <p><strong>Status :</strong> pending</p></td>
+            </tr>
+                
+                <tr>
+<td><p><strong>Offer Date :</strong> 2018-07-12 01:22:16</p></td>
+                </tr>
+
+
+            </tbody>
+        </table>
+
+
+        <div style="text-align: right;">
+                         <a href="myoffers.php"> <button type="button" class="btn btn-default">Back</button></a>
+
+
+            <a href="#" target="_blank"> <button type="button" class="btn btn-default">Related Listing</button></a>
+            <button type="button" data-id="2" data-toggle="modal" data-target="#confirm-accept_75" class="btn btn-default">Accept</button>
+            <div class="modal fade" id="confirm-accept_75" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-body">
+
+                            <div class="row">
+
+                                <div class="err" id="add_err_fav_con"></div>
+
+                                <div class="col-md-12 col-sm-12" id="favdiv">
+
+                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+
+                                        <div id="usersignip-form">
+
+                                            <div class="form-group">
+
+                                                <div>
+
+                                                    <p>Are you sure you want to accept this offer?</p>
+
+                                                    <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="acceptrecord('75', '243');" style="width: 100px;">
+
+                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+           <button type="button" data-id="1" data-toggle="modal" data-target="#confirm-reject_75" class="btn btn-default">Reject</button>
+
+
+             <div class="modal fade" id="confirm-reject_75" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-body">
+
+                            <div class="row">
+
+                                <div class="err" id="add_err_fav_con"></div>
+
+                                <div class="col-md-12 col-sm-12" id="favdiv">
+
+                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+
+                                        <div id="usersignip-form">
+
+                                            <div class="form-group">
+
+                                                <div>
+
+                                                    <p>Are you sure you want to reject this offer?</p>
+
+                                                    <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="rejectrecord('75', '243');" style="width: 100px;">
+
+                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <button type="button" id="toggle" class="btn btn-default">Counter Offer</button>
+        </div>
+
+        <div id="flip" style="">
+            <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form" method="post" enctype="multipart/form-data" action="#" novalidate="novalidate">
+                <div class="form-group">
+                    <label for="" class="col-sm-4 control-label">Counter Offer Price</label>
+                    <div class="col-sm-6">
+                        <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" data-msg-required="Please enter the price" value="" placeholder="Enter your counter offer price" aria-required="true">
+                    </div>
+                </div>
+                <div>
+
+                    <div class="form-group">
+                        <label for="" class="col-sm-4 control-label">&nbsp;</label>
+                        <div class="col-sm-6">
+                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Send">
+                            <button type="button" style="margin-top:20px;" id="toggleclose" class="btn btn-default">Cancel</button>
+                        </div>
+                    </div> 
+                </div>
+            </form>
+        </div>        
+
+
+        <div class="jumbotron" id="mymessagesviewreply-box">
+
+            <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+                <tbody><tr>
+
+                    <td><p><strong>Counter Offer Price :</strong> $12,222</p></td>
+
+                    <td><p><strong>Date :</strong> 2018-07-13 04:25:39</p></td>
+
+                    <td><p> <!--<button style="margin-top:20px;" type="button" id="toggle1" class="btn btn-default">Decline & Counter</button>--> </p></td>
+
+                    </tr>
+
+                    <tr>
+
+                    <td colspan="3">
+
+                        <div id="fliprecount" style="display:none;">
+
+                            <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form-re-count" method="post" enctype="multipart/form-data" action="http://www.freezylist.com/myrentoffersviewreply.php?touserid=236&amp;offerid=75&amp;type=rent&amp;listingid=79&amp;ownerid=243" novalidate="novalidate">
+
+
+
+                                <div class="form-group">
+
+                                    <label for="inputEmail3" class="col-sm-7 control-label">New Counter Offer Price</label>
+
+                                    <div class="col-sm-5">
+
+                                        <input type="text" id="offer_price" class="form-control" name="offer_price_re_counter" data-rule-number="true" data-rule-digits="true" data-rule-required="true" data-msg-number="Please enter valid price" data-msg-digits="Please only enter numbers!" data-msg-required="Please enter the price" value="" placeholder="Enter your counter offer price" aria-required="true">
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+                                <div class="form-group">
+
+                                    <div class="col-sm-12">
+
+                                        <input type="submit" class="btn btn-default" name="submitrecount" id="inputbutton" value="Send">
+
+                                        <button type="button" style="margin-top:20px;" id="toggle1close" class="btn btn-default">Cancel</button>
+
+                                    </div></div>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                    <td></td>
+
+                    <td></td>
+
+                    </tr>
+
+
+                    <tr>
+
+                    <td><p><strong>Counter Offer Price :</strong> $1,111</p></td>
+
+                    <td><p><strong>Date :</strong> 2018-07-13 04:25:03</p></td>
+
+                    <td><p> <strong>Sent By You </strong>
+
+                        </p></td>
+
+                    </tr>
+
+                    <tr>
+
+                    <td colspan="3">
+
+                        <div id="fliprecount" style="display:none;">
+
+                            <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form-re-count" method="post" enctype="multipart/form-data" action="http://www.freezylist.com/myrentoffersviewreply.php?touserid=236&amp;offerid=75&amp;type=rent&amp;listingid=79&amp;ownerid=243">
+
+
+
+                                <div class="form-group">
+
+                                    <label for="inputEmail3" class="col-sm-7 control-label">New Counter Offer Price</label>
+
+                                    <div class="col-sm-5">
+
+                                        <input type="text" id="offer_price" class="form-control" name="offer_price_re_counter" data-rule-number="true" data-rule-digits="true" data-rule-required="true" data-msg-number="Please enter valid price" data-msg-digits="Please only enter numbers!" data-msg-required="Please enter the price" value="" placeholder="Enter your counter offer price">
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+                                <div class="form-group">
+
+                                    <div class="col-sm-12">
+
+                                        <input type="submit" class="btn btn-default" name="submitrecount" id="inputbutton" value="Send">
+
+                                        <button type="button" style="margin-top:20px;" id="toggle1close" class="btn btn-default">Cancel</button>
+
+                                    </div></div>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                    <td></td>
+
+                    <td></td>
+
+                    </tr>
+
+
+                    <tr>
+
+                    <td><p><strong>Counter Offer Price :</strong> $200</p></td>
+
+                    <td><p><strong>Date :</strong> 2018-07-12 01:24:01</p></td>
+
+                    <td><p> <strong>Sent By You </strong>
+
+                        </p></td>
+
+                    </tr>
+
+                    <tr>
+
+                    <td colspan="3">
+
+                        <div id="fliprecount" style="display:none;">
+
+                            <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form-re-count" method="post" enctype="multipart/form-data" action="http://www.freezylist.com/myrentoffersviewreply.php?touserid=236&amp;offerid=75&amp;type=rent&amp;listingid=79&amp;ownerid=243">
+
+
+
+                                <div class="form-group">
+
+                                    <label for="inputEmail3" class="col-sm-7 control-label">New Counter Offer Price</label>
+
+                                    <div class="col-sm-5">
+
+                                        <input type="text" id="offer_price" class="form-control" name="offer_price_re_counter" data-rule-number="true" data-rule-digits="true" data-rule-required="true" data-msg-number="Please enter valid price" data-msg-digits="Please only enter numbers!" data-msg-required="Please enter the price" value="" placeholder="Enter your counter offer price">
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+                                <div class="form-group">
+
+                                    <div class="col-sm-12">
+
+                                        <input type="submit" class="btn btn-default" name="submitrecount" id="inputbutton" value="Send">
+
+                                        <button type="button" style="margin-top:20px;" id="toggle1close" class="btn btn-default">Cancel</button>
+
+                                    </div></div>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                    <td></td>
+
+                    <td></td>
+
+                    </tr>
+
+
+                </tbody></table> 
+
+
+
+
+
+        </div>  
+
+    </div>
+
+
+    </div>
+
+                
+                </div>
+
+
+    </div>
+
+
+
+<!--                <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
                     <tbody>
                         <tr>
                         <td><p><strong>Offer Price :</strong> <span>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </span></p></td>
@@ -74,17 +482,17 @@
                         </tr>
                     </tbody>
                 </table>
-
-
+-->
+<!--
                 <div class="bottom_btns text-center">
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
                     <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
                     <?php if ($offer->status == 0) { ?>
-                        <!--<a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>-->
+                        <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>
                         <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
                         <a href="{{route('frontend.offer')}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>
                     <?php } ?>
-                </div>
+                </div>-->
             </div>
         </div>
     </div>
