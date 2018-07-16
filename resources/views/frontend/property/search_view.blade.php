@@ -10,7 +10,8 @@
 @section('content')
 <div class="row">
    <div class="rent-listings-bg-img">
-      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
+      <!--<img src="/img/frontend/common_banner.jpg" class="img-responsive" />-->
+      <img src="{{URL::asset('/img/frontend/common_banner.jpg')}}" alt="common_banner img" class="img-responsive">
       <div class="rent-listings-text">
          @if(isset($search))
          <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
@@ -38,7 +39,7 @@
             </div>
          </div>  
          <div class="col-sm-12 img-filter">
-            <img src="../../img/frontend/filter.jpg" class="img-responsive">
+            <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
          </div>
          {{ Form::open(['route' => 'frontend.searchedProperty', 'class' => 'form-horizontal', 'method'=>'get']) }}
          <div class="col-sm-12 form-search-property">
@@ -46,8 +47,25 @@
                <div class="col-sm-2 formItem">
                   <div class="formField">
                      <select class="form-control" name="type" id="type">
-                        <option value="Sale">Sale</option>
-                        <option value="Rent">Rent</option>
+                        <option disabled="disabled">Please select property</option>
+                        <option value="Rent" <?php
+                        if (isset($type) && !empty($type)) {
+                           if ($type == config('constant.property_type.1')) {
+                              ?>
+                                      selected="selected" 
+                                      <?php
+                                   }
+                                }
+                                ?>>Rent</option>
+                        <option value="Sale" <?php
+                        if (isset($type) && !empty($type)) {
+                           if ($type == config('constant.property_type.2')) {
+                              ?>
+                                      selected="selected" 
+                                      <?php
+                                   }
+                                }
+                                ?>>Sale</option>
                      </select>
                   </div>
                </div>
@@ -236,7 +254,7 @@
    </div>
    <div class="col-sm-7 house-images-row"> 
       <div class="col-sm-12 properties-for-sale-heading">
-         <img src="../../img/frontend/home_icon.png" class="img-responsive">
+         <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
          <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
             <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
          <?php } else { ?>
@@ -300,7 +318,7 @@
          <div class="row">
             <div class="col-sm-12  properties-for-rent-div">
                <div class="col-sm-12 properties-for-rent-text">
-                  <img src="../../img/frontend/home_icon.png" class="img-responsive">
+                  <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
                   <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                      <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
                   <?php } else { ?>
@@ -383,7 +401,7 @@
                      </div>
                   </div>
                   <div class="col-sm-12 nested-div">
-                     <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
+                     <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
                      <div class="buyers-div">
                         <h2>Buyers</h2>
                         <p>Find your dream home with us</p>
@@ -393,7 +411,7 @@
                      </div>
                   </div>
                   <div class="col-sm-12 nested-div p-bottom-0">
-                     <img src="../../img/frontend/banner-2.png" class="img-responsive">  
+                     <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
                      <div class="sellers-div">
                         <h2>Sellers</h2>
                         <div class="btn-more-info">
@@ -414,7 +432,7 @@
          @include('frontend.common-home-icon.common_home_icon')
          <h2>How it works</h2>
          <h4>Simple Solution - Amazing Results!</h4>
-         <img src="../../img/frontend/work.jpg" class="img-responsive img-work">  
+         <img src="{{URL::asset('/img/frontend//work.jpg')}}" alt="work img" class="img-responsive img-work">
       </div>
    </div>
 </div>
@@ -450,7 +468,7 @@
                               $(".images-row").hide();
                            });
                            $(document).on('click', '.btn-map-view', function () {
-                              console.log('div')
+//                              console.log('div')
                               $(".images-row").show();
                               $(".list-view-section").hide();
                            });

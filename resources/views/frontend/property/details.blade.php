@@ -90,11 +90,17 @@
       <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
          <a href="#" class="btn">Get Directions</a>
       </div>
+      @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user->id))
       <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-         <a href="#" class="btn">Schedule a Viewing</a>
+         @if(!Auth::check())
+         <a href="{{route('frontend.auth.login')}}" class="btn">Schedule a Viewing</a>
+         @else
+         <a href="" class="btn">Schedule a Viewing</a>
+         @endif
       </div>
+      @endif
       <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
-         <a href="#" class="btn">Phone: {{$property->user->phone_no??""}}</a>
+         <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
       </div>
    </div>
 </div>
@@ -103,12 +109,13 @@
       <div class="col-sm-12 price-heading">
          <h4 class="bld">Price :<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
          <div class="btns-price-row">
-            @if(Auth::id() == $property->user->id)
-            <a href="#" class="btn btn-your-own-property">Your Own Property</a>
+            @if(Auth::check())
+            <a class="btn btn-your-own-property">Your Own Property</a>
+            @else 
             @endif
             <a href="#" class="btn btn-contact-seller">Contact Seller</a>
          </div>
-      </div>
+      </div>   
       <div class="col-sm-12 property-info-tabs">
          <ul id="ere-features-tabs" class="nav nav-tabs ">
             <li><a href="" class="overview btn" data-show="overview-details" data-toggle="tab" aria-expanded="true">Overview</a>
@@ -466,7 +473,7 @@
    </div>  
 </div>
 <div class="col-sm-12 btn-back">
-   <a href="{{ route('frontend.propertySearch') }}" class="btn">Back</a>
+   <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
 
 @endsection

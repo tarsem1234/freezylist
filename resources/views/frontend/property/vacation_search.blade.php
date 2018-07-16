@@ -32,7 +32,7 @@
                </div>
             </div>  
             <div class="col-sm-12 img-filter">
-               <img src="../../img/frontend/filter.jpg" class="img-responsive">
+               <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
             </div>
             {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get']) }}
             <div class="col-sm-12 form-search-property">
@@ -214,15 +214,15 @@
       </div> 
    </div>
 </div>
-{{ dump($search->toArray()) }}
 @if(isset($search) )
+
 <div class="row images-row" style="display: block;">
    <div class="col-sm-5 img-map">
       <div id="map"></div>
    </div>
    <div class="col-sm-7 house-images-row"> 
       <div class="col-sm-12 properties-for-sale-heading">
-         <img src="../../img/frontend/home_icon.png" class="img-responsive">
+         <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
          <h2>Available Vacation Properties</h2>
       </div>
       <div class="col-sm-12 nested-divs first-img-row">
@@ -283,7 +283,7 @@
          <div class="row">
             <div class="col-sm-12  properties-for-rent-div">
                <div class="col-sm-12 properties-for-rent-text">
-                  <img src="../../img/frontend/home_icon.png" class="img-responsive">
+                  <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
                   <h2>Properties For Vacational Rental</h2>
                </div>
 
@@ -360,7 +360,7 @@
                      </div>
                   </div>
                   <div class="col-sm-12 nested-div">
-                     <img src="../../img/frontend/banner-1.png" class="img-responsive"> 
+                     <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
                      <div class="buyers-div">
                         <h2>Buyers</h2>
                         <p>Find your dream home with us</p>
@@ -370,7 +370,7 @@
                      </div>
                   </div>
                   <div class="col-sm-12 nested-div p-bottom-0">
-                     <img src="../../img/frontend/banner-2.png" class="img-responsive">  
+                     <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
                      <div class="sellers-div">
                         <h2>Sellers</h2>
                         <div class="btn-more-info">
@@ -391,7 +391,7 @@
          @include('frontend.common-home-icon.common_home_icon')
          <h2>How it works</h2>
          <h4>Simple Solution - Amazing Results!</h4>
-         <img src="../../img/frontend/work.jpg" class="img-responsive img-work">  
+         <img src="{{URL::asset('/img/frontend/work.jpg')}}" alt="work img" class="img-responsive img-work">
       </div>
    </div>
 </div>
@@ -415,11 +415,6 @@ $(document).ready(function () {
    }
    initMap();
    $("#booking-datetimepicker").datetimepicker();
-//   $("span").removeClass(".ui-icon-circle-triangle-w").addClass(".fa fa-caret-square-o-left");
-//   $(".datepicker").click(function(){
-//   $("span.ui-icon-circle-triangle-w").replaceWith($(".fa fa-caret-square-o-left"));
-//    });
-
 
    $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
       var $this = $(this);
@@ -438,7 +433,7 @@ $(document).ready(function () {
       $(".images-row").hide();
    });
    $(document).on('click', '.btn-map-view', function () {
-      console.log('div')
+//      console.log('div')
       $(".images-row").show();
       $(".list-view-section").hide();
    });

@@ -2,112 +2,126 @@
 @import "dashboard";
 @import "sale-rent-search";
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color:red; 
+   font-family: 'Poppins', sans-serif;
+   background-color:red; 
 }
 .list-view-section{
-    p {
-        margin-bottom: 7px;
-    }  
+   p {
+      margin-bottom: 7px;
+   }  
 }
 .images-row{
-    p {
-        margin-bottom: 0px;
-        padding-bottom: 3px;
-    }
+   p {
+      margin-bottom: 0px;
+      padding-bottom: 3px;
+   }
 }
 .no-padding {
-    padding: 0  !important  ;
+   padding: 0  !important;
 }
 
 .table > tbody > tr > td{
-    border-top: 0px solid #ddd  !important;
+   border-top: 0px solid #ddd  !important;
 }
 .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .address-townhouse .townhouse {
-    margin-bottom: 0 !important;
+   margin-bottom: 0 !important;
 }
 .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .beds-baths-row {
-    padding: 15px 0 !important;
+   padding: 15px 0 !important;
 }
 .images-row .house-images-row .first-img-row {
-    margin-top: 20px  !important;
+   margin-top: 20px  !important;
 }
 .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row {
-    margin-bottom: 20px  !important;
+   margin-bottom: 20px  !important;
 }
 .images-row .house-images-row .nested-divs .images .img-bottom-div table .nested-all-divs p {
-    line-height: 15px !important;
+   line-height: 15px !important;
 }
 
 .vacation-rental{ 
-    .text-color{
-        padding: 5px 10px  !important;
-        background: green  !important;
-        border-radius: 20px  !important;
-        margin-left: 11px !important;
-        font-size: 16px !important;
-    }
-    .right-text {
-        float: right 
-    }
-    .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .list-price p {
-        line-height: 15px !important;
-    }
-    .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .rent p{
-        line-height: 15px !important;
-    }
+   .text-color{
+      padding: 5px 10px  !important;
+      background: green  !important;
+      border-radius: 20px  !important;
+      margin-left: 11px !important;
+      font-size: 16px !important;
+   }
+   .right-text { 
+      float: right;
+   }
+   .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .list-price p {
+      line-height: 15px !important;
+      margin-top: 10px !important;  
+   }
+   .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .rent p{
+      margin-top: 10px !important; 
+      line-height: 15px !important;
+   }
 
-    .select__arrow {
-        position: absolute;
-        top: 21px;
-        right: 15px;
-    }
-    .form-control {
-        padding: 12px 12px !important;
-    }
-    .formItem {
-        margin-top: 20px;
-    }
+   .select__arrow {
+      position: absolute;
+      top: 21px;
+      right: 15px;
+   }
+   .form-control {
+      padding: 12px 12px !important;
+   }
+   .formItem {
+      margin-top: 20px;
+   }
 
 }
 .images-row {
-    padding-bottom:65px;
-    display:block  !important;
+   padding-bottom:65px;
+   display:block  !important;
 }
 
 .list-view-section {
-    display:block  !important;
+   display:block  !important;
 }
 
-
-
-
-
 .list-view-section .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2 {
-    font-size: 24px;
-    line-height: 31px;
+   font-size: 24px;
+   line-height: 31px;
 }
 
 
 @media screen and (max-width: 767px) {
 
-.list-view-section .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2,.list-view-section .how-it-works-row .nested-div h2,.images-row .house-images-row .properties-for-sale-heading h2 {
-    font-size: 22px ! important;
-    font-weight: 700  ! important;
-}
-.list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .image-div, .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div {
-    padding: 0px 0px  ! important;
-}
-    .images-row{
+   .list-view-section .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2,.list-view-section .how-it-works-row .nested-div h2,.images-row .house-images-row .properties-for-sale-heading h2 {
+      font-size: 22px ! important;
+      font-weight: 700  ! important;
+   }
+   .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .image-div, .list-view-section .properties-for-rent-row .container .row .left-div .left-div-row .text-div {
+      padding: 0px 0px  ! important;
+   }
+   .images-row{
 
-        .house-images-row {
-            .properties-for-sale-heading {
-                h2 {
-                    font-size: 22px;
-                    line-height: 26px;
-                }
+      .house-images-row {
+         .properties-for-sale-heading {
+            h2 {
+               font-size: 22px;
+               line-height: 26px;
             }
-        }
-    }
+         }
+      }
+   }
+}
 
+
+.img-slider-row {
+   .right-div-data {
+      .additional-features-row {
+         .prop-name-price {
+            float:left;  
+            h3 {
+               float:left !important;
+            }
+         }
+         .negotiable {
+            float: right !important;
+         }
+      }
+   }
 }

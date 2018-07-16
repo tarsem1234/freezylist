@@ -1,4 +1,3 @@
-{{ dump($vacation) }}
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
 
@@ -27,9 +26,13 @@
    <div class="col-sm-8 col-xs-12 right-div-data"> 
       @if( isset($vacation) )
       <div class="col-sm-12 additional-features-row">
-         <h3 style="float: left;">{{$vacation->property_name}}</h3>
-         <h3>Rental Price :<span>$&nbsp;{{$vacation->price}}</span> </h3>
-         <h3>Negotiable ?<span class="text-color">{{config('constant.rental_price_negotiable.'.$vacation->rental_price_negotiable)??""}}</span></h3>
+         <div class="prop-name-price">
+            <h3>{{$vacation->property_name}}</h3><br>
+            <h3>Rental Price :<span>$&nbsp;{{$vacation->price}}</span> </h3>
+         </div>
+         <div class="negotiable">
+            <h3>Negotiable ?<span class="text-color">{{config('constant.rental_price_negotiable.'.$vacation->rental_price_negotiable)??""}}</span></h3>
+         </div>
       </div>
       @endif
 
@@ -79,10 +82,17 @@
          </table>
 
       </div>
+
       <div class="col-sm-12 col-xs-12 all-buttons right-div table-responsive no-padding">
+         @if(!Auth::check() || (Auth::check() && Auth::user()->id != $vacation->user_id))
          <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-            <a href="#" class="btn">View Availability</a>
+            @if(!Auth::check())
+            <a href="{{route('frontend.auth.login')}}" class="btn">View Availability</a>
+            @else
+            <a href="" class="btn">View Availability</a>
+            @endif
          </div>
+         @endif
          <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
             <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
          </div>
@@ -94,13 +104,14 @@
    <div class="price-property-info-tabs">
       <div class="col-sm-12 price-heading">
          <h4 class="bld">Price :<span>$&nbsp;@if($vacation->price){{ $vacation->price }} @else {{ $notAvailable }} @endif </span></h4>
-          <div class="btns-price-row">
+         <div class="btns-price-row">
             @if(Auth::id() == $vacation->user_id)
             <a href="#" class="btn btn-your-own-property">Your Own Property</a>
-            @endif
+            @else
             <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+            @endif
          </div>
-         
+
       </div>
       <div class="col-sm-12 property-info-tabs">
          <ul id="ere-features-tabs" class="nav nav-tabs ">
@@ -151,7 +162,7 @@
                            </tr>
                            <tr class="">
                               <th class="table-heading">Check-In Day:</th>
-                              <td>@if($vacation->availableWeeks){{$vacation->availableWeeks[0]->checkin_day}} @endif </td>
+                              <td>@if($vacation->availableWeeks){{$vacation->availableWeeks[0]->checkin_day}} @else {{ $notAvailable }}  @endif </td>
                            </tr>
                         </tbody>
                      </table>
@@ -163,29 +174,28 @@
                         <tbody>
                            <tr>
                               <th class="table-heading">Available for Sale?</th>
-                              <td>Yes</td>
+                              <td>@if($vacation->is_available_for_sale){{config('constant.is_available_for_sale.'.$vacation->is_available_for_sale)??""}} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="bg-grey">
                               <th class="table-heading">Annual Maint. Fees ($):</th>
-                              <td>7410 </td>
+                              <td>@if($vacation->annual_maintenance_fees){{$vacation->annual_maintenance_fees}} @else {{ $notAvailable }}  @endif</td>
                            </tr>
                            <tr>
                               <th class="table-heading">Ownership Type :</th>
-                              <td>Deed</td>
+                              <td>@if($vacation->ownership_type){{config('constant.ownership_type.'.$vacation->ownership_type)??""}} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="bg-grey">
                               <th class="table-heading">Sale Price ($):</th>
-                              <td>123 </td>
+                              <td>@if($vacation->sale_price){{$vacation->sale_price}} @else {{ $notAvailable }}  @endif</td>
                            </tr>
                            <tr>
-                              <th class="table-heading">Points(#)</th>
-                              <td>NA</td>
+                              <th class="table-heading">Points(#):</th>
+                              <td>@if($vacation->how_many_points){{$vacation->how_many_points}} @else {{ $notAvailable }} @endif </td>
                            </tr>
                            <tr class="bg-grey">
                               <th class="table-heading">Lease Expiration :</th>
-                              <td>2022 </td>
+                              <td>@if($vacation->lease_expire_year){{$vacation->lease_expire_year}} @else {{ $notAvailable }} @endif </td>
                            </tr>
-
                         </tbody>
                      </table>
                   </div>
@@ -195,49 +205,39 @@
          <div class="row interior-features all-headings-values bg-grey">
             <div class="col-sm-12">
                <h2>Exchange Locations</h2>
-               <span>
-                  <p>Willing to exchange :No</br>
-                     Noted Exchange Locations :kale panni</p>
-               </span>
+               <div>
+                  <p>Willing to exchange :
+                     <span>
+                        @if($vacation->exchange_timeshare){{config('constant.exchange_timeshare.'.$vacation->exchange_timeshare)??""}} @else {{ $notAvailable }} @endif
+                     </span>
+                     </br>
+                     Noted Exchange Locations :
+                     <span>
+                        @if($vacation->locations){{$vacation->locations}} @else {{ $notAvailable }} @endif
+                     </span></p>
+               </div>
             </div>
          </div>
-
-         <!--<div class="row">-->
-         <!--            <div class="btn-favorite"> 
-                         <a href="#" class="btn">Favorites</a>
-                     </div>  -->
       </div>
       <div id="photos-details" style="display: none;">
          <div class="col-sm-12 all-headings-values p-right-0">
             <h2>Photo Gallery</h2>
-            <div class="col-sm-4 img-photo-gallery">
-               <img src="../../img/frontend/house-1.jpg" alt="" class="img-responsive">
-            </div> 
-            <div class="col-sm-4 img-photo-gallery">
-               <img src="../../img/frontend/house-2.jpg" alt="" class="img-responsive">
-            </div> 
-
+            <?php if ($vacation->images) { ?>
+               @foreach($vacation->images as $image)
+               <div class="col-sm-4 img-photo-gallery">
+                  <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+               </div> 
+               @endforeach
+            <?php } else { ?>
+               <p>NA</p>
+            <?php } ?>    
          </div>
       </div>
    </div>  
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="col-sm-12 btn-back">
-   <a href="#" class="btn">Back</a>
+   <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
 
 @endsection
