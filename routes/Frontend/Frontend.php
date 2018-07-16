@@ -37,7 +37,7 @@ Route::get('help', 'PageController@help')->name('help');
 Route::get('document-portal', 'PageController@documentPortal')->name('documentPortal');
 
 // Rent Sale search
-Route::get('property/search-view', 'PropertyController@propertySearch')->name('propertySearch');
+Route::get('property/search-view/{type?}', 'PropertyController@propertySearch')->name('propertySearch');
 Route::get('property/searched-view',
     'PropertyController@searchedProperty')->name('searchedProperty');
 Route::get('property/details/{id}/{type?}', 'PropertyController@propertyDetails')->name('propertyDetails');

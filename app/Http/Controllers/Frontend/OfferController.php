@@ -11,6 +11,8 @@ use App\Models\Property;
 use App\Models\CounterSaleOffer;
 use App\Models\Access\User\User;
 use Auth;
+use Mail;
+use App\Mail\Frontend\SendOffer;
 
 class OfferController extends Controller
 {
@@ -52,7 +54,8 @@ class OfferController extends Controller
                     return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
                 }
             }
-            if ($data['type'] == config('constant.property_type.2')) {
+            if ($data['type'] == config('constant.property_type.2') && Auth::id()
+                != $existigProperty->user_id) {
                 $offer = new SaleOffer();
 
                 $offer->tentative_offer_price = $data['tentative_offer_price'];
@@ -87,8 +90,10 @@ class OfferController extends Controller
 
                     return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
                 }
-            } else if ($data['type'] == config('constant.property_type.1')) {
+            } else if ($data['type'] == config('constant.property_type.1') && Auth::id()
+                != $existigProperty->user_id) {
                 if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
+
                     $pets_type = implode(", ", $data['pets_type']);
                 }
                 $offer                    = new RentOffer();
@@ -110,9 +115,31 @@ class OfferController extends Controller
                 $offer->agree                 = 1;
                 $offer->status                = config('constant.inverse_offer_status.pending');
 
+
                 if ($offer->save()) {
 
-                    return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
+                    $owner         = $existigProperty->user_id;
+                    $sender        = Auth::id();
+                    $to            = $data['email'];
+                    $viewOfferLink = route('frontend.recieved.view.offer',
+                        ['offer_id' => $offer->id,
+                        'type' => config('constant.property_type.'.$existigProperty->property_type),
+                        'property_id' => $data['property_id'],
+                        'owner_id' => $owner]);
+                    $propertyLink  = route('frontend.propertyDetails',
+                        $existigProperty->id);
+                    Mail::send('frontend.offer.rent_offer_mail',
+                        ['viewOfferLink' => $viewOfferLink,
+                        'propertyLink' => $propertyLink,
+                        'owner' => $owner,
+                        'sender' => $sender],
+                        function($mg) use($to) {
+                        $mg->to($to)
+                            ->subject('Freezylist : Offer recieved');
+                    });
+
+                    return redirect()->route('frontend.sent.offers')->with([
+                            'flash_success' => 'Offer sent successfully.']);
                 }
             }
         }
@@ -157,8 +184,13 @@ class OfferController extends Controller
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 //        dump($owner->toArray());
-            $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
-//            dd($offer->toArray());
+            if ($request->type == config('constant.property_type.1')) {
+                $offer = RentOffer::where('id', $request->offer_id)->with(['property',
+                        'rent_counter_offers'])->first();
+            } elseif ($request->type == config('constant.property_type.2')) {
+                $offer = SaleOffer::where('id', $request->offer_id)->with(['property',
+                        'sale_counter_offers'])->first();
+            }
 
             return view('frontend.offer.recieved_offer_view',
                 ['offer' => $offer, 'owner' => $owner]);

@@ -42,13 +42,43 @@ class PropertyController extends Controller
      */
     public function rentsList()
     {
-        $properties = Property::where('user_id', Auth::id())->where('property_type',
+        $properties = Property::where('user_id', Auth::id())
+            ->where('property_type',
                 config('constant.inverse_property_type.Rent'))
+            ->where('status',
+                config('constant.inverse_property_status.Available'))
             ->with(['user', 'architechture', 'images', 'additional_information'])
             ->get();
 //        dump($properties->toArray());
 
         return view('frontend.property.rents_list',
+            ['properties' => $properties]);
+    }
+
+    public function salesList()
+    {
+        $properties = Property::where('user_id', Auth::id())
+            ->where('property_type',
+                config('constant.inverse_property_type.Sale'))
+            ->where('status',
+                config('constant.inverse_property_status.Available'))
+            ->with(['user', 'architechture', 'images', 'additional_information'])
+            ->get();
+//        dump($properties->toArray());
+
+        return view('frontend.property.sales_list',
+            ['properties' => $properties]);
+    }
+
+    public function vacationsList()
+    {
+        $properties = VacationProperty::where('user_id', Auth::id())
+                ->where('status',
+                    config('constant.inverse_property_status.Available'))
+                ->with('images', 'availableWeeks')->get();
+//        dump($properties->toArray());
+
+        return view('frontend.property.vacations_list',
             ['properties' => $properties]);
     }
 
@@ -169,26 +199,6 @@ class PropertyController extends Controller
 
         return response(['message' => 'Something went wrong.', 'success' => false],
             500);
-    }
-
-    public function salesList()
-    {
-        $properties = Property::where('user_id', Auth::id())->where('property_type',
-                config('constant.inverse_property_type.Sale'))->get();
-//        dump($properties->toArray());
-
-        return view('frontend.property.sales_list',
-            ['properties' => $properties]);
-    }
-
-    public function vacationsList()
-    {
-        $properties = VacationProperty::where('user_id', Auth::id())->with('images',
-                'availableWeeks')->get();
-        dump($properties->toArray());
-
-        return view('frontend.property.vacations_list',
-            ['properties' => $properties]);
     }
 
     public function rentCreate(Request $request)
@@ -793,11 +803,21 @@ class PropertyController extends Controller
         return view('frontend.property.vacations_home');
     }
 
-    public function propertySearch()
+    public function propertySearch($type='')
     {
-//        dd('hh');
         $states = State::get();
-        return view('frontend.property.search_view', ['states' => $states]);
+        if ($type) {
+            if ($type == config('constant.property_type.1')) {    //Rent
+                return view('frontend.property.search_view',
+                    ['states' => $states, 'type' => $type]);
+            }
+            if ($type == config('constant.property_type.2')) {    //Sale
+                return view('frontend.property.search_view',
+                    ['states' => $states, 'type' => $type]);
+            }
+        }
+
+        return redirect()->route('frontend.propertySearch');
     }
 
     public function searchedProperty(Request $request)
@@ -813,10 +833,12 @@ class PropertyController extends Controller
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
-        if($request->type == config('constant.property_type.1')){
-            $search = Property::where('property_type',config('constant.inverse_property_type.Rent'));
+        if ($request->type == config('constant.property_type.1')) {
+            $search = Property::where('property_type',
+                    config('constant.inverse_property_type.Rent'));
         } else {
-            $search = Property::where('property_type',config('constant.inverse_property_type.Sale'));
+            $search = Property::where('property_type',
+                    config('constant.inverse_property_type.Sale'));
         }
 //        if ($request->zip && $request->radius) {
         $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type, {$haversine} AS distance")
@@ -926,16 +948,17 @@ class PropertyController extends Controller
                 '%'.config('constant.inverse_is_available_for_sale'.$request->is_available_for_sale).'%');
         }
 
-        $search = $search->with('images','availableWeeks')->latest()->get();
+        $search = $search->with('images', 'availableWeeks')->latest()->get();
 //        dump($search->toArray());
 
-        return view('frontend.property.vacation_search',compact('search'));
+        return view('frontend.property.vacation_search', compact('search'));
     }
 
     public function propertyDetails($id, $type = "")
     {
         if ($type == "vacation" && $id) {
-            $vacation  = VacationProperty::where('id', $id)->with(['images','user', 'availableWeeks'])->first();
+            $vacation  = VacationProperty::where('id', $id)->with(['images', 'user',
+                    'availableWeeks'])->first();
             $state     = State::where('id', $vacation->state_id)->first();
             $region    = Region::where('id', $vacation->region_id)->first();
             $subRegion = SubRegion::where('id', $vacation->subregion_id)->first();
@@ -947,7 +970,7 @@ class PropertyController extends Controller
         }
 
         if ($id) {
-            $property = Property::where('id', $id)->with(['user','favorites', 'architechture',
+            $property = Property::where('id', $id)->with(['user', 'favorites', 'architechture',
                     'images', 'additional_information' => function($q) {
                         $q->select('additional_information.*',
                             'a_i_2.name as parent_name')->join('additional_information as a_i_2',
