@@ -10,9 +10,13 @@ use App\Models\RentOffer;
 use App\Models\Property;
 use App\Models\CounterSaleOffer;
 use App\Models\Access\User\User;
+use App\Models\AutoEmailLog;
 use Auth;
 use Mail;
 use App\Mail\Frontend\SendOffer;
+use Log;
+use Exception;
+use App\Services\EmailLogService;
 
 class OfferController extends Controller
 {
@@ -43,110 +47,150 @@ class OfferController extends Controller
     public function saveOffer(OfferRequest $request)
     {
 //        dd($request->all());
-//        dd(Auth::id());
         $data = $request->all();
         if ($data['property_id']) {
-            $notOwnProperty  = Property::where('id',$data['property_id'])->where('user_id', Auth::id())->first();
+            $notOwnProperty  = Property::where('id', $data['property_id'])->where('user_id',
+                    Auth::id())->first();
             $existigProperty = Property::where('id', $data['property_id'])->first();
 //        dump($notOwnProperty);
-
+// Check property owner
             if ($notOwnProperty) {
                 if ($notOwnProperty->id == $data['property_id']) {
                     return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
                 }
             }
-//        dd($existigProperty->toArray());
+
             if ($data['type'] == config('constant.property_type.2') && Auth::id()
                 != $existigProperty->user_id) {
-                $offer = new SaleOffer();
+                $this->_saveSaleOffer($data, $existigProperty);                     // Save Sale Offer.
 
-                $offer->tentative_offer_price = $data['tentative_offer_price'];
-                $offer->property_id           = $data['property_id'];
-                $offer->sender_id             = Auth::id();
-                $offer->owner_id              = $existigProperty->user_id;
-                $offer->agree                 = 1;
-                $offer->percentage_of_price   = $data['percentage_of_price'];
-                $offer->fixed_amount          = $data['fixed_amount'];
-                $offer->contingencies_explain = $data['contingencies_explain'];
-                $offer->source_of_cash        = $data['source_of_cash'];
-                $offer->optional_message      = $data['optional_message'];
-
-                if (isset($data['any_contingencies'])) {
-                    $offer->any_contingencies = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
-//            $offer->any_contingencies = $data['any_contingencies'];
-                }
-
-                if (isset($data['closing_cost_requested'])) {
-                    $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
-                }
-                if (isset($data['qualification_document'])) {
-                    $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
-                }
-                if (isset($data['userfile'])) {
-
-                    $docPath         = document_store($data['userfile']);
-                    $offer->doc_path = $docPath;
-                }
-
-                if ($offer->save()) {
-
-                    return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
-                }
+                return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id()
                 != $existigProperty->user_id) {
                 if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
 
                     $pets_type = implode(", ", $data['pets_type']);
                 }
-                $offer                    = new RentOffer();
-                $offer->rent_price        = $data['rent_price'];
-                $offer->property_id       = $data['property_id'];
-                $offer->buyer_id          = Auth::id();
-                $offer->owner_id          = $existigProperty->user_id;
-                $offer->name              = $data['name'];
-                $offer->email             = $data['email'];
-                $offer->phone             = $data['phone'];
-                $offer->lease_term        = config('constant.inverse_lease_terms_available.'.$data['lease_term']);
-                $offer->date_of_occupancy = $data['date_of_occupancy'];
-                $offer->month_count       = $data['month_count'];
-                $offer->pets_welcome      = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
-                if (isset($pets_type)) {
-                    $offer->pets_type = $pets_type;
+
+                $offer = $this->_saveRentOffer($data, $existigProperty,
+                    $pets_type);                     // Save Rent Offer.
+
+                $senderData = User::where('id', Auth::id())->with(['user_profile',
+                        'business_profile'])->first();                                      //find property sender data
+                $ownerData  = User::where('id', $existigProperty->user_id)->with([
+                        'user_profile', 'business_profile'])->first();                       //find property owner data
+
+                if (isset($senderData->user_profile)) {
+                    $sender = $senderData->user_profile->full_name;
+                } else if (isset($senderData->business_profile)) {
+                    $sender = $senderData->user_profile->company_name;
                 }
-                $offer->pet_other_explanation = $data['pet_other_explanation'];
-                $offer->agree                 = 1;
-                $offer->status                = config('constant.inverse_offer_status.pending');
+                if (isset($ownerData->user_profile)) {
+                    $ownerName = $ownerData->user_profile->full_name;
+                } else if (isset($ownerData->business_profile)) {
+                    $ownerName = $ownerData->user_profile->company_name;
+                }
+                $owner_id      = $existigProperty->user_id;
+//                    $sender        = Auth::id();
+                $to            = $data['email'];
+                $viewOfferLink = route('frontend.recieved.view.offer',
+                    ['offer_id' => $offer->id,
+                    'type' => config('constant.property_type.'.$existigProperty->property_type),
+                    'property_id' => $existigProperty->id,
+                    'owner_id' => $owner_id]);
+                $propertyLink  = route('frontend.propertyDetails',
+                    $existigProperty->id);
 
-
-                if ($offer->save()) {
-
-                    $owner         = $existigProperty->user_id;
-                    $sender        = Auth::id();
-                    $to            = $data['email'];
-                    $viewOfferLink = route('frontend.recieved.view.offer',
-                        ['offer_id' => $offer->id,
-                        'type' => config('constant.property_type.'.$existigProperty->property_type),
-                        'property_id' => $data['property_id'],
-                        'owner_id' => $owner]);
-                    $propertyLink  = route('frontend.propertyDetails',
-                        $existigProperty->id);
+                $emailBody    = "You have recieved rent offer from".$sender."on your".$propertyLink." property. Please take appropriate action.
+                        To view offer click here.".$viewOfferLink;
+                $emailSubject = "Freezylist : Offer Email For Your Property";
+                try {
                     Mail::send('frontend.offer.rent_offer_mail',
                         ['viewOfferLink' => $viewOfferLink,
                         'propertyLink' => $propertyLink,
-                        'owner' => $owner,
+                        'ownerName' => $ownerName,
                         'sender' => $sender],
-                        function($mg) use($to) {
+                        function($mg) use($to, $emailSubject) {
                         $mg->to($to)
-                            ->subject('Freezylist : Offer recieved');
+                            ->subject($emailSubject);
                     });
-
-                    return redirect()->route('frontend.sent.offers')->with([
-                            'flash_success' => 'Offer sent successfully.']);
+                } catch (Exception $e) {
+                    Log::error('failed yto send email on offer id having error message'.$e->getMessage());
                 }
+                $saveLog = new EmailLogService();
+
+                $saveLog->saveLog($existigProperty->id, $owner_id, Auth::id(),
+                    $emailSubject, $emailBody,
+                    config('constant.property_type.'.$existigProperty->property_type),
+                    url()->previous());                                                 //Save auto email logs.
+
+                return redirect()->route('frontend.sent.offers')->with([
+                        'flash_success' => 'Offer sent successfully.']);
             }
         }
 
         return redirect()->back()->with(['flash_danger' => 'Offer not sent.']);
+    }
+
+    private function _saveSaleOffer($data, $existigProperty)
+    {
+        $offer = new SaleOffer();
+
+        $offer->tentative_offer_price = $data['tentative_offer_price'];
+        $offer->property_id           = $data['property_id'];
+        $offer->sender_id             = Auth::id();
+        $offer->owner_id              = $existigProperty->user_id;
+        $offer->agree                 = 1;
+        $offer->percentage_of_price   = $data['percentage_of_price'];
+        $offer->fixed_amount          = $data['fixed_amount'];
+        $offer->contingencies_explain = $data['contingencies_explain'];
+        $offer->source_of_cash        = $data['source_of_cash'];
+        $offer->optional_message      = $data['optional_message'];
+
+        if (isset($data['any_contingencies'])) {
+            $offer->any_contingencies = config('constant.inverse_any_contingencies.'.$data['any_contingencies']);
+//            $offer->any_contingencies = $data['any_contingencies'];
+        }
+
+        if (isset($data['closing_cost_requested'])) {
+            $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
+        }
+        if (isset($data['qualification_document'])) {
+            $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
+        }
+        if (isset($data['userfile'])) {
+
+            $docPath         = document_store($data['userfile']);
+            $offer->doc_path = $docPath;
+        }
+        $offer->save();
+
+        return true;
+    }
+
+    private function _saveRentOffer($data, $existigProperty, $pets_type)
+    {
+        $offer                    = new RentOffer();
+        $offer->rent_price        = $data['rent_price'];
+        $offer->property_id       = $data['property_id'];
+        $offer->buyer_id          = Auth::id();
+        $offer->owner_id          = $existigProperty->user_id;
+        $offer->name              = $data['name'];
+        $offer->email             = $data['email'];
+        $offer->phone             = $data['phone'];
+        $offer->lease_term        = config('constant.inverse_lease_terms_available.'.$data['lease_term']);
+        $offer->date_of_occupancy = $data['date_of_occupancy'];
+        $offer->month_count       = $data['month_count'];
+        $offer->pets_welcome      = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
+        if (isset($pets_type)) {
+            $offer->pets_type = $pets_type;
+        }
+        $offer->pet_other_explanation = $data['pet_other_explanation'];
+        $offer->agree                 = 1;
+        $offer->status                = config('constant.inverse_offer_status.pending');
+        $offer->save();
+
+        return $offer;
     }
 
     public function sentOffers()
