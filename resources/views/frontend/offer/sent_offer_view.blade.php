@@ -133,7 +133,7 @@
 
                 @endif
 
-                <div class="bottom_btns text-center">
+                <div class="bottom_btns pull-right">
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
                     <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
                     <?php if ($offer->status == 0) { ?>

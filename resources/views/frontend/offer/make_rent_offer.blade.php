@@ -4,6 +4,7 @@
 @section ('title', ('Recieved Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/make-an-offer.css')) }}
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
 @endsection 
 @section('content')
 
@@ -75,7 +76,7 @@
                                 <div class="form-group">
                                     <label for="" class="col-sm-12 control-label">Desired Date of Occupancy?</label>
                                     <div class="col-sm-12">
-                                        <input type="text"  id="datepicker" class="form-control" id="datetimepicker" name="date_of_occupancy">
+                                        <input id="datetimepicker" type="text"  id="datepicker" class="form-control" id="datetimepicker" name="date_of_occupancy">
                                         (Please note, actual occupancy dates may differ slightly from your requested date) </div>
                                 </div>
                                 <div class="form-group">
@@ -159,6 +160,8 @@
                                         <button type="button" style="margin-top:20px;" id="inputbutton" class="btn btn-default">Cancel</button>
                                     </div>
                                 </div>
+                               
+                                
                             </form>
                         </div>
                     </div>
@@ -171,7 +174,7 @@
 @endsection
 @section('after-scripts')
 
-<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+
 <script type="text/javascript">
                                             $(function () {
                                                 $("input[name='pets_welcome']").click(function () {
@@ -194,14 +197,24 @@
     });
 
 </script>
-  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-  <link rel="stylesheet" href="/resources/demos/style.css">
-  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-  <script>
-  $( function() {
-    $( "#datepicker" ).datepicker();
-  } );
-  </script>
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
+
+<!-- Here by using Id selector the datetime picker will load on this input element -->
+
+
+<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>
+<script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
+<script>
+      $(document).ready(function() {
+        	$.datetimepicker.setLocale('pt-BR');
+       	$('#datetimepicker').datetimepicker();
+      });
+</script>
+
 
 @endsection
