@@ -229,7 +229,7 @@
          @foreach($search as $srch)
          <div class="col-sm-6 images">
             <?php if ($srch->images->count()) { ?>
-               <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
+               <img src="{{ asset("uploads".'/'.$srch->images[0]->image) }}" class="img-responsive">
             <?php } else { ?>
                <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
             <?php } ?>

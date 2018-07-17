@@ -77,26 +77,32 @@
       </div>
    </div>
    <div class="col-sm-12 col-xs-12 all-buttons">
-      <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
-         <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
-            <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
-         <?php } else { ?>
-            <a href="{{route('frontend.sale.offer',$property->id)}}" class="btn">Make an Offer</a>
-         <?php } ?>
-      </div>
+
+
+
       <div class="col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn">
          <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
          <a href="#" class="btn">Get Directions</a>
       </div>
-      @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user->id))
+
+
+      @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
       <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
          @if(!Auth::check())
          <a href="{{route('frontend.auth.login')}}" class="btn">Schedule a Viewing</a>
          @else
          <a href="" class="btn">Schedule a Viewing</a>
          @endif
+      </div>
+      <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
+         <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+            <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
+         <?php } else { ?>
+            <a href="{{route('frontend.sale.offer',$property->id)}}" class="btn">Make an Offer</a>
+         <?php } ?>
+
       </div>
       @endif
       <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
@@ -109,11 +115,13 @@
       <div class="col-sm-12 price-heading">
          <h4 class="bld">Price :<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
          <div class="btns-price-row">
-            @if(Auth::check())
-            <a class="btn btn-your-own-property">Your Own Property</a>
-            @else 
-            @endif
+
+            @if(Auth::id() == $property->user->id)
+            <a href="#" class="btn btn-your-own-property">Your Own Property</a>
+            @else
             <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+            @endif
+
          </div>
       </div>   
       <div class="col-sm-12 property-info-tabs">
