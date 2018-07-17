@@ -4,6 +4,15 @@
 @section ('title', ('Recieved Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/make-an-offer.css')) }}
+<style>
+    input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+</style>
 @endsection 
 @section('content')
 
@@ -26,7 +35,7 @@
                                 <div class="form-group">
                                     <label for="rent_price" class="col-sm-12">Tentative Rent/Month Price Offer: ($)</label>
                                     <div class="col-sm-12">
-                                        <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the rent offer price" data-rule-number="true" data-msg-number="Please enter valid price" data-rule-digits="true" data-msg-digits="Please only enter numbers!" id="rent_price" name="rent_price" aria-required="true">
+                                        <input type="number" class="form-control" min="0"  data-rule-required="true" data-msg-required="Please enter the rent offer price" data-rule-number="true" data-msg-number="Please enter valid price" data-rule-digits="true" data-msg-digits="Please only enter numbers!" id="rent_price" name="rent_price" aria-required="true">
                                     </div>
                                 </div>
 
@@ -46,7 +55,7 @@
                                 <div class="form-group">
                                     <label for="phone" class="col-sm-12 control-label">Phone(s):</label>
                                     <div class="col-sm-12">
-                                        <input type="text" class="form-control" id="phone" name="phone">
+                                        <input type="number" class="form-control" id="phone" name="phone">
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -75,7 +84,7 @@
                                 <div class="form-group">
                                     <label for="" class="col-sm-12 control-label">Desired Date of Occupancy?</label>
                                     <div class="col-sm-12">
-                                        <input type="text" class="form-control" id="datetimepicker" name="date_of_occupancy">
+                                        <input type="text"  id="datepicker" class="form-control" id="datetimepicker" name="date_of_occupancy">
                                         (Please note, actual occupancy dates may differ slightly from your requested date) </div>
                                 </div>
                                 <div class="form-group">
@@ -194,5 +203,14 @@
     });
 
 </script>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="/resources/demos/style.css">
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script>
+  $( function() {
+    $( "#datepicker" ).datepicker();
+  } );
+  </script>
 
 @endsection

@@ -5,6 +5,15 @@
 
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
+<style>
+    input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+</style>
 @endsection  
 
 @section('content')
@@ -66,7 +75,7 @@
                                 {{ Form::email('email', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
                             </div><!--col-md-4-->
                             <div class="col-md-4">
-                                {{ Form::text('phone', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.phone')]) }}
+                                {{ Form::number('phone', ' ', ['class' => 'form-control',  'min="0"',  'placeholder' => trans('validation.attributes.frontend.phone')]) }}
                             </div><!--col-md-4-->
                         </div><!--form-group-->
                         <div class="form-group address">               

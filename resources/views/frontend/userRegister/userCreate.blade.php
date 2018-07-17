@@ -5,6 +5,15 @@
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
+<style>
+    input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+</style>
 
 @endsection 
 @section('content')
@@ -54,7 +63,7 @@
                 </div><!--form-group-->                                             
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('zip_code', null, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -79,7 +88,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('phone_no', null, ['class' => 'form-control', 'placeholder' => 'Phone No']) }}
+                        {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 <!--                <div class="form-group">
