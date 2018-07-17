@@ -20,7 +20,7 @@
                     <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
                         <tbody>
                             <tr>
-                                @if($offer->property->property_type == 1)
+                                @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
                                 <td> <p><strong>Tentative Rent/Month Price Offer :</strong> {{  $offer->rent_price??"NA" }}</p></td>
                                 @else
                                 <td> <p><strong>Tentative Rent/Month Price Offer :</strong> {{  $offer->tentative_offer_price??"NA" }}</p></td>
@@ -106,66 +106,65 @@
                             @endif
                         </tbody>
                     </table>
-
                     <div style="text-align: right;">
                         <a href="myoffers.php"> <button type="button" class="btn btn-default">Back</button></a>
                         <a href="#" target="_blank"> <button type="button" class="btn btn-default">Related Listing</button></a>
-
-                        <button type="button" data-id="2" data-toggle="modal" data-target="#confirm-accept_75" class="btn btn-default">Accept</button>
-                        <div class="modal fade" id="confirm-accept_75" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-body">
-                                        <div class="row">
-                                            <div class="err" id="add_err_fav_con"></div>
-                                            <div class="col-md-12 col-sm-12" id="favdiv">
-                                                <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
-                                                    <div id="usersignip-form">
-                                                        <div class="form-group">
-                                                            <div>
-                                                                <p>Are you sure you want to accept this offer?</p>
-                                                                <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="acceptrecord('75', '243');" style="width: 100px;">
-                                                                <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                        <?php if ($offer->status == 0) { ?>
+                            <button type="button" data-id="2" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default">Accept</button>
+                            <div class="modal fade" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="err" id="add_err_fav_con"></div>
+                                                <div class="col-md-12 col-sm-12" id="favdiv">
+                                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+                                                        <div id="usersignip-form">
+                                                            <div class="form-group">
+                                                                <div>
+                                                                    <p>Are you sure you want to accept this offer?</p>
+                                                                    <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="acceptrecord('75', '243');" style="width: 100px;">
+                                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </form>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <button type="button" data-id="1" data-toggle="modal" data-target="#confirm-reject_75" class="btn btn-default">Reject</button>
-                        <div class="modal fade" id="confirm-reject_75" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-body">
-                                        <div class="row">
-                                            <div class="err" id="add_err_fav_con"></div>
-                                            <div class="col-md-12 col-sm-12" id="favdiv">
-                                                <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
-                                                    <div id="usersignip-form">
-                                                        <div class="form-group">
-                                                            <div>
-                                                                <p>Are you sure you want to reject this offer?</p>
-                                                                <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="rejectrecord('75', '243');" style="width: 100px;">
-                                                                <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                            <button type="button" data-id="1" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default">Reject</button>
+                            <div class="modal fade" id="confirm-reject-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="err" id="add_err_fav_con"></div>
+                                                <div class="col-md-12 col-sm-12" id="favdiv">
+                                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+                                                        <div id="usersignip-form">
+                                                            <div class="form-group">
+                                                                <div>
+                                                                    <p>Are you sure you want to reject this offer?</p>
+                                                                    <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="rejectrecord('75', '243');" style="width: 100px;">
+                                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </form>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <button type="button" id="counter-offer" class="btn btn-default">Counter Offer</button>
                         </div>
-                        <button type="button" id="toggle" class="btn btn-default">Counter Offer</button>
-                    </div>
-
-                    <div id="flip" style="">
+                    <?php } ?>
+                    <div id="flip_counter-offer" style="display:none;">
                         <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form" method="post" enctype="multipart/form-data" action="#" novalidate="novalidate">
                             <div class="form-group">
                                 <label for="" class="col-sm-4 control-label">Counter Offer Price</label>
@@ -284,9 +283,9 @@
                         <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
                         <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
     <?php if ($offer->status == 0) { ?>
-                                <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>
-                                <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
-                                <a href="{{--route('frontend.offer')--}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>
+                                    <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Accept</button></a>
+                                    <a href="{{route('frontend.reject.offer',$offer->id)}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
+                                    <a href="{{--route('frontend.offer')--}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>
     <?php } ?>
                     </div>-->
 </div>
@@ -301,6 +300,10 @@
 
 <script>
     $(document).ready(function () {
+        $('#counter-offer').click(function(){
+            $('#flip_counter-offer').toggle();
+        });
+    });
 
 
 

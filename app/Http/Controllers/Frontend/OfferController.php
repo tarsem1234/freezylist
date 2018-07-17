@@ -46,14 +46,16 @@ class OfferController extends Controller
 //        dd(Auth::id());
         $data = $request->all();
         if ($data['property_id']) {
-            $notOwnProperty  = Property::where('user_id', Auth::id())->first();
+            $notOwnProperty  = Property::where('id',$data['property_id'])->where('user_id', Auth::id())->first();
             $existigProperty = Property::where('id', $data['property_id'])->first();
+//        dump($notOwnProperty);
 
             if ($notOwnProperty) {
                 if ($notOwnProperty->id == $data['property_id']) {
                     return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
                 }
             }
+//        dd($existigProperty->toArray());
             if ($data['type'] == config('constant.property_type.2') && Auth::id()
                 != $existigProperty->user_id) {
                 $offer = new SaleOffer();

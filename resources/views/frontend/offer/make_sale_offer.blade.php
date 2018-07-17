@@ -20,7 +20,7 @@
                             </div>
                         </div>
                         <div class="panel">
-                        {{ Form::open(['route' => 'frontend.make.offer.save', 'class' => 'form-horizontal','enctype'=>'multipart/form-data']) }}
+                            {{ Form::open(['route' => 'frontend.make.offer.save', 'class' => 'form-horizontal','enctype'=>'multipart/form-data']) }}
                             <input type="hidden" value="{{$id}}" name="property_id">
                             <input type="hidden" value="Sale" name="type">
                             <div class="form-group">
@@ -87,7 +87,7 @@
                                 <div class="form-group">
                                     <label class="col-sm-12">If Yes, Please Explain:</label>
                                     <div class="col-sm-12">
-                                        <textarea type="text" rows="12" id="document-title-input" class="form-control" name="contingencies_explain"></textarea>
+                                        <textarea type="text" rows="12" id="contingencies_explain" class="form-control" name="contingencies_explain"></textarea>
                                     </div>
                                     <label class="col-sm-12 offer-text">* Contingencies are special contract requirements which need to be met in order for this transaction to be completed. Helpful Hint! –If you require bank financing and are not currently pre-qualified for a loan, you should speak with a lender before entering any contracts for real estate!</label>
                                 </div>
@@ -100,42 +100,36 @@
                                 <label  class="col-sm-12"><b>Please confirm your Loan Status:</b></label>
                                 <label  class="col-sm-12 offer-text">My loan status is currently:</label>
                             </div>
-                            <div class="form-group">
-                                <div class="col-md-12">                                  
-                                    <input type="radio" id="filesYes" class="makeofferradio" value="{{ config('constant.qualification_documents.1') }}" name="exampleInputFile">
-                                    <label for="filesYes">Pre-Qualified </label></br>
-                                    <p class="offer-text">Income and credit is verified by a lending institution!</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            
-                            <div id="files" style="display: none;"  class="form-group">
-                                <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
-                                <div class="col-sm-12">
-                                    <input class="files form-control" type="file" id="exampleInputFile" name="userfile">
+                            <div id="pre-not-approved">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <input type="radio" id="filesYes" class="makeofferradio" value="{{ config('constant.qualification_documents.1') }}" name="qualification_documents">
+                                        <label for="filesYes">Pre-Qualified </label></br>
+                                        <p class="offer-text">Income and credit is verified by a lending institution!</p>
+                                    </div><!--col-md-12-->
+                                </div>
+
+                                <div id="files" style="display: none;"  class="form-group">
+                                    <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
+                                    <div class="col-sm-12">
+                                        <input class="files form-control" id="userfile-doc" type="file" name="userfile">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <input type="radio" id="Pre-Approved" class="makeofferradio" value="{{ config('constant.qualification_documents.2') }}" name="qualification_documents">
+                                        <label for="Pre-Approved">Pre-Approved</label></br>
+                                        <p class="offer-text">Submitted verbal information to a loan officer, but income and credit is not verified.</p>
+                                    </div><!--col-md-12-->
                                 </div>
                             </div>
-                                                                         
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <input type="radio" id="Pre-Approved" class="makeofferradio" value="{{ config('constant.qualification_documents.2') }}" name="qualification_documents-Approved">
-                                    <label for="Pre-Approved">Pre-Approved</label></br>
-                                    <p class="offer-text">Submitted verbal information to a loan officer, but income and credit is not verified.</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div id="files-Approved" style="display: none;"  class="form-group">
-                                <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
-                                <div class="col-sm-12">
-                                    <input class="files form-control" type="file" id="exampleInputFile" name="userfile">
-                                </div>
-                            </div>
-                            
+
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <input type="radio" id="notApproved" class="makeofferradio" value="{{ config('constant.qualification_documents.3') }}" name="qualification_documents">
                                     <label for="notApproved">Not Approved</label>
                                 </div><!--col-md-12-->
                             </div>
-
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <input type="radio" id="cashYes" class="makeofferradio" value="{{ config('constant.qualification_documents.4') }}" name="qualification_documents">
@@ -155,7 +149,7 @@
                             <div class="form-group">
                                 <label class="col-sm-12">Optional Message to Seller/Buyer:</label>
                                 <div class="col-sm-12">
-                                    <textarea type="text" rows="4" id="document-title-input" class="form-control" name="optional_message"></textarea>
+                                    <textarea type="text" rows="4" id="optional_message" class="form-control" name="optional_message"></textarea>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -193,46 +187,49 @@
 
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
 <script>
-$(document).ready(function () {
-    $("input[name='closing_cost_requested']").click(function () {
-        if ($("#chkYes").is(":checked")) {
-            $("#cost").show();
-        } else {
-            $("#cost").hide();
-        }
-    });
+                                        $(document).ready(function () {
+                                            $("input[name='closing_cost_requested']").click(function () {
+                                                if ($("#chkYes").is(":checked")) {
+                                                    $("#cost").show();
+                                                } else {
+                                                    $("#cost").hide();
+                                                }
+                                            });
 
 
-    $("input[name='qualification_documents']").click(function () {
-        if ($("#cashYes").is(":checked")) {
-            $("#cash").show();
-        } else {
-            $("#cash").hide();
-        }
-    });
-    $("input[name='any_contingencies']").click(function () {
-        if ($("#contingenciesyes").is(":checked")) {
-            $("#contingencies").show();
-        } else {
-            $("#contingencies").hide();
-        }
-    });
-});
+                                            $("input[name='qualification_documents']").click(function () {
+                                                if ($("#cashYes").is(":checked")) {
+                                                    $("#cash").show();
+                                                } else {
+                                                    $("#cash").hide();
+                                                }
+                                            });
+                                            $("input[name='any_contingencies']").click(function () {
+                                                if ($("#contingenciesyes").is(":checked")) {
+                                                    $("#contingencies").show();
+                                                } else {
+                                                    $("#contingencies").hide();
+                                                }
+                                            });
+                                        });
 
-    $("input[name='exampleInputFile']").click(function () {
-        if ($("#filesYes").is(":checked")) {
-            $("#files").show();
-        } else {
-            $("#files").hide();
-        }
-    });
-        $("input[name='qualification_documents-Approved']").click(function () {
-        if ($("#Pre-Approved").is(":checked")) {
-            $("#files-Approved").show();
-        } else {
-            $("#files-Approved").hide();
-        }
-    });
+                                        $("#filesYes").click(function () {
+                                                $("#document-title-input").val("");
+                                                $("#files").show();
+                                        });
+                                        $("#Pre-Approved").click(function () {
+                                                $("#document-title-input").val("");
+                                                $("#files").show();
+                                        });
+                                        $("#notApproved").click(function () {
+                                                $("#document-title-input").val("");
+                                                $("#userfile-doc").val("");
+                                                $("#files").hide();
+                                        });
+                                        $("#cashYes").click(function () {
+                                                $("#userfile-doc").val("");
+                                                $("#files").hide();
+                                        });
 
 </script>
 

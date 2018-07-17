@@ -56,7 +56,7 @@
                                             <td>
                                                 {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
+                                                <input type="hidden" name="type" value="{{ config('constant.property_type.'.$offer->property->property_type) }}">
                                                 <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
                                                 <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
                                                 <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
