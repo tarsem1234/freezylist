@@ -23,9 +23,6 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-
-
-
 <div class="dashboard-page profile-view">    
     <div class="container">
         <div class="row content">
@@ -72,7 +69,7 @@
                                     @endif
                                     @if($user->user_profile)
                                     <div class="form-group">
-                                        <label for="inputEmail3" class="control-label">Name</label>
+                                        <label for="" class="control-label">Name</label>
                                         <div class="">
                                             <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" data-rule-minlength="1" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
                                         </div>
@@ -80,7 +77,7 @@
                                     @endif
                                     @if($user->business_profile)
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Company Name</label>
+                                        <label for="" class=" control-label">Company Name</label>
                                         <div class="">
                                             <input type="text" class="form-control" data-rule-required="true" id="bcompany" name="company_name" value="{{ $user->business_profile->company_name }}" aria-required="true">
                                         </div>
@@ -88,50 +85,50 @@
                                     </div>
                                     @endif
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Email</label>
+                                        <label for="" class=" control-label">Email</label>
                                         <div class="">
                                             <input type="text" class="form-control" id="email" data-rule-required="true" data-rule-email="true" data-msg-required="Please enter email" name="email" value="{{ $user->email }}" readonly="readonly" aria-required="true">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">New Password (optional)</label>
+                                        <label for="" class=" control-label">New Password (optional)</label>
                                         <div class="">
                                             <input type="password" class="form-control" id="npassword" data-rule-minlength="5" data-rule-maxlength="20" data-msg-required="Please enter password" name="password" value="">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Confirm Password (optional)</label>
+                                        <label for="" class=" control-label">Confirm Password (optional)</label>
                                         <div class="">
                                             <input type="password" class="form-control" id="ncpassword" data-rule-minlength="5" data-rule-maxlength="20" data-rule-equalto="#npassword" data-msg-equalto="Password and confirm password fields do not match" data-msg-required="Please confirm password" name="password_confirmation" value="">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Zip Code</label>
+                                        <label for="" class=" control-label">Zip Code</label>
                                         <div class="">
                                             {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">State</label>
+                                        <label for="" class=" control-label">State</label>
                                         <div class="">
                                             {{ Form::text('state', $state->state, ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">County</label>
+                                        <label for="" class=" control-label">County</label>
                                         <div class="">
                                             {{ Form::text('county', $user->county, ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">City</label>
+                                        <label for="" class=" control-label">City</label>
                                         <div class="">
                                             {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                         </div>
                                     </div>
                                     @if(isset($user->user_profile->address))
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Address</label>
+                                        <label for="" class=" control-label">Address</label>
                                         <div class="">
                                             {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
                                         </div>
@@ -139,7 +136,7 @@
                                     @endif
                                     @if(isset($user->business_profile))
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Company Address</label>
+                                        <label for="" class=" control-label">Company Address</label>
                                         <div class="">
                                             <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
                                         </div>
@@ -147,22 +144,22 @@
                                     @endif
                                     @if(isset($user->business_profile))
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Company Website</label>
+                                        <label for="" class=" control-label">Company Website</label>
                                         <div class="">
                                             <input type="text" class="form-control" id="burl" name="company_website" value="{{ $user->business_profile->company_website }}">
                                         </div>
                                     </div>
                                     @endif
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Phone</label>
+                                        <label for="" class=" control-label">Phone</label>
                                         <div class="">
-                                            <input type="text" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
+                                            <input type="number" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
                                         </div>
                                     </div>
 
                                     @if(isset($user->business_profile))
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Industry:</label>
+                                        <label for="" class=" control-label">Industry:</label>
                                         <div class="">
                                             <select class="form-control valid" name="industry" id="industry">
                                                 <option value="{{ $industry->id }}">{{ $industry->industry }}</option>
@@ -173,7 +170,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" control-label">Services:</label>
+                                        <label for="" class=" control-label">Services:</label>
                                         <div class="" id="businesssignup-checkbox">
                                             <div id="afererror">
                                                 <div class="selectBox">
@@ -193,7 +190,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="inputEmail3" class=" col-xs-12 control-label">Area of service:</label>
+                                        <label for="" class=" col-xs-12 control-label">Area of service:</label>
                                         <div class="">
                                             <select id="barea" name="area_of_service" class="form-control valid">
                                                 <option value="{{ $user->business_profile->area_of_service }}" selected="selected">{{ config('constant.area_of_service.'.$user->business_profile->area_of_service) }}</option>

@@ -19,56 +19,81 @@
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
-                        </div>
-                        <div class="">
-                            <?php if ($offers->count()) { ?>
-                            <div class="table-responsive">
-                                <table class="table table-striped ">
-                                    <thead>
-                                        <tr>
-                                            <th>Offer To</th>
-                                            <th>Offer Price</th>
-                                            <th>Offer Date</th>
-                                            <th>Listing Type</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($offers as $offer)
-                                        <tr>
-                                            <?php if ($offer->property_sender_user->user_profile) { ?>
 
-                                            <td>{{ $offer->property_sender_user->user_profile->full_name }}</td>
-                                            <?php } else if ($offer->property_sender_user->business_profile) { ?>
-                                            <td>{{ $offer->property_sender_user->business_profile->company_name }}</td>
-                                            <?php } elseif($offer->property_sender_user) { ?>
-                                            {{$offer->property_sender_user}}
-                                            <?php
-                                            } else {
-                                            echo "NA";
-                                            }
-                                            ?>
-                                            <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
-                                            <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                            <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
-                                            <td>@if($offer->status == 0)Pending @else Approved @endif</td>
-                                            <td>
-                                                {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
-                                                <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                <input type="hidden" name="type" value="{{ config('constant.property_type.'.$offer->property->property_type) }}">
-                                                <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
-                                                <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
-                                                <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
-                                                {{ Form::close() }}
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table><!--table-->
 
-                            </div><!-- col-md-12 -->
-                        </div>
+
+                            <div id="tabs" class="">	
+                                <ul  class="nav nav-pills">
+                                    <li class="active">
+                                        <a  href="#Rent" data-toggle="tab">Rent</a>
+                                    </li>
+                                    <li><a href="#Sale" data-toggle="tab">Sale</a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content clearfix">
+                                    <div class="tab-pane active" id="Rent">
+                                        <div class="">
+                                            <?php if ($offers->count()) { ?>
+                                                <div class="table-responsive">
+                                                    <table class="table table-striped ">
+                                                        <thead>
+                                                            <tr>
+                                                            <th>Offer To</th>
+                                                            <th>Offer Price</th>
+                                                            <th>Offer Date</th>
+                                                            <th>Listing Type</th>
+                                                            <th>Status</th>
+                                                            <th>Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach($offers as $offer)
+                                                            <tr>
+                                                                <?php if ($offer->property_sender_user->user_profile) { ?>
+
+                                                                <td>{{ $offer->property_sender_user->user_profile->full_name }}</td>
+                                                            <?php } else if ($offer->property_sender_user->business_profile) { ?>
+                                                                <td>{{ $offer->property_sender_user->business_profile->company_name }}</td>
+                                                            <?php } elseif ($offer->property_sender_user) { ?>
+                                                                {{$offer->property_sender_user}}
+                                                                <?php
+                                                            } else {
+                                                                echo "NA";
+                                                            }
+                                                            ?>
+                                                            <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
+                                                            <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
+                                                            <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
+                                                            <td>@if($offer->status == 0)Pending @else Approved @endif</td>
+                                                            <td>
+                                                                {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                                                                <input type="hidden" name="offer_id" value="{{ $offer->id }}">
+                                                                <input type="hidden" name="type" value="{{ config('constant.property_type.'.$offer->property->property_type) }}">
+                                                                <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
+                                                                <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
+                                                            <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
+                                                            {{ Form::close() }}
+                                                            </td>
+                                                            </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table><!--table-->
+
+                                                </div><!-- col-md-12 -->
+                                            </div>
+
+                                        </div>
+                                        <div class="tab-pane" id="Sale">
+                                            <h3>Sale</h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
                         <?php } else { ?>
                             <h4 class="no-data">No Offer recieved</h4>
                         <?php } ?>
@@ -86,4 +111,7 @@
 
     });
 </script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 @endsection

@@ -5,15 +5,6 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>
-    input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    margin: 0; 
-}
-</style>
 @endsection 
 @section('content')
 <div class="register-page contact-page user">   

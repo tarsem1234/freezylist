@@ -1056,3 +1056,34 @@ body {
         line-height: 28px;
     }
 }
+
+
+#tabs{
+    .nav-pills > li {
+    width: 50%;
+    float: left;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 0px ! important;
+    background: #f6f6f6;
+    margin-left: 0px;
+} 
+
+.nav-pills > li > a {
+    border-radius: 0px;
+}
+    .tab-content {
+        color : white;
+        background-color: #fff;
+        padding : 0px;
+    } 
+    .table {
+        margin-top: 0px !important;
+    }
+    li {
+        border: 0px solid transparent;
+    }
+}
+
+
+

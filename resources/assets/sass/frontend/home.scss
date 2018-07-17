@@ -15,6 +15,16 @@ body {
     text-decoration: none;
     box-shadow: none ! important;
 }
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+.btn:focus{
+    outline: none;
+}
 .dropdown-menu {
     border: none;
 }
