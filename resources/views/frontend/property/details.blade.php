@@ -97,12 +97,15 @@
          @endif
       </div>
       <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
+         @if(!Auth::check())
+         <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
+         @else
          <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
             <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
          <?php } else { ?>
             <a href="{{route('frontend.sale.offer',$property->id)}}" class="btn">Make an Offer</a>
          <?php } ?>
-
+         @endif
       </div>
       @endif
       <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
@@ -113,7 +116,7 @@
 <div class="row all-details-div bg-white-border">
    <div class="price-property-info-tabs">
       <div class="col-sm-12 price-heading">
-         <h4 class="bld">Price :<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
+         <h4 class="bld">Price :<span>&nbsp;$@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
          <div class="btns-price-row">
 
             @if(Auth::id() == $property->user->id)
