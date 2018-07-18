@@ -238,7 +238,7 @@ class OfferController extends Controller
                         'sale_counter_offers'])->first();
             }
 
-        dump($offer->toArray());
+            dump($offer->toArray());
             return view('frontend.offer.recieved_offer_view',
                 ['offer' => $offer, 'owner' => $owner]);
         }
@@ -263,19 +263,19 @@ class OfferController extends Controller
     {
         if (Auth::check()) {
             $saleOffers = SaleOffer::where('owner_id', Auth::id())
-                ->with(['property','property_sender_user' => function($query) {
-                        $query->with('user_profile')->with('business_profile');
-                    }])->get();
+                    ->with(['property', 'property_sender_user' => function($query) {
+                            $query->with('user_profile')->with('business_profile');
+                        }])->get();
             $rentOffers = RentOffer::where('owner_id', Auth::id())
-                ->with(['property','sent_offer_user' => function($query) {
-                        $query->with('user_profile')->with('business_profile');
-                    }])->get();
+                    ->with(['property', 'sent_offer_user' => function($query) {
+                            $query->with('user_profile')->with('business_profile');
+                        }])->get();
 
 //        dump($saleOffers->toArray());
 //        dd($rentOffers->toArray());
 
             return view('frontend.offer.offer_recieved_details',
-                ['rentOffers' => $rentOffers,'saleOffers'=>$saleOffers]);
+                ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
         }
     }
 
@@ -304,52 +304,36 @@ class OfferController extends Controller
     public function counterOffer(Request $request)
     {
 //        dd($request->all());
+        if ($request->property_type == config('constant.inverse_property_type.Rent')) {
+            $offer = RentOffer::where('id', $request->offer_id)->whereHas('property')->first();
+            if ($offer) {
+                $counterOffer = new CounterRentOffer();
 
-        $ifPropertyExists = Property::find($request->property_id);
-        $ifUserExists = User::find($request->owner_id);
-
-        if (Auth::check()) {
-
-        if ($request->property_type == config('constant.property_type.1') && $ifPropertyExists && $ifUserExists) {
-        $ifRentExists = RentOffer::find($request->offer_id);
-            if($ifRentExists){
-            $counterOffer = new CounterRentOffer();
-
-            $counterOffer->property_id         = $request->property_id;
-            $counterOffer->rent_offer_id            = $request->offer_id;
-            $counterOffer->owner_id            = $request->owner_id;
-            $counterOffer->buyer_id            = Auth::id();
-            $counterOffer->counter_offer_price = $request->offer_price;
-            $counterOffer->status              = config('constant.inverse_counter_offer_status.counter');
-            if ($counterOffer->save()) {
-
-                return redirect()->back()->withFlashMessage('Offer has been accepted.');
-            }
-            return redirect()->back()->withFlashMessage('Offer not accepted.');
+                return $this->_counterOfferData($counterOffer, $request,$offer->property_id);
             }
         }
-        if ($request->property_type == config('constant.property_type.2')  && $ifPropertyExists && $ifUserExists) {
-        $ifSaleExists = SaleOffer::find($request->offer_id);
-            if($ifSaleExists){
+        if ($request->property_type == config('constant.inverse_property_type.Sale')) {
+            $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property')->first();
+            if ($offer) {
 
-            $counterOffer = new CounterSaleOffer();
-
-            $counterOffer->property_id         = $request->property_id;
-            $counterOffer->sale_offer_id            = $request->offer_id;
-            $counterOffer->counter_offer_price = $request->offer_price;
-            $counterOffer->owner_id            = $request->owner_id;
-            $counterOffer->buyer_id            = Auth::id();
-            $counterOffer->status              = config('constant.inverse_counter_offer_status.counter');
-            if ($counterOffer->save()) {
-
-                return redirect()->back()->withFlashMessage('Offer has been accepted.');
-            }
-            return redirect()->back()->withFlashMessage('Offer not accepted.');
+                $counterOffer = new CounterSaleOffer();
+                return $this->_counterOfferData($counterOffer, $request,$offer->property_id);
             }
         }
+    }
 
-//        dd($offers->toArray());
+    private function _counterOfferData($counterOffer, $request,$propertyId)
+    {
+        $counterOffer->property_id         = $propertyId;
+        $counterOffer->sale_offer_id       = $request->offer_id;
+        $counterOffer->counter_offer_price = $request->offer_price;
+        $counterOffer->user_id             = Auth::id();
+        $counterOffer->status              = config('constant.inverse_counter_offer_status.counter');
+        if ($counterOffer->save()) {
+
+            return redirect()->back()->withFlashMessage('Your offer has been sent.');
         }
+        return redirect()->back()->withFlashMessage('Failed to send your offer.');
     }
 
     public function acceptCounterOffer($id)

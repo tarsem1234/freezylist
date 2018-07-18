@@ -13,7 +13,12 @@
 <div class="container">
     <div class="container offers-page">
         <div class="row">
-            <div class=""> <h4>Recieved To : aman chandra</h4></div>
+            @if($owner->business_profile)
+            <div class=""> <h4>Recieved To : {{ $owner->business_profile->company_name }}</h4></div>
+            @endif
+            @if($owner->user_profile)
+            <div class=""> <h4>Recieved To : {{ $owner->user_profile->full_name }}</h4></div>
+            @endif
             <div class="" id="mymessagesviewreply-box">
                 <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0"></table>
                 <div>
@@ -169,10 +174,8 @@
             <?php } ?>
             <div id="flip_counter-offer" style="display:none;">
                     {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                            <input type="hidden" class="form-control" name="property_type" value="{{ config('constant.property_type.'.$offer->property->property_type)??"" }}">
-                            <input type="hidden" class="form-control" name="property_id" value="{{ $offer->property->id??"" }}">
+                            <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
                             <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                            <input type="hidden" class="form-control" name="owner_id" value="{{ $offer->property->user_id??"" }}">
                     <div class="form-group">
                         <label for="" class="control-label">Counter Offer Price</label>
                         <div class="">
@@ -189,7 +192,7 @@
                     </div>
                     {{Form::close()}}
             </div>
-
+  
             <div class="" id="mymessagesviewreply-box date-box">
 
                 <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0"></table>
@@ -199,14 +202,14 @@
                             <!--<div class=""> <h4>SENT BY YOU</h4></div>-->
                             <?php if($offer->sale_counter_offers->count()){
                                 foreach($offer->sale_counter_offers as $off){
-                                ?>
+                                 ?>
                             <tr>
                                 <td>
                                     <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
-                                        <span class="date"><?php date("h:i:sa", $off->created_at); ?> / {{date("d F Y", strtotime($off->created_at))}}</span></p>
+                                        <span class="date"><?php echo date('H:i:s',strtotime($off->created_at)); ?> / {{date("d F Y", strtotime($off->created_at))}}</span></p>
                                 </td>
                             </tr>
-                            <?php } } ?>
+                            <?php } }  ?>
                         </tbody>
                     </table>
                 </div>
