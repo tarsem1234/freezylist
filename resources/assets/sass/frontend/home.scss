@@ -20,13 +20,24 @@ body {
     background-color: #25bbe2;
     border-color: #25bbe2;
 }
-    input[type=number]::-webkit-inner-spin-button, 
-    input[type=number]::-webkit-outer-spin-button { 
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    margin: 0; 
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance:  none ! important;
+    -moz-appearance:none ! important;  
 }
+#postal_code {
+    -moz-appearance: textfield !important;
+}
+.form-control {
+   
+input[type=number]::-moz-inner-spin-button, 
+input[type=number]::-moz-outer-spin-button { 
+    -webkit-appearance:  none ! important;
+    -moz-appearance:none ! important;
+    -moz-appearance: textfield !important;
+}
+}
+
 .btn:focus{
     outline: none;
 }

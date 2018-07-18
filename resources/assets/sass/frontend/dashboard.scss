@@ -682,7 +682,7 @@ body {
     text-align: center !important;
     margin: 20px 0px;
     .btn-default {
-        margin-left:5px;
+        margin-left:5px; 
         color: #fff;
         text-transform: uppercase;
         font-size: 13px;
@@ -690,6 +690,7 @@ body {
         border-radius: 18px;
         background: #25bbe2 !important;
         font-weight: bold;
+        border: none; 
     }
     .btn-default:hover, .btn-default:focus,  .btn-default:active  {
         color: #fff;
