@@ -21,9 +21,9 @@ class RentOffer extends Model
         return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
     }
 
-    public function property_sender_user()
+    public function sent_offer_user()
     {
-        return $this->belongsTo('App\Models\Access\User\User', 'sender_id');
+        return $this->belongsTo('App\Models\Access\User\User', 'buyer_id');
     }
 
     public function rent_counter_offers()

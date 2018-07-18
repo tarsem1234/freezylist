@@ -167,9 +167,12 @@
                     <button type="button" id="counter-offer" class="btn btn-default">Counter Offer</button>
                 </div>
             <?php } ?>
-
             <div id="flip_counter-offer" style="display:none;">
-                <form class="" role="form" name="reply" id="make-an-offer-form" method="post" enctype="multipart/form-data" action="#" novalidate="novalidate">
+                    {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                            <input type="hidden" class="form-control" name="property_type" value="{{ config('constant.property_type.'.$offer->property->property_type)??"" }}">
+                            <input type="hidden" class="form-control" name="property_id" value="{{ $offer->property->id??"" }}">
+                            <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                            <input type="hidden" class="form-control" name="owner_id" value="{{ $offer->property->user_id??"" }}">
                     <div class="form-group">
                         <label for="" class="control-label">Counter Offer Price</label>
                         <div class="">
@@ -177,16 +180,14 @@
                              <div  class="bottom_btns">
                         <div class="form-group">                          
                             <div class="pull-right">
-                                <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Send">
+                                <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
                                 <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
                             </div>
                         </div>
                     </div>
                         </div>
                     </div>
-
-                    
-                </form>
+                    {{Form::close()}}
             </div>
 
             <div class="" id="mymessagesviewreply-box date-box">
@@ -195,23 +196,17 @@
                 <div>
                     <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
                         <tbody>
-                            <div class=""> <h4>SENT BY YOU</h4></div>
+                            <!--<div class=""> <h4>SENT BY YOU</h4></div>-->
+                            <?php if($offer->sale_counter_offers->count()){
+                                foreach($offer->sale_counter_offers as $off){
+                                ?>
                             <tr>
                                 <td>
-                                    <p><strong>COUNTER OFFER PRICE :</strong> $12,222<span class="date">04:25PM / 17July2018</span></p>
+                                    <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
+                                        <span class="date"><?php date("h:i:sa", $off->created_at); ?> / {{date("d F Y", strtotime($off->created_at))}}</span></p>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>
-                                    <p><strong>COUNTER OFFER PRICE :</strong> $12,222<span class="date">04:25PM / 27July2018</span></p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <p><strong>COUNTER OFFER PRICE :</strong> $12,222<span class="date">04:25PM / 29July2018</span></p>
-                                </td>
-                            </tr>
-
+                            <?php } } ?>
                         </tbody>
                     </table>
                 </div>

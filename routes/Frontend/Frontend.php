@@ -143,6 +143,18 @@ Route::group(['middleware' => 'auth'],
     Route::post('counter-offer/accept', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
     Route::post('counter-offer/reject', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
+    // Contract Tools
+    //Seller
+    Route::get('contract-tools', 'ContractToolController@contractTools')->name('contractTools');
+    Route::get('questions-set-for-seller', 'ContractToolController@questionsSetForSeller')->name('questionsSetForSeller');
+    Route::get('add-signers-contract-sale-seller', 'ContractToolController@addSignersContractSaleSeller')->name('addSignersContractSaleSeller');
+    Route::get('thank-you-to-seller-for-answer', 'ContractToolController@thankYouToSellerForAnswer')->name('thankYouToSellerForAnswer');
+    Route::get('seller-property-condition-disclosure', 'ContractToolController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
+    Route::get('disclosure-by-seller-update', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
+    Route::get('thankyou-pd', 'ContractToolController@thankyouPd')->name('thankyouPd');
+
+
+
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
     Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
