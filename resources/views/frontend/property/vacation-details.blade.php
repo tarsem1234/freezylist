@@ -2,6 +2,7 @@
 @section ('title', ('Property Details'))
 
 @section('after-styles')
+{{ Html::style(mix('css/vacation-search.css')) }}
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection

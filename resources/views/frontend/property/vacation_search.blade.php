@@ -229,7 +229,7 @@
          @foreach($search as $srch)
          <div class="col-sm-6 images">
             <?php if ($srch->images->count()) { ?>
-               <img src="{{ asset("uploads".'/'.$srch->images[0]->image) }}" class="img-responsive">
+               <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
             <?php } else { ?>
                <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
             <?php } ?>
@@ -244,7 +244,7 @@
                      <li class="address"><?php echo findCountry($srch->country_id); ?></li>
                   </div>
                   <div style="float:right;" class="right-text">
-                     <li class="home-type">{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</li>
+                     <li class="home-type">{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</li><br>
                      <li class="city">{{ $srch->city }}</li>
                   </div>
                </ul>
