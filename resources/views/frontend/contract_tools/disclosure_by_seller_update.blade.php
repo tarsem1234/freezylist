@@ -19,2292 +19,2287 @@
                                 <h4>INSTRUCTIONS TO THE SELLER</h4>
                             </div>
 
-                            <form class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                <p>Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property. </p>
-
-                                <div class="form-group">
-                                    <label for="" class="col-sm-12 control-label">1. Property age: </label>
-                                    <div class="col-sm-12">
-                                        <input type="text" class="form-control" name="propertyage" value="30">
-                                    </div>
-                                </div>
-
-                                <div class="form-group">                                    
-                                    <div class="col-sm-12">
-                                        <label>2. Date seller acquired the property: </label>
-                                        <input type="text" class="form-control" placeholder="Date added" name="date_added" id="acquireddatetimepicker" value="2018/06/25 11:20">
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <label>3. Does seller currently occupy the property?Any Contingencies?</label></br>
-                                        <input type="radio" name="occupy" id="occupies" value="Seller occupies property" checked="">
-                                        <label for="occupies">Seller occupies property</label>
-                                        <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
-                                        <label for="notoccupies">Seller does not occupy property</label>
-                                    </div><!--col-md-12-->
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-sm-12">
-                                        <label>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</label>
-                                        <input type="text" class="form-control"  name="howlong" value="">
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <label>5. The property is a</label></br>
-                                        <input type="radio" name="propertyis" id="site-built" value="site-built home">
-                                        <label for="site-built">site-built home </label>
-                                        <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home" checked=""> 
-                                        <label for="non-site-built">non-site-built home <span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
-                                    </div><!--col-md-12-->
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <label>6. Roof type</label></br>  
-                                            composition asphalt shingle, wood, metal, tile
-                                            <input type="text" class="form-control"  name="rooftype" value="">
-                                            Approx. age of roof
-                                            <input type="text" class="form-control" name="roofage" value="">
-                                            
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        <label>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</label>
-
-                                        <input type="radio" id="chkYes" name="houseowners_associations" value="Yes">
-                                        <label for="chkYes">Yes</label>
-
-                                        <input type="radio" id="chkNo" name="houseowners_associations" value="No">
-                                        <label for="chkNo">No</label>
-                                    </div><!--col-md-12-->
-                                </div>
-
-                                <div id="house" style="display: none">
-                                    <div class="form-group">
-                                        <label>Name &amp; address of HOA:</label>
-                                        <div class="col-sm-12">
-                                            <input type="text" class="text-form-input" id="text-form-input"  name="name_address" value="">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label>Monthly Dues:</label>
-                                        <div class="col-sm-12">
-                                            <input type="text" class="text-form-input" id="text-form-input"  name="monthly_dues" value="">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label>Transfer Fees:</label>
-                                        <div class="col-sm-12">
-                                            <input type="text" class="text-form-input" id="text-form-input"  name="transfer_fees" value="">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">                        
-                                        <div class="col-sm-12">
-                                            <label>Special Assessments:</label>
-                                            <input type="text" class="text-form-input" id="text-form-input"  name="special_assessments" value="">
-                                        </div>
-                                    </div>
-
-
-                                </div> 
-
-
-
+    <form class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+        <p>Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property. </p>
+
+        <div class="form-group">
+            <label for="" class="col-sm-12 control-label">1. Property age: </label>
+            <div class="col-sm-12">
+                <input type="text" class="form-control" name="propertyage" value="30">
+            </div>
+        </div>
+
+        <div class="form-group">                                    
+            <div class="col-sm-12">
+                <label>2. Date seller acquired the property: </label>
+                <input type="text" class="form-control" placeholder="Date added" name="date_added" id="acquireddatetimepicker" value="2018/06/25 11:20">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <label>3. Does seller currently occupy the property?Any Contingencies?</label></br>
+                <input type="radio" name="occupy" id="occupies" value="Seller occupies property" checked="">
+                <label for="occupies">Seller occupies property</label>
+                <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
+                <label for="notoccupies">Seller does not occupy property</label>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-12">
+                <label>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</label>
+                <input type="text" class="form-control"  name="howlong" value="">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <label>5. The property is a</label></br>
+                <input type="radio" name="propertyis" id="site-built" value="site-built home">
+                <label for="site-built">site-built home </label>
+                <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home" checked=""> 
+                <label for="non-site-built">non-site-built home <span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <label>6. Roof type</label></br>  
+                composition asphalt shingle, wood, metal, tile
+                <input type="text" class="form-control"  name="rooftype" value="">
+                Approx. age of roof
+                <input type="text" class="form-control" name="roofage" value="">
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12">
+                <label>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</label>
+
+                <input type="radio" id="chkYes" name="houseowners_associations" value="Yes">
+                <label for="chkYes">Yes</label>
+
+                <input type="radio" id="chkNo" name="houseowners_associations" value="No">
+                <label for="chkNo">No</label>
+            </div><!--col-md-12-->
+        </div>
+
+        <div id="house" style="display: none">
+            <div class="form-group">
+                <label>Name &amp; address of HOA:</label>
+                <div class="col-sm-12">
+                    <input type="text" class="text-form-input" id="text-form-input"  name="name_address" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Monthly Dues:</label>
+                <div class="col-sm-12">
+                    <input type="text" class="text-form-input" id="text-form-input"  name="monthly_dues" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Transfer Fees:</label>
+                <div class="col-sm-12">
+                    <input type="text" class="text-form-input" id="text-form-input"  name="transfer_fees" value="">
+                </div>
+            </div>
+
+            <div class="form-group">                        
+                <div class="col-sm-12">
+                    <label>Special Assessments:</label>
+                    <input type="text" class="text-form-input" id="text-form-input"  name="special_assessments" value="">
+                </div>
+            </div>
+
+
+        </div> 
+
+
+
 
 
-                            <div class="form-group">
-                                <div class="col-md-12 col-sm-12 col-xs-12">                                      
-                                       <label>A. The property includes the items checked below: </label>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Range" value="Range">
-                                        <label for="Range">Range </label>
-
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Spa" value="Range">
-                                        <label for="Spa">Spa/Whirlpool Tub  </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Streets" value="Spa/Whirlpool Tub">
-                                        <label for="Streets">Access to Public Streets </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Microwave" value="Microwave">
-                                        <label for="Microwave">Microwave</label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Tub" value="Hot Tub">
-                                        <label for="Tub"> Hot Tub </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Termite" value="Current Termite Contract">
-                                        <label for="Termite"> Current Termite Contract </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                             <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Disposal" value="Garbage Disposal">
-                                        <label for="Disposal"> Garbage Disposal  </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                                
-                             <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" id="Sauna" name="property_includes[]" value="Sauna">
-                                        <label for="DisSaunaposal"> Sauna </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                                
-                                <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Antenna" value="TV Antenna/Satellite Dish">
-                                        <label for="Antenna"> TV Antenna/Satellite Dish excluding components  </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                                
-                                 <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Compactor" value="Trash Compactor">
-                                        <label for="Compactor"> Trash Compactor</label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                                
-                                <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Water" value="Water Softener">
-                                        <label for="Water"> Water Softener</label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                                
-                                <div class="form-group">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="checkbox">                                       
-                                        <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Water" value="Water Softener">
-                                        <label for="Water"> 220 Volt Wiring </label>
-                                    </div>
-                                </div><!--col-md-12-->
-                             </div>
-                            
-                            
-
-                                <div class="">
-                                    <div class="col-md-12">
-
-                                        <label class="checkbox-inline">
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">                                      
+                <label>A. The property includes the items checked below: </label>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Range" value="Range">
+                    <label for="Range">Range </label>
+
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Spa" value="Range">
+                    <label for="Spa">Spa/Whirlpool Tub  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Streets" value="Spa/Whirlpool Tub">
+                    <label for="Streets">Access to Public Streets </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Microwave" value="Microwave">
+                    <label for="Microwave">Microwave</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Tub" value="Hot Tub">
+                    <label for="Tub"> Hot Tub </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Termite" value="Current Termite Contract">
+                    <label for="Termite"> Current Termite Contract </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Disposal" value="Garbage Disposal">
+                    <label for="Disposal"> Garbage Disposal  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" id="Sauna" name="property_includes[]" value="Sauna">
+                    <label for="DisSaunaposal"> Sauna </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Antenna" value="TV Antenna/Satellite Dish">
+                    <label for="Antenna"> TV Antenna/Satellite Dish excluding components  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Compactor" value="Trash Compactor">
+                    <label for="Compactor"> Trash Compactor</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Water" value="Water Softener">
+                    <label for="Water"> Water Softener</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Wiring" value="220 Volt Wiring">
+                    <label for="Wiring"> 220 Volt Wiring </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Hookups" value="Washer/Dryer Hookups">
+                    <label for="Hookups"> Washer/Dryer Hookups</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Window" value="Window Screens">
+                    <label for="Window"> Window Screens</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Fireplace" value="Fireplace">
+                    <label for="Fireplace"> Fireplace (How many?<input type="text" class="" id="text-form-input" name="howmany" style="width: 30px;" value="">
+
+                        )</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+
+         <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Fireplace" value="Gas Starter for Fireplace">
+                    <label for="Fireplace"> Gas Starter for Fireplace</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+
+         <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Fireplace" value="Gas Starter for Fireplace">
+                    <label for="Fireplace"> Gas Starter for Fireplace</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Logs" value="Gas Fireplace Logs">
+                    <label for="Logs"> Gas Fireplace Logs</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+         <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Landscaping" value="All Landscaping and Outdoor Lighting">
+                    <label for="Landscaping"> All Landscaping and Outdoor Lighting</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Decking" value="Patio/Decking/Gazebo">
+                    <label for="Decking"> Patio/Decking/Gazebo </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Irrigation" value="Irrigation System">
+                    <label for="Irrigation"> Irrigation System </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Cooking" value="Installed Outdoor Cooking Grill">
+                    <label for="Cooking"> Installed Outdoor Cooking Grill  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Intercom" value="Intercom">
+                    <label for="Intercom"> Intercom </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+         <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Rain" value="Rain Gutters">
+                    <label for="Rain">  Rain Gutters  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Sump" value="Sump Pump">
+                    <label for="Sump"> Sump Pump </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Vacuum" value="Central Vacuum System and attachments">
+                    <label for="Vacuum"> Central Vacuum System and attachments </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="key" value="A key to all exterior doors">
+                    <label for="key">A key to all exterior doors  </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Pool" value="Pool" checked="checked">
+                    <label for="Pool">Pool  </label>
+                </div>
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                     <label class="radio-inline">
+
+                        <input type="radio" name="pool" id="inlineRadio1" value="In-ground">
+
+                        In-ground </label>
+
+                    <label class="radio-inline">
+
+                        <input type="radio" name="pool" id="inlineRadio2" value="Above-ground" checked="">
+
+                        Above-ground </label>             
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Carport" value="Carport">
+                    <label for="Carport">Carport </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Smoke" value="Smoke Detector">
+                    <label for="Smoke">Smoke Detector/Fire Alarm </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Garage" value="Garage" checked="checked">
+                    <label for="Garage">Garage</label>
+                    
+                    
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                     <label class="radio-inline" style="font-size: px;">
+
+                        <input type="radio" name="garage" id="inlineRadio1" value="Attached">
+
+                        Attached </label>
+
+                    <label class="radio-inline" style="font-size: px;">
+
+                        <input type="radio" name="garage" id="inlineRadio2" value="Not Attached" checked="">
+
+                        Not Attached </label>
+                    
+                    </div>
+                    
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        
+         <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Opener" value="Garage Door Opener" checked="checked">
+                    <label for="Opener">Garage Door Opener(s) and remotes.  How many remotes?</label>
+
+                <input type="text" class="" id="text-form-input" style="width: 30px;" name="how_many_remotes" value=""></label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Alarm" value="Burglar Alarm/Security System">
+                    <label for="Alarm">Burglar Alarm/Security System including components and controls </label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Alarm" value="Burglar Alarm/Security System">
+                    <label for="Alarm">Wall/Window Air Conditioning</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" name="property_includes[]" id="Pump" value="Heat Pump" checked="checked">
+                    <label for="Pump">Heat Pump (Approx. age: </label>
+                     <input type="text" class="" id="text-form-input" style="width: 20px;" name="heat_pump_age" value="">
+
+                )
+                </div>
+            </div><!--col-md-12-->
+        </div>
+        
+          <div class="form-group">
+            <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="checkbox">                                       
+                    <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Alarm" value="Burglar Alarm/Security System">
+                    <label for="Alarm"> Central Heating</label>
+                </div>
+            </div><!--col-md-12-->
+        </div>      
+
+        <div class="">
+
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <label class="checkbox-inline">
+
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Central Heating" checked="checked">
+
+                    </label>
+
+            </div>
+
+            <div class="col-md-2">
+
+                <div class="form-group">
+
+                    <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
+
+                    <div class="col-sm-10">
+
+                        <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="central_heating_age" value="">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+
+                <label class="checkbox-inline">
+
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="CHElectric">
+
+                    Electric </label>
+
+                <label class="checkbox-inline">
+
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="CHGas" checked="checked">
+
+                    Gas </label>
+
+                <label class="checkbox-inline">
+
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="CHOther">
+
+                    Other: </label>
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-12">
+
+                <label class="checkbox-inline">
+
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Central Air Conditioning">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="220 Volt Wiring">
+                    Central Air Conditioning </label>
 
-                                            </label>
+            </div>
 
-                                    </div>
+            <div class="col-md-12">
 
-                                    <div class="col-md-12">
+                <div class="form-group">
 
-                                        <label class="checkbox-inline">
+                    <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Washer/Dryer Hookups">
+                    <div class="col-sm-8">
 
-                                            Washer/Dryer Hookups </label>
+                        <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="central_air_conditioning_age" value="">
 
-                                    </div>
+                    </div>
 
-                                    <div class="col-md-12">
+                </div>
 
-                                        <label class="checkbox-inline">
+            </div>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Window Screens">
+            <div class="col-md-12">
 
-                                            Window Screens </label>
+                <label class="checkbox-inline">
 
-                                    </div>
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="CACElectric">
 
-                                    <div class="col-md-12">
+                    Electric </label>
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Fireplace">
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="CACGas">
 
-                                            Fireplace (How many? </label>
+                    Gas </label>
 
-                                        <input type="text" class="" id="text-form-input" name="howmany" style="width: 30px;" value="">
+                <label class="checkbox-inline">
 
-                                        ) </div>
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="CACOther">
 
-                                    <div class="col-md-12">
+                    Other: </label>
 
-                                        <label class="checkbox-inline">
+            </div>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Gas Starter for Fireplace">
+        </div>
 
-                                            Gas Starter for Fireplace </label>
+        <div class="row">
 
-                                    </div>
+            <div class="col-md-12">
 
-                                    <div class="col-md-12">
+                <label class="checkbox-inline">
 
-                                        <label class="checkbox-inline">
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Water Heater">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Gas Fireplace Logs">
+                    Water Heater </label>
 
-                                            Gas Fireplace Logs </label>
+            </div>
 
-                                    </div>
+            <div class="col-md-2">
 
-                                    <div class="col-md-12">
+                <div class="form-group">
 
-                                        <label class="checkbox-inline">
+                    <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="All Landscaping and Outdoor Lighting">
+                    <div class="col-sm-8">
 
-                                            All Landscaping and Outdoor Lighting </label>
+                        <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="water_heater_age" value="">
 
-                                    </div>
+                    </div>
 
-                                    <div class="col-md-12">
+                </div>
 
-                                        <label class="checkbox-inline">
+            </div>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Patio/Decking/Gazebo">
+            <div class="col-md-12">
 
-                                            Patio/Decking/Gazebo </label>
+                <label class="checkbox-inline">
 
-                                    </div>
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="WHElectric">
 
-                                    <div class="col-md-12">
+                    Electric </label>
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Irrigation System">
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="WHGas">
 
-                                            Irrigation System </label>
+                    Gas </label>
 
-                                    </div>
+                <label class="checkbox-inline">
 
-                                    <div class="col-md-12">
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="WHOther">
 
-                                        <label class="checkbox-inline">
+                    Other:(solar, geothermal, tankless, etc): </label>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Installed Outdoor Cooking Grill">
+            </div>
 
-                                            Installed Outdoor Cooking Grill </label>
+        </div>
 
-                                    </div>
+        <div class="row">
 
-                                    <div class="col-md-12">
+            <div class="col-md-12">
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Intercom">
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Water Supply">
 
-                                            Intercom </label>
+                    Water Supply </label>
 
-                                    </div>
+            </div>
 
-                                    <div class="col-md-12">
+            <div class="col-md-10">
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Rain Gutters">
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="City Water">
 
-                                            Rain Gutters </label>
+                    City Water </label>
 
-                                    </div>
+                <label class="checkbox-inline">
 
-                                    <div class="col-md-12">
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Private Well">
 
-                                        <label class="checkbox-inline">
+                    Private Well </label>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Sump Pump">
+                <label class="checkbox-inline">
 
-                                            Sump Pump </label>
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="Shared Well">
 
-                                    </div>
+                    Shared Well </label>
 
-                                    <div class="col-md-12">
+                <label class="checkbox-inline">
 
-                                        <label class="checkbox-inline">
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="WSOther">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Central Vacuum System and attachments">
+                    Other: </label>
 
-                                            Central Vacuum System and attachments </label>
+            </div>
 
-                                    </div>
+        </div>
 
-                                    <div class="col-md-12">
+        <div class="row">
 
-                                        <label class="checkbox-inline">
+            <div class="col-md-12">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="A key to all exterior doors">
+                <label class="checkbox-inline">
 
-                                            A key to all exterior doors </label>
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Sewage Disposal">
 
-                                    </div>
+                    Sewage Disposal </label>
 
-                                    <div class="col-md-12">
+            </div>
 
-                                        <label class="checkbox-inline">
+            <div class="col-md-10">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Pool" checked="checked">
+                <label class="checkbox-inline">
 
-                                            Pool <br>
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="City Sewer">
 
-                                            <label class="radio-inline">
+                    City Sewer </label>
 
-                                                <input type="radio" name="pool" id="inlineRadio1" value="In-ground">
+                <label class="checkbox-inline">
 
-                                                In-ground </label>
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Septic Tank">
 
-                                            <label class="radio-inline">
+                    Septic Tank </label>
 
-                                                <input type="radio" name="pool" id="inlineRadio2" value="Above-ground" checked="">
+                <label class="checkbox-inline">
 
-                                                Above-ground </label>
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="STEP System">
 
-                                        </label>
+                    STEP System </label>
 
-                                    </div>
+                <label class="checkbox-inline">
 
-                                    <div class="col-md-12">
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="SDOther">
 
-                                        <label class="checkbox-inline">
+                    Other: </label>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Carport">
+            </div>
 
-                                            Carport </label>
+        </div>
 
-                                    </div>
+        <div class="row">
 
-                                    <div class="col-md-12">
+            <div class="col-md-12">
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Smoke Detector">
+                    <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Gas Supply">
 
-                                            Smoke Detector/Fire Alarm </label>
+                    Gas Supply </label>
 
-                                    </div>
+            </div>
 
-                                    <div class="col-md-12">
+            <div class="col-md-10">
 
-                                        <label class="checkbox-inline">
+                <label class="checkbox-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Garage" checked="checked">
+                    <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="Utility">
 
-                                            Garage <br>
+                    Utility </label>
 
-                                            <label class="radio-inline" style="font-size: px;">
+                <label class="checkbox-inline">
 
-                                                <input type="radio" name="garage" id="inlineRadio1" value="Attached">
+                    <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Propane Tank">
 
-                                                Attached </label>
+                    Propane Tank </label>
 
-                                            <label class="radio-inline" style="font-size: px;">
+                <label class="checkbox-inline">
 
-                                                <input type="radio" name="garage" id="inlineRadio2" value="Not Attached" checked="">
+                    <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="GSOther">
 
-                                                Not Attached </label>
+                    Other: </label>
 
-                                        </label>
+            </div>
 
-                                    </div>
+        </div>
 
-                                    <div class="col-md-12">
+        <div class="row">
 
-                                        <label class="checkbox-inline">
+            <div class="form-group" style="margin-left: 0px;">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Garage Door Opener" checked="checked">
+                <label for="inputEmail3" class="col-sm-12 control-label">Other items included:</label>
 
-                                            Garage Door Opener(s) and remotes. 
+                <div class="col-sm-12">
 
-                                            How many remotes?</label>
+                    <input type="text" class="text-form-input" id="text-form-input" style="width: 100%;" name="other_items_included" value="">
 
-                                        <input type="text" class="" id="text-form-input" style="width: 30px;" name="how_many_remotes" value="">
+                </div>
 
+            </div>
 
+        </div>
 
-                                    </div>
+        <br>
 
-                                    <div class="col-md-12">
+        <br>
 
-                                        <label class="checkbox-inline">
+        <div class="form-group">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Burglar Alarm/Security System">
+            <label for="inputPassword3" class="col-sm-8 control-label">To the best of seller's knowledge, are any in Part A above NOT in operating condition:</label>
 
-                                            Burglar Alarm/Security System 
+            <div class="col-sm-12">
 
-                                            - including components and controls </label>
+                <label class="radio-inline">
 
-                                    </div>
+                    <input type="radio" name="bsknowledge" id="inlineRadio1" value="Yes">
 
-                                    <div class="col-md-12">
+                    Yes </label>
 
-                                        <label class="checkbox-inline">
+                <label class="radio-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Wall/Window Air Conditioning">
+                    <input type="radio" name="bsknowledge" id="inlineRadio2" value="No" checked="">
 
-                                            Wall/Window Air Conditioning </label>
+                    No </label>
 
-                                    </div>
+            </div>
 
-                                    <div class="col-md-12">
+        </div>
 
-                                        <label class="checkbox-inline">
+        <div class="form-group">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Heat Pump" checked="checked">
+            <div class="col-sm-12">
 
-                                            Heat Pump (Approx. age: </label>
+                <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="bsknowledgedetails"></textarea>
 
-                                        <input type="text" class="" id="text-form-input" style="width: 20px;" name="heat_pump_age" value="">
+            </div>
 
-                                        ) </div>
+        </div>
 
-                                </div>
+        <p><span>B. Is Seller AWARE of any defects or malfunctions in any of the following?</span></p>
 
-                                <br>
+        <div class="form-group">
 
-                                <br>
+            <div class="col-sm-12">
 
-                                <div class="row">
+                <table class="table table-bordered" id="Seller-checkbox-table">
 
-                                    <div class="col-md-12">
+                    <thead>
 
-                                        <label class="checkbox-inline">
+                        <tr>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Central Heating" checked="checked">
+                        <th></th>
 
-                                            Central Heating </label>
+                        <th>Yes</th>
 
-                                    </div>
+                        <th>No</th>
 
-                                    <div class="col-md-2">
+                        <th>N/A</th>
 
-                                        <div class="form-group">
+                        </tr>
 
-                                            <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
+                    </thead>
 
-                                            <div class="col-sm-10">
+                    <tbody>
 
-                                                <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="central_heating_age" value="">
+                        <tr>
 
-                                            </div>
+                        <td>Interior Walls</td>
 
-                                        </div>
+                        <td><label class="radio-inline">
 
-                                    </div>
+                            <input type="radio" name="interior_walls" id="inlineRadio2" value="Yes">
 
-                                    <div class="col-md-12">
+                        </label>
 
-                                        <label class="checkbox-inline">
+                        </td>
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="CHElectric">
+                        <td><label class="radio-inline">
 
-                                            Electric </label>
+                            <input type="radio" name="interior_walls" id="inlineRadio2" value="No">
 
-                                        <label class="checkbox-inline">
+                        </label>
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="CHGas" checked="checked">
+                        </td>
 
-                                            Gas </label>
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="interior_walls" id="inlineRadio2" value="N/A">
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="CHOther">
+                        </label>
 
-                                            Other: </label>
+                        </td>
 
-                                    </div>
+                        </tr>
 
-                                </div>
+                        <tr>
 
-                                <div class="row">
+                        <td>Ceilings</td>
 
-                                    <div class="col-md-12">
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="ceilings" id="inlineRadio2" value="Yes">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Central Air Conditioning">
+                        </label>
 
-                                            Central Air Conditioning </label>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                    <div class="col-md-12">
+                            <input type="radio" name="ceilings" id="inlineRadio2" value="No">
 
-                                        <div class="form-group">
+                        </label>
 
-                                            <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
+                        </td>
 
-                                            <div class="col-sm-8">
+                        <td><label class="radio-inline">
 
-                                                <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="central_air_conditioning_age" value="">
+                            <input type="radio" name="ceilings" id="inlineRadio2" value="N/A">
 
-                                            </div>
+                        </label>
 
-                                        </div>
+                        </td>
 
-                                    </div>
+                        </tr>
 
-                                    <div class="col-md-12">
+                        <tr>
 
-                                        <label class="checkbox-inline">
+                        <td>Floors</td>
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="CACElectric">
+                        <td><label class="radio-inline">
 
-                                            Electric </label>
+                            <input type="radio" name="floors" id="inlineRadio2" value="Yes">
 
-                                        <label class="checkbox-inline">
+                        </label>
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="CACGas">
+                        </td>
 
-                                            Gas </label>
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="floors" id="inlineRadio2" value="No">
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="CACOther">
+                        </label>
 
-                                            Other: </label>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                </div>
+                            <input type="radio" name="floors" id="inlineRadio2" value="N/A">
 
-                                <div class="row">
+                        </label>
 
-                                    <div class="col-md-12">
+                        </td>
 
-                                        <label class="checkbox-inline">
+                        </tr>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Water Heater">
+                        <tr>
 
-                                            Water Heater </label>
+                        <td>Windows</td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                    <div class="col-md-2">
+                            <input type="radio" name="windows" id="inlineRadio2" value="Yes">
 
-                                        <div class="form-group">
+                        </label>
 
-                                            <label for="inputEmail3" class="col-sm-2 control-label">Age:</label>
+                        </td>
 
-                                            <div class="col-sm-8">
+                        <td><label class="radio-inline">
 
-                                                <input type="text" class="text-form-input" id="text-form-input" style="width: 50px;" name="water_heater_age" value="">
+                            <input type="radio" name="windows" id="inlineRadio2" value="No">
 
-                                            </div>
+                        </label>
 
-                                        </div>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                    <div class="col-md-12">
+                            <input type="radio" name="windows" id="inlineRadio2" value="N/A">
 
-                                        <label class="checkbox-inline">
+                        </label>
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="WHElectric">
+                        </td>
 
-                                            Electric </label>
+                        </tr>
 
-                                        <label class="checkbox-inline">
+                        <tr>
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="WHGas">
+                        <td>Doors</td>
 
-                                            Gas </label>
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="doors" id="inlineRadio2" value="Yes">
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="WHOther">
+                        </label>
 
-                                            Other:(solar, geothermal, tankless, etc): </label>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                </div>
+                            <input type="radio" name="doors" id="inlineRadio2" value="No">
 
-                                <div class="row">
+                        </label>
 
-                                    <div class="col-md-12">
+                        </td>
 
-                                        <label class="checkbox-inline">
+                        <td><label class="radio-inline">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Water Supply">
+                            <input type="radio" name="doors" id="inlineRadio2" value="N/A">
 
-                                            Water Supply </label>
+                        </label>
 
-                                    </div>
+                        </td>
 
-                                    <div class="col-md-10">
+                        </tr>
 
-                                        <label class="checkbox-inline">
+                        <tr>
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="City Water">
+                        <td>Insulation</td>
 
-                                            City Water </label>
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="insulation" id="inlineRadio2" value="Yes">
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Private Well">
+                        </label>
 
-                                            Private Well </label>
+                        </td>
 
-                                        <label class="checkbox-inline">
+                        <td><label class="radio-inline">
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="Shared Well">
+                            <input type="radio" name="insulation" id="inlineRadio2" value="No">
 
-                                            Shared Well </label>
+                        </label>
 
-                                        <label class="checkbox-inline">
+                        </td>
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="WSOther">
+                        <td><label class="radio-inline">
 
-                                            Other: </label>
+                            <input type="radio" name="insulation" id="inlineRadio2" value="N/A">
 
-                                    </div>
+                        </label>
 
-                                </div>
+                        </td>
 
-                                <div class="row">
+                        </tr>
 
-                                    <div class="col-md-12">
+                        <tr>
 
-                                        <label class="checkbox-inline">
+                        <td>Plumbing</td>
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Sewage Disposal">
+                        <td><label class="radio-inline">
 
-                                            Sewage Disposal </label>
+                            <input type="radio" name="plumbing" id="inlineRadio2" value="Yes">
 
-                                    </div>
+                        </label>
 
-                                    <div class="col-md-10">
+                        </td>
 
-                                        <label class="checkbox-inline">
+                        <td><label class="radio-inline">
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="City Sewer">
+                            <input type="radio" name="plumbing" id="inlineRadio2" value="No" checked="">
 
-                                            City Sewer </label>
+                        </label>
 
-                                        <label class="checkbox-inline">
+                        </td>
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Septic Tank">
+                        <td><label class="radio-inline">
 
-                                            Septic Tank </label>
+                            <input type="radio" name="plumbing" id="inlineRadio2" value="N/A">
 
-                                        <label class="checkbox-inline">
+                        </label>
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="STEP System">
+                        </td>
 
-                                            STEP System </label>
+                        </tr>
 
-                                        <label class="checkbox-inline">
+                        <tr>
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="SDOther">
+                        <td>Sewer/Septic</td>
 
-                                            Other: </label>
+                        <td><label class="radio-inline">
 
-                                    </div>
+                            <input type="radio" name="sewer" id="inlineRadio2" value="Yes">
 
-                                </div>
+                        </label>
 
-                                <div class="row">
+                        </td>
 
-                                    <div class="col-md-12">
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="sewer" id="inlineRadio2" value="No">
 
-                                            <input type="checkbox" name="property_includes[]" id="inlineRadio1" value="Gas Supply">
+                        </label>
 
-                                            Gas Supply </label>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                    <div class="col-md-10">
+                            <input type="radio" name="sewer" id="inlineRadio2" value="N/A">
 
-                                        <label class="checkbox-inline">
+                        </label>
 
-                                            <input type="checkbox" id="inlineCheckbox1" name="property_includes[]" value="Utility">
+                        </td>
 
-                                            Utility </label>
+                        </tr>
 
-                                        <label class="checkbox-inline">
+                        <tr>
 
-                                            <input type="checkbox" id="inlineCheckbox2" name="property_includes[]" value="Propane Tank">
+                        <td>Electrical System</td>
 
-                                            Propane Tank </label>
+                        <td><label class="radio-inline">
 
-                                        <label class="checkbox-inline">
+                            <input type="radio" name="electrical_system" id="inlineRadio2" value="Yes">
 
-                                            <input type="checkbox" id="inlineCheckbox3" name="property_includes[]" value="GSOther">
+                        </label>
 
-                                            Other: </label>
+                        </td>
 
-                                    </div>
+                        <td><label class="radio-inline">
 
-                                </div>
+                            <input type="radio" name="electrical_system" id="inlineRadio2" value="No">
 
-                                <div class="row">
+                        </label>
 
-                                    <div class="form-group" style="margin-left: 0px;">
+                        </td>
 
-                                        <label for="inputEmail3" class="col-sm-12 control-label">Other items included:</label>
+                        <td><label class="radio-inline">
 
-                                        <div class="col-sm-12">
+                            <input type="radio" name="electrical_system" id="inlineRadio2" value="N/A">
 
-                                            <input type="text" class="text-form-input" id="text-form-input" style="width: 100%;" name="other_items_included" value="">
+                        </label>
 
-                                        </div>
+                        </td>
 
-                                    </div>
+                        </tr>
 
-                                </div>
+                        <tr>
 
-                                <br>
+                        <td>Exterior Walls</td>
 
-                                <br>
+                        <td><label class="radio-inline">
 
-                                <div class="form-group">
+                            <input type="radio" name="exterior_walls" id="inlineRadio2" value="Yes">
 
-                                    <label for="inputPassword3" class="col-sm-8 control-label">To the best of seller's knowledge, are any in Part A above NOT in operating condition:</label>
+                        </label>
 
-                                    <div class="col-sm-12">
+                        </td>
 
-                                        <label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                            <input type="radio" name="bsknowledge" id="inlineRadio1" value="Yes">
+                            <input type="radio" name="exterior_walls" id="inlineRadio2" value="No">
 
-                                            Yes </label>
+                        </label>
 
-                                        <label class="radio-inline">
+                        </td>
 
-                                            <input type="radio" name="bsknowledge" id="inlineRadio2" value="No" checked="">
+                        <td><label class="radio-inline">
 
-                                            No </label>
+                            <input type="radio" name="exterior_walls" id="inlineRadio2" value="N/A">
 
-                                    </div>
+                        </label>
 
-                                </div>
+                        </td>
 
-                                <div class="form-group">
+                        </tr>
 
-                                    <div class="col-sm-12">
+                    </tbody>
 
-                                        <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="bsknowledgedetails"></textarea>
+                </table>
 
-                                    </div>
+            </div>
 
-                                </div>
+            <div class="col-sm-12">
 
-                                <p><span>B. Is Seller AWARE of any defects or malfunctions in any of the following?</span></p>
+                <table class="table table-bordered" id="Seller-checkbox-table">
 
-                                <div class="form-group">
+                    <thead>
 
-                                    <div class="col-sm-12">
+                        <tr>
 
-                                        <table class="table table-bordered" id="Seller-checkbox-table">
+                        <th></th>
 
-                                            <thead>
+                        <th>Yes</th>
 
-                                                <tr>
+                        <th>No</th>
 
-                                                <th></th>
+                        <th>N/A</th>
 
-                                                <th>Yes</th>
+                        </tr>
 
-                                                <th>No</th>
+                    </thead>
 
-                                                <th>N/A</th>
+                    <tbody>
 
-                                                </tr>
+                        <tr>
 
-                                            </thead>
+                        <td>Roof</td>
 
-                                            <tbody>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="roof" id="inlineRadio2" value="Yes">
 
-                                                <td>Interior Walls</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="interior_walls" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="roof" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="interior_walls" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="roof" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="interior_walls" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Basement</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="basement" id="inlineRadio2" value="Yes">
 
-                                                <td>Ceilings</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="ceilings" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="basement" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="ceilings" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="basement" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="ceilings" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Foundation</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="foundation" id="inlineRadio2" value="Yes">
 
-                                                <td>Floors</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="floors" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="foundation" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="floors" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="foundation" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="floors" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Slab</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="slab" id="inlineRadio2" value="Yes">
 
-                                                <td>Windows</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="windows" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="slab" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="windows" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="slab" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="windows" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Driveway</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="driveway" id="inlineRadio2" value="Yes">
 
-                                                <td>Doors</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="doors" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="driveway" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="doors" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="driveway" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="doors" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Sidewalks</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="sidewalks" id="inlineRadio2" value="Yes">
 
-                                                <td>Insulation</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="insulation" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="sidewalks" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="insulation" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="sidewalks" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="insulation" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Central Heating</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="central_heating" id="inlineRadio2" value="Yes">
 
-                                                <td>Plumbing</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="plumbing" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="central_heating" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="plumbing" id="inlineRadio2" value="No" checked="">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="central_heating" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="plumbing" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Heat Pump</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="heat_pump" id="inlineRadio2" value="Yes">
 
-                                                <td>Sewer/Septic</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="sewer" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="heat_pump" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="sewer" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="heat_pump" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="sewer" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>Central Air Conditioning</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="central_air" id="inlineRadio2" value="Yes">
 
-                                                <td>Electrical System</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="electrical_system" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="central_air" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="electrical_system" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="central_air" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="electrical_system" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                    </tbody>
 
-                                                </td>
+                </table>
 
-                                                </tr>
+            </div>
 
-                                                <tr>
+        </div>
 
-                                                <td>Exterior Walls</td>
+        <p style="text-align: left;">If any of the above in Part B are marked YES, please explain:
 
-                                                <td><label class="radio-inline">
+            <input type="text" class="text-form-input" id="text-form-input" style="width: 100%;" name="partb_details" value="">
 
-                                                    <input type="radio" name="exterior_walls" id="inlineRadio2" value="Yes">
+        </p>
 
-                                                </label>
+        <div class="form-group">
 
-                                                </td>
+            <label for="inputPassword3" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</label>
 
-                                                <td><label class="radio-inline">
+            <div class="col-sm-12">
 
-                                                    <input type="radio" name="exterior_walls" id="inlineRadio2" value="No">
+                <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="any_repairs"></textarea>
 
-                                                </label>
+            </div>
 
-                                                </td>
+        </div>
 
-                                                <td><label class="radio-inline">
+        <p><span>C. Is Seller AWARE of any of the following:</span></p>
 
-                                                    <input type="radio" name="exterior_walls" id="inlineRadio2" value="N/A">
+        <div class="form-group">
 
-                                                </label>
+            <div class="col-sm-12">
 
-                                                </td>
+                <table class="table table-bordered" id="Seller-checkbox-table">
 
-                                                </tr>
+                    <thead>
 
-                                            </tbody>
+                        <tr>
 
-                                        </table>
+                        <th></th>
 
-                                    </div>
+                        <th>Yes</th>
 
-                                    <div class="col-sm-12">
+                        <th>No</th>
 
-                                        <table class="table table-bordered" id="Seller-checkbox-table">
+                        <th>N/A</th>
 
-                                            <thead>
+                        </tr>
 
-                                                <tr>
+                    </thead>
 
-                                                <th></th>
+                    <tbody>
 
-                                                <th>Yes</th>
+                        <tr>
 
-                                                <th>No</th>
+                        <td>1.Substances, materials or products which may be environmental hazards such as, but not limited to: asbestos,                         
 
-                                                <th>N/A</th>
+                            radon gas, lead-based paint, fuel or chemical storage tanks, methamphetamine, contaminated soil or water,  
 
-                                                </tr>
+                            and/or known existing or past mold presence on the subject property? </td>
 
-                                            </thead>
+                        <td><label class="radio-inline">
 
-                                            <tbody>
+                            <input type="radio" name="substances" id="inlineRadio2" value="Yes">
 
-                                                <tr>
+                        </label>
 
-                                                <td>Roof</td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="roof" id="inlineRadio2" value="Yes">
+                            <input type="radio" name="substances" id="inlineRadio2" value="No">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="roof" id="inlineRadio2" value="No">
+                            <input type="radio" name="substances" id="inlineRadio2" value="N/A" checked="">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        </tr>
 
-                                                    <input type="radio" name="roof" id="inlineRadio2" value="N/A">
+                        <tr>
 
-                                                </label>
+                        <td>2. Features shared in common with adjoining land owners with joint rights and obligations for use and maintenance   
 
-                                                </td>
+                            (e.g. - driveways, private roads, walls, fences, wells, septic systems, etc)? </td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="features_shared" id="inlineRadio2" value="Yes">
 
-                                                <td>Basement</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="basement" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="features_shared" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="basement" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="features_shared" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="basement" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>3. Any authorized changes in roads, drainage or utilities affecting the property, or contiguous to the property?</td>
 
-                                                </tr>
+                        <td><label class="radio-inline">
 
-                                                <tr>
+                            <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="Yes">
 
-                                                <td>Foundation</td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="foundation" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="foundation" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="foundation" id="inlineRadio2" value="N/A">
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>12. Any changes since the most recent survey of the property was done? (Most recent survey of property:
 
-                                                </tr>
+                            <input type="text" class="" id="text-form-input" style="width: 30px;" name="most_recent_survey" value="">
 
-                                                <tr>
+                            )</td>
 
-                                                <td>Slab</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="slab" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="slab" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="slab" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>5. Any encroachments, easements, or similar items that may affect your ownership interest in the property?</td>
 
-                                                <td>Driveway</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_encroachments" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="driveway" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_encroachments" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="driveway" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_encroachments" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="driveway" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>12. Room additions, structural modifications or other alterations or repairs made without necessary permits?</td>
 
-                                                <td>Sidewalks</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="sidewalks" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="sidewalks" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="sidewalks" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>7. Room additions, structural modifications, other alterations or repairs not in compliance with building codes?</td>
 
-                                                <td>Central Heating</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="central_heating" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="central_heating" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="central_heating" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>8. Landfill (compacted or otherwise) on the property or any portion thereof?</td>
 
-                                                <td>Heat Pump</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="landfill" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="heat_pump" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="landfill" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="heat_pump" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="landfill" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="heat_pump" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>9. Any settling from any cause, or slippage, sliding or other soil problems?</td>
 
-                                                <td>Central Air Conditioning</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_settling" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="central_air" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_settling" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="central_air" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_settling" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="central_air" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                            </tbody>
+                        <td>10. Flooding, drainage or grading problems?</td>
 
-                                        </table>
+                        <td><label class="radio-inline">
 
-                                    </div>
+                            <input type="radio" name="problems" id="inlineRadio2" value="Yes">
 
-                                </div>
+                        </label>
 
-                                <p style="text-align: left;">If any of the above in Part B are marked YES, please explain:
+                        </td>
 
-                                    <input type="text" class="text-form-input" id="text-form-input" style="width: 100%;" name="partb_details" value="">
+                        <td><label class="radio-inline">
 
-                                </p>
+                            <input type="radio" name="problems" id="inlineRadio2" value="No">
 
-                                <div class="form-group">
+                        </label>
 
-                                    <label for="inputPassword3" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</label>
+                        </td>
 
-                                    <div class="col-sm-12">
+                        <td><label class="radio-inline">
 
-                                        <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="any_repairs"></textarea>
+                            <input type="radio" name="problems" id="inlineRadio2" value="N/A">
 
-                                    </div>
+                        </label>
 
-                                </div>
+                        </td>
 
-                                <p><span>C. Is Seller AWARE of any of the following:</span></p>
+                        </tr>
 
-                                <div class="form-group">
+                        <tr>
 
-                                    <div class="col-sm-12">
+                        <td>11. Any requirement that flood insurance be maintained on the property?</td>
 
-                                        <table class="table table-bordered" id="Seller-checkbox-table">
+                        <td><label class="radio-inline">
 
-                                            <thead>
+                            <input type="radio" name="requirement" id="inlineRadio2" value="Yes">
 
-                                                <tr>
+                        </label>
 
-                                                <th></th>
+                        </td>
 
-                                                <th>Yes</th>
+                        <td><label class="radio-inline">
 
-                                                <th>No</th>
+                            <input type="radio" name="requirement" id="inlineRadio2" value="No">
 
-                                                <th>N/A</th>
+                        </label>
 
-                                                </tr>
+                        </td>
 
-                                            </thead>
+                        <td><label class="radio-inline">
 
-                                            <tbody>
+                            <input type="radio" name="requirement" id="inlineRadio2" value="N/A">
 
-                                                <tr>
+                        </label>
 
-                                                <td>1.Substances, materials or products which may be environmental hazards such as, but not limited to: asbestos,                         
+                        </td>
 
-                                                    radon gas, lead-based paint, fuel or chemical storage tanks, methamphetamine, contaminated soil or water,  
+                        </tr>
 
-                                                    and/or known existing or past mold presence on the subject property? </td>
+                        <tr>
 
-                                                <td><label class="radio-inline">
+                        <td>12. Any of the property located in a designated flood hazard area?</td>
 
-                                                    <input type="radio" name="substances" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="location" id="inlineRadio2" value="Yes">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="substances" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="location" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="substances" id="inlineRadio2" value="N/A" checked="">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="location" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                </tr>
+                        </td>
 
-                                                <tr>
+                        </tr>
 
-                                                <td>2. Features shared in common with adjoining land owners with joint rights and obligations for use and maintenance   
+                        <tr>
 
-                                                    (e.g. - driveways, private roads, walls, fences, wells, septic systems, etc)? </td>
+                        <td>13. Any past or present interior water intrusions(s), standing water within foundation and/or basement?</td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="features_shared" id="inlineRadio2" value="Yes">
+                            <input type="radio" name="interior" id="inlineRadio2" value="Yes">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="features_shared" id="inlineRadio2" value="No">
+                            <input type="radio" name="interior" id="inlineRadio2" value="No">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="features_shared" id="inlineRadio2" value="N/A">
+                            <input type="radio" name="interior" id="inlineRadio2" value="N/A">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                </tr>
+                        </tr>
 
-                                                <tr>
+                        <tr>
 
-                                                <td>3. Any authorized changes in roads, drainage or utilities affecting the property, or contiguous to the property?</td>
+                        <td>. Property or structural damage from fire, earthquake, floods, landslides, tremors, wind, storm, or wood                     
 
-                                                <td><label class="radio-inline">
+                            destroying organisms (such as termites, mold, etc.)?</td>
 
-                                                    <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="Yes">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="structural_damage" id="inlineRadio2" value="Yes">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="No">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="structural_damage" id="inlineRadio2" value="No">
 
-                                                </td>
+                        </label>
 
-                                                <td><label class="radio-inline">
+                        </td>
 
-                                                    <input type="radio" name="any_authorized_changes" id="inlineRadio2" value="N/A">
+                        <td><label class="radio-inline">
 
-                                                </label>
+                            <input type="radio" name="structural_damage" id="inlineRadio2" value="N/A">
 
-                                                </td>
+                        </label>
 
-                                                </tr>
+                        </td>
 
-                                                <tr>
+                        </tr>
 
-                                                <td>12. Any changes since the most recent survey of the property was done? (Most recent survey of property:
+                        <tr>
 
-                                                    <input type="text" class="" id="text-form-input" style="width: 30px;" name="most_recent_survey" value="">
+                        <td>15. Any zoning violations, nonconforming uses and/or violations of "setback" requirements?</td>
 
-                                                    )</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="any_change_since_latest_survey" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>. Neighborhood noise problems or other nuisances?</td>
 
-                                                <td>5. Any encroachments, easements, or similar items that may affect your ownership interest in the property?</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="any_encroachments" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="any_encroachments" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="any_encroachments" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>17. Subdivision and/or deed restrictions or obligations?</td>
 
-                                                <td>12. Room additions, structural modifications or other alterations or repairs made without necessary permits?</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="restrictions" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="repairs" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="restrictions" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="repairs" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="restrictions" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="repairs" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>112. Any "common area" (pools, tennis courts, walkways, etc), co-owned in undivided interest with others?</td>
 
-                                                <td>7. Room additions, structural modifications, other alterations or repairs not in compliance with building codes?</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_common_area" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_common_area" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_common_area" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="repairs_with_building_codes" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>19. Any notices of abatement or citations against the property?</td>
 
-                                                <td>8. Landfill (compacted or otherwise) on the property or any portion thereof?</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_notices" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="landfill" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_notices" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="landfill" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_notices" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="landfill" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>20. Any lawsuit(s) or proposed lawsuit(s) by or against the seller which affects or will affect the property?</td>
 
-                                                <td>9. Any settling from any cause, or slippage, sliding or other soil problems?</td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_lawsuit" id="inlineRadio2" value="Yes">
 
-                                                    <input type="radio" name="any_settling" id="inlineRadio2" value="Yes">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_lawsuit" id="inlineRadio2" value="No">
 
-                                                    <input type="radio" name="any_settling" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
 
-                                                <td><label class="radio-inline">
+                            <input type="radio" name="any_lawsuit" id="inlineRadio2" value="N/A">
 
-                                                    <input type="radio" name="any_settling" id="inlineRadio2" value="N/A">
+                        </label>
 
-                                                </label>
+                        </td>
 
-                                                </td>
+                        </tr>
 
-                                                </tr>
+                        <tr>
 
-                                                <tr>
+                        <td>21. Any system, equipment or part of the property that is being leased? (e.g. security system, water softener,                 
 
-                                                <td>10. Flooding, drainage or grading problems?</td>
+                            satellite dish, etc.) Lease payoffs or assumptions should be addressed in the purchase contract.</td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="problems" id="inlineRadio2" value="Yes">
+                            <input type="radio" name="any_system" id="inlineRadio2" value="Yes">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="problems" id="inlineRadio2" value="No">
+                            <input type="radio" name="any_system" id="inlineRadio2" value="No">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
 
-                                                    <input type="radio" name="problems" id="inlineRadio2" value="N/A">
+                            <input type="radio" name="any_system" id="inlineRadio2" value="N/A">
 
-                                                </label>
+                        </label>
 
-                                                </td>
+                        </td>
 
-                                                </tr>
+                        </tr>
 
-                                                <tr>
+                        <tr>
 
-                                                <td>11. Any requirement that flood insurance be maintained on the property?</td>
+                        <td>22. Any exterior wall covered with exterior insulation and finish systems (EIFS, or synthetic stucco)?
 
-                                                <td><label class="radio-inline">
+                            If yes, has there been a recent inspection to determine whether the structure has excessive moisture     
 
-                                                    <input type="radio" name="requirement" id="inlineRadio2" value="Yes">
+                            accumulation and/or moisture related damage?  [explain below]</td>
 
-                                                </label>
+                        <td><label class="radio-inline">
 
-                                                </td>
+                            <input type="radio" name="any_exterior" id="inlineRadio2" value="Yes">
 
-                                                <td><label class="radio-inline">
+                        </label>
 
-                                                    <input type="radio" name="requirement" id="inlineRadio2" value="No">
+                        </td>
 
-                                                </label>
+                        <td><label class="radio-inline">
 
-                                                </td>
+                            <input type="radio" name="any_exterior" id="inlineRadio2" value="No">
 
-                                                <td><label class="radio-inline">
+                        </label>
 
-                                                    <input type="radio" name="requirement" id="inlineRadio2" value="N/A">
+                        </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_exterior" id="inlineRadio2" value="N/A">
+                        </label>
+                        </td>
+                        </tr>
 
-                                                </label>
+                        <tr>
 
-                                                </td>
+                        <td>23. Any finished rooms that are not supplied with heating and air conditioning?</td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="Yes">
+                        </label>
+                        </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="No">
+                        </label>
 
-                                                </tr>
+                        </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="N/A">
+                        </label>
+                        </td>
+                        </tr>
 
-                                                <tr>
+                        <tr>
 
-                                                <td>12. Any of the property located in a designated flood hazard area?</td>
+                        <td>212. Any septic tank or other private disposal system that does not have adequate capacity and approved design                 
+                            to comply with present stateand local requirements for the actual land area and number of bedrooms?  
+                            If residence is on a septic system, the septic system is legally permitted for
+                            <input type="text" class="" id="text-form-input" style="width: 30px;" name="legally_permitted_for" value="">
+                            number of bedrooms.</td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_septic_tank" id="inlineRadio2" value="Yes">
+                        </label>
+                        </td>
 
-                                                <td><label class="radio-inline">
+                        <td><label class="radio-inline">
+                            <input type="radio" name="any_septic_tank" id="inlineRadio2" value="No">
+                        </label>
 
-                                                    <input type="radio" name="location" id="inlineRadio2" value="Yes">
+                        </td>
 
-                                                </label>
+                        <td><label class="radio-inline">
 
-                                                </td>
+                            <input type="radio" name="any_septic_tank" id="inlineRadio2" value="N/A">
 
-                                                <td><label class="radio-inline">
+                        </label>
 
-                                                    <input type="radio" name="location" id="inlineRadio2" value="No">
+                        </td>
 
-                                                </label>
+                        </tr>
 
-                                                </td>
+                        <tr>
 
-                                                <td><label class="radio-inline">
+                        <td>25. The property is affected by covenants, conditions, restrictions (CCR's), or Home Owner Association by-laws requiring approval for changes, use, or alterations to the property?</td>
 
-                                                    <input type="radio" name="location" id="inlineRadio2" value="N/A">
+                        <td><label class="radio-inline">
+                            <input type="radio" name="affected" id="inlineRadio2" value="Yes">
+                        </label>
+                        </td>
 
-                                                </label>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="affected" id="inlineRadio2" value="No">
+                        </label>
+                        </td>
 
-                                                </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="affected" id="inlineRadio2" value="N/A">
+                        </label>
+                        </td>
+                        </tr>
+                        <tr>
 
-                                                </tr>
+                        <td>212. The property is in an historical district or has been declared historical bya governmental authority and                     
+                            permission must be obtained before certain improvements or aesthetic changes to the property are made?</td>
 
-                                                <tr>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="Yes">
+                        </label>
+                        </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="No">
+                        </label>
+                        </td>
+                        <td><label class="radio-inline">
+                            <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="N/A">
+                        </label>
+                        </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-                                                <td>13. Any past or present interior water intrusions(s), standing water within foundation and/or basement?</td>
+        <div class="form-group">
+            <label for="inputPassword3" class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</label>
+            <div class="col-sm-12">
+                <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="partc_details"></textarea>
+            </div>
+        </div>
 
-                                                <td><label class="radio-inline">
+        <div class="form-group">
+            <label class="col-sm-12 control-label">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</label>
+        </div>
 
-                                                    <input type="radio" name="interior" id="inlineRadio2" value="Yes">
+        <div class="form-group">
+            <label class="col-sm-12 control-label"> Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility 
+                to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt 
+                of a copy of this Disclosure. </label>
+        </div>
 
-                                                </label>
+        <div class="form-group">
+            <div class="col-sm-12">
+                <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
+            </div>
+        </div>
 
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="interior" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="interior" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>. Property or structural damage from fire, earthquake, floods, landslides, tremors, wind, storm, or wood                     
-
-                                                    destroying organisms (such as termites, mold, etc.)?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="structural_damage" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="structural_damage" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="structural_damage" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>15. Any zoning violations, nonconforming uses and/or violations of "setback" requirements?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_zoning_violations" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>. Neighborhood noise problems or other nuisances?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="neighborhood_noise" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>17. Subdivision and/or deed restrictions or obligations?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="restrictions" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="restrictions" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="restrictions" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>112. Any "common area" (pools, tennis courts, walkways, etc), co-owned in undivided interest with others?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_common_area" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_common_area" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_common_area" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>19. Any notices of abatement or citations against the property?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_notices" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_notices" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_notices" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>20. Any lawsuit(s) or proposed lawsuit(s) by or against the seller which affects or will affect the property?</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_lawsuit" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_lawsuit" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_lawsuit" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>21. Any system, equipment or part of the property that is being leased? (e.g. security system, water softener,                 
-
-                                                    satellite dish, etc.) Lease payoffs or assumptions should be addressed in the purchase contract.</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_system" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_system" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_system" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>22. Any exterior wall covered with exterior insulation and finish systems (EIFS, or synthetic stucco)?
-
-                                                    If yes, has there been a recent inspection to determine whether the structure has excessive moisture     
-
-                                                    accumulation and/or moisture related damage?  [explain below]</td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_exterior" id="inlineRadio2" value="Yes">
-
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_exterior" id="inlineRadio2" value="No">
-
-                                                </label>
-
-                                                </td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_exterior" id="inlineRadio2" value="N/A">
-                                                </label>
-                                                </td>
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>23. Any finished rooms that are not supplied with heating and air conditioning?</td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="Yes">
-                                                </label>
-                                                </td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="No">
-                                                </label>
-
-                                                </td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_finished_rooms" id="inlineRadio2" value="N/A">
-                                                </label>
-                                                </td>
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>212. Any septic tank or other private disposal system that does not have adequate capacity and approved design                 
-                                                    to comply with present stateand local requirements for the actual land area and number of bedrooms?  
-                                                    If residence is on a septic system, the septic system is legally permitted for
-                                                    <input type="text" class="" id="text-form-input" style="width: 30px;" name="legally_permitted_for" value="">
-                                                    number of bedrooms.</td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_septic_tank" id="inlineRadio2" value="Yes">
-                                                </label>
-                                                </td>
-
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="any_septic_tank" id="inlineRadio2" value="No">
-                                                </label>
-
-                                                </td>
-
-                                                <td><label class="radio-inline">
-
-                                                    <input type="radio" name="any_septic_tank" id="inlineRadio2" value="N/A">
-
-                                                </label>
-
-                                                </td>
-
-                                                </tr>
-
-                                                <tr>
-
-                                                <td>25. The property is affected by covenants, conditions, restrictions (CCR's), or Home Owner Association by-laws requiring approval for changes, use, or alterations to the property?</td>
-
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="affected" id="inlineRadio2" value="Yes">
-                                                </label>
-                                                </td>
-
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="affected" id="inlineRadio2" value="No">
-                                                </label>
-                                                </td>
-
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="affected" id="inlineRadio2" value="N/A">
-                                                </label>
-                                                </td>
-                                                </tr>
-                                                <tr>
-
-                                                <td>212. The property is in an historical district or has been declared historical bya governmental authority and                     
-                                                    permission must be obtained before certain improvements or aesthetic changes to the property are made?</td>
-
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="Yes">
-                                                </label>
-                                                </td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="No">
-                                                </label>
-                                                </td>
-                                                <td><label class="radio-inline">
-                                                    <input type="radio" name="in_an_historical_district" id="inlineRadio2" value="N/A">
-                                                </label>
-                                                </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="inputPassword3" class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</label>
-                                    <div class="col-sm-12">
-                                        <textarea rows="12" type="text" class="form-control" id="inputEmail3" name="partc_details"></textarea>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="col-sm-12 control-label">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</label>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="col-sm-12 control-label"> Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility 
-                                        to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt 
-                                        of a copy of this Disclosure. </label>
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-sm-12">
-                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
-                                    </div>
-                                </div>
-
-                            </form>
+    </form>
 
                         </div>
                     </div>
