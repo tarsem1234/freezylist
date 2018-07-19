@@ -5,24 +5,26 @@
 body {
    font-family: 'Poppins', sans-serif;
 }
-.list-view-section{
+.list-view{
+   display:none;
    p {
       margin-bottom: 7px;
    }  
 }
 h3 {
-    color: #fff; 
+   color: #fff; 
 }
-.images-row {
-	.house-images-row {
-		.nested-divs {
-			.images {
-				.adress-home-type {
-					top: 59%;
-				}
-			}
-		}
-	}
+.map-view {
+   display:none;
+   .house-images-row {
+      .nested-divs {
+         .images {
+            .adress-home-type {
+               top: 59%;
+            }
+         }
+      }
+   }
 }
 
 .img-slider-row {
@@ -43,230 +45,227 @@ h3 {
    }
 }
 
-.images-row{
+.map-view{
    p {
       margin-bottom: 0px;
       padding-bottom: 3px;
    }
 } 
-.list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.properties-for-rent-div {
-					.properties-for-rent-text {
-						h2 {
-							font-size: 24px;
-							line-height: 31px;
-						}
-					}
-				}
-			}
-		}
-	}
+.list-view {
+   .properties-for-rent-row {
+      .container {
+         .row {
+            .properties-for-rent-div {
+               .properties-for-rent-text {
+                  h2 {
+                     font-size: 24px;
+                     line-height: 31px;
+                  }
+               }
+            }
+         }
+      }
+   }
 }
 .no-padding {
    padding: 0  !important;
 }
 .table {
-	>tbody {
-		>tr {
-			>td {
-				border-top: 0px solid #ddd !important;
-			}
-		}
-	}
+   >tbody {
+      >tr {
+         >td {
+            border-top: 0px solid #ddd !important;
+         }
+      }
+   }
 }
-.list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.left-div {
-					.left-div-row {
-						.text-div {
-							.address-townhouse {
-								.townhouse {
-									margin-bottom: 0 !important;
-								}
-							}
-							.beds-baths-row {
-								padding: 15px 0 !important;
-							}
-							.rent-list-price {
-								.list-price {
-									p {
-										line-height: 15px !important;
-										margin-top: 10px !important;
-									}
-								}
-								.rent {
-									p {
-										margin-top: 10px !important;
-										line-height: 15px !important;
-									}
-								}
-							}
-						}
-						margin-bottom: 20px !important;
-					}
-				}
-			}
-		}
-	}
+.list-view{
+   .properties-for-rent-row {
+      .container {
+         .row {
+            .left-div {
+               .left-div-row {
+                  .text-div {
+                     .address-townhouse {
+                        .townhouse {
+                           margin-bottom: 0 !important;
+                        }
+                     }
+                     .beds-baths-row {
+                        padding: 15px 0 !important;
+                     }
+                     .rent-list-price {
+                        .list-price {
+                           p {
+                              line-height: 15px !important;
+                              margin-top: 10px !important;
+                           }
+                        }
+                        .rent {
+                           p {
+                              margin-top: 10px !important;
+                              line-height: 15px !important;
+                           }
+                        }
+                     }
+                  }
+                  margin-bottom: 20px !important;
+               }
+            }
+         }
+      }
+   }
 }
-.images-row {
-	.house-images-row {
-		.first-img-row {
-			margin-top: 20px !important;
-		}
-		.nested-divs {
-			.images {
-				.img-bottom-div {
-					table {
-						.nested-all-divs {
-							p {
-								line-height: 15px !important;
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+.map-view {
+   .house-images-row {
+      .first-img-row {
+         margin-top: 20px !important;
+      }
+      .nested-divs {
+         .images {
+            .img-bottom-div {
+               table {
+                  .nested-all-divs {
+                     p {
+                        line-height: 15px !important;
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 }
 .vacation-rental {
-      .text-color{
-        padding: 5px 10px !important;
-	background: green !important;
-	border-radius: 20px !important;
-	margin-left: 11px !important;
-	font-size: 16px !important;
-}
+   .text-color{
+      padding: 5px 10px !important;
+      background: green !important;
+      border-radius: 20px !important;
+      margin-left: 11px !important;
+      font-size: 16px !important;
+   }
 }
 
 .right-text {
-	float: right;
+   float: right;
 }
 .select__arrow {
-	position: absolute;
-	top: 21px;
-	right: 15px;
+   position: absolute;
+   top: 21px;
+   right: 15px;
 } 
 .form-control {
-	padding: 12px 12px !important;
+   padding: 12px 12px !important;
 }
 .formItem {
-	margin-top: 20px;
+   margin-top: 20px;
 }
 
-.images-row {
+.map-view {
    padding-bottom:65px;
-   display:block  !important;
 }
 
-.list-view-section {
-   display:block  !important;
-}
-.list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.left-div {
-					.left-div-row {
-						.text-div {
-							.rent-list-price {
-								.rent {
-									&::after {
-										border-bottom: 37px solid #000;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+
+.list-view {
+   .properties-for-rent-row {
+      .container {
+         .row {
+            .left-div {
+               .left-div-row {
+                  .text-div {
+                     .rent-list-price {
+                        .rent {
+                           &::after {
+                              border-bottom: 37px solid #000;
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 }
 
 
 @media screen and (max-width: 1300px) { 
-.img-slider-row {
-	.all-buttons {
-		.particular-btn {
-			width: 48% ! important;
-			margin: 1%;
-		}
-	}
-}
+   .img-slider-row {
+      .all-buttons {
+         .particular-btn {
+            width: 48% ! important;
+            margin: 1%;
+         }
+      }
+   }
 }
 @media screen and (max-width: 767px) {
-.table-responsive {
-    border: 0px solid #ddd  ! important;
-}
-.img-slider-row, .bg-white-border{
-    margin: 15px 0px ! important;
-}
-.all-details-div {
-	.price-property-info-tabs {
-		.price-heading {
-			.btns-price-row {
-				float: right ! important;
-				padding-bottom:10px  ! important;
-			}
-		}
-	}
-}
-.btn-back {
-    padding: 0;
-    float: left;
-}
-  .list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.properties-for-rent-div {
-					.properties-for-rent-text {
-						h2 {
-							font-size: 22px ! important;
-							font-weight: 700 ! important;
-						}
-					}
-				}
-				.left-div {
-					.left-div-row {
-						.image-div {
-							padding: 0px 0px ! important;
-						}
-						.text-div {
-							padding: 0px 0px ! important;
-						}
-					}
-				}
-			}
-		}
-	}
-	.how-it-works-row {
-		.nested-div {
-			h2 {
-				font-size: 22px ! important;
-				font-weight: 700 ! important;
-			}
-		}
-	}
-}
-.images-row {
-	.house-images-row {
-		.properties-for-sale-heading {
-			h2 {
-				font-size: 22px ! important;
-				font-weight: 700 ! important;
-			}
-		}
-	}
-}
+   .table-responsive {
+      border: 0px solid #ddd  ! important;
+   }
+   .img-slider-row, .bg-white-border{
+      margin: 15px 0px ! important;
+   }
+   .all-details-div {
+      .price-property-info-tabs {
+         .price-heading {
+            .btns-price-row {
+               float: right ! important;
+               padding-bottom:10px  ! important;
+            }
+         }
+      }
+   }
+   .btn-back {
+      padding: 0;
+      float: left;
+   }
+   .list-view {
+      .properties-for-rent-row {
+         .container {
+            .row {
+               .properties-for-rent-div {
+                  .properties-for-rent-text {
+                     h2 {
+                        font-size: 22px ! important;
+                        font-weight: 700 ! important;
+                     }
+                  }
+               }
+               .left-div {
+                  .left-div-row {
+                     .image-div {
+                        padding: 0px 0px ! important;
+                     }
+                     .text-div {
+                        padding: 0px 0px ! important;
+                     }
+                  }
+               }
+            }
+         }
+      }
+      .how-it-works-row {
+         .nested-div {
+            h2 {
+               font-size: 22px ! important;
+               font-weight: 700 ! important;
+            }
+         }
+      }
+   }
+   .images-row {
+      .house-images-row {
+         .properties-for-sale-heading {
+            h2 {
+               font-size: 22px ! important;
+               font-weight: 700 ! important;
+            }
+         }
+      }
+   }
 
-   .images-row{
+   .map-view {
       .house-images-row {
          .properties-for-sale-heading {
             h2 {
@@ -276,114 +275,114 @@ h3 {
          }
       }
    }
-.list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.left-div {
-					.left-div-row {
-						.text-div {
-							.rent-list-price {
-								padding: 0;
-								display: inline-block;
-								float: none;
-								width: 100%;
-								.rent {
-									width: 50%;
-									float: left;
-								}
-								.list-price {
-									width: 50%;
-									float: right;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
-.list-view-section {
-	.properties-for-rent-row {
-		.container {
-			.row {
-				.left-div {
-					.left-div-row {
-						.text-div {
-							padding: 10px !important;
-						}
-					}
-				}
-			}
-		}
-	}
-}
-.images-row {
-	.house-images-row {
-		.properties-for-sale-heading {
-			h2 {
-				font-size: 24px;
-				line-height: 28px;
-			}
-		}
-	}
-}
+   .list-view {
+      .properties-for-rent-row {
+         .container {
+            .row {
+               .left-div {
+                  .left-div-row {
+                     .text-div {
+                        .rent-list-price {
+                           padding: 0;
+                           display: inline-block;
+                           float: none;
+                           width: 100%;
+                           .rent {
+                              width: 50%;
+                              float: left;
+                           }
+                           .list-price {
+                              width: 50%;
+                              float: right;
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+   .list-view {
+      .properties-for-rent-row {
+         .container {
+            .row {
+               .left-div {
+                  .left-div-row {
+                     .text-div {
+                        padding: 10px !important;
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+   .map-view {
+      .house-images-row {
+         .properties-for-sale-heading {
+            h2 {
+               font-size: 24px;
+               line-height: 28px;
+            }
+         }
+      }
+   }
 }
 
 
 @media screen and (min-width: 768px) and (max-width: 1280px) {
-    .images-row {
-	.house-images-row {
-		.properties-for-sale-heading {
-			h2 {
-				font-size: 28px;
-				line-height: 36px;
-			}
-		}
-	}
-}
-    .first-img-row{
-        .col-sm-6{
-            width: 100%  ! important;
-            max-width: 430px  ! important;
-            margin: 20px auto  ! important;
-            display: block  ! important;
-            text-align: center;
-            float: none;
-        }
-    }
+   .map-view {
+      .house-images-row {
+         .properties-for-sale-heading {
+            h2 {
+               font-size: 28px;
+               line-height: 36px;
+            }
+         }
+      }
+   }
+   .first-img-row{
+      .col-sm-6{
+         width: 100%  ! important;
+         max-width: 430px  ! important;
+         margin: 20px auto  ! important;
+         display: block  ! important;
+         text-align: center;
+         float: none;
+      }
+   }
 
 }
 
 
 
 @media screen and (max-width: 480px) {
-.images-row {
-	.house-images-row {
-		.nested-divs {
-			.images {
-				.img-bottom-div {
-					table {
-						.nested-all-divs {
-							position: inherit;
-							&:last-child {
-								&::after {
-									border-top: 0px;
-									position: inherit;
-								}
-							}
-						}
-						.bg-black {
-							&::before {
-								border-bottom: 0px;
-								position: inherit;
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
+   .map-view {
+      .house-images-row {
+         .nested-divs {
+            .images {
+               .img-bottom-div {
+                  table {
+                     .nested-all-divs {
+                        position: inherit;
+                        &:last-child {
+                           &::after {
+                              border-top: 0px;
+                              position: inherit;
+                           }
+                        }
+                     }
+                     .bg-black {
+                        &::before {
+                           border-bottom: 0px;
+                           position: inherit;
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 }

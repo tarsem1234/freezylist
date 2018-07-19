@@ -27,8 +27,8 @@
                   <h4>Search Property</h4>
                </div>
                <div class="btn-list-map-view">
-                  <a class="btn btn-list-view abc" data-show="list-view-section">List View</a>
-                  <a class="btn btn-map-view abc" data-show="images-row">Map View</a> 
+                  <a class="btn btn-list-view" data-show="list-view">List View</a>
+                  <a class="btn btn-map-view" data-show="map-view">Map View</a> 
                </div>
             </div>  
             <div class="col-sm-12 img-filter">
@@ -214,9 +214,9 @@
       </div> 
    </div>
 </div>
-@if(isset($search) )
 
-<div class="row images-row" style="display: block;">
+@if(isset($search) )
+<div class="row map-view">
    <div class="col-sm-5 img-map">
       <div id="map"></div>
    </div>
@@ -277,7 +277,7 @@
 @endif
 
 @if( isset($search) )
-<div class="list-view-section">
+<div class="list-view">
    <div class="row properties-for-rent-row">
       <div class="container">    
          <div class="row">
@@ -429,20 +429,20 @@ $(document).ready(function () {
    });
 
    $(document).on('click', '.btn-list-view', function () {
-      $(".list-view-section").show();
-      $(".images-row").hide();
+      $(".list-view").show();
+      $(".map-view").hide();
    });
    $(document).on('click', '.btn-map-view', function () {
-//      console.log('div')
-      $(".images-row").show();
-      $(".list-view-section").hide();
+      $(".map-view").show();
+      $(".list-view").hide();
    });
 
+
 <?php if (isset($search)) { ?>
-      $(".images-row,list-view-section").show();
+      $(".map-view,list-view").show();
       $(".btn-search").click(function (e) {
          e.preventDefault();
-         $(".images-row,list-view-section").show();
+         $(".map-view,list-view").show();
       });
 <?php } ?>
 
