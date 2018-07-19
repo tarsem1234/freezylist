@@ -23,6 +23,7 @@
     <div class="text-center">
         @include('frontend.common-home-icon.common_home_icon')
     </div>
+    
     <div class="row about-freezylist-div">
         <div class="container">
             <div class="col-sm-12">
@@ -51,7 +52,7 @@
 
 
     <div class="row our-vision-div">
-        <div class="col-sm-12 col-xs-12 our-vision-bg-img">
+        <div class="container col-sm-12 col-xs-12 our-vision-bg-img">
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
                 <div class="col-sm-12 col-xs-12">
                     <img src="../../img/frontend/home_icon.png" class="img-responsive">
@@ -80,7 +81,6 @@
                     <h2>Support & Collaboration</h2>
                     <img src="../../img/frontend/network_portal.png" class="img-responsive">
                 </div>
-
                 <div class="col-md-6 col-md-pull-6 support-left-para">
 
                     <p>
@@ -104,7 +104,7 @@
                 </div>
             </div> 
         </div>
-    </div>
+    </div> 
 
     <div class="row signup-join-div signup-join-banner"><div class="container"> 
             <div class="col-md-12"> 

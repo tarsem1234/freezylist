@@ -2,11 +2,13 @@
 @section ('title', ('Replies'))
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
+
 @section('content')
 <div class="register-page comment-page">
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1 panel panel-default">
-            <div class="">
+    <div class="container"> 
+    <div class="col-lg-12">
+        <div class="col-lg-12 panel panel-default">
+            <div class=""> 
                 <div class="user-div"style="text-align: left;">
                     <h1 style="color: #25bbe2;">{{$forum->topic}}</h1>
                     <p><?php echo $forum->detail; ?></p>
@@ -80,6 +82,8 @@
             </div><!-- con-md-12 -->
         </div><!-- row -->
     </div>
+    </div>
+        
 </div>
 @endsection
 

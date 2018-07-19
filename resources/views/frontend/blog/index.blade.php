@@ -22,6 +22,7 @@
     <div class="blog-pics">
         <div class="container">
             <div class="row" id="blog-data-append">
+                <div class="col-lg-12">
                 <?php
                 // dump($blogs);
                 if ($blogs) {
@@ -48,6 +49,7 @@
                 <?php } ?>
                 <div class="col-md-12" id="blog-pagination">
                     {{ $blogs->links() }}
+                </div>
                 </div>
             </div><!--row-->
 

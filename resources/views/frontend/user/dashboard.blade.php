@@ -8,7 +8,7 @@
 @section('content')
 <div class="dashboard-page">    
     <div class="container">
-        <div class="row content">          
+        <div class="content">          
            @include('frontend.includes.sidebar')          
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">

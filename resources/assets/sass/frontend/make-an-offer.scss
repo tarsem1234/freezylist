@@ -5,22 +5,22 @@
         display: none  !important;
     }
     .select {
-    appearance: none   !important;
-    -webkit-appearance: none  !important;
-    -moz-appearance: none  !important;
-}
-.select select::-ms-expand {
-    display: none   !important;
-}
+        appearance: none   !important;
+        -webkit-appearance: none  !important;
+        -moz-appearance: none  !important;
+    }
+    .select select::-ms-expand {
+        display: none   !important;
+    }
     textarea#document-title-input {
-    min-height: 150px ! important;
-}
+        min-height: 150px ! important;
+    }
     .panel {
         border: 0  !important;
         padding: 0  !important;
     }
     .select__arrow {
-    top: 20px !important;
+        top: 20px !important;
     }
     .dashboard-page label {
         text-transform: lowercase !important;

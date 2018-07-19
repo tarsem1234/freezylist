@@ -68,19 +68,19 @@
     <div class="content-wrapper">
         <div class="container">
             <div id="form_text_main"  class="row">
-                <div class="col-md-12">
+                <div class="col-lg-12">
                     <div class="row">
                         <div class="head-img">
                         </div>
                     </div>
                     <h2>Forum List</h2>
-                    <div class="row">
-                        <div class="col-md-12 text-center">
+                    <div class="">
+                        <div class="col-lg-12 text-center">
                             <a href="{{route('frontend.reply.create')}}"class="btn btn-primary input-btn">Create New Topic</a>
                         </div>
                     </div>
                     <?php if ($forums->count()) { ?>
-                        <div class="table-responsive">
+                        <div class="col-lg-12 table-responsive">
                             <table class="table table-striped ">
                                 <thead>
                                     <tr>

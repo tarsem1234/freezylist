@@ -28,25 +28,6 @@ body {
             margin-bottom: 0px;
         }
     }
-    .left-dashboard-div {
-        width: 100%;
-        background: #fff;
-        min-height: 400px;
-        margin: 40px 0px 40px;
-        padding: 30px 30px 15px;
-    }
-    .navbar-inverse {
-        background-color: transparent;
-        border-color: transparent;
-        padding: 0;
-        margin-top: 10px;
-        margin-bottom: 0px ! important;
-    }
-
-    .navbar-collapse {
-        padding-right: 0;
-        padding-left: 0;
-    }
     .right-dashboard-div {
         width: 100%;
         margin: 40px 0px;
@@ -68,6 +49,7 @@ body {
         font-weight: bold;
         font-size: 18px;
         margin-bottom: 20px;
+        color:#000;
     }
     h5{
         font-size: 14px;

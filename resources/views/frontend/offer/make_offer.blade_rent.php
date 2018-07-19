@@ -9,7 +9,7 @@
 
 <div class="dashboard-page register-page make-an-offer">    
     <div class="container">
-        <div class="row content">
+        <div class="content">
             @include('frontend.includes.sidebar')           
             <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">

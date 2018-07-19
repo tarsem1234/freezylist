@@ -1,4 +1,7 @@
-.disclosure {
+@import "dashboard.scss";
+@import "profile-edit.scss";
+@import "make-an-offer.scss";
+body{
    background-color: red;
    p {
       color: grey;

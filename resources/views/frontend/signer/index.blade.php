@@ -9,9 +9,9 @@
 
 <div class="forum-page signer-page dashboard-page associates profile-view">    
     <div class="container">
-        <div class="row content">
+        <div class="content">
             @include('frontend.includes.sidebar')
-            <div class="row col-md-9 col-sm-8">
+            <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row"> 
