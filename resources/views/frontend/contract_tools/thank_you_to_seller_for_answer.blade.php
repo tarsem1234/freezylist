@@ -1,25 +1,59 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Tha'))
+@section ('title', ('Thank You Seller For Answer'))
 
 @section('after-styles')
-{{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
+{{ Html::style(mix('css/contract_tools.css')) }}
 @endsection
 
 @section('content')
-<div class="disclosure">
-   <p>heloo</p>
-   <p>heloo</p>
-   <p>heloo</p>
+<div class="container questionnairer-results">
+   <div class="row ">
+      <div class="col-sm-12"> 
+         <div class="sidebar">
+            @include('frontend.includes.sidebar')
+         </div>
+         <div class="col-sm-9 questionnairer-results-text">
+            <div class="nested-div">
+               <div class="heading-text">
+                  <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Questionnaire Results</h2>
+               </div>
+               <div class="para-text">
+                  <p class="first-chlid">Thank you for completing your questionnaire!</p>
+                  <p>
+                     Based on the answers you provided, your property is currently occupied by a tenant (Leased), 
+                     or you may require additional time after the expected close date to vacate the property- We 
+                     have included this as a stipulation [See Stipulation B] in the Purchase and Sale Agreement.
+                  </p>
+                  <p>To help us take you to the appropriate next step, please answer the following question:</p>
+                  <h4>
+                     Is this property currently occupied by a tenant/ subject to a lease? 
+                  </h4>
+               </div>
+               <div class="btns-yes-no">
+                  <a href="#" class="btn btn-yes">Yes</a>
+                  <a href="#" class="btn btn-no">No</a>
+               </div>
+               <div class="para-text">
+                  <p>If your property is subject to a lease, you may need to present a copy of the lease to the buyer.</p>
+                  <p class="last-child">
+                     If your property is not subject to a lease- Our contract tools will assist you in preparing a (draft) 
+                     post-closing occupancy agreement; however, we recommend you consult your attorney regarding this legal document, 
+                     as your real estate transaction will involve additional complexity. 
+                  </p>
+               </div>
+
+            </div>
+         </div>
+      </div>
+   </div>
 </div>
-
-
 @endsection
 
 @section('after-scripts')
 
 <script>
    $(document).ready(function () {
-     
+
    });
 </script>
 @endsection

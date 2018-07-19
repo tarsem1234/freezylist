@@ -1,6 +1,143 @@
-.contact-tools {
-   background-color: green;
-   p {
-      color:blue;
+body {
+   font-family: 'Poppins', sans-serif;
+   background-color: #f7f7f6;
+}
+/*contact_tools , thank_you_to_seller_for_answer ,seller-property-condition-disclosure */
+.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review {
+   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text {
+      .nested-div {
+         width: 100%;
+         background: #fff;
+         min-height: 400px;
+         margin: 40px 0px 40px;
+         padding: 30px 30px;
+         .heading-text {
+            border-bottom:1px solid #dcdcd4;
+            h2 { 
+               font-family: 'Poppins', sans-serif;
+               color: #222222;
+               font-size: 30px;
+               font-weight: 700; 
+               line-height: 23px;
+               margin-top:0;
+               text-transform: uppercase;
+               i {
+                  color: #25bade;
+                  padding-right: 5px;
+               }
+            }
+         }
+         .para-text {
+            p,ul li {
+               color: #222222;
+               font-size: 15px;
+               font-weight: 400; 
+               margin-bottom: 20px;
+            }  
+            ul {
+               margin-bottom: 60px;
+            }
+            .first-chlid {
+               margin-top: 20px !important;
+            }
+            h4 {
+               font-family: 'Poppins', sans-serif;
+               color: #222222;
+               line-height: 23px;
+               margin-bottom: 20px;
+               margin-top: 0;
+               font-weight: 600;
+            }
+         }
+         .btns-yes-no,.next-btn {
+            a {
+               margin-right: 15px;
+               border-radius: 20px;
+               color: #ffffff;
+               font-size: 15px;
+               font-weight: 400;
+               line-height: 10px;
+               padding: 15px 45px;
+               cursor: pointer;
+               text-transform: uppercase;
+            }
+            .btn-yes {
+               background-color: #92c800; 
+
+               border-color: #92c800;
+            }
+            .btn-yes:hover {
+               color: #92c800;
+               border-color: #92c800;
+               background-color: #fff;
+            }
+            .btn-no,.btn-next {
+               border: 1px solid #25bbe2;
+               background-color: #25bbe2;
+            }
+            .btn-no:hover {
+               background-color: #fff;
+               color: #25bbe2;
+               border: 1px solid #25bbe2;
+            } 
+            .btn-next:hover {
+               background-color: #fff;
+               color: #25bbe2;
+               border: 1px solid #25bbe2;
+            } 
+         }
+      }
    }
 }
+/*end*/
+
+/*thank_you_to_seller_for_answer*/
+.questionnairer-results,.seller-property-condition-disclosure {
+   .questionnairer-results-text,.seller-property-condition-disclosure-text {
+      .nested-div {
+         .para-text {
+            .last-child {
+               font-weight: 600;
+               margin-bottom: 0;
+               span {
+                  text-transform: uppercase;
+               }
+            }
+         }
+         .btns-yes-no {
+            margin-bottom: 20px;
+         }
+      }
+   }   
+}
+
+/*end*/
+
+/*seller-property-condition-disclosure*/
+.seller-property-condition-disclosure {
+   .seller-property-condition-disclosure-text {
+      .nested-div {
+         .para-text {
+            .last-child {
+               margin-bottom: 20px;
+            }
+         }
+
+      }
+   }
+}
+/*end*/
+
+/*purchase-sale-agreement-review-text */
+.purchase-sale-agreement-review  {
+   .purchase-sale-agreement-review-text {
+      .nested-div {
+         .heading-text {
+            h2 {
+               line-height: 38px;
+            }
+         }
+      }
+   }
+}
+/*end*/
