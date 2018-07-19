@@ -291,10 +291,12 @@ return[
     'offer_status' => [
         0 => 'pending',
         1 => 'accepted',
+        2 => 'rejected',
     ],
     'inverse_offer_status' => [
         'pending' => 0,
         'accepted' => 1,
+        'rejected' => 2,
     ],
     'counter_offer_status' => [
         1 => 'counter',

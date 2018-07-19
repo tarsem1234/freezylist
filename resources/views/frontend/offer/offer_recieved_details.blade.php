@@ -5,24 +5,24 @@
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
 
-@endsection 
+@endsection
 @section('content')
 
-<div class="forum-page signer-page dashboard-page associates profile-view">    
+<div class="forum-page signer-page dashboard-page associates profile-view">
     <div class="container">
-        <div class="content">
+        <div class="row content">
             @include('frontend.includes.sidebar')
-            <div class="col-md-9 col-sm-8">
+            <div class="row col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="row"> 
+                        <div class="row">
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
                             {{--dd($offers[0]->property->property_type)--}}
 
 
-                            <div id="tabs" class="">	
+                            <div id="tabs" class="">
                                 <ul  class="nav nav-pills">
                                     <li class="active">
                                         <a  href="#Rent" data-toggle="tab">Rent</a>
@@ -64,7 +64,7 @@
                                                                 <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                                 <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
-                                                                <td>@if($offer->status == 0)Pending @else Approved @endif</td>
+                                                                <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                     <input type="hidden" name="offer_id" value="{{ $offer->id }}">
@@ -119,7 +119,7 @@
                                                                 <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                                 <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
-                                                                <td>@if($offer->status == 0)Pending @else Approved @endif</td>
+                                                                <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                     <input type="hidden" name="offer_id" value="{{ $offer->id }}">

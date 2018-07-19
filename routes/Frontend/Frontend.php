@@ -137,10 +137,10 @@ Route::group(['middleware' => 'auth'],
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
     Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
     Route::get('recieved-view-offer', 'OfferController@recievedViewOffer')->name('recieved.view.offer');
-    Route::post('accept-offer', 'OfferController@acceptOffer')->name('accept.offer');
+    Route::get('accept-offer/{id}', 'OfferController@acceptOffer')->name('accept.offer');
     Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
-    Route::post('counter-offer/accept', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
+    Route::get('counter-offer/accept/{id}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
     Route::post('counter-offer/reject', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
     // Contract Tools
