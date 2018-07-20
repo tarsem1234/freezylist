@@ -25,7 +25,7 @@
    <div class="col-sm-8 col-xs-12 right-div-data"> 
       <div class="col-sm-12 additional-features-row">
          <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
-         <h3>Days on Market :<span>29 days</span> </h3>
+         <h3>Days on Market :<span> <?php echo $property->created_at->diffInDays(\Carbon\Carbon::now()); ?> days</span> </h3>
       </div>
       <div class="col-md-6 col-sm-12 left-div table-responsive">
          <table class="table">

@@ -135,12 +135,7 @@
 
                 <div class="bottom_btns pull-right">
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
-                    <a  target="_blank"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
-                    <?php if ($offer->status == 0) { ?>
-                        <!--<a href="{{-- route('frontend.sent.offers') --}}"> <button type="button" class="btn btn-default submit">Accept</button></a>-->
-                        <!--                        <a href="{{-- route('frontend.reject.offer',$offer->id) --}}"> <button type="button" class="btn btn-default submit">Reject</button></a>
-                                                <a href="{{-- route('frontend.offer') --}}"> <button type="button" class="btn btn-default submit">Counter Offer</button></a>-->
-                    <?php } ?>
+                    <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
                 </div>
 
                 <div class="" id="mymessagesviewreply-box date-box">
@@ -192,8 +187,8 @@
                                                     ?>
                                                     @if($key == 0)
                                                     <div  class="bottom_btns" style="text-align: right;">
-                                                        <a href="{{route('frontend.accept.offer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                        <a href="#"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                        <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                        <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
                                                         <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
                                                     </div>
 
@@ -267,8 +262,8 @@
                                                     ?>
                                                     @if($key == 0)
                                                     <div  class="bottom_btns" style="text-align: right;">
-                                                        <a href="{{route('frontend.accept.offer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                        <a href="#"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                        <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                        <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
                                                         <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
                                                     </div>
 

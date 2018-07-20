@@ -141,7 +141,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
     Route::get('counter-offer/accept/{id}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
-    Route::post('counter-offer/reject', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
+    Route::get('counter-offer/reject/{id}', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
     // Contract Tools
     //Seller
