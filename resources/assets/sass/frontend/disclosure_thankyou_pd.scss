@@ -1,9 +1,78 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
 @import "make-an-offer.scss";
-body{
-   background-color: red;
-   p {
-      color: grey;
-   }
+.text-height{
+    min-height: 120px ! important;
+}
+.panel{
+    margin-top: 0px ! important;
+}
+.heading-text {
+    border-bottom:1px solid #dcdcd4;
+    h2 { 
+        font-family: 'Poppins', sans-serif;
+        color: #222222;
+        font-size: 30px;
+        font-weight: 700; 
+        line-height: 23px;
+        margin-top:0;
+        text-transform: uppercase;
+        i {
+            color: #25bade;
+            padding-right: 5px;
+        }
+    }
+}
+
+.table-bordered {
+    tbody {
+        tr {
+            td {
+                border: 1px solid #f6f6f6;
+                text-align: left;
+            }
+            label {
+                float: left;
+                display: block;
+            }
+            input{
+                border: 1px solid #ddd;
+            }
+        }
+    }
+
 }  
+.table {
+    >thead {
+        &:first-child {
+            >tr {
+                &:first-child {
+                    >th {
+                        border-top: 0;
+                        border-bottom: 0;
+                        border-color: #f6f6f6;
+                    }
+                    >td {
+                        border-top: 0;
+                        border-bottom: 0;
+                        border-color: #f6f6f6;
+                    }
+                }
+            }
+        }
+    }
+}
+.table {
+    thead {
+        &:first-child {
+            tr {
+                &:first-child {
+                    th {
+                        font-weight: 600;
+                        color: #000;
+                    }
+                }
+            }
+        }
+    }
+}

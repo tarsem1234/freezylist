@@ -171,7 +171,7 @@ body {
         }
     }
 }
-
+/***********************Responsive***********************************/
 @media screen and (max-width: 992px) {
     .contact-page{ 
         .location{
@@ -207,33 +207,39 @@ body {
                 max-width: 100%;
             }
         }
-
         .contact-banner{
             .text {
                 font-size: 28px;
             }
         }
-
-
-
         #form_text_main
         h2 {
             text-align: center;
-            font-size: 24px;
+            font-size: 22px;
+            line-height: 28px; 
+
         }
     }
     .img-home-icon {
         img {
-            margin: 0;
+            margin-left: 15px;
+            float: left;
         }
     }
     .img-home-icon {
         padding-top: 0px;
         padding-bottom: 0px;
     }
+    .margin-bottom{
+        .container {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
 }
 
-
+/***********************network***********************************/
 
 .network{
     #form_text_main{    
@@ -308,3 +314,5 @@ p {
         float: left;
     }
 }
+
+ 

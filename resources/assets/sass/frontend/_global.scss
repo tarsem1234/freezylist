@@ -4,8 +4,11 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 }
+.text-height {
+    min-height: 120px ! important;
+}
 .form-control {
-    padding: 12px 20px !important;
+    padding: 12px 20px !important; 
     min-height: 45px !important;
     font-family: 'Poppins', sans-serif;
     text-transform: uppercase;
@@ -21,7 +24,8 @@ input, button, select, textarea {
     font-family: 'Poppins', sans-serif !important;
 }
 select{
-    text-transform: uppercase;
+    text-transform: uppercase   !important;
+    color:#000  !important;
 }
 ::-webkit-input-placeholder { /* WebKit browsers */
     text-transform: uppercase;
@@ -43,3 +47,20 @@ select{
     text-transform: uppercase;
     color:#000  !important;
 }
+
+    .modal-dialog {
+        margin-top: 110px !important;
+    }
+    .modal-body {
+        padding: 25px 0px 0px;
+        p{
+            margin: 0px 0px 20px;
+            white-space: initial;
+        }
+    }
+    .modal-footer {
+        padding-top: 0px !important;
+        padding-bottom: 25px !important;
+        text-align: center !important;
+        border-top: 0px solid #e5e5e5 !important;
+    }

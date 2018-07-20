@@ -11,10 +11,6 @@ body {
     position: inherit;
     clear: both;
 }
-
-.signup-join-div{
-
-}
 .about-freezylist-div {
     .img-home-icon img {
         float: none;
@@ -413,9 +409,6 @@ body {
                     font-size: 14px; 
                 }
             }
-            /*         .p-bottom-0 {
-                        padding-bottom: 0; 
-                     }*/
         }
     }
 }
@@ -675,30 +668,30 @@ body {
 }
 @media screen and (min-width: 1024px) and (max-width: 1280px) {
     .innerdiv {
- width:83%;
-   
-}
- 
+        width:83%;
+
+    }
+
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
-.innerdiv {
+    .innerdiv {
 
-    bottom: 23%;
-    position: absolute;
-    right: 0;
-    width: 70%;
-    left: inherit;
+        bottom: 23%;
+        position: absolute;
+        right: 0;
+        width: 70%;
+        left: inherit;
 
+    }
+    .join-movement-heading h2 {
+        font-size: 31px;
+        line-height: 38px;
+    }
+    .join-movement-heading a {
+
+        margin: inherit;
+        float: none;
+
+
+    }
 }
-.join-movement-heading h2 {
-    font-size: 31px;
-    line-height: 38px;
- }
- .join-movement-heading a {
-
-    margin: inherit;
-    float: none;
- 
-
-}
- }

@@ -23,7 +23,6 @@
             <?php echo $page->content; ?>
       </div><!--  container   -->
     </div><!--  col-lg-12   --><div class="container margin-bottom">
-<?php echo $page->content; ?>
 </div>
 </div>
 @endsection

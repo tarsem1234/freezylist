@@ -93,9 +93,6 @@
                                 </div>
                             </div>
 
-
-
-
                             <div class="form-group">
                                 <label  class="col-sm-12"><b>Please confirm your Loan Status:</b></label>
                                 <label  class="col-sm-12 offer-text">My loan status is currently:</label>

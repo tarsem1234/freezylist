@@ -2,9 +2,9 @@
 @import "forum.scss";
 .blog-page{
     .pagination > .disabled > span, .pagination > .disabled > span:hover{
-    color: #777777;
-    background-color:transparent;
-}
+        color: #777777;
+        background-color:transparent;
+    }
     a:hover{
         text-decoration: none;
     }
