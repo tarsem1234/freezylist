@@ -38,11 +38,10 @@
                      templates free of charge- just print and prepare. (Please visit our Document Portal for our contract templates)
                   </p>
                   <p>Would you like to use our proprietary contract tools? (Recommended)</p>
-
                </div>
-               <div class="btns-yes-no">
-                  <a href="#" class="btn btn-yes">Yes</a>
-                  <a href="#" class="btn btn-no">No</a>
+               <div class="btns-green-blue">
+                  <a href="#" class="btn btn-green">Yes</a>
+                  <a href="#" class="btn btn-blue">No</a>
                </div>
             </div>
          </div>

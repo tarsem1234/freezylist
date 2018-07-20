@@ -10,7 +10,6 @@
 <div class="container seller-property-condition-disclosure">
    <div class="row ">
       <div class="col-sm-12"> 
-
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
@@ -27,17 +26,14 @@
                      <li> Known Defects on the property should be clearly disclosed.</li>
                      <li>Consult with your closing attorney to discover if any other disclosures should be provided to the Buyer.</li>
                   </ul>
-
-
                   <p class="last-child">
                      * <span>FREEZYLIST</span> is not responsible for inadequate disclosures. State disclosure requirements are not
                      standardized and may vary; please consult your closing attorney to ensure you are in compliance with 
                      all required and recommended disclosure requirements.* 
                   </p>
-
                </div>
-               <div class="next-btn">
-                  <a href="#" class="btn btn-next">Next</a>
+               <div class="btns-green-blue">
+                  <a href="#" class="btn btn-blue">Next</a>
                </div>
             </div>
          </div>

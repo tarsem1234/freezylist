@@ -23,16 +23,16 @@
                   <p class="first-chlid">Please review your draft Purchase and Sale Agreement. </p>
                   <p>In this form, it is critical that you confirm [& Update, if needed]:</p>
                   <ul>
-                     <li>Seller Name(s)</li>
-                     <p>To update - Navigate to "My Account"-> "Edit Profile" -> "Full (Legal) Name"</p>
+                     <li> Seller Name(s)</li>
+                     <li class="img-hand">To update - Navigate to "My Account"-> "Edit Profile" -> "Full (Legal) Name"</li>
                      <li>Earnest Money Escrow Agent (Third Party Attorney, Broker, Title Company, etc.)</li>
-                     <p>To find an escrow agent, search using our "Network Portal" menu option!</p>
+                     <li class="img-hand">To find an escrow agent, search using our "Network Portal" menu option!</li>
                      <li>Real Estate Commissions (If Applicable)</li>
                      <li>Responsive image	Your understanding of the terms of the contract.</li>
                   </ul>
                </div>
-               <div class="next-btn">
-                  <a href="#" class="btn btn-next">Next</a>
+               <div class="btns-green-blue">
+                  <a href="#" class="btn btn-blue">Next</a>
                </div>
             </div>
          </div>

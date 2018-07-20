@@ -432,7 +432,7 @@
          @include('frontend.common-home-icon.common_home_icon')
          <h2>How it works</h2>
          <h4>Simple Solution - Amazing Results!</h4>
-         <img src="{{URL::asset('/img/frontend//work.jpg')}}" alt="work img" class="img-responsive img-work">
+         <img src="{{URL::asset('/img/frontend/work.jpg')}}" alt="work img" class="img-responsive img-work">
       </div>
    </div>
 </div>
