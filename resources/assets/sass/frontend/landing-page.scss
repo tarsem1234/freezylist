@@ -201,7 +201,7 @@ body {
    }
 }
 .welcome-freezylist-row {
-   background-color: #1785a0;
+   background-color: #000;
    padding-bottom: 45px;
    .container {
       width:100%;
@@ -239,14 +239,14 @@ body {
                   margin-top: 40px;
                }
                .btn-user {
-                  background-color: #014050;
-                  border-color: #014050;
+                  background-color: rgb(39, 187, 227);
+                  border-color: rgb(39, 187, 227);
                   color: #ffffff;
                }
                .btn-user:hover {
-                  color:#014050;
+                  color:rgb(39, 187, 227);
                   background-color: #fff;
-                  border-color: #014050;
+                  border-color: rgb(39, 187, 227);
                }
                .btn-business {
                   background-color: #92c800;

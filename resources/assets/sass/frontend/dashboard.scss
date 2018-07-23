@@ -922,14 +922,18 @@ td.active {
 @media screen and (max-width: 767px) {
     .no-data {
         padding: 40px 0px;
-    }
+    } 
     #left-col {
         width: 47%  !important;
     }
     .cross-div {
         margin: 10px  !important;
     }
+.col-md-9.col-sm-8 {
+    padding: 0 !important;
 }
+} 
+
 @media screen and (max-width: 680px) {
     #left-col {
         background: #f6f6f6;

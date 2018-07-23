@@ -84,7 +84,7 @@
 <div class="row welcome-freezylist-row">
    <div class="container">
       <div class="img-home-icon">
-         <img src="../../img/frontend/white_home.png" class="img-responsive">
+         @include('frontend.common-home-icon.common_home_icon')
       </div>
       <div class="col-sm-12 welcome-freezylist">
          <div class="col-sm-12  col-xs-12 heading-para">

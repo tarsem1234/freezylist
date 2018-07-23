@@ -7,12 +7,30 @@
 .panel{
     margin-top: 0px ! important;
 }
+.dashboard-page{
+    h4 {
+        margin-bottom: 0;
+    }      
+} 
+.register-page {
+    .panel {
+        .form-group {
+            .checkbox {
+                label {
+                    margin-bottom: 0 !important;
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+}
 .heading-text {
     border-bottom:1px solid #dcdcd4;
+    margin-bottom: 20px;
     h2 { 
         font-family: 'Poppins', sans-serif;
         color: #222222;
-        font-size: 30px;
+        font-size: 24px;
         font-weight: 700; 
         line-height: 23px;
         margin-top:0;
@@ -23,13 +41,13 @@
         }
     }
 }
-
 .table-bordered {
     tbody {
         tr {
             td {
                 border: 1px solid #f6f6f6;
                 text-align: left;
+                font-size: 15px;
             }
             label {
                 float: left;
