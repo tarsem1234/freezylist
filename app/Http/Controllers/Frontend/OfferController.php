@@ -47,13 +47,12 @@ class OfferController extends Controller
 
     public function saveOffer(OfferRequest $request)
     {
-//        dd($request->all());
         $data = $request->all();
         if ($data['property_id']) {
             $notOwnProperty  = Property::where('id', $data['property_id'])->where('user_id',
                     Auth::id())->first();
             $existigProperty = Property::where('id', $data['property_id'])->first();
-//        dump($notOwnProperty);
+
 // Check property owner
             if ($notOwnProperty) {
                 if ($notOwnProperty->id == $data['property_id']) {
@@ -209,9 +208,6 @@ class OfferController extends Controller
                         $query->with('user_profile')->with('business_profile');
                     }])->get();
 
-//        dump($saleOffers->toArray());
-//        dd($rentOffers->toArray());
-
         return view('frontend.offer.offer_send_details',
             ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
@@ -231,18 +227,13 @@ class OfferController extends Controller
                         $query->with('user_profile')->with('business_profile');
                     }])->latest()->get();
 
-//        dump($saleOffers->toArray());
-
         return view('frontend.offer.offer_recieved_details',
             ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
 
     public function sentViewOffer(Request $request)
     {
-//        dd($request->toArray());
-
         $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
-//        dump($owner->toArray());
 
         if ($request->type == config('constant.inverse_property_type.Rent')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
@@ -256,8 +247,6 @@ class OfferController extends Controller
                     }])->first();
         }
 
-//        dump($offer->toArray());
-
         return view('frontend.offer.sent_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
     }
@@ -266,7 +255,6 @@ class OfferController extends Controller
     {
 
         $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
-//        dump($owner->toArray());
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
                     'rent_counter_offers' => function($query) {
@@ -279,20 +267,16 @@ class OfferController extends Controller
                         }])->first();
         }
 
-//            dump($offer->toArray());
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
     }
 
     public function viewOffers(Request $request)
     {
-//        dd($request->toArray());
 
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
-//        dump($owner->toArray());
             $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
-//            dd($offer->toArray());
 
             return view('frontend.offer.offer_view',
                 ['offer' => $offer, 'owner' => $owner]);
@@ -379,7 +363,6 @@ class OfferController extends Controller
 
     public function counterOffer(Request $request)
     {
-//        dd($request->all());
         if ($request->property_type == config('constant.inverse_property_type.Rent')) {
             $offer = RentOffer::where('id', $request->offer_id)->whereHas('property')->first();
             if ($offer) {
@@ -418,12 +401,8 @@ class OfferController extends Controller
     public function acceptCounterOffer($id)
     {
         if ($id) {
-//            dd($id);
             $rentOffer = $this->_findRentCounterOffer($id);
             $saleOffer = $this->_findSaleCounterOffer($id);
-
-//            dump($rentOffer);
-//            dd($saleOffer->toArray());
 
             if (isset($rentOffer->property) && isset($rentOffer->rent_counter_offers[0])
                 && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {

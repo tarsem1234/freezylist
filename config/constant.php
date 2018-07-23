@@ -447,5 +447,45 @@ return[
         'Dogs' => 2,
         'Other' => 3,
     ],
+    'lead_based' => [
+        1 => true,
+        2 => false,
+    ],
+    'inverse_lead_based' => [
+        true => 1,
+        false => 2,
+    ],
+    'lead_based_report' => [
+        1 => true,
+        2 => false,
+    ],
+    'inverse_lead_based_report' => [
+        true => 1,
+        false => 2,
+    ],
+    'lead_opportunity' => [
+        1 => true,
+        2 => false,
+    ],
+    'inverse_opportunity' => [
+        true => 1,
+        false => 2,
+    ],
+    'epa' => [
+        1 => 'readepa',
+        2 => 'receivedcopies',
+    ],
+    'inverse_epa' => [
+        'readepa' => 1,
+        'receivedcopies' => 2,
+    ],
+    'signature_type' => [
+        1 => 'lead based',
+        2 => 'property disclaimer',
+    ],
+    'inverse_signature_type' => [
+        'lead based' => 1,
+        'property disclaimer' => 2,
+    ],
 ];
 
