@@ -174,12 +174,67 @@ body {
 .ownership-interest-additional-required-signers {
    .ownership-interest-additional-required-signers-text {
       .nested-div {
+         .show-yes-radio-btn {
+            display: none;
+         } 
          .para-text {
-            h4 {
-               padding-top: 30px;
+            .show-yes-radio-btn {
+               h4 { 
+                  padding-top: 30px;
+               }
             }
+            .radio-btns {
+               padding-bottom: 20px;
+               color: #222222;
+               font-size: 15px;
+               font-weight: 400;
+               radio {
+                  margin-right: 5px;
+               }
+               label {
+                  position: relative;
+                  padding-left: 28px;
+                  cursor: pointer;
+                  line-height: 20px;
+                  display: inline-block;
+               }
+               label::before {
+                  content: '';
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  width: 22px;
+                  height: 22px;
+                  border: 1px solid #ddd;
+                  border-radius: 100%;
+                  background: #fff;
+               }
+               label::after {
+                  opacity: 1;
+                  /*-webkit-transform: scale(1);*/
+                  transform: scale(1);
+
+                  content: '';
+                  width: 14px;
+                  height: 14px; 
+                  background: #276993;
+                  position: absolute;
+                  top: 4px;
+                  left: 4px;
+                  border-radius: 100%;
+                  /*-webkit-transition: all 0.2s ease;*/
+                  transition: all 0.2s ease;
+               }
+               .label-yes { 
+                  margin-right: 24px;
+               }
+               #yes-radio-btn,#no-radio-btn { 
+                  position: absolute !important;
+                  left:-9999px  !important;
+               }
+            }  
          }
-         .text-area {
+         .text-area { 
             padding:45px 0;
             textarea {
                width: 100%;
@@ -191,8 +246,9 @@ body {
                }
             }
          }
-         .register-page{
+         .register-page { 
             background-color: #f7f7f6 !important;
+            display: none;
             .panel {
                margin: 0 0 !important;
                padding: 30px 25px !important;

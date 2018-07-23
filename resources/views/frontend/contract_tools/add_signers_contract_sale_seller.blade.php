@@ -8,7 +8,7 @@
 
 @section('content')
 <div class="container ownership-interest-additional-required-signers">
-   <div class="row ">
+   <div class="row">
       <div class="col-sm-12"> 
          <div class="sidebar">
             @include('frontend.includes.sidebar')
@@ -21,25 +21,32 @@
                <div class="para-text">
                   <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                   <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
-                  <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
-                  <ul>
-                     <li>Please click "Add Signer(s)" below.</li>
-                     <li>Enter the co-signer's Name. </li>
-                     <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
-                     <li>Co-Signer check their email for an activation link! </li>
-                  </ul>
+                  <div class="radio-btns">
+                     {{  Form::radio('radio_button', 'yes' ,false, ['id'=>'yes-radio-btn','checked'=>'checked']) }}
+                     {{ Form::label('yes-radio-btn', 'Yes', ['class'=>'label-yes']) }}
+                     {{  Form::radio('radio_button', 'no',false , ['id'=>'no-radio-btn','checked'=>'checked']) }}
+                     {{ Form::label('no-radio-btn', 'No') }}
+                  </div>
+                  <div class="show-yes-radio-btn">
+                     <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
+                     <ul>
+                        <li>Please click "Add Signer(s)" below.</li>
+                        <li>Enter the co-signer's Name. </li>
+                        <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
+                        <li>Co-Signer check their email for an activation link! </li>
+                     </ul>
+                  </div>
                </div>
                <div class="btns-green-blue">
                   <a href="#" class="btn btn-blue">Submit</a>
                </div>
-               <div class="text-area">
-                  <!--<input type="textarea">-->
+               <div class="text-area show-yes-radio-btn">
                   {{ Form::textarea('email', 'example@gmail.com',['placeholder' => 'Enter The Data']) }}
                   <div class="btns-green-blue">
-                     <a href="#" class="btn btn-green">Add Signer(s)</a>
+                     <a class="btn btn-green btn-add-signer">Add Signer(s)</a>
                   </div>
                </div>
-               <div class="register-page">
+               <div class="register-page add-signers-form"> 
                   <div class="panel panel-default panel-body">
                      <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
                      {{ Form::open(['route' => 'frontend.signer.store', 'method'=>'post', 'class' => 'form-horizontal']) }}
@@ -50,7 +57,6 @@
                               <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
                            </div>
                         </div>
-
                         <div class="form-group">                           
                            <div class="col-sm-12">
                               <label for="inputEmail3" class="control-label">Email</label>
@@ -58,10 +64,7 @@
                               <div id="emailInfo" align="left"></div>
                            </div>
                         </div>
-
                         <div class="signer-buttons"> 
-
-
                            <input type="submit" class="btn btn-default btn-blue" name="submit" id="" value="Submit">
                            <input type="reset" class="btn btn-default btn-green" id="" value="Reset">
                            <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="btn btn-default btn-blue">Cancel</button></a>
@@ -80,8 +83,23 @@
 @section('after-scripts')
 
 <script>
-   $(document).ready(function () {
+//   $(document).ready(function () {
+//  
+//  
+//   });
 
+
+   $(function () {
+      $("input[name='radio_button']").click(function () {
+         if ($("#yes-radio-btn").is(":checked")) {
+            $(".show-yes-radio-btn").show();
+         } else {
+            $(".show-yes-radio-btn").hide();
+         }
+      });
+      $(".btn-add-signer").click(function () {
+         $(".add-signers-form").toggle();
+      });
    });
 
 </script>
