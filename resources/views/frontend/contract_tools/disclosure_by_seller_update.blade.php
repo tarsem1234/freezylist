@@ -43,7 +43,7 @@
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <label>3. Does seller currently occupy the property?Any Contingencies?</label></br>
-                                        <input type="radio" name="occupy" id="occupies" value="Seller occupies property" checked="">
+                                        <input type="radio" name="occupy" id="occupies" value="Seller occupies property">
                                         <label for="occupies">Seller occupies property</label>
                                         <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
                                         <label for="notoccupies">Seller does not occupy property</label>
@@ -62,7 +62,7 @@
                                         <label>5. The property is a</label></br>
                                         <input type="radio" name="propertyis" id="site-built" value="site-built home">
                                         <label for="site-built">site-built home </label>
-                                        <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home" checked=""> 
+                                        <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
                                         <label for="non-site-built">non-site-built home <span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
                                     </div><!--col-md-12-->
                                 </div>
@@ -387,13 +387,13 @@
                                 <div class="form-group">
                                     <div class="col-md-6 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
-                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Pool" value="Pool" checked="checked">
+                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Pool" value="Pool">
                                             <label for="Pool">Pool  </label>
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">
                                             <input type="radio" name="pool" id="In-ground" value="In-ground">
                                             <label for="In-ground">In-ground</label>                          
-                                            <input type="radio" name="pool" id="Above-ground" value="Above-ground" checked="">
+                                            <input type="radio" name="pool" id="Above-ground" value="Above-ground">
                                             <label for="Above-ground">Above-ground </label>         
                                         </div>
                                     </div><!--col-md-12-->
@@ -403,14 +403,14 @@
                                 <div class="form-group">
                                     <div class="col-md-6 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
-                                            <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Garage" value="Garage" checked="checked">
+                                            <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Garage" value="Garage">
                                             <label for="Garage">Garage</label> 
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">                                               
                                             <input type="radio" name="garage" id="Attached" value="Attached">
                                             <label for="Attached">Attached</label>
 
-                                            <input type="radio" name="garage" id="Not-Attached" value="Not Attached" checked="">
+                                            <input type="radio" name="garage" id="Not-Attached" value="Not Attached">
                                             <label for="Not-Attached">Not Attached</label>                   
                                         </div>                   
                                     </div>
@@ -419,7 +419,7 @@
                                 <div class="form-group">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
-                                            <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Opener" value="Garage Door Opener" checked="checked">                                           
+                                            <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Opener" value="Garage Door Opener">                                           
                                             <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none;"> 
                                                     (How many remotes?<input type="number" min="0" class="" id="text-form-input" name="how_many_remotes" style="width: 40px;" value="">
                                                     )</span></label>
@@ -459,7 +459,7 @@
                                 <div class="form-group">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
-                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Heat-Pump" value="Heat Pump" checked="checked">
+                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Heat-Pump" value="Heat Pump">
                                             <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: none;"> (Approx. age:
                                                     <input type="number" class="" min="0" style="width: 40px;" name="heat_pump_age" value="">)</span></label>
                                         </div>
@@ -469,13 +469,13 @@
                                     <div class="form-group row">
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
-                                                <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="CH" value="Central Heating" checked="checked">
+                                                <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="CH" value="Central Heating">
                                                 <label for="CH">Central Heating <span id='CH-many' style="display: none;">(Age:
                                                         <input type="number" min="0" id="text-form-input" style="width: 40px;"  name="central_heating_age" value="">)
                                                         <span class="pull-right-div">
                                                             <input type="checkbox" class="styled-checkbox" id="Electric" name="property_includes[]" value="CHElectric">
                                                             <label for="Electric">Electric</label>
-                                                            <input type="checkbox" class="styled-checkbox" id="Gas" name="property_includes[]" value="CHGas" checked="checked">
+                                                            <input type="checkbox" class="styled-checkbox" id="Gas" name="property_includes[]" value="CHGas">
                                                             <label for="Gas">Gas</label>
                                                             <input type="checkbox" class="styled-checkbox" id="Other" name="property_includes[]" name="property_includes[]" value="CHOther">
                                                             <label for="Other">Other:</label>
@@ -604,7 +604,7 @@
                                         <label>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</label></br>
                                         <input type="radio" class="makeofferradio" id="selleryes" name="bsknowledge" value="Yes">
                                         <label for="selleryes">Yes</label>
-                                        <input type="radio" class="makeofferradio" id="sellerNo" name="bsknowledge" value="No" checked="">
+                                        <input type="radio" class="makeofferradio" id="sellerNo" name="bsknowledge" value="No">
                                         <label for="sellerNo">No</label>
                                     </div><!--col-md-12-->
                                 </div>     
@@ -655,10 +655,7 @@
                                                     <label for="interior_wallsNA"></label>
                                                 </label>
                                                 </td>
-
                                                 </tr>
-
-
                                                 <tr>
                                                 <td>Ceilings</td>
                                                 <td>                                              
@@ -708,13 +705,13 @@
                                                 </td>
 
                                                 <td><label class="radio-inline">
-                                                    <input type="radio" name="Floors" id="WindowsNo" value="No">
+                                                    <input type="radio" name="Windows" id="WindowsNo" value="No">
                                                     <label for="WindowsNo"></label>
                                                 </label>
                                                 </td>
 
                                                 <td><label class="radio-inline">
-                                                    <input type="radio" class="radio-btn-active"  name="Floors" id="WindowsNA" value="NA">
+                                                    <input type="radio" class="radio-btn-active"  name="Windows" id="WindowsNA" value="NA">
                                                     <label for="WindowsNA"></label>
                                                 </label>
                                                 </td>
@@ -728,13 +725,13 @@
                                                 </td>
 
                                                 <td><label class="radio-inline">
-                                                    <input type="radio" name="Floors" id="DoorsNo" value="No">
+                                                    <input type="radio" name="Doors" id="DoorsNo" value="No">
                                                     <label for="DoorsNo"></label>
                                                 </label>
                                                 </td>
 
                                                 <td><label class="radio-inline">
-                                                    <input type="radio" class="radio-btn-active" name="Floors" id="DoorsNA" value="NA">
+                                                    <input type="radio" class="radio-btn-active" name="Doors" id="DoorsNA" value="NA">
                                                     <label for="DoorsNA"></label>
                                                 </label>
                                                 </td>
