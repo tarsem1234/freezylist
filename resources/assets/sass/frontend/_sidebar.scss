@@ -75,15 +75,6 @@
 
 
     @media screen and (max-width: 767px){
-        .left-dashboard-div {
-            padding: 30px 6px;
-            padding-left: 10px;
-        }
-
-        .right-dashboard-div-text {
-            padding: 10px  !important;
-            margin: 0px;
-        }
         .navbar-toggle {
             margin-right: auto !important;
             margin: 7px auto !important;
@@ -91,32 +82,19 @@
             display: block !important;
             background: #03a9f3;
             border: none;
-        }
-        .navbar-toggle:hover {
-            background: #03a9f3;
-            border: 0px;
+            .navbar-toggle:hover {
+                background: #03a9f3;
+                border: 0px;
+            }
         }
         .navbar-collapse{
             background: #03a9f3;
             border: 0px;
-        }
-        #collapse{
-            li{
-                margin-bottom: 25px; 
-            }
-
-        }
-        .button-div {
-            margin: 10px auto;
-            margin-bottom: 22px;
-        }
-        .right-dashboard-div-text {
-            padding: 10px;
-        }
-        li {
-            margin-bottom: 20px;
-            a{
-                color: #fff;
+            li {
+                margin-bottom: 20px;
+                a{
+                    color: #fff;
+                }
             }
         }
         .left-dashboard-div {
@@ -130,11 +108,11 @@
             margin: 10px 0px;
         }
     }
-
     @media screen and (max-width: 992px) {
         .left-dashboard-div {
             padding: 30px 6px;
         }
-    }
+    }  
+}
 
-} 
+

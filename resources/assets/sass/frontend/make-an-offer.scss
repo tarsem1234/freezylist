@@ -1,17 +1,6 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
-.make-an-offer{
-    .checkbox input[type="checkbox"], .checkbox-inline input[type="checkbox"] {
-        display: none  !important;
-    }
-    .select {
-        appearance: none   !important;
-        -webkit-appearance: none  !important;
-        -moz-appearance: none  !important;
-    }
-    .select select::-ms-expand {
-        display: none   !important;
-    }
+.make-an-offer{   
     textarea#document-title-input {
         min-height: 150px ! important;
     }
@@ -27,15 +16,10 @@
         color: #727272 !important;
     }
     .offer-text{
-        font-size: 15px !important;
-        font-weight: 500 !important;
-        color: #727272 !important;
-        margin-top: 10px !important;
-        margin-bottom: 10px !important;
-        line-height: 28px  !important;
-        font-weight: 400 !important;
-        text-transform: none  !important; 
-        margin-top: 0px !important;       
+        color: #222222;
+        font-size: 15px;
+        font-weight: 400;
+        margin-bottom: 20px;
     }
     .form-group label {
         margin-bottom: 10px;
@@ -61,4 +45,4 @@
         font-weight: 800;
         top: 0px;
     }
-}
+} 

@@ -12,14 +12,14 @@ body {
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
-    }
+    } 
     .table-responsive {
         overflow-x: scroll !important;
         z-index: -99 !important;
     }
     label{
         text-transform: uppercase !important;
-        color: #000  !important;
+        color: #222222h4  !important;
     }
     .right-dashboard-div {
         width: 100%;
@@ -42,7 +42,7 @@ body {
         font-weight: bold;
         font-size: 18px;
         margin-bottom: 20px;
-        color:#000;
+        color:#222222;
     }
     h5{
         font-size: 14px;
@@ -174,28 +174,6 @@ body {
             padding: 10px  !important;
             margin: 0px;
         }
-        .navbar-toggle {
-            margin-right: auto !important;
-            margin: 7px auto !important;
-            float: none !important;
-            display: block !important;
-            background: #03a9f3;
-            border: none;
-        }
-        .navbar-toggle:hover {
-            background: #03a9f3;
-            border: 0px;
-        }
-        .navbar-collapse{
-            background: #03a9f3;
-            border: 0px;
-        }
-        #collapse{
-            li{
-                margin-bottom: 25px; 
-            }
-
-        }
         .button-div {
             margin: 10px auto;
             margin-bottom: 22px;
@@ -212,6 +190,9 @@ body {
         .right-dashboard-div {
             padding: 0px;
             margin: 10px 0px;
+        }
+                .right-dashboard-div-text {
+            padding: 10px;
         }
     }
 
@@ -896,7 +877,7 @@ td.active {
         margin-bottom: 0px ! important;
         background: #f6f6f6;
         margin-left: 0px;
-    } 
+    }  
 
     .nav-pills > li > a {
         border-radius: 0px;
@@ -913,7 +894,6 @@ td.active {
         border: 0px solid transparent;
     }
 }
-
 .date {
     float: right;
     margin-left: 14px !important;

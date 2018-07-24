@@ -232,4 +232,7 @@
             $(this).addClass("active");
         });
     });
+    $("navbar-toggle").click(function(e){
+  $(this).visible-xs("open");
+});
 </script>

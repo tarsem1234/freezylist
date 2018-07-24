@@ -1,36 +1,33 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
 @import "make-an-offer.scss";
-.text-height{
-    min-height: 120px ! important;
-}
 .panel{
     margin-top: 0px ! important;
 }
 .dashboard-page{
     h4 {
-        margin-bottom: 0;
+        margin-bottom: 10px;
     }      
 } 
 .register-page {
-    .panel {
-        .form-group {
+    .panel { 
+        .form-group { 
             .checkbox {
                 label {
                     margin-bottom: 0 !important;
-                    font-size: 15px;
+                    font-size: 14px;
                 }
             }
         }
     }
-}
+} 
 .heading-text {
     border-bottom:1px solid #dcdcd4;
     margin-bottom: 20px;
     h2 { 
         font-family: 'Poppins', sans-serif;
         color: #222222;
-        font-size: 24px;
+        font-size: 25px;
         font-weight: 700; 
         line-height: 23px;
         margin-top:0;
@@ -47,7 +44,9 @@
             td {
                 border: 1px solid #f6f6f6;
                 text-align: left;
-                font-size: 15px;
+                font-size: 15px; 
+                color: #222222; 
+                font-weight: 400;
             }
             label {
                 float: left;

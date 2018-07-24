@@ -1,13 +1,9 @@
 @extends ('backend.layouts.app')
-
 @section ('title', ('Dashboard'))
-
 @section('page-header')
 <h1>Dashboard</h1> 
 @endsection
-
 @section('content')
-
 <div id="dashboard"> 
    <div class="row all-panels-row">
       <div class="col-lg-4 col-xs-6 col-md-6 col-sm-6 col-xs-12">
@@ -115,12 +111,6 @@
       </div>
    </div>
 </div>
-
 @endsection
 
-@section('after-scripts')
-<script>
-
-</script>
-@endsection
 
