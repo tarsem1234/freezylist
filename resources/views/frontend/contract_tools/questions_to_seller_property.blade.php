@@ -6,7 +6,7 @@
 @endsection 
 @section('content')
 
-<div class="dashboard-page register-page make-an-offer">    
+<div class="dashboard-page register-page make-an-offer question">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -32,8 +32,8 @@
                                         <label> Do you agree to be charged an additional 25% per day for each day you hold the property above the specified time period?</label>
                                         <input type="radio" id="additional_charge" value="Yes" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
                                         <label for="additional_charge">Yes</label>
-                                        <input type="radio" id="additional_charge_no" value="No" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
-                                        <label for="additional_charge_no">No</label>
+                                        <input type="radio" id="charge_no" value="No" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
+                                        <label for="charge_no">No</label>
                                         <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])</p>
                                     </div><!--col-md-12-->
                                 </div>                               
@@ -53,7 +53,7 @@
                                         <input type="radio" name="unearned_rents" id="unearned_rents" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
                                         <label for="unearned_rents">Yes</label>
                                        <input type="radio" name="unearned_rents" id="unearned_rents_no" data-rule-required="true" data-msg-required="Please select the option" value="No" aria-required="true">
-                                        <label for="unearned_rents_norefundable_security_no">No</label>
+                                        <label for="unearned_rents_no">No</label>
                                     </div><!--col-md-12-->
                                 </div>
                                 
@@ -83,9 +83,9 @@
                                     <div class="col-md-12">
                                         <label> Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </label>
                                         <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
-                                        <label for="renter_policy">Yes</label>
-                                       <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
-                                       <label for="renter_policy_no">No</label>
+                                        <label for="liability_insurance">Yes</label>
+                                       <input type="radio" name="liability_insurance" id="liability_insurance_no" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
+                                       <label for="liability_insurance_no">No</label>
                                        <p>(This protects both yourself and the seller against damage to the property, which you (The Seller) will be personally liable for- Not required)</p>
                                     </div><!--col-md-12-->
                                 </div>
