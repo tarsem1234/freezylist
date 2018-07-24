@@ -1,29 +1,24 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
 @import "make-an-offer.scss";
-.panel{
-    margin-top: 0px ! important;
-} 
-.dashboard-page{ 
-    h4 {
-        margin-bottom: 10px;
-    }      
-} 
-.question{ 
+.dis-que{ 
     .register-page {
         .panel {
+            margin: 0 ! important;
             .form-group {
-                label {
-                    font-size: 18px ! important;
-
+                h4 {
+                font-size: 18px;
+                text-transform: inherit; 
+                font-weight: 700;
+                color: #222222;
+                line-height: 28px;
                 }
             }
         }
     } 
-}
     .heading-text {
         border-bottom:1px solid #dcdcd4;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
         h2 { 
             font-family: 'Poppins', sans-serif;
             color: #222222;
@@ -60,16 +55,18 @@
 
     }  
     .table {
-        >thead {
+        thead {
             &:first-child {
-                >tr {
+                tr {
                     &:first-child {
-                        >th {
+                       >th {
                             border-top: 0;
                             border-bottom: 0;
                             border-color: #f6f6f6;
+                            font-weight: 600;
+                            color: #222222;
                         }
-                        >td {
+                        td {
                             border-top: 0;
                             border-bottom: 0;
                             border-color: #f6f6f6;
@@ -79,17 +76,4 @@
             }
         }
     }
-    .table {
-        thead {
-            &:first-child {
-                tr {
-                    &:first-child {
-                        th {
-                            font-weight: 600;
-                            color: #000;
-                        }
-                    }
-                }
-            }
-        }
-    } 
+}

@@ -6,7 +6,7 @@
 @endsection 
 @section('content')
 
-<div class="dashboard-page register-page make-an-offer">    
+<div class="dashboard-page register-page make-an-offer dis-que">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -16,7 +16,7 @@
                         <div class="row panel"> 
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <div class="heading-text">
-                                    <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Property Condition Disclosure</h2>
+                                    <h2>Property Condition Disclosure</h2>
                                 </div>                                  
                                 <h4>INSTRUCTIONS TO THE SELLER</h4>
                             </div>
@@ -27,7 +27,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="" class="col-sm-12 control-label"> 1. Property age: </label>
+                                    <h4 for="" class="col-sm-12 control-label"> 1. Property age: </h4>
                                     <div class="col-sm-12">
                                         <input type="number" class="form-control" min="0" name="propertyage" value="30">
                                     </div>
@@ -35,14 +35,14 @@
 
                                 <div class="form-group">                                    
                                     <div class="col-sm-12">
-                                        <label>2. Date seller acquired the property: </label>
+                                        <h4>2. Date seller acquired the property: </h4>
                                         <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>3. Does seller currently occupy the property?Any Contingencies?</label></br>
+                                        <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
                                         <input type="radio" name="occupy" id="occupies" value="Seller occupies property">
                                         <label for="occupies">Seller occupies property</label>
                                         <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
@@ -52,14 +52,14 @@
 
                                 <div class="form-group">
                                     <div class="col-sm-12">
-                                        <label>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</label>
+                                        <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
                                         <input type="number" class="form-control" min="0" name="howlong" value="">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>5. The property is a</label></br>
+                                        <h4>5. The property is a</h4></br>
                                         <input type="radio" name="propertyis" id="site-built" value="site-built home">
                                         <label for="site-built">site-built home </label>
                                         <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
@@ -69,10 +69,10 @@
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>6. Roof type</label></br>  
-                                        composition asphalt shingle, wood, metal, tile
+                                        <h4>6. Roof type</h4> 
+                                        <label>a.  composition asphalt shingle, wood, metal, tile</label>
                                         <input type="text" class="form-control"  name="rooftype" value="">
-                                        Approx. age of roof
+                                        <label>b. Approx. age of roof</label>
                                         <input type="number" class="form-control" min="0" name="roofage" value="">
 
                                     </div>
@@ -80,7 +80,7 @@
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</label>
+                                        <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
 
                                         <input type="radio" id="chkYes" name="houseowners_associations" value="Yes">
                                         <label for="chkYes">Yes</label>
@@ -1607,7 +1607,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <div class="col-sm-12">
+                                    <div class="col-sm-12 btns-green-blue">
                                         <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
                                     </div>
                                 </div>

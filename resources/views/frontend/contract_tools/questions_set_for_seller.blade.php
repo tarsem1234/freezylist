@@ -6,7 +6,7 @@
 @endsection 
 @section('content')
 
-<div class="dashboard-page register-page make-an-offer">    
+<div class="dashboard-page register-page make-an-offer dis-que">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -23,8 +23,7 @@
                             {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire', 'class' => 'row col-md-12 col-xs-12 col-sm-12 col-lg-12 form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                             <div class="form-group">
                                     <div class="col-md-12">
-                                        <label id="attorney-div">A) Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </label>
-
+                                        <h4 id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h4 >
                                         <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
                                         <label for="attorneyYes">Yes</label>
 
@@ -34,22 +33,21 @@
                                 </div>
 
                                 <div id="attorney" style="display: none">
-
                                     <div class="form-group">                                                                                                      
                                         <div class="col-sm-12">
-                                            <label class="col-sm-12"> a) If Yes, What amount?</label>
+                                            <label class="col-sm-12"> a. If Yes, What amount?</label>
                                             <input type="number" class="form-control amount_for_earnest_money" id=""  name="amount_for_earnest_money" value="">
-                                            <p class="offer-text">(Generally $1,000 or &lt;1% of the sales price). </p>
+                                            <p>(Generally $1,000 or &lt;1% of the sales price). </p>
                                         </div>
                                         <div class="col-sm-12">
-                                            <label class="col-sm-12"> b) If Yes, Where will the funds be deposited?</label>
+                                            <label class="col-sm-12"> b.  If Yes, Where will the funds be deposited?</label>
                                             <input type="text" class="form-control amount_for_earnest_money" id=""  name="where_funds_deposited" value="">
                                         </div>                                                                                    
                                     </div> 
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="col-sm-12">B) Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</label>
+                                    <h4 class="col-sm-12">2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h4>
                                     <div class="col-sm-12">
                                         <textarea type="text" rows="4" id="optional_message" class="form-control text-height" id="text-form-input" required name="household_items" value=""></textarea>
                                     </div>
@@ -57,7 +55,7 @@
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>C)Do you have a Real Estate Agent?</label>
+                                        <h4>3. Do you have a Real Estate Agent?</h4>
 
                                         <input type="radio" id="AgentYes" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
                                         <label for="AgentYes">Yes</label>
@@ -75,7 +73,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-12 offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</label>
+                                        <label class="col-sm-12 offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</h4>
                                         <div class="col-sm-12">
                                             <input class="form-control real_estate_agent_name" min="0" placeholder="" name="commission" type="number" value="">
                                         </div>
@@ -93,7 +91,7 @@
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>D) Property Occupancy/Possession Questions?</label>
+                                        <h4>4.  Property Occupancy/Possession Questions?</h4>
                                         <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
                                         <p class="offer-text">OR </p>
                                         <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
@@ -107,15 +105,15 @@
                                 <div id="Occupancy" style="display: none">
                                     <div class="form-group">                                    
                                         <div class="col-sm-12">
-                                            <label>2. Date seller acquired the property: </label>
+                                            <label>Date seller acquired the property: </label>
                                             <input type="text" id="datetimepicker" class="form-control" placeholder="" name="property_vacant_date"  value="">
                                         </div>
                                     </div>
                                 </div> 
-                                <div class="form-group">
+                                <div class="form-group btns-green-blue">
                                     <div class="col-sm-12">
                                         <input type="submit" class="btn btn-default" name="submit1" id="inputbutton" value="Next">
-                                        <input type="reset" class="btn btn-default" id="inputbutton" value="Reset">
+                                        <input type="reset" class="btn btn-default btn-green" id="inputbutton" value="Reset">
                                     </div>
                                 </div>
                             {{Form::close()}}
