@@ -225,3 +225,23 @@ body {
     }
 
 }
+@media screen and (max-width: 767px) {
+
+    .register-page{
+        .panel {
+            padding: 20px !important;
+        }
+   
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .register-page{
+        .panel {
+            padding: 0px !important;
+            border:0;
+        }
+    
+    }
+}

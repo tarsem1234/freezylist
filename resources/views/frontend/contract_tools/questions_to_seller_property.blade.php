@@ -6,7 +6,7 @@
 @endsection 
 @section('content')
 
-<div class="dashboard-page register-page make-an-offer">    
+<div class="dashboard-page register-page make-an-offer question dis-que">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -16,12 +16,12 @@
                         <div class="row panel"> 
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <div class="heading-text">
-                                    <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Step 3(a) of 6: Post-Closing Occupancy Questionnaire</h2>
+                                    <h2>Step 3(a) of 6: Post-Closing Occupancy Questionnaire</h2>
                                 </div>                                  
                             </div>
                             <form class="row col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <div class="form-group">
-                                    <label class="col-sm-12">What is your current Mortgage Payment per month on this property?</label>
+                                    <h4 class="col-sm-12">1. What is your current Mortgage Payment per month on this property?</h4 >
                                     <div class="col-sm-12">
                                         <input type="number" class="form-control" id="text-form-input"  data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" value="" aria-required="true">
                                         <p>(Our calculation will take your current Mortgage Payment and divide by 30 days to reach a $ Rent per Day. [Please refer to the amount populated in Item "7" in the post-closing occupancy agreement])</p>
@@ -29,17 +29,17 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label> Do you agree to be charged an additional 25% per day for each day you hold the property above the specified time period?</label>
+                                        <h4>2.  Do you agree to be charged an additional 25% per day for each day you hold the property above the specified time period?</h4 >
                                         <input type="radio" id="additional_charge" value="Yes" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
                                         <label for="additional_charge">Yes</label>
-                                        <input type="radio" id="additional_charge_no" value="No" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
-                                        <label for="additional_charge_no">No</label>
+                                        <input type="radio" id="charge_no" value="No" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
+                                        <label for="charge_no">No</label>
                                         <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])</p>
                                     </div><!--col-md-12-->
                                 </div>                               
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>Do you agree to place a refundable security deposit of 1.5 x the monthly rent amount?</label>
+                                        <h4>3. Do you agree to place a refundable security deposit of 1.5 x the monthly rent amount?</h4>
                                         <input type="radio" name="refundable_security" id="refundable_security" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
                                         <label for="refundable_security">Yes</label>
                                         <input type="radio" name="refundable_security" id="refundable_security_no" data-rule-required="true" data-msg-required="Please select the option" value="No" aria-required="true">
@@ -49,17 +49,17 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>If you vacate the property prior to the date specified in the contract, may the Buyer retain the unearned rents?</label>
+                                        <h4>4. If you vacate the property prior to the date specified in the contract, may the Buyer retain the unearned rents?</h4>
                                         <input type="radio" name="unearned_rents" id="unearned_rents" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
                                         <label for="unearned_rents">Yes</label>
                                        <input type="radio" name="unearned_rents" id="unearned_rents_no" data-rule-required="true" data-msg-required="Please select the option" value="No" aria-required="true">
-                                        <label for="unearned_rents_norefundable_security_no">No</label>
+                                        <label for="unearned_rents_no">No</label>
                                     </div><!--col-md-12-->
                                 </div>
                                 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>Do you consent to pay the utilities during your period of post-occupancy (Water/Sewer/Electric/Gas)?</label>
+                                        <h4>5. Do you consent to pay the utilities during your period of post-occupancy (Water/Sewer/Electric/Gas)?</h4 >
                                         <input type="radio" name="utilities" id="utilities" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
                                         <label for="utilities">Yes</label>
                                        <input type="radio" name="utilities" id="utilities_no" data-rule-required="true" data-msg-required="Please select the option" value="No" aria-required="true">
@@ -69,7 +69,7 @@
                                 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label>Will you (The Seller) purchase a renter's policy to cover your personal property?</label>
+                                        <h4 >6. Will you (The Seller) purchase a renter's policy to cover your personal property?</h4 >
                                         <input type="radio" name="renter_policy" id="renter_policy" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
                                         <label for="renter_policy">Yes</label>
                                        <input type="radio" name="renter_policy" id="renter_policy_no" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
@@ -78,14 +78,14 @@
                                     </div><!--col-md-12-->
                                 </div>
 
-                                
+                                 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <label> Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </label>
+                                        <h4>7. Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </h4>
                                         <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
-                                        <label for="renter_policy">Yes</label>
-                                       <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
-                                       <label for="renter_policy_no">No</label>
+                                        <label for="liability_insurance">Yes</label>
+                                       <input type="radio" name="liability_insurance" id="liability_insurance_no" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true">
+                                       <label for="liability_insurance_no">No</label>
                                        <p>(This protects both yourself and the seller against damage to the property, which you (The Seller) will be personally liable for- Not required)</p>
                                     </div><!--col-md-12-->
                                 </div>

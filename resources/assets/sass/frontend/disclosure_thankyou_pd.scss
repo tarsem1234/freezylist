@@ -1,92 +1,76 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
 @import "make-an-offer.scss";
-.panel{
-    margin-top: 0px ! important;
-}
-.dashboard-page{
-    h4 {
+.dis-que{ 
+    .register-page {
+        .panel {
+            margin: 0 ! important;
+            .form-group {
+                h4 {
+                font-size: 18px;
+                text-transform: inherit; 
+                font-weight: 700;
+                color: #222222;
+                line-height: 28px;
+                }
+            }
+        }
+    } 
+    .heading-text {
+        border-bottom:1px solid #dcdcd4;
         margin-bottom: 10px;
-    }      
-} 
-.register-page {
-    .panel { 
-        .form-group { 
-            .checkbox {
-                label {
-                    margin-bottom: 0 !important;
-                    font-size: 14px;
-                }
+        h2 { 
+            font-family: 'Poppins', sans-serif;
+            color: #222222;
+            font-size: 25px;
+            font-weight: 700; 
+            line-height: 23px;
+            margin-top:0;
+            text-transform: uppercase;
+            i {
+                color: #25bade;
+                padding-right: 5px;
             }
         }
     }
-} 
-.heading-text {
-    border-bottom:1px solid #dcdcd4;
-    margin-bottom: 20px;
-    h2 { 
-        font-family: 'Poppins', sans-serif;
-        color: #222222;
-        font-size: 25px;
-        font-weight: 700; 
-        line-height: 23px;
-        margin-top:0;
-        text-transform: uppercase;
-        i {
-            color: #25bade;
-            padding-right: 5px;
-        }
-    }
-}
-.table-bordered {
-    tbody {
-        tr {
-            td {
-                border: 1px solid #f6f6f6;
-                text-align: left;
-                font-size: 15px; 
-                color: #222222; 
-                font-weight: 400;
-            }
-            label {
-                float: left;
-                display: block;
-            }
-            input{
-                border: 1px solid #ddd;
-            }
-        }
-    }
-
-}  
-.table {
-    >thead {
-        &:first-child {
-            >tr {
-                &:first-child {
-                    >th {
-                        border-top: 0;
-                        border-bottom: 0;
-                        border-color: #f6f6f6;
-                    }
-                    >td {
-                        border-top: 0;
-                        border-bottom: 0;
-                        border-color: #f6f6f6;
-                    }
-                }
-            }
-        }
-    }
-}
-.table {
-    thead {
-        &:first-child {
+    .table-bordered {
+        tbody {
             tr {
-                &:first-child {
-                    th {
-                        font-weight: 600;
-                        color: #000;
+                td {
+                    border: 1px solid #f6f6f6;
+                    text-align: left;
+                    font-size: 15px; 
+                    color: #222222; 
+                    font-weight: 400;
+                }
+                label {
+                    float: left;
+                    display: block;
+                }
+                input{
+                    border: 1px solid #ddd;
+                }
+            }
+        }
+
+    }  
+    .table {
+        thead {
+            &:first-child {
+                tr {
+                    &:first-child {
+                       >th {
+                            border-top: 0;
+                            border-bottom: 0;
+                            border-color: #f6f6f6;
+                            font-weight: 600;
+                            color: #222222;
+                        }
+                        td {
+                            border-top: 0;
+                            border-bottom: 0;
+                            border-color: #f6f6f6;
+                        }
                     }
                 }
             }
