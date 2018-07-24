@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\SellerQuestionnaireRequest;
 use App\Models\SellerQuestionnaire;
+use App\Models\QuestionSellerPostClosing;
 use Session;
 
 class ContractToolController extends Controller
@@ -59,6 +60,18 @@ class ContractToolController extends Controller
         return view('frontend.contract_tools.questions_to_seller_property');
     }
 
+    public function postClosingOccupancyAgreement()
+    {
+
+        return view('frontend.contract_tools.post_closing_occupancy_agreement');
+    }
+
+    public function postClosingQuestionsThankyou()
+    {
+
+        return view('frontend.contract_tools.post_closing_questions_thankyou');
+    }
+
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request)
     {
 //        dd($request->all());
@@ -79,19 +92,52 @@ class ContractToolController extends Controller
 
         if ($data['earnest_money'] == config('constant.inverse_seller_questionnaire.Yes')) {
             $sellerQuestionnaire->earnest_money = config('constant.inverse_seller_questionnaire.'.$data['earnest_money']);
-        } else {
-            $sellerQuestionnaire->earnest_money = $data[''];
         }
-
         if ($data['real_estate_agent'] == config('constant.inverse_seller_questionnaire.Yes')) {
-            $sellerQuestionnaire->real_estate_agent = $data['real_estate_agent'];
-        } else {
             $sellerQuestionnaire->real_estate_agent = $data['real_estate_agent'];
         }
         if ($data['houseowners_associations'] == config('constant.inverse_seller_questionnaire.Yes')) {
             $sellerQuestionnaire->houseowners_associations = $data['houseowners_associations'];
-        } else {
-            $sellerQuestionnaire->houseowners_associations = $data['houseowners_associations'];
+        }
+        if ($sellerQuestionnaire->save()) {
+
+            return view('frontend.contract_tools.thankyou_pd');
+        }
+
+        return view('frontend.contract_tools.thankyou_pd');
+    }
+
+    public function saveQuestionSellerPostClosing(SellerQuestionnaireRequest $request)
+    {
+//        dd($request->all());
+        $data = $request->all();
+
+        $sellerQuestionnaire = new QuestionSellerPostClosing();
+
+        $sellerQuestionnaire->user_id  = Auth::id();
+        $sellerQuestionnaire->offer_id = Session::get('offer_id');
+
+        if ($data['current_mortgage'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->current_mortgage = config('constant.inverse_common_yes_no.'.$data['current_mortgage']);
+        }
+        if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->additional_charge = config('constant.inverse_common_yes_no.'.$data['additional_charge']);
+        }
+
+        if ($data['refundable_security'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->refundable_security = config('constant.inverse_common_yes_no.'.$data['refundable_security']);
+        }
+        if ($data['unearned_rents'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->unearned_rents = config('constant.inverse_common_yes_no.'.$data['unearned_rents']);
+        }
+        if ($data['utilities'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->utilities = config('constant.inverse_common_yes_no.'.$data['utilities']);
+        }
+        if ($data['renter_policy'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->renter_policy = config('constant.inverse_common_yes_no.'.$data['renter_policy']);
+        }
+        if ($data['liability_insurance'] == config('constant.inverse_common_yes_no.Yes')) {
+            $sellerQuestionnaire->liability_insurance = config('constant.inverse_common_yes_no.'.$data['liability_insurance']);
         }
         if ($sellerQuestionnaire->save()) {
 

@@ -495,5 +495,13 @@ return[
         'Yes' => 1,
         'No' => 2,
     ],
+    'common_yes_no' => [
+        1 => 'Yes',
+        2 => 'No',
+    ],
+    'questions_common_yes_no' => [
+        'Yes' => 1,
+        'No' => 2,
+    ],
 ];
 
