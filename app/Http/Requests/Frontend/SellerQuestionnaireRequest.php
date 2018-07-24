@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Requests\Frontend;
+
+use App\Http\Requests\Request;
+
+class SellerQuestionnaireRequest extends Request
+{
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        $rules = [
+            'household_items' => 'required',
+        ];
+
+            if ($this->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                $rules += [
+                    'amount_for_earnest_money' => 'required',
+                    'where_funds_deposited' => 'required',
+                ];
+            }
+            if ($this->real_estate_agent == config('constant.inverse_seller_questionnaire.Yes')) {
+                    $rules += [
+                        'real_estate_firm_name' => 'required',
+                        'commission' => 'required',
+                        'name' => 'required',
+                        'phone' => 'required',
+                    ];
+            }
+            if ($this->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) {
+                $rules += [
+                    'date_of_occupancy' => 'required|date',
+                ];
+            }
+            if ($this->joint_cowners == config('constant.inverse_seller_questionnaire.Yes')) {
+                $rules += [
+                    'partner.*' => 'required',
+                ];
+            }
+
+        return $rules;
+    }
+
+    public function messages()
+    {
+        return [];
+    }
+
+//    public function all()
+//    {
+//        $data = parent::all();
+//
+//        return $data;
+//    }
+}

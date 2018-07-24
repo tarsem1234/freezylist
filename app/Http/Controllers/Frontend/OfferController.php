@@ -18,6 +18,7 @@ use App\Mail\Frontend\SendOffer;
 use Log;
 use Exception;
 use App\Services\EmailLogService;
+use Session;
 
 class OfferController extends Controller
 {
@@ -266,6 +267,7 @@ class OfferController extends Controller
                             $query->latest();
                         }])->first();
         }
+        Session::put('OFFERID',$offer->id);
 
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);

@@ -152,6 +152,9 @@ Route::group(['middleware' => 'auth'],
     Route::get('seller-property-condition-disclosure', 'ContractToolController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
     Route::get('disclosure-by-seller-update', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
     Route::get('thankyou-pd', 'ContractToolController@thankyouPd')->name('thankyouPd');
+    Route::get('questions-to-seller-property', 'ContractToolController@questionsToSellerProperty')->name('questionsToSellerProperty');
+
+    Route::post('save-seller-questionnaire', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
 
 
 

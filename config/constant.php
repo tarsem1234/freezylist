@@ -487,5 +487,13 @@ return[
         'lead based' => 1,
         'property disclaimer' => 2,
     ],
+    'seller_questionnaire' => [
+        1 => 'Yes',
+        2 => 'No',
+    ],
+    'inverse_seller_questionnaire' => [
+        'Yes' => 1,
+        'No' => 2,
+    ],
 ];
 
