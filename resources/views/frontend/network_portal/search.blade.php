@@ -4,14 +4,13 @@
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
-@endsection 
-@section('content')
-
 <style>
     body {
         background-color: #fff !important;
     }
 </style>
+@endsection 
+
 @section('content')
 <div class="contact-page body-color search">
     <div class="content-wrapper">
@@ -184,14 +183,4 @@
         </div>
     </div>
 <?php } ?>
-@endsection
-
-@section('after-scripts')
-
-<script>
-    $(document).ready(function () {
-
-
-
-</script>
 @endsection

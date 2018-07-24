@@ -16,7 +16,7 @@
                         <div class="row panel"> 
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <div class="heading-text">
-                                    <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Property Condition Disclosure</h2>
+                                    <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Step 1 of 6) Seller Questionnaire</h2>
                                 </div>                                  
 
                             </div>
@@ -112,6 +112,12 @@
                                         </div>
                                     </div>
                                 </div> 
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <input type="submit" class="btn btn-default" name="submit1" id="inputbutton" value="Next">
+                                        <input type="reset" class="btn btn-default" id="inputbutton" value="Reset">
+                                    </div>
+                                </div>
 
                         </div>
                     </div>
