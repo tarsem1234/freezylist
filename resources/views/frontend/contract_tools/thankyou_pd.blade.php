@@ -8,7 +8,7 @@
 
 @section('content')
 <div class="container purchase-sale-agreement-review">
-   <div class="row ">
+   <div class="row">
       <div class="col-sm-12"> 
 
          <div class="sidebar">
@@ -17,7 +17,7 @@
          <div class="col-sm-9 purchase-sale-agreement-review-text">
             <div class="nested-div">
                <div class="heading-text">
-                  <h2><i class="fa fa-chevron-right" aria-hidden="true"></i> Step 6 of 6: Purchase and Sale Agreement Review (Draft)</h2>
+                  <h2>Step 6 of 6: Purchase and Sale Agreement Review (Draft)</h2>
                </div>
                <div class="para-text">
                   <p class="first-chlid">Please review your draft Purchase and Sale Agreement. </p>

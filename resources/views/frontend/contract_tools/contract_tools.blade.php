@@ -10,14 +10,13 @@
 <div class="container congratulations-on-your-offer">
    <div class="row ">
       <div class="col-sm-12"> 
-
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-sm-9 congratulations-on-your-offer-text">
             <div class="nested-div">
                <div class="heading-text">
-                  <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Congratulations on your Offer!</h2>
+                  <h2>Congratulations on your Offer!</h2>
                </div>
                <div class="para-text">
                   <p class="first-chlid">Congratulations! You have found a buyer for your property!</p>

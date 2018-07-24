@@ -9,14 +9,14 @@
 @section('content')
 <div class="container seller-property-condition-disclosure">
    <div class="row ">
-      <div class="col-sm-12"> 
+      <div class="col-sm-12">  
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-sm-9 seller-property-condition-disclosure-text">
             <div class="nested-div">
                <div class="heading-text">
-                  <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Step 5 of 6: Property Condition Disclosure</h2>
+                  <h2>Step 5 of 6: Property Condition Disclosure</h2>
                </div>
                <div class="para-text">
                   <p class="first-chlid">Keep going- You're almost there!</p>

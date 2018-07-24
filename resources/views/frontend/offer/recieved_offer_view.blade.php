@@ -3,6 +3,7 @@
 @section ('title', ('Recieved Offer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/contract_tools.css')) }} 
 <style>
    p{
       text-align: left;
@@ -110,7 +111,7 @@
                      <tr>
                         <td><p><strong>Attached Qualification Document :</strong><span> {{ $offer->doc_path??"NA" }}</span></p></td>
                      </tr>
-                     <tr>
+                     <tr> 
                         <td><p><strong>Offer Date  :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
                      </tr>
                      @endif
@@ -123,29 +124,50 @@
                   if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
                      ?>
                      <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default">Accept</button>
-                     <div class="modal fade" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-                        <div class="modal-dialog">
-                           <div class="modal-content">
+                     <div class="modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog accept-modal-text">
+                           <div class="modal-content nested-div">
                               <div class="modal-header">
                                  <h2 class="modal-title">Offer Acceptance Confirmation</h2>
                               </div>
                               <div class="modal-body">
                                  <div class="row">
-                                    <div class="col-sm-12">
-                                       <!--<div class="err" id="add_err_fav_con"></div>-->
-                                       <div class="col-md-12 col-sm-12" id="favdiv">
-                                          <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
-                                             <div id="usersignip-form">
-                                                <div class="form-group">
-                                                   <div>
-                                                      <p>Are you sure you want to accept this offer?</p>
-                                                      <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn btn-default div-message" id="accept-btn" style="width: 100px;">Confirm</a>
-                                                      <input type="button" class="btn btn-default" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                                    <div class="col-md-12 col-sm-12" id="favdiv">
+                                       <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+                                          <div id="usersignip-form">
+                                             <div class="form-group">
+                                                <div class="col-sm-12 modal-body-content">
+                                                   <h4>Congratulations on your offer!</h4>
+                                                   <p>Before accepting this offer, it is very important that you verify a few important items.</p>
+                                                   <h4>In the "My Account" => "My Listings" => "For Sale" section of your menu options, please ensure the following items are correct:</h4>
+                                                   <ul>
+                                                      <li>Address</li>
+                                                      <li>School Districts</li>
+                                                      <li>Build Year</li>
+                                                      <li>Amenities</li>
+                                                      <li>Home-Owner Associations</li>
+                                                      <li>Descriptions</li>
+                                                   </ul>
+                                                   <h4>In the "My Account" => "Edit Profile" section of your profile page, please also verify the following item(s):</h4>
+                                                   <ul>
+                                                      <li>AddressFull (Legal) Name (Very Important!)</li>
+                                                      <li>Phone Number</li>
+                                                      <li>Address</li>
+                                                      <li>Amenities</li>
+                                                      <li>Home-Owner Associations</li>
+                                                      <li>Descriptions</li>
+                                                   </ul>
+                                                   <p class="font-weight">Upon accepting this offer, you WILL NOT be able to modify any listing information on this property!</p>
+                                                   <p>Would you like to accept this offer? </p>
+                                                   <div class="btns-green-blue">
+                                                      <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn btn-default div-message btn-green" id="accept-btn" style="width: 100px;">Confirm</a>
+                                                      <input type="button" class="btn btn-default btn-blue" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel" style="width: 100px;">
                                                    </div>
+
                                                 </div>
                                              </div>
-                                          </form>
-                                       </div>
+                                          </div>
+                                       </form>
                                     </div>
                                  </div>
                               </div>
@@ -355,11 +377,11 @@
                </div>
 
             </div>
-         </div>
+         </div> 
       </div>
    </div>
 </div>
-</div>
+<!--</div>-->
 
 @endsection
 

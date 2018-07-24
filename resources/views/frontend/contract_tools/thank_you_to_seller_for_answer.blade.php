@@ -15,7 +15,7 @@
          <div class="col-sm-9 questionnairer-results-text">
             <div class="nested-div">
                <div class="heading-text">
-                  <h2><i class="fa fa-chevron-right" aria-hidden="true"></i>Questionnaire Results</h2>
+                  <h2>Questionnaire Results</h2>
                </div>
                <div class="para-text">
                   <p class="first-chlid">Thank you for completing your questionnaire!</p>

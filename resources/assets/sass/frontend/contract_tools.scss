@@ -1,50 +1,46 @@
 @import "register.scss";
 @import "profile-edit.scss";
 @import "dashboard.scss";
-body { 
+@import "register.scss";
+body {  
    font-family: 'Poppins', sans-serif;
-   background-color: #f7f7f6;
+   background-color: #f7f7f6; 
 }
 /*contact_tools , thank_you_to_seller_for_answer ,seller-property-condition-disclosure, thankyou_pd,ownership-interest-additional-required-signers */
-.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review,.ownership-interest-additional-required-signers {
-   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text {
+.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review,.ownership-interest-additional-required-signers,.accept-modal {
+   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text,.accept-modal-text {
       .nested-div {
          width: 100%;
          background: #fff;
          min-height: 400px;
          margin: 40px 0px 40px;
          padding: 30px 30px;
-         .heading-text {
+         .heading-text,.modal-header {
             border-bottom:1px solid #dcdcd4;
             h2 { 
                font-family: 'Poppins', sans-serif;
                color: #222222;
-               font-size: 30px;
+               font-size: 25px;
                font-weight: 700; 
                line-height: 23px;
-               margin-top:0;
+               margin-top:0; 
                text-transform: uppercase;
-               i {
-                  color: #25bade;
-                  padding-right: 5px;
-               }
             }
          } 
-         .para-text {
-            p,ul li {
+         .para-text,.modal-body {
+            p,ul li { 
                color: #222222;
                font-size: 15px;
                font-weight: 400; 
                margin-bottom: 20px;
             }  
-
             .first-chlid {
                margin-top: 20px !important;
             }
             h4 {
                font-family: 'Poppins', sans-serif;
                color: #222222;
-               line-height: 23px;
+               line-height: 28px;
                margin-bottom: 20px;
                margin-top: 0;
                font-weight: 600;
@@ -63,7 +59,6 @@ body {
                cursor: pointer;
                text-transform: uppercase;
             }
-
             .btn-green {
                background-color: #92c800; 
                border-color: #92c800; 
@@ -83,11 +78,6 @@ body {
                color: #25bbe2;
                border: 1px solid #25bbe2;
             } 
-            /*            .btn-next:hover {
-                           background-color: #fff;
-                           color: #25bbe2;
-                           border: 1px solid #25bbe2;
-                        } */
          }
       }
    }
@@ -153,7 +143,7 @@ body {
       .nested-div {
          .heading-text {
             h2 {
-               line-height: 38px;
+               line-height: 30px;
             }
          }
          .para-text {
@@ -190,40 +180,6 @@ body {
                font-weight: 400;
                radio {
                   margin-right: 5px;
-               }
-               label {
-                  position: relative;
-                  padding-left: 28px;
-                  cursor: pointer;
-                  line-height: 20px;
-                  display: inline-block;
-               }
-               label::before {
-                  content: '';
-                  position: absolute;
-                  left: 0;
-                  top: 0;
-                  width: 22px;
-                  height: 22px;
-                  border: 1px solid #ddd;
-                  border-radius: 100%;
-                  background: #fff;
-               }
-               label::after {
-                  opacity: 1;
-                  /*-webkit-transform: scale(1);*/
-                  transform: scale(1);
-
-                  content: '';
-                  width: 14px;
-                  height: 14px; 
-                  background: #276993;
-                  position: absolute;
-                  top: 4px;
-                  left: 4px;
-                  border-radius: 100%;
-                  /*-webkit-transition: all 0.2s ease;*/
-                  transition: all 0.2s ease;
                }
                .label-yes { 
                   margin-right: 24px;
