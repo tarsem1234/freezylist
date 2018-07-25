@@ -4,6 +4,7 @@
 
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }}
+
 @endsection
 
 @section('content')
@@ -52,7 +53,11 @@
 
 <script>
    $(document).ready(function () {
-
+      $('#nextBtn-button').click(function (e) {
+         e.preventDefault();
+         $('#step-1').hide();
+         $('#step-2').show();
+      })
    });
 
 </script>

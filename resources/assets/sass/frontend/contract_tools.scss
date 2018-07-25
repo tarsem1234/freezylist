@@ -6,9 +6,9 @@ body {
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6; 
 }
-/*contact_tools , thank_you_to_seller_for_answer ,seller-property-condition-disclosure, thankyou_pd,ownership-interest-additional-required-signers */
-.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review,.ownership-interest-additional-required-signers,.accept-modal {
-   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text,.accept-modal-text {
+/*contact_tools , thank_you_to_seller_for_answer ,seller-property-condition-disclosure, thankyou_pd,ownership-interest-additional-required-signers,post-closing-occupancy-agreement-review */
+.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review,.ownership-interest-additional-required-signers,.accept-modal,.post-closing-occupancy-agreement-review {
+   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text,.accept-modal-text,.post-closing-occupancy-agreement-review-text {
       .nested-div {
          width: 100%;
          background: #fff;
@@ -22,7 +22,7 @@ body {
                color: #222222;
                font-size: 25px;
                font-weight: 700; 
-               line-height: 23px;
+               line-height: 30px;
                margin-top:0; 
                text-transform: uppercase;
             }
@@ -84,9 +84,9 @@ body {
 }
 /*end*/
 
-/*thank_you_to_seller_for_answer,seller-property-condition-disclosure*/
-.questionnairer-results,.seller-property-condition-disclosure {
-   .questionnairer-results-text,.seller-property-condition-disclosure-text {
+/*thank_you_to_seller_for_answer,seller-property-condition-disclosure,post-closing-occupancy-agreement-review*/
+.questionnairer-results,.seller-property-condition-disclosure,.post-closing-occupancy-agreement-review {
+   .questionnairer-results-text,.seller-property-condition-disclosure-text,.post-closing-occupancy-agreement-review-text {
       .nested-div {
          .para-text {
             .last-child {
@@ -168,13 +168,13 @@ body {
             display: none;
          } 
          .para-text {
-            .show-yes-radio-btn {
-               h4 { 
-                  padding-top: 30px;
-               }
-            }
+            /*            .show-yes-radio-btn {
+                           h4 { 
+                              padding-top: 30px;
+                           }
+                        }*/
             .radio-btns {
-               padding-bottom: 20px;
+               padding-bottom: 40px;
                color: #222222;
                font-size: 15px;
                font-weight: 400;
@@ -190,21 +190,45 @@ body {
                }
             }  
          }
-         .text-area { 
-            padding:45px 0;
-            textarea {
-               width: 100%;
+         /*.show-yes-radio-btn {*/
+         .select-box-div { 
+            select {
+               /*padding:45px 0;*/
+               border: 1px solid #f0f0f0;
+               text-transform: lowercase !important;
+               box-shadow: none;
+               font-weight: 700;
+               font-size: 12px;
+               padding: 8px 15px;
+               color: #222222 !important;
+               opacity: 1;
+               height: 120px;
+               width: 100% !important; 
+            }
+            select:focus,select:active { 
+               border-color: #98cbe8;
+               outline: 0;
             }
             .btns-green-blue {
                padding-top: 35px;
+               text-align: left !important;
                .btn-green {
-                  margin-right: 0;
                }
+            } 
+         }
+
+         .btns-green-blue {
+            padding-top:0;
+            .btn-blue {
+               margin-right: 0;
+               float: right!important;
+               margin-top: -42px;
             }
          }
          .register-page { 
             background-color: #f7f7f6 !important;
             display: none;
+            margin-top: 35px;
             .panel {
                margin: 0 0 !important;
                padding: 30px 25px !important;

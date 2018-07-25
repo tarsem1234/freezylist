@@ -37,16 +37,23 @@
                            <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
                            <li>Co-Signer check their email for an activation link! </li>
                         </ul>
+                        <h4>Hold ctrl key to select multiple options:</h4>
                      </div>
                   </div>
-                  <div class="btns-green-blue">
-                     <a href="#" class="btn btn-blue">Submit</a>
-                  </div>
-                  <div class="text-area show-yes-radio-btn">
-                     {{ Form::textarea('email', 'example@gmail.com',['placeholder' => 'Enter The Data']) }}
+                  @if( isset($signers) )
+                  <div class="select-box-div show-yes-radio-btn">
+                     @foreach($signers as $signer)
+                     <select name="select-email" id="select-email" multiple="multiple">
+                        <option value="divyaarora32@gmail.com">{{ $signer->invited_users->email }}</option>
+                     </select>
+                     @endforeach 
                      <div class="btns-green-blue">
                         <a class="btn btn-green btn-add-signer">Add Signer(s)</a>
                      </div>
+                  </div>
+                  @endif
+                  <div class="btns-green-blue">
+                     <a href="#" class="btn btn-blue">Submit</a>
                   </div>
                   <div class="register-page add-signers-form"> 
                      <div class="panel panel-default panel-body">
