@@ -155,6 +155,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('questions-to-seller-property', 'ContractToolController@questionsToSellerProperty')->name('questionsToSellerProperty');
     Route::get('post-closing-occupancy-agreement', 'ContractToolController@postClosingOccupancyAgreement')->name('postClosingOccupancyAgreement');
     Route::get('post-closing-questions-thankyou', 'ContractToolController@postClosingQuestionsThankyou')->name('postClosingQuestionsThankyou');
+    Route::get('update-sale-agreement-byseller-contract', 'ContractToolController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');
 
     Route::post('save-seller-questionnaire', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
 

@@ -21,7 +21,16 @@ class SaleOffer extends Model
         return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
     }
 
+    public function seller()
+    {
+        return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
+    }
+
     public function property_sender_user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User', 'sender_id');
+    }
+    public function buyer()
     {
         return $this->belongsTo('App\Models\Access\User\User', 'sender_id');
     }

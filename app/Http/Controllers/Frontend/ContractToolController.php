@@ -5,9 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\SellerQuestionnaireRequest;
+use App\Models\Signer;
+use App\Models\SaleOffer;
+use App\Models\RentOffer;
 use App\Models\SellerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
 use Session;
+use Auth;
 
 class ContractToolController extends Controller
 {
@@ -26,8 +30,10 @@ class ContractToolController extends Controller
 
     public function addSignersContractSaleSeller()
     {
-
-        return view('frontend.contract_tools.add_signers_contract_sale_seller');
+        $signers = Signer::where('from_user_id',Auth::id())->with('invited_users')->get();
+//        dd($signers->toArray());
+        
+        return view('frontend.contract_tools.add_signers_contract_sale_seller',compact('signers'));
     }
 
     public function thankYouToSellerForAnswer()
@@ -71,6 +77,35 @@ class ContractToolController extends Controller
 
         return view('frontend.contract_tools.post_closing_questions_thankyou');
     }
+    public function updateSaleAgreementBysellerContract()
+    {
+//        dd(Session::get('OFFERID'));
+
+        $offerArray = Session::get('OFFER');
+
+        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $offer = RentOffer::where('id', $offerArray['offer_id'])
+                ->with(['property','seller'=>function($sellerQuery){
+                        $sellerQuery->with('user_profile','business_profile');
+                    },'buyer'=>function($buyerQuery){
+                        $buyerQuery->with('user_profile','business_profile');
+                    },'rent_counter_offers' => function($query) {
+                        $query->latest();
+                    }])->first();
+        } elseif ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property','seller'=>function($sellerQuery){
+                        $sellerQuery->with('user_profile','business_profile');
+                    },'buyer'=>function($buyerQuery){
+                        $buyerQuery->with('user_profile','business_profile');
+                    }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }])->first();
+        }
+//        dd($offer->toArray());
+
+        return view('frontend.contract_tools.update_sale_agreement_byseller_contract',compact('offer'));
+    }
 
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request)
     {
@@ -112,34 +147,34 @@ class ContractToolController extends Controller
 //        dd($request->all());
         $data = $request->all();
 
-        $sellerQuestionnaire = new QuestionSellerPostClosing();
+        $postClosing = new QuestionSellerPostClosing();
 
-        $sellerQuestionnaire->user_id  = Auth::id();
-        $sellerQuestionnaire->offer_id = Session::get('offer_id');
+        $postClosing->user_id  = Auth::id();
+        $postClosing->offer_id = Session::get('offer_id');
 
         if ($data['current_mortgage'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->current_mortgage = config('constant.inverse_common_yes_no.'.$data['current_mortgage']);
+            $postClosing->current_mortgage = config('constant.inverse_common_yes_no.'.$data['current_mortgage']);
         }
         if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->additional_charge = config('constant.inverse_common_yes_no.'.$data['additional_charge']);
+            $postClosing->additional_charge = config('constant.inverse_common_yes_no.'.$data['additional_charge']);
         }
 
         if ($data['refundable_security'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->refundable_security = config('constant.inverse_common_yes_no.'.$data['refundable_security']);
+            $postClosing->refundable_security = config('constant.inverse_common_yes_no.'.$data['refundable_security']);
         }
         if ($data['unearned_rents'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->unearned_rents = config('constant.inverse_common_yes_no.'.$data['unearned_rents']);
+            $postClosing->unearned_rents = config('constant.inverse_common_yes_no.'.$data['unearned_rents']);
         }
         if ($data['utilities'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->utilities = config('constant.inverse_common_yes_no.'.$data['utilities']);
+            $postClosing->utilities = config('constant.inverse_common_yes_no.'.$data['utilities']);
         }
         if ($data['renter_policy'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->renter_policy = config('constant.inverse_common_yes_no.'.$data['renter_policy']);
+            $postClosing->renter_policy = config('constant.inverse_common_yes_no.'.$data['renter_policy']);
         }
         if ($data['liability_insurance'] == config('constant.inverse_common_yes_no.Yes')) {
-            $sellerQuestionnaire->liability_insurance = config('constant.inverse_common_yes_no.'.$data['liability_insurance']);
+            $postClosing->liability_insurance = config('constant.inverse_common_yes_no.'.$data['liability_insurance']);
         }
-        if ($sellerQuestionnaire->save()) {
+        if ($postClosing->save()) {
 
             return view('frontend.contract_tools.thankyou_pd');
         }

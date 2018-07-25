@@ -254,7 +254,6 @@ class OfferController extends Controller
 
     public function recievedViewOffer(Request $request)
     {
-
         $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
@@ -267,7 +266,13 @@ class OfferController extends Controller
                             $query->latest();
                         }])->first();
         }
-        Session::put('OFFERID',$offer->id);
+
+        $offerArray = [
+            'offer_id'=> $offer->id,
+            'type'=>$offer->property->property_type
+        ];
+
+        Session::put('OFFER',$offerArray);
 
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
@@ -294,13 +299,13 @@ class OfferController extends Controller
             if (isset($rentOffer) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
                 if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
 
-                    return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been accepted.');
+                    return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                 }
             }
             if (isset($saleOffer) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
                 if (SaleOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
 
-                    return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been accepted.');
+                    return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                 }
             }
             return redirect()->back()->withFlashMessage('Offer not accepted.');
@@ -414,7 +419,7 @@ class OfferController extends Controller
                         $rentOffer->rent_counter_offers[0]->id)
                     ->update(['status' => config('constant.inverse_counter_offer_status.accepted')]);
 
-                return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been accepted.');
+                return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
             }
             if (isset($saleOffer->property) && isset($saleOffer->sale_counter_offers[0])
                 && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
@@ -424,7 +429,7 @@ class OfferController extends Controller
                         $saleOffer->sale_counter_offers[0]->id)
                     ->update(['status' => config('constant.inverse_counter_offer_status.accepted')]);
 
-                return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been accepted.');
+                return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
             }
             return redirect()->back()->withFlashMessage('Offer not accepted.');
         }
