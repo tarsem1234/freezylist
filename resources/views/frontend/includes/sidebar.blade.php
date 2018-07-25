@@ -1,5 +1,5 @@
 <div class="sidebar">
-    <div class="col-md-3 col-sm-4 sidenav row">
+    <div class="col-md-3 col-sm-4 sidenav">
         <div  class="left-dashboard-div">
             <nav class="navbar navbar-default">
                 <!-- Brand and toggle get grouped for better mobile display -->

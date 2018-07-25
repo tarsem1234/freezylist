@@ -1,21 +1,38 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
-@import "make-an-offer.scss";
-.dis-que{ 
-    .register-page {
-        .panel {
-            margin: 0 ! important;
-            .form-group {
-                h4 {
-                font-size: 18px;
-                text-transform: inherit; 
-                font-weight: 700;
-                color: #222222;
+@import "make-an-offer.scss"; 
+.register-page {
+    .panel {
+        margin: 0 ! important;
+        .form-group {
+            .text-height { 
+                min-height: 120px ! important;
+            }
+            h4 {
+                text-transform: inherit ! important; 
+            }
+            p{
+                margin-bottom: 20px;
+                font-weight: 500;
                 line-height: 28px;
+            }
+            label {
+                margin-bottom: 0px  ! important;                     
                 }
+            
+            .readonly {
+                border-radius: 5px;
+                border: 1px solid #f0f0f0;
+                margin: 0 5px;
+                max-width: 120px;
+            }
+            .hide {
+                display: none;
             }
         }
-    } 
+    }
+}  
+.dis-que{ 
     .heading-text {
         border-bottom:1px solid #dcdcd4;
         margin-bottom: 10px;
@@ -24,9 +41,9 @@
             color: #222222;
             font-size: 25px;
             font-weight: 700; 
-            line-height: 23px;
+            line-height: 30px;
             margin-top:0;
-            text-transform: uppercase;
+            text-transform: uppercase;           
             i {
                 color: #25bade;
                 padding-right: 5px;
@@ -45,7 +62,7 @@
                 }
                 label {
                     float: left;
-                    display: block;
+                    display: block;                    
                 }
                 input{
                     border: 1px solid #ddd;
@@ -59,7 +76,7 @@
             &:first-child {
                 tr {
                     &:first-child {
-                       >th {
+                        >th {
                             border-top: 0;
                             border-bottom: 0;
                             border-color: #f6f6f6;

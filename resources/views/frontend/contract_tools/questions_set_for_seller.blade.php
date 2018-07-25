@@ -25,22 +25,22 @@
                                     <div class="col-md-12">
                                         <h4 id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h4 >
                                         <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
-                                        <label for="attorneyYes">Yes</label>
+                                        <label for="attorneyYes"><p>Yes</p></label>
 
                                         <input type="radio" id="attorneyNo" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.No')}}">
-                                        <label for="attorneyNo">No</label>
+                                        <label for="attorneyNo"><p>No</p></label>
                                     </div><!--col-md-12-->
                                 </div>
 
                                 <div id="attorney" style="display: none">
                                     <div class="form-group">                                                                                                      
                                         <div class="col-sm-12">
-                                            <label class="col-sm-12"> a. If Yes, What amount?</label>
+                                            <p class="col-sm-12"> a. If Yes, What amount?</p>
                                             <input type="number" class="form-control amount_for_earnest_money" id=""  name="amount_for_earnest_money" value="">
                                             <p>(Generally $1,000 or &lt;1% of the sales price). </p>
                                         </div>
                                         <div class="col-sm-12">
-                                            <label class="col-sm-12"> b.  If Yes, Where will the funds be deposited?</label>
+                                            <p class="col-sm-12"> b.  If Yes, Where will the funds be deposited?</p>
                                             <input type="text" class="form-control amount_for_earnest_money" id=""  name="where_funds_deposited" value="">
                                         </div>                                                                                    
                                     </div> 
@@ -58,28 +58,28 @@
                                         <h4>3. Do you have a Real Estate Agent?</h4>
 
                                         <input type="radio" id="AgentYes" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
-                                        <label for="AgentYes">Yes</label>
+                                        <label for="AgentYes"><p>Yes</p></label>
 
                                         <input type="radio" id="AgentNo" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.Yes')}}">
-                                        <label for="AgentNo">No</label>
+                                        <label for="AgentNo"><p>No</p></label>
                                     </div><!--col-md-12-->
                                 </div>
 
                                 <div id="Agent" style="display: none">
                                     <div class="form-group">
-                                        <label class="col-sm-12 offer-text">If Yes, What is the Real Estate Firm's Name:</label>
+                                        <p class="col-sm-12 offer-text">If Yes, What is the Real Estate Firm's Name:</p>
                                         <div class="col-sm-12">
                                             <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id=""  name="real_estate_firm_name" value="">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-12 offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</h4>
+                                        <p class="col-sm-12 offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
                                         <div class="col-sm-12">
                                             <input class="form-control real_estate_agent_name" min="0" placeholder="" name="commission" type="number" value="">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="col-sm-12 offer-text">What is the contact information for the Realtor </label>       
+                                        <p class="col-sm-12 offer-text">What is the contact information for the Realtor </p>       
                                         <div class="col-md-12">
                                             <input class="form-control" placeholder="Full Name" name="name" type="text">
                                         </div><!--col-md-12-->
@@ -96,16 +96,16 @@
                                         <p class="offer-text">OR </p>
                                         <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
                                         <input type="radio" id="OccupancyYes" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
-                                        <label for="OccupancyYes">Yes</label>
+                                        <label for="OccupancyYes"><p>Yes</p></label>
                                         <input type="radio" id="OccupancyNo" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.No')}}">
-                                        <label for="OccupancyNo">No</label>
+                                        <label for="OccupancyNo"><p>No</p></label>
                                     </div><!--col-md-12-->
                                 </div>
 
                                 <div id="Occupancy" style="display: none">
                                     <div class="form-group">                                    
                                         <div class="col-sm-12">
-                                            <label>Date seller acquired the property: </label>
+                                            <p>Date seller acquired the property: </p>
                                             <input type="text" id="datetimepicker" class="form-control" placeholder="" name="property_vacant_date"  value="">
                                         </div>
                                     </div>

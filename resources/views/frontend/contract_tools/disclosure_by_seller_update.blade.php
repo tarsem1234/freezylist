@@ -44,9 +44,9 @@
                                     <div class="col-md-12">
                                         <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
                                         <input type="radio" name="occupy" id="occupies" value="Seller occupies property">
-                                        <label for="occupies">Seller occupies property</label>
+                                        <label for="occupies"><p>Seller occupies property</p></label>
                                         <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
-                                        <label for="notoccupies">Seller does not occupy property</label>
+                                        <label for="notoccupies"><p>Seller does not occupy property</p></label>
                                     </div><!--col-md-12-->
                                 </div>
 
@@ -59,20 +59,20 @@
 
                                 <div class="form-group">
                                     <div class="col-md-12">
-                                        <h4>5. The property is a</h4></br>
+                                        <h4>5. The property is a</h4>
                                         <input type="radio" name="propertyis" id="site-built" value="site-built home">
-                                        <label for="site-built">site-built home </label>
+                                        <label for="site-built"><p>site-built home</p> </label>
                                         <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
-                                        <label for="non-site-built">non-site-built home <span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
+                                        <label for="non-site-built"><p>non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></p> </label>
                                     </div><!--col-md-12-->
                                 </div>
 
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <h4>6. Roof type</h4> 
-                                        <label>a.  composition asphalt shingle, wood, metal, tile</label>
+                                        <p>a.  composition asphalt shingle, wood, metal, tile</p>
                                         <input type="text" class="form-control"  name="rooftype" value="">
-                                        <label>b. Approx. age of roof</label>
+                                        <p>b. Approx. age of roof</p>
                                         <input type="number" class="form-control" min="0" name="roofage" value="">
 
                                     </div>
@@ -93,28 +93,28 @@
                                 <div id="house" style="display: none">
                                     <div class="form-group">
                                         <div class="col-md-12">
-                                            <label>Name &amp; address of HOA:</label>
+                                            <p>Name &amp; address of HOA:</p>
                                             <input type="text" class="form-control" id=""  name="name_address" value="">
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <div class="col-md-6">
-                                            <label>Monthly Dues:</label>
+                                            <p>Monthly Dues:</p>
                                             <input type="number" class="form-control" min="0"  name="monthly_dues" value="">
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <div class="col-md-6">
-                                            <label>Transfer Fees:</label>
+                                            <p>Transfer Fees:</p>
                                             <input type="number" class="form-control" min="0"  name="transfer_fees" value="">              
                                         </div>
                                     </div>
 
                                     <div class="form-group">                        
                                         <div class="col-sm-12">
-                                            <label>Special Assessments:</label>
+                                            <p>Special Assessments:</p>
                                             <input type="text" class="form-control" id=""  name="special_assessments" value="">
                                         </div>
                                     </div>
@@ -250,8 +250,8 @@
                                     <div class="col-md-6 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
                                             <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Fireplace" value="Fireplace">
-                                            <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display: none;"> 
-                                                    (How many? <input type="number" min="0" class="" id="text-form-input" name="howmany" style="width: 40px;" value="">
+                                            <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display: none"> 
+                                                    (How many? <input type="number" min="0" class="readonly" id="text-form-input" name="howmany" value="">
                                                     )</span></label>
                                         </div>
                                     </div><!--col-md-12-->
@@ -269,15 +269,6 @@
                                         <div class="checkbox">                                       
                                             <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Logs" value="Gas Fireplace Logs">
                                             <label for="Logs"> Gas Fireplace Logs</label>
-                                        </div>
-                                    </div><!--col-md-12-->
-                                </div>
-
-                                <div class="form-group">
-                                    <div class="col-md-6 col-sm-12 col-xs-12">
-                                        <div class="checkbox">                                       
-                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Landscaping" value="All Landscaping and Outdoor Lighting">
-                                            <label for="Landscaping"> All Landscaping and Outdoor Lighting</label>
                                         </div>
                                     </div><!--col-md-12-->
                                 </div>
@@ -383,7 +374,15 @@
                                             <label for="Central-Heating"> Central Heating</label>
                                         </div>
                                     </div><!--col-md-12-->
-                                </div>  
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-6 col-sm-12 col-xs-12">
+                                        <div class="checkbox">                                       
+                                            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Landscaping" value="All Landscaping and Outdoor Lighting">
+                                            <label for="Landscaping"> All Landscaping and Outdoor Lighting</label>
+                                        </div>
+                                    </div><!--col-md-12-->
+                                </div>
                                 <div class="form-group">
                                     <div class="col-md-6 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
@@ -392,7 +391,7 @@
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">
                                             <input type="radio" name="pool" id="In-ground" value="In-ground">
-                                            <label for="In-ground">In-ground</label>                          
+                                            <label for="In-ground">In-ground </label>                          
                                             <input type="radio" name="pool" id="Above-ground" value="Above-ground">
                                             <label for="Above-ground">Above-ground </label>         
                                         </div>
@@ -408,20 +407,22 @@
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">                                               
                                             <input type="radio" name="garage" id="Attached" value="Attached">
-                                            <label for="Attached">Attached</label>
+                                            <label for="Attached">Attached </label>
 
                                             <input type="radio" name="garage" id="Not-Attached" value="Not Attached">
-                                            <label for="Not-Attached">Not Attached</label>                   
+                                            <label for="Not-Attached"> Not Attached</label>                   
                                         </div>                   
                                     </div>
                                 </div><!--col-md-12-->
+
+
 
                                 <div class="form-group">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
                                             <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Opener" value="Garage Door Opener">                                           
-                                            <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none;"> 
-                                                    (How many remotes?<input type="number" min="0" class="" id="text-form-input" name="how_many_remotes" style="width: 40px;" value="">
+                                            <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none"> 
+                                                    (How many remotes?<input type="number" min="0" class="readonly" id="text-form-input" name="how_many_remotes"  value="">
                                                     )</span></label>
                                         </div>
                                     </div><!--col-md-12-->
@@ -460,8 +461,8 @@
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">                                       
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Heat-Pump" value="Heat Pump">
-                                            <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: none;"> (Approx. age:
-                                                    <input type="number" class="" min="0" style="width: 40px;" name="heat_pump_age" value="">)</span></label>
+                                            <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: none"> (Approx. age:
+                                                    <input type="number" class="readonly" min="0"  name="heat_pump_age" value="">)</span></label>
                                         </div>
                                     </div><!--col-md-12-->
                                 </div>
@@ -470,8 +471,8 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="CH" value="Central Heating">
-                                                <label for="CH">Central Heating <span id='CH-many' style="display: none;">(Age:
-                                                        <input type="number" min="0" id="text-form-input" style="width: 40px;"  name="central_heating_age" value="">)
+                                                <label for="CH">Central Heating <span id='CH-many' style="display: none">(Age:
+                                                        <input type="number" min="0" class="readonly" id="text-form-input"  name="central_heating_age" value="">)
                                                         <span class="pull-right-div">
                                                             <input type="checkbox" class="styled-checkbox" id="Electric" name="property_includes[]" value="CHElectric">
                                                             <label for="Electric">Electric</label>
@@ -492,18 +493,18 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="CA" value="Central Air Conditioning">
-                                                <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none;">(Age:
-                                                <input type="number" class="" min="0" id="text-form-input" style="width: 40px;"  name="central_heating_age" value="">)
-                                                <span class="pull-right-div">
-                                                    <input type="checkbox" class="styled-checkbox" id="AirElectric" name="property_includes[]" value="CACElectric">
-                                                    <label for="AirElectric">Electric</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="AirGas" name="property_includes[]" value="CACGas">
-                                                    <label for="AirGas">Gas</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="AirOther" name="property_includes[]" value="CACGas">
-                                                    <label for="AirOther">Other:</label>
-                                                </span>
-                                                </span>
-                                                    </label>
+                                                <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none">(Age:
+                                                        <input type="number" class="readonly" min="0" id="text-form-input" name="central_heating_age" value="">)
+                                                        <span class="pull-right-div">
+                                                            <input type="checkbox" class="styled-checkbox" id="AirElectric" name="property_includes[]" value="CACElectric">
+                                                            <label for="AirElectric">Electric</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="AirGas" name="property_includes[]" value="CACGas">
+                                                            <label for="AirGas">Gas</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="AirOther" name="property_includes[]" value="CACGas">
+                                                            <label for="AirOther">Other:</label>
+                                                        </span>
+                                                    </span>
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
@@ -514,18 +515,18 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="WH" value="Water Heater">
-                                                <label for="WH"> Water Heater<span id='WH-many' style="display: none;">  (Age:
-                                                    <input type="number" min="0" class="" id="text-form-input" style="width: 40px;"  name="water_heater_age" value="">)                                           
-                                                    
-                                                <span class="pull-right-div">
-                                                    <input type="checkbox" class="styled-checkbox" id="WHElectric" name="property_includes[]" value="WHElectric">
-                                                <label for="WHElectric">Electric</label>
-                                                <input type="checkbox" class="styled-checkbox" id="WHGas" name="property_includes[]" value="WHGas">
-                                                <label for="WHGas">Gas</label>
-                                                <input type="checkbox" class="styled-checkbox" id="WHOther" name="property_includes[]" value="WHOther">
-                                                <label for="WHOther">Other:(solar, tankless, etc): </label>
-                                                </span>
-                                                </span></label>
+                                                <label for="WH"> Water Heater<span id='WH-many' style="display: none">  (Age:
+                                                        <input type="number" min="0" class="readonly" id="text-form-input" name="water_heater_age" value="">)                                           
+
+                                                        <span class="pull-right-div">
+                                                            <input type="checkbox" class="styled-checkbox" id="WHElectric" name="property_includes[]" value="WHElectric">
+                                                            <label for="WHElectric">Electric</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="WHGas" name="property_includes[]" value="WHGas">
+                                                            <label for="WHGas">Gas</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="WHOther" name="property_includes[]" value="WHOther">
+                                                            <label for="WHOther">Other:(solar, tankless, etc): </label>
+                                                        </span>
+                                                    </span></label>
                                             </div>
                                         </div> 
                                     </div>
@@ -536,15 +537,15 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="WSupply" value="Water Supply">
-                                                <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none;">
+                                                <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
                                                         <input type="checkbox" class="styled-checkbox" id="City-Water" name="property_includes[]" value="City Water">
-                                                    <label for="City-Water">City Water </label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Privatew" name="property_includes[]" value="Private Well">
-                                                    <label for="Privatew"> Private Well</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Shared" name="property_includes[]" value="Shared Well">
-                                                    <label for="Shared">Shared Well</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="oWater" name="property_includes[]" value="WSOther">
-                                                    <label for="oWater">Other:  </label>
+                                                        <label for="City-Water">City Water </label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Privatew" name="property_includes[]" value="Private Well">
+                                                        <label for="Privatew"> Private Well</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Shared" name="property_includes[]" value="Shared Well">
+                                                        <label for="Shared">Shared Well</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="oWater" name="property_includes[]" value="WSOther">
+                                                        <label for="oWater">Other:  </label>
                                                     </span> </label> 
                                             </div>
                                         </div>
@@ -556,23 +557,23 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Sewer-Disposal"  name="property_includes[]"  value="Sewage Disposal">
-                                                <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none;">
-                                                    <span>
-                                                        <input type="checkbox" class="styled-checkbox" id="Sewer" name="property_includes[]" value="City Sewer">
-                                                    <label for="Sewer">City Sewer</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Septic" name="property_includes[]" value="Septic Tank">
-                                                    <label for="Septic">Septic Tank</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="STEP" name="property_includes[]" value="STEP System">
-                                                    <label for="STEP">STEP System  </label>
-                                                    <input type="checkbox" class="styled-checkbox" id="SDOther" name="property_includes[]" value="SDOther">
-                                                    <label for="SDOther">Other</label>
+                                                <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">
+                                                        <span>
+                                                            <input type="checkbox" class="styled-checkbox" id="Sewer" name="property_includes[]" value="City Sewer">
+                                                            <label for="Sewer">City Sewer</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="Septic" name="property_includes[]" value="Septic Tank">
+                                                            <label for="Septic">Septic Tank</label>
+                                                            <input type="checkbox" class="styled-checkbox" id="STEP" name="property_includes[]" value="STEP System">
+                                                            <label for="STEP">STEP System  </label>
+                                                            <input type="checkbox" class="styled-checkbox" id="SDOther" name="property_includes[]" value="SDOther">
+                                                            <label for="SDOther">Other</label>
+                                                        </span>
                                                     </span>
-                                                </span>
-                                                
+
                                                 </label> 
                                             </div>
                                         </div>
-                                   </div>
+                                    </div>
                                 </div>
 
                                 <div class="col-lg-12">                              
@@ -580,14 +581,14 @@
                                         <div class="col-md-12 col-sm-12 col-xs-12"> 
                                             <div class="checkbox">                                       
                                                 <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Gas-Supply"  value="Gas Supply">
-                                                <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none;">
-                                                  <input type="checkbox" class="styled-checkbox" id="Utility" name="property_includes[]" value="Utility">
-                                                    <label for="Utility">Utility</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="property_includes[]" value="Propane Tank">
-                                                    <label for="Propane-Tank"> Propane Tank</label>      
-                                                      <input type="checkbox" class="styled-checkbox" id="GSOther" name="property_includes[]" value="GSOther">
-                                                    <label for="GSOther">Other:</label>    
-                                                        </span></label> 
+                                                <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
+                                                        <input type="checkbox" class="styled-checkbox" id="Utility" name="property_includes[]" value="Utility">
+                                                        <label for="Utility">Utility</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="property_includes[]" value="Propane Tank">
+                                                        <label for="Propane-Tank"> Propane Tank</label>      
+                                                        <input type="checkbox" class="styled-checkbox" id="GSOther" name="property_includes[]" value="GSOther">
+                                                        <label for="GSOther">Other:</label>    
+                                                    </span></label> 
                                             </div>
                                         </div>
                                     </div>
@@ -610,7 +611,7 @@
                                 </div>     
 
 
-                                <div id="seller" style="display:none;">
+                                <div id="seller" style="display: none">
                                     <div class="form-group">
                                         <label class="col-sm-12">If Yes, Please Explain:</label>
                                         <div class="col-sm-12">
@@ -694,7 +695,7 @@
                                                     <label for="FloorsNA"></label>
                                                 </label>
                                                 </td>
-                                                
+
                                                 </tr>
 
                                                 <tr>
@@ -1119,7 +1120,7 @@
 
                                                 <td>4. Any changes since the most recent survey of the property was done? (Most recent survey of property:
 
-                                                    <input type="text" class="" id="text-form-input" style="width: 30px;" name="most_recent_survey" value="">
+                                                    <input type="text" class="readonly" id="text-form-input"  name="most_recent_survey" value="">
 
                                                     )</td>
 
@@ -1525,7 +1526,7 @@
                                                 <td>24. Any septic tank or other private disposal system that does not have adequate capacity and approved design                 
                                                     to comply with present stateand local requirements for the actual land area and number of bedrooms?  
                                                     If residence is on a septic system, the septic system is legally permitted for
-                                                    <input type="number" class="" id="text-form-input" min="0" style="width: 70px;" name="legally_permitted_for" value="">
+                                                    <input type="number" class="readonly" id="text-form-input" min="0" name="legally_permitted_for" value="">
                                                     number of bedrooms.</td>
                                                 <td>                                              
                                                     <input type="radio" name="any_septic_tank" id="any_septic_tankyes" value="Yes">
@@ -1650,36 +1651,40 @@ $(document).ready(function () {
     });
     $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker();
-});
-$("#Fireplace").click(function () {
-    $("#main-fireplace").toggle();
-});
 
-$("#Opener").click(function () {
-    $("#remotes").toggle();
-});
-$("#Heat-Pump").click(function () {
-    $("#Heat-Pump-many").toggle();
-});
-$("#CH").click(function () {
-    $("#CH-many").toggle();
-});
-$("#CA").click(function () {
-    $("#CA-many").toggle();
-});
-$("#WH").click(function () {
-    $("#WH-many").toggle();
-});
-$("#WSupply").click(function () {
-    $("#WSupply-many").toggle();
-});
-$("#Sewer-Disposal").click(function () {
-    $("#Sewer-Disposal-option").toggle();
-});
-$("#Gas-Supply").click(function () {
-    $("#Gas-Supply-many").toggle();
-});
+    $("#Fireplace").click(function () {
+        $("#main-fireplace").toggle();
+    });
 
-$('.radio-btn-active').attr('checked', true);
+    $("#Opener").click(function () {
+        $("#remotes").toggle();
+    });
+    $("#Heat-Pump").click(function () {
+        $("#Heat-Pump-many").toggle();
+    });
+    $("#CH").click(function () {
+        $("#CH-many").toggle();
+    });
+    $("#CA").click(function () {
+        $("#CA-many").toggle();
+    });
+    $("#WH").click(function () {
+        $("#WH-many").toggle();
+    });
+    $("#WSupply").click(function () {
+        $("#WSupply-many").toggle();
+    });
+    $("#Sewer-Disposal").click(function () {
+        $("#Sewer-Disposal-option").toggle();
+    });
+    $("#Gas-Supply").click(function () {
+        $("#Gas-Supply-many").toggle();
+    });
+
+    $('.radio-btn-active').attr('checked', true);
+    $(':input[type=number]').on('mousewheel', function (e) {
+        $(this).blur();
+    });
+});
 </script> 
 @endsection
