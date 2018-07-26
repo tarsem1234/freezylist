@@ -32,7 +32,7 @@
                   </ul>
                </div>
                <div class="btns-green-blue">
-                  <a href="#" class="btn btn-blue">Next</a>
+                  <a href="{{route('frontend.updateSaleAgreementBysellerContract')}}" class="btn btn-blue">Next</a>
                </div>
             </div>
          </div>

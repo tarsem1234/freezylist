@@ -91,7 +91,7 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="col-sm-12">
-                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Submit">
+                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Next">
                                     </div>
                                 </div>
                             </form>

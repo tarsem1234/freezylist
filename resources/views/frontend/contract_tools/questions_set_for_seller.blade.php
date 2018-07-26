@@ -112,7 +112,7 @@
                                 </div> 
                                 <div class="form-group btns-green-blue">
                                     <div class="col-sm-12">
-                                        <input type="submit" class="btn btn-default" name="submit1" id="inputbutton" value="Next">
+                                        <a href="{{route('frontend.addSignersContractSaleSeller')}}" class="btn btn-default" name="submit1" id="inputbutton">Next</a>
                                         <input type="reset" class="btn btn-default btn-green" id="inputbutton" value="Reset">
                                     </div>
                                 </div>
