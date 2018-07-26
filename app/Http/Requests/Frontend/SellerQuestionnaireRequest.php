@@ -44,12 +44,17 @@ class SellerQuestionnaireRequest extends Request
             }
             if ($this->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) {
                 $rules += [
-                    'date_of_occupancy' => 'required|date',
+                    'property_vacant_date' => 'required|date',
                 ];
             }
             if ($this->joint_cowners == config('constant.inverse_seller_questionnaire.Yes')) {
                 $rules += [
                     'partner.*' => 'required',
+                ];
+            }
+            if ($this->add_signer == config('constant.inverse_seller_questionnaire.Yes')) {
+                $rules += [
+                    'select_email.*' => 'required|email',
                 ];
             }
 

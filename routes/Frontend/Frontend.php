@@ -159,6 +159,10 @@ Route::group(['middleware' => 'auth'],
 
     Route::post('save-seller-questionnaire', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
 
+    //Buyer Side
+    Route::get('summary-key-terms-for-buyer', 'ContractToolController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');
+    Route::get('advisory-to-buyers-and-sellers', 'ContractToolController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
+    Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolController@advisoryToBuyersAndSellersThank_you_buyer')->name('advisoryToBuyersAndSellersThank_you_buyer');
 
 
     //Network searched user details show

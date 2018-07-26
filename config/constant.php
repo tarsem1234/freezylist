@@ -499,7 +499,7 @@ return[
         1 => 'Yes',
         2 => 'No',
     ],
-    'questions_common_yes_no' => [
+    'inverse_common_yes_no' => [
         'Yes' => 1,
         'No' => 2,
     ],
