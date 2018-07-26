@@ -3,245 +3,245 @@
 @import "footer";
 @import "register.scss";
 body {
-    background-color: #f6f6f6 !important;
+   background-color: #f6f6f6 !important;
 }
 .form-horizontal .form-group {
-    margin-left: 0;
-    margin-right: 0;
+   margin-left: 0;
+   margin-right: 0;
 }
 .reset, .submit{
-    margin-top: 10px;
-    margin-left: 5px !important;
-    padding: 6px 20px !important;
-    font-size: 16px !important;
-    background: #92c800 !important;
-    border: none !important;
-    color:#fff !important;
-    border-radius: 20px !important;
+   margin-top: 10px;
+   margin-left: 5px !important;
+   padding: 6px 20px !important;
+   font-size: 16px !important;
+   background: #92c800 !important;
+   border: none !important;
+   color:#fff !important;
+   border-radius: 20px !important;
 }
 .submit{
-    margin-right: 5px !important;
-    background: #25bbe2 !important;
-    border-radius: 20px !important;
+   margin-right: 5px !important;
+   background: #25bbe2 !important;
+   border-radius: 20px !important;
 }
 
 #myprofile-text {
-    display: none;
+   display: none;
 }
 .panel {
-    margin-top: 40px;
+   margin-top: 40px;
 }
 .control-label {
-    text-align: left;
-    text-align: left;
+   text-align: left;
+   text-align: left;
 }
 #profile-pic-box{
-    img{
-        width: 170px;
-        height: 170px;
-        border-radius: 100%;
-        margin: 0px auto;
-    }
+   img{
+      width: 170px;
+      height: 170px;
+      border-radius: 100%;
+      margin: 0px auto;
+   }
 }
 /*--------------------------register-page--------------------------*/
 .register-page{
-    .textarea-height{
-        min-height: 150px;
-    }
-    .form-control {
-        background-color: #fff !important;
-    }
-    #formatted_address {
-        max-height: 140px;
-    }
-    .panel-heading {
-        font-weight:bold !important;
-    }
-    .left-text {
-        text-align: left;
-        display: block;
-    }
-    label {
-        text-align: left ! important;
-        color: #000;
-        text-transform: uppercase;
-    }
-    #previewButton, #inputbutton {
-        float: right;
-        margin: 0px;
-        border-radius: 20px;
-        background-color: #25bbe2;
-        border-color: #25bbe2;
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 400;
-        padding: 6px 27px  ! important;
-        margin-left: 15px;
-        text-decoration: none;
-        text-transform: uppercase;
-    }
-    #inputbutton{
-        float: none;
-        margin: 0px auto;
-        margin-top: 20px;
+   .textarea-height{
+      min-height: 150px;
+   }
+   .form-control {
+      background-color: #fff !important;
+   }
+   #formatted_address {
+      max-height: 140px;
+   }
+   .panel-heading {
+      font-weight:bold !important;
+   }
+   .left-text {
+      text-align: left;
+      display: block;
+   }
+   label {
+      text-align: left ! important;
+      color: #000;
+      text-transform: uppercase;
+   }
+   #previewButton, #inputbutton,#btn-submit {
+      float: right;
+      margin: 0px;
+      border-radius: 20px;
+      background-color: #25bbe2;
+      border-color: #25bbe2;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 6px 27px  ! important;
+      margin-left: 15px;
+      text-decoration: none;
+      text-transform: uppercase;
+   }
+   #inputbutton{
+      float: none;
+      margin: 0px auto;
+      margin-top: 20px;
 
-    }
-    #profile-pic-box {
-        margin-bottom: 40px;
-    }
-    .buttonfie {
-        float: right;
-        color: #000;
-        font-size: 18px;
-        font-weight: 500;
-        text-decoration: underline;
-    }
-    .form-group label {
-        margin-bottom: 5px;
-    }
+   }
+   #profile-pic-box {
+      margin-bottom: 40px;
+   }
+   .buttonfie {
+      float: right;
+      color: #000;
+      font-size: 18px;
+      font-weight: 500;
+      text-decoration: underline;
+   }
+   .form-group label {
+      margin-bottom: 5px;
+   }
 }
 
 /*--------------------------comment-page--------------------------*/
 .comment-page{
-    .panel {
-        margin-bottom: 100px;
-        background-color: #fff;
-        border: 8px solid #f0f0f0;
-        border-radius: 4px;
-        -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-        box-shadow: none;
-        padding: 25px;
-        background: #FFFF;
-    }
+   .panel {
+      margin-bottom: 100px;
+      background-color: #fff;
+      border: 8px solid #f0f0f0;
+      border-radius: 4px;
+      -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      box-shadow: none;
+      padding: 25px;
+      background: #FFFF;
+   }
 
-    .user-div h1 {
-        font-size: 22px;
-        color: #222 !important;
-        font-weight: 600;
-        text-transform: capitalize;
-    }
-    .user-div p {
-        color: #222;
-        font-weight: 400 !important;
-        text-transform: capitalize;
-        font-size: 14px;
-        margin-bottom: 4px;
-    }
-    .user-div p {
-        color: #222;
-        font-weight: bold;
-        text-transform: capitalize;
-        font-size: 16px;
-        margin-bottom: 4px;
-    }
-    .comment_time {
-        font-weight: 600;
-        float: left;
-        line-height: 13px;
-        font-size: 12px;
-        border-left: 1px solid #727272;
-        padding-left: 10px;
-        margin-left: 10px;
-        color: #727272;
-        text-transform: uppercase;
-    }
+   .user-div h1 {
+      font-size: 22px;
+      color: #222 !important;
+      font-weight: 600;
+      text-transform: capitalize;
+   }
+   .user-div p {
+      color: #222;
+      font-weight: 400 !important;
+      text-transform: capitalize;
+      font-size: 14px;
+      margin-bottom: 4px;
+   }
+   .user-div p {
+      color: #222;
+      font-weight: bold;
+      text-transform: capitalize;
+      font-size: 16px;
+      margin-bottom: 4px;
+   }
+   .comment_time {
+      font-weight: 600;
+      float: left;
+      line-height: 13px;
+      font-size: 12px;
+      border-left: 1px solid #727272;
+      padding-left: 10px;
+      margin-left: 10px;
+      color: #727272;
+      text-transform: uppercase;
+   }
 
-    .reply-text {
-        color: #424242;
-        font-size: 20px;
-        font-weight: 400;
-        text-align: left;
-        margin: 0px 0px 30px;
-        width: 100%;
-        float: left;
-        margin-top: 40px;
-    }
-    .comment {
-        position: relative;
-        list-style: none;
-        margin: 0;
-        padding: 1.8rem 0;
-        padding-left: 11%;
-    }
-    .panel-heading {
-        color: #25bbe2;
-        background-color: transparent;
-        border-color: transparent;
-        text-align: center;
-        font-size: 32px;
-        clear: both;
-        border: none !important;
-        margin-top: 200px;
-        border-top: 12px solid #f0f0f0 !important;
-        border-radius: 92px !important;
-    }
-    .comment_info {
-        float: left;
-        width: 100%;
-        margin-bottom: 10px;
-    }
-    .comment_content {
-        border-left: 1px solid #f0f0f0 !important;
-        float: left;
-        position: relative;
-        z-index: 9999999999;
-        padding-left: 20px;
-        width: 100%;
-        margin-bottom: 20px;
-    }
-    .register-page .panel-default > .panel-heading {
-        color: #25bbe2;
-        background-color: transparent;
-        border-color: transparent;
-        text-align: center;
-        font-size: 32px;
-        clear: both;
-        margin-top: 200px;
-        border-top: 12px solid #f0f0f0;
-        border-radius: 92px;
-    }
+   .reply-text {
+      color: #424242;
+      font-size: 20px;
+      font-weight: 400;
+      text-align: left;
+      margin: 0px 0px 30px;
+      width: 100%;
+      float: left;
+      margin-top: 40px;
+   }
+   .comment {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 1.8rem 0;
+      padding-left: 11%;
+   }
+   .panel-heading {
+      color: #25bbe2;
+      background-color: transparent;
+      border-color: transparent;
+      text-align: center;
+      font-size: 32px;
+      clear: both;
+      border: none !important;
+      margin-top: 200px;
+      border-top: 12px solid #f0f0f0 !important;
+      border-radius: 92px !important;
+   }
+   .comment_info {
+      float: left;
+      width: 100%;
+      margin-bottom: 10px;
+   }
+   .comment_content {
+      border-left: 1px solid #f0f0f0 !important;
+      float: left;
+      position: relative;
+      z-index: 9999999999;
+      padding-left: 20px;
+      width: 100%;
+      margin-bottom: 20px;
+   }
+   .register-page .panel-default > .panel-heading {
+      color: #25bbe2;
+      background-color: transparent;
+      border-color: transparent;
+      text-align: center;
+      font-size: 32px;
+      clear: both;
+      margin-top: 200px;
+      border-top: 12px solid #f0f0f0;
+      border-radius: 92px;
+   }
 
-    .register-page .panel .form-control {
+   .register-page .panel .form-control {
 
-        resize: none;
-    }
+      resize: none;
+   }
 
-    .comment_info h4 {
-        text-transform: uppercase;
-        color: #92c800;
-        margin: 0;
-        font-size: 12px;
-        float: left;
-        font-weight: 600;
-    }
+   .comment_info h4 {
+      text-transform: uppercase;
+      color: #92c800;
+      margin: 0;
+      font-size: 12px;
+      float: left;
+      font-weight: 600;
+   }
 
-    .user-div h5 {
-        text-transform: uppercase;
-        color: #92c800;
-        margin: 0;
-        font-size: 12px;
-        float: left;
-        font-weight: 600;
-    }
+   .user-div h5 {
+      text-transform: uppercase;
+      color: #92c800;
+      margin: 0;
+      font-size: 12px;
+      float: left;
+      font-weight: 600;
+   }
 
 }
 @media screen and (max-width: 767px) {
 
-    .register-page{
-        .panel {
-            padding: 20px !important;
-        }
-   
-    }
+   .register-page{
+      .panel {
+         padding: 20px !important;
+      }
+
+   }
 }
 
 @media screen and (max-width: 480px) {
 
-    .register-page{
-        .panel {
-            padding: 0px !important;
-            border:0;
-        }
-    
-    }
+   .register-page{
+      .panel {
+         padding: 0px !important;
+         border:0;
+      }
+
+   }
 }

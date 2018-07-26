@@ -2,6 +2,7 @@
 @import "profile-edit.scss";
 @import "dashboard.scss";
 @import "register.scss";
+@import "common.scss";
 body {  
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6; 
@@ -135,7 +136,7 @@ body {
       }
    }
 }
-/*end*/
+/*end*/ 
 
 /*purchase-sale-agreement-review-text */
 .purchase-sale-agreement-review,.ownership-interest-additional-required-signers  {
@@ -158,21 +159,16 @@ body {
       }
    }
 }
+
 /*end*/
 
 /*ownership-interest-additional-required-signers*/
 .ownership-interest-additional-required-signers {
+
    .ownership-interest-additional-required-signers-text {
       .nested-div {
-         .show-yes-radio-btn {
-            display: none;
-         } 
+         padding:0 0; 
          .para-text {
-            /*            .show-yes-radio-btn {
-                           h4 { 
-                              padding-top: 30px;
-                           }
-                        }*/
             .radio-btns {
                padding-bottom: 40px;
                color: #222222;
@@ -184,14 +180,13 @@ body {
                .label-yes { 
                   margin-right: 24px;
                }
-               #yes-radio-btn,#no-radio-btn { 
+               #yes-radio-btn,#no-radio-btn {
                   position: absolute !important;
                   left:-9999px  !important;
                }
             }  
          }
-         /*.show-yes-radio-btn {*/
-         .select-box-div { 
+         .select-box-div {
             select {
                /*padding:45px 0;*/
                border: 1px solid #f0f0f0;
@@ -205,7 +200,7 @@ body {
                height: 120px;
                width: 100% !important; 
             }
-            select:focus,select:active { 
+            select:focus,select:active {
                border-color: #98cbe8;
                outline: 0;
             }
@@ -225,7 +220,7 @@ body {
                margin-top: -42px;
             }
          }
-         .register-page { 
+         .register-page {
             background-color: #f7f7f6 !important;
             display: none;
             margin-top: 35px;

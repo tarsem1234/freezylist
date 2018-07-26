@@ -1,3 +1,4 @@
+{{ dump($signers) }}
 @extends ('frontend.layouts.app')
 
 @section ('title', ('Add Signers Contract Sale Seller'))
@@ -7,8 +8,8 @@
 @endsection
 
 @section('content')
-<div class="register-page">
-   <div class="container ownership-interest-additional-required-signers">
+<div class="register-page ownership-interest-additional-required-signers">
+   <div class="container ">
       <div class="row">
          <div class="col-sm-12"> 
             <div class="sidebar">
@@ -24,9 +25,9 @@
                      <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                      <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                      <div class="radio-btns">
-                        {{  Form::radio('radio_button', 'yes' ,false, ['id'=>'yes-radio-btn','required']) }}
-                        <label for="yes-radio-btn" class="label-yes">Yes</label>
-                        {{  Form::radio('radio_button', 'no',false , ['id'=>'no-radio-btn']) }}
+                        {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required']) }}
+                        {{ Form::label('yes-radio-btn', 'Yes',['class'=>'label-yes']) }}
+                        {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn']) }}
                         {{ Form::label('no-radio-btn', 'No') }}
                      </div>
                      <div class="show-yes-radio-btn">
@@ -40,18 +41,18 @@
                         <h4>Hold ctrl key to select multiple options:</h4>
                      </div>
                   </div>
-                  @if( isset($signers) )
                   <div class="select-box-div show-yes-radio-btn">
-                     @foreach($signers as $signer)
                      <select name="select-email" id="select-email" multiple="multiple">
-                        <option value="divyaarora32@gmail.com">{{ $signer->invited_users->email }}</option>
+                        @if( isset($signers) )
+                        @foreach($signers as $signer)
+                        <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                        @endforeach 
+                        @endif
                      </select>
-                     @endforeach 
                      <div class="btns-green-blue">
                         <a class="btn btn-green btn-add-signer">Add Signer(s)</a>
                      </div>
                   </div>
-                  @endif
                   <div class="btns-green-blue">
                      <a href="#" class="btn btn-blue">Submit</a>
                   </div>
@@ -101,7 +102,7 @@
 
 
    $(function () {
-      $("input[name='radio_button']").click(function () {
+      $("input[name='add_signer']").click(function () {
          if ($("#yes-radio-btn").is(":checked")) {
             $(".show-yes-radio-btn").show();
          } else {
