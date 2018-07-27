@@ -1,11 +1,8 @@
 @extends ('frontend.layouts.app')
-
-@section ('title', ('Seller Property Condition Disclosure'))
-
+@section ('title', ('advisory to buyers and sellers thank you'))
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }}
 @endsection
-
 @section('content')
 <div class="container seller-property-condition-disclosure">
    <div class="row ">
@@ -19,7 +16,7 @@
                   <h2>Signatures Step 2 of 6: Property Condition Disclaimer</h2>
                </div>
                <div class="para-text">
-                  <p>The Property Condition Disclaimer form is a required disclosure.</p>
+                  <p class="first-chlid">The Property Condition Disclaimer form is a required disclosure.</p>
                   <ul>
                      <li>Please review this form carefully to understand the condition of the property as presented by the seller(s).</li>
                      <li> Known Defects on the property should be clearly disclosed.</li>
@@ -30,7 +27,7 @@
                   </p>
                </div>
                <div class="btns-green-blue">
-                  <a href="{{route('frontend.disclosureBySellerUpdate')}}" class="btn btn-blue">Next</a>
+                  <a href="#" class="btn btn-blue">Next</a>
                </div>
             </div>
          </div>
@@ -38,14 +35,3 @@
    </div>
 </div>
 @endsection
-@section('after-scripts')
-
-<script>
-   $(document).ready(function () {
-
-   });
-
-</script>
-
-
-@endsection   

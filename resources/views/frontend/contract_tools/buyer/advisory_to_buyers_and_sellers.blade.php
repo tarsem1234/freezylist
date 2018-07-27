@@ -2,10 +2,11 @@
 @section ('title', ('advisory to buyers and sellers'))
 @section('after-styles')
 {{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
+{{ Html::style(mix('css/contract_tools.css')) }}
 @endsection 
 @section('content') 
 
-<div class="dashboard-page register-page seller-property-condition-disclosure">    
+<div class="dashboard-page register-page make-an-offer seller-property-condition-disclosure">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -122,8 +123,8 @@
                                 </div>
                                 <div class="lease-agreement-inner-box">
                                     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                <div class="heading-text">
-                                    <h2>BUYER DETAILS:</h2>
+                                <div class="heading-text-buyer">
+                                    <h3>BUYER DETAILS:</h3>
                                 </div>                                  
                             </div>
                                     <div class="buyer-details">
@@ -147,10 +148,31 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                       <div class="buyer-details-div">
+                                            <div class="form-group"> 
+                                                <div class="col-md-12">
+                                                    <label>BUYER NAME:</label>
+                                                    <input id="city" class="form-control" id="part236" name="buyer_name[]" value="testrrry aaa wqd">                                          
+
+                                                    <label>BUYER SIGNATURE::</label>
+                                                    <input id="city" class="form-control intro" id="signature236" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd" onclick="myFunction236()">                                      
+
+                                                    <label>Date:</label>
+                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+
+                                                    <label>Time:</label>
+                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                    <label>IP ADDRESS:</label>
+                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                         <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                <div class="heading-text">
-                                    <h2>SELLER DETAILS:</h2>
+                                <div class="heading-text-buyer">
+                                    <h3>SELLER DETAILS:</h3>
                                 </div>
 
                                     <div class="seller-details">
@@ -193,6 +215,3 @@
     </div><!--container-->
 </div><!--dashboard-page-->
 @endsection
-@section('after-scripts')
-
-@endsection 
