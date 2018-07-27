@@ -11,7 +11,10 @@ class SellerQuestionnaire extends Model
     
     protected $table = "questions_seller";
     
-//    public function comments() {
-//        return $this->hasMany('App\Models\Comment');
-//    }
+    public function saleOffer() {
+        return $this->belongsTo('App\Models\SaleOffer');
+    }
+    public function rentOffer() {
+        return $this->belongsTo('App\Models\RentOffer');
+    }
 }

@@ -158,11 +158,30 @@ Route::group(['middleware' => 'auth'],
     Route::get('update-sale-agreement-byseller-contract', 'ContractToolController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');
 
     Route::post('save-seller-questionnaire', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
+    Route::post('save-questions-to-seller-post-closing', 'ContractToolController@saveQuestionSellerPostClosing')->name('saveQuestionSellerPostClosing');
 
     //Buyer Side
     Route::get('summary-key-terms-for-buyer', 'ContractToolController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');
     Route::get('advisory-to-buyers-and-sellers', 'ContractToolController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
     Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolController@advisoryToBuyersAndSellersThank_you_buyer')->name('advisoryToBuyersAndSellersThank_you_buyer');
+    Route::get('va-thank-you-for-buyer', 'ContractToolController@vaThankYouForBuyer')->name('vaThankYouForBuyer');
+    Route::get('post-closing-occupancy-agreement-by-buyer', 'ContractToolController@postClosingOccupancyAgreementByBuyer')->name('postClosingOccupancyAgreementByBuyer');
+    Route::get('post-closing-thankyou-by-buyer', 'ContractToolController@postClosingThankyouByBuyer')->name('postClosingThankyouByBuyer');
+    Route::get('update-sale-agreement-by-buyer', 'ContractToolController@updateSaleAgreementByBuyer')->name('updateSaleAgreementByBuyer');
+    Route::get('thankyou-purchase-agreement-by-buyer', 'ContractToolController@thankyouPurchaseAgreementByBuyer')->name('thankyouPurchaseAgreementByBuyer');
+    Route::get('disclosure-by-buyer-update', 'ContractToolController@disclosureByBuyerUpdate')->name('disclosureByBuyerUpdate');
+    Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
+    Route::get('thankyou-pd-buyer', 'ContractToolController@thankyouPdBuyer')->name('thankyouPdBuyer');
+
+    // Rent Contract tool landlord
+    Route::get('contract-tools-rent', 'RentContractToolController@contractToolsRent')->name('contractToolsRent');
+    Route::get('questions-to-landlord', 'RentContractToolController@questionsToLandlord')->name('questionsToLandlord');
+    Route::get('add-signers-contract-rent-landlord', 'RentContractToolController@addSignersContractRentLandlord')->name('addSignersContractRentLandlord');
+    Route::get('thank-you-to-landlord-for-answer', 'RentContractToolController@thankYouToLandlordForAnswer')->name('thankYouToLandlordForAnswer');
+    Route::get('disclosures-rent-contract-tool', 'RentContractToolController@disclosuresRentContractTool')->name('disclosuresRentContractTool');
+    Route::get('thankyou-discloser-tool', 'RentContractToolController@thankyouDiscloserTool')->name('thankyouDiscloserTool');
+    Route::get('lease-agreement', 'RentContractToolController@leaseAgreement')->name('leaseAgreement');
+    Route::get('thankyou-lease-agreement-landlord', 'RentContractToolController@thankyouLeaseAgreementLandlord')->name('thankyouLeaseAgreementLandlord');
 
 
     //Network searched user details show

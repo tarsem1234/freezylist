@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\SellerQuestionnaireRequest;
+use App\Http\Requests\Frontend\QuestionsSellerPostClosingRequest;
 use App\Models\Signer;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
@@ -71,8 +72,37 @@ class ContractToolController extends Controller
 
     public function postClosingOccupancyAgreement()
     {
+        $offerData = Session::get('OFFER');
 
-        return view('frontend.contract_tools.post_closing_occupancy_agreement');
+        if ($offerData['type'] == config('constant.inverse_property_type.Sale')) {
+
+            $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id',
+                        Auth::id())
+                    ->where('offer_id', $offerData['offer_id'])
+                ->with('saleOffer')->first();
+
+            $sellerQuestionnaire = SellerQuestionnaire::where('user_id',
+                    Auth::id())
+                ->where('offer_id', $offerData['offer_id'])
+                ->with('saleOffer')->first();
+//        dump($savedQuestionSellerPostClosing->toArray());
+//        dump($sellerQuestionnaire->toArray());
+//        dd($sellerQuestionnaire->property_vacant_date);
+            $currentDate         = date('Y-m-d');
+
+            $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
+                / (60 * 60 * 24);
+            $days = $days - 30;
+
+            $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage
+                / 30;
+
+            //$daysremain= $days-30; display on frontend.
+
+            return view('frontend.contract_tools.post_closing_occupancy_agreement',
+                compact('savedQuestionSellerPostClosing', 'days',
+                    'currentMortgage'));
+        }
     }
 
     public function postClosingQuestionsThankyou()
@@ -134,6 +164,54 @@ class ContractToolController extends Controller
         return view('frontend.contract_tools.buyer.advisory_to_buyers_and_sellers_thank_you_buyer');
     }
 
+    public function vaThankYouForBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.va_thank_you_for_buyer');
+    }
+
+    public function postClosingOccupancyAgreementByBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.post_closing_occupancy_agreement_by_buyer');
+    }
+
+    public function postClosingThankyouByBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.post_closing_thankyou_by_buyer');
+    }
+
+    public function updateSaleAgreementBybuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.update_sale_agreement_by_buyer');
+    }
+
+    public function thankyouPurchaseAgreementByBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.thankyou_purchase_agreement_by_buyer');
+    }
+
+    public function disclosureByBuyerUpdate()
+    {
+
+        return view('frontend.contract_tools.buyer.disclosure_by_buyer_update');
+    }
+
+    public function vaFhaloanAddendumByBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.VA_FHA_loan_addendum_by_buyer');
+    }
+
+    public function thankyouPdBuyer()
+    {
+
+        return view('frontend.contract_tools.buyer.thankyou_pd_buyer');
+    }
+
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request)
     {
 //        dd($request->all());
@@ -156,12 +234,12 @@ class ContractToolController extends Controller
         $sellerQuestionnaire->property_vacant_date     = $propertyVacantDate;
 
         if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
-            if (isset($data['select_email']) && $data['select_email']->count() > 1) {
-                $emailIds                      = explode(", ",
-                    $data['select_email']);
+            if (isset($data['select-email']) && count($data['select-email']) > 1) {
+                $emailIds                      = implode(",",
+                    $data['select-email']);
                 $sellerQuestionnaire->partners = $emailIds;
             } else {
-                $sellerQuestionnaire->partners = $data['select_email'];
+                $sellerQuestionnaire->partners = $data['select-email'];
             }
         }
 
@@ -186,43 +264,59 @@ class ContractToolController extends Controller
         return redirect()->back()->with(['flash_warning' => 'Questions for seller did not save.']);
     }
 
-    public function saveQuestionSellerPostClosing(SellerQuestionnaireRequest $request)
+    public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request)
     {
-        dd($request->all());
-        $data = $request->all();
+//        dd($request->all());
+        $data      = $request->all();
+        $offerData = Session::get('OFFER');
+
+        if (isset($data['additional_provisions'])) {
+            $this->validate($request,
+                [
+                'additional_provisions' => 'required',
+            ]);
+            if (QuestionSellerPostClosing::where('offer_id',
+                        $offerData['offer_id'])
+                    ->where('user_id', Auth::id())
+                    ->update(['additional_provisions' => $data['additional_provisions']])) {
+
+                return redirect()->route('frontend.sellerPropertyConditionDisclosure');
+            }
+            return redirect()->back();
+        }
 
         $postClosing = new QuestionSellerPostClosing();
 
         $postClosing->user_id  = Auth::id();
-        $postClosing->offer_id = Session::get('offer_id');
+        $postClosing->offer_id = 16;
 
         if ($data['current_mortgage'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->current_mortgage = config('constant.inverse_common_yes_no.'.$data['current_mortgage']);
+            $postClosing->current_mortgage = $data['current_mortgage'];
         }
         if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->additional_charge = config('constant.inverse_common_yes_no.'.$data['additional_charge']);
+            $postClosing->additional_charge = $data['additional_charge'];
         }
 
         if ($data['refundable_security'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->refundable_security = config('constant.inverse_common_yes_no.'.$data['refundable_security']);
+            $postClosing->refundable_security = $data['refundable_security'];
         }
         if ($data['unearned_rents'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->unearned_rents = config('constant.inverse_common_yes_no.'.$data['unearned_rents']);
+            $postClosing->unearned_rents = $data['unearned_rents'];
         }
         if ($data['utilities'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->utilities = config('constant.inverse_common_yes_no.'.$data['utilities']);
+            $postClosing->utilities = $data['utilities'];
         }
         if ($data['renter_policy'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->renter_policy = config('constant.inverse_common_yes_no.'.$data['renter_policy']);
+            $postClosing->renter_policy = $data['renter_policy'];
         }
         if ($data['liability_insurance'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->liability_insurance = config('constant.inverse_common_yes_no.'.$data['liability_insurance']);
+            $postClosing->liability_insurance = $data['liability_insurance'];
         }
         if ($postClosing->save()) {
 
-            return view('frontend.contract_tools.thankyou_pd');
+            return redirect()->route('frontend.postClosingQuestionsThankyou');
         }
 
-        return view('frontend.contract_tools.thankyou_pd');
+        return redirect()->back();
     }
 }
