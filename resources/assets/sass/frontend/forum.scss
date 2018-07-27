@@ -6,21 +6,9 @@ ul, ol {
     margin: 0;
     padding: 0;
 }
-.pagination{
-    margin-bottom: 60px;
-}
-#forum-pagination {
-    ul {
-        li {
-            a {
-                cursor: pointer !important;
-            }
-        }
-    }
-}
 
 .pagination {
-    li {
+        li {
         a {
             position: relative;
             float: left;
@@ -44,8 +32,6 @@ ul, ol {
             margin-left: -1px;
         }
     }
-}
-.pagination {
     .active {
         a {
             background-color: #25bbe2;
@@ -119,7 +105,7 @@ ul, ol {
             }
         }
     }
-    li {
+    li { 
         a {
             &:hover {
                 color: #777777 !important;

@@ -68,21 +68,22 @@
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <h4> 7. ITEMS INCLUDED OR EXCLUDED:: </h4><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>                                        
-                                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="Living sofa set" readonly="readonly"></textarea>
+                                        <textarea type="text" id="optional_message" class="form-control text-height" required="" name="household_items" placeholder="Living sofa set" value="Living sofa set" readonly="readonly"></textarea>
                                         <p>Items that are not included in the sale:</p>
-                                        <div class="form-group">                           
-                                            <textarea id="formatted_address" class="form-control" placeholder="" name="notincludedinsale" value="" readonly="readonly"></textarea>                                           
+                                        <div class="form-group"> 
+                                            <input id="" class="form-control" placeholder="" name="notincludedinsale" type="text" value="">                                           
                                         </div>
                                         <p>Leased items:</p>
+
                                         <div class="form-group">                           
-                                            <textarea id="formatted_address" class="form-control" placeholder="" name="leaseditems" value="" readonly="readonly"></textarea>                                           
+                                            <input id="" class="form-control" placeholder="" name="leaseditems" type="text" value="">                                           
                                         </div>                                     
                                     </div><!--col-md-12-->
                                 </div>
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <h4>8. CLOSING COSTS:</h4><p> Unless otherwise stated in Special Stipulations or Addenda, closing costs are to be paid as follows: 
-                                            <b>Seller must pay </b>all Seller’s existing loans, liens and related costs affecting the sale of the property, Seller's settlement fees, real estate commissions, the balance on any leased items that remain with the property, and a </b>title insurance policy</b> with Buyer to receive benefit of simultaneous issue. Any existing rental or lease deposits must be transferred to Buyer at closing. 
+                                            <b>Seller must pay </b>all Seller’s existing loans, liens and related costs affecting the sale of the property, Seller's settlement fees, real estate commissions, the balance on any leased items that remain with the property, and a <b>title insurance policy</b> with Buyer to receive benefit of simultaneous issue. Any existing rental or lease deposits must be transferred to Buyer at closing. 
                                             <b>Buyer must pay </b>transfer taxes, deed and deed of trust recording fees, association transfer fees, hazard and any other required insurance, Buyer's settlement fees, and<b> all Buyer’s loan related or lender required expenses.</b></p>
                                     </div><!--col-md-12-->
                                 </div>
@@ -128,17 +129,17 @@
                                         <h4>15. INSPECTION CONTINGENCY AND DUE DILIGENCE PERIOD:</h4><p> This Agreement is contingent on Buyer's satisfaction with all property inspections and investigations. Buyer may use any inspectors of Buyer's choice, at Buyer's expense. Seller must permit Buyer, and Buyer’s representatives and inspectors, reasonable access for inspections,<b> with all utilities in service at Seller's expense.</b> Buyer assumes all liability for any damage or loss caused by Buyer’s or Buyer representatives’ inspections or investigations of the property. </p>
                                         <p> <b>Due Diligence Period: All inspections and investigations must be completed with response to Seller no later than 5:00 PM, ten (10) calendar days after the Acceptance Date. </b>During this due diligence period Buyer is strongly advised to: </p>
                                         <p>(A) have a<b> professional home inspection </b>conducted by a licensed home inspector (at Buyer’s expense), AND </p>
-                                        <p>(B) have a </b>wood destroying insect inspection <b>conducted by a licensed pest inspector (at Buyer’s expense), AND </p>
+                                        <p>(B) have a <b>wood destroying insect inspection </b>conducted by a licensed pest inspector (at Buyer’s expense), AND </p>
                                         <p>(C) investigate all matters itemized in the<b> Advisory to Buyers and Sellers</b> (which is an Addendum to this Agreement), AND </p>
                                         <p>(D) perform any additional inspections and investigations desired, and verify any other matters of concern to the Buyer</p>a
                                         <p><b>Inspection Contingency Resolution: </b>If Buyer is satisfied with all inspections and investigations, Buyer may deliver to Seller a<b> Notice of Release</b> of inspection contingency. If for <b>any</b> reason Buyer is<b> not </b>satisfied with the results of <b>any</b> inspection or investigation, the Buyer must, within the <b>Due Diligence Period </b>[described in (o) above], deliver to Seller<b> either: </b></p>
                                         <p>(1) a written<b> Notice of Cancellation,</b> canceling this Agreement, and all Earnest Money must be refunded to Buyer, OR </p>
                                         <p>(2) a written <b>Inspection Contingency Removal Proposal.</b> If Seller rejects Buyer’s <b>Proposal</b> (or Counterproposal) by delivering</p> 
                                         <p><i>a<b> Notice of Rejection</b> to Buyer, <b>or</b> if any Counterproposal is rejected by either party, <b>or </b>if a time limit for a written response to such is exceeded, this Agreement will cancel and all Earnest Money must be refunded to Buyer<b> [see exception in (p)].</b></i> </p>                             
-                                            <p> Any Proposal, Counterproposal, Notice of Rejection, or Notice of Release of inspection contingency must be in writing.</li>
-                                            <p> Any Proposal or Counterproposal must contain a time limit for responding (that is, an expiration date & time). </p> 
-                                            <p>If it is discovered during the Due Diligence Period that any permanent structure on the property has an active wood destroying insect infestation, the Seller, upon Buyer’s request, must <b>professionally treat infestation before closing at Seller’s expense.</b> Repair of any damage from wood destroying insects must be negotiated in the Inspection Contingency Removal Proposal.<p>
-                                            <p></b>CAUTION TO BUYER:<b> Failure to deliver to the Seller either a written<b> Notice of Release or Notice of Cancellation,</b> or a written<b> Inspection Contingency Removal Proposal within the Due Diligence Period </b>[described in (o) above] will be considered to be an acceptance of the property “as is,” and the Inspection Contingency will be satisfied and no longer a part of this Agreement.</p>
+                                        <p> Any Proposal, Counterproposal, Notice of Rejection, or Notice of Release of inspection contingency must be in writing.</p>
+                                        <p> Any Proposal or Counterproposal must contain a time limit for responding (that is, an expiration date & time). </p> 
+                                        <p>If it is discovered during the Due Diligence Period that any permanent structure on the property has an active wood destroying insect infestation, the Seller, upon Buyer’s request, must <b>professionally treat infestation before closing at Seller’s expense.</b> Repair of any damage from wood destroying insects must be negotiated in the Inspection Contingency Removal Proposal.<p>
+                                        <p><b>CAUTION TO BUYER:</b> Failure to deliver to the Seller either a written<b> Notice of Release or Notice of Cancellation,</b> or a written<b> Inspection Contingency Removal Proposal within the Due Diligence Period </b>[described in (o) above] will be considered to be an acceptance of the property “as is,” and the Inspection Contingency will be satisfied and no longer a part of this Agreement.</p>
                                     </div><!--col-md-12-->
                                 </div>
                                 <div class="form-group">
@@ -156,6 +157,8 @@
                                         <h4>18. DISBURSEMENT OF EARNEST MONEY, AND ADEQUATE CONSIDERATION:  </h4><p>  The Earnest Money will be applied towards the purchase price at closing. If any contingencies or conditions of this Agreement are not met and the Agreement is cancelled, all Earnest Money must be refunded to Buyer. If Seller fails to perform any obligation under this Agreement, all Earnest Money must be refunded to Buyer. If required, the Escrow Agent may file an interpleader action in a court of law, and recover expenses and reasonable attorney’s fees, and will have no further liability as Escrow Agent. All parties acknowledge that the consideration given, including the promises exchanged, the time limitations imposed, and the notifications required, is sufficient and adequate in exchange for the Buyer's right to legally, properly, and in good faith cancel, reinstate or extend this Agreement in accordance with the other terms of this Agreement.</p>
                                     </div><!--col-md-12-->
                                 </div>
+
+
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <h4>19. TITLE, DEED, & SELLER REPRESENTATIONS:   </h4><p>Seller will convey to Buyer good and marketable title to the property by a valid general warranty deed. Seller, at Seller’s expense, agrees to furnish Buyer at closing a title insurance policy. Title policy will be issued by company acceptable to Buyer and Buyer’s lender. Buyer will receive benefit of simultaneous issue. <b> Seller represents </b> to the best of Seller’s knowledge, unless otherwise disclosed, that:<b>  property is not in a Special Flood Hazard Area or floodplain;</b>  there are no violations of building, zoning or fire codes; there are no encroachments or violations of setback lines, easements or property boundary lines; and there are no boundary line disputes. If at anytime the title examination, mortgage loan inspection, survey, or other information discloses any such defects, or if the Buyer discovers that any representation in this Agreement is in fact untrue, Buyer may, by delivering written Notice to Seller, either (1) accept the Property with the defects, OR (2) cancel this Agreement and all Earnest Money must be refunded to Buyer, OR (3) Buyer may extend the closing date by up to 3 calendar days to perform additional due diligence, retaining the right to exercise option (1) or (2) above.</p>
@@ -228,12 +231,96 @@
                                         <h4>25. OFFER EXPIRATION DATE & TIME:  </h4><p>   
                                             . If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                                     </div><!--col-md-12-->
-                                </div>
+                                </div>  
+
+                                <div class="lease-agreement-inner-box">
+                                    <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                        <div class="heading-text-buyer">
+                                            <h3>BUYER DETAILS:</h3>
+                                        </div>                                   
+                                    </div>
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
+                                                <div class="col-md-12">
+                                                    <label>BUYER NAME:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
+
+                                                    <label>BUYER SIGNATURE:</label>
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="">                                      
+
+                                                    <label>Date:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+
+                                                    <label>Time:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                    <label>IP ADDRESS:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
+                                                <div class="col-md-12">
+                                                    <label>BUYER NAME:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
+
+                                                    <label>BUYER SIGNATURE:</label>
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="">                                      
+
+                                                    <label>Date:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+
+                                                    <label>Time:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                    <label>IP ADDRESS:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                        <div class="heading-text">
+                                            <h3>SELLER DETAILS:</h3>
+                                        </div>
+
+                                        <div class="seller-details">
+                                            <div class="seller-details-div">
+                                                <div class="form-group"> 
+
+                                                    <label>SELLER NAME:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="testrrry aaa wqd" readonly="readonly">                                          
+
+                                                    <label>SELLER SIGNATURE::</label>
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd">                                      
+
+                                                    <label>Date:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+
+                                                    <label>Time:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                    <label>IP ADDRESS:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>                                                             
+                                </div> 
+
                                 <div class="form-group btns-green-blue pull-right">
                                     <div class="col-sm-12">
                                         <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Submit">
                                     </div>
                                 </div>
+
                             </form>
                         </div><!--panel-->
                     </div><!--right-dashboard-div-text-->
@@ -243,8 +330,6 @@
     </div><!--container-->
 </div><!--dashboard-page-->
 @endsection
-@section('after-scripts')
-@endsection 
 
 
 

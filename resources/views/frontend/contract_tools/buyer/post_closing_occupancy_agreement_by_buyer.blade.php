@@ -172,57 +172,63 @@
                                         <textarea rows="12" type="text" class="form-control text-height" id="" name="additional_provisions"></textarea>
                                     </div>
                                 </div>
+
+
+
                                 <div class="lease-agreement-inner-box">
                                     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                         <div class="heading-text-buyer">
                                             <h3>BUYER DETAILS:</h3>
-                                        </div>                                  
+                                        </div>                                   
                                     </div>
                                     <div class="buyer-details">
                                         <div class="buyer-details-div">
                                             <div class="form-group"> 
                                                 <div class="col-md-12">
                                                     <label>BUYER NAME:</label>
-                                                    <input id="city" class="form-control" id="part236" name="buyer_name[]" value="testrrry aaa wqd">                                          
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
-                                                    <label>BUYER SIGNATURE::</label>
-                                                    <input id="city" class="form-control intro" id="signature236" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd" onclick="myFunction236()">                                      
-
-                                                    <label>Date:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
-
-                                                    <label>Time:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
-
-                                                    <label>IP ADDRESS:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="buyer-details-div">
-                                            <div class="form-group"> 
-                                                <div class="col-md-12">
-                                                    <label>BUYER NAME:</label>
-                                                    <input id="city" class="form-control" id="part236" name="buyer_name[]" value="testrrry aaa wqd">                                          
-
-                                                    <label>BUYER SIGNATURE::</label>
-                                                    <input id="city" class="form-control intro" id="signature236" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd" onclick="myFunction236()">                                      
+                                                    <label>BUYER SIGNATURE:</label>
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="">                                      
 
                                                     <label>Date:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
 
                                                     <label>Time:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
 
                                                     <label>IP ADDRESS:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
+                                                <div class="col-md-12">
+                                                    <label>BUYER NAME:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
+
+                                                    <label>BUYER SIGNATURE:</label>
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="">                                      
+
+                                                    <label>Date:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+
+                                                    <label>Time:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
+                                                    <label>IP ADDRESS:</label>
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                        <div class="heading-text-buyer">
+                                        <div class="heading-text">
                                             <h3>SELLER DETAILS:</h3>
                                         </div>
 
@@ -231,42 +237,39 @@
                                                 <div class="form-group"> 
 
                                                     <label>SELLER NAME:</label>
-                                                    <input id="city" class="form-control" id="part236" name="buyer_name[]" value="testrrry aaa wqd">                                          
+                                                    <input id="city" class="form-control" id="" name="buyer_name[]" value="testrrry aaa wqd" readonly="readonly">                                          
 
                                                     <label>SELLER SIGNATURE::</label>
-                                                    <input id="city" class="form-control intro" id="signature236" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd" onclick="myFunction236()">                                      
+                                                    <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd">                                      
 
                                                     <label>Date:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
 
                                                     <label>Time:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
 
                                                     <label>IP ADDRESS:</label>
-                                                    <input id="city" class="form-control" id="buyer_date236" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                    <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
 
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>                                                             
+                                </div> 
+                                <div class="form-group btns-green-blue">
+                                    <div class="col-sm-12">
+                                        <div class="btns-green-blue">
+                                            <a href="#" class="btn btn-blue">Next</a>
+                                        </div>
                                     </div>
+                                </div>
                             </form>
                         </div>
-
-
-                        <div class="form-group btns-green-blue">
-                            <div class="col-sm-12">
-                                <div class="btns-green-blue">
-                                    <a href="#" class="btn btn-blue">Next</a>
-                                </div>
-                            </div>
-                        </div>
-                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </div>
 @endsection
 @section('after-scripts')
