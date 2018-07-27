@@ -1,12 +1,12 @@
 body {
-   background-color: #f6f6f6 !important;
+   background-color: #f6f6f6 !important; 
 }
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
-    .green::before {border-bottom: 33px solid #91c815 !important;}
+    .green::before {border-bottom: 33px solid #91c815;}
 }*/
 .active{
-   color:#000  !important;
-   font-weight: bold  !important;
+   color:#000 ;
+   font-weight: bold ;
 }
 
 .dashboard-page{
@@ -14,12 +14,12 @@ body {
       margin-top: 30px;
    } 
    .table-responsive {
-      overflow-x: scroll !important;
-      z-index: -99 !important;
+      overflow-x: scroll;
+      z-index: -99;
    }
    label{
-      text-transform: uppercase !important;
-      color: #222222h4  !important;
+      text-transform: uppercase;
+      color: #222222h4 ;
    }
    .right-dashboard-div {
       width: 100%;
@@ -65,7 +65,7 @@ body {
    td {
       padding-right: 10px;
       .active{
-         background: transparent !important;
+         background: transparent;
       }
    }
    .pro-pic {
@@ -171,7 +171,7 @@ body {
    }
    @media screen and (max-width: 767px){
       .right-dashboard-div-text {
-         padding: 10px  !important;
+         padding: 10px ;
          margin: 0px;
       }
       .button-div {
@@ -213,29 +213,29 @@ body {
       font-size: 13px;
       padding: 6px 27px;
       border-radius: 18px;
-      background: #25bbe2 !important;
+      background: #25bbe2;
       font-weight: 500;
       border: none;
    }
    .link-button1{
-      background: #91c815 !important;
+      background: #91c815;
    }
    .link-button2{
-      background: #0074b9 !important;
+      background: #0074b9;
    }
    .link-button3{
-      background: #ffb463 !important;
+      background: #ffb463;
    }
    .link-button4{
-      background: #fb9678 !important;
+      background: #fb9678;
    }
    .link-button5{
-      background: #57c5e7 !important;
+      background: #57c5e7;
    }
    .btn-default:hover, .btn-default:focus,  .btn-default:active  {
       color: #fff;
-      outline: none !important;
-      background: #25bbe2 !important;
+      outline: none;
+      background: #25bbe2;
    }
    .profile-userpic {
       width: 150px;
@@ -332,8 +332,8 @@ td.active {
 /***************************     my-network (associates)  ****************************/
 .associates{
    .profile-sidebar {
-      background: #fbfbfb !important;
-      padding: 20px !important;
+      background: #fbfbfb;
+      padding: 20px;
       margin-bottom: 20px;
       display: inline-block;
       width: 100%;
@@ -367,14 +367,14 @@ td.active {
 /***************************     signer-page    ****************************/
 .signer-page{
    tr:nth-of-type(even) {
-      background-color: #f5f5f5 !important;
+      background-color: #f5f5f5;
    }
    th {
-      padding: 15px 5px !important;
+      padding: 15px 5px;
       border-top: 0px solid #fff;
       font-weight: 600;
-      font-size: 14px !important;
-      color: #fff !important;
+      font-size: 14px;
+      color: #fff;
       min-width: 105px;
    }
    td {
@@ -409,10 +409,10 @@ td.active {
       outline: none;
    }
    .icon-btn{
-      padding: 4px 7px !important;
-      font-size: 15px !important;
-      line-height: 1.3333333 !important;
-      border-radius: 6px !important;
+      padding: 4px 7px;
+      font-size: 15px;
+      line-height: 1.3333333;
+      border-radius: 6px;
       background: #25bbe2;
       border: 0; 
       .fa{
@@ -427,18 +427,18 @@ td.active {
       margin-top: 10px;
    }
    .table {
-      margin-top: 32px  !important;
+      margin-top: 32px ;
    }
    @media screen and (max-width: 480px) {
       h4 {
-         margin-top: 0 !important;
-         text-align: center !important;
-         margin-bottom: 0px !important;
+         margin-top: 0;
+         text-align: center;
+         margin-bottom: 0px;
       }
       #addlisting-btn {
-         float: none  !important;
-         margin: 10px auto  !important;
-         margin-bottom: 0px  !important;
+         float: none ;
+         margin: 10px auto ;
+         margin-bottom: 0px ;
       }
    }
 }
@@ -487,7 +487,7 @@ td.active {
    padding: 3px 9px;
    border-radius: 20px;
    background: #fff;
-   color: #25bbe2 !important;
+   color: #25bbe2;
    font-size: 13px;
 }
 .view:hover {
@@ -496,7 +496,7 @@ td.active {
    padding: 3px 9px;
    border-radius:20px;
    background: #fff;
-   color: #25bbe2 !important;
+   color: #25bbe2;
    font-size: 13px;
    outline: none;
 }
@@ -512,10 +512,10 @@ td.active {
    margin-bottom: 0px;
 }
 .approved{
-   color: green !important;
+   color: green;
 }
 .signer-buttons {
-   text-align: center !important;
+   text-align: center;
    margin: 20px 0px;
    .btn-default {
       margin-left:5px; 
@@ -524,19 +524,19 @@ td.active {
       font-size: 13px;
       padding: 5px 21px;
       border-radius: 18px;
-      background: #25bbe2 !important;
+      background: #25bbe2;
       font-weight: bold;
       border: none; 
    }
    .btn-default:hover, .btn-default:focus,  .btn-default:active  {
       color: #fff;
-      outline: none !important;
-      background: #25bbe2 !important;
+      outline: none;
+      background: #25bbe2;
    }
 }
 .profile-view {
    .panel {
-      margin: 10px 0px 0px !important;
+      margin: 10px 0px 0px;
    }
 }
 
@@ -545,18 +545,17 @@ td.active {
    margin-top: 40px; 
    .accept-modal {
       .accept-modal-text {
-
-         margin-top: 30px !important;
+         margin-top: 30px;
          width:700px;
          .modal-header {
-            text-align: center !important;
+            text-align: center;
             background-color: #000;
             h2 {
-               color: #fff !important;
+               color: #fff;
             }
          }
          .modal-body {
-            text-align: left !important;
+            text-align: left;
             .form-group  {
                margin-bottom:0;
                .modal-body-content {
@@ -581,9 +580,8 @@ td.active {
                      }
                   }
                }
-            }
+            } 
          }
-
       }
    }
    .details_text {
@@ -593,6 +591,7 @@ td.active {
       margin: 30px 0px;
       width: 100%;
       display: inline-block;
+      text-align: right;
    }
    .bottom_btns{
       a{
@@ -612,8 +611,9 @@ td.active {
    table {
       overflow: hidden;
       margin-top: 0;
-      padding: 20px !important;
-      border-bottom: 1px solid #ddd !important;
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+      width: 100%;
    }
 
    span {
@@ -641,8 +641,8 @@ td.active {
    table {
       overflow: hidden;
       margin-top: 0;
-      padding: 20px !important;
-      border-bottom: 1px solid #ddd !important;
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
    }
    tr {
       position: relative;
@@ -682,7 +682,7 @@ td.active {
       .bottom_btns {
          margin: 30px 0px;
          margin: 15px auto;
-         text-align: center !important;
+         text-align: center;
          min-width: 200px;
       }
    }
@@ -698,8 +698,8 @@ td.active {
       margin: 0 20px;
    }
    .btn-default {
-      padding: 5px 15px  !important;
-      margin-bottom: 10px  !important;
+      padding: 5px 15px ;
+      margin-bottom: 10px ;
    }
    .table{
       tbody {
@@ -707,7 +707,7 @@ td.active {
             td{
                padding-right: 10px;
                .active{
-                  background: transparent !important;
+                  background: transparent;
                }
 
             }
@@ -721,7 +721,7 @@ td.active {
       margin-right: 10px;
    }
    .profile-usermenu {
-      margin-top: 0 !important;
+      margin-top: 0;
    }
    .main-listing-div{
       margin-top: 20px;
@@ -925,7 +925,7 @@ td.active {
       padding : 0px;
    } 
    .table {
-      margin-top: 0px !important;
+      margin-top: 0px;
    }
    li {
       border: 0px solid transparent;
@@ -933,7 +933,7 @@ td.active {
 }
 .date {
    float: right;
-   margin-left: 14px !important;
+   margin-left: 14px;
 }
 
 @media screen and (max-width: 767px) {
@@ -941,13 +941,13 @@ td.active {
       padding: 40px 0px;
    } 
    #left-col {
-      width: 47%  !important;
+      width: 47% ;
    }
    .cross-div {
-      margin: 10px  !important;
+      margin: 10px ;
    }
    .col-md-9.col-sm-8 {
-      padding: 0 !important;
+      padding: 0;
    }
 } 
 
@@ -958,15 +958,15 @@ td.active {
       margin: 20px auto;
       padding: 20px;
       padding: 10px 5px;
-      width: 100%  !important;
+      width: 100% ;
       margin-top: 20px;
       min-height: 40px;
    }
 }
 @media screen and (max-width: 480px) {
    .listing-box {
-      padding: 0  !important;
-      margin: 0  !important;
+      padding: 0 ;
+      margin: 0 ;
    }
    .signer-buttons{
       .btn-default {

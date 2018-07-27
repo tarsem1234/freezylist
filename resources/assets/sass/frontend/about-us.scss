@@ -412,9 +412,6 @@ body {
         }
     }
 }
-
-
-
 /*common-all-containers*/
 @media screen and (max-width: 1200px) {
     .container{
@@ -444,7 +441,6 @@ body {
             text-align: left;
             margin-top: 40px;
         }
-
         a {
             margin-left: 0;
             margin: 0px auto;
@@ -452,9 +448,7 @@ body {
             max-width: 158px;
 
         }
-
     }
-
 } 
 @media screen and (max-width: 992px) {
 
@@ -462,24 +456,19 @@ body {
         h2 {
             text-align: center;
         }
-
         a {
             display: block;
             text-align: center;
-
         }
-
     }
 
 } 
 
 @media screen and (max-width: 767px) {
-
     .signup-join-banner {
 
         padding: 4px 0px 40px;
     }
-
     .about-style{
 
         .img-home-icon img {
@@ -487,14 +476,12 @@ body {
             margin: 20px auto;
         }
     }
-
     .join-movement-heading {
         h2 {
             font-size: 22px;
             line-height: 35px;
             text-align: center;
         }
-
         a {
             margin-left: 0;
             margin: 0px auto;
@@ -531,7 +518,6 @@ body {
                     line-height: 35px;
                     text-align: center;
                 }
-
                 a {
                     margin-left: 0;
                     margin: 0px auto;
@@ -546,10 +532,6 @@ body {
         }
     }
 }
-
-
-
-
 
 .signup-join-banner {
     background-image: url(/img/frontend/black-bg.jpg);

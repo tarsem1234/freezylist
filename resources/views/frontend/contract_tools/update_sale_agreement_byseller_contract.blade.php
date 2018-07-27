@@ -244,13 +244,6 @@
 </div><!--dashboard-page-->
 @endsection
 @section('after-scripts')
-<script>
-    $(document).ready(function () {
-        $(':input[type=number]').on('mousewheel', function (e) {
-            $(this).blur();
-        });
-    });
-</script>
 @endsection 
 
 

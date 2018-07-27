@@ -4,397 +4,387 @@
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/contract_tools.css')) }} 
-<style>
-   p{
-      text-align: left;
-   }
-</style>
 @endsection
 @section('content')
 {{dump(Auth::id())}}
 {{dump($offer->toArray())}}
-<div class="container">
-   <div class="container offers-page">
-      <div class="row">
-         @if($owner->business_profile)
-         <div class=""> <h4>Recieved To : {{ $owner->business_profile->company_name }}</h4></div>
-         @endif
-         @if($owner->user_profile)
-         <div class=""> <h4>Recieved To : {{ $owner->user_profile->full_name }}</h4></div>
-         @endif
-         <div class="" id="mymessagesviewreply-box">
-            <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0"></table>
-            <div>
-               <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
-                  <tbody>
-                     <tr>
-                        @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                        <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_price??"NA" }}</span></p></td>
-                        @else
-                        <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
-                        @endif
-                     </tr><tr>
-
-                        <td><p><strong>Listing Type :</strong> <span>{{  config('constant.property_type.'. $offer->property->property_type)??"NA" }}</span></p></td>
-                     </tr>
-
-                     @if(config('constant.property_type.'. $offer->property->property_type) == "Rent")
-                     <tr>
-                        <td>
-                           @if($owner->business_profile)
-                           <p><strong>Company Name :</strong> <span>{{  $owner->business_profile->company_name??"NA" }}</span></p>
-                           @endif
-                           @if($owner->user_profile)
-                           <p><strong>Name :</strong> <span>{{  $owner->user_profile->full_name??"NA" }} </span></p>
-                           @endif
-                        </td>
-                        <td>&nbsp;</td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Email :</strong> <span>{{  $owner->email??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Phone :</strong><span>{{  $owner->phone_no??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Lease Term:</strong><span>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td style="vertical-align:top"> <b>Information on the Rental Process and Tenant Screening:</b><a href="#" target="_blank" style="color:#2261a0;">Rental Process Guidance</a></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Desired Date of Occupancy:</strong><span> {{  $offer->date_of_occupancy??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Total months to lease the property :</strong> <span>{{  $offer->month_count??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td colspan="2"><p><strong>Pet Type(s) :</strong> <span>{{  $offer->pets_type??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td colspan="2"><p><strong>Other Details :</strong><span> {{  $offer->pet_other_explanation??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td> <p><strong>Status :</strong><span> {{  config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Offer Date :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
-                     </tr>
-                     @else
-                     <tr>
-                        <td><p><strong>Any Closing Cost Assistance Requested? :</strong><span> {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Percentage of Price :</strong> <span>{{ $offer->percentage_of_price??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Any Contingencies :</strong><span> {{ config('constant.any_contingencies.'. $offer->any_contingencies)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Details :</strong> <span>{{ $offer->contingencies_explain??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Source of cash :</strong> <span>{{ $offer->source_of_cash??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
-                     </tr>
-                     <tr>
-                        <td><p><strong>Attached Qualification Document :</strong><span> {{ $offer->doc_path??"NA" }}</span></p></td>
-                     </tr>
-                     <tr> 
-                        <td><p><strong>Offer Date  :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
-                     </tr>
-                     @endif
-                  </tbody>
-               </table>
-               <div  class="bottom_btns" style="text-align: right;">
-                  <a href="{{URL::previous()}}"> <button type="button" class="btn btn-default">Back</button></a>
-                  <a href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
-                  <?php
-                  if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
-                     ?>
-                     <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default">Accept</button>
-                     <div class="modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-                        <div class="modal-dialog accept-modal-text">
-                           <div class="modal-content nested-div">
-                              <div class="modal-header">
-                                 <h2 class="modal-title">Offer Acceptance Confirmation</h2>
-                              </div>
-                              <div class="modal-body">
-                                 <div class="row">
-                                    <div class="col-md-12 col-sm-12" id="favdiv">
-                                       <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
-                                          <div id="usersignip-form">
-                                             <div class="form-group">
-                                                <div class="col-sm-12 modal-body-content">
-                                                   <h4>Congratulations on your offer!</h4>
-                                                   <p>Before accepting this offer, it is very important that you verify a few important items.</p>
-                                                   <h4>In the "My Account" => "My Listings" => "For Sale" section of your menu options, please ensure the following items are correct:</h4>
-                                                   <ul>
-                                                      <li>Address</li>
-                                                      <li>School Districts</li>
-                                                      <li>Build Year</li>
-                                                      <li>Amenities</li>
-                                                      <li>Home-Owner Associations</li>
-                                                      <li>Descriptions</li>
-                                                   </ul>
-                                                   <h4>In the "My Account" => "Edit Profile" section of your profile page, please also verify the following item(s):</h4>
-                                                   <ul>
-                                                      <li>AddressFull (Legal) Name (Very Important!)</li>
-                                                      <li>Phone Number</li>
-                                                      <li>Address</li>
-                                                      <li>Amenities</li>
-                                                      <li>Home-Owner Associations</li>
-                                                      <li>Descriptions</li>
-                                                   </ul>
-                                                   <p class="font-weight">Upon accepting this offer, you WILL NOT be able to modify any listing information on this property!</p>
-                                                   <p>Would you like to accept this offer? </p>
-                                                   <div class="btns-green-blue">
-                                                      <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn btn-default div-message btn-green" id="accept-btn" style="width: 100px;">Confirm</a>
-                                                      <input type="button" class="btn btn-default btn-blue" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel" style="width: 100px;">
-                                                   </div>
-
-                                                </div>
-                                             </div>
-                                          </div>
-                                       </form>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-
-                     <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message">Reject</button>
-                     <div class="modal fade" id="confirm-reject-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-                        <div class="modal-dialog">
-                           <div class="modal-content">
-                              <div class="modal-body">
-                                 <div class="row">
-                                    <div class="err" id="add_err_fav_con"></div>
-                                    <div class="col-md-12 col-sm-12"id="favdiv">
-                                       <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post"                                            >
-                                          <div id="usersignip-form">
-                                             <div class="form-group">
-                                                <div>
-                                                   <p>Are you sure you want to reject this offer?</p>
-                                                   <a href="{{route('frontend.reject.offer',$offer->id)}}" class="btn btn-default" style="width: 100px;">Confirm</a>
-                                                   <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
-                                                </div>
-                                             </div>
-                                          </div>
-                                       </form>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <button type="button" id="counter-offer" class="btn btn-default">Counter Offer</button>
-                  </div>
-
-                  <div id="flip_counter-offer" style="display:none;">
-                     {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                     <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
-                     <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                     <div class="form-group">
-                        <label for="" class="control-label">Counter Offer Price</label>
-                        <div class="">
-                           <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price"  value="" placeholder="Enter your counter offer price" aria-required="true">
-                           <div  class="bottom_btns">
-                              <div class="form-group">
-                                 <div class="pull-right">
-                                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
-                                    <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     {{Form::close()}}
-                  </div>
-               <?php } ?>
-               <div class="" id="mymessagesviewreply-box date-box">
-
-                  <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0"></table>
-                  <div>
-                     <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+<div class="container register-page offers-page">
+    <div class="container">
+        <div class="row col-lg-12">
+            @if($owner->business_profile)
+            <div> <h4>Recieved To : {{ $owner->business_profile->company_name }}</h4></div>
+            @endif
+            @if($owner->user_profile)
+            <div> <h4>Recieved To : {{ $owner->user_profile->full_name }}</h4></div>
+            @endif
+            <div id="mymessagesviewreply-box">
+                <div>
+                    <table>
                         <tbody>
-                           <!--<div class=""> <h4>SENT BY YOU</h4></div>-->
-                           <?php
-                           if (isset($offer->sale_counter_offers) && $offer->sale_counter_offers->count()) {
-                              foreach ($offer->sale_counter_offers as $key => $off) {
-                                 ?>
-                                 <tr>
-                                    <td>
-                                       <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
-                                          <span class="date"><?php
-                                             echo date('H:i:s', strtotime($off->created_at));
-                                             ?> / {{date("d F Y", strtotime($off->created_at))}}
-                                          </span>
-                                          @if($off->user_id == Auth::id())
-                                          <span class="pull-right">
-                                             Sent by you
-                                          </span>
-                                          @endif
-                                          <?php
-                                          if ($key == 0) {
-                                             if ($offer->status == config('constant.inverse_offer_status.accepted')) {
-                                                ?>
-                                                <span class="alert-success">Accepted</span>
-                                                <?php
-                                             }
-                                             if ($offer->status == config('constant.inverse_offer_status.rejected')) {
-                                                ?>
-                                                <span>Rejected</span>
-                                                <?php
-                                             }
-                                          }
-                                          ?>
-                                       </p>
-                                       <?php
-                                       if (((isset($offer->sale_counter_offers) && $offer->sale_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->sale_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
-                                          ?>
-                                          @if($key == 0)
-                                          <div  class="bottom_btns" style="text-align: right;">
-                                             <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                             <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
-                                             <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
-                                          </div>
+                            <tr>
+                                @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                            <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_price??"NA" }}</span></p></td>
+                            @else
+                            <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                            @endif
+                            </tr>
+                            <tr>
+                            <td><p><strong>Listing Type :</strong> <span>{{  config('constant.property_type.'. $offer->property->property_type)??"NA" }}</span></p></td>
+                            </tr>
 
-                                          <div id="buyer_counter-offer" style="display:none">
-                                             {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                             <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
-                                             <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                                             <div class="form-group">
-                                                <label for="" class="control-label">Counter Offer Price</label>
-                                                <div class="">
-                                                   <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
-                                                   <div class="bottom_btns">
-                                                      <div class="form-group">
-                                                         <div class="pull-right">
-                                                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
-                                                            <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
-                                                         </div>
-                                                      </div>
-                                                   </div>
-                                                </div>
-                                             </div>
-                                             </form>
-                                          </div>
-                                          @endif
-                                       <?php } ?>
-                                    </td>
-                                 </tr>
-                                 <?php
-                              }
-                           }
-                           ?>
-                           <?php
-                           if (isset($offer->rent_counter_offers) && $offer->rent_counter_offers->count()) {
-                              foreach ($offer->rent_counter_offers as $key => $off) {
-                                 ?>
-                                 <tr>
-                                    <td>
-                                       <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
-                                          <span class="date"><?php
-                                             echo date('H:i:s', strtotime($off->created_at));
-                                             ?> / {{date("d F Y", strtotime($off->created_at))}}
-                                          </span>
-                                          @if($off->user_id == Auth::id())
-                                          <span class="pull-right">
-                                             Sent by you
-                                          </span>
-                                          @endif
-                                          <?php
-                                          if ($key == 0) {
-                                             if ($offer->status == config('constant.inverse_offer_status.accepted')) {
-                                                ?>
-                                                <span class="alert-success">Accepted</span>
-                                                <?php
-                                             }
-                                             if ($offer->status == config('constant.inverse_offer_status.rejected')) {
-                                                ?>
-                                                <span>Rejected</span>
-                                                <?php
-                                             }
-                                          }
-                                          ?>
-                                       </p>
-                                       <?php
-                                       if (((isset($offer->rent_counter_offers) && $offer->rent_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->rent_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
-                                          ?>
-                                          @if($key == 0)
-                                          <div  class="bottom_btns" style="text-align: right;">
-                                             <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                             <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
-                                             <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
-                                          </div>
-
-                                          <div id="buyer_counter-offer" style="display:none">
-                                             {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                             <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
-                                             <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                                             <div class="form-group">
-                                                <label for="" class="control-label">Counter Offer Price</label>
-                                                <div class="">
-                                                   <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
-                                                   <div class="bottom_btns">
-                                                      <div class="form-group">
-                                                         <div class="pull-right">
-                                                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
-                                                            <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
-                                                         </div>
-                                                      </div>
-                                                   </div>
-                                                </div>
-                                             </div>
-                                             </form>
-                                          </div>
-                                          @endif
-                                       <?php } ?>
-                                    </td>
-                                 </tr>
-                                 <?php
-                              }
-                           }
-                           ?>
+                            @if(config('constant.property_type.'. $offer->property->property_type) == "Rent")
+                            <tr>
+                            <td>
+                                @if($owner->business_profile)
+                                <p><strong>Company Name :</strong> <span>{{  $owner->business_profile->company_name??"NA" }}</span></p>
+                            @endif
+                            @if($owner->user_profile)
+                            <p><strong>Name :</strong> <span>{{  $owner->user_profile->full_name??"NA" }} </span></p>
+                            @endif
+                            </td>
+                            <td>&nbsp;</td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Email :</strong> <span>{{  $owner->email??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Phone :</strong><span>{{  $owner->phone_no??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Lease Term:</strong><span>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td> <b>Information on the Rental Process and Tenant Screening:</b><a href="#" target="_blank">Rental Process Guidance</a></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Desired Date of Occupancy:</strong><span> {{  $offer->date_of_occupancy??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Total months to lease the property :</strong> <span>{{  $offer->month_count??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td colspan="2"><p><strong>Pet Type(s) :</strong> <span>{{  $offer->pets_type??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td colspan="2"><p><strong>Other Details :</strong><span> {{  $offer->pet_other_explanation??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td> <p><strong>Status :</strong><span> {{  config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Offer Date :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
+                            </tr>
+                            @else
+                            <tr>
+                            <td><p><strong>Any Closing Cost Assistance Requested? :</strong><span> {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Percentage of Price :</strong> <span>{{ $offer->percentage_of_price??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Any Contingencies :</strong><span> {{ config('constant.any_contingencies.'. $offer->any_contingencies)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Details :</strong> <span>{{ $offer->contingencies_explain??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Source of cash :</strong> <span>{{ $offer->source_of_cash??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                            <td><p><strong>Attached Qualification Document :</strong><span> {{ $offer->doc_path??"NA" }}</span></p></td>
+                            </tr>
+                            <tr> 
+                            <td><p><strong>Offer Date  :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
+                            </tr>
+                            @endif
                         </tbody>
-                     </table>
-                  </div>
-                  <div  class="bottom_btns" style="text-align: right;"></div>
-                  </table>
-               </div>
+                    </table>
+                    <div  class="bottom_btns pull-right">
+                        <a href="{{URL::previous()}}"> <button type="button" class="btn btn-default">Back</button></a>
+                        <a href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
+                        <?php
+                        if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
+                            ?>
+                            <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default">Accept</button>
+                            <div class="modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                                <div class="modal-dialog accept-modal-text">
+                                    <div class="modal-content nested-div">
+                                        <div class="modal-header">
+                                            <h2 class="modal-title">Offer Acceptance Confirmation</h2>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-md-12 col-sm-12" id="favdiv">
+                                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
+                                                        <div id="usersignip-form">
+                                                            <div class="form-group">
+                                                                <div class="col-sm-12 modal-body-content">
+                                                                    <h4>Congratulations on your offer!</h4>
+                                                                    <p>Before accepting this offer, it is very important that you verify a few important items.</p>
+                                                                    <h4>In the "My Account" => "My Listings" => "For Sale" section of your menu options, please ensure the following items are correct:</h4>
+                                                                    <ul>
+                                                                        <li>Address</li>
+                                                                        <li>School Districts</li>
+                                                                        <li>Build Year</li>
+                                                                        <li>Amenities</li>
+                                                                        <li>Home-Owner Associations</li>
+                                                                        <li>Descriptions</li>
+                                                                    </ul>
+                                                                    <h4>In the "My Account" => "Edit Profile" section of your profile page, please also verify the following item(s):</h4>
+                                                                    <ul>
+                                                                        <li>AddressFull (Legal) Name (Very Important!)</li>
+                                                                        <li>Phone Number</li>
+                                                                        <li>Address</li>
+                                                                        <li>Amenities</li>
+                                                                        <li>Home-Owner Associations</li>
+                                                                        <li>Descriptions</li>
+                                                                    </ul>
+                                                                    <p class="font-weight">Upon accepting this offer, you WILL NOT be able to modify any listing information on this property!</p>
+                                                                    <p>Would you like to accept this offer? </p>
+                                                                    <div class="btns-green-blue">
+                                                                        <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn btn-default div-message btn-green" id="accept-btn">Confirm</a>
+                                                                        <input type="button" class="btn btn-default btn-blue" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel">
+                                                                    </div>
 
-            </div>
-         </div> 
-      </div>
-   </div>
-</div>
-<!--</div>-->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
+                            <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message">Reject</button>
+                            <div class="modal fade" id="confirm-reject-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="err" id="add_err_fav_con"></div>
+                                                <div class="col-md-12 col-sm-12"id="favdiv">
+                                                    <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post"                                            >
+                                                        <div id="usersignip-form">
+                                                            <div class="form-group text-center">
+                                                                <div>
+                                                                    <p>Are you sure you want to reject this offer?</p>
+                                                                    <a href="{{route('frontend.reject.offer',$offer->id)}}" class="btn btn-default"">Confirm</a>
+                                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="counter-offer" class="btn btn-default">Counter Offer</button>
+                        </div>
+
+                        <div id="flip_counter-offer" style="display:none;">
+                            {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                            <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
+                            <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                            <div class="form-group">                      
+                                <div class="col-lg-12">
+                                    <label for="" class="control-label">Counter Offer Price</label>
+                                    <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price"  value="" placeholder="Enter your counter offer price" aria-required="true">
+                                    <div  class="bottom_btns col-lg-12">
+                                        <div>
+                                            <div class="form-group pull-right">
+                                                <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
+                                                <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {{Form::close()}}
+                        </div>
+
+                    <?php } ?>
+                    <div class="" id="mymessagesviewreply-box date-box">
+
+                        <table></table>
+                        <div>
+                            <table>
+                                <tbody>
+                                    <!--<div class=""> <h4>SENT BY YOU</h4></div>-->
+                                    <?php
+                                    if (isset($offer->sale_counter_offers) && $offer->sale_counter_offers->count()) {
+                                        foreach ($offer->sale_counter_offers as $key => $off) {
+                                            ?>
+                                            <tr>
+                                            <td>
+                                                <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
+                                            <span class="date"><?php
+                                                echo date('H:i:s', strtotime($off->created_at));
+                                                ?> / {{date("d F Y", strtotime($off->created_at))}}
+                                            </span>
+                                            @if($off->user_id == Auth::id())
+                                            <span class="pull-right">
+                                                Sent by you
+                                            </span>
+                                            @endif
+                                            <?php
+                                            if ($key == 0) {
+                                                if ($offer->status == config('constant.inverse_offer_status.accepted')) {
+                                                    ?>
+                                                    <span class="alert-success">Accepted</span>
+                                                    <?php
+                                                }
+                                                if ($offer->status == config('constant.inverse_offer_status.rejected')) {
+                                                    ?>
+                                                    <span>Rejected</span>
+                                                    <?php
+                                                }
+                                            }
+                                            ?>
+                                            </p>
+                                            <?php
+                                            if (((isset($offer->sale_counter_offers) && $offer->sale_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->sale_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
+                                                ?>
+                                                @if($key == 0)
+                                                <div  class="bottom_btns pull-right">
+                                                    <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                    <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                    <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
+                                                </div>
+
+                                                <div id="buyer_counter-offer" style="display:none">
+                                                    {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                                                    <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
+                                                    <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                                                    <div class="form-group">
+                                                        <label for="" class="control-label">Counter Offer Price</label>
+                                                        <div class="">
+                                                            <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
+                                                            <div class="bottom_btns">
+                                                                <div class="form-group">
+                                                                    <div class="pull-right">
+                                                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
+                                                                        <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    </form>
+                                                </div>
+                                                @endif
+                                            <?php } ?>
+                                            </td>
+                                            </tr>
+                                            <?php
+                                        }
+                                    }
+                                    ?>
+                                    <?php
+                                    if (isset($offer->rent_counter_offers) && $offer->rent_counter_offers->count()) {
+                                        foreach ($offer->rent_counter_offers as $key => $off) {
+                                            ?>
+                                            <tr>
+                                            <td>
+                                                <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
+                                            <span class="date"><?php
+                                                echo date('H:i:s', strtotime($off->created_at));
+                                                ?> / {{date("d F Y", strtotime($off->created_at))}}
+                                            </span>
+                                            @if($off->user_id == Auth::id())
+                                            <span class="pull-right">
+                                                Sent by you
+                                            </span>
+                                            @endif
+                                            <?php
+                                            if ($key == 0) {
+                                                if ($offer->status == config('constant.inverse_offer_status.accepted')) {
+                                                    ?>
+                                                    <span class="alert-success">Accepted</span>
+                                                    <?php
+                                                }
+                                                if ($offer->status == config('constant.inverse_offer_status.rejected')) {
+                                                    ?>
+                                                    <span>Rejected</span>
+                                                    <?php
+                                                }
+                                            }
+                                            ?>
+                                            </p>
+                                            <?php
+                                            if (((isset($offer->rent_counter_offers) && $offer->rent_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->rent_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
+                                                ?>
+                                                @if($key == 0)
+                                                <div  class="bottom_btns pull-right">
+                                                    <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                    <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                    <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
+                                                </div>
+
+                                                <div id="buyer_counter-offer" style="display:none">
+                                                    {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                                                    <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
+                                                    <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                                                    <div class="form-group">
+                                                        <label for="" class="control-label">Counter Offer Price</label>
+                                                        <div class="">
+                                                            <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
+                                                            <div class="bottom_btns">
+                                                                <div class="form-group">
+                                                                    <div class="pull-right">
+                                                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
+                                                                        <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    </form>
+                                                </div>
+                                                @endif
+                                            <?php } ?>
+                                            </td>
+                                            </tr>
+                                            <?php
+                                        }
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        </table>
+                    </div>
+
+                </div>
+            </div> 
+        </div><!--</row>-->
+    </div><!--</container>-->
+</div><!--</offers-page>-->
 @endsection
-
 @section('after-scripts')
-
 <script>
-   $(document).ready(function () {
-      $('#counter-offer').click(function () {
-         $('#flip_counter-offer').toggle();
-      });
-      $('#buyer_decline_counter').click(function () {
-         $('#buyer_counter-offer').toggle();
-      });
-   });
+    $(document).ready(function () {
+        $('#counter-offer').click(function () {
+            $('#flip_counter-offer').toggle();
+        });
+        $('#buyer_decline_counter').click(function () {
+            $('#buyer_counter-offer').toggle();
+        });
+    });
 </script>
 @endsection
