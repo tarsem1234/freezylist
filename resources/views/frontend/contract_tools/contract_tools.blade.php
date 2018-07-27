@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-<div class="container congratulations-on-your-offer">
+<div class="container congratulations-on-your-offer contract-tools-seller-common">
    <div class="row ">
       <div class="col-sm-12"> 
          <div class="sidebar">

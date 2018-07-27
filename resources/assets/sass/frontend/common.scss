@@ -1,10 +1,96 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
-/* 
-    Created on : 26-Jul-2018, 15:57:03
-    Author     : luminoguru
-*/
+body {  
+   font-family: 'Poppins', sans-serif;
+   background-color: #f7f7f6; 
+}
 
+/*btns-green-blue*/
+.btns-green-blue{
+   a,.button {
+      border-radius: 20px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 10px;
+      padding: 15px 45px; 
+      cursor: pointer;
+      text-transform: uppercase;
+   }
+   .btn-green {
+      background-color: #92c800; 
+      border-color: #92c800; 
+      margin-right: 15px !important;
+   } 
+   .btn-green:hover {
+      color: #92c800;
+      border-color: #92c800;
+      background-color: #fff;
+   }
+   .btn-blue {
+      border: 1px solid #25bbe2;
+      background-color: #25bbe2;
+   }
+   .btn-blue:hover {
+      background-color: #fff;
+      color: #25bbe2;
+      border: 1px solid #25bbe2;
+   } 
+}
+
+/*end*/
+
+/*common-contract_tools-selling-all-pages*/
+.contract-tools-seller-common {
+   .nested-div {
+      width: 100%;
+      background: #fff;
+      min-height: 400px;
+      margin: 40px 0px 40px;
+      padding: 30px 30px;
+      .heading-text,.modal-header {
+         border-bottom:1px solid #dcdcd4;
+         h2 { 
+            font-family: 'Poppins', sans-serif;
+            color: #222222;
+            font-size: 22px;
+            font-weight: 700; 
+            line-height: 28px;
+            margin-top:0; 
+            text-transform: uppercase;
+         }
+      } 
+      .para-text,.modal-body {
+         p,ul li { 
+            font-size: 15px;
+            font-weight: 400; 
+         }  
+         .first-chlid {
+            margin-top: 20px !important;
+         }
+         h4,h5 {
+            margin-top:0;
+            font-weight: 600; 
+         }
+         h5 {
+            font-size: 15px;
+         }
+         p,ul li,h4,h5 {
+            font-family: 'Poppins', sans-serif;
+            color: #222222;
+            line-height: 25px;
+            margin-bottom: 20px;
+         } 
+      }
+      .btns-green-blue{
+         padding-top:10px;
+         text-align:right;
+      }
+   }
+}
+
+
+.btns-text-align-right {
+   padding-top:10px;
+   text-align:right;
+}
+
+/**/

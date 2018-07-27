@@ -1,97 +1,77 @@
 @import "dashboard.scss";
 @import "profile-edit.scss";
 @import "make-an-offer.scss"; 
+@import "common.scss";
 .register-page {
-    .panel {
-        margin: 0 ! important;
-        .form-group {
-            .text-height { 
-                min-height: 120px ! important;
-            }
-            h4 {
-                text-transform: inherit ! important; 
-            }
-            p{
-                margin: 0px 0px 20px;  
-                font-weight: 400;
-                line-height: 28px;
-                text-align: justify; 
-            }
-            label {
-                margin-bottom: 0px  ! important;                     
-                }
-            
-            .readonly {
-                border-radius: 5px;
-                border: 1px solid #f0f0f0;
-                margin: 0 5px;
-                max-width: 120px;
-            }
-            .hide {
-                display: none;
-            }
-        }
-    }
+   .panel {
+      margin: 0 ! important;
+      .form-group {
+         .text-height { 
+            min-height: 120px ! important;
+         }
+         label {
+            margin-bottom: 0px  ! important;                     
+         }
+
+         .readonly {
+            border-radius: 5px;
+            border: 1px solid #f0f0f0;
+            margin: 0 5px;
+            max-width: 120px;
+         }
+         .hide {
+            display: none;
+         }
+      }
+   }
 }  
 .dis-que{ 
-    .heading-text {
-        border-bottom:1px solid #dcdcd4;
-        margin-bottom: 10px;
-        h2 { 
-            font-family: 'Poppins', sans-serif;
-            color: #222222;
-            font-size: 25px;
-            font-weight: 700; 
-            line-height: 30px;
-            margin-top:0;
-            text-transform: uppercase;           
-            i {
-                color: #25bade;
-                padding-right: 5px;
+   .para-text {
+      p {
+         margin-right: 0 !important;
+      }
+   }
+   .table-bordered {
+      tbody {
+         tr {
+            td {
+               border: 1px solid #f6f6f6;
+               text-align: left;
+               font-size: 15px; 
+               color: #222222; 
+               font-weight: 400;
             }
-        }
-    }
-    .table-bordered {
-        tbody {
-            tr {
-                td {
-                    border: 1px solid #f6f6f6;
-                    text-align: left;
-                    font-size: 15px; 
-                    color: #222222; 
-                    font-weight: 400;
-                }
-                label {
-                    float: left;
-                    display: block;                    
-                }
-                input{
-                    border: 1px solid #ddd;
-                }
+            label {
+               float: left;
+               display: block;                    
             }
-        }
+            input{
+               border: 1px solid #ddd;
+            }
+         }
+      }
 
-    }  
-    .table {
-        thead {
-            &:first-child {
-                tr {
-                    &:first-child {
-                        >th {
-                            border-top: 0;
-                            border-bottom: 0;
-                            border-color: #f6f6f6;
-                            font-weight: 600;
-                            color: #222222;
-                        }
-                        td {
-                            border-top: 0;
-                            border-bottom: 0;
-                            border-color: #f6f6f6;
-                        }
-                    }
-                }
+   }  
+   .table {
+      thead {
+         &:first-child {
+            tr {
+               &:first-child {
+                  >th {
+                     border-top: 0;
+                     border-bottom: 0;
+                     border-color: #f6f6f6;
+                     font-weight: 600;
+                     color: #222222;
+                  }
+                  td {
+                     border-top: 0;
+                     border-bottom: 0;
+                     border-color: #f6f6f6;
+                  }
+               }
             }
-        }
-    }
+         }
+      }
+   }
 }

@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css" />
 @endsection 
 @section('content')
-<div class="dashboard-page register-page make-an-offer dis-que ownership-interest-additional-required-signers">    
+<div class="dashboard-page register-page make-an-offer dis-que ownership-interest-additional-required-signers contract-tools-seller-common">    
    <div class="container">
       <div class="content">
          <div class="row">
             <div class="col-sm-12">
                @include('frontend.includes.sidebar')
-               <div class="col-md-9 col-sm-8 abc">
-                  <div class="right-dashboard-div">
+               <div class="col-md-9 col-sm-8">
+                  <div class="right-dashboard-div ">
                      <div class="profile right-dashboard-div-text">
                         <div class="row panel">
                            {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action', 'role' => 'form', 'method' => 'post']) }}
@@ -26,7 +26,7 @@
                               </div>
                               <div class="form-group">
                                  <div class="col-md-12">
-                                    <h4 id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be abc to your attorney or a joint trust. </h4 >
+                                    <h4 id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h4 >
                                     <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
                                     <label for="attorneyYes"><p>Yes</p></label>
 
@@ -113,16 +113,16 @@
                                     </div>
                                  </div>
                               </div> 
-                              <div class="form-group btns-green-blue">
+                              <div class="form-group btns-green-blue btns-text-align-right">
                                  <div class="col-sm-12">
-                                    <button class="btn btn-default btn-blue" id="btn-submit">Next</button>
-                                    <input type="reset" class="btn btn-default btn-green" id="inputbutton" value="Reset">
+                                    <button class="btn btn-green button" id="btn-submit">Next</button>
+                                    <input type="reset" class="btn btn-blue button" value="Reset">
                                  </div>
                               </div>
                            </div>
 
                            <div id="add-signer-step2" style="display:none;">
-                              <div class="col-xs-12 col-lg-12 ownership-interest-additional-required-signers-text">
+                              <div class="col-xs-12 col-lg-12">
                                  <div class="nested-div">
                                     <div class="heading-text">
                                        <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
@@ -148,7 +148,7 @@
                                        </div>
                                     </div>
                                     <div class="select-box-div show-yes-radio-btn">
-                                       <select name="select-email" id="select-email" multiple="multiple">
+                                       <select name="select-email[]" id="select-email" multiple="multiple">
                                           @if( isset($signers) )
                                           @foreach($signers as $signer)
                                           <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
@@ -156,45 +156,43 @@
                                           @endif
                                        </select>
                                        <div class="btns-green-blue">
-                                          <a class="btn btn-green btn-add-signer">Add Signer(s)</a>
+                                          <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                                        </div>
                                     </div>
                                     <div class="btns-green-blue">
-                                       <button type="button" id="question-signer-submit" class="btn btn-blue">Submit</button>
+                                       <button type="button" id="question-signer-submit" class="btn btn-blue button">Submit</button>
                                     </div>
                                  </div>
                               </div>
                            </div>
-
-
                            {{Form::close()}}
-
-                           <div class="register-page add-signers-form" style="display:none;">
-                              <div class="panel panel-default panel-body">
-                                 <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
-                                 {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
-                                 <div id="usersignup-form">
-                                    <div class="form-group">
-                                       <div class="col-sm-12">
-                                          <label for="inputEmail3" class="control-label">Name</label>
-                                          <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                           <div class="col-sm-12 register-page">
+                              <div class="add-signers-form" style="display:none;">
+                                 <div class="panel panel-default panel-body">
+                                    <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                                    {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
+                                    <div id="usersignup-form">
+                                       <div class="form-group">
+                                          <div class="col-sm-12">
+                                             <label for="inputEmail3" class="control-label">Name</label>
+                                             <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                                          </div>
+                                       </div>
+                                       <div class="form-group">                           
+                                          <div class="col-sm-12">
+                                             <label for="inputEmail3" class="control-label">Email</label>
+                                             <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
+                                             <div id="emailInfo" align="left"></div>
+                                          </div>
+                                       </div>
+                                       <div class="signer-buttons btns-green-blue"> 
+                                          <input type="button" class="btn btn-default btn-blue" id="newSigner" value="Submit">
+                                          <input type="reset" class="btn btn-default btn-green" id="" value="Reset">
+                                          <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="btn btn-default btn-blue">Cancel</button></a>
                                        </div>
                                     </div>
-                                    <div class="form-group">                           
-                                       <div class="col-sm-12">
-                                          <label for="inputEmail3" class="control-label">Email</label>
-                                          <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
-                                          <div id="emailInfo" align="left"></div>
-                                       </div>
-                                    </div>
-                                    <div class="signer-buttons"> 
-                                       <input type="button" class="btn btn-default btn-blue" id="newSigner" value="Submit">
-                                       <input type="reset" class="btn btn-default btn-green" id="" value="Reset">
-                                       <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="btn btn-default btn-blue">Cancel</button></a>
-                                    </div>
-
+                                    {{ Form::close() }}
                                  </div>
-                                 {{ Form::close() }}
                               </div>
                            </div>
                         </div>

@@ -8,13 +8,13 @@
 @endsection
 
 @section('content')
-<div class="container post-closing-occupancy-agreement-review">
+<div class="container post-closing-occupancy-agreement-review contract-tools-seller-common">
    <div class="row ">
       <div class="col-sm-12">  
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9 post-closing-occupancy-agreement-review-text">
+         <div class="col-sm-9">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Step 3 (b) of 6: Post-Closing Occupancy Agreement Review</h2>

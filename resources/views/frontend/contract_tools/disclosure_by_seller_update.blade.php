@@ -29,7 +29,7 @@
                         <div class="form-group">
                            <h4 for="" class="col-sm-12 control-label"> 1. Property age: </h4>
                            <div class="col-sm-12">
-                              <input type="number" class="form-control" min="0" name="propertyage" value="30">
+                              <input type="number" class="form-control" min="0" name="property_age" value="30">
                            </div>
                         </div>
 
@@ -53,16 +53,16 @@
                         <div class="form-group">
                            <div class="col-sm-12">
                               <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
-                              <input type="number" class="form-control" min="0" name="howlong" value="">
+                              <input type="number" class="form-control" min="0" name="how_long" value="">
                            </div>
                         </div>
 
                         <div class="form-group">
                            <div class="col-md-12">
                               <h4>5. The property is a</h4>
-                              <input type="radio" name="propertyis" id="site-built" value="site-built home">
+                              <input type="radio" name="property_is" id="site-built" value="site-built home">
                               <label for="site-built"><p>site-built home</p> </label>
-                              <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
+                              <input type="radio" name="property_is" id="non-site-built" value="non-site-built home">
                               <label for="non-site-built"><p>non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></p> </label>
                            </div><!--col-md-12-->
                         </div>
@@ -71,9 +71,9 @@
                            <div class="col-md-12">
                               <h4>6. Roof type</h4> 
                               <p>a.  composition asphalt shingle, wood, metal, tile</p>
-                              <input type="text" class="form-control"  name="rooftype" value="">
+                              <input type="text" class="form-control"  name="roof_type" value="">
                               <p>b. Approx. age of roof</p>
-                              <input type="number" class="form-control" min="0" name="roofage" value="">
+                              <input type="number" class="form-control" min="0" name="roof_age" value="">
 
                            </div>
                         </div>
@@ -82,10 +82,10 @@
                            <div class="col-md-12">
                               <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
 
-                              <input type="radio" id="chkYes" name="houseowners_associations" value="Yes">
+                              <input type="radio" id="chkYes" name="house_owners_associations" value="Yes">
                               <label for="chkYes">Yes</label>
 
-                              <input type="radio" id="chkNo" name="houseowners_associations" value="No">
+                              <input type="radio" id="chkNo" name="house_owners_associations" value="No">
                               <label for="chkNo">No</label>
                            </div><!--col-md-12-->
                         </div>
@@ -421,8 +421,10 @@
                            <div class="col-md-12 col-sm-12 col-xs-12">
                               <div class="checkbox">                                       
                                  <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Opener" value="Garage Door Opener">                                           
-                                 <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none"> 
-                                       (How many remotes?<input type="number" min="0" class="readonly" id="text-form-input" name="how_many_remotes"  value="">
+                                 <label for="Opener"> Garage Door Opener(s) and remotes.
+                                    <span id='remotes' style="display: none">
+                                       (How many remotes?
+                                       <input type="number" min="0" class="readonly" id="text-form-input" name="how_many_remotes"  value="">
                                        )</span></label>
                               </div>
                            </div><!--col-md-12-->
@@ -552,9 +554,9 @@
                            </div>
                         </div>
 
-                        <div class="col-lg-12">                              
+                        <div class="col-lg-12">
                            <div class="form-group row">
-                              <div class="col-md-12 col-sm-12 col-xs-12"> 
+                              <div class="col-md-12 col-sm-12 col-xs-12">
                                  <div class="checkbox">                                       
                                     <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Sewer-Disposal"  name="property_includes[]"  value="Sewage Disposal">
                                     <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">

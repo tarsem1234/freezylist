@@ -7,13 +7,13 @@
 @endsection
 
 @section('content')
-<div class="container seller-property-condition-disclosure">
+<div class="container seller-property-condition-disclosure contract-tools-seller-common">
    <div class="row ">
       <div class="col-sm-12">  
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9 seller-property-condition-disclosure-text">
+         <div class="col-sm-9">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Step 5 of 6: Property Condition Disclosure</h2>

@@ -1,159 +1,74 @@
 @import "register.scss";
-@import "profile-edit.scss";
-@import "dashboard.scss";
-@import "register.scss";
+/*@import "profile-edit.scss";*/
+/*@import "dashboard.scss";*/
+/*@import "register.scss";*/
 @import "common.scss";
 body {  
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6; 
 }
-/*contact_tools , thank_you_to_seller_for_answer ,seller-property-condition-disclosure, thankyou_pd,ownership-interest-additional-required-signers,post-closing-occupancy-agreement-review */
-.congratulations-on-your-offer,.questionnairer-results,.seller-property-condition-disclosure,.purchase-sale-agreement-review,.ownership-interest-additional-required-signers,.accept-modal,.post-closing-occupancy-agreement-review {
-   .congratulations-on-your-offer-text,.questionnairer-results-text,.seller-property-condition-disclosure-text,.purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text,.accept-modal-text,.post-closing-occupancy-agreement-review-text {
-      .nested-div {
-         width: 100%;
-         background: #fff;
-         min-height: 400px;
-         margin: 40px 0px 40px;
-         padding: 30px 30px;
-         .heading-text,.modal-header {
-            border-bottom:1px solid #dcdcd4;
-            h2 { 
-               font-family: 'Poppins', sans-serif;
-               color: #222222;
-               font-size: 25px;
-               font-weight: 700; 
-               line-height: 30px;
-               margin-top:0; 
-               text-transform: uppercase;
-            }
-         } 
-         .para-text,.modal-body {
-            p,ul li { 
-               color: #222222;
-               font-size: 15px;
-               font-weight: 400; 
-               margin-bottom: 20px;
-            }  
-            .first-chlid {
-               margin-top: 20px !important;
-            }
-            h4 {
-               font-family: 'Poppins', sans-serif;
-               color: #222222;
-               line-height: 28px;
-               margin-bottom: 20px;
-               margin-top: 0;
-               font-weight: 600;
-            }
-         }
-         .btns-green-blue{
-            padding-top:10px;
-            text-align:right;
-            a {
-               border-radius: 20px;
-               color: #ffffff;
-               font-size: 15px;
-               font-weight: 400;
-               line-height: 10px;
-               padding: 15px 45px; 
-               cursor: pointer;
-               text-transform: uppercase;
-            }
-            .btn-green {
-               background-color: #92c800; 
-               border-color: #92c800; 
-               margin-right: 15px !important;
-            } 
-            .btn-green:hover {
-               color: #92c800;
-               border-color: #92c800;
-               background-color: #fff;
-            }
-            .btn-blue {
-               border: 1px solid #25bbe2;
-               background-color: #25bbe2;
-            }
-            .btn-blue:hover {
-               background-color: #fff;
-               color: #25bbe2;
-               border: 1px solid #25bbe2;
-            } 
-         }
-      }
-   }
-}
-/*end*/
 
 /*thank_you_to_seller_for_answer,seller-property-condition-disclosure,post-closing-occupancy-agreement-review*/
 .questionnairer-results,.seller-property-condition-disclosure,.post-closing-occupancy-agreement-review {
-   .questionnairer-results-text,.seller-property-condition-disclosure-text,.post-closing-occupancy-agreement-review-text {
-      .nested-div {
-         .para-text {
-            .last-child {
-               font-weight: 600;
-               margin-bottom: 0;
-               span {
-                  text-transform: uppercase;
-               }
+   .nested-div {
+      .para-text {
+         .last-child {
+            font-weight: 600;
+            margin-bottom: 0;
+            span {
+               text-transform: uppercase;
             }
          }
       }
-   }   
-}
+   }
+}   
+
 /*end*/
 
 /*thank_you_to_seller_for_answer*/
 .questionnairer-results {
-   .questionnairer-results-text {
-      .nested-div {
-         .btns-green-blue {
-            margin-bottom: 20px;
-            text-align: center;
-            padding-top: 0;
-         }
+   .nested-div {
+      .btns-green-blue {
+         margin-bottom: 20px;
+         text-align: center;
+         padding-top: 0;
       }
-   }   
-} 
-
+   }
+}   
 
 /*end*/
 
 /*seller-property-condition-disclosure*/
 .seller-property-condition-disclosure {
-   .seller-property-condition-disclosure-text {
-      .nested-div {
-         .para-text {
-            ul {
-               list-style-image: url("/img/frontend/tick.png");
-               padding-bottom: 30px;
-            }
-            .last-child {
-               margin-bottom: 20px;
-            }
+   .nested-div {
+      .para-text {
+         ul {
+            list-style-image: url("/img/frontend/tick.png");
+            padding-bottom: 30px;
          }
-
+         .last-child {
+            margin-bottom: 20px;
+         }
       }
+
    }
 }
 /*end*/ 
 
 /*purchase-sale-agreement-review-text */
 .purchase-sale-agreement-review,.ownership-interest-additional-required-signers  {
-   .purchase-sale-agreement-review-text,.ownership-interest-additional-required-signers-text {
-      .nested-div {
-         .heading-text {
-            h2 {
-               line-height: 30px;
-            }
+   .nested-div {
+      .heading-text {
+         h2 {
+            line-height: 30px;
          }
-         .para-text {
-            ul {
-               list-style-image: url("/img/frontend/tick.png");
-               .img-hand {
-                  list-style-image: url("/img/frontend/hand.png");
-                  margin-left: 50px;
-               }
+      }
+      .para-text {
+         ul {
+            list-style-image: url("/img/frontend/tick.png");
+            .img-hand {
+               list-style-image: url("/img/frontend/hand.png");
+               margin-left: 50px;
             }
          }
       }
@@ -164,66 +79,66 @@ body {
 
 /*ownership-interest-additional-required-signers*/
 .ownership-interest-additional-required-signers {
-
-   .ownership-interest-additional-required-signers-text {
-      .nested-div {
-         padding:0 0; 
-         .para-text {
-            .radio-btns {
-               padding-bottom: 40px;
-               color: #222222;
-               font-size: 15px;
-               font-weight: 400;
-               radio {
-                  margin-right: 5px;
-               }
-               .label-yes { 
-                  margin-right: 24px;
-               }
-               #yes-radio-btn,#no-radio-btn {
-                  position: absolute !important;
-                  left:-9999px  !important;
-               }
-            }  
-         }
-         .select-box-div {
-            select {
-               /*padding:45px 0;*/
-               border: 1px solid #f0f0f0;
-               text-transform: lowercase !important;
-               box-shadow: none;
-               font-weight: 700;
-               font-size: 12px;
-               padding: 8px 15px;
-               color: #222222 !important;
-               opacity: 1;
-               height: 120px;
-               width: 100% !important; 
+   .nested-div {
+      padding:0 0; 
+      margin:0 0;
+      .para-text {
+         .radio-btns {
+            padding-bottom: 40px;
+            color: #222222;
+            font-size: 15px;
+            font-weight: 400;
+            radio {
+               margin-right: 5px;
             }
-            select:focus,select:active {
-               border-color: #98cbe8;
-               outline: 0;
+            .label-yes { 
+               margin-right: 24px;
             }
-            .btns-green-blue {
-               padding-top: 35px;
-               text-align: left !important;
-               .btn-green {
-               }
-            } 
+            #yes-radio-btn,#no-radio-btn {
+               position: absolute !important;
+               left:-9999px  !important;
+            }
+         }  
+      }
+      .select-box-div {
+         select {
+            /*padding:45px 0;*/
+            border: 1px solid #f0f0f0;
+            text-transform: lowercase !important;
+            box-shadow: none;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 8px 15px;
+            color: #222222 !important;
+            opacity: 1;
+            height: 120px;
+            width: 100% !important; 
          }
-
+         select:focus,select:active {
+            border-color: #98cbe8;
+            outline: 0;
+         }
          .btns-green-blue {
-            padding-top:0;
-            .btn-blue {
-               margin-right: 0;
-               float: right!important;
-               margin-top: -42px;
+            padding-top: 35px;
+            text-align: left !important;
+            .btn-green {
             }
+         } 
+      }
+
+      .btns-green-blue {
+         padding-top:0;
+         .btn-blue {
+            margin-right: 0;
+            float: right!important;
+            margin-top: -42px;
          }
-         .register-page {
-            background-color: #f7f7f6 !important;
-            display: none;
-            margin-top: 35px;
+      }
+      .register-page {
+         background-color: #f7f7f6 !important;
+         display: none;
+         margin-top: 35px;
+         .add-signers-form {
             .panel {
                margin: 0 0 !important;
                padding: 30px 25px !important;
@@ -250,11 +165,11 @@ body {
                }
 
             }
-
          }
       }
    }
 }
+
 
 /*end*/
 

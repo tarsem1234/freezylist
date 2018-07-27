@@ -6,13 +6,13 @@
 @endsection
 
 @section('content')
-<div class="container questionnairer-results">
+<div class="container questionnairer-results contract-tools-seller-common">
    <div class="row ">
       <div class="col-sm-12"> 
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9 questionnairer-results-text">
+         <div class="col-sm-9">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Questionnaire Results</h2>

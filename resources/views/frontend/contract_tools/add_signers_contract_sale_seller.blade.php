@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-<div class="register-page ownership-interest-additional-required-signers">
+<div class="register-page ownership-interest-additional-required-signers contract-tools-seller-common">
    <div class="container ">
       <div class="row">
          <div class="col-sm-12"> 
@@ -16,7 +16,7 @@
                @include('frontend.includes.sidebar')
             </div>
             {{ Form::open(['class' => '']) }}
-            <div class="col-sm-9 ownership-interest-additional-required-signers-text">
+            <div class="col-sm-9">
                <div class="nested-div">
                   <div class="heading-text">
                      <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
