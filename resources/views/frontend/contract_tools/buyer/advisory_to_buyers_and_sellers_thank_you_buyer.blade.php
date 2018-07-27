@@ -1,18 +1,20 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('advisory to buyers and sellers thank you'))
+@extends ('frontend.layouts.app')
+@section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')
-{{ Html::style(mix('css/contract_tools.css')) }}
+{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container seller-property-condition-disclosure">
-   <div class="row ">
-      <div class="col-sm-12">  
-         <div class="sidebar">
-            @include('frontend.includes.sidebar')
-         </div>
-         <div class="col-sm-9 seller-property-condition-disclosure-text">
-            <div class="nested-div">
-               <div class="heading-text">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+    <div class="row">
+        <div class="col-sm-12"> 
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-sm-9">
+                <div class="nested-div">
+                    <div class="heading-text">
                   <h2>Signatures Step 2 of 6: Property Condition Disclaimer</h2>
                </div>
                <div class="para-text">
@@ -26,12 +28,12 @@
                      * FREEZYLIST is not responsible for inadequate disclosures. State disclosure requirements are not standardized and may vary; please consult your closing attorney to ensure you are in compliance with all required and recommended disclosure requirements.*  
                   </p>
                </div>
-               <div class="btns-green-blue">
-                  <a href="#" class="btn btn-blue">Next</a>
-               </div>
+                    <div class="btns-green-blue">
+                        <a href="#" class="btn btn-blue">Next</a>
+                    </div><!--</btns-green-blue>-->
+                </div>
             </div>
-         </div>
-      </div> 
-   </div>
-</div>
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
 @endsection

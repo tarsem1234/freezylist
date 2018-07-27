@@ -1,16 +1,16 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('thank you buyer for pd'))
+@section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')
-{{ Html::style(mix('css/contract_tools.css')) }}
+{{ Html::style(mix('css/contract_tools.css')) }} 
 @endsection
 @section('content')
-<div class="container seller-property-condition-disclosure">
-    <div class="row ">
-        <div class="col-sm-12">  
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+    <div class="row">
+        <div class="col-sm-12"> 
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9 seller-property-condition-disclosure-text">
+            <div class="col-sm-9">
                 <div class="nested-div">
                     <div class="heading-text">
                         <h2>Signatures Step 4 of 6: VA/FHA Loan Addendum</h2>
@@ -26,11 +26,10 @@
                     </div>
                     <div class="btns-green-blue">
                         <a href="#" class="btn btn-blue">Next</a>
-                    </div>
+                    </div><!--</btns-green-blue>-->
                 </div>
             </div>
-        </div> 
-    </div>
-</div>
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
 @endsection
-@section('after-scripts') 

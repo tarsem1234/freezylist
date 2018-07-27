@@ -1,18 +1,20 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Purchase and Sale Agreement'))
+@section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')
-{{ Html::style(mix('css/contract_tools.css')) }}
+{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
-
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9 purchase-sale-agreement-review-text">
+            <div class="col-sm-9">
                 <div class="nested-div">
+                    <div class="heading-text">
+                        <h2>Congratulations</h2>
+                    </div>
                     <div class="heading-text">
                         <h2>Signatures Step 6 of 6: Purchase and Sale Agreement</h2>
                     </div>
@@ -31,11 +33,11 @@
                         </ul>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.updateSaleAgreementBysellerContract')}}" class="btn btn-blue">Next</a>
-                    </div>
+                        <a href="#" class="btn btn-blue">Return to Your Account</a>
+                    </div><!--</btns-green-blue>-->
                 </div>
             </div>
-        </div> 
-    </div>
-</div>
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
 @endsection
