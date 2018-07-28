@@ -3,12 +3,8 @@
 @import "footer";
 @import "register.scss";
 body {
-   background-color: #f6f6f6 !important;
+   background-color: #f6f6f6 ;
 }
- .panel {
-        margin: 10px 0px 0px ! important;
-        border:0px ! important;
-    }
     #editprofile{ font-weight: bold;color: #000;}
     
 .form-horizontal .form-group {
@@ -17,25 +13,29 @@ body {
 }
 .reset, .submit{
    margin-top: 10px;
-   margin-left: 5px !important;
-   padding: 6px 20px !important;
-   font-size: 16px !important;
-   background: #92c800 !important;
-   border: none !important;
-   color:#fff !important;
-   border-radius: 20px !important;
+   margin-left: 5px ;
+   padding: 6px 20px ;
+   font-size: 16px ;
+   background: #92c800 ;
+   border: none ;
+   color:#fff ;
+   border-radius: 20px ;
 }
 .submit{
-   margin-right: 5px !important;
-   background: #25bbe2 !important;
-   border-radius: 20px !important;
+   margin-right: 5px ;
+   background: #25bbe2 ;
+   border-radius: 20px ;
 }
 
 #myprofile-text {
    display: none;
 }
 .panel {
-   margin-top: 40px;
+    margin-bottom: 0;
+    background-color: transparent;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
 }
 .control-label {
    text-align: left;
@@ -55,13 +55,13 @@ body {
       min-height: 150px;
    }
    .form-control {
-      background-color: #fff !important;
+      background-color: #fff ;
    }
    #formatted_address {
       max-height: 140px;
    }
    .panel-heading {
-      font-weight:bold !important;
+      font-weight:bold ;
    }
    .left-text {
       text-align: left;
@@ -109,26 +109,15 @@ body {
 
 /*--------------------------comment-page--------------------------*/
 .comment-page{
-   .panel {
-      margin-bottom: 100px;
-      background-color: #fff;
-      border: 8px solid #f0f0f0;
-      border-radius: 4px;
-      -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-      box-shadow: none;
-      padding: 25px;
-      background: #FFFF;
-   }
-
    .user-div h1 {
       font-size: 22px;
-      color: #222 !important;
+      color: #222 ;
       font-weight: 600;
       text-transform: capitalize;
    }
    .user-div p {
       color: #222;
-      font-weight: 400 !important;
+      font-weight: 400 ;
       text-transform: capitalize;
       font-size: 14px;
       margin-bottom: 4px;
@@ -176,10 +165,10 @@ body {
       text-align: center;
       font-size: 32px;
       clear: both;
-      border: none !important;
+      border: none ;
       margin-top: 200px;
-      border-top: 12px solid #f0f0f0 !important;
-      border-radius: 92px !important;
+      border-top: 12px solid #f0f0f0 ;
+      border-radius: 92px ;
    }
    .comment_info {
       float: left;
@@ -187,7 +176,7 @@ body {
       margin-bottom: 10px;
    }
    .comment_content {
-      border-left: 1px solid #f0f0f0 !important;
+      border-left: 1px solid #f0f0f0 ;
       float: left;
       position: relative;
       z-index: 9999999999;
@@ -235,7 +224,7 @@ body {
 
    .register-page{
       .panel {
-         padding: 20px !important;
+         padding: 20px ;
       }
 
    }
@@ -245,7 +234,7 @@ body {
 
    .register-page{
       .panel {
-         padding: 0px !important;
+         padding: 0px ;
          border:0;
       }
 

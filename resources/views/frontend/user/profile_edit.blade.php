@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('User-Profile'))
 @section('after-styles')
-{{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
@@ -16,17 +16,20 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-<div class="dashboard-page profile-view">    
-    <div class="container">
-        <div class="content">
-            @include('frontend.includes.sidebar')
-            <div class="col-md-9 col-sm-8">
-                <div class="register-page">
-                    <div class="right-dashboard-div">
-                        <div class="profile right-dashboard-div-text">
-                            <div class="panel panel-default">
-                                <div class="panel-heading"><span class="black-text">Edit</span>Profile</div>
-                                <div class="panel-body">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que ">
+    <div class="row">
+        <div class="col-sm-12"> 
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-sm-9">
+                <div class="nested-div register-page"> 
+                    <div class="heading-text">
+                        <h2>Edit Profile</h2>
+                    </div>
+                    <div class="para-text mar-top">    
+                               
+                                <div class="col-lg-12">
                                     <div id="profile-pic-box">              <!-- Open Display Profile Image -->
                                         <div class="row" id="preview">
                                             @if($user->image)
@@ -271,28 +274,23 @@
                                     </div>
                                     @endif
 
-                                    <div class="form-group">
+                                    <div class="form-group btns-green-blue">
                                         <div class="text-center">
-                                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Update">
+                                            <input type="submit" class="btn btn-blue" name="submit" id="inputbutton" value="Update">
                                         </div>
                                     </div>
-
                                     <div class="form-group">
                                         <div class="text-center">
-                                            <a href="{{ route('frontend.user.dashboard') }}" class="buttonfie">Cancel</a>
+                                            <a href="{{ route('frontend.user.dashboard') }}" class="cancel-button">Cancel</a>
                                         </div>
                                     </div>
                                     {{ Form::close() }}
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
-
-            </div><!--col-9-->
-        </div><!--row-->
-    </div><!--container-->
-</div><!--dashboard-->
+            </div>
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
 
 
 

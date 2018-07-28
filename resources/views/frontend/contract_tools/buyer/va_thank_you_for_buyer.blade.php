@@ -11,10 +11,7 @@
                 @include('frontend.includes.sidebar')
             </div>
             <div class="col-sm-9">
-                <div class="nested-div">
-                    <div class="heading-text">
-                        <h2>Congratulations</h2>
-                    </div>
+                <div class="nested-div"> 
                     <div class="heading-text">
                         <h2>Signatures Step 6 of 6: Purchase and Sale Agreement</h2>
                     </div>
@@ -33,7 +30,7 @@
                         </ul>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="#" class="btn btn-blue">Return to Your Account</a>
+                        <a href="#" class="btn btn-blue">next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
             </div>

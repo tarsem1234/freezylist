@@ -2,29 +2,7 @@
 @import "profile-edit.scss";
 @import "make-an-offer.scss"; 
 @import "common.scss";
-.register-page {
-   .panel {
-      margin: 0 ! important;
-      .form-group {
-         .text-height { 
-            min-height: 120px ! important;
-         }
-         label {
-            margin-bottom: 0px  ! important;                     
-         }
-
-         .readonly {
-            border-radius: 5px;
-            border: 1px solid #f0f0f0;
-            margin: 0 5px;
-            max-width: 120px;
-         }
-         .hide {
-            display: none;
-         }
-      }
-   }
-}  
+  
 .dis-que{ 
    .para-text {
       p {
@@ -43,7 +21,8 @@
             }
             label {
                float: left;
-               display: block;                    
+               display: block; 
+                   margin-bottom: 0 !important;
             }
             input{
                border: 1px solid #ddd;

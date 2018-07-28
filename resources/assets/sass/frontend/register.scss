@@ -27,14 +27,6 @@ body {
             }
         }
     }
-    .panel {
-        margin-bottom: 40px;
-        background-color: transparent;
-        border: 8px solid #f0f0f0;
-        border-radius: 4px;
-        -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-        box-shadow: none;
-        padding: 25px;
         .form-group {
             margin-bottom: 0;
             label {
@@ -118,7 +110,7 @@ body {
             border-color: #25bbe2;
             outline: none;
         } 
-    } 
+    
     .rc-anchor.rc-anchor-normal.rc-anchor-light {
         min-height: 40px;
         border: 1px solid #f0f0f0;
