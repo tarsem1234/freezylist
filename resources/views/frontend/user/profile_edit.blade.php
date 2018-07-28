@@ -6,8 +6,6 @@
 @endsection 
 @section('content')
 {{-- dd($user->toArray()) --}}
-
-
 <div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
     @if(isset($user->user_profile))
     <h4></h4>

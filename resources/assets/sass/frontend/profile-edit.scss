@@ -2,45 +2,7 @@
 @import "header";
 @import "footer";
 @import "register.scss";
-body {
-   background-color: #f6f6f6 ;
-}
-    #editprofile{ font-weight: bold;color: #000;}
-    
-.form-horizontal .form-group {
-   margin-left: 0;
-   margin-right: 0;
-}
-.reset, .submit{
-   margin-top: 10px;
-   margin-left: 5px ;
-   padding: 6px 20px ;
-   font-size: 16px ;
-   background: #92c800 ;
-   border: none ;
-   color:#fff ;
-   border-radius: 20px ;
-}
-.submit{
-   margin-right: 5px ;
-   background: #25bbe2 ;
-   border-radius: 20px ;
-}
 
-#myprofile-text {
-   display: none;
-}
-.panel {
-    margin-bottom: 0;
-    background-color: transparent;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-}
-.control-label {
-   text-align: left;
-   text-align: left;
-}
 #profile-pic-box{
    img{
       width: 170px;
