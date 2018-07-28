@@ -1,20 +1,18 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('questions to seller property'))
-
 @section('after-styles')
-{{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
-@endsection 
+{{ Html::style(mix('css/contract_tools.css')) }} 
+@endsection
 @section('content')
-
-<div class="dashboard-page register-page make-an-offer question dis-que contract-tools-seller-common">    
-   <div class="container">
-      <div class="content">
-         @include('frontend.includes.sidebar')
-         <div class="col-md-9 col-sm-8">
-            <div class="nested-div">
-               <div class="profile">
-                  <div class="row panel">  
-                     <div class="heading-text">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
+    <div class="row">
+        <div class="col-sm-12"> 
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-sm-9">
+                <div class="nested-div">
+                    <div class="heading-text">
                         <h2>Step 3(a) of 6 : Post-Closing Occupancy Questionnaire</h2>
                      </div>                                   
                      {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
@@ -73,20 +71,12 @@
                         <input type="submit" class="btn button btn-blue" name="submit" value="Next">
                      </div>
                      {{Form::close()}}
-                  </div>
-               </div>
+<!--                    <div class="btns-green-blue">
+                        <a href="#" class="btn btn-blue">Next</a>
+                    </div></btns-green-blue>-->
+                </div>
             </div>
-         </div>
-      </div>
-   </div>
-</div>
-@endsection 
-@section('after-scripts')
-<script>
-   $(document).ready(function () {
-      $(':input[type=number]').on('mousewheel', function (e) {
-         $(this).blur();
-      });
-   });
-</script>
-@endsection 
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
+@endsection

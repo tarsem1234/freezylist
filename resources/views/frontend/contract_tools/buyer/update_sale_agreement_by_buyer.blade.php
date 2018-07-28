@@ -19,7 +19,7 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">                                      
-                                    <h4>1. BUYER NAME(s):  </h4>
+                                    <h4  class="first-chlid">1. BUYER NAME(s):  </h4>
                                     <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
                                     <h4>2. SELLER NAME(s):  </h4>
                                     <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 

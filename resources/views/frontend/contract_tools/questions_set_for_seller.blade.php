@@ -1,22 +1,18 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('questions set for seller'))
-
 @section('after-styles')
-{{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
 {{ Html::style(mix('css/contract_tools.css')) }} 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css" />
-@endsection 
+@endsection
 @section('content')
-<div class="dashboard-page register-page make-an-offer dis-que ownership-interest-additional-required-signers contract-tools-seller-common">    
-   <div class="container">
-      <div class="content">
-         <div class="row">
-            <div class="col-sm-12">
-               @include('frontend.includes.sidebar')
-               <div class="col-md-9 col-sm-8">
-                  <div class="right-dashboard-div ">
-                     <div class="profile right-dashboard-div-text">
-                        <div class="row panel">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
+    <div class="row">
+        <div class="col-sm-12"> 
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-sm-9">
+                <div class="nested-div">                                  
                            {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action', 'role' => 'form', 'method' => 'post']) }}
                            <div id="question-seller-step1">
                               <div class="col-xs-12 col-lg-12">
@@ -26,7 +22,7 @@
                               </div>
                               <div class="form-group">
                                  <div class="col-md-12">
-                                    <h4 id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h4 >
+                                    <h4  class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h4 >
                                     <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
                                     <label for="attorneyYes"><p>Yes</p></label>
 
@@ -196,21 +192,15 @@
                               </div>
                            </div>
                         </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</div>
+                </div>
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
 
-
-<!-- Here by using Id selector the datetime picker will load on this input element -->
-
-
+<!-- @section('after-scripts')
+Here by using Id selector the datetime picker will load on this input element -->
 <!--<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>-->
 <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.min.js"></script>
@@ -294,5 +284,3 @@ $(document).ready(function () {
 });
 </script>
 @endsection
-
-
