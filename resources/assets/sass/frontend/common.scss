@@ -28,11 +28,11 @@ body {
    .btn-blue {
       border: 1px solid #25bbe2;
       background-color: #25bbe2;
-   }
-   .btn-blue:hover {
+   } 
+   .btn-blue:hover, .btn-blue:focus  {
       background-color: #fff;
       color: #25bbe2;
-      border: 1px solid #25bbe2;
+      border: 1px solid #25bbe2 !important;
    } 
 }
 
@@ -46,6 +46,7 @@ body {
       min-height: 400px;
       margin: 40px 0px 40px;
       padding: 30px 30px;
+      display:inline-block;
       .heading-text,.modal-header {
          border-bottom:1px solid #dcdcd4;
          h2 { 

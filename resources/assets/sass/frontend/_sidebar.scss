@@ -42,7 +42,10 @@
                     a {
                         color: #727272;
                     }
-                }
+
+                    a :hover{
+                        border:0px;
+                    }                }
             }
         }
     }
@@ -91,7 +94,7 @@
             margin-top: 0px;
             background: transparent;
             margin-top: 0px;
-               .navbar-toggle {
+            .navbar-toggle {
                 margin-right: auto;
                 margin: 7px auto;
                 float: none;
