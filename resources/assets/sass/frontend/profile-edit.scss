@@ -2,7 +2,45 @@
 @import "header";
 @import "footer";
 @import "register.scss";
+body {
+   background-color: #f6f6f6 ;
+}
+    #editprofile{ font-weight: bold;color: #000;}
+    
+.form-horizontal .form-group {
+   margin-left: 0;
+   margin-right: 0;
+}
+.reset, .submit{
+   margin-top: 10px;
+   margin-left: 5px ;
+   padding: 6px 20px ;
+   font-size: 16px ;
+   background: #92c800 ;
+   border: none ;
+   color:#fff ;
+   border-radius: 20px ;
+}
+.submit{
+   margin-right: 5px ;
+   background: #25bbe2 ;
+   border-radius: 20px ;
+}
 
+#myprofile-text {
+   display: none;
+}
+.panel {
+    margin-bottom: 0;
+    background-color: transparent;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+.control-label {
+   text-align: left;
+   text-align: left;
+}
 #profile-pic-box{
    img{
       width: 170px;
@@ -71,26 +109,33 @@
 
 /*--------------------------comment-page--------------------------*/
 .comment-page{
-   .user-div h1 {
+    .panel{
+        margin-bottom: 100px;
+      background-color: #fff;
+      border: 8px solid #f0f0f0;
+      border-radius: 4px;
+      -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      box-shadow: none;
+      padding: 25px;
+      background: #FFFF;
+    }
+    .user-div {
+        h1 {
       font-size: 22px;
       color: #222 ;
       font-weight: 600;
       text-transform: capitalize;
-   }
-   .user-div p {
+   }  
+   p {
       color: #222;
       font-weight: 400 ;
       text-transform: capitalize;
       font-size: 14px;
       margin-bottom: 4px;
    }
-   .user-div p {
-      color: #222;
-      font-weight: bold;
-      text-transform: capitalize;
-      font-size: 16px;
-      margin-bottom: 4px;
-   }
+    }
+   
+
    .comment_time {
       font-weight: 600;
       float: left;

@@ -2,7 +2,7 @@
 @section ('title', ('User-Profile'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
 {{-- dd($user->toArray()) --}}

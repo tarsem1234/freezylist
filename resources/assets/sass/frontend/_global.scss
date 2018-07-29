@@ -31,6 +31,9 @@ body {
 .btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus, a:hover, a:focus, a:active{
     text-decoration: none !important;
     outline: none !important; 
+    color: #25bbe2;
+    background: #fff;
+    border: 1px solid #25bbe2;
 }
 input { 
     text-transform: uppercase;
@@ -79,4 +82,10 @@ select{
     padding-bottom: 25px !important;
     text-align: center !important;
     border-top: 0px solid #e5e5e5 !important;
+}
+.btn-default:hover, .btn-default:focus,  .btn-default:active  {
+    color: #25bbe2;
+    outline: none;
+    background: #fff;
+    border: 1px solid #25bbe2;
 }
