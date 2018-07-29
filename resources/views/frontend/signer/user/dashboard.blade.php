@@ -1,5 +1,4 @@
 @extends('frontend.layouts.app')
-
 @section ('title', ('Dashboard'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
@@ -86,9 +85,5 @@
             </div>
         </div>
     </div>
-</div>
-<style>
-    
-    
-</style>
+</div> 
 @endsection

@@ -4,9 +4,10 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 } 
-.btn:focus{
+.btn:focus, a{
     outline: 0px;
-    outline-offset: 0;
+    outline-offset: 0px;
+    text-decoration: none;
 }
 .text-height { 
     min-height: 120px ! important;
@@ -18,7 +19,7 @@ body {
     appearance: none   !important;
     -webkit-appearance: none  !important;
     -moz-appearance: none  !important;
-}
+} 
 .select select::-ms-expand {
     display: none   !important;
 }
@@ -28,7 +29,7 @@ body {
     font-family: 'Poppins', sans-serif;
     text-transform: uppercase;
 }
-.btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus, a:hover, a:focus, a:active{
+.btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus{
     text-decoration: none !important;
     outline: none !important; 
     color: #25bbe2;

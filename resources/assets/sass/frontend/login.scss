@@ -1,13 +1,6 @@
 @import "app";
 @import "header";
 @import "footer";
-body {
-    font-family: 'Poppins', sans-serif;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-
 .login-page{ 
     .login-banner{
         background-image:url("/img/frontend/contact-bg.jpg"); 
@@ -118,10 +111,11 @@ body {
             position: relative;
             padding-left: 40px ! important;
         }
-        .form-control:focus {
+        .form-control:focus, .form-control:active  {
             outline: #f0f0f0;
             -webkit-box-shadow: none;
             box-shadow: none;
+            border-color: #98cbe8;
         }
         input.btn.btn-primary{
             margin: 0px auto;
@@ -136,12 +130,6 @@ body {
             padding: 11px 20px;
             margin-bottom: 10px;
             width: 100%;
-        }
-        .form-control:focus {
-            border-color: #98cbe8;
-        }
-        .form-control:active {
-            border-color: #98cbe8;
         }
         input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
             color: #fff;
@@ -160,7 +148,7 @@ body {
         }
     }
 }
-@media screen and (max-device-width: 768px) { 
+@media screen and (max-device-width: 767px) { 
     .login-page{ 
         .panel {
             margin-bottom: 20px  !important;

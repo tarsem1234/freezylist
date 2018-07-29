@@ -6,7 +6,6 @@
 <style>#mysigner{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-
 <div class="forum-page signer-page dashboard-page associates profile-view">    
     <div class="container">
         <div class="content">
@@ -14,12 +13,10 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="row"> 
-                            <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6">
-                                <h4>My Signer</h4>
-                            </div>
-                            <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6" style="text-align:right; padding:0px!important">
-                                <a href="{{ route('frontend.signer.create') }}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Signers </button></a>
+                        <div class="row">  
+                            <div class="col-md-12 no-padding">
+                                <h4 class="pull-left">My Signer</h4>                          
+                                <a href="{{ route('frontend.signer.create') }}"><button class="btn btn-primary btn-lg pull-right" id="addlisting-btn"> Add New Signers </button></a>
                             </div>
                         </div>
                         <div class="">
@@ -198,12 +195,4 @@
         </div>
     </div>
 </div>
-@endsection
-@section('after-scripts')
-<script>
-    $(document).ready(function () {
-
-
-    });
-</script>
 @endsection
