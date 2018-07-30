@@ -1,11 +1,9 @@
 @extends('frontend.layouts.app')
-
 @section ('title', ('Blog'))
 @section('after-styles')
 {{ Html::style(mix('css/blog.css')) }}
 @endsection 
 @section('content')
-
 <div class="contact-page blog-page">
     <div class="content-wrapper">
         <div class="row">
@@ -18,7 +16,6 @@
             </div><!--coi-12-->
         </div><!--row-->
     </div><!--content-wrapper-->
-
     <div class="blog-pics">
         <div class="container">
             <div class="row" id="blog-data-append">
@@ -52,7 +49,6 @@
                 </div>
                 </div>
             </div><!--row-->
-
         </div><!--container-->
     </div><!--blog-pics-->
 </div>
@@ -63,9 +59,6 @@
     $(document).ready(function () {
         $('#blog-data-append').on('click','#blog-pagination ul li a', function (e) {
             e.preventDefault();
-
-
-
                     url = "{{route('frontend.loadMoreBlogs')}}?page="+$(this).text();
             $.ajax({
                 type: 'GET',

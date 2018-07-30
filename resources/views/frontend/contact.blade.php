@@ -32,7 +32,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="col-md-6">
                 <div class="right-div">             
                     <div class="icon-text">
@@ -89,7 +88,7 @@
                         @endif
                         <div class="form-group">
                             <div class="col-md-12">
-                                {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary']) }}
+                                {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'contact-button']) }}
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         {{ Form::close() }}

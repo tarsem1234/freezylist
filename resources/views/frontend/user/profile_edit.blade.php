@@ -25,8 +25,7 @@
                     <div class="heading-text">
                         <h2>Edit Profile</h2>
                     </div>
-                    <div class="para-text mar-top">    
-                               
+                    <div class="para-text mar-top">                                  
                                 <div class="col-lg-12">
                                     <div id="profile-pic-box">              <!-- Open Display Profile Image -->
                                         <div class="row" id="preview">

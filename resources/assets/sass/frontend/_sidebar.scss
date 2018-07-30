@@ -1,109 +1,110 @@
+/*sidebar-css*/
 .sidebar {
-    #dashboard{
-        font-weight:bold;
-        color: #000;
-    } 
-    .navbar-default{
-        .navbar-toggle{
-            .icon-bar {
-                background-color: #fff;
-            }
-        }
-    }  
-    .navbar {
-        border: 0px solid transparent  ! important;
-        margin-bottom: 0;
-    }
-    .navbar-inverse {
-        background-color: transparent;
-        border-color: transparent;
-        padding: 0;
-        margin-top: 10px;
-        margin-bottom: 0px ! important;
-    }
     .left-dashboard-div {
         width: 100%;
         background: #fff;
         min-height: 400px;
         margin: 40px 0px 40px;
         padding: 30px 30px 15px;
-        .navbar-collapse {
-            padding-right: 0;
-            padding-left: 0;
-            ul {
-                margin: 0;
-                padding: 0; 
-                li {
-                    list-style: none;
-                    margin-bottom: 37px;
-                    width: 100%;
-                    font-size: 13px;
-                    border: 2px solid transparent;
-                    a {
-                        color: #727272;
+        .navbar {
+            border: 0px solid transparent  ! important;
+            margin-bottom: 0;
+            .navbar-collapse {
+                padding-right: 0;
+                padding-left: 0;
+                ul {
+                    margin: 0;
+                    padding: 0; 
+                    li {
+                        list-style: none;
+                        margin-bottom: 37px;
+                        width: 100%;
+                        font-size: 13px;
+                        border: 2px solid transparent;
+                        a {
+                            color: #727272;
+                        }
+                        a :hover, a :focus, a :active{
+                            border:0px;
+                            outline: 0px !important;
+                            outline-offset: 0px  !important;
+                            text-decoration: none  !important;
+                        }               
                     }
+                }
+                .dropdown { 
+                    ul{
+                        li {
+                            margin: 10px 0px 10px 20px ! important;
+                        }
+                    } 
 
-                    a :hover{
-                        border:0px;
-                    }                }
+                }
+                .div-network, .div-listing, .div-message, .div-document, .div-offer {
+                    height: 22px;
+                    background: #00c292;
+                    float: right;
+                    width: 22px;
+                    text-align: center;
+                    color: #fff;
+                    border-radius: 5px;
+                    font-size: 14px;
+                    font-weight: bold;
+                }
+                .div-listing{
+                    background: #03a9f3;
+                }
+                .div-message{
+                    background: #fb9678;
+                }
+                .div-document{
+                    background: #ffb463;
+                }
+                .div-offer{
+                    background: #8bbc07;
+                }           
+                #dashboard{
+                    font-weight:bold;
+                    color: #000;
+                } 
             }
         }
+        .navbar-default{
+            .navbar-toggle{
+                .icon-bar {
+                    background-color: #fff;
+                }
+            } 
+        }
     }
-    .dropdown { 
-        ul{
-            li {
-                margin: 10px 0px 10px 20px ! important;
-            }
-        } 
-
-    }
-
-    .icons-dashboard {
-        margin-right: 15px;
-    }    
-    .div-network, .div-listing, .div-message, .div-document, .div-offer {
-        height: 22px;
-        background: #00c292;
-        float: right;
-        width: 22px;
-        text-align: center;
-        color: #fff;
-        border-radius: 5px;
-        font-size: 14px;
-        font-weight: bold;
-    }
-    .div-listing{
-        background: #03a9f3;
-    }
-    .div-message{
-        background: #fb9678;
-    }
-    .div-document{
-        background: #ffb463;
-    }
-    .div-offer{
-        background: #8bbc07;
-    }
-
-
+    /*responsive*/
     @media screen and (max-width: 767px){
-
+        .navbar-default {
+            background-color: transparent;
+            border-color: #d3e0e9;
+        }
         .left-dashboard-div {
-            min-height: 0;
-            margin: 0;
-            margin-top: 0px;
-            background: transparent;
-            margin-top: 0px;
-            .navbar-toggle {
-                margin-right: auto;
-                margin: 7px auto;
-                float: none;
-                display: block;
-                background: #03a9f3;
-                border: none;
-                .navbar-toggle:hover {
+            min-height:auto  ! important;
+            margin:10px 0px ! important;
+            background: transparent ! important;
+            .navbar-collapse {
+                background: transparent;
+            }
+            .navbar-default {
+                .navbar-toggle {
+                    margin-right: auto;
+                    margin: 15px auto;
+                    float: none;
+                    display: block;
                     background: #03a9f3;
-                    border: 0px;
+                    border: none;
+                    .icon-bar {
+                        background-color: #fff;
+                    }
+                    .navbar-toggle:hover {
+                        background: #03a9f3;
+                        border: 0px;                        
+                    }
                 }
             }
             .navbar-collapse{
@@ -117,16 +118,9 @@
                     }
                 }
             }
-
         }
-
-    }
-    @media screen and (max-width: 992px) {
-        .container-fluid {
-            padding-left: 0;
-            padding-right: 0;
-        }
-    }  
+    }         
 }
+
 
 

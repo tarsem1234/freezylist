@@ -13,7 +13,6 @@
                 </div>
                 <!-- Collect the nav links, forms, and other content for toggling -->
                 <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                    <div class="">
                         <ul>
                             <li>
                                 <a id="dashboard" href="{{ route('frontend.user.dashboard') }}">
@@ -109,8 +108,6 @@
                                 </a>
                             </li>
                         </ul>
-                    </div>
-
                 </div><!-- /.navbar-collapse -->
             </nav>
         </div>

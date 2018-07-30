@@ -1,13 +1,7 @@
 @import "contact.scss";
 @import "forum.scss";
-.blog-page{
-    .pagination > .disabled > span, .pagination > .disabled > span:hover{
-        color: #777777;
-        background-color:transparent;
-    }
-    a:hover{
-        text-decoration: none;
-    }
+    /*--------------------------blog-page--------------------------*/
+.blog-page{  
     .contact-banner {
         margin-bottom: 80px;
     }
@@ -51,19 +45,16 @@
             color: #25bbe2;
         }
 
-    }
-    #blog-pagination ul li a{
-
-        cursor: pointer !important;
-    }
+    }   
     #blog-pagination{
-
         text-align: center;
+        ul li a{
+            cursor: pointer !important;
+        }
     }
-}  
-/*--------------------------Responsive-css--------------------------*/
-@media screen and (max-width: 767px){
-    .blog-page{
+
+    /*--------------------------Responsive-css--------------------------*/
+    @media screen and (max-width: 767px){
         .contact-banner {
             margin-bottom: 20px;
         }
@@ -73,13 +64,12 @@
         .blog-box {
             margin-bottom: 20px;
         }
-
         .pagination {
             margin-bottom: 20px;
         }
     } 
+}  
 
-}
 
 
 

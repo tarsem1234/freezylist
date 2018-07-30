@@ -78,10 +78,10 @@
                                                                           <div class="col-md-12 col-sm-12" id="favdiv">
                                                                               <div id="usersignip-form">
                                                                                   <div class="form-group">
-                                                                                      <div>
+                                                                                      <div class="modal-footer">
                                                                                           <p>Are you sure you want to delete this partner from your list?</p>
-                                                                                          <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-default" id="" style="width: 100px;">Confirm</a>
-                                                                                          <a href="" class="btn btn-default" data-dismiss="modal" style="width: 100px;">Cancel</a>
+                                                                                          <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-default">Confirm</a>
+                                                                                          <a href="" class="btn btn-default" data-dismiss="modal"">Cancel</a>
                                                                                       </div>
                                                                                   </div>
                                                                               </div>
@@ -151,8 +151,8 @@
                                                                                   <div class="form-group">
                                                                                       <div>
                                                                                           <p>Are you sure you want to delete this partner from your list?</p>
-                                                                                          <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-default" id="" style="width: 100px;">Confirm</a>
-                                                                                          <a href="" class="btn btn-default" data-dismiss="modal" style="width: 100px;">Cancel</a>
+                                                                                          <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-default">Confirm</a>
+                                                                                          <a href="" class="btn btn-default" data-dismiss="modal">Cancel</a>
                                                                                       </div>
                                                                                   </div>
                                                                               </div>
@@ -173,8 +173,8 @@
                                                                                   <div class="form-group">
                                                                                       <div>
                                                                                           <p>Are you sure you want to re-send the activation email to signer?</p>
-                                                                                          <a href="{{ route('frontend.resend.activation',$sign->invited_users->id) }}" class="btn btn-default" id="" style="width: 100px;">Confirm</a>
-                                                                                          <a href="" class="btn btn-default" data-dismiss="modal" style="width: 100px;">Cancel</a>
+                                                                                          <a href="{{ route('frontend.resend.activation',$sign->invited_users->id) }}" class="btn btn-default">Confirm</a>
+                                                                                          <a href="" class="btn btn-default" data-dismiss="modal">Cancel</a>
                                                                                       </div>
                                                                                   </div>
                                                                               </div>

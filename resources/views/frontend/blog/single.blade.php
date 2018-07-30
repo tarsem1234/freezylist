@@ -5,7 +5,6 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
-
 <div class="contact-page blog-page blog-single-page">
     <div class="content-wrapper">
         <div class="row">
@@ -62,7 +61,7 @@
                                     {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                                     <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10"></textarea>
                                     <input type="hidden"name="blog_id" value="{{$blog->id}}">
-                                    <input class="btn btn-primary" type="submit" value="Submit">
+                                    <input class="contact-button" type="submit" value="Submit">
                                     {{ Form::close()}}
                                 </div>                           
                             </div>
