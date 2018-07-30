@@ -77,93 +77,88 @@ body {
 
 /*end*/
 
-/*ownership-interest-additional-required-signers*/
-.ownership-interest-additional-required-signers {
-   .nested-div {
-      padding:0 0; 
-      margin:0 0;
-      .para-text {
-         .radio-btns {
-            padding-bottom: 40px;
-            color: #222222;
-            font-size: 15px;
-            font-weight: 400;
-            radio {
-               margin-right: 5px;
-            }
-            .label-yes { 
-               margin-right: 24px;
-            }
-            #yes-radio-btn,#no-radio-btn {
-               position: absolute !important;
-               left:-9999px  !important;
-            }
-         }  
-      }
-      .select-box-div {
-         select {
-            /*padding:45px 0;*/
-            border: 1px solid #f0f0f0;
-            text-transform: lowercase !important;
-            box-shadow: none;
-            font-weight: 700;
-            font-size: 12px;
-            padding: 8px 15px;
-            color: #222222 !important;
-            opacity: 1;
-            height: 120px;
-            width: 100% !important; 
+/*purchase-sale-agreement-review*/
+.purchase-sale-agreement-review  {
+   .seller-que-signer-form {
+      margin-bottom: 0;
+   }
+   .ownership-interest-additional-required-signers {
+      .nested-div {
+         padding:0 0; 
+         margin:0 0;
+         .para-text {
+            .radio-btns {
+               padding-bottom: 40px;
+               color: #222222;
+               font-size: 15px;
+               font-weight: 400;
+               radio {
+                  margin-right: 5px;
+               }
+               .label-yes { 
+                  margin-right: 24px;
+               }
+               #yes-radio-btn,#no-radio-btn {
+                  position: absolute !important;
+                  left:-9999px  !important;
+               }
+            }  
          }
-         select:focus,select:active {
-            border-color: #98cbe8;
-            outline: 0;
-         }
-         .btns-green-blue {
-            padding-top: 35px;
-            text-align: left !important;
-            .btn-green {
+         .select-box-div {
+            select {
+               /*padding:45px 0;*/
+               border: 1px solid #f0f0f0;
+               text-transform: lowercase !important;
+               box-shadow: none;
+               font-weight: 700;
+               font-size: 12px;
+               padding: 8px 15px;
+               color: #222222 !important;
+               opacity: 1;
+               height: 120px;
+               width: 100% !important; 
             }
-         } 
-      }
-
-      .btns-green-blue {
-         padding-top:0;
-         .btn-blue {
-            margin-right: 0;
-            float: right!important;
-            margin-top: -42px;
-         }
-      }
-      .register-page {
-         background-color: #f7f7f6 !important;
-         display: none;
-         margin-top: 35px;
-         .add-signers-form {
-            .panel {
-               margin: 0 0 !important;
-               padding: 30px 25px !important;
+            select:focus,select:active {
+               border-color: #98cbe8;
+               outline: 0;
             }
-            .signer-buttons {
-
+            .btns-green-blue {
+               padding-top: 35px;
+               text-align: left !important;
                .btn-green {
-                  background-color: #92c800 !important; 
-                  border:1px solid #92c800!important;
                }
-               .btn-green:hover {
-                  color: #92c800 !important;
-                  border:1px solid #92c800!important;
-                  background-color: #fff !important;  
-               }
-               .btn-blue {
-                  border: 1px solid #25bbe2 !important; 
-                  background-color: #25bbe2 !important;
-               }
-               .btn-blue:hover { 
-                  background-color: #fff !important; 
-                  color: #25bbe2 !important; 
-                  border: 1px solid #25bbe2 !important;
-               }
+            } 
+         }
 
+         .btns-green-blue {
+            padding-top:0;
+            .btn-blue {
+               margin-right: 0;
+               float: right!important;
+               margin-top: -42px;
+            }
+         }
+      }
+   }
+   .add-signers {
+      .add-signers-form {
+         margin-top: 30px;
+         border-radius: 4px;
+         box-shadow: none;
+         border: 8px solid #f0f0f0;
+         color: black;
+         .panel {
+            border: 0;
+            margin-bottom: 0;
+            background-color: #f8f7f7;
+            .panel-heading {
+               padding: 0 !important;
+            }
+         }
+         .signer-buttons {
+            text-align: center;
+            .btn-reset {
+               margin-left: 15px;
             }
          }
       }
@@ -171,6 +166,7 @@ body {
 }
 
 
+
+
+
 /*end*/
-
-
