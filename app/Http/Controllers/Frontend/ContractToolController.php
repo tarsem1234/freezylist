@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\Frontend\SellerQuestionnaireRequest;
 use App\Http\Requests\Frontend\QuestionsSellerPostClosingRequest;
+use App\Http\Requests\Frontend\PropertyConditionDisclaimerRequest;
 use App\Models\Signer;
+use App\Models\PropertyConditionDisclaimer;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\SellerQuestionnaire;
@@ -79,12 +81,12 @@ class ContractToolController extends Controller
             $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id',
                         Auth::id())
                     ->where('offer_id', $offerData['offer_id'])
-                ->with('saleOffer')->first();
+                    ->with('saleOffer')->first();
 
             $sellerQuestionnaire = SellerQuestionnaire::where('user_id',
-                    Auth::id())
-                ->where('offer_id', $offerData['offer_id'])
-                ->with('saleOffer')->first();
+                        Auth::id())
+                    ->where('offer_id', $offerData['offer_id'])
+                    ->with('saleOffer')->first();
 //        dump($savedQuestionSellerPostClosing->toArray());
 //        dump($sellerQuestionnaire->toArray());
 //        dd($sellerQuestionnaire->property_vacant_date);
@@ -239,7 +241,7 @@ class ContractToolController extends Controller
                     $data['select-email']);
                 $sellerQuestionnaire->partners = $emailIds;
             } else {
-                $sellerQuestionnaire->partners = $data['select-email'];
+                $sellerQuestionnaire->partners = $data['select-email'][0];
             }
         }
 
@@ -288,7 +290,7 @@ class ContractToolController extends Controller
         $postClosing = new QuestionSellerPostClosing();
 
         $postClosing->user_id  = Auth::id();
-        $postClosing->offer_id = 16;
+        $postClosing->offer_id = $offerData['offer_id'];
 
         if ($data['current_mortgage'] == config('constant.inverse_common_yes_no.Yes')) {
             $postClosing->current_mortgage = $data['current_mortgage'];
@@ -318,5 +320,195 @@ class ContractToolController extends Controller
         }
 
         return redirect()->back();
+    }
+
+    public function saveSellerPropertyConditionDisclosure(PropertyConditionDisclaimerRequest $request)
+    {
+//        dd($request->all());
+        $data = $request->all();
+
+        if (count($data['property_includes']) > 0) {
+            $propertyIncludes = implode(',', $data['property_includes']);
+        }
+        if (isset($data['central_heating_type'])) {
+            $centralHeatingType = implode(',', $data['central_heating_type']);
+        }
+        if (isset($data['central_air_conditioning_type'])) {
+            $centralAirConditioningType = implode(',',
+                $data['central_air_conditioning_type']);
+        }
+        if (isset($data['water_heater_type'])) {
+            $waterHeaterType = implode(',', $data['water_heater_type']);
+        }
+        if (isset($data['water_supply_type'])) {
+            $waterSupplyType = implode(',', $data['water_supply_type']);
+        }
+        if (isset($data['sewage_disposal_type'])) {
+            $sewageDisposalType = implode(',', $data['sewage_disposal_type']);
+        }
+        if (isset($data['gas_supply_type'])) {
+            $gasSupplyType = implode(',', $data['gas_supply_type']);
+        }
+
+        $offerData = Session::get('OFFER');
+
+        $propertyConditionDisclaimer = new PropertyConditionDisclaimer();
+
+        $propertyConditionDisclaimer->offer_id                     = $offerData['offer_id'];
+        $propertyConditionDisclaimer->property_age                 = $data['propertyage'];
+        $propertyConditionDisclaimer->date_added                   = $data['date_of_occupancy'];
+        $propertyConditionDisclaimer->occupy                       = $data['occupy'];
+        $propertyConditionDisclaimer->how_long                     = $data['howlong'];
+        $propertyConditionDisclaimer->property_is                  = $data['propertyis'];
+        $propertyConditionDisclaimer->roof_type                    = $data['rooftype'];
+        $propertyConditionDisclaimer->roof_age                     = $data['roofage'];
+        $propertyConditionDisclaimer->house_owners_associations    = $data['houseowners_associations'];
+        $propertyConditionDisclaimer->name_address                 = $data['name_address'];
+        $propertyConditionDisclaimer->monthly_dues                 = $data['monthly_dues'];
+        $propertyConditionDisclaimer->transfer_fees                = $data['transfer_fees'];
+        $propertyConditionDisclaimer->special_assessments          = $data['special_assessments'];
+        $propertyConditionDisclaimer->how_many                     = $data['howmany'];
+        $propertyConditionDisclaimer->how_many_remotes             = $data['how_many_remotes'];
+        $propertyConditionDisclaimer->heat_pump_age                = $data['heat_pump_age'];
+        $propertyConditionDisclaimer->central_heating_age          = $data['central_heating_age'];
+        $propertyConditionDisclaimer->central_air_conditioning_age = $data['central_air_conditioning_age'];
+        $propertyConditionDisclaimer->water_heater_age             = $data['water_heater_age'];
+        if (!empty($propertyIncludes)) {
+            $propertyConditionDisclaimer->property_includes = $propertyIncludes;
+        }
+        if (isset($data['pool'])) {
+            $propertyConditionDisclaimer->pool_type = $data['pool'];
+        }
+        if (isset($data['garage'])) {
+            $propertyConditionDisclaimer->garage_type = $data['garage'];
+        }
+        if (isset($centralHeatingType)) {
+            $propertyConditionDisclaimer->central_heating_type = $centralHeatingType;
+        }
+        if (isset($centralAirConditioningType)) {
+            $propertyConditionDisclaimer->central_air_conditioning_type = $centralAirConditioningType;
+        }
+        if (isset($waterHeaterType)) {
+            $propertyConditionDisclaimer->water_heater_type = $waterHeaterType;
+        }
+        if (isset($waterSupplyType)) {
+            $propertyConditionDisclaimer->water_supply_type = $waterSupplyType;
+        }
+        if (isset($sewageDisposalType)) {
+            $propertyConditionDisclaimer->sewage_disposal_type = $sewageDisposalType;
+        }
+        if (isset($gasSupplyType)) {
+            $propertyConditionDisclaimer->gas_supply_type = $gasSupplyType;
+        }
+        $propertyConditionDisclaimer->other_items_included           = $data['other_items_included'];
+        $propertyConditionDisclaimer->best_knowledge                 = $data['bsknowledge'];
+        $propertyConditionDisclaimer->best_knowledge_explain         = $data['bsknowledge_explain'];
+        $propertyConditionDisclaimer->interior_walls                 = $data['interior_walls'];
+        $propertyConditionDisclaimer->ceilings                       = $data['ceilings'];
+        $propertyConditionDisclaimer->floors                         = $data['floors'];
+        $propertyConditionDisclaimer->windows                        = $data['windows'];
+        $propertyConditionDisclaimer->doors                          = $data['doors'];
+        $propertyConditionDisclaimer->insulation                     = $data['insulation'];
+        $propertyConditionDisclaimer->plumbing                       = $data['plumbing'];
+        $propertyConditionDisclaimer->sewer                          = $data['sewer'];
+        $propertyConditionDisclaimer->electrical_system              = $data['electrical_system'];
+        $propertyConditionDisclaimer->exterior_walls                 = $data['exterior_walls'];
+        $propertyConditionDisclaimer->roof                           = $data['roof'];
+        $propertyConditionDisclaimer->basement                       = $data['basement'];
+        $propertyConditionDisclaimer->foundation                     = $data['foundation'];
+        $propertyConditionDisclaimer->slab                           = $data['slab'];
+        $propertyConditionDisclaimer->drive_way                      = $data['driveway'];
+        $propertyConditionDisclaimer->side_walks                     = $data['sidewalks'];
+        $propertyConditionDisclaimer->central_heating                = $data['central_heating'];
+        $propertyConditionDisclaimer->heat_pump                      = $data['heat_pump'];
+        $propertyConditionDisclaimer->central_air                    = $data['central_air_conditioning'];
+        $propertyConditionDisclaimer->partb_details                  = $data['partb_details'];
+        $propertyConditionDisclaimer->any_repairs                    = $data['any_repairs'];
+        $propertyConditionDisclaimer->substances                     = $data['substances'];
+        $propertyConditionDisclaimer->features_shared                = $data['features_shared'];
+        $propertyConditionDisclaimer->any_authorized_changes         = $data['any_authorized_changes'];
+        $propertyConditionDisclaimer->most_recent_survey             = $data['most_recent_survey'];
+        $propertyConditionDisclaimer->any_change_since_latest_survey = $data['any_change_since_latest_survey'];
+        $propertyConditionDisclaimer->any_encroachments              = $data['any_encroachments'];
+        $propertyConditionDisclaimer->repairs                        = $data['repairs'];
+        $propertyConditionDisclaimer->repairs_with_building_codes    = $data['repairs_with_building_codes'];
+        $propertyConditionDisclaimer->land_fill                      = $data['landfill'];
+        $propertyConditionDisclaimer->any_settling                   = $data['any_settling'];
+        $propertyConditionDisclaimer->problems                       = $data['problems'];
+        $propertyConditionDisclaimer->requirement                    = $data['requirement'];
+        $propertyConditionDisclaimer->location                       = $data['location'];
+        $propertyConditionDisclaimer->interior                       = $data['interior'];
+        $propertyConditionDisclaimer->structural_damage              = $data['structural_damage'];
+        $propertyConditionDisclaimer->any_zoning_violations          = $data['any_zoning_violations'];
+        $propertyConditionDisclaimer->neighborhood_noise             = $data['neighborhood_noise'];
+        $propertyConditionDisclaimer->restrictions                   = $data['restrictions'];
+        $propertyConditionDisclaimer->any_common_area                = $data['any_common_area'];
+        $propertyConditionDisclaimer->any_notices                    = $data['any_notices'];
+        $propertyConditionDisclaimer->any_lawsuit                    = $data['any_lawsuit'];
+        $propertyConditionDisclaimer->any_system                     = $data['any_system'];
+        $propertyConditionDisclaimer->any_exterior                   = $data['any_exterior'];
+        $propertyConditionDisclaimer->any_finished_rooms             = $data['any_finished_rooms'];
+        $propertyConditionDisclaimer->septic_tank_for_bedrooms       = $data['septic_tank_for_bedrooms'];
+        $propertyConditionDisclaimer->any_septic_tank                = $data['any_septic_tank'];
+        $propertyConditionDisclaimer->affected                       = $data['affected'];
+        $propertyConditionDisclaimer->in_an_historical_district      = $data['in_an_historical_district'];
+        $propertyConditionDisclaimer->partc_details                  = $data['partc_details'];
+
+        $propertyConditionDisclaimer->save();
+
+
+
+
+
+//        $propertyConditionDisclaimer->interior_walls                 = config('constant.inverse_property_condition_disclaimer.'.$data['interior_walls']);
+//        $propertyConditionDisclaimer->ceilings                       = config('constant.inverse_property_condition_disclaimer.'.$data['ceilings']);
+//        $propertyConditionDisclaimer->floors                         = config('constant.inverse_property_condition_disclaimer.'.$data['floors']);
+//        $propertyConditionDisclaimer->windows                        = config('constant.inverse_property_condition_disclaimer.'.$data['windows']);
+//        $propertyConditionDisclaimer->doors                          = config('constant.inverse_property_condition_disclaimer.'.$data['doors']);
+//        $propertyConditionDisclaimer->insulation                     = config('constant.inverse_property_condition_disclaimer.'.$data['insulation']);
+//        $propertyConditionDisclaimer->plumbing                       = config('constant.inverse_property_condition_disclaimer.'.$data['plumbing']);
+//        $propertyConditionDisclaimer->sewer                          = config('constant.inverse_property_condition_disclaimer.'.$data['sewer']);
+//        $propertyConditionDisclaimer->electrical_system              = config('constant.inverse_property_condition_disclaimer.'.$data['electrical_system']);
+//        $propertyConditionDisclaimer->exterior_walls                 = config('constant.inverse_property_condition_disclaimer.'.$data['exterior_walls']);
+//        $propertyConditionDisclaimer->roof                           = config('constant.inverse_property_condition_disclaimer.'.$data['roof']);
+//        $propertyConditionDisclaimer->basement                       = config('constant.inverse_property_condition_disclaimer.'.$data['basement']);
+//        $propertyConditionDisclaimer->foundation                     = config('constant.inverse_property_condition_disclaimer.'.$data['foundation']);
+//        $propertyConditionDisclaimer->slab                           = config('constant.inverse_property_condition_disclaimer.'.$data['slab']);
+//        $propertyConditionDisclaimer->drive_way                      = config('constant.inverse_property_condition_disclaimer.'.$data['driveway']);
+//        $propertyConditionDisclaimer->side_walks                     = config('constant.inverse_property_condition_disclaimer.'.$data['sidewalks']);
+//        $propertyConditionDisclaimer->central_heating                = config('constant.inverse_property_condition_disclaimer.'.$data['central_heating']);
+//        $propertyConditionDisclaimer->heat_pump                      = config('constant.inverse_property_condition_disclaimer.'.$data['heat_pump']);
+//        $propertyConditionDisclaimer->central_air                    = config('constant.inverse_property_condition_disclaimer.'.$data['central_air_conditioning']);
+//        $propertyConditionDisclaimer->partb_details                  = config('constant.inverse_property_condition_disclaimer.'.$data['partb_details']);
+//        $propertyConditionDisclaimer->any_repairs                    = $data['any_repairs'];
+//        $propertyConditionDisclaimer->substances                     = config('constant.inverse_property_condition_disclaimer.'.$data['substances']);
+//        $propertyConditionDisclaimer->features_shared                = config('constant.inverse_property_condition_disclaimer.'.$data['features_shared']);
+//        $propertyConditionDisclaimer->any_authorized_changes         = config('constant.inverse_property_condition_disclaimer.'.$data['any_authorized_changes']);
+//        $propertyConditionDisclaimer->most_recent_survey             = config('constant.inverse_property_condition_disclaimer.'.$data['most_recent_survey']);
+//        $propertyConditionDisclaimer->any_change_since_latest_survey = config('constant.inverse_property_condition_disclaimer.'.$data['any_change_since_latest_survey']);
+//        $propertyConditionDisclaimer->any_encroachments              = config('constant.inverse_property_condition_disclaimer.'.$data['any_encroachments']);
+//        $propertyConditionDisclaimer->repairs                        = config('constant.inverse_property_condition_disclaimer.'.$data['repairs']);
+//        $propertyConditionDisclaimer->repairs_with_building_codes    = config('constant.inverse_property_condition_disclaimer.'.$data['repairs_with_building_codes']);
+//        $propertyConditionDisclaimer->land_fill                      = config('constant.inverse_property_condition_disclaimer.'.$data['landfill']);
+//        $propertyConditionDisclaimer->any_settling                   = config('constant.inverse_property_condition_disclaimer.'.$data['any_settling']);
+//        $propertyConditionDisclaimer->problems                       = config('constant.inverse_property_condition_disclaimer.'.$data['problems']);
+//        $propertyConditionDisclaimer->requirement                    = config('constant.inverse_property_condition_disclaimer.'.$data['requirement']);
+//        $propertyConditionDisclaimer->location                       = config('constant.inverse_property_condition_disclaimer.'.$data['location']);
+//        $propertyConditionDisclaimer->interior                       = config('constant.inverse_property_condition_disclaimer.'.$data['interior']);
+//        $propertyConditionDisclaimer->structural_damage              = config('constant.inverse_property_condition_disclaimer.'.$data['structural_damage']);
+//        $propertyConditionDisclaimer->any_zoning_violations          = config('constant.inverse_property_condition_disclaimer.'.$data['any_zoning_violations']);
+//        $propertyConditionDisclaimer->neighborhood_noise             = config('constant.inverse_property_condition_disclaimer.'.$data['neighborhood_noise']);
+//        $propertyConditionDisclaimer->restrictions                   = config('constant.inverse_property_condition_disclaimer.'.$data['restrictions']);
+//        $propertyConditionDisclaimer->any_common_area                = config('constant.inverse_property_condition_disclaimer.'.$data['any_common_area']);
+//        $propertyConditionDisclaimer->any_notices                    = config('constant.inverse_property_condition_disclaimer.'.$data['any_notices']);
+//        $propertyConditionDisclaimer->any_lawsuit                    = config('constant.inverse_property_condition_disclaimer.'.$data['any_lawsuit']);
+//        $propertyConditionDisclaimer->any_system                     = config('constant.inverse_property_condition_disclaimer.'.$data['any_system']);
+//        $propertyConditionDisclaimer->any_exterior                   = config('constant.inverse_property_condition_disclaimer.'.$data['any_exterior']);
+//        $propertyConditionDisclaimer->any_finished_rooms             = config('constant.inverse_property_condition_disclaimer.'.$data['any_finished_rooms']);
+//        $propertyConditionDisclaimer->septic_tank_for_bedrooms       = config('constant.inverse_property_condition_disclaimer.'.$data['septic_tank_for_bedrooms']);
+//        $propertyConditionDisclaimer->any_septic_tank                = config('constant.inverse_property_condition_disclaimer.'.$data['any_septic_tank']);
+//        $propertyConditionDisclaimer->affected                       = config('constant.inverse_property_condition_disclaimer.'.$data['affected']);
+//        $propertyConditionDisclaimer->in_an_historical_district      = config('constant.inverse_property_condition_disclaimer.'.$data['in_an_historical_district']);
+//        $propertyConditionDisclaimer->partc_details                  = $data['partc_details'];
     }
 }

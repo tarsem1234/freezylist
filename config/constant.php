@@ -503,5 +503,55 @@ return[
         'Yes' => 1,
         'No' => 2,
     ],
+    'property_condition_disclaimer' => [
+        1 => 'Yes',
+        2 => 'No',
+        3 => 'NA',
+    ],
+    'inverse_property_condition_disclaimer' => [
+        'Yes' => 1,
+        'No' => 2,
+        'NA' => 3,
+    ],
+    'property_disclaimer_occupy' => [
+        1 => 'Seller occupies property',
+        2 => 'Seller does not occupy property',
+    ],
+    'inverse_property_disclaimer_occupy' => [
+        'Seller occupies property' => 1,
+        'Seller does not occupy property' => 2,
+    ],
+    'property_disclaimer_propertyis' => [
+        1 => 'site-built home',
+        2 => 'non-site-built home',
+    ],
+    'inverse_property_disclaimer_propertyis' => [
+        'Site-built Home' => 1,
+        'Non-site-built Home' => 2,
+    ],
+    'property_disclaimer_pool' => [
+        1 => 'In-ground',
+        2 => 'Above-ground',
+    ],
+    'inverse_property_disclaimer_pool' => [
+        'In-ground' => 1,
+        'Above-ground' => 2,
+    ],
+    'property_disclaimer_garage' => [
+        1 => 'Attached',
+        2 => 'Not Attached',
+    ],
+    'inverse_property_disclaimer_garage' => [
+        'Attached' => 1,
+        'Not Attached' => 2,
+    ],
+    'property_disclaimer_best_knowledge' => [
+        1 => 'Yes',
+        2 => 'No',
+    ],
+    'inverse_property_disclaimer_best_knowledge' => [
+        'Yes' => 1,
+        'No' => 2,
+    ],
 ];
 
