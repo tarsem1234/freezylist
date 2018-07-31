@@ -30,7 +30,7 @@ body {
         height: 22px;
         margin-top: 20px;
     }
-    .form-list{
+    .form-list{ 
         background-color: #f6f6f6;
     }
     #form_text_main{
@@ -65,7 +65,6 @@ body {
     }
     .location{
         max-width:100%;
-        display:inline-block;
         .left-div {
             float: right;
             max-width: 359px;
@@ -74,7 +73,7 @@ body {
             text-align: center;
             margin-bottom: 50px;
             color: #333333;
-        }
+        }  
         .right-div {
             float: left;
             max-width: 359px;
@@ -181,7 +180,7 @@ body {
     .contact-page{ 
         .contact-button {
             margin: 20px auto;
-            margin-bottom: 20px;
+            margin-bottom: 20px; 
         }
         .location{
             .right-div {
