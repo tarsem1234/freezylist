@@ -4,9 +4,9 @@
 
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
-{{ Html::style(mix('css/contact.css')) }}
 @endsection 
 @section('content')
+
 <div class="register-page contact-page">    
     <div class="content-wrapper">
         <div class="row">
@@ -23,11 +23,11 @@
         <div class="panel panel-default">
             <div class="panel-heading">User</div>
             <div class="panel-body">
-                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
+                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                 {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                        {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -35,50 +35,50 @@
                         <?php if(isset($user)){ ?>
                         <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
                         <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
-                        {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                         <?php } else { ?>
-                        {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                         <?php } ?>
                     </div><!--col-md-6-->
                 </div><!--form-group-->               
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::password('password', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password']) }}
+                        {{ Form::password('password', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->               
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password']) }}
+                        {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->                                             
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code']) }}
+                        {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No']) }}
+                        {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
 <!--                <div class="form-group">
@@ -140,7 +140,7 @@
                         <div class="col-md-12">
                             <h4>Share Profile </h4>
                             @foreach(config('constant.share_profile') as $key=>$share)
-                            <input type="radio" id="share{{$key+1}}" name="share_profile"  value="{{$share}}">
+                            <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}">
                             <label for="share{{$key+1}}">{{$share}}</label>
                             @endforeach
                         </div><!--col-md-12-->
@@ -149,7 +149,7 @@
                         <div class="col-md-12">
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
-                            <input type="radio" id="status{{$key+1}}" name="loan_status"  value="{{$status}}">
+                            <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}">
                             <label for="status{{$key+1}}">{{$status}}</label>
                             @endforeach
                         </div><!--col-md-12-->
@@ -165,13 +165,13 @@
                              <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
                         </div>
                         <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true">
+                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
                         </div>
                         <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true">
+                            <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true" required="true">
                         </div>
                         <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true">
+                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true">
                         </div>
                          </div>
                     </div>
@@ -199,6 +199,11 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 <script>
+    
+    $(document).ready(function(){
+       $('form').validate(); 
+    });
+    
 $(document).on("change", "#fname, #mname, #lname", function () {
     var fname = $("#fname").val();
     var mname = $("#mname").val();
