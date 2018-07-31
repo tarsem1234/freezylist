@@ -1,13 +1,4 @@
-@import "app";
-@import "header";
-@import "footer";
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #f6f6f6;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
 .register-page{
     .register-banner{
         background-image:url("/img/frontend/contact-bg.jpg"); 
@@ -58,7 +49,6 @@ body {
             margin-right: 18px;
             margin-bottom: 10px ! important;
         }
-
     }
     .text-bottom{
         font-weight: 700;
@@ -85,26 +75,6 @@ body {
         -webkit-box-shadow: none;
         box-shadow: none;
     }
-    input.btn.btn-primary{
-        margin: 30px auto;
-        text-align: center;
-        border-radius: 20px;
-        border: none;
-        background: #25bbe2;
-        text-transform: uppercase;
-        display: block;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 7px 20px;
-        margin-bottom: 10px;
-    }
-    input.btn.btn-primary:hover, input.btn.btn-primary:focus, input.btn.btn-primary:active{
-        color: #25bbe2;
-        background-color: #fff;
-        border-color: #25bbe2;
-        outline: none;
-    } 
-
     .rc-anchor.rc-anchor-normal.rc-anchor-light {
         min-height: 40px;
         border: 1px solid #f0f0f0;
@@ -245,7 +215,6 @@ body {
 
     }
 }
-
 @media screen and (max-width: 767px) {
     .register-page{
         .panel {
@@ -259,7 +228,6 @@ body {
         }
     }
 }
-
 @media screen and (max-width: 480px) {
     .register-page{
         label {

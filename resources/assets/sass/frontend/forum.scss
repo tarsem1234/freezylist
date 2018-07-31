@@ -1,14 +1,11 @@
 @import "contact.scss";
-body{
-    background-color: #f6f6f6 !important; 
+@import "common.scss";
+@import "register.scss";
+body {
+    background-color: #f6f6f6 ! important;
 }
-ul, ol {
-    margin: 0;
-    padding: 0;
-}
-
 .pagination {
-        li {
+    li {
         a {
             position: relative;
             float: left;
@@ -83,47 +80,24 @@ ul, ol {
         }
     }
     .disabled {
-        a {
-            color: #777777 !important;
+        a:hover, a:focus,  a:active {
+            color: #222222 !important;
             background-color: transparent !important;
             border: none !important;
             cursor: not-allowed;
             outline: none !important;
-            &:hover {
-                color: #777777 !important;
-                background-color: transparent !important;
-                border: none !important;
-                cursor: not-allowed;
-                outline: none !important;
-            }
-            &:focus {
-                color: #777777 !important;
-                background-color: transparent !important;
-                border: none !important;
-                cursor: not-allowed;
-                outline: none !important;
-            }
         }
-    }
+    } 
     li { 
-        a {
-            &:hover {
-                color: #777777 !important;
-                background-color: transparent !important;
-                border: none !important;
-                cursor: not-allowed;
-                outline: none !important;
-            }
-            &:focus {
-                color: #777777 !important;
-                background-color: transparent !important;
-                border: none !important;
-                cursor: not-allowed;
-                outline: none !important;
-            }
+        a:hover, a:focus,  a:active {
+            color: #222222 !important;
+            background-color: transparent !important;
+            border: none !important;
+            cursor: not-allowed;
+            outline: none !important;           
         }
     }
-}
+} 
 .forum-page {
     .pagination  .disabled  span, .pagination  .disabled  span:hover{
         color: #777777;
@@ -273,7 +247,6 @@ ul, ol {
 
 }
 /*--------------------------Responsive-css--------------------------*/
-
 @media screen and (max-width: 767px){
     .forum-page {
         .input-btn {
@@ -297,19 +270,6 @@ ul, ol {
             border: 0px solid #ddd;
         }
     }
-}
-@media screen and (max-width: 480px){
-    .forum-page {
-        .pagination {
-            ul {
-                left: 28%;
-            }          
-        }
-    }
-}
-
-
-@media screen and (max-width: 767px){
     .blog-single-page{
         .contact-banner {
             margin-bottom: 20px;
@@ -332,5 +292,129 @@ ul, ol {
         }
 
     } 
-
+}
+@media screen and (max-width: 480px){
+    .forum-page {
+        .pagination {
+            ul {
+                left: 28%;
+            }          
+        }
+    }
+}
+/*--------------------------comment-page--------------------------*/
+.comment-page{
+    .panel{
+        margin: 100px 0px;
+        background-color: #fff;
+        border: 8px solid #f0f0f0;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+        box-shadow: none;
+        padding: 25px;
+        background: #FFFF;
+        .form-control {
+        resize: none;
+    }
+    }
+    .user-div {
+        h1 {
+            font-size: 22px;
+            color: #222 ;
+            font-weight: 600;
+            text-transform: capitalize;
+        }  
+        p {
+            color: #222;
+            font-weight: 400 ;
+            text-transform: capitalize;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        h5{
+            text-transform: uppercase;
+            color: #92c800;
+            margin: 0;
+            font-size: 12px;
+            float: left;
+            font-weight: 600;
+        }
+    }
+    .comment_time {
+        font-weight: 600;
+        float: left;
+        line-height: 13px;
+        font-size: 12px;
+        border-left: 1px solid #727272;
+        padding-left: 10px;
+        margin-left: 10px;
+        color: #727272;
+        text-transform: uppercase;
+    }
+    .reply-text {
+        color: #424242;
+        font-size: 20px;
+        font-weight: 400;
+        text-align: left;
+        margin: 0px 0px 30px;
+        width: 100%;
+        float: left;
+        margin-top: 40px;
+    }
+    .comment {
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 1.8rem 0;
+        padding-left: 11%;
+    }
+    .panel-heading {
+        color: #25bbe2;
+        background-color: transparent;
+        border-color: transparent;
+        text-align: center;
+        font-size: 32px;
+        clear: both;
+        border: none ;
+        margin-top: 200px;
+        border-top: 12px solid #f0f0f0 ;
+        border-radius: 92px ;
+    }
+    .comment_info {
+        float: left;
+        width: 100%;
+        margin-bottom: 10px;
+        h4 {
+            text-transform: uppercase;
+            color: #92c800;
+            margin: 0;
+            font-size: 12px;
+            float: left;
+            font-weight: 600;
+        }   
+    }
+    .comment_content {
+        border-left: 1px solid #f0f0f0 ;
+        float: left;
+        position: relative;
+        z-index: 9999999999;
+        padding-left: 20px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+@media screen and (max-width: 767px) {
+    .register-page{
+        .panel {
+            padding: 20px ;
+        }
+    }
+}
+@media screen and (max-width: 480px) {
+    .register-page{
+        .panel {
+            padding: 0px ;
+            border:0;
+        }
+    }
 }

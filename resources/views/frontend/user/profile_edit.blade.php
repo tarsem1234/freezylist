@@ -14,11 +14,11 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que ">
+<div class="container dashboard-page purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
-                @include('frontend.includes.sidebar')
+                @include('frontend.includes.sidebar') 
             </div>
             <div class="col-sm-9">
                 <div class="nested-div register-page"> 

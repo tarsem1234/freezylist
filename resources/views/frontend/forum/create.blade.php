@@ -25,14 +25,15 @@
                                 <textarea name="forum_detail" class="form-control textarea-height"></textarea>
                             </div>
                         </div>
-                        <div class="form-group signer-buttons">
-                            <div class="col-md-12">
-                                <div class="text-center">
-                                    <button type="submit" class="btn btn-default" data-dismiss="modal">submit</button>
-                                    <button type="button" class="btn btn-default reset" data-dismiss="modal">Reset</button>
-                                </div>
-                            </div><!--col-md-12-->
-                        </div><!--form-group-->
+                        <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="form-group btns-green-blue btns-text-align-right">
+                                        <button type="submit" class="btn-green button" data-dismiss="modal">submit</button>
+                                    <button type="button" class="btn-blue button" data-dismiss="modal">Reset</button>
+                                    </div>
+                                </div><!--col-md-12-->
+                            </div><!--form-group-->
+                                                                     
                         {{ Form::close() }}
                     </div>
                 </div>

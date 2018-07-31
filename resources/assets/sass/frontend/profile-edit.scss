@@ -2,6 +2,8 @@
 @import "header";
 @import "footer";
 @import "register.scss";
+@import "contact.scss";
+@import "common.scss";
 /*body {
    background-color: #f6f6f6 ;
 }
@@ -42,6 +44,7 @@
    text-align: left;
 }*/
 #profile-pic-box{
+    margin-bottom: 40px;
    img{
       width: 170px;
       height: 170px;
@@ -49,66 +52,9 @@
       margin: 0px auto;
    }
 }
-/*--------------------------register-page--------------------------*/
-/*.register-page{
-   .textarea-height{
-      min-height: 120px;
-   }
-   .form-control {
-      background-color: #fff ;
-   }
-   #formatted_address {
-      max-height: 140px;
-   }
-   .panel-heading {
-      font-weight:bold ;
-   }
-   .left-text {
-      text-align: left;
-      display: block;
-   }
-   label {
-      text-align: left ! important;
-      color: #000;
-      text-transform: uppercase;
-   }
-   #previewButton, #inputbutton {
-      float: right;
-      margin: 0px;
-      border-radius: 20px;
-      background-color: #25bbe2;
-      border-color: #25bbe2;
-      color: #ffffff; 
-      font-size: 14px;
-      font-weight: 400;
-      padding: 6px 27px  ! important;
-      margin-left: 15px;
-      text-decoration: none;
-      text-transform: uppercase;
-   }
-   #inputbutton{
-      float: none;
-      margin: 0px auto;
-      margin-top: 20px;
-
-   }
-   #profile-pic-box {
-      margin-bottom: 40px;
-   }
-   .buttonfie {
-      float: right;
-      color: #000;
-      font-size: 18px;
-      font-weight: 500;
-      text-decoration: underline;
-   }
-   .form-group label {
-      margin-bottom: 5px;
-   }
-}*/
 
 /*--------------------------comment-page--------------------------*/
-.comment-page{
+/*.comment-page{
     .panel{
         margin-bottom: 100px;
       background-color: #fff;
@@ -224,22 +170,18 @@
 
 }
 @media screen and (max-width: 767px) {
-
    .register-page{
       .panel {
          padding: 20px ;
       }
-
    }
 }
 
 @media screen and (max-width: 480px) {
-
    .register-page{
       .panel {
          padding: 0px ;
          border:0;
       }
-
    }
-}
+}*/

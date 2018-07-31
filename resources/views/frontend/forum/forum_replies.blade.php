@@ -1,10 +1,9 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Replies'))
 @section('after-styles')
-{{ Html::style(mix('css/profile-edit.css')) }}
-
+{{ Html::style(mix('css/forum.css')) }}
 @section('content')
-<div class="register-page comment-page">
+<div class="register-page comment-page contract-tools-seller-common nested-div">
     <div class="container"> 
     <div class="col-lg-12">
         <div class="col-lg-12 panel panel-default">
@@ -64,16 +63,15 @@
                                     <textarea name="forum_reply" id="reply-comment-area" class="form-control textarea-height"></textarea>
                                     <input type="hidden" name="forum_id" value="{{$forum->id}}">
                                 </div>
-                            </div>
+                            </div>                                                   
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <div class="text-center">
-                                        <button type="submit" class="btn submit" data-dismiss="modal">submit</button>
-                                        <button type="button" id="reset-comment" class="btn reset" data-dismiss="modal">Reset</button>
+                                    <div class="form-group btns-green-blue btns-text-align-right">
+                                        <button type="submit" class="btn-green button" data-dismiss="modal">submit</button>
+                                        <button type="button" id="reset-comment" class="btn-blue button" data-dismiss="modal">Reset</button>
                                     </div>
                                 </div><!--col-md-12-->
                             </div><!--form-group-->
-
                             {{Form::close()}}
                         </div><!-- panel body -->
                     </div><!-- panel -->
