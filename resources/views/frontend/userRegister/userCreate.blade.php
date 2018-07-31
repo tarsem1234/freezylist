@@ -43,7 +43,7 @@
                 </div><!--form-group-->               
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::password('password', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
+                        {{ Form::password('password', ['class' => 'form-control', 'id' => 'user_password' , 'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->               
                 <div class="form-group">
@@ -58,22 +58,22 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'required'=>true]) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'required'=>true]) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'required'=>true]) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address', 'required'=>true]) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -201,48 +201,65 @@
 <script>
     
     $(document).ready(function(){
-       $('form').validate(); 
+       $('form').validate({
+           rules: {
+               password: {
+                   minlength: 5
+               },
+               password_confirmation: {
+                   minlength: 5,
+                   equalTo: "#user_password"
+               }
+           },
+           messages: {
+               name: "Please enter your name",
+               email: "Please enter your email",
+               password: "Please enter password",
+               password_confirmation: "Please confirm your password",
+               zip_code: "Please fill zip code"
+           }
+       }); 
     });
     
-$(document).on("change", "#fname, #mname, #lname", function () {
-    var fname = $("#fname").val();
-    var mname = $("#mname").val();
-    var lname = $("#lname").val();
-    $('#signature').val(fname + ' ' + mname + ' ' + lname);
-});
+    $(document).on("change", "#fname, #mname, #lname", function () {
+        var fname = $("#fname").val();
+        var mname = $("#mname").val();
+        var lname = $("#lname").val();
+        $('#signature').val(fname + ' ' + mname + ' ' + lname);
+    });
 
-google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-    google.maps.event.addListener(places, 'place_changed', function () {
-        $('#county').val('');
-        $('#postal_code').val('');
-        $('#state').val('');
-        $('#city').val('');
-        var place = places.getPlace();
-        var address = place.formatted_address;
-        var mesg = "Address: " + address;
-        $('#formatted_address').val(address);
-        var address_components = place.address_components;
-//        console.log(address_components);
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
+    google.maps.event.addDomListener(window, 'load', function () {
+        var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+        google.maps.event.addListener(places, 'place_changed', function () {
+            $('#county').val('');
+            $('#postal_code').val('');
+            $('#state').val('');
+            $('#city').val('');
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var mesg = "Address: " + address;
+            $('#formatted_address').val(address);
+            var address_components = place.address_components;
+    //        console.log(address_components);
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
 
-                if (type == 'locality' || type == 'sublocality_level_1') {
-                    $('#city').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_1') {
-                    $('#state').val(component.long_name);
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
-                }
+                    if (type == 'locality' || type == 'sublocality_level_1') {
+                        $('#city').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_1') {
+                        $('#state').val(component.long_name);
+                    }
+                    if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        $('#county').val(component.long_name);
+                    }
+                });
             });
         });
     });
-});
 </script>
 @endsection
