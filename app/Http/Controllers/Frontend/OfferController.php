@@ -273,6 +273,7 @@ class OfferController extends Controller
         ];
 
         Session::put('OFFER',$offerArray);
+        Session::put('PROPERTY',$offer->property_id);
 
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);

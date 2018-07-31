@@ -30,10 +30,11 @@ class PropertyConditionDisclaimerRequest extends Request
         $rules = [
             'propertyage' => 'required',
             'date_of_occupancy' => 'required',
-            'occupies' => 'required',
+            'occupy' => 'required',
             'propertyis' => 'required',
             'rooftype' => 'required',
             'roofage' => 'required',
+            'bsknowledge' => 'required',
             'interior_walls' => [
                 'required',
                 Rule::in($sellerAware),
@@ -213,7 +214,7 @@ class PropertyConditionDisclaimerRequest extends Request
             ],
 //            'in_an_historical_district' => 'required',     part c condition check if yes
         ];
-        if ($this->occupies == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
+        if ($this->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
             $rules += [
                 'howlong' => 'required',
             ];

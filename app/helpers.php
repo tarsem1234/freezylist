@@ -202,4 +202,12 @@ if (!function_exists('homeRoute')) {
             return $subRegion->subregion;
         }
     }
+    function findZipCode($id)
+    {
+        if ($id) {
+            $zipCode = App\Models\ZipCode::where('id', $id)->first();
+
+            return $zipCode->zipcode;
+        }
+    }
 }

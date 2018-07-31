@@ -47,4 +47,12 @@ class Property extends Model
     {
         return $this->belongsTo('App\Models\Access\User\User');
     }
+    public function disclosure()
+    {
+        return $this->belongsTo('App\Models\PropertyConditionDisclaimer');
+    }
+    public function leadBasedPaintHazards()
+    {
+        return $this->belongsTo('App\Models\LeadBasedPaintHazards');
+    }
 }

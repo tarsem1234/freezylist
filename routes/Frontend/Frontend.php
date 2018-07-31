@@ -143,14 +143,16 @@ Route::group(['middleware' => 'auth'],
     Route::get('counter-offer/accept/{id}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
     Route::get('counter-offer/reject/{id}', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
+    // independent from contract tools
+    Route::get('disclosure-by-seller-update/{id?}', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
+    Route::get('lead-based-paint-hazards/{id?}', 'ContractToolController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
+    Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
     // Contract Tools
     //Seller
     Route::get('contract-tools', 'ContractToolController@contractTools')->name('contractTools');
     Route::get('questions-set-for-seller', 'ContractToolController@questionsSetForSeller')->name('questionsSetForSeller');
-    Route::get('add-signers-contract-sale-seller', 'ContractToolController@addSignersContractSaleSeller')->name('addSignersContractSaleSeller');
     Route::get('thank-you-to-seller-for-answer', 'ContractToolController@thankYouToSellerForAnswer')->name('thankYouToSellerForAnswer');
     Route::get('seller-property-condition-disclosure', 'ContractToolController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
-    Route::get('disclosure-by-seller-update', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
     Route::get('thankyou-pd', 'ContractToolController@thankyouPd')->name('thankyouPd');
     Route::get('questions-to-seller-property', 'ContractToolController@questionsToSellerProperty')->name('questionsToSellerProperty');
     Route::get('post-closing-questions-thankyou', 'ContractToolController@postClosingQuestionsThankyou')->name('postClosingQuestionsThankyou');

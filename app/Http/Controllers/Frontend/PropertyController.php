@@ -816,8 +816,8 @@ class PropertyController extends Controller
                     ['states' => $states, 'type' => $type]);
             }
         }
-
-        return redirect()->route('frontend.propertySearch');
+        return view('frontend.property.search_view');
+//        return redirect()->route('frontend.propertySearch');
     }
 
     public function searchedProperty(Request $request)
@@ -890,8 +890,9 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture', 'images')->latest()->get();
-        dump($search);
-        return view('frontend.property.search_view', compact('search'));
+//        dump($search);
+        return redirect()->back()->with(compact('search'));
+//        return view('frontend.property.search_view', compact('search'));
     }
 
     public function vacationSearch()
