@@ -1,5 +1,4 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | User Details')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
@@ -117,20 +116,20 @@
                             </div>
                             <!-- END MENU -->
 
-                            <div class="signer-buttons">
+                            <div class="btns-green-blue text-center">
                                 <?php if ($network) { ?>
                                     <?php
                                     if ($network->status != 0) {
                                         ?>
-                                        <a type="button"class="btn btn-default">Friend</a>
-                                        <a type="button" class="btn btn-default">Send Message</a>
+                                        <a type="button"class="button btn btn-blue">Friend</a>
+                                        <a type="button" class="button btn btn-green">Send Message</a>
                                     <?php } else { ?>
-                                        <a type="button" disabled="disabled" class="btn btn-default">Request Sent</a>
+                                        <a type="button" disabled="disabled" class="button btn btn-blue">Request Sent</a>
                                     <?php } ?>
                                 <?php } else { ?>
-                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="btn btn-default">Add to My Network</a>
+                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="button btn btn-green">Add to My Network</a>
                                 <?php } ?>
-                                <a href="{{ URL::previous() }}" type="button" class="btn btn-default">back</a>
+                                <a href="{{ URL::previous() }}" type="button" class="button btn btn-blue">back</a>
 
                             </div>
                         </div><!--profile-sidebar-->

@@ -57,8 +57,8 @@
                                 </ul>
                             </div>
                             <!-- END MENU -->
-                            <div class="profile-userbuttons text-center">
-                                <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-default">Edit Profile</a>
+                            <div class="btns-green-blue text-center">
+                                <a href="{{route('frontend.profile.edit',Auth::id())}}" type="button" class="btn btn-blue">Edit Profile</a>
                             </div>
                         </div><!--profile-sidebar-->   
                     </div>
