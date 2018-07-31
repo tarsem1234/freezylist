@@ -15,7 +15,7 @@
 
       <!-- Styles -->
       @yield('before-styles')
-      {{ Html::style(mix('css/home.css')) }}
+      {{ Html::style(mix('css/common.css')) }}
 
 
       @yield('after-styles')
@@ -40,7 +40,7 @@
                   <div class="ajax-spinner ajax-skeleton"></div>
                </div><!--loader-->
 
-            @include('includes.partials.messages')
+               @include('includes.partials.messages')
                @yield('content')
             </section><!-- /.content -->
          </div><!-- /.content-wrapper -->

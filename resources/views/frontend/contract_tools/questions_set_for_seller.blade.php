@@ -51,121 +51,121 @@
 
                   <div id="Agent" style="display: none">
                      <div class="form-group  para-text">
-                        <p class="offer-text>If Yes, What is the Real Estate Firm's Name:</p>
-                           <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id=""  name="real_estate_firm_name" value="">
+                        <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
+                        <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id=""  name="real_estate_firm_name" value="">
+                     </div>
+                     <div class="form-group  para-text">
+                        <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
+                        <input class="form-control real_estate_agent_name" min="0" placeholder="" name="commission" type="number" value="">
+                     </div>
+                     <div class="form-group  para-text">
+                        <p class="offer-text">What is the contact information for the Realtor </p>       
+                        <input class="form-control" placeholder="Full Name" name="name" type="text">
+                        <div class="offer-text">
+                           <input class="form-control seller_phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
+                        </div>
+                     </div> 
                   </div>
+
                   <div class="form-group  para-text">
-                     <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                     <input class="form-control real_estate_agent_name" min="0" placeholder="" name="commission" type="number" value="">
+                     <h5>4.  Property Occupancy/Possession Questions?</h5>
+                     <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
+                     <p class="offer-text">OR </p>
+                     <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
+                     <input type="radio" id="OccupancyYes" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
+                     <label for="OccupancyYes"><p class="m-zero">Yes</p></label>
+                     <input type="radio" id="OccupancyNo" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.No')}}">
+                     <label for="OccupancyNo"><p class="m-zero">No</p></label>
                   </div>
-                  <div class="form-group  para-text">
-                     <p class="offer-text">What is the contact information for the Realtor </p>       
-                     <input class="form-control" placeholder="Full Name" name="name" type="text">
-                     <div class="offer-text">
-                        <input class="form-control seller_phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
+
+                  <div id="Occupancy" style="display: none">
+                     <div class="form-group  para-text">                                    
+                        <p>Date seller acquired the property: </p>
+                        <input type="text" id="datepicker" class="form-control" placeholder="" name="property_vacant_date"  value="">
                      </div>
                   </div> 
-               </div>
-
-               <div class="form-group  para-text">
-                  <h5>4.  Property Occupancy/Possession Questions?</h5>
-                  <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
-                  <p class="offer-text">OR </p>
-                  <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
-                  <input type="radio" id="OccupancyYes" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
-                  <label for="OccupancyYes"><p class="m-zero">Yes</p></label>
-                  <input type="radio" id="OccupancyNo" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.No')}}">
-                  <label for="OccupancyNo"><p class="m-zero">No</p></label>
-               </div>
-
-               <div id="Occupancy" style="display: none">
-                  <div class="form-group  para-text">                                    
-                     <p>Date seller acquired the property: </p>
-                     <input type="text" id="datepicker" class="form-control" placeholder="" name="property_vacant_date"  value="">
+                  <div class="form-group btns-green-blue btns-text-align-right">
+                     <button class="btn btn-green button" id="btn-submit">Next</button>
+                     <input type="reset" class="btn btn-blue button" value="Reset">
                   </div>
-               </div> 
-               <div class="form-group btns-green-blue btns-text-align-right">
-                  <button class="btn btn-green button" id="btn-submit">Next</button>
-                  <input type="reset" class="btn btn-blue button" value="Reset">
                </div>
-            </div>
 
-            <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
-               <div class="nested-div">
-                  <div class="heading-text">
-                     <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
-                  </div>
-                  <div class="para-text">
-                     <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
-                     <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
-                     <div class="radio-btns">
-                        {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required']) }}
-                        {{ Form::label('yes-radio-btn', 'Yes',['class'=>'label-yes']) }}
-                        {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn']) }}
-                        {{ Form::label('no-radio-btn', 'No') }}
+               <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
+                  <div class="nested-div">
+                     <div class="heading-text">
+                        <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
                      </div>
-                     <div class="show-yes-radio-btn">
-                        <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
-                        <ul>
-                           <li>Please click "Add Signer(s)" below.</li>
-                           <li>Enter the co-signer's Name. </li>
-                           <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
-                           <li>Co-Signer check their email for an activation link! </li>
-                        </ul>
-                        <h4>Hold ctrl key to select multiple options:</h4>
+                     <div class="para-text">
+                        <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
+                        <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
+                        <div class="radio-btns">
+                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required']) }}
+                           {{ Form::label('yes-radio-btn', 'Yes',['class'=>'label-yes']) }}
+                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn']) }}
+                           {{ Form::label('no-radio-btn', 'No') }}
+                        </div>
+                        <div class="show-yes-radio-btn">
+                           <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
+                           <ul>
+                              <li>Please click "Add Signer(s)" below.</li>
+                              <li>Enter the co-signer's Name. </li>
+                              <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
+                              <li>Co-Signer check their email for an activation link! </li>
+                           </ul>
+                           <h4>Hold ctrl key to select multiple options:</h4>
+                        </div>
                      </div>
-                  </div>
-                  <div class="select-box-div show-yes-radio-btn">
-                     <select name="select-email[]" id="select-email" multiple="multiple">
-                        @if( isset($signers) )
-                        @foreach($signers as $signer)
-                        <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
-                        @endforeach 
-                        @endif
-                     </select>
+                     <div class="select-box-div show-yes-radio-btn">
+                        <select name="select-email[]" id="select-email" multiple="multiple">
+                           @if( isset($signers) )
+                           @foreach($signers as $signer)
+                           <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                           @endforeach 
+                           @endif
+                        </select>
+                        <div class="btns-green-blue">
+                           <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
+                        </div>
+                     </div>
                      <div class="btns-green-blue">
-                        <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
+                        <button type="button" id="question-signer-submit" class="btn btn-blue button">Submit</button>
                      </div>
-                  </div>
-                  <div class="btns-green-blue">
-                     <button type="button" id="question-signer-submit" class="btn btn-blue button">Submit</button>
                   </div>
                </div>
-            </div>
-            {{Form::close()}}
-            <div class="add-signers">
-               <div class="add-signers-form" style="display:none;">
-                  <div class="panel panel-default panel-body">
-                     <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
-                     {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
-                     <div id="usersignup-form">
-                        <div class="form-group">
-                           <div class="col-sm-12">
-                              <label for="inputEmail3" class="control-label">Name</label>
-                              <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+               {{Form::close()}}
+               <div class="add-signers">
+                  <div class="add-signers-form" style="display:none;">
+                     <div class="panel panel-default panel-body">
+                        <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                        {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
+                        <div id="usersignup-form">
+                           <div class="form-group">
+                              <div class="col-sm-12">
+                                 <label for="inputEmail3" class="control-label">Name</label>
+                                 <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                              </div>
+                           </div>
+                           <div class="form-group">                           
+                              <div class="col-sm-12">
+                                 <label for="inputEmail3" class="control-label">Email</label>
+                                 <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
+                                 <div id="emailInfo" align="left"></div>
+                              </div>
+                           </div>
+                           <div class="signer-buttons btns-green-blue"> 
+                              <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
+                              <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
+                              <a class="btn btn-blue btn-cancel button">Cancel</a>
                            </div>
                         </div>
-                        <div class="form-group">                           
-                           <div class="col-sm-12">
-                              <label for="inputEmail3" class="control-label">Email</label>
-                              <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
-                              <div id="emailInfo" align="left"></div>
-                           </div>
-                        </div>
-                        <div class="signer-buttons btns-green-blue"> 
-                           <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
-                           <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
-                           <a class="btn btn-blue btn-cancel button">Cancel</a>
-                        </div>
+                        {{ Form::close() }}
                      </div>
-                     {{ Form::close() }}
                   </div>
                </div>
             </div>
          </div>
-      </div>
-   </div><!--</col>-->
-</div><!--</row>-->
+      </div><!--</col>-->
+   </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')

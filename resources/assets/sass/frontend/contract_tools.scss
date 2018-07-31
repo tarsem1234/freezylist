@@ -1,13 +1,8 @@
 @import "register.scss";
-/*@import "profile-edit.scss";*/
-/*@import "dashboard.scss";*/
-/*@import "register.scss";*/
-@import "common.scss";
-body {  
-   font-family: 'Poppins', sans-serif;
-   background-color: #f7f7f6; 
-}
-
+@import "dashboard.scss";
+@import "profile-edit.scss";
+@import "make-an-offer.scss"; 
+/*seller-sale-pages*/
 /*thank_you_to_seller_for_answer,seller-property-condition-disclosure,post-closing-occupancy-agreement-review*/
 .questionnairer-results,.seller-property-condition-disclosure,.post-closing-occupancy-agreement-review {
    .nested-div {
@@ -129,7 +124,6 @@ body {
                }
             } 
          }
-
          .btns-green-blue {
             padding-top:0;
             .btn-blue {
@@ -164,7 +158,64 @@ body {
       }
    }
 }
+/*end*/
 
+/*common-some-pages*/
+.dis-que{ 
+   .lowercase {
+      h4 {
+         span {
+            text-transform: lowercase;
+         }
+      }
+   }
+
+   .table-bordered {
+      tbody {
+         tr {
+            td {
+               border: 1px solid #f6f6f6;
+               text-align: left;
+               font-size: 15px; 
+               color: #222222; 
+               font-weight: 400;
+            }
+            label {
+               float: left;
+               display: block; 
+               margin-bottom: 0 !important;
+            }
+            input{
+               border: 1px solid #ddd;
+            }
+         }
+      }
+
+   }  
+   .table {
+      thead {
+         &:first-child {
+            tr {
+               &:first-child {
+                  >th {
+                     border-top: 0;
+                     border-bottom: 0;
+                     border-color: #f6f6f6;
+                     font-weight: 600;
+                     color: #222222;
+                  }
+                  td {
+                     border-top: 0;
+                     border-bottom: 0;
+                     border-color: #f6f6f6;
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+/*end*/
 
 
 

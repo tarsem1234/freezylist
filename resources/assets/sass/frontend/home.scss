@@ -1,12 +1,6 @@
-@import "app";
-@import "header";
-@import "footer";
-@import "sidebar";
-@import "form-contact-us";
-@import "common-home-icon";
 @import "../plugin/owl-carousel/_owl-carousel";  
 @import "../plugin/owl-carousel/_owl-carousel-theme";
-@import "../plugin/select2/select2";
+@import "app";
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #fff; 
@@ -67,7 +61,7 @@ body {
    }
 }
 .textarea-height {
-    min-height: 150px !important;
+   min-height: 150px !important;
 }
 @media screen and (max-width: 1200px) {
    .owl-carousel {  
