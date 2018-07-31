@@ -1,10 +1,7 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Associates'))
-
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view">    
@@ -43,7 +40,6 @@
                                             <img src="{{asset('img/frontend/no_image_available.jpg')}}" style="height: 100%;" class="img-responsive" alt="profile photo">
                                             @endif
                                         </div>
-
                                         <div class="profile-usermenu">
                                             <ul class="nav">
                                                 <li>
@@ -89,8 +85,8 @@
                                             </ul>
                                         </div>
                                         <!-- END MENU -->
-                                        <div class="profile-userbuttons text-center">
-                                            <a href="{{ route('frontend.network.userDetails',$associate->to_user_id) }}" type="button" class="btn btn-default">MORE INFO</a>
+                                        <div class="btns-green-blue text-center">
+                                            <a href="{{ route('frontend.network.userDetails',$associate->to_user_id) }}" type="button" class="button btn-blue ">MORE INFO</a>
                                         </div>
                                     </div><!--profile-sidebar-->
                                 </div>

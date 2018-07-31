@@ -1,3 +1,4 @@
+@import "common.scss";
 body {
    background-color: #f6f6f6 !important; 
 }
@@ -8,7 +9,6 @@ body {
    color:#000 ;
    font-weight: bold ;
 }
-
 .dashboard-page{
    .mar-top {
       margin-top: 30px;
@@ -16,7 +16,7 @@ body {
    .table-responsive {
       overflow-x: scroll;
       z-index: -99;
-   }
+   } 
    label{
       text-transform: uppercase;
       color: #222222h4 ;
@@ -41,9 +41,9 @@ body {
    h4 {
       font-weight: bold;
       font-size: 18px;
-      margin-bottom: 20px;
+      margin:0px 0px 20px;
       color:#222222;
-   }
+   } 
    h5{
       font-size: 14px;
       line-height: 24px;
@@ -206,13 +206,6 @@ body {
 
 /***************************     profile-view    ****************************/
 .profile-view{
-   .panel {
-      margin: 10px 0px 0px ! important;
-      border:0px ! important;
-   }
-   #editprofile{ font-weight: bold;
-                 color: #000;
-   }
    .btn-default {
       margin-left:0px;
       color: #fff;
@@ -223,7 +216,6 @@ body {
       background: #25bbe2;
       font-weight: 500;
       border: none;
-      border: 1px solid #25bbe2;
    }
    .link-button1{
       background: #91c815;
@@ -241,10 +233,9 @@ body {
       background: #57c5e7;
    }
    .btn-default:hover, .btn-default:focus,  .btn-default:active  {
-      color: #25bbe2;
+      color: #fff;
       outline: none;
-      background: #fff;
-      border: 1px solid #25bbe2;
+      background: #25bbe2;
    }
    .profile-userpic {
       width: 150px;
@@ -274,7 +265,7 @@ body {
       font-weight: 600;
       margin-bottom: 40px;
    }
-   .profile-userbuttons {
+/*   .profile-userbuttons {
       text-align: center;
       margin: 10px auto;
       display: table;
@@ -292,17 +283,14 @@ body {
       padding: 8px 20px;
       color: #fff;
       min-width: 150px;
-      border: 1px solid #25bbe2;
    }
    .profile-userbuttons .btn:hover {
-      color: #25bbe2;
-      outline: none;
-      background: #fff;
-      border: 1px solid #25bbe2;
+      background: #25bbe2;
+      color: #fff;
    }
    .profile-userbuttons .btn:last-child {
       margin-right: 0px;
-   }
+   }*/
    .profile-usermenu {
       margin-top: 30px;
       ul {
@@ -363,17 +351,18 @@ td.active {
       color:#fb9678;
       line-height: 38px;
    }
-   .profile-userbuttons .btn {
+/*   .profile-userbuttons .btn {
       margin: 10px auto;
       margin-bottom: 0px;
    }
+   .profile-userbuttons{
+      margin: 0px auto;
+   }*/
    .profile-usermenu li {
       list-style: none;
       margin-bottom: 10px;
    }
-   .profile-userbuttons{
-      margin: 0px auto;
-   }
+   
 }
 
 /***************************     signer-page    ****************************/
@@ -404,7 +393,7 @@ td.active {
    .padding-space{
       padding: 20px 20px 0px;
    }
-   #addlisting-btn {
+ #addlisting-btn {
       text-align: center;
       border-radius: 20px;
       border: 2px solid #25bbe2;
@@ -416,6 +405,9 @@ td.active {
       padding: 9px 12px;
       color: #25bbe2;
       float: right;
+   }
+   #addlisting-btn:hover,  #addlisting-btn:focus{
+      outline: none;
    }
    .icon-btn{
       padding: 4px 7px;
@@ -490,7 +482,7 @@ td.active {
    }
 }
 
-.view{
+/*.view{
    font-weight: 800;
    border: 1px solid #25bbe2;
    padding: 3px 9px;
@@ -500,11 +492,15 @@ td.active {
    font-size: 13px;
 }
 .view:hover {
-   color: #25bbe2;
-   outline: none;
-   background: #fff;
+   font-weight: 800;
    border: 1px solid #25bbe2;
-}
+   padding: 3px 9px;
+   border-radius:20px;
+   background: #fff;
+   color: #25bbe2;
+   font-size: 13px;
+   outline: none;
+}*/
 
 .no-data{
    text-align: center;
@@ -519,7 +515,7 @@ td.active {
 .approved{
    color: green;
 }
-.signer-buttons {
+/*.signer-buttons {
    text-align: center;
    margin: 20px 0px;
    .btn-default {
@@ -531,16 +527,14 @@ td.active {
       border-radius: 18px;
       background: #25bbe2;
       font-weight: bold;
-      border: none;
-      border: 1px solid #25bbe2;
+      border: none; 
    }
    .btn-default:hover, .btn-default:focus,  .btn-default:active  {
-      color: #25bbe2;
+      color: #fff;
       outline: none;
-      background: #fff;
-      border: 1px solid #25bbe2;
+      background: #25bbe2;
    }
-}
+}*/
 .profile-view {
    .panel {
       margin: 10px 0px 0px;
@@ -548,6 +542,155 @@ td.active {
 }
 
 /***************************   offers-page  ****************************/
+/*.offers-page{
+   margin-top: 40px; 
+   .accept-modal {
+      .accept-modal-text {
+         margin-top: 30px;
+         width:700px;
+         .modal-header {
+            text-align: center;
+            background-color: #000;
+            h2 {
+               color: #fff;
+            }
+         }
+         .modal-body {
+            text-align: left;
+            .form-group  {
+               margin-bottom:0;
+               .modal-body-content {
+                  h4 {
+                     background: transparent;
+                     font-size: 15px;
+                     padding: 0;
+                  }
+                  ul {
+                     list-style-image: url("/img/frontend/hand.png");
+                  }
+                  .font-weight {
+                     font-weight: 600;
+                  }
+                  .btns-green-blue {
+                     .btn-green {
+                        margin: 0; 
+                     }
+                     .btn-blue { 
+                        margin-bottom: 0;
+                        padding: 9px 45px;
+                     }
+                  }
+               }
+            } 
+         }
+      }
+   }
+   .details_text {
+      margin-top: 20px;
+   }
+   .bottom_btns {
+      margin: 30px 0px;
+      width: 100%;
+      display: inline-block;
+      text-align: right;
+   }
+   .bottom_btns{
+      a{
+         margin: 30px 0px;
+      }
+   }
+   h4 {
+      background: #222;
+      color: #FFF;
+      padding: 13px;
+      margin: 0;
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: bold;
+   }
+
+   table {
+      overflow: hidden;
+      margin-top: 0;
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+      width: 100%;
+   }
+
+   span {
+      display: inline-block;
+      min-width: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      vertical-align: middle;
+      background-color: #25bbe2;
+      border-radius: 10px;
+      line-height: inherit;
+      padding: 2px 9px;
+      margin-left: 3px;
+   }
+   td {
+      text-transform: uppercase;
+      padding-left: 0;
+      text-align: center;
+   }
+
+   table {
+      overflow: hidden;
+      margin-top: 0;
+      padding: 20px;
+      border-bottom: 1px solid #ddd;
+   }
+   tr {
+      position: relative;
+      display: block;
+      padding: 10px 15px;
+      margin-bottom: -1px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding-left: 15px;
+   }
+   .download_btn {
+      color: #27bbe3;
+      font-weight: bold;
+      border-bottom: 2px solid;
+   }
+   .btn-default , .related_listing {
+      border-radius: 20px;
+      background-color: #25bbe2;
+      border-color: #25bbe2;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 400;
+      margin-left: 15px;
+      text-decoration: none;
+      text-transform: uppercase;
+      padding: 5px 25px;
+      min-width: 170px;
+      margin: 0px auto;
+      margin-bottom: 10px;
+   }
+   .related_listing {
+      background-color: #92c800;
+      border-color: #92c800;
+
+   }
+   @media screen and (max-width:768px) {
+      .bottom_btns {
+         margin: 30px 0px;
+         margin: 15px auto;
+         text-align: center;
+         min-width: 200px;
+      }
+   }
+
+}*/
+
+
 .offers-page{
    margin-top: 40px; 
    .details_text {
@@ -868,7 +1011,6 @@ td.active {
       top: 20px;
       right: 30px;
    }
-
 }
 
 /***************************   document-portal  ****************************/
@@ -877,7 +1019,7 @@ td.active {
    display: inline-block;
    width: 100%;
 
-   .center {
+   .center, h2 {
       text-align: center;
       padding-bottom: 23px;
       color: #424242;
@@ -892,14 +1034,6 @@ td.active {
       max-width: 300px;
       margin: 10px auto;
    }
-   h2, .center {
-      color: #424242;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 23px;
-      padding-bottom: 10px;
-      margin-top: 10px;
-   }
    .btn-search {
       background: #92c800;
       border: indianred;
@@ -908,7 +1042,7 @@ td.active {
       margin: 0 auto;
       overflow: hidden;
    }
-   i.fa.fa-download {
+   .fa-download {
       display: inline-block;
       line-height: 30px;
       margin-right: 10px;
@@ -933,9 +1067,13 @@ td.active {
       margin-left: 0px;
    }  
 
-   .nav-pills > li > a {
+   .nav-pills{
+       li{
+            a {
       border-radius: 0px;
    }
+       }
+   } 
    .tab-content {
       color : white;
       background-color: #fff;
@@ -985,7 +1123,7 @@ td.active {
       padding: 0 ;
       margin: 0 ;
    }
-   .signer-buttons{
+/*   .signer-buttons{
       .btn-default {
          margin-left: 0;
          padding: 8px 16px;
@@ -993,11 +1131,9 @@ td.active {
          margin-bottom: 10px;
 
       }
-   }
+   }*/
 }
 
 
-
  
-
-
+ 

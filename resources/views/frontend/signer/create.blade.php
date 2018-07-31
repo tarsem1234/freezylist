@@ -27,10 +27,10 @@
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
-                            <div class="signer-buttons">
-                                <input type="submit" class="btn btn-default" name="submit" id="" value="Submit">
-                                <input type="reset" class="btn btn-default reset" id="" value="Reset">
-                                <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="btn btn-default">Cancel</button></a>
+                            <div class="btns-green-blue">
+                                <input type="submit" class="button btn-default" name="submit" id="" value="Submit">
+                                <input type="reset" class="button btn-default reset" id="" value="Reset">
+                                <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="button btn-default">Cancel</button></a>
                             </div>
                         </div>
                         {{ Form::close() }}
@@ -38,7 +38,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> 
 </div>
 @endsection
 @section('after-scripts')

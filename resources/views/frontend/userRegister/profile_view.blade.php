@@ -1,12 +1,10 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Profile')
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-<style>#myprofile{ font-weight: bold;color: #000;}</style>
+{{ Html::style(mix('css/dashboard.css')) }} 
+<style>#myprofile{font-weight: bold; color: #000;}</style>
 @endsection 
-@section('content')
-
+@section('content') 
 <div class="dashboard-page profile-view">    
     <div class="container">
         <div class="content">
@@ -71,7 +69,6 @@
 </div><!--container-->
 </div><!--dashboard-->
 @endsection
-
 @section('after-scripts')
 <script>
 </script>
