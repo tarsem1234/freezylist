@@ -50,28 +50,30 @@ class ContractToolController extends Controller
 
     public function disclosureBySellerUpdate($id = '')
     {
-//        $propertyData = Session::get('PROPERTY');
-//
-//        if (isset($propertyData)) {
-//            $property = Property::where('id', $id)
-//                    ->with('architechture')->first();
-//        }
-//
-//        if ($id) {
-//            $property = Property::where('id', $id)
-//                    ->where('user_id', Auth::id())
-//                    ->with('architechture')->first();
-//        }
-//        if (isset($property)) {
-//            $now         = Carbon::now()->year;
-//            $from        = $property->architechture->year_built;
-//            $diffInYears = $now - $from;
-            $diffInYears = 6;
-            $property = '';
+        $propertyData = Session::get('PROPERTY');
+
+        if (isset($propertyData)) {
+            $property = Property::where('id', $id)
+                ->where('user_id', Auth::id())
+                    ->with('architechture','disclosure')->first();
+        }
+
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture','disclosure')->first();
+        }
+        dump($property->toArray());
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
             return view('frontend.contract_tools.disclosure_by_seller_update',
                 compact('diffInYears', 'property'));
-//        }
-//
+        }
+            return view('frontend.contract_tools.disclosure_by_seller_update');
+
 //        return redirect()->back();
     }
 

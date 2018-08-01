@@ -161,7 +161,7 @@ Route::group(['middleware' => 'auth'],
 
     Route::post('save-seller-questionnaire', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
     Route::post('save-questions-to-seller-post-closing', 'ContractToolController@saveQuestionSellerPostClosing')->name('saveQuestionSellerPostClosing');
-    Route::post('save-seller-property-condition-disclosure', 'ContractToolController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
+    Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
 
     //Buyer Side
     Route::get('summary-key-terms-for-buyer', 'ContractToolController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');
