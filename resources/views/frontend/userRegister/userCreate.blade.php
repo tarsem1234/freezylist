@@ -21,7 +21,7 @@
     </div>
     <div class="col-md-6 col-md-offset-3">
         <div class="panel panel-default">
-            <div class="panel-heading">User</div>
+            <!--<div class="panel-heading">User</div>-->
             <div class="panel-body">
                 {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                 {{ Form::hidden('user_type', config('constant.user_type.3')) }}
@@ -58,22 +58,22 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address']) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -181,9 +181,9 @@
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="" aria-invalid="false">
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group btns-green-blue">
                         <div class="text-center">
-                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Create">
+                            <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Create">
                         </div>
                     </div>
                 {{ Form::close() }}
@@ -203,21 +203,55 @@
     $(document).ready(function(){
        $('form').validate({
            rules: {
+               email: {
+                   email: true
+               },
                password: {
                    minlength: 5
                },
                password_confirmation: {
                    minlength: 5,
                    equalTo: "#user_password"
+               },
+               share_profile: {
+                   required: true
+               },
+               loan_status: {
+                   required: true
                }
            },
            messages: {
                name: "Please enter your name",
-               email: "Please enter your email",
-               password: "Please enter password",
-               password_confirmation: "Please confirm your password",
-               zip_code: "Please fill zip code"
-           }
+               email: "Please enter valid email address",
+               password: {
+                   required: "Please provide a password",
+                   minlength: "Your password must be at least 5 characters long"
+               },
+               password_confirmation: {
+                   required: "Please provide a password",
+                   minlength: "Your password must be at least 5 characters long",
+                   equalTo: "Please enter the same password as above"
+               },
+               phone_no: "Please enter your phone number",
+               zip_code: "Please fill zip code",
+               share_profile: {
+                   required: "Please select profile status"
+               },
+               loan_status: {
+                   required: "Please select loan status"
+               }
+           },
+            errorPlacement: function(error, element) 
+            {
+                if ( element.is(":radio") ) 
+                {
+                    error.appendTo( element.parents('.form-group') );
+                }
+                else 
+                { // This is the default behavior 
+                    error.insertAfter( element );
+                }
+             }
        }); 
     });
     

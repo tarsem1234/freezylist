@@ -8,10 +8,11 @@
     body {
         background-color: #fff !important;
     }
+   
 </style>
 @endsection 
-
 @section('content')
+
 <div class="contact-page body-color search">
     <div class="content-wrapper">
         <div class="row">
@@ -125,8 +126,8 @@
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-top:25px;">
-                        <div class="formField form-group">
-                            <input type="submit" class="btn btn-primary" name="submit" id="inputbutton" value="Search">
+                        <div class="formField form-group btns-green-blue">
+                            <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
                         </div>
                     </div>
                 </div>
@@ -183,4 +184,14 @@
         </div>
     </div>
 <?php } ?>
+@endsection
+
+@section('after-scripts')
+
+<script>
+    $(document).ready(function(){
+        $('select').select2();
+    });
+</script>
+
 @endsection

@@ -7,6 +7,7 @@
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
+
 <div class="register-page contact-page user">   
     <div class="content-wrapper">
         <div class="row">
@@ -21,75 +22,75 @@
     </div>
     <div class="col-md-6 col-md-offset-3">
         <div class="panel panel-default">
-            <div class="panel-heading">Business User</div>
+            <!--<div class="panel-heading">Business User</div>-->
             <div class="panel-body">
                 {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
                 {{ Form::hidden('user_type', config('constant.user_type.2')) }}
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
+                        {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::password('password', ['class' => 'form-control', 'placeholder' => 'Password']) }}
+                        {{ Form::password('password', ['class' => 'form-control', 'id'=> 'business_password' , 'placeholder' => 'Password', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password']) }}
+                        {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code']) }}
-                        
+                        {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State']) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County']) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City']) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('company_address', null, ['id'=>'address','class' => 'form-control', 'placeholder' => 'Company Address']) }}
+                        {{ Form::textarea('company_address', null, ['id'=>'address','class' => 'form-control', 'placeholder' => 'Company Address', 'disabled'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::number('phone_no', '', ['class' => 'form-control',  'min="0"',  'placeholder' => 'Phone No']) }}
+                        {{ Form::number('phone_no', '', ['class' => 'form-control',  'min="0"',  'placeholder' => 'Phone No', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website']) }}
+                        {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website', 'required'=>true ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-                <div class="form-group">
+                <div class="form-group industry-selection">
                     <div class="col-md-12">
                         <div class="select formField">
-                        <select class="form-control" data-rule-required="true" name="industry" id="industry" aria-required="true">
-                            <option value="">Select Industry</option>
-                            @foreach($industries as $key => $ind)
-                            <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
-                            @endforeach
-                        </select>
+                            <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true">
+                                <option value="">Select Industry</option>
+                                @foreach($industries as $key => $ind)
+                                <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
+                                @endforeach
+                            </select>
                         </div>    
                         <div class="select__arrow"></div>
                     </div><!--col-md-6-->
@@ -97,32 +98,28 @@
                 <div class="form-group">
                     <div class="col-md-12">
                         <div class="select formField">
-                        <select class="form-control" data-rule-required="true" data-msg-required="Please enter industry" name="services[]" id="services" aria-required="true">
-                                <option value="" disabled selected hidden>Select Services</option>
-                              <div class="overSelect"></div>
-                        </select>
+                        <div class="form-control" id="services-selection" >
+                        </div>
                         </div>
                         <div class="select__arrow"></div>
-                            <div id="services-checkboxes">
-                            </div>
                     </div><!--col-md-6-->
                 </div><!--col-md-6-->
                 <div class="form-group">
                     <div class="col-md-12">
                         <div class="select formField">
-                        <select class="form-control" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
-                            <option value="">Miles of zip</option>
-                            @foreach(config('constant.area_of_service') as $area)
-                            <option value="{{ $area }}">{{ $area }}</option>
-                            @endforeach
-                        </select>
+                            <select class="form-control miles-select" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
+                                <option value="">Miles of zip</option>
+                                @foreach(config('constant.area_of_service') as $area)
+                                <option value="{{ $area }}">{{ $area }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="select__arrow"></div>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-                <div class="form-group">
+                <div class="form-group btns-green-blue">
                     <div class="text-center">
-                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Send Information">
+                        <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Send Information">
                     </div>
                 </div>
                 {{ Form::close() }}
@@ -147,13 +144,59 @@ $(document).ready(function () {
                 industry_id: parseInt($this.val()),
             },
             success: function (response) {
-                $('#services-checkboxes').children('.service-checkbox').remove();
-                $('#services-checkboxes').append(response.services);
+                $('#services-selection').children().remove();
+                $('#services-selection').append(response.services);
+                $('.service-select').select2();
             },
             error: function (error) {
             }
         });
     });
+    
+    $('.industry-select').select2();
+    $('.miles-select').select2();
+
+    // jquery validation
+    $('form').validate({
+        rules: {
+            email: {
+                email: true
+            },
+            password: {
+                minlength: 5
+            },
+            password_confirmation: {
+                minlength: 5,
+                equalTo: "#business_password"
+            },
+            company_website: {
+                url: true
+            }
+        },
+        messages: {
+            company_name: "Please enter comapny name",
+            email: "Please enter valid email address",
+            password: {
+                required: "Please provide a password",
+                minlength: "Your password must be at least 5 characters long"
+            },
+            password_confirmation: {
+                required: "Please provide a password",
+                minlength: "Your password must be at least 5 characters long",
+                equalTo: "Please enter the same password as above"
+            },
+            zip_code: "Please enter postal code",
+            phone_no: "Please provide your phone number",
+            company_website: {
+                required: "Please enter company website",
+                url: "Please enter valid address"
+            },
+            industry: "Please select industry",
+            area_of_service: "Please select miles"
+        }
+    });
+    $('.service-select').select2();
+
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
