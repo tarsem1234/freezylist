@@ -1,9 +1,7 @@
-@import "register.scss";
 @import "contract_tools.scss";
-.para-text{
-    .mar-top{
-            margin-top: 20px;
-        }
+.width{
+    max-width: 80px;
+    text-align: center;   
 }
 .register-page{
     .panel {
@@ -11,7 +9,7 @@
         background-color: transparent;
         padding: 0;
         border: 0;
-        box-shadow: none;
+        box-shadow: none;  
     }
     .form-group {
         .text-height { 
@@ -19,12 +17,6 @@
         }
         label {
             margin-bottom: 0px  ! important;                     
-        }
-        .readonly {
-            border-radius: 5px;
-            border: 1px solid #f0f0f0;
-            margin: 0 10px;
-            max-width: 120px;
         }
         .hide {
             display: none;
@@ -43,8 +35,8 @@
             opacity: 1;
             height: 45px;
         }
-        
-        
+
+
         .form-control:focus {
             outline: #f0f0f0;
             -webkit-box-shadow: none;

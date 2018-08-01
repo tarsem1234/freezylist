@@ -1,5 +1,7 @@
 @import "common.scss";
-body {
+@import "forum.scss";
+@import "edit.scss";
+body { 
    background-color: #f6f6f6 !important; 
 }
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
@@ -85,11 +87,7 @@ body {
          width: auto;
          overflow: hidden;
       }
-   }
-
-   .icons-dashboard {
-      margin-right: 15px;
-   }
+   }   
    .edit-button, .change-button {
       margin: 20px auto;
       text-align: center;
@@ -109,6 +107,16 @@ body {
       background: transparent;
       border: 1px solid #25bbe2;
       color:#25bbe2;
+   }
+   .edit-button:hover, .edit-button:active, .edit-button:focus,{
+      background: #fff;
+      border: 1px solid #25bbe2;
+      color:#25bbe2;
+   }
+   .change-button:hover, .change-button:active, .change-button:focus,{
+      background: #25bbe2;
+      border: 1px solid #25bbe2;
+      color:#fff;
    }
    .dropbtn {
       background-color: #4CAF50;
@@ -207,21 +215,22 @@ body {
 /***************************     profile-view    ****************************/
 .profile-view{
    .btn-default {
-      margin-left:0px;
-      color: #fff;
-      text-transform: uppercase;
-      font-size: 13px;
-      padding: 6px 27px;
-      border-radius: 18px;
-      background: #25bbe2;
-      font-weight: 500;
-      border: none;
+        border-radius: 20px;
+        color: #ffffff;  
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 10px;
+        padding: 15px 23px;
+        margin-bottom: 10px;  
+        cursor: pointer;
+        text-transform: uppercase; 
+        border:1px;
    }
    .link-button1{
       background: #91c815;
    }
-   .link-button2{
-      background: #0074b9;
+   .link-button2{ 
+      background: #0074b9; 
    }
    .link-button3{
       background: #ffb463;
@@ -396,7 +405,7 @@ td.active {
  #addlisting-btn {
       text-align: center;
       border-radius: 20px;
-      border: 2px solid #25bbe2;
+      border: 1px solid #25bbe2;
       background: #fff;
       text-transform: uppercase;
       display: block;
@@ -482,7 +491,7 @@ td.active {
    }
 }
 
-/*.view{
+.view{
    font-weight: 800;
    border: 1px solid #25bbe2;
    padding: 3px 9px;
@@ -500,7 +509,7 @@ td.active {
    color: #25bbe2;
    font-size: 13px;
    outline: none;
-}*/
+}
 
 .no-data{
    text-align: center;
@@ -856,10 +865,6 @@ td.active {
       display: inline-block;
       padding: 20px 0 10px;
       margin: 0 20px;
-   }
-   .btn-default {
-      padding: 5px 15px ;
-      margin-bottom: 10px ;
    }
    .table{
       tbody {

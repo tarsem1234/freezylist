@@ -2,7 +2,6 @@
 @section ('title', ('Signer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/forum.css')) }}
 <style>#mysigner{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')

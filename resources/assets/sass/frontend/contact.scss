@@ -65,7 +65,7 @@ body {
     }
     .location{
         max-width:100%;
-        .left-div {
+        .left-div, .right-div{
             float: right;
             max-width: 359px;
             background: #f6f6f6;
@@ -73,39 +73,32 @@ body {
             text-align: center;
             margin-bottom: 50px;
             color: #333333;
+            .icon-text{
+                h4 {
+                    font-size: 18px;
+                    font-weight: 600;
+                }
+                p {
+                    min-width: 276px;
+                    min-height: 60px;
+                    font-size: 14px;
+                    font-weight: 600;
+                }
+                i{
+                    font-size: 40px;
+                    margin: 20px 0px;
+                    color: #25bbe2;
+                    padding: 20px;
+                    border: 2px solid #25bbe2;
+                    border-radius: 100%;
+                }
+/*                i.fa.fa-paper-plane-o, i.fa.fa-envelope{
+                    font-size: 40px;    
+                }*/
+            }
         }  
-        .right-div {
+        .right-div{
             float: left;
-            max-width: 359px;
-            background: #f6f6f6;
-            padding: 40px;
-            text-align: center;
-            margin-bottom: 50px;
-            color: #333333;
-        }
-        h4 {
-            font-size: 18px;
-            font-weight: 600;
-        }
-        p {
-            min-width: 276px;
-            min-height: 60px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        i{
-            font-size: 40px;
-            margin: 20px 0px;
-            color: #25bbe2;
-            padding: 20px;
-            border: 2px solid #25bbe2;
-            border-radius: 100%;
-        }
-        i.fa.fa-paper-plane-o{
-            font-size: 40px;    
-        }
-        i.fa.fa-envelope{
-            font-size: 40px;
         }
     }
     .form-control {
@@ -182,7 +175,7 @@ body {
             margin: 20px auto;
             margin-bottom: 20px; 
         }
-        .location{
+        .location{ 
             .right-div {
                 float: none;
                 margin: 0px auto;

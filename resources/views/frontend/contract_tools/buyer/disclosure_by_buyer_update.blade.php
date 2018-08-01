@@ -1,8 +1,7 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Disclosure By Seller Update'))
+@section ('title', ('Disclosure By buyer Update'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que ">
@@ -14,14 +13,14 @@
             <div class="col-sm-9">
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
-                        <h2>Property Condition Disclosure</h2>
+                        <h2 class="first-chlid">Property Condition Disclosure</h2>
                     </div>
                     <div class="para-text row mar-top">                         
 
                         <form>
                             <div class="form-group">
                                 <div class="col-sm-12">
-                                    <h4>INSTRUCTIONS TO THE SELLER</h4>
+                                    <h4 class="first-chlid">INSTRUCTIONS TO THE SELLER</h4>
                                     <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
                                 </div>
                             </div>
@@ -43,9 +42,9 @@
                                 <div class="col-md-12">
                                     <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
                                     <input type="radio" name="occupy" id="occupies" value="Seller occupies property">
-                                    <label for="occupies"><p>Seller occupies property</p></label>
+                                    <label for="occupies">Seller occupies property</label>
                                     <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
-                                    <label for="notoccupies"><p>Seller does not occupy property</p></label>
+                                    <label for="notoccupies">Seller does not occupy property</label>
                                 </div><!--col-md-12-->
                             </div>
 
@@ -60,9 +59,9 @@
                                 <div class="col-md-12">
                                     <h4>5. The property is a</h4>
                                     <input type="radio" name="propertyis" id="site-built" value="site-built home">
-                                    <label for="site-built"><p>site-built home</p> </label>
+                                    <label for="site-built">site-built home</label>
                                     <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
-                                    <label for="non-site-built"><p>non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></p> </label>
+                                    <label for="non-site-built">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
                                 </div><!--col-md-12-->
                             </div>
 
@@ -123,7 +122,7 @@
 
                             <div class="form-group">
                                 <div class="col-md-12 col-sm-12 col-xs-12">                                      
-                                    <label>A. The property includes the items checked below: </label>
+                                    <h5>A. The property includes the items checked below: </h5>
                                 </div><!--col-md-12-->
                             </div>
 
@@ -593,7 +592,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-sm-12">Other items included:</label>
+                                <h5 class="col-sm-12">Other items included:</h5>
                                 <div class="col-sm-12">
                                     <textarea type="text" rows="4" id="optional_message" class="form-control text-height" id="text-form-input"  name="other_items_included" value=""></textarea>
                                 </div>
@@ -601,7 +600,7 @@
 
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <label>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</label></br>
+                                    <h5>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</h5></br>
                                     <input type="radio" class="makeofferradio" id="selleryes" name="bsknowledge" value="Yes">
                                     <label for="selleryes">Yes</label>
                                     <input type="radio" class="makeofferradio" id="sellerNo" name="bsknowledge" value="No">
@@ -612,7 +611,7 @@
 
                             <div id="seller" style="display: none">
                                 <div class="form-group">
-                                    <label class="col-sm-12">If Yes, Please Explain:</label>
+                                    <h5 class="col-sm-12">If Yes, Please Explain:</h5>
                                     <div class="col-sm-12">
                                         <textarea type="text" rows="12" id="seller" class="form-control" name="bsknowledge"></textarea>
                                     </div>
@@ -621,7 +620,7 @@
 
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <label>B. Is Seller AWARE of any defects or malfunctions in any of the following?</label>
+                                    <h5>B. Is Seller AWARE of any defects or malfunctions in any of the following?</h5>
                                 </div><!--col-md-12-->
                             </div>    
 
@@ -631,9 +630,9 @@
                                         <thead>
                                             <tr>
                                             <th></th>
-                                            <th>Yes</th>
-                                            <th>No</th>
-                                            <th>N/A</th>
+                                            <th class="width">Yes</th>
+                                            <th class="width">No</th>
+                                            <th class="width">N/A</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -1008,13 +1007,11 @@
                                                 <input type="radio" name="Central Air Conditioning" id="Airyes" value="Yes">
                                             <label for="Airyes"></label>                     
                                             </td>
-
                                             <td><label class="radio-inline">
                                                 <input type="radio" name="Central Air Conditioning" id="AirNo" value="No">
                                                 <label for="AirNo"></label>
                                             </label>
                                             </td>
-
                                             <td><label class="radio-inline">
                                                 <input type="radio" class="radio-btn-active" name="Central Air Conditioning" id="AirNA" value="NA">
                                                 <label for="AirNA"></label>
@@ -1024,23 +1021,23 @@
                                         </tbody>
                                     </table>
                                 </div>            
-                            </div>
+                            </div>  
 
                             <div class="form-group">
-                                <label for="" class="col-sm-12 control-label">If any of the above in Part B are marked YES, please explain:</label>
+                                <h5 class="col-sm-12">If any of the above in Part B are marked YES, please explain:</h5>
                                 <div class="col-sm-12">
                                     <textarea rows="12" type="text" class="form-control text-height" id="" name="any_repairs"></textarea>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</label>
+                                <h5 for="" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</h5>
                                 <div class="col-sm-12">
                                     <textarea rows="12" type="text" class="form-control text-height" id="" name="any_repairs"></textarea>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="" class="col-sm-12 control-label">C. Is Seller AWARE of any of the following:</label>        
+                                <h5 for="" class="col-sm-12 control-label">C. Is Seller AWARE of any of the following:</h5>        
                             </div>   
 
                             <div class="form-group">
@@ -1049,9 +1046,9 @@
                                         <thead>
                                             <tr>
                                             <th></th>
-                                            <th>Yes</th>
-                                            <th>No</th>
-                                            <th>N/A</th>
+                                            <th class="width">Yes</th>
+                                            <th class="width">No</th>
+                                            <th class="width">N/A</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -1687,25 +1684,37 @@
                                     </div>
                                 </div>                                                             
                             </div> 
-                            <div class="btns-green-blue col-lg-12">
-                                <a href="#" class="btn btn-blue">Update</a>
-                            </div><!--</btns-green-blue>-->
-                        </form>
-                    </div>
-                </div>
+  <div class="btns-green-blue btns-text-align-right">
+                      <div class="col-sm-12">
+                     <input type="submit" class="btn button btn-blue" name="submit" value="Update">
+                      </div>
+                  </div>
+                  {{Form::close()}}
+               </div>
             </div>
-        </div><!--</col>-->
-    </div><!--</row>-->
+         </div>
+      </div><!--</col>-->
+   </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
+
+<!-- Here by using Id selector the datetime picker will load on this input element -->
+
+
 <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>
 <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
 <script>
 $(document).ready(function () {
+    $("#Garage").click(function () {
+    $("#Garage-option").toggle();
+});
+$("#Pool").click(function () {
+    $("#Pool-option").toggle();
+});  
     $("input[name='houseowners_associations']").click(function () {
         if ($("#chkYes").is(":checked")) {
             $("#house").show();

@@ -1,13 +1,9 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Recieved Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/forum.css')) }}
-
 @endsection
 @section('content')
-
 <div class="forum-page signer-page dashboard-page associates profile-view">
     <div class="container">
         <div class="row content">
@@ -20,8 +16,6 @@
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
                             {{--dd($offers[0]->property->property_type)--}}
-
-
                             <div id="tabs" class="">
                                 <ul  class="nav nav-pills">
                                     <li class="active">

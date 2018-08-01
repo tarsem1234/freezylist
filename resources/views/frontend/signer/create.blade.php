@@ -1,7 +1,6 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Signer Create'))
 @section('after-styles')
-{{ Html::style(mix('css/edit.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
@@ -28,9 +27,9 @@
                                 </div>
                             </div>
                             <div class="btns-green-blue">
-                                <input type="submit" class="button btn-default" name="submit" id="" value="Submit">
-                                <input type="reset" class="button btn-default reset" id="" value="Reset">
-                                <a href="{{ route('frontend.signer.index') }}"><button type="button" id="" class="button btn-default">Cancel</button></a>
+                                <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
+                                <input type="reset" class="button btn btn-green" value="Reset">
+                                <a href="{{ route('frontend.signer.index') }}"><button type="button" class="button btn btn-blue">Cancel</button></a>
                             </div>
                         </div>
                         {{ Form::close() }}

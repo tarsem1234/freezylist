@@ -20,13 +20,6 @@
     }
     .form-group {
         margin-bottom: 0;
-        label {
-            font-size: 15px; 
-            text-transform: inherit;
-            font-weight: 700;
-            color: #222222;
-            margin-right: 15px;
-        }
         p {
             font-size: 15px;
             font-weight: 400;
@@ -40,14 +33,6 @@
             font-weight: 600;
             color: #222222;
             line-height: 24px;
-        }
-        .checkbox label {
-            font-size: 14px;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: #222222;
-            margin-right: 18px;
-            margin-bottom: 10px ! important;
         }
     }
     .text-bottom{
@@ -75,139 +60,32 @@
         -webkit-box-shadow: none;
         box-shadow: none;
     }
-    .rc-anchor.rc-anchor-normal.rc-anchor-light {
-        min-height: 40px;
-        border: 1px solid #f0f0f0;
-        box-shadow: none;
-        padding: 10px;
-    }
-    .rc-anchor-light.rc-anchor-normal {
-        border: 1px solid #f0f0f0;
-        box-shadow: none;
-
-    }
-    .panel-default > .panel-heading {
-        color: #25bbe2;
-        background-color: transparent;
-        border-color: transparent;
-        text-align: center;
-        font-size: 32px;
-
-        .black-text{
-            color: #000000;
+    /*    .rc-anchor.rc-anchor-normal.rc-anchor-light {
+            min-height: 40px;
+            border: 1px solid #f0f0f0;
+            box-shadow: none;
+            padding: 10px;
         }
-    }
+        .rc-anchor-light.rc-anchor-normal {
+            border: 1px solid #f0f0f0;
+            box-shadow: none;
+    
+        }*/
+    .panel-default {
+        .panel-heading {
+            color: #25bbe2;
+            background-color: transparent;
+            border-color: transparent;
+            text-align: center;
+            font-size: 32px;
+
+            .black-text{
+                color: #000000;
+            }
+        }
+    } 
     .space{ 
         margin-top: 50px;
-    }
-    .styled-checkbox {
-        position: absolute;
-        opacity: 0;
-
-        & + label {
-            position: relative;
-            cursor: pointer;
-            padding: 0;
-        }
-        & + label:before {
-            content: '';
-            margin-right: 5px;
-            display: inline-block;
-            vertical-align: text-top;
-            width: 20px;
-            height: 20px;
-            background: white;
-            border:1px solid #ddd;
-            margin-bottom: 20px;
-            float: left;
-        }
-        &:hover + label:before {
-            background: #276993;
-        }
-        &:focus + label:before {
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
-        }
-        &:checked + label:before {
-            background: #276993;
-        }
-        &:disabled + label {
-            color: #b8b8b8;
-            cursor: auto;
-        }
-        &:disabled + label:before {
-            box-shadow: none;
-            background: #ddd;
-        }
-        &:checked + label:after {
-            content: '';
-            position: absolute;
-            left: 5px;
-            top: 9px;
-            background: white;
-            width: 3px;
-            height: 3px;
-            box-shadow: 
-                2px 0 0 white,
-                4px 0 0 white,
-                4px -2px 0 white,
-                4px -4px 0 white,
-                4px -6px 0 white,
-                4px -8px 0 white;
-            transform: rotate(45deg);
-        }
-    }
-
-    [type="radio"]:checked,
-        [type="radio"]:not(:checked) {
-        position: absolute;
-        left: -9999px;
-    }
-    [type="radio"]:checked + label,
-        [type="radio"]:not(:checked) + label
-        {
-        position: relative;
-        padding-left: 28px;
-        cursor: pointer;
-        line-height: 20px;
-        display: inline-block;
-        color: #222222;
-        margin-bottom: 20px;
-        font-size: 14px  ! important;
-    }
-    [type="radio"]:checked + label:before,
-        [type="radio"]:not(:checked) + label:before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 22px;
-        height: 22px;
-        border: 1px solid #ddd;
-        border-radius: 100%;
-        background: #fff;
-    }
-    [type="radio"]:checked + label:after,
-        [type="radio"]:not(:checked) + label:after {
-        content: '';
-        width: 14px;
-        height: 14px;
-        background: #276993;
-        position: absolute;
-        top: 4px;
-        left: 4px;
-        border-radius: 100%;
-        -webkit-transition: all 0.2s ease;
-        transition: all 0.2s ease;
-    }
-    [type="radio"]:not(:checked) + label:after {
-        opacity: 0;
-        -webkit-transform: scale(0);
-        transform: scale(0);
-    }
-    [type="radio"]:checked + label:after {
-        opacity: 1;
-        -webkit-transform: scale(1);
-        transform: scale(1);
     }
     .files {
         min-width: 264px;
@@ -225,7 +103,7 @@
                 font-size: 26px !important;
                 padding: 50px 20px !important;
             }
-        }
+        } 
     }
 }
 @media screen and (max-width: 480px) {
@@ -234,13 +112,15 @@
             float: none;
             width: 100%;
         }
-        .register-banner{
+        .register-banner{ 
             .text {
                 font-size: 25px;
             }
         }
-        .panel-heading {
-            font-size: 22px;
+        .panel-default {
+            .panel-heading {
+                font-size: 22px;
+            }
         }
         .panel {
             padding:0px;
@@ -253,18 +133,7 @@
                     margin-bottom: 15px;
                 }
             }
-            [type="radio"] + label {
-                width: 100% !important;
-                margin-bottom: 15px;
-            }
         }
-        .panel-default > .panel-heading {
-            font-size: 22px;
-        }
-        [type="radio"] + label {
-            width: 100%;
-            margin-bottom: 15px;
-        }
+
     }
 }
-
