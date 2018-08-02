@@ -1,9 +1,5 @@
-@import "app";
-@import "header";
-@import "footer";
 @import "register.scss";
 @import "contact.scss";
-@import "common.scss";
 
 #profile-pic-box{
     margin-bottom: 40px;
@@ -39,13 +35,6 @@ form .form-group .select2-container {
     width: 100% !important;
     margin-bottom: 20px;
 }
-form .form-group .select2-container .select2-selection {
-    min-height: 43px;
-    height: auto;
-    border-radius: 30px;
-    padding: 7px 7px;
-    border-color: #f0f0f0;
-}
 #services-selection li.select2-selection__choice {
     background-color: transparent;
     margin-top: 3px;
@@ -53,15 +42,9 @@ form .form-group .select2-container .select2-selection {
 .select2-container.select2-container--open .select2-dropdown--below {
     border-top: 1px solid #aaa;
 }
-form .form-group .select2-selection:focus {
-    outline: none;
-}
 form .form-group .select2-container.select2-container--open .select2-selection {
     border-top-left-radius: 22px;
     border-top-right-radius: 22px;
-}
-form .form-group span.select2-selection__arrow {
-    display: none;
 }
 form .form-group #services-selection .select2-container{
     margin-bottom: 0;

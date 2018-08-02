@@ -8,6 +8,12 @@
 @endsection
 
 @section('content')
+
+<style>
+    .select2-container .select2-selection span.select2-selection__arrow {
+        display: inline;
+    }
+</style>
 <div class="row">
    <div class="rent-listings-bg-img">
       <!--<img src="/img/frontend/common_banner.jpg" class="img-responsive" />-->
@@ -160,7 +166,7 @@
                </div>
                <div class="col-sm-2 formItem less-filter">
                   <div class="formField">
-                     <select name="pricefrom" class="form-control" id="pricefrom" onchange="mylength(pricefrom)">
+                     <select name="pricefrom" class="form-control" id="pricefrom">
                         <option value selected ="selected">Min Price</option>
                         <option value="10000">$10000</option>
                         <option value="20000">$20000</option>
@@ -439,51 +445,56 @@
 @endif
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"
+<!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"-->
 ></script>
 <script>
-                        $(document).ready(function () {
-                           var map;
-                           function initMap() {
-                              map = new google.maps.Map(document.getElementById('map'), {
-                                 center: {lat: -34.397, lng: 150.644},
-                                 zoom: 8
-                              });
-                           }
-                           initMap();
-                           $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
-                              var $this = $(this);
-                              $('.' + $this.attr('data-show')).hide().siblings().show();
-                           });
+$(document).ready(function () {
+    
+    $('select').select2();
+    $('form').validate({
+        
+    });
+    
+//    var map;
+//    function initMap() {
+//        map = new google.maps.Map(document.getElementById('map'), {
+//            center: {lat: -34.397, lng: 150.644},
+//            zoom: 8
+//        });
+//    }
+//    initMap();
+    $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+        var $this = $(this);
+        $('.' + $this.attr('data-show')).hide().siblings().show();
+    });
 
-                           $(".btn-less-filters").click(function () {
-                              $(".less-filter").hide();
-                           });
-                           $(".btn-more-filters").click(function () {
-                              $(".less-filter").show();
-                           });
+    $(".btn-less-filters").click(function () {
+       $(".less-filter").hide();
+    });
+    $(".btn-more-filters").click(function () {
+       $(".less-filter").show();
+    });
 
-                           $(document).on('click', '.btn-list-view', function () {
-                              $(".list-view").show();
-                              $(".map-view").hide();
-                           });
-                           $(document).on('click', '.btn-map-view', function () {
-                              $(".map-view").show();
-                              $(".list-view").hide();
-                           });
+    $(document).on('click', '.btn-list-view', function () {
+       $(".list-view").show();
+       $(".map-view").hide();
+    });
+    $(document).on('click', '.btn-map-view', function () {
+       $(".map-view").show();
+       $(".list-view").hide();
+    });
 
-<?php if (isset($search)) { ?>
-                              $(".map-view,list-view").show();
-                              $(".btn-search").click(function (e) {
-                                 e.preventDefault();
-                                 $(".map-view,list-view").show();
-                              });
-<?php } ?>
+    <?php if (isset($search)) { ?>
+        $(".map-view,list-view").show();
+        $(".btn-search").click(function (e) {
+           e.preventDefault();
+           $(".map-view,list-view").show();
+        });
+    <?php } ?>
 
 
-                        });
+});
 
 </script>
-
 
 @endsection   

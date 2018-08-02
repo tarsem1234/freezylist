@@ -60,7 +60,7 @@
                             <div class="form-group">
                                 <label for="" class=" control-label">Your Answer</label>
                                 <div class="">
-                                    <textarea name="forum_reply" id="reply-comment-area" class="form-control textarea-height"></textarea>
+                                    <textarea name="forum_reply" id="reply-comment-area" class="form-control textarea-height" required="true" ></textarea>
                                     <input type="hidden" name="forum_id" value="{{$forum->id}}">
                                 </div>
                             </div>                                                   
@@ -90,6 +90,12 @@
 $(document).ready(function(){
     $("#reset-comment").click(function(){
         $("#reply-comment-area").val("");
+    });
+    
+    $('form').validate({
+        messages: {
+            forum_reply: "Please leave your message"
+        }
     });
 });
 </script>

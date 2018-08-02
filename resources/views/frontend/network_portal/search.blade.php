@@ -8,6 +8,14 @@
     body {
         background-color: #fff !important;
     }
+    .contact-page .form-list input.form-control {
+        color: #444 !important;
+        font-weight: normal;
+    }
+    .contact-page .form-list input.form-control::placeholder {
+        color: #444 !important;
+        text-transform: capitalize;
+    }
    
 </style>
 @endsection 

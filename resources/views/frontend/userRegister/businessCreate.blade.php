@@ -158,15 +158,16 @@ $(document).ready(function () {
 
     // jquery validation
     $('form').validate({
+
         rules: {
             email: {
                 email: true
             },
             password: {
-                minlength: 5
+                minlength: 6
             },
             password_confirmation: {
-                minlength: 5,
+                minlength: 6,
                 equalTo: "#business_password"
             },
             company_website: {
@@ -193,9 +194,28 @@ $(document).ready(function () {
             },
             industry: "Please select industry",
             area_of_service: "Please select miles"
+        },
+        errorPlacement: function(error, element) {
+            if ( element.is("select.form-control") ) 
+            {
+                error.appendTo( element.parents('.formField') );
+            }
+            else 
+            { // This is the default behavior 
+                error.insertAfter( element );
+            }
         }
+       
     });
+    
     $('.service-select').select2();
+    
+    $('#industry').change(function(){
+        $('#industry-error').hide();
+    });
+    $('#area-of-service').change(function(){
+        $('#area-of-service-error').hide();
+    });
 
 });
 
