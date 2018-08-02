@@ -29,16 +29,16 @@
                   <div id="attorney" style="display: none">
                      <div class="form-group para-text">                                                                                                      
                         <p> a.) If Yes, What amount?</p>
-                        <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money"  name="amount_for_earnest_money" value="">
+                        <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="">
                         <p>(Generally $1,000 or &lt;1% of the sales price). </p>
                         <p> b.)  If Yes, Where will the funds be deposited?</p>
-                        <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited"  name="where_funds_deposited" value="">
+                        <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="">
                      </div> 
                   </div>
 
                   <div class="form-group para-text">
                      <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required=""></textarea>
+                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required></textarea>
                   </div>
 
                   <div class="form-group para-text">
@@ -52,17 +52,17 @@
                   <div id="Agent" style="display: none">
                      <div class="form-group  para-text">
                         <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                        <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="">
+                        <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="">
                      </div>
                      <div class="form-group  para-text">
                         <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                        <input class="form-control real_estate_agent_name" min="0" id="commission" placeholder="" name="commission" type="number" value="">
+                        <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="">
                      </div>
                      <div class="form-group  para-text">
                         <p class="offer-text">What is the contact information for the Realtor </p>       
-                        <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" name="name" type="text">
+                        <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text">
                         <div class="offer-text">
-                           <input class="form-control seller_phone real_estate_agent_name" id="phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
+                           <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
                         </div>
                      </div> 
                   </div>
@@ -81,12 +81,12 @@
                   <div id="Occupancy" style="display: none">
                      <div class="form-group  para-text">                                    
                         <p>Date seller acquired the property: </p>
-                        <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="">
+                        <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="" required>
                      </div>
                   </div> 
                   <div class="form-group btns-green-blue btns-text-align-right">
-                     <button class="btn btn-green button" id="btn-submit">Next</button>
-                     <input type="reset" class="btn btn-blue button" value="Reset">
+                     <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
+                     <button type="reset" class="btn btn-blue button">Reset</button>
                   </div>
                </div>
 
@@ -101,7 +101,7 @@
                         <div class="radio-btns">
                            {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required'=>'required']) }}
                            {{ Form::label('yes-radio-btn', 'Yes',['class'=>'label-yes']) }}
-                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn','required'=>'required']) }}
+                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn']) }}
                            {{ Form::label('no-radio-btn', 'No') }}
                         </div>
                         <div class="show-yes-radio-btn">
@@ -116,7 +116,7 @@
                         </div>
                      </div>
                      <div class="select-box-div show-yes-radio-btn">
-                        <select name="select-email[]" id="select-email" multiple="multiple">
+                        <select name="select-email[]" id="select-email" multiple="multiple" required>
                            @if( isset($signers) )
                            @foreach($signers as $signer)
                            <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
@@ -128,7 +128,7 @@
                         </div>
                      </div>
                      <div class="btns-green-blue">
-                        <button type="button" id="question-signer-submit" class="btn btn-blue button">Submit</button>
+                        <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
                      </div>
                   </div>
                </div>
@@ -142,13 +142,13 @@
                            <div class="form-group">
                               <div class="col-sm-12">
                                  <label for="inputEmail3" class="control-label">Name</label>
-                                 <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                                 <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="signer_name" aria-required="true" required>
                               </div>
                            </div>
                            <div class="form-group">                           
                               <div class="col-sm-12">
                                  <label for="inputEmail3" class="control-label">Email</label>
-                                 <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
+                                 <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required>
                                  <div id="emailInfo" align="left"></div>
                               </div>
                            </div>
@@ -173,6 +173,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.min.js"></script>
 <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js"></script>
+
 <script>
 $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
@@ -207,26 +209,20 @@ $(document).ready(function () {
    /*add_signers_contract_sale_seller*/
 
    $("#question-signer-submit").click(function () {
-
-      $("#question-signer-action").submit();
+      if ($('#select-email').val() !== '') {
+         $("#question-signer-action").submit();
+      }
    });
    $(".show-yes-radio-btn").hide();
-   $("#btn-submit").click(function () {
-      if ($('#amount_for_earnest_money').val() !== '' && $('#where_funds_deposited').val() !== '') {
-         if ($('#real_estate_firm_name').val() !== '' && $('#commission').val() !== '' && $('#name').val() !== '' && $('#phone').val() !== '') {
-            if ($('#datepicker').val() !== '') {
-
-               $('#question-seller-step1').hide();
-               $("#add-signer-step2").show();
-               return false;
-            }
-         }
+   $(document).on('click', '.btn-nxt-submit', function () {
+      form = $('#question-signer-action input, textarea,select');
+      form.validate();
+      if (form.valid() === true) {
+         $('#question-seller-step1').hide();
+         $("#add-signer-step2").show();
+      } else {
+         return false;
       }
-//      if ($('#select-email').val() !== '') {
-//         $('#question-seller-step1').hide();
-//         $("#add-signer-step2").show();
-//         return false;
-//      }
    });
    $("input[name='add_signer']").click(function () {
       if ($("#yes-radio-btn").is(":checked")) {
@@ -248,58 +244,47 @@ $(document).ready(function () {
       $(".add-signers-form").hide();
    });
 
-   $(document).on('click', '#attorneyYes,#AgentYes,#OccupancyYes,.label-yes', function (e) {
-      $('.amount_for_earnest_money').prop("required", true);
-      $('.real_estate_agent_name').prop("required", true);
-      $('.occupancy').prop("required", true);
-      $('#select-email').prop("required", true);
+
+
+
+
+   $("#newSigner").click(function (e) {
+      e.preventDefault();
+      var name = $('#name').val(),
+              email = $('#email').val();
+      console.log(name);
+      $.ajax({
+         type: 'POST',
+         dataType: 'json',
+         data: {
+            name: name,
+            email: email
+         },
+         url: "{{route('frontend.contractToolSigner')}}",
+         success: function (data) {
+            var msg = '<span>' + data.message + '</span>';
+            $('#select-email').html(msg);
+
+         },
+         error: function (data) {
+            swal("Oops", "We couldn't connect to the server!", "error");
+         }
+      });
+
+
    });
 
-//   $("#attorneyYes").click(function () {
-//      $(".amount_for_earnest_money").validate({
-//         rules: {
-////         field: {
-////            required: true
-////
-////         }
-//            amount_for_earnest_money: "required",
-//            where_funds_deposited: "required"
-//         },
-//         messages: {
-//            amount_for_earnest_money: "Please enter this field",
-//            where_funds_deposited: "hlooo"
-//         }
-//      });
-//   });
-//   $("#attorneyYes").click(function () {
-//      $(".amount_for_earnest_money").prop("required", true);
-////       $("#required_later").prop("required", true);
-//    
-//   });
-
-
-
-//    $('form').validate({
-//           rules: {
-//               password: {
-//                   minlength: 5
-//               },
-//               password_confirmation: {
-//                   minlength: 5,
-//                   equalTo: "#user_password"
-//               }
-//           },
-//           messages: {
-//               name: "Please enter your name",
-//               email: "Please enter your email",
-//               password: "Please enter password",
-//               password_confirmation: "Please confirm your password",
-//               zip_code: "Please fill zip code"
-//           }
-//       });
    /*end*/
 
 
+
+
+
 });
+
+
+
+
+
 </script>
 @endsection
