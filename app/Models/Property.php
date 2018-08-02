@@ -21,6 +21,10 @@ class Property extends Model
     {
         return $this->hasMany('App\Models\PropertyImage', 'property_id');
     }
+    public function latestImage()
+    {
+        return $this->hasOne('App\Models\PropertyImage', 'property_id')->latest();
+    }
 
     public function additional_information()
     {

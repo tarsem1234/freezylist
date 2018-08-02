@@ -186,6 +186,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('lease-agreement', 'RentContractToolController@leaseAgreement')->name('leaseAgreement');
     Route::get('thankyou-lease-agreement-landlord', 'RentContractToolController@thankyouLeaseAgreementLandlord')->name('thankyouLeaseAgreementLandlord');
 
+    Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
 
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');

@@ -129,26 +129,20 @@ class NetworkController extends Controller
 
     public function userDetails(Request $request, $id)
     {
-
-        if (Auth::check()) {
-
+        if($id != Auth::id()){
             $user = User::where('id', $id)
                     ->with('roles', 'business_profile', 'lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
-            $network = Network::where(function($query) {
-                    $query
-                        ->where('from_user_id', Auth::id())
-                        ->orWhere('to_user_id', Auth::id());
-                })->where('status',
-                    config('constant.inverse_network_request.accepted'))->first();
+            $network = Network::where('from_user_id', Auth::id())
+                        ->where('to_user_id', $id)->first();
 
 //            dump($user->toArray());
-//            dump($network);
             return view('frontend.network_portal.user_details',
                 compact('user', 'network'));
         }
+        return redirect()->back();
     }
 
     public function requestSent($id)

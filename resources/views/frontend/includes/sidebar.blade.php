@@ -54,9 +54,9 @@
                                     <span class="div-listing">4</span>
                                 </a>
                                 <ul id="submenu-Listing" class="collapse">
-                                    <li><a href="{{route('frontend.rents-home')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
-                                    <li><a href="{{route('frontend.sales-home')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
-                                    <li><a href="{{route('frontend.vacations-home')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
+                                    <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
+                                    <li><a href="{{route('frontend.property.salesList')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
+                                    <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
                                 </ul>
                             </li>
                             <li class="dropdown">

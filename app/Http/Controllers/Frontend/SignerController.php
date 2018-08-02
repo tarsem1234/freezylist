@@ -64,7 +64,7 @@ class SignerController extends Controller
             if ($exists->status == 0) {
                 $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
             } else {
-                $user->notify(new RecieverNeedsLogin($exists->confirmation_code));
+                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
             }
 
             return redirect()->route('frontend.signer.index')->with('flash_success',
@@ -188,5 +188,9 @@ class SignerController extends Controller
                 'Signer Deletion Failed.');
 //        return response()->json(['success' => true, 'message' => 'Signer Deletion Failed'],
 //                500);
+    }
+    
+    public function contractToolSigner(Request $request){
+        dd($request->all());
     }
 }

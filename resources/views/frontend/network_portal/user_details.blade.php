@@ -119,7 +119,7 @@
                             <div class="btns-green-blue text-center">
                                 <?php if ($network) { ?>
                                     <?php
-                                    if ($network->status != 0) {
+                                    if ($network->status != config('constant.inverse_network_request.pending')) {
                                         ?>
                                         <a type="button"class="button btn btn-blue">Friend</a>
                                         <a type="button" class="button btn btn-green">Send Message</a>

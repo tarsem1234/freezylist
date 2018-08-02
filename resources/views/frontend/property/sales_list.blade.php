@@ -47,7 +47,7 @@
                                             <div class="col-md-6 col-sm-12 no-padding">
                                                 <div class="listing-div-img">
                                                     <?php if ($property->images->count()) { ?>
-                                                        <img src="{{asset('storage/'.$property->images[0]->image)}}" class="img-responsive" alt="Property Image">
+                                                        <img src="{{asset('storage/'.$property->latestImage->image)}}" class="img-responsive" alt="Property Image">
                                                     <?php } else { ?>
                                                         <img src="{{url('../../img/frontend/image1.png')}}" class="img-responsive" alt="photo">
                                                     <?php } ?>
