@@ -20,49 +20,49 @@
                   </div>                                  
                   <div class="form-group para-text">
                      <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
-                     <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
+                     <input type="radio" id="attorneyYes" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
                      <label for="attorneyYes"><p class="m-zero">Yes</p></label>
-                     <input type="radio" id="attorneyNo" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.No')}}">
+                     <input type="radio" id="attorneyNo" name="earnest_money" value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                      <label for="attorneyNo"><p class="m-zero">No</p></label>
                   </div>
 
                   <div id="attorney" style="display: none">
                      <div class="form-group para-text">                                                                                                      
                         <p> a.) If Yes, What amount?</p>
-                        <input type="number" class="form-control amount_for_earnest_money" id=""  name="amount_for_earnest_money" value="">
+                        <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money"  name="amount_for_earnest_money" value="">
                         <p>(Generally $1,000 or &lt;1% of the sales price). </p>
                         <p> b.)  If Yes, Where will the funds be deposited?</p>
-                        <input type="text" class="form-control amount_for_earnest_money" id=""  name="where_funds_deposited" value="">
+                        <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited"  name="where_funds_deposited" value="">
                      </div> 
                   </div>
 
                   <div class="form-group para-text">
                      <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" required name="household_items"></textarea>
+                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required=""></textarea>
                   </div>
 
                   <div class="form-group para-text">
                      <h5>3. Do you have a Real Estate Agent?</h5>
-                     <input type="radio" id="AgentYes" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
+                     <input type="radio" id="AgentYes" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
                      <label for="AgentYes"><p class="m-zero">Yes</p></label>
-                     <input type="radio" id="AgentNo" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.No')}}">
+                     <input type="radio" id="AgentNo" name="real_estate_agent" value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                      <label for="AgentNo"><p class="m-zero">No</p></label>
                   </div>
 
                   <div id="Agent" style="display: none">
                      <div class="form-group  para-text">
                         <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                        <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id=""  name="real_estate_firm_name" value="">
+                        <input type="text" autofocus="autofocus" class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="">
                      </div>
                      <div class="form-group  para-text">
                         <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                        <input class="form-control real_estate_agent_name" min="0" placeholder="" name="commission" type="number" value="">
+                        <input class="form-control real_estate_agent_name" min="0" id="commission" placeholder="" name="commission" type="number" value="">
                      </div>
                      <div class="form-group  para-text">
                         <p class="offer-text">What is the contact information for the Realtor </p>       
-                        <input class="form-control" placeholder="Full Name" name="name" type="text">
+                        <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" name="name" type="text">
                         <div class="offer-text">
-                           <input class="form-control seller_phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
+                           <input class="form-control seller_phone real_estate_agent_name" id="phone" min="0" placeholder="Phone" name="phone" type="number" value=" ">
                         </div>
                      </div> 
                   </div>
@@ -72,16 +72,16 @@
                      <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
                      <p class="offer-text">OR </p>
                      <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
-                     <input type="radio" id="OccupancyYes" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required="required">
+                     <input type="radio" id="OccupancyYes" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
                      <label for="OccupancyYes"><p class="m-zero">Yes</p></label>
-                     <input type="radio" id="OccupancyNo" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.No')}}">
+                     <input type="radio" id="OccupancyNo" name="houseowners_associations" value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                      <label for="OccupancyNo"><p class="m-zero">No</p></label>
                   </div>
 
                   <div id="Occupancy" style="display: none">
                      <div class="form-group  para-text">                                    
                         <p>Date seller acquired the property: </p>
-                        <input type="text" id="datepicker" class="form-control" placeholder="" name="property_vacant_date"  value="">
+                        <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="">
                      </div>
                   </div> 
                   <div class="form-group btns-green-blue btns-text-align-right">
@@ -99,9 +99,9 @@
                         <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                         <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                         <div class="radio-btns">
-                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required']) }}
+                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.Yes') ,false, ['id'=>'yes-radio-btn','required'=>'required']) }}
                            {{ Form::label('yes-radio-btn', 'Yes',['class'=>'label-yes']) }}
-                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn']) }}
+                           {{  Form::radio('add_signer', config('constant.inverse_common_yes_no.No'),false , ['id'=>'no-radio-btn','required'=>'required']) }}
                            {{ Form::label('no-radio-btn', 'No') }}
                         </div>
                         <div class="show-yes-radio-btn">
@@ -181,7 +181,6 @@ $(document).ready(function () {
    $("#attorneyYes").click(function () {
       $("#attorney").show();
    });
-
    $("#attorneyNo").click(function () {
       $(".amount_for_earnest_money").val('');
       $("#attorney").hide();
@@ -189,16 +188,13 @@ $(document).ready(function () {
    $("#AgentYes").click(function () {
       $("#Agent").show();
    });
-
    $("#AgentNo").click(function () {
       $("#Agent input").val('');
       $("#Agent").hide();
    });
-
    $("#OccupancyYes").click(function () {
       $("#Occupancy").show();
    });
-
    $("#OccupancyNo").click(function () {
       $("#Occupancy input").val('');
       $("#Occupancy").hide();
@@ -214,14 +210,24 @@ $(document).ready(function () {
 
       $("#question-signer-action").submit();
    });
-
    $(".show-yes-radio-btn").hide();
    $("#btn-submit").click(function () {
-      $('#question-seller-step1').hide();
-      $("#add-signer-step2").show();
-      return false;
-   });
+      if ($('#amount_for_earnest_money').val() !== '' && $('#where_funds_deposited').val() !== '') {
+         if ($('#real_estate_firm_name').val() !== '' && $('#commission').val() !== '' && $('#name').val() !== '' && $('#phone').val() !== '') {
+            if ($('#datepicker').val() !== '') {
 
+               $('#question-seller-step1').hide();
+               $("#add-signer-step2").show();
+               return false;
+            }
+         }
+      }
+//      if ($('#select-email').val() !== '') {
+//         $('#question-seller-step1').hide();
+//         $("#add-signer-step2").show();
+//         return false;
+//      }
+   });
    $("input[name='add_signer']").click(function () {
       if ($("#yes-radio-btn").is(":checked")) {
          $(".show-yes-radio-btn").show();
@@ -235,7 +241,6 @@ $(document).ready(function () {
       $('#name').val('');
       $('#email').val('');
    });
-
    $(".btn-add-signer").click(function () {
       $(".add-signers-form").toggle();
    });
@@ -243,7 +248,57 @@ $(document).ready(function () {
       $(".add-signers-form").hide();
    });
 
+   $(document).on('click', '#attorneyYes,#AgentYes,#OccupancyYes,.label-yes', function (e) {
+      $('.amount_for_earnest_money').prop("required", true);
+      $('.real_estate_agent_name').prop("required", true);
+      $('.occupancy').prop("required", true);
+      $('#select-email').prop("required", true);
+   });
+
+//   $("#attorneyYes").click(function () {
+//      $(".amount_for_earnest_money").validate({
+//         rules: {
+////         field: {
+////            required: true
+////
+////         }
+//            amount_for_earnest_money: "required",
+//            where_funds_deposited: "required"
+//         },
+//         messages: {
+//            amount_for_earnest_money: "Please enter this field",
+//            where_funds_deposited: "hlooo"
+//         }
+//      });
+//   });
+//   $("#attorneyYes").click(function () {
+//      $(".amount_for_earnest_money").prop("required", true);
+////       $("#required_later").prop("required", true);
+//    
+//   });
+
+
+
+//    $('form').validate({
+//           rules: {
+//               password: {
+//                   minlength: 5
+//               },
+//               password_confirmation: {
+//                   minlength: 5,
+//                   equalTo: "#user_password"
+//               }
+//           },
+//           messages: {
+//               name: "Please enter your name",
+//               email: "Please enter your email",
+//               password: "Please enter password",
+//               password_confirmation: "Please confirm your password",
+//               zip_code: "Please fill zip code"
+//           }
+//       });
    /*end*/
+
 
 });
 </script>
