@@ -10,6 +10,9 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #f6f6f6; 
 }
+.panel{
+    margin-top: 40px;
+}
 .m-right{
     margin: 0px;  
 }
@@ -33,6 +36,7 @@ body {
         padding: 15px 45px; 
         cursor: pointer;
         text-transform: uppercase;
+        margin-bottom: 10px;
     }
     .btn-green {
         background-color: #92c800; 
@@ -66,6 +70,20 @@ body {
     box-shadow: none ! important;
     outline: none ! important;
 }
+.form-control[readonly]{
+    background-color: #F2F4F4 ! important;
+}
+.bottom-margin{
+            .para-text{  
+                p {
+                    margin: 0 0 20px !important;
+                }
+                h4,h5 {
+                    margin:0 0 10px !important;;
+                }
+
+            }
+        }
 /*end*/
 
 /*common-contract_tools-selling-all-pages*/
@@ -109,30 +127,30 @@ body {
             p,ul li,h4,h5 {
                 font-family: 'Poppins', sans-serif;
                 color: #222222;
-                line-height: 25px;
+                line-height: 25px; 
                 margin-bottom: 20px;
-            }  
+            }   
         }
         .btns-green-blue{
             padding-top:10px;
             text-align:right;
         }
         .lease-agreement-inner-box{
-            background: #f6f6f6;
+            background: #FBFCFC;
             width: 100%;
             display: inline-block;
         }
-        .heading-text-buyer, .heading-text, .heading-text-seller {
+        .heading-text-buyer, .heading-text-seller {
             margin-bottom: 20px;
             text-align: center;
-            color: #222222;
+            color: #222222; 
             font-weight: 600;
         }
         .buyer-details{
             .buyer-details-div {
                 padding-bottom: 20px;
-                border-bottom: 1px solid #ccc;
-                display: inline-block;
+                border-bottom: 1px solid #F2F4F4;
+                display: inline-block; 
                 width: 100%;
                 margin-bottom: 20px;
             }
@@ -174,26 +192,22 @@ form .form-group label.error {
     margin-top: -8px;
     display: block;
 }
-form .form-group .select2-container .select2-selection,
-form .select .select2-selection,
-form .formField .select2-container .select2-selection {
+
+form .select2-container .select2-selection {
     min-height: 43px;
     height: auto;
     border-radius: 30px; 
     padding: 7px 7px;
     border-color: #f0f0f0;
     font-size: 12px;
+    min-width: 150px;
 }
 
-form .form-group span.select2-selection__arrow,
-form .select span.select2-selection__arrow,
-form .formField span.select2-selection__arrow {
+form  span.select2-selection__arrow {
     display: none;
 }
 
-form .form-group .select2-selection:focus,
-form .select .select2-selection:focus,
-form .formField .select2-selection:focus {
+form .select2-selection:focus {
     outline: none;
 }
 
@@ -211,7 +225,6 @@ form .formField .select2-selection:focus {
     .styled-checkbox {
         position: absolute;
         opacity: 0;
-
         & + label {
             position: relative;
             cursor: pointer;
@@ -274,7 +287,10 @@ form .formField .select2-selection:focus {
 }
 /*checkbox-end*/
 
-.form-control {  
+.form-control { 
+    .text-height { 
+            min-height: 120px ! important;
+        }
     input[type=number]::-moz-inner-spin-button, 
     input[type=number]::-moz-outer-spin-button { 
         -webkit-appearance:  none ! important;
@@ -352,14 +368,32 @@ form .formField .select2-selection:focus {
         margin-bottom: 15px; 
     }
 }
+table{
+    #Seller-checkbox-table {
+        [type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
+    left: 16px ! important;
+        }
+        [type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after {
+    left: 19px !important;
+        }
+}
+}
 .margin-left{
     margin-left: 30px; 
     float: right;
 }
 .margin-bottom{
     margin-bottom: 20px; 
-
 }
 
 /*end-radio-button*/ 
+
+.blog-text p {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+
 

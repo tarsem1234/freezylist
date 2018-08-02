@@ -29,7 +29,7 @@
                             <div class="btns-green-blue small-buttons text-center">
                                 <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
                                 <input type="reset" class="button btn btn-green" value="Reset">
-                                <a href="{{ route('frontend.signer.index') }}"><button type="button" class="button btn btn-blue">Cancel</button></a>
+                                <a href="{{ route('frontend.signer.index') }}"><button type="button" class="btn btn-blue btn-cancel button">Cancel</button></a>
                             </div>
                         </div>
                         {{ Form::close() }}

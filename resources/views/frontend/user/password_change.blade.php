@@ -1,11 +1,11 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Change-Password'))
 @section('after-styles')
-{{ Html::style(mix('css/edit.css')) }}
+{{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
 
-<div class="login-page password">
+<div class="login-page password dashboard-page register-page">
     <div class="container">
         <div class="row">
             <div class="col-md-6 col-md-offset-3">
@@ -39,9 +39,9 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group text-center btns-green-blue">
                             <div class="col-md-12">
-                                {{ Form::submit(trans('labels.general.buttons.update'), ['class' => 'btn btn-primary', 'id' => 'change-password']) }}
+                                {{ Form::submit(trans('labels.general.buttons.update'), ['class' => 'button btn-blue', 'id' => 'change-password']) }}
                             </div>
                         </div>
 
@@ -52,5 +52,4 @@
         </div>
     </div>
 </div>
-
 @endsection
