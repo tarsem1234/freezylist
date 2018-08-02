@@ -158,9 +158,9 @@
                             </div>
                             <p></p>
                             <div class="form-group">
-                                <div class="col-sm-offset-0 col-sm-12">
-                                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Submit">
-                                    <button type="button" onclick="history.go(-1)" class="btn btn-default">Cancel</button>
+                                <div class="col-sm-12 btns-green-blue">
+                                    <input type="submit" class="btn btn-green" name="submit" id="inputbutton" value="Submit">
+                                    <button type="button" class="button btn btn-blue">Cancel</button>
                                 </div>
                             </div>
                         </form>

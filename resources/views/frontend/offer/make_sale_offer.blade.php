@@ -1,12 +1,9 @@
-
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Recieved Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/make-an-offer.css')) }}
 @endsection 
 @section('content')
-
 <div class="dashboard-page register-page make-an-offer">    
     <div class="container">
         <div class="content">
@@ -163,10 +160,9 @@
                             </div>
 
                             <div class="form-group">
-                                <div class="col-sm-offset-0 col-sm-12">
-                                    <!--   <button type="submit" class="btn btn-default">Submit</button>-->
-                                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="Submit">
-                                    <button type="button" style="margin-top:20px;" id="inputbutton"  class="btn btn-default">Cancel</button>
+                                <div class="btns-green-blue col-sm-12">
+                                    <input type="submit" class="btn btn-blue" name="submit" id="inputbutton" value="Submit">
+                                    <button type="button"  class="btn btn-green">Cancel</button>
                                 </div>
                             </div>
 

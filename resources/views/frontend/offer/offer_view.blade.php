@@ -190,10 +190,10 @@
                                     <form class="form-horizontal usersignup-form" role="form" name="confirmfav" id="lease-agreement-form-login-favorite-confirm" method="post">
                                         <div id="usersignip-form">
                                             <div class="form-group">
-                                                <div class="space">
+                                                <div class="space btns-green-blue">
                                                     <p>Are you sure you want to reject this offer?</p>
-                                                    <input type="button" class="btn btn-default" name="submit" id="inputbutton" value="Confirm" onclick="rejectrecord('170', '237');" style="width: 100px;">
-                                                    <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel" style="width: 100px;">
+                                                    <input type="button" class="btn btn-greenn" name="submit" value="Confirm" onclick="rejectrecord('170', '237');">
+                                                    <input type="button" class="btn btn-blue" name="cancel"  data-dismiss="modal" value="Cancel">
                                                 </div>
                                             </div>
                                         </div>

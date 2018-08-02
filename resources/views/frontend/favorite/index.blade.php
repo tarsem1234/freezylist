@@ -1,5 +1,4 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Favorites')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
@@ -25,15 +24,15 @@
                                                 <div class="modal-dialog">
                                                     <!-- Modal content-->
                                                     <div class="modal-content text-center">
-                                                        <div class="modal-body">
+                                                        <div class="modal-body btns-green-blue">
                                                             <p>Are you sure you want to remove this user from your favorite list?</p>
                                                         </div>
-                                                        <div class="modal-footer text-center">
-                                                            <a href="{{route('frontend.favorite.delete',$favorite->id)}}" class="btn btn-default">Confirm</a>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                        <div class="modal-footer text-center btns-green-blue">
+                                                            <a href="{{route('frontend.favorite.delete',$favorite->id)}}" class="btn btn-green">Confirm</a>
+                                                            <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>
-                                                    </div>
-                                                </div>
+                                                    </div> 
+                                                </div> 
                                             </div>
                                             <!-- SIDEBAR USERPIC -->
                                             <div class="col-md-6 col-sm-12">
@@ -95,7 +94,6 @@
                                     </div>
                                 <?php } ?>
                             </div> 
-
                         </div>
                     </div>
                 </div>

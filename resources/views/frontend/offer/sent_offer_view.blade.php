@@ -1,13 +1,7 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Sent Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>
-    p{
-        text-align: left;
-    }
-</style>
 @endsection 
 @section('content')
 <div class="container">
@@ -298,7 +292,6 @@
                             </tbody>
                         </table>
                     </div>
-                    <div  class="bottom_btns" style="text-align: right;"></div>
                     </table>
                 </div>
             </div>
