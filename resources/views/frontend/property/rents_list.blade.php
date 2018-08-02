@@ -1,5 +1,4 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Rent-Listings')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
@@ -36,9 +35,9 @@
                                                         <div class="modal-body">
                                                             <p>Are you sure you want to remove this user from your favorite list?</p>
                                                         </div>
-                                                        <div class="modal-footer text-center">
-                                                            <a href="#" class="btn btn-default">Confirm</a>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                        <div class="modal-footer btns-green-blue text-center">
+                                                            <a href="#" class="btn btn-green">Confirm</a>
+                                                            <button type="button" class="btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>
                                                     </div>
                                                 </div>

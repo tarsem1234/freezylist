@@ -19,7 +19,7 @@ body {
     padding: 80px;
     color: lightgray;
     font-size: 18px;
-    font-weight:400 !important
+    font-weight:400 !important;
 }
 
 /*btns-green-blue*/
@@ -38,6 +38,7 @@ body {
         background-color: #92c800; 
         border-color: #92c800; 
         margin-right: 15px !important;
+        border-style: solid;
     } 
     .btn-green:hover {
         color: #92c800;
@@ -116,8 +117,41 @@ body {
             padding-top:10px;
             text-align:right;
         }
+        .lease-agreement-inner-box{
+            background: #f6f6f6;
+            width: 100%;
+            display: inline-block;
+        }
+        .heading-text-buyer, .heading-text, .heading-text-seller {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #222222;
+            font-weight: 600;
+        }
+        .buyer-details{
+            .buyer-details-div {
+                padding-bottom: 20px;
+                border-bottom: 1px solid #ccc;
+                display: inline-block;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+        .bottom-margin{
+            .para-text{  
+                p {
+                    margin: 0 0 20px !important;
+                }
+                h4,h5 {
+                    margin:0 0 10px !important;;
+                }
+
+            }
+        }
     }
 }
+
+
 .m-zero {
     margin: 0 0 !important;
 }
@@ -141,21 +175,25 @@ form .form-group label.error {
     display: block;
 }
 form .form-group .select2-container .select2-selection,
-form .select .select2-selection {
+form .select .select2-selection,
+form .formField .select2-container .select2-selection {
     min-height: 43px;
     height: auto;
-    border-radius: 30px;
+    border-radius: 30px; 
     padding: 7px 7px;
     border-color: #f0f0f0;
+    font-size: 12px;
 }
 
 form .form-group span.select2-selection__arrow,
-form .select span.select2-selection__arrow {
+form .select span.select2-selection__arrow,
+form .formField span.select2-selection__arrow {
     display: none;
 }
 
 form .form-group .select2-selection:focus,
-form .select .select2-selection:focus {
+form .select .select2-selection:focus,
+form .formField .select2-selection:focus {
     outline: none;
 }
 
@@ -318,6 +356,10 @@ form .select .select2-selection:focus {
 .margin-left{
     margin-left: 30px; 
     float: right;
+}
+.margin-bottom{
+    margin-bottom: 20px; 
+
 }
 
 /*end-radio-button*/ 

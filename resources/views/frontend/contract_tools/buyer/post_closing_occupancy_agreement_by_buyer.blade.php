@@ -2,7 +2,6 @@
 @section ('title', ('post closing occupancy agreement'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">

@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -173,46 +173,70 @@
                                     .</p>
                                 </div><!--col-md-12-->
                             </div>
-                            
+
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>22.  ADDENDA, ATTACHMENTS, EXHIBITS, DISCLAIMERS, AND DISCLOSURES:   </h4>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure" name="addenda[]" id="addenda" disabled="disabled">
                                         <label for="addenda">Lead-Based Paint Disclosure<b> (required for housing constructed before 1978)</b> </label>
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox"  value="Occupancy Agreement" name="addenda[]" id="Occupancy" checked="checked">
                                         <label for="Occupancy">Post-Closing Occupancy Agreement /or Existing Lease Agreement<b> (See Stipulation B above)</b> </label>
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox" value="VA/FHA Loan Addendum" name="addenda[]" id="Addendum" checked="checked">
                                         <label for="Addendum">VA/FHA Loan Addendum<b> (required if sale involves VA or FHA financing)</b> </label>
-                                    </div> 
+                                    </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox" value="Advisory to Buyers and Sellers" name="addenda[]" id="Advisory" checked="checked">
                                         <label for="Advisory">Advisory to Buyers and Sellers </label>
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox"  value="Addendum" name="addenda[]" id="Stipulations" disabled="disabled">
                                         <label for="Stipulations">Addendum (extra page for additional Special Stipulations, if needed) </label>                                           
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
+                                    <div class="checkbox">                                       
+                                        <input type="checkbox" class="styled-checkbox"  value="" name="other" id="other" disabled="disabled">
+                                        <label for="other">Other</label>                                           
+                                    </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox"  value="Addendum" name="other" id="other" disabled="disabled">
-                                        <h5 for="other">Other</h5>
+                                        <h5 for="other"></h5>
+                                        <input type="text" class="form-control" id="text-form-input"  name="other" value="" readonly="readonly">
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">
-                                        <input type="text" class="form-control" id="text-form-input" name="other" value="" readonly="readonly" disabled="disabled">
-                                        <p><i>And the following is integral to the residential Purchase and Sale Agreements: </i></p>
+                                        <p>And the following is integral to the residential Purchase and Sale Agreements:</p>
                                     </div>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12 clearfix">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Range" value="Range" checked="checked">
                                         <label for="Range">Residential Property Condition Disclosure </label>
                                     </div>
-                                </div><!--col-md-12-->
-                            </div>                                
+                                </div><!--col-md-12--> 
+
+                            </div> 
+
                             <div class="form-group">
-                                <div class="col-md-12">
+                                <div class="col-md-12 clearfix">
                                     <h4>23. METHOD OF EXECUTION AND DELIVERY:</h4><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
                                 </div><!--col-md-12-->
                             </div>
@@ -224,7 +248,7 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>25. OFFER EXPIRATION DATE & TIME:  </h4><p><span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="offerexpiration" value="" readonly="readonly"></span>   
-                                       .If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
+                                    .If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                                 </div><!--col-md-12-->
                             </div>  
 
@@ -303,7 +327,6 @@
 
                                                 <label>IP ADDRESS:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
-
                                             </div>
                                         </div>
                                     </div>
@@ -315,7 +338,7 @@
                     </div>
                 </div>
                 </form>
-            </div>
+            </div> 
         </div><!--</col>-->
     </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->

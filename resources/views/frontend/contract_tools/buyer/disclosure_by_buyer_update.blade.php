@@ -387,7 +387,7 @@
                                         <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Pool" value="Pool">
                                         <label for="Pool">Pool  </label>
                                     </div>
-                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                    <div id="Pool-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">
                                         <input type="radio" name="pool" id="In-ground" value="In-ground">
                                         <label for="In-ground">In-ground </label>                          
                                         <input type="radio" name="pool" id="Above-ground" value="Above-ground">
@@ -395,15 +395,15 @@
                                     </div>
                                 </div><!--col-md-12-->
                             </div>
-
+ 
 
                             <div class="form-group">
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox"  name="property_includes[]" id="Garage" value="Garage">
-                                        <label for="Garage">Garage</label> 
+                                        <label for="Garage">Garage</label>   
                                     </div>
-                                    <div class="col-md-12 col-sm-12 col-xs-12">                                               
+                                    <div id="Garage-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">                                               
                                         <input type="radio" name="garage" id="Attached" value="Attached">
                                         <label for="Attached">Attached </label>
 

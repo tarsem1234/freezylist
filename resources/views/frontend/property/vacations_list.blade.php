@@ -36,9 +36,9 @@
                                                         <div class="modal-body">
                                                             <p>Are you sure you want to remove this list?</p>
                                                         </div>
-                                                        <div class="modal-footer text-center">
-                                                            <a href="#" class="btn btn-default">Confirm</a>
-                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                        <div class=" btns-green-blue text-center">
+                                                            <a href="#" class="btn btn-green">Confirm</a>
+                                                            <button type="button" class="btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>
                                                     </div>
                                                 </div>
