@@ -32,8 +32,15 @@ class ContractToolController extends Controller
     {
         $signers = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
 
+         $offerSession = Session::get('OFFER');
+
+        $sellerQuestionnaire= SellerQuestionnaire::where('offer_id',$offerSession['offer_id'])
+            ->where('user_id',Auth::id())->first();
+
+//        dump($sellerQuestionnaire->toArray());
+
         return view('frontend.contract_tools.questions_set_for_seller',
-            compact('signers'));
+            compact('signers','sellerQuestionnaire'));
     }
 
     public function thankYouToSellerForAnswer()
@@ -51,9 +58,11 @@ class ContractToolController extends Controller
     public function disclosureBySellerUpdate($id = '')
     {
         $propertyData = Session::get('PROPERTY');
+//        dump(Auth::id());
+//        dd($propertyData);
 
         if (isset($propertyData)) {
-            $property = Property::where('id', $id)
+            $property = Property::where('id', $propertyData)
                     ->where('user_id', Auth::id())
                     ->with('architechture', 'disclosure')->first();
         }
@@ -63,7 +72,7 @@ class ContractToolController extends Controller
                     ->where('user_id', Auth::id())
                     ->with('architechture', 'disclosure')->first();
         }
-        dump($property->toArray());
+//        dump($property->toArray());
         if (isset($property)) {
             $now         = Carbon::now()->year;
             $from        = $property->architechture->year_built;
@@ -85,7 +94,6 @@ class ContractToolController extends Controller
 
     public function questionsToSellerProperty()
     {
-
         return view('frontend.contract_tools.questions_to_seller_property');
     }
 

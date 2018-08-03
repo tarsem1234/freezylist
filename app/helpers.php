@@ -210,4 +210,12 @@ if (!function_exists('homeRoute')) {
             return $zipCode->zipcode;
         }
     }
+    function findSigner($id)
+    {
+        if ($id) {
+            $user = App\Models\Access\User\User::where('id', $id)->first();
+
+            return $user->email;
+        }
+    }
 }
