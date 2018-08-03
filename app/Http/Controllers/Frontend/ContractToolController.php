@@ -54,14 +54,14 @@ class ContractToolController extends Controller
 
         if (isset($propertyData)) {
             $property = Property::where('id', $id)
-                ->where('user_id', Auth::id())
-                    ->with('architechture','disclosure')->first();
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
                     ->where('user_id', Auth::id())
-                    ->with('architechture','disclosure')->first();
+                    ->with('architechture', 'disclosure')->first();
         }
         dump($property->toArray());
         if (isset($property)) {
@@ -72,7 +72,7 @@ class ContractToolController extends Controller
             return view('frontend.contract_tools.disclosure_by_seller_update',
                 compact('diffInYears', 'property'));
         }
-            return view('frontend.contract_tools.disclosure_by_seller_update');
+        return view('frontend.contract_tools.disclosure_by_seller_update');
 
 //        return redirect()->back();
     }
@@ -343,7 +343,14 @@ class ContractToolController extends Controller
     public function saveSellerPropertyConditionDisclosure(PropertyConditionDisclaimerRequest $request)
     {
 //        dd($request->all());
-        $data = $request->all();
+        $data                       = $request->all();
+        $centralHeatingType         = null;
+        $propertyIncludes           = null;
+        $centralAirConditioningType = null;
+        $waterHeaterType            = null;
+        $waterSupplyType            = null;
+        $sewageDisposalType         = null;
+        $gasSupplyType              = null;
 
         if (count($data['property_includes']) > 0) {
             $propertyIncludes = implode(',', $data['property_includes']);
@@ -368,7 +375,14 @@ class ContractToolController extends Controller
             $gasSupplyType = implode(',', $data['gas_supply_type']);
         }
 
-        $offerData = Session::get('OFFER');
+        //update disclosure
+        if (isset($request->id)) {
+            return $this->_updateSellerPropertyConditionDisclosure($request,$data,
+                    $propertyIncludes, $centralHeatingType,
+                    $centralAirConditioningType, $waterHeaterType,
+                    $waterSupplyType, $sewageDisposalType, $gasSupplyType);
+        }
+
         if ($data['property_id']) {
             $propertyId = $data['property_id'];
         } else {
@@ -377,6 +391,7 @@ class ContractToolController extends Controller
         $propertyConditionDisclaimer = new PropertyConditionDisclaimer();
 
         $propertyConditionDisclaimer->property_id                  = $propertyId;
+        $propertyConditionDisclaimer->user_id                      = Auth::id();
         $propertyConditionDisclaimer->property_age                 = $data['propertyage'];
         $propertyConditionDisclaimer->date_added                   = $data['date_of_occupancy'];
         $propertyConditionDisclaimer->occupy                       = $data['occupy'];
@@ -488,17 +503,148 @@ class ContractToolController extends Controller
         return redirect()->back();
     }
 
+    private function _updateSellerPropertyConditionDisclosure($request,$data,
+                                                              $propertyIncludes,
+                                                              $centralHeatingType,
+                                                              $centralAirConditioningType,
+                                                              $waterHeaterType,
+                                                              $waterSupplyType,
+                                                              $sewageDisposalType,
+                                                              $gasSupplyType)
+    {
+//        dd($data);
+        $input['property_id']                  = $request->id;
+        $input['user_id']                      = Auth::id();
+        $input['property_age']                 = $data['propertyage'];
+        $input['date_added']                   = $data['date_of_occupancy'];
+        $input['occupy']                       = $data['occupy'];
+        $input['how_long']                     = $data['howlong'];
+        $input['property_is']                  = $data['propertyis'];
+        $input['roof_type']                    = $data['rooftype'];
+        $input['roof_age']                     = $data['roofage'];
+        $input['house_owners_associations']    = $data['houseowners_associations'];
+        $input['name_address']                 = $data['name_address'];
+        $input['monthly_dues']                 = $data['monthly_dues'];
+        $input['transfer_fees']                = $data['transfer_fees'];
+        $input['special_assessments']          = $data['special_assessments'];
+        $input['how_many']                     = $data['howmany'];
+        $input['how_many_remotes']             = $data['how_many_remotes'];
+        $input['heat_pump_age']                = $data['heat_pump_age'];
+        $input['central_heating_age']          = $data['central_heating_age'];
+        $input['central_air_conditioning_age'] = $data['central_air_conditioning_age'];
+        $input['water_heater_age']             = $data['water_heater_age'];
+
+        if (!empty($propertyIncludes)) {
+            $input['property_includes'] = $propertyIncludes;
+        }
+        if (isset($data['pool'])) {
+            $input['pool_type'] = $data['pool'];
+        }
+        if (isset($data['garage'])) {
+            $input['garage_type'] = $data['garage'];
+        }
+        if (isset($centralHeatingType)) {
+            $input['central_heating_type'] = $centralHeatingType;
+        }
+        if (isset($centralAirConditioningType)) {
+            $input['central_air_conditioning_type'] = $centralAirConditioningType;
+        }
+        if (isset($waterHeaterType)) {
+            $input['water_heater_type'] = $waterHeaterType;
+        }
+        if (isset($waterSupplyType)) {
+            $input['water_supply_type'] = $waterSupplyType;
+        }
+        if (isset($sewageDisposalType)) {
+            $input['sewage_disposal_type'] = $sewageDisposalType;
+        }
+        if (isset($gasSupplyType)) {
+            $input['gas_supply_type'] = $gasSupplyType;
+        }
+
+        $input['other_items_included']           = $data['other_items_included'];
+        $input['best_knowledge']                 = $data['bsknowledge'];
+        $input['best_knowledge_explain']         = $data['bsknowledge_explain'];
+        $input['interior_walls']                 = $data['interior_walls'];
+        $input['ceilings']                       = $data['ceilings'];
+        $input['floors']                         = $data['floors'];
+        $input['windows']                        = $data['windows'];
+        $input['doors']                          = $data['doors'];
+        $input['insulation']                     = $data['insulation'];
+        $input['plumbing']                       = $data['plumbing'];
+        $input['sewer']                          = $data['sewer'];
+        $input['electrical_system']              = $data['electrical_system'];
+        $input['exterior_walls']                 = $data['exterior_walls'];
+        $input['roof']                           = $data['roof'];
+        $input['basement']                       = $data['basement'];
+        $input['foundation']                     = $data['foundation'];
+        $input['slab']                           = $data['slab'];
+        $input['drive_way']                      = $data['driveway'];
+        $input['side_walks']                     = $data['sidewalks'];
+        $input['central_heating']                = $data['central_heating'];
+        $input['heat_pump']                      = $data['heat_pump'];
+        $input['central_air']                    = $data['central_air_conditioning'];
+        $input['partb_details']                  = $data['partb_details'];
+        $input['any_repairs']                    = $data['any_repairs'];
+        $input['substances']                     = $data['substances'];
+        $input['features_shared']                = $data['features_shared'];
+        $input['any_authorized_changes']         = $data['any_authorized_changes'];
+        $input['most_recent_survey']             = $data['most_recent_survey'];
+        $input['any_change_since_latest_survey'] = $data['any_change_since_latest_survey'];
+        $input['any_encroachments']              = $data['any_encroachments'];
+        $input['repairs']                        = $data['repairs'];
+        $input['repairs_with_building_codes']    = $data['repairs_with_building_codes'];
+        $input['land_fill']                      = $data['landfill'];
+        $input['any_settling']                   = $data['any_settling'];
+        $input['problems']                       = $data['problems'];
+        $input['requirement']                    = $data['requirement'];
+        $input['location']                       = $data['location'];
+        $input['interior']                       = $data['interior'];
+        $input['structural_damage']              = $data['structural_damage'];
+        $input['any_zoning_violations']          = $data['any_zoning_violations'];
+        $input['neighborhood_noise']             = $data['neighborhood_noise'];
+        $input['restrictions']                   = $data['restrictions'];
+        $input['any_common_area']                = $data['any_common_area'];
+        $input['any_notices']                    = $data['any_notices'];
+        $input['any_lawsuit']                    = $data['any_lawsuit'];
+        $input['any_system']                     = $data['any_system'];
+        $input['any_exterior']                   = $data['any_exterior'];
+        $input['affected']                       = $data['affected'];
+        $input['any_finished_rooms']             = $data['any_finished_rooms'];
+        $input['septic_tank_for_bedrooms']       = $data['septic_tank_for_bedrooms'];
+        $input['any_septic_tank']                = $data['any_septic_tank'];
+        $input['in_an_historical_district']      = $data['in_an_historical_district'];
+        $input['partc_details']                  = $data['partc_details'];
+        dump(Auth::id());
+        dump($request->id);
+        dd(PropertyConditionDisclaimer::where('property_id', $request->id)
+                ->where('user_id', Auth::id())->update($input));
+            dd('in');
+            if ($data['id']) {
+
+                return redirect()->back();
+            
+
+            return redirect()->route('frontend.thankyouPd');
+        }
+        dd(Auth::id());
+        return redirect()->back();
+    }
+
     public function leadBasedPaintHazards($id = '')
     {
-        if($id){
-           $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',$id)
-               ->where('user_id',Auth::id())->first();
+        if ($id) {
+            $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',
+                        $id)
+                    ->where('user_id', Auth::id())->first();
         }
-        if(Session::get('PROPERTY')){
-           $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',Session::get('PROPERTY'))
-               ->where('user_id',Auth::id())->first();
+        if (Session::get('PROPERTY')) {
+            $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',
+                        Session::get('PROPERTY'))
+                    ->where('user_id', Auth::id())->first();
         }
-        return view('frontend.contract_tools.lead_based_paint_hazards',compact('leadBasedPaintHazards'));
+        return view('frontend.contract_tools.lead_based_paint_hazards',
+            compact('leadBasedPaintHazards'));
     }
 
     public function saveLeadBasedPaintHazards(Request $request)

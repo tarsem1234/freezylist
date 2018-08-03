@@ -56,9 +56,9 @@
                      <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">
                         <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                         <ul class="dropdown-menu" role="menu">
-                           <li><a href="{{route('frontend.propertySearch',config('constant.property_type.2'))}}">For sale</a></li>
-                           <li><a href="{{route('frontend.propertySearch',config('constant.property_type.1'))}}">For rent</a></li>
-                           <li class="last-li"><a href="{{route('frontend.vacationSearch')}}">Timeshares/VRBO</a></li>
+                           <li><a href="{{route('frontend.sales-home')}}">For sale</a></li>
+                           <li><a href="{{route('frontend.rents-home')}}">For rent</a></li>
+                           <li class="last-li"><a href="{{route('frontend.vacations-home')}}">Timeshares/VRBO</a></li>
                         </ul>
                      </li>
                      <li class="{{ (Request::is('Blog') ? 'active' : '') }}">
@@ -79,4 +79,4 @@
          </div>
       </nav>
    </header>
-
+</div>

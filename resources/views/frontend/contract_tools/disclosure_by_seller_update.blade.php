@@ -18,7 +18,8 @@
                     <div class="para-text row mar-top">
                         <?php if(isset($property)) { ?>
                         {{ Form::open(['route' => ['frontend.saveSellerPropertyConditionDisclosure',$property->id],'role' => 'form', 'method' => 'post']) }}
-                        <?php } else { ?>
+                        <input type="hidden" name="property_id" value="{{$property->id}}">
+                            <?php } else { ?>
                         {{ Form::open(['route' => 'frontend.saveSellerPropertyConditionDisclosure','role' => 'form', 'method' => 'post']) }}
                         <?php } ?>
                         <div class="col-sm-12">
@@ -26,20 +27,20 @@
                             <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the  AWARE ture and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
                         </div>
                         <div class="lowercase">
-                            <h5 for="" class="col-sm-12 control-label"> 1. Property age <span>(In Years):</span></h5>
+                            <h4 for="" class="col-sm-12 control-label"> 1. Property age <span>(In Years):</span></h4>
                             <div class="col-sm-12">
                                 <input type="number" class="form-control" min="0" name="propertyage" value="{{($diffInYears >= 1)? $diffInYears :''}}">
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-sm-12">
-                                <h5>2. Date seller acquired the property: </h5>
+                                <h4>2. Date seller acquired the property: </h4>
                                 <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="{{$property->disclosure->date_added??""}}">
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h5>3. Does seller currently occupy the property?Any Contingencies?</h5>
+                                <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
                                 <input type="radio" name="occupy" id="occupies"
                                 <?php
                                 if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
@@ -60,13 +61,13 @@
                         </div>
                         <div class="form-group">
                             <div class="col-sm-12">
-                                <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
+                                <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
                                 <input type="text" class="form-control" min="0" name="howlong" value="{{$property->disclosure->how_long??""}}" placeholder="eg: 10 months or 2 years etc.">
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h5>5. The property is a</h5>
+                                <h4>5. The property is a</h4>
                                 <input type="radio" name="propertyis" <?php
                                 if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
                                     ?>
@@ -85,7 +86,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h5>6. Roof type</h5>
+                                <h4>6. Roof type</h4>
                                 <p>a.  composition asphalt shingle, wood, metal, tile</p>
                                 <input type="text" class="form-control"  name="rooftype" value="{{$property->disclosure->roof_type??""}}">
                                 <p>b. Approx. age of roof</p>
@@ -95,7 +96,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h5>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h5>
+                                <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
 
                                 <input type="radio" id="chkYes" <?php
                                 if ($property->disclosure->house_owners_associations
@@ -624,7 +625,7 @@
                                                <?php
                                            }
                                            ?> value="{{config('constant.inverse_property_disclaimer_pool.In-ground')}}">
-                                    <label for="In-ground"><p>In-ground </p></label>
+                                    <label for="In-ground">In-ground</label>
                                     <input type="radio" name="pool" id="Above-ground" <?php
                                     if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.Above-ground')) {
                                         ?>
@@ -632,7 +633,7 @@
                                                <?php
                                            }
                                            ?>  value="{{config('constant.inverse_property_disclaimer_pool.Above-ground')}}">
-                                    <label for="Above-ground"><p>Above-ground </p></label>
+                                    <label for="Above-ground">Above-ground</label>
                                 </div>
                             </div><!--col-md-12-->
                         </div>
@@ -658,7 +659,7 @@
                                                <?php
                                            }
                                            ?> value="{{config('constant.inverse_property_disclaimer_garage.Attached')}}">
-                                    <label for="Attached"><p>Attached</p> </label>
+                                    <label for="Attached">Attached/label>
 
                                     <input type="radio" name="garage" id="Not-Attached" <?php
                                     if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Not Attached')) {
@@ -667,7 +668,7 @@
                                                <?php
                                            }
                                            ?> value="{{config('constant.inverse_property_disclaimer_garage.Not Attached')}}">
-                                    <label for="Not-Attached"><p> Not Attached</p></label>
+                                    <label for="Not-Attached"> Not Attached</label>
                                 </div>
                             </div>
                         </div><!--col-md-12-->

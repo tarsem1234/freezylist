@@ -61,9 +61,9 @@
                                                                     <div class="modal-body">
                                                                         <p>Are you sure you want to re-send the activation email to signer?</p>
                                                                     </div>
-                                                                    <div class="modal-footer btns-green-blue">
+                                                                    <div class="modal-footer btns-green-blue small-buttons">
                                                                         <a href="{{ route('frontend.resend.activation',$sign->invited_users->id) }}" type="button" class="btn btn-green">Confirm</a>
-                                                                        <button type="button" class="btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                                        <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -80,7 +80,7 @@
                                                                                       <div class="modal-footer btns-green-blue">
                                                                                           <p>Are you sure you want to delete this partner from your list?</p>
                                                                                           <a href="{{ route('frontend.delete.signer',$sign->id) }}" class="btn btn-green">Confirm</a>
-                                                                                          <a href="" class="btn btn-blue" data-dismiss="modal"">Cancel</a>
+                                                                                          <a href="" class="btn btn-blue" data-dismiss="modal">Cancel</a>
                                                                                       </div>
                                                                                   </div>
                                                                               </div>

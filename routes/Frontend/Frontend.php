@@ -110,13 +110,13 @@ Route::group(['middleware' => 'auth'],
     Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
 
     //Learning Center
-    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-    Route::get('learning-center/learning_topic/{id}',
-        'LearningCenterController@learningTopic')->name('learning.topic');
-    Route::get('learning-center/learning_session/{id}',
-        'LearningCenterController@learningSession')->name('learning.session');
-    Route::post('learning-center/learning_session/submit_answer',
-        'LearningCenterController@submitAnswer')->name('submit.answer');
+//    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+//    Route::get('learning-center/learning_topic/{id}',
+//        'LearningCenterController@learningTopic')->name('learning.topic');
+//    Route::get('learning-center/learning_session/{id}',
+//        'LearningCenterController@learningSession')->name('learning.session');
+//    Route::post('learning-center/learning_session/submit_answer',
+//        'LearningCenterController@submitAnswer')->name('submit.answer');
 
     //Favorites
     Route::get('favorites', 'FavoriteController@index')->name('favorites');
@@ -147,10 +147,11 @@ Route::group(['middleware' => 'auth'],
     Route::get('disclosure-by-seller-update/{id?}', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
     Route::get('lead-based-paint-hazards/{id?}', 'ContractToolController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
     Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
+
     // Contract Tools
     //Seller
     Route::get('contract-tools', 'ContractToolController@contractTools')->name('contractTools');
-    Route::get('questions-set-for-seller', 'ContractToolController@questionsSetForSeller')->name('questionsSetForSeller');
+    Route::get('questions-set-for-seller/{id?}', 'ContractToolController@questionsSetForSeller')->name('questionsSetForSeller');
     Route::get('thank-you-to-seller-for-answer', 'ContractToolController@thankYouToSellerForAnswer')->name('thankYouToSellerForAnswer');
     Route::get('seller-property-condition-disclosure', 'ContractToolController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
     Route::get('thankyou-pd', 'ContractToolController@thankyouPd')->name('thankyouPd');
@@ -186,6 +187,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('lease-agreement', 'RentContractToolController@leaseAgreement')->name('leaseAgreement');
     Route::get('thankyou-lease-agreement-landlord', 'RentContractToolController@thankyouLeaseAgreementLandlord')->name('thankyouLeaseAgreementLandlord');
 
+    Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
 
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
@@ -208,6 +210,7 @@ Route::group(['middleware' => 'auth'],
         'SignerController@resendActivation')->name('resend.activation');
     Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
     Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
+    require_once __DIR__.'/learning_center.php';
 });
 
 Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
