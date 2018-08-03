@@ -2,6 +2,7 @@
 @section ('title', ('Associates'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view">    
@@ -25,7 +26,7 @@
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to remove this user from your network list?</p>
                                                     </div>
-                                                    <div class="modal-footer text-center btns-green-blue small-buttons">
+                                                    <div class="text-center text-center btns-green-blue small-buttons">
                                                         <a href="{{ route('frontend.delete.connection',$associate->id) }}" class="btn btn-green">Confirm</a>
                                                         <button type="button" class="button btn-blue" data-dismiss="modal">Cancel</button>
                                                     </div>

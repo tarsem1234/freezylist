@@ -14,12 +14,11 @@
     .form-group {
         .checkbox {
             .styled-checkbox + label {
-                margin-bottom: 5px  ! important;                     
+                margin-bottom: 0px  ! important;                     
             }
         }
-        .hide {
-            display: none;
-
+        .text-height { 
+            min-height: 120px ! important;
         }
         .form-control {
             border: 1px solid #f0f0f0;
@@ -50,3 +49,4 @@
         }
     }   
 }
+  

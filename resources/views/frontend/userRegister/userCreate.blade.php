@@ -1,13 +1,14 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | User')
-
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/contact.css')) }}
+{{ Html::style(mix('css/login.css')) }}
+{{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
 
-<div class="register-page contact-page">    
+<div class="login-page register-page contact-page">    
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">

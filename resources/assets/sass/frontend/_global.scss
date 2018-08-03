@@ -20,16 +20,8 @@ body {
 }
 .form-control {
     padding: 12px 20px !important; 
-    min-height: 45px !important;
     font-family: 'Poppins', sans-serif;
     text-transform: uppercase;
-}
-.btn-default:hover, .btn-default:active, .btn-default:focus, #inputbutton:hover, #inputbutton:active, #inputbutton:focus{
-    text-decoration: none !important;
-    outline: none !important; 
-    color: #25bbe2;
-    background: #fff;
-    border: 1px solid #25bbe2;
 }
 input { 
     text-transform: uppercase;
@@ -62,26 +54,28 @@ select{
     color:#000  !important;
 }
 
-.modal-dialog {
+.modal-dialog { 
     margin-top: 110px !important;
-}
-.modal-body {
-    padding: 25px 0px 0px;
-    p{
-        margin: 0px 0px 20px;
-        white-space: initial;
-        text-align: center;
+    .modal-body {
+        padding: 25px 0px 0px;
+        p{
+            margin: 0px 0px 20px;
+            white-space: initial;
+            text-align: center;
+        }
     }
 }
-.modal-footer {
-    padding-top: 0px !important;
-    padding-bottom: 25px !important;
-    text-align: center !important;
-    border-top: 0px solid #e5e5e5 !important;
-}
-.btn-default:hover, .btn-default:focus,  .btn-default:active  {
-    color: #25bbe2;
-    outline: none;
-    background: #fff;
-    border: 1px solid #25bbe2;
+
+.table{
+    tbody{
+        tr{
+            td{
+                padding: 11px;
+                line-height: 1.6;
+                vertical-align: top;
+                border-top: 0px solid #ddd;
+                text-align: center;
+            }
+        }
+    }
 }

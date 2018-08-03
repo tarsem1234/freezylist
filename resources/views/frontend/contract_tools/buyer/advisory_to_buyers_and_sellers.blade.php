@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -18,7 +18,7 @@
                     <div class="para-text row">   
                         <form>
                             <div class="col-md-12">
-                                <h4>PROPERTY ADDRESS:</h4>
+                                <h4 class="first-chlid">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
                                     <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
                                 </div>
@@ -170,14 +170,13 @@
                                 </div>
 
                                 <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                    <div class="heading-text">
+                                    <div class="heading-text-seller">
                                         <h3>SELLER DETAILS:</h3>
                                     </div>
 
                                     <div class="seller-details">
                                         <div class="seller-details-div">
                                             <div class="form-group"> 
-
                                                 <label>SELLER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="testrrry aaa wqd" readonly="readonly">                                          
 
@@ -198,7 +197,7 @@
                                     </div>
                                 </div>                                                             
                             </div> 
-                            <div class="btns-green-blue">
+                            <div class="btns-green-blue col-lg-12">
                                 <a href="#" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->
                         </form>

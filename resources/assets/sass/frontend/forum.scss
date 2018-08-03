@@ -137,29 +137,34 @@ body {
         text-align: center;
         tbody {
             th{        
-                tr {
+                tr {                    
+                    td {
+                        padding: 15px  !important;
+                        border-top: 0px solid #fff !important;
+                        font-weight: 600  !important;
+                    }
                     td.active {
                         background-color: transparent !important;
                     }
-                    td {
-                        padding: 15px;
-                        border-top: 0px solid #fff;
-                        font-weight: 600;
-                    }
                 }
             }
-        }
+        }  
         thead {
             &:first-child {
                 tr {
                     &:first-child {
-                        th {
+                        th { 
                             padding: 15px;
                             border-top: 0px solid #fff;
                             font-weight: 600;
                             border: none; 
                             text-align: center;
                         }
+                        td {
+                        padding: 15px  !important;
+                        border-top: 0px solid #fff !important;
+                        font-weight: 600  !important;
+                    }
                     }
                 }
             }
@@ -396,6 +401,9 @@ body {
             font-weight: 600;
         }   
     }
+    #reply-comment-area {
+    min-height: 150px ! important;
+}
     .comment_content {
         border-left: 1px solid #f0f0f0 ;
         float: left;
@@ -405,6 +413,7 @@ body {
         width: 100%;
         margin-bottom: 20px;
     }
+    
 }
 @media screen and (max-width: 767px) {
     .register-page{

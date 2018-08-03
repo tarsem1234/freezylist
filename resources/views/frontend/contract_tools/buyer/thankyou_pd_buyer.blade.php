@@ -2,7 +2,6 @@
 @section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/disclosure_thankyou_pd.css')) }}
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que">

@@ -5,10 +5,11 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
 
-<div class="register-page contact-page user">   
+<div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -119,7 +120,7 @@
                 </div><!--form-group-->
                 <div class="form-group btns-green-blue">
                     <div class="text-center">
-                        <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Send Information">
+                        <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Sign Up">
                     </div>
                 </div>
                 {{ Form::close() }}

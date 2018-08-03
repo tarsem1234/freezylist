@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -29,14 +29,14 @@
                                     <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="{{--($offer->property->townhouse_apt . ", "??"").($offer->property->street_address??"")--}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">                                           
-                                    <input id="city" class="form-control" placeholder="City" name="city" value="<?php // $city = city($offer->property->city_id); echo $city->city;      ?>" type="text" readonly="readonly">
+                                    <input id="city" class="form-control" placeholder="City" name="city" value="<?php // $city = city($offer->property->city_id); echo $city->city;       ?>" type="text" readonly="readonly">
                                 </div>
 
                                 <div class="form-group">                                         
-                                    <input id="state" class="form-control" placeholder="State" value="<?php // echo findState($offer->property->state_id);      ?>" name="state" type="text" readonly="readonly">
+                                    <input id="state" class="form-control" placeholder="State" value="<?php // echo findState($offer->property->state_id);       ?>" name="state" type="text" readonly="readonly">
                                 </div>
                                 <div class="form-group">               
-                                    <input id="postal_code" class="form-control" min="0" value="<?php // echo findZipCode($offer->property->zip_code_id);      ?>" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">
+                                    <input id="postal_code" class="form-control" min="0" value="<?php // echo findZipCode($offer->property->zip_code_id);       ?>" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">
                                 </div>
 
                             </div><!--col-md-12-->
@@ -59,19 +59,17 @@
                             <div class="col-md-12">
                                 <h5>6. CLOSING, EXPIRATION, & POSSESSION DATE: </h5><p>  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="pdate" value="" readonly="readonly"></span>
                                 This is the date that the sale will be closed, or this Agreement will expire on this date at 11:59 PM. If this is not a business day, this date will be extended to the next business day. Any other change in this date must be agreed to in writing by all parties. Possession of the entire property will be given to the Buyer at the time of closing, unless a different time of possession is agreed to in a separate Occupancy Agreement.</p>
-                            </div><!--col-md-12-->
+                            </div><!--col-md-12--> 
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
                                 <h5> 7. ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>                                        
                                 <textarea type="text" id="optional_message" class="form-control text-height" required="" name="household_items" placeholder="Living sofa set" value="Living sofa set" readonly="readonly"></textarea>
-                                <p>Items that are not included in the sale:</p>
-                                <input class="form-control" placeholder="" name="notincludedinsale" type="text" value="" readonly="readonly"> 
-                                <p>Leased items:</p>    
-                                <input class="form-control" placeholder="" name="leaseditems" type="text" value="" readonly="readonly">
+                                <input class="form-control" placeholder="Items that are not included in the sale:" name="notincludedinsale" type="text" value="" readonly="readonly">   
+                                <input class="form-control" placeholder="Leased items:" name="leaseditems" type="text" value="" readonly="readonly">
                             </div><!--col-md-12-->
-                        </div>              
-                        <div class="form-group">
+                        </div>                
+                        <div class="form-group"> 
                             <div class="col-md-12">
                                 <h5>8. CLOSING COSTS:</h5><p> Unless otherwise stated in Special Stipulations or Addenda, closing costs are to be paid as follows: 
                                     <b>Seller must pay </b>all Seller’s existing loans, liens and related costs affecting the sale of the property, Seller's settlement fees, real estate commissions, the balance on any leased items that remain with the property, and a <b>title insurance policy</b> with Buyer to receive benefit of simultaneous issue. Any existing rental or lease deposits must be transferred to Buyer at closing. 
@@ -92,11 +90,11 @@
                             <div class="col-md-12">
                                 <h5>11. SPECIAL STIPULATIONS:</h5><p>  The following special stipulations, if in conflict with any language contained within the pages of this Purchase and Sale Agreement, will control:</p>
                                 <p>Stipulation (A)</p>
-                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="Living sofa set" readonly="readonly"></textarea>
+                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>
                                 <p>Stipulation (B)</p>
-                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="Living sofa set" readonly="readonly"></textarea>
+                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>
                                 <p>Stipulation (C)</p>
-                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="Living sofa set" readonly="readonly"></textarea>       
+                                <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>       
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
@@ -234,7 +232,7 @@
                         </div> 
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h5>23. METHOD OF EXECUTION AND DELIVERY:    </h5><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
+                                <h5 class="first-chlid">23. METHOD OF EXECUTION AND DELIVERY:</h5><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
@@ -243,9 +241,9 @@
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
-                            <div class="col-md-12"><span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="offerexpiration" value="" readonly="readonly"></span>
-                                <h5>25. OFFER EXPIRATION DATE & TIME:  </h5><p>   
-                                    . If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
+                            <div class="col-md-12">
+                                <h5>25. OFFER EXPIRATION DATE & TIME:  </h5><p> <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="offerexpiration" value="" readonly="readonly"></span>  
+                                . If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                             </div><!--col-md-12-->
                         </div>  
 
@@ -254,8 +252,8 @@
                         </div><!--</btns-green-blue>-->
                         </form>
                     </div>
-                </div>               
-            </div>
+                </div> 
+            </div><!--</col>-->
         </div><!--</col>-->
     </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->

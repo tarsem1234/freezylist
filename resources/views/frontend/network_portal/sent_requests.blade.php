@@ -4,10 +4,9 @@
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
-<style>#sentrequest{ font-weight: bold;color: #000;}</style>
+<style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-
 <div class="forum-page signer-page dashboard-page associates profile-view">    
     <div class="container">
         <div class="content">
@@ -55,9 +54,9 @@
                                                                 <div class="modal-body">
                                                                     <p>Are you sure you want to cancel this request?</p>
                                                                 </div>
-                                                                <div class="modal-footer text-center">
-                                                                    <a  href="{{ route('frontend.cancel.request',$request->to_user_id) }}" class="btn btn-default">Confirm</a>
-                                                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                                                <div class="btns-green-blue text-center">
+                                                                    <a  href="{{ route('frontend.cancel.request',$request->to_user_id) }}" class="btn btn-green">Confirm</a>
+                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                                 </div>
                                                             </div>
                                                         </div>

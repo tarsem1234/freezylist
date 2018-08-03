@@ -27,7 +27,7 @@
                                                         <div class="modal-body btns-green-blue">
                                                             <p>Are you sure you want to remove this user from your favorite list?</p>
                                                         </div>
-                                                        <div class="modal-footer text-center btns-green-blue">
+                                                        <div class="text-center text-center btns-green-blue">
                                                             <a href="{{route('frontend.favorite.delete',$favorite->id)}}" class="btn btn-green">Confirm</a>
                                                             <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>

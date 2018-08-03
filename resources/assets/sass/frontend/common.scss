@@ -5,7 +5,11 @@
 @import "form-contact-us";
 @import "common-home-icon";
 @import "../plugin/select2/select2";
-
+.wrapper {
+    width: 100%  !important;
+    max-width: 100%  !important;  
+    overflow: hidden !important;
+}
 body {  
     font-family: 'Poppins', sans-serif;
     background-color: #f6f6f6; 
@@ -24,7 +28,6 @@ body {
     font-size: 18px;
     font-weight:400 !important;
 }
-
 /*btns-green-blue*/
 .btns-green-blue{
     a,.button {
@@ -37,10 +40,12 @@ body {
         cursor: pointer;
         text-transform: uppercase;
         margin-bottom: 10px;
+        letter-spacing: 2px; 
     }
     .btn-green {
         background-color: #92c800; 
-        border-color: #92c800; 
+        border-color: #92c800;
+        margin: 0;
         margin-right: 15px !important;
         border-style: solid;
     } 
@@ -70,20 +75,17 @@ body {
     box-shadow: none ! important;
     outline: none ! important;
 }
-.form-control[readonly]{
-    background-color: #F2F4F4 ! important;
-}
 .bottom-margin{
-            .para-text{  
-                p {
-                    margin: 0 0 20px !important;
-                }
-                h4,h5 {
-                    margin:0 0 10px !important;;
-                }
-
-            }
+    .para-text{  
+        p {
+            margin: 0 0 20px !important;
         }
+        h4,h5 {
+            margin:0 0 10px !important;;
+        }
+
+    }
+}
 /*end*/
 
 /*common-contract_tools-selling-all-pages*/
@@ -136,15 +138,17 @@ body {
             text-align:right;
         }
         .lease-agreement-inner-box{
-            background: #FBFCFC;
+            background: #fff;
             width: 100%;
             display: inline-block;
+            padding: 20px 0px;
         }
         .heading-text-buyer, .heading-text-seller {
             margin-bottom: 20px;
             text-align: center;
             color: #222222; 
             font-weight: 600;
+
         }
         .buyer-details{
             .buyer-details-div {
@@ -165,6 +169,10 @@ body {
                 }
 
             }
+        }
+        [readonly] {
+            background: #fcfafa ! important;
+            color:#000;
         }
     }
 }
@@ -202,11 +210,9 @@ form .select2-container .select2-selection {
     font-size: 12px;
     min-width: 150px;
 }
-
 form  span.select2-selection__arrow {
     display: none;
 }
-
 form .select2-selection:focus {
     outline: none;
 }
@@ -221,7 +227,8 @@ form .select2-selection:focus {
 }
 /*checkbox*/
 .checkbox{
-    max-height: 30px;
+    width: 100%;
+    display: inline-block;
     .styled-checkbox {
         position: absolute;
         opacity: 0;
@@ -286,11 +293,10 @@ form .select2-selection:focus {
     }
 }
 /*checkbox-end*/
-
 .form-control { 
     .text-height { 
-            min-height: 120px ! important;
-        }
+        min-height: 120px ! important;
+    }
     input[type=number]::-moz-inner-spin-button, 
     input[type=number]::-moz-outer-spin-button { 
         -webkit-appearance:  none ! important;
@@ -301,7 +307,6 @@ form .select2-selection:focus {
         -moz-appearance: textfield !important;
     }
 }
-
 /*radio-button*/
 [type="radio"]:checked,
 [type="radio"]:not(:checked) {
@@ -368,15 +373,16 @@ form .select2-selection:focus {
         margin-bottom: 15px; 
     }
 }
-table{
-    #Seller-checkbox-table {
-        [type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
-    left: 16px ! important;
-        }
-        [type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after {
-    left: 19px !important;
-        }
+.table-bordered {
+    border: 1px solid #f6f6f6 !important;
 }
+#Seller-checkbox-table {
+    [type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
+        left: 16px ! important;
+    }
+    [type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after {
+        left: 19px !important;
+    }
 }
 .margin-left{
     margin-left: 30px; 
@@ -387,7 +393,6 @@ table{
 }
 
 /*end-radio-button*/ 
-
 .blog-text p {
     overflow: hidden;
     display: -webkit-box;

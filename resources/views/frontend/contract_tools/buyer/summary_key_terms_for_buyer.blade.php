@@ -72,8 +72,8 @@
                             <label for="agree"><b>I Understand and Agree</b></label>
                         </div>                                   
                     </div>                     
-                    <div class="bottom_btns pull-right">
-                        <a href="#"> <button type="submit" class="btn btn-default">Proceed To Sign Documents</button></a>
+                    <div class="bottom_btns pull-right btns-green-blue">
+                        <button type="submit" class="button btn btn-blue">Proceed To Sign Documents</button>
                     </div>
                 </div>
             </div> 

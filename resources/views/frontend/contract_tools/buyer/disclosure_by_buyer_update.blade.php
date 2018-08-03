@@ -16,7 +16,6 @@
                         <h2 class="first-chlid">Property Condition Disclosure</h2>
                     </div>
                     <div class="para-text row mar-top">                         
-
                         <form>
                             <div class="form-group">
                                 <div class="col-sm-12">
@@ -68,10 +67,10 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>6. Roof type</h4> 
-                                    <p>a.  composition asphalt shingle, wood, metal, tile</p>
-                                    <input type="text" class="form-control"  name="rooftype" value="">
-                                    <p>b. Approx. age of roof</p>
-                                    <input type="number" class="form-control" min="0" name="roofage" value="">
+                                   
+                                    <input type="text" class="form-control"  name="rooftype" value="" placeholder="composition asphalt shingle, wood, metal, tile">
+                                    
+                                    <input type="number" class="form-control" min="0" name="roofage" value="" placeholder="Approx. age of roof">
 
                                 </div>
                             </div>
@@ -532,14 +531,14 @@
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="WSupply" value="Water Supply">
                                             <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
                                                     <span class="pull-right-div">
-                                                    <input type="checkbox" class="styled-checkbox" id="City-Water" name="property_includes[]" value="City Water">
-                                                    <label for="City-Water">City Water </label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Privatew" name="property_includes[]" value="Private Well">
-                                                    <label for="Privatew"> Private Well</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Shared" name="property_includes[]" value="Shared Well">
-                                                    <label for="Shared">Shared Well</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="oWater" name="property_includes[]" value="WSOther">
-                                                    <label for="oWater">Other:  </label>
+                                                        <input type="checkbox" class="styled-checkbox" id="City-Water" name="property_includes[]" value="City Water">
+                                                        <label for="City-Water">City Water </label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Privatew" name="property_includes[]" value="Private Well">
+                                                        <label for="Privatew"> Private Well</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Shared" name="property_includes[]" value="Shared Well">
+                                                        <label for="Shared">Shared Well</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="oWater" name="property_includes[]" value="WSOther">
+                                                        <label for="oWater">Other:  </label>
                                                     </span>
                                                 </span> </label> 
                                         </div>
@@ -578,12 +577,12 @@
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Gas-Supply"  value="Gas Supply">
                                             <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
                                                     <span class="pull-right-div">
-                                                    <input type="checkbox" class="styled-checkbox" id="Utility" name="property_includes[]" value="Utility">
-                                                    <label for="Utility">Utility</label>
-                                                    <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="property_includes[]" value="Propane Tank">
-                                                    <label for="Propane-Tank"> Propane Tank</label>      
-                                                    <input type="checkbox" class="styled-checkbox" id="GSOther" name="property_includes[]" value="GSOther">
-                                                    <label for="GSOther">Other:</label> 
+                                                        <input type="checkbox" class="styled-checkbox" id="Utility" name="property_includes[]" value="Utility">
+                                                        <label for="Utility">Utility</label>
+                                                        <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="property_includes[]" value="Propane Tank">
+                                                        <label for="Propane-Tank"> Propane Tank</label>      
+                                                        <input type="checkbox" class="styled-checkbox" id="GSOther" name="property_includes[]" value="GSOther">
+                                                        <label for="GSOther">Other:</label> 
                                                     </span>
                                                 </span>                                                   
                                             </label> 
@@ -1588,7 +1587,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="inputPassword3" class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</label>
+                                <h5 for="inputPassword3" class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</h5>
                                 <div class="col-sm-12">
                                     <textarea rows="12" type="text" class="form-control text-height"  name="partc_details"></textarea>
                                 </div>
@@ -1684,17 +1683,17 @@
                                     </div>
                                 </div>                                                             
                             </div> 
-  <div class="btns-green-blue btns-text-align-right">
-                      <div class="col-sm-12">
-                     <input type="submit" class="btn button btn-blue" name="submit" value="Update">
-                      </div>
-                  </div>
-                  {{Form::close()}}
-               </div>
+                            <div class="btns-green-blue btns-text-align-right">
+                                <div class="col-sm-12">
+                                    <input type="submit" class="btn button btn-blue" name="submit" value="Update">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-         </div>
-      </div><!--</col>-->
-   </div><!--</row>-->
+        </div><!--</col>-->
+    </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
@@ -1710,11 +1709,11 @@
 <script>
 $(document).ready(function () {
     $("#Garage").click(function () {
-    $("#Garage-option").toggle();
-});
-$("#Pool").click(function () {
-    $("#Pool-option").toggle();
-});  
+        $("#Garage-option").toggle();
+    });
+    $("#Pool").click(function () {
+        $("#Pool-option").toggle();
+    });
     $("input[name='houseowners_associations']").click(function () {
         if ($("#chkYes").is(":checked")) {
             $("#house").show();

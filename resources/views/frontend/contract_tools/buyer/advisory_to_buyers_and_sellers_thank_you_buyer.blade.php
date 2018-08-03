@@ -25,7 +25,7 @@
                      <li> Consult with your closing attorney to discover if any other disclosures should be provided to you [The Buyer(s)].</li>
                   </ul>
                   <p class="last-child">
-                     * FREEZYLIST is not responsible for inadequate disclosures. State disclosure requirements are not standardized and may vary; please consult your closing attorney to ensure you are in compliance with all required and recommended disclosure requirements.*  
+                      <b>FREEZYLIST is not responsible for inadequate disclosures. State disclosure requirements are not standardized and may vary; please consult your closing attorney to ensure you are in compliance with all required and recommended disclosure requirements.</b>  
                   </p>
                </div>
                     <div class="btns-green-blue">

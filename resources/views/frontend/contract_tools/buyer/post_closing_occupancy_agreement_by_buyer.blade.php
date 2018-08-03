@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -211,7 +211,7 @@
                                 </div>
 
                                 <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                    <div class="heading-text">
+                                    <div class="heading-text-seller">
                                         <h3>SELLER DETAILS:</h3>
                                     </div>
 

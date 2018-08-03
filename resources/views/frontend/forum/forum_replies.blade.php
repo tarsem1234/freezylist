@@ -66,7 +66,7 @@
                             </div>                                                   
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <div class="form-group btns-green-blue btns-text-align-right">
+                                    <div class="btns-green-blue text-center">
                                         <button type="submit" class="btn-green button" data-dismiss="modal">submit</button>
                                         <button type="button" id="reset-comment" class="btn-blue button" data-dismiss="modal">Reset</button>
                                     </div>

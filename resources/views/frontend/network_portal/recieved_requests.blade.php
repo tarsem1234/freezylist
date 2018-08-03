@@ -1,11 +1,9 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Received Requests'))
-
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/forum.css')) }}
-<style>#recieverequest{ font-weight: bold;color: #000;}</style>
+<style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 
@@ -57,7 +55,7 @@
                                                                 <div class="modal-body">
                                                                     <p>Are you sure you want to reject the request?</p>
                                                                 </div>
-                                                                <div class="modal-footer text-center">
+                                                                <div class="text-center text-center">
                                                                     <a href="{{ route('frontend.reject.request',$request->from_user_id) }}" class="btn btn-default">Confirm</a>
                                                                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                                                                 </div>

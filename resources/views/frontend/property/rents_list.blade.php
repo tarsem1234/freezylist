@@ -35,7 +35,7 @@
                                                         <div class="modal-body">
                                                             <p>Are you sure you want to remove this user from your favorite list?</p>
                                                         </div>
-                                                        <div class="modal-footer btns-green-blue text-center">
+                                                        <div class="text-center btns-green-blue text-center">
                                                             <a href="#" class="btn btn-green">Confirm</a>
                                                             <button type="button" class="btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>

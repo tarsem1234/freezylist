@@ -217,7 +217,7 @@ body {
     .form-group textarea.form-control {
         resize: none;
     }
-    form .form-group input.form-control {
+    form .form-group .form-control {
         padding-left: 20px !important;
     }
     form .form-group label.error {
@@ -856,7 +856,7 @@ td.active {
       margin-left: 15px;
       text-decoration: none;
       text-transform: uppercase;
-      padding: 5px 25px;
+      padding: 8px 27px;
       min-width: 170px;
       margin: 0px auto;
       margin-bottom: 10px;
@@ -1147,15 +1147,6 @@ td.active {
       padding: 0 ;
       margin: 0 ;
    }
-/*   .signer-buttons{
-      .btn-default {
-         margin-left: 0;
-         padding: 8px 16px;
-         width: auto;
-         margin-bottom: 10px;
-
-      }
-   }*/
 }
 
 
