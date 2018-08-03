@@ -4,6 +4,11 @@
 body {
     background-color: #f6f6f6 ! important;
 }
+.table > tbody > tr > td{
+    padding: 11px  !important;
+    border-top: 0px solid #ddd  !important;
+    text-align: center  !important;
+}
 .pagination { 
     li {
         a { 
@@ -161,10 +166,10 @@ body {
                             text-align: center;
                         }
                         td {
-                        padding: 15px  !important;
-                        border-top: 0px solid #fff !important;
-                        font-weight: 600  !important;
-                    }
+                            padding: 15px  !important;
+                            border-top: 0px solid #fff !important;
+                            font-weight: 600  !important;
+                        }
                     }
                 }
             }
@@ -402,8 +407,8 @@ body {
         }   
     }
     #reply-comment-area {
-    min-height: 150px ! important;
-}
+        min-height: 150px ! important;
+    }
     .comment_content {
         border-left: 1px solid #f0f0f0 ;
         float: left;
@@ -413,7 +418,7 @@ body {
         width: 100%;
         margin-bottom: 20px;
     }
-    
+
 }
 @media screen and (max-width: 767px) {
     .register-page{

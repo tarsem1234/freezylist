@@ -53,11 +53,13 @@ select{
     text-transform: uppercase;
     color:#000  !important;
 }
-
+.mr-top{
+    margin-top: 20px;
+}
 .modal-dialog { 
     margin-top: 110px !important;
-    .modal-body {
-        padding: 25px 0px 0px;
+    .modal-body { 
+        padding: 25px 0px 0px !important;
         p{
             margin: 0px 0px 20px;
             white-space: initial;
@@ -65,7 +67,11 @@ select{
         }
     }
 }
-
+.table > tbody > tr > td{
+    padding: 11px  !important;
+                border-top: 0px solid #ddd  !important;
+                text-align: center  !important;
+}
 .table{
     tbody{
         tr{
