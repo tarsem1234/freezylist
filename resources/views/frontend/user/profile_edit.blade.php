@@ -15,7 +15,7 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-<div class="container dashboard-page purchase-sale-agreement-review contract-tools-seller-common">
+<div class="container dashboard-page purchase-sale-agreement-review contract-tools-seller-common register-page rent-page">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -47,12 +47,12 @@
                                 <div id="target" style="display:none;" class="row">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                                         <div class="form-group">
-                                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                                <input type="file" name="profile_image" id="profile_image" class="form-button">
+                                            <div class="">
+                                                <input type="file" name="profile_image" id="profile_image" class="files form-control more-option">
                                             </div>
                                         </div>
                                     </form>
-                                </div>
+                                </div> 
                             </div>                                  <!-- Close Display Profile Image -->
 
                             {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}

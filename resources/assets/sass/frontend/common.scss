@@ -25,7 +25,7 @@ body {
     text-align: center;
     padding: 80px;
     color: lightgray;
-    font-size: 18px;
+    font-size: 18px; 
     font-weight:400 !important;
 }
 /*btns-green-blue*/
@@ -34,12 +34,11 @@ body {
         border-radius: 20px;
         color: #ffffff;
         font-size: 15px;
-        font-weight: 400;
+        font-weight: 400; 
         line-height: 10px;
         padding: 15px 45px; 
         cursor: pointer;
         text-transform: uppercase;
-        margin-bottom: 10px;
         letter-spacing: 2px; 
     }
     .btn-green {
@@ -176,12 +175,10 @@ body {
         }
     }
 }
-
-
 .m-zero {
     margin: 0 0 !important;
 }
-/*.m-right-zero {
+/*.m-right-zero { 
    margin-right: 0 !important;
 }*/
 .btns-text-align-right {
@@ -197,7 +194,7 @@ form .form-group label.error {
     color: #ff0000 !important;
     text-transform: initial !important;
     margin: 0;
-    padding: 0 12px 10px; 
+    padding: 0 22px 10px;  
     margin-top: -8px;
     display: block;
 }
@@ -319,7 +316,7 @@ form .select2-selection:focus {
 [type="radio"]:not(:checked) + label
 {
     position: relative;
-    padding-left: 28px;
+    padding-left: 22px;
     cursor: pointer;
     line-height: 20px;
     display: inline-block;
@@ -327,6 +324,7 @@ form .select2-selection:focus {
     margin-bottom: 20px;
     font-size: 14px;
     font-weight: 400  ! important;
+    margin-right: 20px;
 }
 [type="radio"]:checked + label:before,
 [type="radio"]:not(:checked) + label:before {

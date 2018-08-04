@@ -90,8 +90,11 @@
             min-height:auto  ! important;
             margin:10px 0px ! important;
             background: transparent ! important;
-            .navbar-collapse {
-                background: transparent;
+            .navbar{
+                .navbar-collapse {
+                    background: transparent;
+                    padding: 15px 15px;
+                }
             }
             .navbar-default {
                 .navbar-toggle {

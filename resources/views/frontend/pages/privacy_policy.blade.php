@@ -1,11 +1,8 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Privacy Policy'))
-
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 @endsection
-
 @section('content')
 <div class="contact-page"> 
     <div class="content-wrapper">
@@ -26,13 +23,4 @@
       </div><!--  container   -->
     </div><!--  col-lg-12   -->
 </div>
-@endsection
-@section('after-scripts')
-<script>
-    $(function () {
-
-    });
-
-
-</script>
 @endsection

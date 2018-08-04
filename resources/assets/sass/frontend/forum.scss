@@ -255,7 +255,7 @@ body {
         }
     }
     .table-responsive {
-        overflow-x: hidden;
+        overflow-x: hidden; 
     }
 
 }
@@ -309,8 +309,8 @@ body {
 @media screen and (max-width: 480px){
     .forum-page {
         .pagination {
-            ul {
-                left: 28%;
+            ul { 
+                left: 28%; 
             }          
         }
     }

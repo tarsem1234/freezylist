@@ -19,10 +19,6 @@ body {
       overflow-x: scroll;
       z-index: -99;
    } 
-   label{
-      text-transform: uppercase;
-      color: #222222h4 ;
-   }
    .right-dashboard-div {
       width: 100%;
       margin: 40px 0px;
@@ -102,6 +98,8 @@ body {
       margin-bottom: 0px;
       width: 100%;
       color:#fff;
+      letter-spacing: 1px;
+      
    }
    .change-button {
       background: transparent;
@@ -166,18 +164,14 @@ body {
       .right-dashboard-div-table {
          padding-top: 20px;
       }
-      .left-dashboard-div {
-         padding: 30px 0px;
-      } 
    }
    @media screen and (max-width: 992px) and (min-width: 767px){
-
-      .left-dashboard-div {
-         padding: 30px 6px;
-         padding-left: 10px;
-      }
+      
    }
    @media screen and (max-width: 767px){
+       .left-dashboard-div {
+         padding: 0px;
+      }
       .right-dashboard-div-text {
          padding: 10px ;
          margin: 0px;
@@ -197,19 +191,6 @@ body {
          padding: 10px;
       }
    }
-
-   @media screen and (minax-width: 1300px) {
-
-      .right-dashboard-div-text {
-         min-height: 787px;
-      }
-   }
-
-   @media screen and (max-width: 480px){
-      .right-dashboard-div-text {
-         padding: 5px;
-      }
-   }
 }
 
 /******** create new topic page css starts here ***********/
@@ -218,7 +199,7 @@ body {
         resize: none;
     }
     form .form-group .form-control {
-        padding-left: 20px !important;
+        padding-left: 15px !important;
     }
     .panel {
         margin-top: 100px;
@@ -919,9 +900,6 @@ select:disabled {
    }
    .cross-div {
       margin: 10px ;
-   }
-   .col-md-9.col-sm-8 {
-      padding: 0;
    }
 } 
 @media screen and (max-width: 680px) {
