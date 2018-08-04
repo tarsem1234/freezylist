@@ -74,4 +74,10 @@ class PageController extends Controller
     {
         return view('frontend.pages.document_portal');
     }
+    public function rentalProcess()
+    {
+        $page = Page::where('title','Rental Process')->first();
+
+        return view('frontend.pages.rental_process', compact('page'));
+    }
 }

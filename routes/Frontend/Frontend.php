@@ -35,6 +35,7 @@ Route::get('privacy', 'PageController@privacyPolicy')->name('privacyPolicy');
 Route::get('e-sign-act-disclosure', 'PageController@eSign')->name('ESignActDisclosure');
 Route::get('help', 'PageController@help')->name('help');
 Route::get('document-portal', 'PageController@documentPortal')->name('documentPortal');
+Route::get('rental-process', 'PageController@rentalProcess')->name('rentalProcess');
 
 // Rent Sale search
 Route::get('property/search-view/{type?}', 'PropertyController@propertySearch')->name('propertySearch');

@@ -335,17 +335,17 @@ class PropertyController extends Controller
 
     public function propertyStore(PropertyRequest $request)
     {
-//        dd($request->all());
+        dump($request->all());
 
         $data = $request->all();
 
         if ($request->property_type == config('constant.property_type.1') || $request->property_type
             == config('constant.property_type.2')) {
 //Store property
-            $isState          = State::where('id', $data['state'])->first();
-            $isCity           = City::where('id', $data['city'])->first();
-            $isCounty         = County::where('id', $data['county'])->first();
-            $isZip            = ZipCode::where('id', $data['zip'])->first();
+            $isState          = State::where('state', $data['state'])->first();
+            $isCity           = City::where('city', $data['city'])->first();
+            $isCounty         = County::where('county', $data['county'])->first();
+            $isZip            = ZipCode::where('zipcode', $data['zip'])->first();
             $isSchoolDistrict = SchoolDistrict::where('id',
                     $data['school_district'])->first();
             $isSchool         = School::where('id', $data['school'])->first();
@@ -354,10 +354,13 @@ class PropertyController extends Controller
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'State not found.');
             }
+                dd($isCity);
             if (!$isCity) {
+
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'City not found.');
             }
+                dd('lllllll');
             if (!$isCounty) {
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'County not found.');
@@ -400,7 +403,7 @@ class PropertyController extends Controller
             if ($property->save()) {
 //end property
 // store property images
-                if ($request->images) {
+                if (isset($request->images)) {
                     foreach ($request->images as $img) {
                         $imageName = image_store($img);
 
@@ -433,7 +436,7 @@ class PropertyController extends Controller
                 $propertyArchitecture->save();
 
 // save additional informaion
-                if ($data['additional_information']) {
+                if (isset($data['additional_information'])) {
 
                     foreach ($data['additional_information'] as $information) {
 
@@ -458,12 +461,11 @@ class PropertyController extends Controller
                         'property not saved.');
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
-            dd($data->toArray());
-            $isState     = State::where('state', $data['state'])->first();
-            $isCity      = City::where('city', $data['city'])->first();
-            $isCountry   = Country::where('country', $data['country'])->first();
-            $isRegion    = Region::where('region', $data['region'])->first();
-            $isSubRegion = SubRegion::where('subregion', $data['subregion'])->first();
+            $isState     = State::where('id', $data['state'])->first();
+            $isCity      = City::where('id', $data['city'])->first();
+            $isCountry   = Country::where('id', $data['country'])->first();
+            $isRegion    = Region::where('id', $data['region'])->first();
+            $isSubRegion = SubRegion::where('id', $data['subregion'])->first();
             if (!$isState) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger',
                         'State not found.');
