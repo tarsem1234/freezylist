@@ -19,7 +19,7 @@
         top: 12px;
         cursor: pointer;
     }
-    .add-rent input.more-option:after {
+    .add-property input.more-option:after {
         left: -4px;
     }
     .submit-listing {
@@ -30,12 +30,33 @@
     .info-box-rent label {
         float: left;
         width: 100%;
+        max-height: 45px !important;
     }
-    .add-rent .select2-container {
+    .add-property .select2-container {
         margin-bottom: 20px;
     }
+    #agree-error, #display_phone-error {
+        display: none;
+        color: #ff0000;
+        font-size: 10px;
+        margin-top: -14px;
+        padding-bottom: 15px;
+        float: left;
+        width: 100%;
+        font-weight: 700;
+    }
+    .info-box-rent.form-group .checkbox label:before {
+        margin-bottom: 0;
+    }
+    label#postal_code-error {
+        padding-bottom: 0;
+        margin-top: -17px;
+    }
+    .not-allow {
+        pointer-events: none;
+    }
 </style>
-<div class="register-page rent-page add-rent">
+<div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -80,33 +101,32 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State</label>
-                                    <input type="text" id="state" class="form-control" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true" disabled="true">
+                                    <input type="text" id="state" class="form-control not-allow" name="state" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>City</label>
-                                    <input type="text" id="city" class="form-control" data-city_id="{{$property->city_id??""}}" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true" disabled="true">
+                                    <input type="text" id="city" class="form-control not-allow" data-city_id="{{$property->city_id??""}}" name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>County</label>
-                                    <input type="text" id="county" class="form-control" data-county_id="{{$property->county_id??""}}" data-msg-required="Please select Country" data-rule-required="true" name="county" aria-required="true" disabled="true">
+                                    <input type="text" id="county" class="form-control not-allow" data-county_id="{{$property->county_id??""}}" name="county" aria-required="true">
                                 </div>
                             </div>
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Townhouse/Apt #  </label>
-                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="" disabled="true">
+                                    <input type="text" class="form-control not-allow" id="townhouse" name="townhouse" value="">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>Street Address <span style="color:red"> * (without city/state/zip)</span></label>
-                                    <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter the address" id="street_address" name="street_address" disabled="true" aria-required="true">
-
+                                    <input type="text" class="form-control not-allow" id="street_address" name="street_address" aria-required="true">
                                 </div>
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="">
@@ -153,7 +173,6 @@
                             <!------------------------->
 
                             <div class="">
-
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <!--                                        <h4>Photos &amp; Media :</h4>
@@ -189,7 +208,7 @@
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label>Virtual Tour URL :  </label>
-                                        <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
+                                        <input type="text" class="form-control" id="vturl" name="vturl" required="true" value="{{ $property->virtual_tour_url ??'' }}">
                                     </div>
                                 </div>
                             </div>
@@ -439,7 +458,7 @@
                                         <h4>School </h4>
                                         <div class="multiselect">
                                             <div class="selectBox">
-                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
                                                     <option>Select School</option>
                                                 </select>
                                                 <div class="select__arrow" style="margin-top: 15px;"></div>
@@ -461,7 +480,7 @@
                                 <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
 
                                 <div class="checkbox">
-                                    <input class="styled-checkbox" required="true" name="display_phone" id="display_phone" type="checkbox"
+                                    <input class="styled-checkbox for_phone" required="true" name="display_phone" id="display_phone" type="checkbox"
                                     <?php
                                     if (isset($property)) {
                                         if ($property->agree == 1) {
@@ -470,19 +489,21 @@
                                                }
                                            }
                                            ?>  value="Yes">
-                                    <label for="display_phone">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
-                                    <input class="styled-checkbox" required="true" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
-                                    <label for="agree">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
+                                    <label for="display_phone" id="phone_label">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
+                                    <span class="error" id="display_phone-error">Please check this to proceed</span>
+                                    <input class="styled-checkbox for_agree" required="true" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
+                                    <label for="agree" id="agree_label">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
                                         (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span>
                                         (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span>
                                         (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
+                                    <span class="error" id="agree-error">Please check this to proceed</span>
                                 </div>
 
                             </div>
                             <div class="submit-listing">
                                 <div class="formField form-group">
-                                    <div class="col-sm-offset-0 col-sm-12">
-                                        <input class="btn btn-primary" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                                    <div class="col-sm-offset-0 col-sm-12 btns-green-blue">
+                                        <input class="btn btn-primary btn-blue" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
                                     </div>
                                 </div>
                             </div>
@@ -511,7 +532,9 @@
 <script>
 $(document).ready(function () {
 
-    $('select').select2();
+    $('select').select2({
+        placeholder: "Please select any option"
+    });
     $('form').validate({
         rules: {
             pets_welcome: {
@@ -521,12 +544,6 @@ $(document).ready(function () {
                 required: true
             },
             basement: {
-                required: true
-            },
-            display_phone: {
-                required: true
-            },
-            agree: {
                 required: true
             }
         },
@@ -539,12 +556,6 @@ $(document).ready(function () {
             },
             basement: {
                 required: "Please select any option"
-            },
-            display_phone: {
-                required: "You have to check this"
-            },
-            agree: {
-                required: "You have to check this"
             }
         },
         errorPlacement: function(error, element) {
@@ -557,7 +568,7 @@ $(document).ready(function () {
                 error.appendTo( element.parents('.formField') );
             }
             else 
-            { // This is the default behavior 
+            {
                 error.insertAfter( element );
             }
         }
@@ -577,6 +588,37 @@ $(document).ready(function () {
     });
     $('#school_district').change(function(){
         $('#school_district-error').hide();
+    });
+    
+    $('#inputbutton').click(function(){
+        if($('.for_agree').is(':checked')){
+            $('#agree-error').hide();
+        } else {
+            $('#agree-error').css("display","block");
+        }
+
+        if($('.for_phone').is(':checked')){
+            $('#display_phone-error').hide();
+        } else {
+            $('#display_phone-error').css("display","block");
+        }
+    });
+    
+    $('#phone_label').mouseup(function(){
+        if($('.for_phone').prop("checked") == true){
+            $('#display_phone-error').css("display","block");
+        } else if($('.for_phone').prop("checked") == false){
+            $('#display_phone-error').hide();
+        }
+    });
+    
+    $('#agree_label').mouseup(function(){
+        if($('.for_agree').prop("checked") == true){
+            $('#agree-error').css("display","block");
+        }
+        else if($('.for_agree').prop("checked") == false){
+            $('#agree-error').hide();
+        }
     });
 
     var isSelected = $('#school_district option').filter(':selected').val();

@@ -8,6 +8,9 @@
 {{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
+<style>
+    .not-allow { pointer-events: none; }
+</style>
 
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
@@ -55,22 +58,22 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'disabled'=>true ]) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'disabled'=>true ]) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'disabled'=>true ]) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('company_address', null, ['id'=>'address','class' => 'form-control', 'placeholder' => 'Company Address', 'disabled'=>true ]) }}
+                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control not-allow', 'placeholder' => 'Company Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -147,15 +150,18 @@ $(document).ready(function () {
             success: function (response) {
                 $('#services-selection').children().remove();
                 $('#services-selection').append(response.services);
-                $('.service-select').select2();
+                $('.service-select').select2({
+                    placeholder: "Select any option"
+                });
             },
             error: function (error) {
             }
         });
     });
     
-    $('.industry-select').select2();
-    $('.miles-select').select2();
+    $('select').select2({
+        placeholder: "Select any option"
+    });
 
     // jquery validation
     $('form').validate({
@@ -208,8 +214,6 @@ $(document).ready(function () {
         }
        
     });
-    
-    $('.service-select').select2();
     
     $('#industry').change(function(){
         $('#industry-error').hide();

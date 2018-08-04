@@ -7,7 +7,7 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
-<div class="register-page rent-page">
+<div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -595,11 +595,19 @@ if (isset($property)) {
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
-    $('#subregion').select2();
-    $('#country').select2();
-    $('#state').select2();
-    $('#city').select2();
-    $('#region').select2();
+    $('select').select2();
+    $('form').validate({
+        errorPlacement: function(error, element) {
+            if ( element.is("select.form-control") )
+            { 
+                error.appendTo( element.parents('.formField') );
+            }
+            else 
+            {
+                error.insertAfter( element );
+            }
+        }
+    });
 
     $('#subregion').prop('disabled', true);
     $('#country').prop('disabled', true);

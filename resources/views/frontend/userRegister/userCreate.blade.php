@@ -8,6 +8,10 @@
 @endsection 
 @section('content')
 
+<style>
+    .not-allow { pointer-events: none; }
+</style>
+
 <div class="login-page register-page contact-page">    
     <div class="content-wrapper">
         <div class="row">
@@ -59,22 +63,22 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control', 'placeholder' => 'State', 'disabled'=>true ]) }}
+                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control', 'placeholder' => 'County', 'disabled'=>true ]) }}
+                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control', 'placeholder' => 'City', 'disabled'=>true ]) }}
+                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address','class' => 'form-control', 'placeholder' => 'Address', 'disabled'=>true ]) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control not-allow', 'placeholder' => 'Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
