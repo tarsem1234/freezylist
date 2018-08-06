@@ -192,5 +192,45 @@ class SignerController extends Controller
     
     public function contractToolSigner(Request $request){
         dd($request->all());
+
+        $this->validate($request,
+            [
+            'name' => 'required',
+            'email' => 'required|email',
+        ]);
+        $exists         = User::where('email', $request->email)->with('roles')->first();
+        $ifNewUser      = true;
+        $ifSignerExists = null;
+        if ($exists) {
+            $ifNewUser      = false;
+            $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id',
+                    $exists->id)->first();
+        }
+        if (!$exists && !$ifSignerExists) {
+            $exists = $this->_createUser($request, $ifNewUser);
+        }
+//        dd($exists->toArray());
+        if ($exists && $exists->id != Auth::id() && Auth::check() && $exists->roles[0]->name
+            == 'User') {
+            $this->_storeSigner($exists);
+            $newUser                    = new User();
+            $newUser->email             = $exists->email;
+            $newUser->confirmation_code = $exists->confirmation_code;
+            $newUser->created_at        = $exists->created_at;
+//                $newUser->email = $request->email;
+            if ($exists->status == 0) {
+                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
+            } else {
+                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
+            }
+
+             $signers = Signer::where('from_user_id', Auth::id())->with(['invited_users' => function($query) {
+                    $query->with('user_profile', 'business_profile');
+                }])->get();
+            return response()->json(['signers'=>$signers],200);
+        }
+
+            return response()->json(['signers'=>''],500);
+
     }
 }

@@ -38,9 +38,9 @@ Route::get('document-portal', 'PageController@documentPortal')->name('documentPo
 Route::get('rental-process', 'PageController@rentalProcess')->name('rentalProcess');
 
 // Rent Sale search
-Route::get('property/search-view/{type?}', 'PropertyController@propertySearch')->name('propertySearch');
-Route::get('property/searched-view',
-    'PropertyController@searchedProperty')->name('searchedProperty');
+Route::get('property/search-view', 'PropertyController@propertySearch')->name('propertySearch');
+//Route::get('property/searched-view',
+//    'PropertyController@searchedProperty')->name('searchedProperty');
 Route::get('property/details/{id}/{type?}', 'PropertyController@propertyDetails')->name('propertyDetails');
 
 //Forum
@@ -189,6 +189,17 @@ Route::group(['middleware' => 'auth'],
     Route::get('thankyou-lease-agreement-landlord', 'RentContractToolController@thankyouLeaseAgreementLandlord')->name('thankyouLeaseAgreementLandlord');
 
     Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
+
+    // Rent contract tool Seller
+    Route::get('question-set-for-tenant', 'RentContractToolController@questionSetForTenant')->name('questionSetForTenant');
+    Route::get('add-signers-contract-rent-tenant', 'RentContractToolController@addSignersContractRentTenant')->name('addSignersContractRentTenant');
+    Route::get('summary-key-terms-for-tenant', 'RentContractToolController@summaryKeyTermsForTenant')->name('summaryKeyTermsForTenant');
+    Route::get('thank-you-for-review-summary-key-terms', 'RentContractToolController@thankYouForReviewSummaryKeyTerms')->name('thankYouForReviewSummaryKeyTerms');
+    Route::get('disclosures-rent-contract-tool-review-tenant', 'RentContractToolController@disclosuresRentContractToolReviewTenant')->name('disclosuresRentContractToolReviewTenant');
+    Route::get('thankyou-discloser-tool-tenant', 'RentContractToolController@thankyouDiscloserToolTenant')->name('thankyouDiscloserToolTenant');
+    Route::get('lease-agreement-review-tenant', 'RentContractToolController@leaseAgreementReviewTenant')->name('leaseAgreementReviewTenant');
+    Route::get('thankyou-lease-agreement-tenant', 'RentContractToolController@thankyouLeaseAgreementTenant')->name('thankyouLeaseAgreementTenant');
+
 
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');

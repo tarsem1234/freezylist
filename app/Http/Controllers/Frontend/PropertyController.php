@@ -64,7 +64,7 @@ class PropertyController extends Controller
                 config('constant.inverse_property_status.Available'))
             ->with(['user', 'architechture', 'latestImage', 'additional_information'])
             ->get();
-//        dump($properties->toArray());
+        dump($properties->toArray());
 
         return view('frontend.property.sales_list',
             ['properties' => $properties]);
@@ -335,7 +335,7 @@ class PropertyController extends Controller
 
     public function propertyStore(PropertyRequest $request)
     {
-        dump($request->all());
+//        dump($request->all());
 
         $data = $request->all();
 
@@ -354,13 +354,11 @@ class PropertyController extends Controller
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'State not found.');
             }
-                dd($isCity);
             if (!$isCity) {
 
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'City not found.');
             }
-                dd('lllllll');
             if (!$isCounty) {
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'County not found.');
@@ -400,6 +398,7 @@ class PropertyController extends Controller
             $property->virtual_tour_url = $data['vturl'];
             $property->display_phone    = config('constant.inverse_display_phone.'.$data['display_phone']);
             $property->agree            = config('constant.inverse_agree.'.$data['agree']);
+            $property->status            = config('constant.inverse_property_status.Available');
             if ($property->save()) {
 //end property
 // store property images
@@ -461,6 +460,7 @@ class PropertyController extends Controller
                         'property not saved.');
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
+//            dd($request->all());
             $isState     = State::where('id', $data['state'])->first();
             $isCity      = City::where('id', $data['city'])->first();
             $isCountry   = Country::where('id', $data['country'])->first();
@@ -493,6 +493,7 @@ class PropertyController extends Controller
 
             $vacationProperty->country_id              = $isCountry->id;
             $vacationProperty->state_id                = $isState->id;
+            $vacationProperty->user_id                 = Auth::id();
             $vacationProperty->city                    = $data['city'];
             $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
             $vacationProperty->property_name           = $data['resort_name'];
@@ -509,12 +510,13 @@ class PropertyController extends Controller
             $vacationProperty->price                   = $data['price'];
             $vacationProperty->rental_price_negotiable = config('constant.inverse_rental_price_negotiable.'.$data['rental_price_negotiable']);
             $vacationProperty->property_description    = $data['property_description'];
-            $vacationProperty->ownership_type          = config('constant.inverse_ownership_type.'.$data['ownership_type']);
+            $vacationProperty->ownership_type          = $data['ownership_type'];
             $vacationProperty->is_available_for_sale   = config('constant.inverse_is_available_for_sale.'.$data['is_available_for_sale']);
             $vacationProperty->sale_price              = $data['sale_price'];
             $vacationProperty->lease_expire_year       = $data['lease_expire_year'];
             $vacationProperty->how_many_points         = $data['how_many_points'];
             $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
+            $vacationProperty->status                  = config('constant.inverse_property_status.Available');
 
             if ($vacationProperty->save()) {
                 if ($request->images) {                         //store vacation images
@@ -533,7 +535,7 @@ class PropertyController extends Controller
 
                                 $vacationCheckin->vacation_property_id = $vacationProperty->id;
                                 $vacationCheckin->available_week       = $week;
-                                $vacationCheckin->checkin_day          = config('constant.inverse_available_weeks.'.$data['checkin_day']);
+                                $vacationCheckin->checkin_day          = $data['checkin_day'];
                                 $vacationCheckin->save();
                             }
                             return redirect()->route('frontend.property.vacationsList')->with('flash_success',
@@ -813,24 +815,15 @@ class PropertyController extends Controller
         return view('frontend.property.vacations_home');
     }
 
-    public function propertySearch($type = '')
+    public function propertySearch(Request $request, $type = '')
     {
-        $states = State::get();
-        if ($type) {
-            if ($type == config('constant.property_type.1')) {    //Rent
-                return view('frontend.property.search_view',
-                    ['states' => $states, 'type' => $type]);
-            }
-            if ($type == config('constant.property_type.2')) {    //Sale
-                return view('frontend.property.search_view',
-                    ['states' => $states, 'type' => $type]);
-            }
+        if($request->type){
+            return $this->_searchedProperty($request);
         }
         return view('frontend.property.search_view');
-//        return redirect()->route('frontend.propertySearch');
     }
 
-    public function searchedProperty(Request $request)
+    private function _searchedProperty($request)
     {
 //        dd($request->all());
 //        $idDistrict = SchoolDistrict::where('id', $request->schoolDistrict)->first();
@@ -900,9 +893,8 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture', 'images')->latest()->get();
-//        dump($search);
-        return redirect()->back()->with(compact('search'));
-//        return view('frontend.property.search_view', compact('search'));
+
+        return view('frontend.property.search_view', compact('search'));
     }
 
     public function vacationSearch()

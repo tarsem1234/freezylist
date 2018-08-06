@@ -47,25 +47,25 @@
          <div class="col-sm-12 img-filter">
             <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
          </div>
-         {{ Form::open(['route' => 'frontend.searchedProperty', 'class' => 'form-horizontal', 'method'=>'get']) }}
+         {{ Form::open(['route' => 'frontend.propertySearch', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
          <div class="col-sm-12 form-search-property">
             <div class="col-sm-12 nested-div">
                <div class="col-sm-2 formItem">
                   <div class="formField">
                      <select class="form-control" name="type" id="type">
                         <option disabled="disabled">Please select property</option>
-                        <option value="Rent" <?php
-                        if (isset($type) && !empty($type)) {
-                           if ($type == config('constant.property_type.1')) {
+                        <option value="{{config('constant.property_type.1')}}" <?php
+                        if (isset($search) && !empty($search)) {
+                           if ($search[0]->property_type == config('constant.inverse_property_type.Rent')) {
                               ?>
                                       selected="selected" 
                                       <?php
                                    }
                                 }
                                 ?>>Rent</option>
-                        <option value="Sale" <?php
-                        if (isset($type) && !empty($type)) {
-                           if ($type == config('constant.property_type.2')) {
+                        <option value="{{config('constant.property_type.2')}}" <?php
+                        if (isset($search) && !empty($search)) {
+                           if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) {
                               ?>
                                       selected="selected" 
                                       <?php
@@ -445,7 +445,7 @@
 @endif
 @endsection
 @section('after-scripts')
-<!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"-->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"
 ></script>
 <script>
 $(document).ready(function () {
@@ -454,15 +454,19 @@ $(document).ready(function () {
     $('form').validate({
         
     });
-    
-//    var map;
-//    function initMap() {
-//        map = new google.maps.Map(document.getElementById('map'), {
-//            center: {lat: -34.397, lng: 150.644},
-//            zoom: 8
-//        });
-//    }
-//    initMap();
+
+    $('.btn-search button').click(function(){
+        $('#searchAction').submit();
+    });
+
+    var map;
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: {lat: -34.397, lng: 150.644},
+            zoom: 8
+        });
+    }
+    initMap();
     $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
         var $this = $(this);
         $('.' + $this.attr('data-show')).hide().siblings().show();
