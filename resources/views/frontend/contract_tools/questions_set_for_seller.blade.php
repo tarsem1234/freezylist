@@ -1,247 +1,251 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('questions set for seller'))
+@section ('title', ('Questions Set For Seller'))
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }} 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css" />
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="sidebar">
-                @include('frontend.includes.sidebar')
-            </div>
-            <div class="col-sm-9">
-                <div class="nested-div">
-                    @if(isset($sellerQuestionnaire))
-                    {{ Form::open(['route' => ['frontend.saveSellerQuestionnaire',$sellerQuestionnaire->id],'id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
-                    @else
-                    {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
-                    @endif
-                    <div id="question-seller-step1">
-                        <div class="heading-text">
-                            <h2>Step 1 of 6: Seller Questionnaire</h2>
-                        </div>
-                        <div class="form-group para-text">
-                            <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
-                            <input type="radio" id="attorneyYes" name="earnest_money"<?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                            <label for="attorneyYes"><p class="m-zero">Yes</p></label>
-                            <input type="radio" id="attorneyNo" name="earnest_money" <?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                            <label for="attorneyNo"><p class="m-zero">No</p></label>
-                        </div>
-
-                        <div id="attorney" style="display: none">
-                            <div class="form-group para-text">
-                                <p> a.) If Yes, What amount?</p>
-                                <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??""}}">
-                                <p>(Generally $1,000 or &lt;1% of the sales price). </p>
-                                <p> b.)  If Yes, Where will the funds be deposited?</p>
-                                <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}">
-                            </div>
-                        </div>
-
-                        <div class="form-group para-text">
-                            <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                            <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required>{{$sellerQuestionnaire->household_items??""}}</textarea>
-                        </div>
-
-                        <div class="form-group para-text">
-                            <h5>3. Do you have a Real Estate Agent?</h5>
-                            <input type="radio" id="AgentYes" name="real_estate_agent" <?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                            <label for="AgentYes"><p class="m-zero">Yes</p></label>
-                            <input type="radio" id="AgentNo" name="real_estate_agent" <?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                            <label for="AgentNo"><p class="m-zero">No</p></label>
-                        </div>
-
-                        <div id="Agent" style="display: none">
-                            <div class="form-group  para-text">
-                                <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                                <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}">
-                            </div>
-                            <div class="form-group  para-text">
-                                <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                                <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??""}}">
-                            </div>
-                            <div class="form-group  para-text">
-                                <p class="offer-text">What is the contact information for the Realtor </p>
-                                <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->name??""}}">
-                                <div class="offer-text">
-                                    <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->phone??""}}">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group  para-text">
-                            <h5>4.  Property Occupancy/Possession Questions?</h5>
-                            <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
-                            <p class="offer-text">OR </p>
-                            <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
-                            <input type="radio" id="OccupancyYes" name="houseowners_associations"  <?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->houseowners_associations
-                                    == config('constant.inverse_seller_questionnaire.Yes')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                            <label for="OccupancyYes"><p class="m-zero">Yes</p></label>
-                            <input type="radio" id="OccupancyNo" name="houseowners_associations"  <?php
-                            if ($sellerQuestionnaire) {
-                                if ($sellerQuestionnaire->houseowners_associations
-                                    == config('constant.inverse_seller_questionnaire.No')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                       }
-                                   }
-                                   ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                            <label for="OccupancyNo"><p class="m-zero">No</p></label>
-                        </div>
-
-                        <div id="Occupancy" style="display: none">
-                            <div class="form-group  para-text">
-                                <p>Date seller acquired the property: </p>
-                                <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??""}}" required>
-                            </div>
-                        </div>
-                        <div class="form-group btns-green-blue btns-text-align-right">
-                            <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
-                            <button type="reset" class="btn btn-blue button">Reset</button>
-                        </div>
-                    </div>
-
-                    <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
-                        <div class="nested-div">
-                            <div class="heading-text">
-                                <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
-                            </div>
-                            <div class="para-text">
-                                <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
-                                <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
-                                <div class="radio-btns">
-                                    <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
-                                    <?php
-                                    if($sellerQuestionnaire){
-                                    if ($sellerQuestionnaire->joint_cowners
-                                        == config('constant.inverse_common_yes_no.Yes')) {
-                                        ?>
-                                    checked="checked" <?php } }?> required>
-                                    <label for="yes-radio-btn" class='label-yes'>Yes</label>
-                                    <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.No')" id='no-radio-btn'
-                                    <?php
-                                    if($sellerQuestionnaire){
-                                    if ($sellerQuestionnaire->joint_cowners
-                                        == config('constant.inverse_common_yes_no.No')) {
-                                        ?>
-                                    checked="checked" <?php } } ?> >
-                                    <label for="no-radio-btn" class='label-yes'>No</label>
-                                </div>
-                                <div class="show-yes-radio-btn">
-                                    <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
-                                    <ul>
-                                        <li>Please click "Add Signer(s)" below.</li>
-                                        <li>Enter the co-signer's Name. </li>
-                                        <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
-                                        <li>Co-Signer check their email for an activation link! </li>
-                                    </ul>
-                                    <h4>Hold ctrl key to select multiple options:</h4>
-                                </div>
-                            </div>
-                            <?php
-                            if ($sellerQuestionnaire->partners) {
-                                $selectedEmails = explode(',',
-                                    $sellerQuestionnaire->partners);
+{{-- dd($sellerQuestionnaire) --}}
+<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page dis-que">
+   <div class="row">
+      <div class="col-sm-12">
+         <div class="sidebar">
+            @include('frontend.includes.sidebar')
+         </div>
+         <div class="col-sm-9">
+            <div class="nested-div">
+               @if(isset($sellerQuestionnaire))
+               {{ Form::open(['route' => ['frontend.saveSellerQuestionnaire',$sellerQuestionnaire->id],'id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
+               @else
+               {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
+               @endif
+               <div id="question-seller-step1">
+                  <div class="heading-text">
+                     <h2>Step 1 of 6: Seller Questionnaire</h2>
+                  </div>
+                  <div class="form-group para-text">
+                     <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
+                     <input type="radio" id="attorneyYes" name="earnest_money"<?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
                             }
-                            ?>
-                            <div class="select-box-div show-yes-radio-btn">
-                                <select name="select-email[]" id="select-email" multiple="multiple" required>
-                                    @if( isset($signers) )
-                                    @foreach($signers as $signer)
-                                    <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
-                                    @endforeach
-                                    @elseif( isset($selectedEmails) )
-                                    @foreach($selectedEmails as $selectedEmail)
-                                    <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
-                                    @endforeach
-                                    @endif
-                                </select>
-                                <div class="btns-green-blue">
-                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
-                                </div>
-                            </div>
-                            <div class="btns-green-blue">
-                                <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
-                            </div>
+                            ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                     <label for="attorneyYes">Yes</label>
+                     <input type="radio" id="attorneyNo" name="earnest_money" <?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
+                            }
+                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                     <label for="attorneyNo">No</label>
+                  </div>
+
+                  <div id="attorney" style="display: none">
+                     <div class="form-group para-text">
+                        <p> a.) If Yes, What amount?</p>
+                        <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??""}}">
+                        <p>(Generally $1,000 or &lt;1% of the sales price). </p>
+                        <p> b.)  If Yes, Where will the funds be deposited?</p>
+                        <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}">
+                     </div>
+                  </div>
+
+                  <div class="form-group para-text">
+                     <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
+                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required>{{$sellerQuestionnaire->household_items??""}}</textarea>
+                  </div>
+
+                  <div class="form-group para-text">
+                     <h5>3. Do you have a Real Estate Agent?</h5>
+                     <input type="radio" id="AgentYes" name="real_estate_agent" <?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
+                            }
+                            ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                     <label for="AgentYes">Yes</label>
+                     <input type="radio" id="AgentNo" name="real_estate_agent" <?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
+                            }
+                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                     <label for="AgentNo">No</label>
+                  </div>
+
+                  <div id="Agent" style="display: none">
+                     <div class="form-group  para-text">
+                        <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
+                        <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}">
+                     </div>
+                     <div class="form-group  para-text">
+                        <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
+                        <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??""}}">
+                     </div>
+                     <div class="form-group  para-text">
+                        <p class="offer-text">What is the contact information for the Realtor </p>
+                        <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->name??""}}">
+                        <div class="offer-text">
+                           <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->phone??""}}">
                         </div>
-                    </div>
-                    {{Form::close()}}
-                    <div class="add-signers">
-                        <div class="add-signers-form" style="display:none;">
-                            <div class="panel panel-default panel-body">
-                                <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
-                                {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
-                                <div id="usersignup-form">
-                                    <div class="form-group">
-                                        <div class="col-sm-12">
-                                            <label for="inputEmail3" class="control-label">Name</label>
-                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="signer_name" aria-required="true" required>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-sm-12">
-                                            <label for="inputEmail3" class="control-label">Email</label>
-                                            <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required>
-                                            <div id="emailInfo" align="left"></div>
-                                        </div>
-                                    </div>
-                                    <div class="signer-buttons btns-green-blue">
-                                        <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
-                                        <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
-                                        <a class="btn btn-blue btn-cancel button">Cancel</a>
-                                    </div>
-                                </div>
-                                {{ Form::close() }}
-                            </div>
+                     </div>
+                  </div>
+
+                  <div class="form-group  para-text">
+                     <h5>4.  Property Occupancy/Possession Questions?</h5>
+                     <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
+                     <p class="offer-text">OR </p>
+                     <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
+                     <input type="radio" id="OccupancyYes" name="houseowners_associations"  <?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
+                            }
+                            ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                     <label for="OccupancyYes">Yes</label>
+                     <input type="radio" id="OccupancyNo" name="houseowners_associations"  <?php
+                     if ($sellerQuestionnaire) {
+                        if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.No')) {
+                           ?>
+                                  checked="checked"
+                                  <?php
+                               }
+                            }
+                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                     <label for="OccupancyNo">No</label>
+                  </div>
+
+                  <div id="Occupancy" style="display: none">
+                     <div class="form-group  para-text">
+                        <p>Date seller acquired the property: </p>
+                        <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??""}}" required>
+                     </div>
+                  </div>
+                  <div class="form-group btns-green-blue btns-text-align-right">
+                     <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
+                     <button type="reset" class="btn btn-blue button">Reset</button>
+                  </div>
+               </div>
+
+               <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
+                  <div class="nested-div">
+                     <div class="heading-text">
+                        <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
+                     </div>
+                     <div class="para-text">
+                        <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
+                        <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
+                        <div class="radio-btns">
+                           <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
+                           <?php
+                           if ($sellerQuestionnaire) {
+                              if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                 ?>
+                                        checked="checked" <?php
+                                     }
+                                  }
+                                  ?> required>
+                           <label for="yes-radio-btn" class='label-yes'>Yes</label>
+                           <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.No')" id='no-radio-btn'
+                           <?php
+                           if ($sellerQuestionnaire) {
+                              if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
+                                 ?>
+                                        checked="checked" <?php
+                                     }
+                                  }
+                                  ?> >
+                           <label for="no-radio-btn" class='label-yes'>No</label>
                         </div>
-                    </div>
-                </div>
+                        <div class="show-yes-radio-btn">
+                           <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
+                           <ul>
+                              <li>Please click "Add Signer(s)" below.</li>
+                              <li>Enter the co-signer's Name. </li>
+                              <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
+                              <li>Co-Signer check their email for an activation link! </li>
+                           </ul>
+                           <h4>Hold ctrl key to select multiple options:</h4>
+                        </div>
+                     </div>
+                     <?php
+                     if (isset($sellerQuestionnaire)) {
+                        if ($sellerQuestionnaire->partners) {
+                           $selectedEmails = explode(',', $sellerQuestionnaire->partners);
+                        }
+                     }
+                     ?>
+                     <div class="select-box-div show-yes-radio-btn">
+                        <select name="select-email[]" id="select-email" multiple="multiple" required>
+                           @if( isset($signers) )
+                           @foreach($signers as $signer)
+                           <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                           @endforeach
+                           @elseif( isset($selectedEmails) )
+                           @foreach($selectedEmails as $selectedEmail)
+                           <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                           @endforeach
+                           @endif
+                        </select>
+                        <div class="btns-green-blue">
+                           <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
+                        </div>
+                     </div>
+                     <div class="btns-green-blue">
+                        <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                     </div>
+                  </div>
+               </div>
+               {{Form::close()}}
+               <div class="add-signers">
+                  <div class="add-signers-form" style="display:none;">
+                     <div class="panel panel-default panel-body">
+                        <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                        {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
+                        <div id="usersignup-form">
+                           <div class="form-group">
+                              <div class="col-sm-12">
+                                 <label for="inputEmail3" class="control-label">Name</label>
+                                 <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
+                              </div>
+                           </div>
+                           <div class="form-group">
+                              <div class="col-sm-12">
+                                 <label for="inputEmail3" class="control-label">Email</label>
+                                 <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required>
+                                 <div id="emailInfo" align="left"></div>
+                              </div>
+                           </div>
+                           <div class="signer-buttons btns-green-blue">
+                              <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
+                              <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
+                              <a class="btn btn-blue btn-cancel button">Cancel</a>
+                           </div>
+                        </div>
+                        {{ Form::close() }}
+                     </div>
+                  </div>
+               </div>
             </div>
-        </div><!--</col>-->
-    </div><!--</row>-->
+         </div>
+      </div><!--</col>-->
+   </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
@@ -254,118 +258,114 @@
 <script>
 $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
-    /*questions_set_for_seller*/
+   /*questions_set_for_seller*/
 
-    if ($('#attorneyYes').is(":checked")) {
-        $("#attorney").show();
-    }
-    if ($('#AgentYes').is(":checked")) {
-        $("#Agent").show();
-    }
-    if ($('#OccupancyYes').is(":checked")) {
-        $("#Occupancy").show();
-    }
+   if ($('#attorneyYes').is(":checked")) {
+      $("#attorney").show();
+   }
+   if ($('#AgentYes').is(":checked")) {
+      $("#Agent").show();
+   }
+   if ($('#OccupancyYes').is(":checked")) {
+      $("#Occupancy").show();
+   }
 
-    $('#btn-next');
-    $('#datepicker').datepicker();
-    $("#attorneyYes").click(function () {
-        $("#attorney").show();
-    });
-    $("#attorneyNo").click(function () {
-        $(".amount_for_earnest_money").val('');
-        $("#attorney").hide();
-    });
-    $("#AgentYes").click(function () {
-        $("#Agent").show();
-    });
-    $("#AgentNo").click(function () {
-        $("#Agent input").val('');
-        $("#Agent").hide();
-    });
-    $("#OccupancyYes").click(function () {
-        $("#Occupancy").show();
-    });
-    $("#OccupancyNo").click(function () {
-        $("#Occupancy input").val('');
-        $("#Occupancy").hide();
-    });
-    $(':input[type=number]').on('mousewheel', function (e) {
-        $(this).blur();
-    });
-    /*end*/
+   $('#btn-next');
+   $('#datepicker').datepicker();
+   $("#attorneyYes").click(function () {
+      $("#attorney").show();
+   });
+   $("#attorneyNo").click(function () {
+      $(".amount_for_earnest_money").val('');
+      $("#attorney").hide();
+   });
+   $("#AgentYes").click(function () {
+      $("#Agent").show();
+   });
+   $("#AgentNo").click(function () {
+      $("#Agent input").val('');
+      $("#Agent").hide();
+   });
+   $("#OccupancyYes").click(function () {
+      $("#Occupancy").show();
+   });
+   $("#OccupancyNo").click(function () {
+      $("#Occupancy input").val('');
+      $("#Occupancy").hide();
+   });
+   $(':input[type=number]').on('mousewheel', function (e) {
+      $(this).blur();
+   });
+   /*end*/
 
-    /*add_signers_contract_sale_seller*/
+   /*add_signers_contract_sale_seller*/
 
-    $("#question-signer-submit").click(function () {
-        if ($('#select-email').val() !== '') {
-            $("#question-signer-action").submit();
-        }
-    });
-    $(".show-yes-radio-btn").hide();
-    $(document).on('click', '.btn-nxt-submit', function () {
-        form = $('#question-signer-action input, textarea,select');
-        form.validate();
-        if (form.valid() === true) {
-            $('#question-seller-step1').hide();
-            $("#add-signer-step2").show();
-            if ($('#yes-radio-btn').is(":checked")) {
-                $(".show-yes-radio-btn").show();
-            }
-        } else {
-            return false;
-        }
-    });
-    $("input[name='add_signer']").click(function () {
-        if ($("#yes-radio-btn").is(":checked")) {
+   $("#question-signer-submit").click(function () {
+      if ($('#select-email').val() !== '') {
+         $("#question-signer-action").submit();
+      }
+   });
+   $(".show-yes-radio-btn").hide();
+   $(document).on('click', '.btn-nxt-submit', function () {
+      form = $('#question-signer-action input, textarea,select');
+      form.validate();
+      if (form.valid() === true) {
+         $('#question-seller-step1').hide();
+         $("#add-signer-step2").show();
+         if ($('#yes-radio-btn').is(":checked")) {
             $(".show-yes-radio-btn").show();
-        } else {
-            $(".show-yes-radio-btn").hide();
-            $('.add-signers-form').hide();
-        }
-    });
-    $("#no-radio-btn").click(function () {
-        $('#select-email').val('');
-        $('#name').val('');
-        $('#email').val('');
-    });
-    $(".btn-add-signer").click(function () {
-        $(".add-signers-form").toggle();
-    });
-    $(".btn-cancel").click(function () {
-        $(".add-signers-form").hide();
-    });
+         }
+      } else {
+         return false;
+      }
+   });
+   $("input[name='add_signer']").click(function () {
+      if ($("#yes-radio-btn").is(":checked")) {
+         $(".show-yes-radio-btn").show();
+      } else {
+         $(".show-yes-radio-btn").hide();
+         $('.add-signers-form').hide();
+      }
+   });
+   $("#no-radio-btn").click(function () {
+      $('#select-email').val('');
+      $('#name').val('');
+      $('#email').val('');
+   });
+   $(".btn-add-signer").click(function () {
+      $(".add-signers-form").toggle();
+   });
+   $(".btn-cancel").click(function () {
+      $(".add-signers-form").hide();
+   });
+
+   $("#newSigner").click(function (e) {
+      e.preventDefault();
+      var name = $('#signer_name').val(),
+              email = $('#email').val();
+      console.log(name);
+      $.ajax({
+         type: 'POST',
+         dataType: 'json',
+         data: {
+            name: name,
+            email: email
+         },
+         url: "{{route('frontend.contractToolSigner')}}",
+         success: function (data) {
+            var msg = '<span>' + data.message + '</span>';
+            $('#select-email option').html(msg);
+
+         },
+         error: function (data) {
+            swal("Oops", "We couldn't connect to the server!", "error");
+         }
+      });
 
 
+   });
 
-
-
-    $("#newSigner").click(function (e) {
-        e.preventDefault();
-        var name = $('#name').val(),
-                email = $('#email').val();
-        console.log(name);
-        $.ajax({
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                name: name,
-                email: email
-            },
-            url: "{{route('frontend.contractToolSigner')}}",
-            success: function (data) {
-                var msg = '<span>' + data.message + '</span>';
-                $('#select-email').html(msg);
-
-            },
-            error: function (data) {
-                swal("Oops", "We couldn't connect to the server!", "error");
-            }
-        });
-
-
-    });
-
-    /*end*/
+   /*end*/
 
 
 

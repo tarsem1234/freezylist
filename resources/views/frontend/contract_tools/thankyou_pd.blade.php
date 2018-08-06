@@ -21,7 +21,7 @@
                </div>
                <div class="para-text">
                   <p class="first-chlid">Please review your draft Purchase and Sale Agreement. </p>
-                  <p>In this form, it is critical that you confirm [& Update, if needed]:</p>
+                  <h5>In this form, it is critical that you confirm [& Update, if needed]:</h5>
                   <ul>
                      <li> Seller Name(s)</li>
                      <li class="img-hand">To update - Navigate to "My Account"-> "Edit Profile" -> "Full (Legal) Name"</li>

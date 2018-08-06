@@ -20,7 +20,7 @@
                </div>
                <div class="para-text">
                   <p class="first-chlid">Keep going- You're almost there!</p>
-                  <p>The Property Condition Disclaimer form is a required disclosure:</p>
+                  <h5>The Property Condition Disclaimer form is a required disclosure:</h5>
                   <ul>
                      <li>Please complete the form to the best of your knowledge.</li>
                      <li> Known Defects on the property should be clearly disclosed.</li>

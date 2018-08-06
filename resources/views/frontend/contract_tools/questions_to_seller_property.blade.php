@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('questions to seller property'))
+@section ('title', ('Questions To Seller Property'))
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }} 
 @endsection
