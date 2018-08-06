@@ -241,7 +241,7 @@
                </div>
             </div>
             <div class="col-sm-12 col-xs-12 btn-search">
-               <button type="submit" class="btn btn-search">Search</button>
+               <button type="submit" class="btn btn-search" id="search_loc">Search</button>
             </div>
          </div>
          {{ Form::close() }}
@@ -283,7 +283,7 @@
             <div class="col-sm-12 adress-home-type">
                <ul>
                   <div class="left-text">
-                     <li class="address">{{ $srch->street_address }}</li>
+                     <li class="address" id="myAdd">{{ $srch->street_address }}</li>
                      <li class="townhouse">{{ $srch->townhouse_apt }}</li>
                   </div>
                   <div class="right-text">
@@ -459,14 +459,48 @@ $(document).ready(function () {
         $('#searchAction').submit();
     });
 
-    var map;
+//    var map;
+//    function initMap() {
+//        map = new google.maps.Map(document.getElementById('map'), {
+//            center: {lat: -34.397, lng: 150.644},
+//            zoom: 8
+//        });
+//    }
+//    initMap();
+    
     function initMap() {
-        map = new google.maps.Map(document.getElementById('map'), {
-            center: {lat: -34.397, lng: 150.644},
-            zoom: 8
+        var myLatLng = {lat: 30.7046, lng: 76.7179};
+
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 4,
+            center: myLatLng
+        });
+
+        var marker = new google.maps.Marker({
+            position: myLatLng,
+            map: map,
+            title: 'Hello World!'
+        });
+
+        marker.setMap(map);
+        console.log('eeee');
+        geocoder = new google.maps.Geocoder();
+        var address = $("#myAdd").text();
+        console.log("add=====" + address);
+        geocoder.geocode({'address': address}, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                console.log("Latitude: " + results[0].geometry.location.lat());
+                console.log("Longitude: " + results[0].geometry.location.lng());
+            } else {
+                console.log("Geocode was not successful for the following reason: " + status);
+            }
         });
     }
     initMap();
+    
+    
+//    google.maps.event.addDomListener(window, 'load', initMap);
+    
     $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
         var $this = $(this);
         $('.' + $this.attr('data-show')).hide().siblings().show();
@@ -496,8 +530,9 @@ $(document).ready(function () {
         });
     <?php } ?>
 
-
 });
+
+
 
 </script>
 

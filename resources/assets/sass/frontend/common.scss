@@ -41,6 +41,13 @@ body {
         text-transform: uppercase;
         letter-spacing: 2px; 
     }
+    .small-buttons{
+        a,.button {
+            padding: 15px 27px; 
+        }
+
+    }
+
     .btn-green {
         background-color: #92c800; 
         border-color: #92c800;
@@ -207,6 +214,13 @@ form .select2-container .select2-selection {
     border-color: #f0f0f0;
     font-size: 12px;
     min-width: 150px;
+    font-weight: 700;
+    color: #000;
+}
+.select2 .select2-selection span.select2-selection__placeholder {
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
 }
 form  span.select2-selection__arrow {
     display: none;
@@ -389,6 +403,21 @@ form .select2-selection:focus {
 }
 .margin-bottom{
     margin-bottom: 20px; 
+}
+
+.dis-que{ 
+    .table-bordered {
+        tbody {  
+            tr {
+                th
+                td {
+                    text-align: left ! important;
+                }
+             
+            }
+        }
+
+    }    
 }
 
 /*end-radio-button*/ 

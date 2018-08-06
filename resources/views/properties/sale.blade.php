@@ -7,57 +7,6 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
-<style>
-    .new-img-area {
-        float: left;
-        width: 100%;
-        position: relative;
-    }
-    span.delete-image {
-        position: absolute;
-        right: 16px;
-        z-index: 9;
-        top: 12px;
-        cursor: pointer;
-    }
-    .add-property input.more-option:after {
-        left: -4px;
-    }
-    .submit-listing {
-        float: left;
-        width: 100%;
-        padding-top: 25px;
-    }
-    .info-box-rent label {
-        float: left;
-        width: 100%;
-        max-height: 45px !important;
-    }
-    .add-property .select2-container {
-        margin-bottom: 20px;
-    }
-    #agree-error, #display_phone-error {
-        display: none;
-        color: #ff0000;
-        font-size: 10px;
-        margin-top: -14px;
-        padding-bottom: 15px;
-        float: left;
-        width: 100%;
-        font-weight: 700;
-    }
-    .info-box-rent.form-group .checkbox label:before {
-        margin-bottom: 0;
-    }
-    label#postal_code-error {
-        padding-bottom: 0;
-        margin-top: -17px;
-    }
-    .not-allow {
-        pointer-events: none;
-    }
-</style>
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -74,7 +23,7 @@
         <div class="row">
             <div class="">
                 <div class="panel panel-default">
-                    <div class="panel-heading"></div>
+                    <!--<div class="panel-heading"></div>-->
                     <div class="panel-body">
 
                         @if(isset($property))
@@ -686,7 +635,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         mesg += "\nLongitude: " + longitude;
         $('#latitude').val(latitude);
         $('#longitude').val(longitude);
-        $('#street_address').val(address);
+        $('body').append("<div id='tmpDiv'>"+place.adr_address+"</div>");
+        $('#street_address').val($('#tmpDiv').find('span.street-address').text());
+        $('#tmpDiv').remove();
 
         var address_components = place.address_components;
         $.each(address_components, function (index, component, e) {
