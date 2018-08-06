@@ -2,20 +2,18 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #fff; 
 }
-.img-home-icon img {
-    float: none;
+.about-style{
+    .img-home-icon img {
+        float: none  !important;
+    }
 }
 .nested-div {
     display: inline-block;
-    width: 100%;
-    position: inherit;
+    width: 100%; 
+    position: inherit; 
     clear: both;
 }
 .about-freezylist-div {
-    .img-home-icon img {
-        float: none  ! important;
-        margin: 0 auto ! important;
-    }
     text-align: center;
     text-transform: uppercase;
     .container {     
@@ -238,10 +236,6 @@ body {
     text-align: center;
     text-transform: uppercase;
     .container {
-        .img-home-icon img {
-            float: none  ! important;
-            margin: 0 auto ! important;
-        }
         /*width:100%;*/      
         h2 {
             color:  #222222;

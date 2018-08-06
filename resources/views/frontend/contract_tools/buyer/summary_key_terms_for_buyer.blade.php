@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('summary key terms for buyer'))
+@section ('title', ('Summary Key Tterms For Buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/contract_tools.css')) }} 

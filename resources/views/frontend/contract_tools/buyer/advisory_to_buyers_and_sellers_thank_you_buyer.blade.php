@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('advisory to buyers and sellers thank you'))
+@section ('title', ('Advisory To Buyers and Sellers Thank You'))
 @extends ('frontend.layouts.app')
 @section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')

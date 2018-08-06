@@ -26,9 +26,9 @@
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
-                            <div class="btns-green-blue small-buttons text-center">
+                            <div class="btns-green-blue small-buttons text-center para-text">
                                 <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
-                                <input type="reset" class="button btn btn-green" value="Reset">
+                                <input type="reset" class="button btn btn-green m-right" value="Reset">
                                 <a href="{{ route('frontend.signer.index') }}" type="button" class="btn btn-blue btn-cancel button">Cancel</a>
                             </div>
                         </div>
