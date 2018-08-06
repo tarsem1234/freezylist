@@ -128,6 +128,9 @@
                 @endif
 
                 <div class="bottom_btns pull-right">
+                        <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
+                    <a href="{{route('frontend.contractTools')}}"> <button type="button" class="btn btn-default related_listing">Contract Tools</button></a>
+                  <?php } ?>
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
                 </div>

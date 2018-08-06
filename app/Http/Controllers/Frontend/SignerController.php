@@ -191,8 +191,6 @@ class SignerController extends Controller
     }
     
     public function contractToolSigner(Request $request){
-        dd($request->all());
-
         $this->validate($request,
             [
             'name' => 'required',
@@ -227,7 +225,7 @@ class SignerController extends Controller
              $signers = Signer::where('from_user_id', Auth::id())->with(['invited_users' => function($query) {
                     $query->with('user_profile', 'business_profile');
                 }])->get();
-            return response()->json(['signers'=>$signers],200);
+            return response()->json(['success'=>true,'signers'=>$signers],200);
         }
 
             return response()->json(['signers'=>''],500);
