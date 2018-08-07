@@ -2,7 +2,6 @@
 @section ('title', ('Post Closing Occupancy Agreement'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
@@ -26,13 +25,13 @@
 
                      <div class="form-group">
                         <div class="col-md-12">
-                           <h6>1.  This Post-Closing Occupancy Agreement (Agreement) is entered into between</h6><p><p>
-                           <p>Seller(s):  <p>
+                           <h6>1.  This Post-Closing Occupancy Agreement (Agreement) is entered into between</h6>
+                           <p>Seller(s):  </p>
                               <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
-                           <p>Buyer(s):  <p>
+                           <p>Buyer(s):  </p>
                               <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
 
-                           <p>Related to the occupancy of the following property located at:<p>
+                           <p>Related to the occupancy of the following property located at:</p>
                            <div class="form-group">                           
                               <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" cols="50" rows="10"></textarea>                                           
                            </div>
