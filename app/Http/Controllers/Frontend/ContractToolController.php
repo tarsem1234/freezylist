@@ -240,17 +240,37 @@ class ContractToolController extends Controller
         return view('frontend.contract_tools.buyer.thankyou_pd_buyer');
     }
 
-    public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request)
+    public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request,$id=null)
     {
-//        dd($request->all());
         $data               = $request->all();
         $offerArray         = Session::get('OFFER');
 //        dd($offerArray);
         $propertyVacantDate = date("Y-m-d",
             strtotime($data['property_vacant_date']));
 
+        if($id){
+            $sellerQuestionnaire = SellerQuestionnaire::find($id);
+          if ($this->_prepareSellerQuestionarieData($sellerQuestionnaire, $request->all(),$offerArray,$propertyVacantDate)) {
+
+            return redirect()->route('frontend.thankYouToSellerForAnswer');
+        }
+
+        return redirect()->back()->with(['flash_warning' => 'Questions for seller did not save.']);
+        }
         $sellerQuestionnaire                           = new SellerQuestionnaire();
-        $sellerQuestionnaire->user_id                  = Auth::id();
+
+        $sellerQuestionnaire->user_id             = Auth::id();
+        if ($this->_prepareSellerQuestionarieData($sellerQuestionnaire, $data,$offerArray,$propertyVacantDate)) {
+
+            return redirect()->route('frontend.thankYouToSellerForAnswer');
+        }
+
+        return redirect()->back()->with(['flash_warning' => 'Questions for seller did not save.']);
+    }
+
+    private function _prepareSellerQuestionarieData($sellerQuestionnaire,$data,$offerArray,$propertyVacantDate){
+
+
         $sellerQuestionnaire->offer_id                 = $offerArray['offer_id'];
         $sellerQuestionnaire->household_items          = $data['household_items'];
         $sellerQuestionnaire->amount_for_earnest_money = $data['amount_for_earnest_money'];
@@ -286,11 +306,11 @@ class ContractToolController extends Controller
 //        dd($sellerQuestionnaire);
         if ($sellerQuestionnaire->save()) {
 
-            return redirect()->route('frontend.thankYouToSellerForAnswer');
+            return TRUE;
         }
-
-        return redirect()->back()->with(['flash_warning' => 'Questions for seller did not save.']);
+        return FALSE;
     }
+
 
     public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request)
     {

@@ -224,12 +224,12 @@ class PropertyController extends Controller
 //        dd($request->id);
 
         if ($request->type == config('constant.inverse_property_type.1') && $request->id) {                      //rent
-            $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
-            $property              = Property::where('id', $request->id)->where('property_type',
+            $AdditionalInformation   = AdditionalInformation::wherehas('children')->with('children')->get();
+            $property                = Property::where('id', $request->id)->where('property_type',
                         config('constant.inverse_property_type.Rent'))
-                    ->with(['architechture', 'images'=>function($imgQuery){
-                        $imgQuery->latest();
-                    }, 'additional_information' => function($q) {
+                    ->with(['architechture', 'images' => function($imgQuery) {
+                            $imgQuery->latest();
+                        }, 'additional_information' => function($q) {
                             $q->select('additional_information.*',
                                 'a_i_2.name as parent_name')->join('additional_information as a_i_2',
                                 'a_i_2.id', '=',
@@ -396,9 +396,11 @@ class PropertyController extends Controller
             $property->street_address   = $data['street_address'];
             $property->price            = $data['price'];
             $property->virtual_tour_url = $data['vturl'];
+            $property->latitude         = $data['latitude'];
+            $property->longitude        = $data['longitude'];
             $property->display_phone    = config('constant.inverse_display_phone.'.$data['display_phone']);
             $property->agree            = config('constant.inverse_agree.'.$data['agree']);
-            $property->status            = config('constant.inverse_property_status.Available');
+            $property->status           = config('constant.inverse_property_status.Available');
             if ($property->save()) {
 //end property
 // store property images
@@ -517,6 +519,8 @@ class PropertyController extends Controller
             $vacationProperty->how_many_points         = $data['how_many_points'];
             $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
             $vacationProperty->status                  = config('constant.inverse_property_status.Available');
+            $property->latitude                        = $data['latitude'];
+            $property->longitude                       = $data['longitude'];
 
             if ($vacationProperty->save()) {
                 if ($request->images) {                         //store vacation images
@@ -690,7 +694,7 @@ class PropertyController extends Controller
 
     public function vacationUpdate(PropertyRequest $request)
     {
-        dd($request->all());
+//        dd($request->all());
         $data = $request->all();
         if ($request->images) {
             $storedImageCount  = VacationImage::where('property_id',
@@ -817,7 +821,7 @@ class PropertyController extends Controller
 
     public function propertySearch(Request $request, $type = '')
     {
-        if($request->type){
+        if ($request->type) {
             return $this->_searchedProperty($request);
         }
         return view('frontend.property.search_view');
@@ -831,7 +835,7 @@ class PropertyController extends Controller
 
         $loggedInLatitude  = 40.727504;
         $loggedInLongitude = -73.980065;
-        $radius            = 10;
+        $radius            = 100;
 
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
@@ -844,7 +848,7 @@ class PropertyController extends Controller
                     config('constant.inverse_property_type.Sale'));
         }
 //        if ($request->zip && $request->radius) {
-        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type, {$haversine} AS distance")
+        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
 //        }
         if ($request->pricefrom && $request->priceto) {
@@ -893,7 +897,7 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture', 'images')->latest()->get();
-
+        dump($search->toArray());
         return view('frontend.property.search_view', compact('search'));
     }
 
