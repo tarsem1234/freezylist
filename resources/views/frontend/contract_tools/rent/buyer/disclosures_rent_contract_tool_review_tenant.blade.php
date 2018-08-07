@@ -26,23 +26,23 @@
                             <div class="form-group">
                                 <h4 for="" class="col-sm-12 control-label"> 1. Property age: </h4>
                                 <div class="col-sm-12">
-                                    <input type="number" class="form-control" min="0" name="propertyage" value="30">
+                                    <input type="number" class="form-control" min="0" name="property_age" value="30">
                                 </div>
                             </div>
 
                             <div class="form-group">                                    
                                 <div class="col-sm-12">
                                     <h4>2. Date seller acquired the property: </h4>
-                                    <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">
+                                    <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_added"  value="">
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
-                                    <input type="radio" name="occupy" id="occupies" value="Seller occupies property">
-                                    <label for="occupies">Seller occupies property</label>
-                                    <input type="radio" name="occupy" id="notoccupies" value="Seller does not occupy property">
+                                    <input type="radio" name="occupy" id="occupies" value="occupy">
+                                    <label for="occupy">Seller occupies property</label>
+                                    <input type="radio" name="occupy" id="notoccupies" value="occupy">
                                     <label for="notoccupies">Seller does not occupy property</label>
                                 </div><!--col-md-12-->
                             </div>
@@ -50,39 +50,34 @@
                             <div class="form-group">
                                 <div class="col-sm-12">
                                     <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
-                                    <input type="number" class="form-control" min="0" name="howlong" value="">
+                                    <input type="number" class="form-control" min="0" name="how_long" value="">
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>5. The property is a</h4>
-                                    <input type="radio" name="propertyis" id="site-built" value="site-built home">
+                                    <input type="radio" name="property_is" id="site-built" value="site-built home">
                                     <label for="site-built">site-built home</label>
-                                    <input type="radio" name="propertyis" id="non-site-built" value="non-site-built home"> 
+                                    <input type="radio" name="property_is" id="non-site-built" value="non-site-built home"> 
                                     <label for="non-site-built">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
                                 </div><!--col-md-12-->
                             </div>
 
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <h4>6. Roof type</h4> 
-                                   
-                                    <input type="text" class="form-control"  name="rooftype" value="" placeholder="composition asphalt shingle, wood, metal, tile">
-                                    
-                                    <input type="number" class="form-control" min="0" name="roofage" value="" placeholder="Approx. age of roof">
-
+                                    <h4>6. Roof type</h4>                                   
+                                    <input type="text" class="form-control"  name="roof_type" value="" placeholder="composition asphalt shingle, wood, metal, tile">                                  
+                                    <input type="number" class="form-control" min="0" name="roof_age" value="" placeholder="Approx. age of roof">
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
-
-                                    <input type="radio" id="chkYes" name="houseowners_associations" value="Yes">
+                                    <input type="radio" id="chkYes" name="house_owners_associations" value="Yes">
                                     <label for="chkYes">Yes</label>
-
-                                    <input type="radio" id="chkNo" name="houseowners_associations" value="No">
+                                    <input type="radio" id="chkNo" name="house_owners_associations" value="No">
                                     <label for="chkNo">No</label>
                                 </div><!--col-md-12-->
                             </div>
@@ -115,8 +110,6 @@
                                         <input type="text" class="form-control" id=""  name="special_assessments" value="">
                                     </div>
                                 </div>
-
-
                             </div> 
 
                             <div class="form-group">
@@ -130,7 +123,6 @@
                                     <div class="checkbox">                                       
                                         <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Range" value="Range">
                                         <label for="Range">Range </label>
-
                                     </div>
                                 </div><!--col-md-12-->
                             </div>
@@ -387,9 +379,9 @@
                                         <label for="Pool">Pool  </label>
                                     </div>
                                     <div id="Pool-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">
-                                        <input type="radio" name="pool" id="In-ground" value="In-ground">
+                                        <input type="radio" name="pool_type" id="In-ground" value="In-ground">
                                         <label for="In-ground">In-ground </label>                          
-                                        <input type="radio" name="pool" id="Above-ground" value="Above-ground">
+                                        <input type="radio" name="pool_type" id="Above-ground" value="Above-ground">
                                         <label for="Above-ground">Above-ground </label>         
                                     </div>
                                 </div><!--col-md-12-->
@@ -402,10 +394,10 @@
                                         <label for="Garage">Garage</label>   
                                     </div>
                                     <div id="Garage-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">                                               
-                                        <input type="radio" name="garage" id="Attached" value="Attached">
+                                        <input type="radio" name="garage_type" id="Attached" value="Attached">
                                         <label for="Attached">Attached </label>
 
-                                        <input type="radio" name="garage" id="Not-Attached" value="Not Attached">
+                                        <input type="radio" name="garage_type" id="Not-Attached" value="Not Attached">
                                         <label for="Not-Attached"> Not Attached</label>                   
                                     </div>                   
                                 </div>
@@ -466,11 +458,11 @@
                                             <label for="CH">Central Heating <span id='CH-many' style="display: none">(Age:
                                                     <input type="number" min="0" class="readonly" id="text-form-input"  name="central_heating_age" value="">)
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="Electric" name="property_includes[]" value="CHElectric">
+                                                        <input type="checkbox" class="styled-checkbox" id="Electric" name="central_heater_type[]" value="CHElectric">
                                                         <label for="Electric">Electric</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Gas" name="property_includes[]" value="CHGas">
+                                                        <input type="checkbox" class="styled-checkbox" id="Gas" name="central_heater_type[]" value="CHGas">
                                                         <label for="Gas">Gas</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Other" name="property_includes[]" name="property_includes[]" value="CHOther">
+                                                        <input type="checkbox" class="styled-checkbox" id="Other" name="central_heater_type[]" name="property_includes[]" value="CHOther">
                                                         <label for="Other">Other:</label>
                                                     </span>
                                                 </span></label>
@@ -488,11 +480,11 @@
                                             <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none">(Age:
                                                     <input type="number" class="readonly" min="0" id="text-form-input" name="central_heating_age" value="">)
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="AirElectric" name="property_includes[]" value="CACElectric">
+                                                        <input type="checkbox" class="styled-checkbox" id="AirElectric" name="central_heating_type[]" value="CACElectric">
                                                         <label for="AirElectric">Electric</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="AirGas" name="property_includes[]" value="CACGas">
+                                                        <input type="checkbox" class="styled-checkbox" id="AirGas" name="central_heating_type[]" value="CACGas">
                                                         <label for="AirGas">Gas</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="AirOther" name="property_includes[]" value="CACGas">
+                                                        <input type="checkbox" class="styled-checkbox" id="AirOther" name="central_heating_type[]" value="CACGas">
                                                         <label for="AirOther">Other:</label>
                                                     </span>
                                                 </span>
@@ -511,11 +503,11 @@
                                                     <input type="number" min="0" class="readonly" id="text-form-input" name="water_heater_age" value="">)                                           
 
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="WHElectric" name="property_includes[]" value="WHElectric">
+                                                        <input type="checkbox" class="styled-checkbox" id="WHElectric" name="water_heater_type[]" value="WHElectric">
                                                         <label for="WHElectric">Electric</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="WHGas" name="property_includes[]" value="WHGas">
+                                                        <input type="checkbox" class="styled-checkbox" id="WHGas" name="water_heater_type[]" value="WHGas">
                                                         <label for="WHGas">Gas</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="WHOther" name="property_includes[]" value="WHOther">
+                                                        <input type="checkbox" class="styled-checkbox" id="WHOther" name="water_heater_type[]" value="WHOther">
                                                         <label for="WHOther">Other:(solar, tankless, etc): </label>
                                                     </span>
                                                 </span></label>
@@ -531,13 +523,13 @@
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="WSupply" value="Water Supply">
                                             <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="City-Water" name="property_includes[]" value="City Water">
+                                                        <input type="checkbox" class="styled-checkbox" id="City-Water" name="water_supply_type[]" value="City Water">
                                                         <label for="City-Water">City Water </label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Privatew" name="property_includes[]" value="Private Well">
+                                                        <input type="checkbox" class="styled-checkbox" id="Privatew" name="water_supply_type[]" value="Private Well">
                                                         <label for="Privatew"> Private Well</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Shared" name="property_includes[]" value="Shared Well">
+                                                        <input type="checkbox" class="styled-checkbox" id="Shared" name="water_supply_type[]" value="Shared Well">
                                                         <label for="Shared">Shared Well</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="oWater" name="property_includes[]" value="WSOther">
+                                                        <input type="checkbox" class="styled-checkbox" id="oWater" name="water_supply_type[]" value="WSOther">
                                                         <label for="oWater">Other:  </label>
                                                     </span>
                                                 </span> </label> 
@@ -553,13 +545,13 @@
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Sewer-Disposal"  name="property_includes[]"  value="Sewage Disposal">
                                             <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="Sewer" name="property_includes[]" value="City Sewer">
+                                                        <input type="checkbox" class="styled-checkbox" id="Sewer" name="sewage_disposal_type[]" value="City Sewer">
                                                         <label for="Sewer">City Sewer</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Septic" name="property_includes[]" value="Septic Tank">
+                                                        <input type="checkbox" class="styled-checkbox" id="Septic" name="sewage_disposal_type[]" value="Septic Tank">
                                                         <label for="Septic">Septic Tank</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="STEP" name="property_includes[]" value="STEP System">
+                                                        <input type="checkbox" class="styled-checkbox" id="STEP" name="sewage_disposal_type[]" value="STEP System">
                                                         <label for="STEP">STEP System  </label>
-                                                        <input type="checkbox" class="styled-checkbox" id="SDOther" name="property_includes[]" value="SDOther">
+                                                        <input type="checkbox" class="styled-checkbox" id="SDOther" name="sewage_disposal_type[]" value="SDOther">
                                                         <label for="SDOther">Other</label>
                                                     </span>
                                                 </span>
@@ -577,11 +569,11 @@
                                             <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Gas-Supply"  value="Gas Supply">
                                             <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
                                                     <span class="pull-right-div">
-                                                        <input type="checkbox" class="styled-checkbox" id="Utility" name="property_includes[]" value="Utility">
+                                                        <input type="checkbox" class="styled-checkbox" id="Utility" name="gas_supply_type[]" value="Utility">
                                                         <label for="Utility">Utility</label>
-                                                        <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="property_includes[]" value="Propane Tank">
+                                                        <input type="checkbox" class="styled-checkbox" id="Propane-Tank" name="gas_supply_type[]" value="Propane Tank">
                                                         <label for="Propane-Tank"> Propane Tank</label>      
-                                                        <input type="checkbox" class="styled-checkbox" id="GSOther" name="property_includes[]" value="GSOther">
+                                                        <input type="checkbox" class="styled-checkbox" id="GSOther" name="gas_supply_type[]" value="GSOther">
                                                         <label for="GSOther">Other:</label> 
                                                     </span>
                                                 </span>                                                   
@@ -600,9 +592,9 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</h5>
-                                    <input type="radio" class="makeofferradio" id="selleryes" name="bsknowledge" value="Yes">
+                                    <input type="radio" class="makeofferradio" id="selleryes" name="best_knowledge" value="Yes">
                                     <label for="selleryes">Yes</label>
-                                    <input type="radio" class="makeofferradio" id="sellerNo" name="bsknowledge" value="No">
+                                    <input type="radio" class="makeofferradio" id="sellerNo" name="best_knowledge" value="No">
                                     <label for="sellerNo">No</label>
                                 </div><!--col-md-12-->
                             </div>     
@@ -612,7 +604,7 @@
                                 <div class="form-group">
                                     <h5 class="col-sm-12">If Yes, Please Explain:</h5>
                                     <div class="col-sm-12">
-                                        <textarea type="text" rows="12" id="seller" class="form-control" name="bsknowledge"></textarea>
+                                        <textarea type="text" rows="12" id="seller" class="form-control" name="best_knowledge_explain"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -657,7 +649,7 @@
                                             <tr>
                                             <td>Ceilings</td>
                                             <td>                                              
-                                                <input type="radio" name="Ceilings" id="Ceilingsyes" value="Yes">
+                                                <input type="radio" name="ceilings" id="Ceilingsyes" value="Yes">
                                             <label for="Ceilingsyes"></label>                     
                                             </td>
 
@@ -677,18 +669,18 @@
                                             <tr>
                                             <td>Floors</td>
                                             <td>                                              
-                                                <input type="radio" name="Floors" id="Floorsyes" value="Yes">
+                                                <input type="radio" name="floors" id="Floorsyes" value="Yes">
                                             <label for="Floorsyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Floors" id="FloorsNo" class="radio-btn-active" value="No">
+                                                <input type="radio" name="floors" id="FloorsNo" class="radio-btn-active" value="No">
                                                 <label for="FloorsNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active"  name="Floors" id="FloorsNA" value="NA">
+                                                <input type="radio" class="radio-btn-active"  name="floors" id="FloorsNA" value="NA">
                                                 <label for="FloorsNA"></label>
                                             </label>
                                             </td>
@@ -698,18 +690,18 @@
                                             <tr>
                                             <td>Windows</td>
                                             <td>                                              
-                                                <input type="radio" name="Windows" id="Windowsyes" value="Yes">
+                                                <input type="radio" name="windows" id="Windowsyes" value="Yes">
                                             <label for="Windowsyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Windows" id="WindowsNo" value="No">
+                                                <input type="radio" name="windows" id="WindowsNo" value="No">
                                                 <label for="WindowsNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active"  name="Windows" id="WindowsNA" value="NA">
+                                                <input type="radio" class="radio-btn-active"  name="windows" id="WindowsNA" value="NA">
                                                 <label for="WindowsNA"></label>
                                             </label>
                                             </td>
@@ -718,18 +710,18 @@
                                             <tr>
                                             <td>Doors</td>
                                             <td>                                              
-                                                <input type="radio" name="Doors" id="Doorsyes" value="Yes">
+                                                <input type="radio" name="doors" id="Doorsyes" value="Yes">
                                             <label for="Doorsyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Doors" id="DoorsNo" value="No">
+                                                <input type="radio" name="doors" id="DoorsNo" value="No">
                                                 <label for="DoorsNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Doors" id="DoorsNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="doors" id="DoorsNA" value="NA">
                                                 <label for="DoorsNA"></label>
                                             </label>
                                             </td>
@@ -739,18 +731,18 @@
                                             <tr>
                                             <td>Insulation</td>
                                             <td>                                              
-                                                <input type="radio" name="Insulation" id="Insulationyes" value="Yes">
+                                                <input type="radio" name="insulation" id="Insulationyes" value="Yes">
                                             <label for="Insulationyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Insulation" id="InsulationNo" value="No">
+                                                <input type="radio" name="insulation" id="InsulationNo" value="No">
                                                 <label for="InsulationNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Insulation" id="InsulationNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="insulation" id="InsulationNA" value="NA">
                                                 <label for="InsulationNA"></label>
                                             </label>
                                             </td>
@@ -763,18 +755,18 @@
                                             <tr>
                                             <td>Plumbing</td>
                                             <td>                                              
-                                                <input type="radio" name="Plumbing" id="Plumbingyes" value="Yes">
+                                                <input type="radio" name="plumbing" id="Plumbingyes" value="Yes">
                                             <label for="Plumbingyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Plumbing" id="PlumbingNo" value="No">
+                                                <input type="radio" name="plumbing" id="PlumbingNo" value="No">
                                                 <label for="PlumbingNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Plumbing" id="PlumbingNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="plumbing" id="PlumbingNA" value="NA">
                                                 <label for="PlumbingNA"></label>
                                             </label>
                                             </td>
@@ -784,18 +776,18 @@
                                             <tr>
                                             <td>Sewer/Septic</td>
                                             <td>                                              
-                                                <input type="radio" name="Sewer/Septic" id="SewerSepticyes" value="Yes">
+                                                <input type="radio" name="sewer" id="SewerSepticyes" value="Yes">
                                             <label for="SewerSepticyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Sewer/Septic" id="SewerSepticNo" value="No">
+                                                <input type="radio" name="sewer" id="SewerSepticNo" value="No">
                                                 <label for="SewerSepticNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="SewerSeptic" id="SewerSepticNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="sewer" id="SewerSepticNA" value="NA">
                                                 <label for="SewerSepticNA"></label>
                                             </label>
                                             </td>
@@ -805,18 +797,18 @@
                                             <tr>
                                             <td>Electrical System</td>
                                             <td>                                              
-                                                <input type="radio" name="Electrical System" id="Electricalyes" value="Yes">
+                                                <input type="radio" name="electrical_system" id="Electricalyes" value="Yes">
                                             <label for="Electricalyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Electrical System" id="ElectricalNo" value="No">
+                                                <input type="radio" name="electrical_system" id="ElectricalNo" value="No">
                                                 <label for="ElectricalNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Electrical System" id="ElectricalNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="electrical_system" id="ElectricalNA" value="NA">
                                                 <label for="ElectricalNA"></label>
                                             </label>
                                             </td>
@@ -824,18 +816,18 @@
                                             <tr>
                                             <td>Exterior Walls</td>
                                             <td>                                              
-                                                <input type="radio" name="Exterior Walls" id="Exterioryes" value="Yes">
+                                                <input type="radio" name="exterior_walls" id="Exterioryes" value="Yes">
                                             <label for="Exterioryes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Exterior Walls" id="ExteriorNo" value="No">
+                                                <input type="radio" name="exterior_walls" id="ExteriorNo" value="No">
                                                 <label for="ExteriorNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Exterior Walls" id="ExteriorNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="exterior_walls" id="ExteriorNA" value="NA">
                                                 <label for="ExteriorNA"></label>
                                             </label>
                                             </td>
@@ -843,18 +835,18 @@
                                             <tr>
                                             <td>Roof</td>
                                             <td>                                              
-                                                <input type="radio" name="Roof" id="Roofyes" value="Yes">
+                                                <input type="radio" name="roof" id="Roofyes" value="Yes">
                                             <label for="Roofyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Roof" id="RoofNo" value="No">
+                                                <input type="radio" name="roof" id="RoofNo" value="No">
                                                 <label for="RoofNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Roof" id="RoofNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="roof" id="RoofNA" value="NA">
                                                 <label for="RoofNA"></label>
                                             </label>
                                             </td>
@@ -863,18 +855,18 @@
                                             <tr>
                                             <td>Basement</td>
                                             <td>                                              
-                                                <input type="radio" name="Basement" id="Basementyes" value="Yes">
+                                                <input type="radio" name="basement" id="Basementyes" value="Yes">
                                             <label for="Basementyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Plumbing" id="BasementNo" value="No">
+                                                <input type="radio" name="basement" id="BasementNo" value="No">
                                                 <label for="BasementNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Basement" id="BasementNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="basement" id="BasementNA" value="NA">
                                                 <label for="BasementNA"></label>
                                             </label>
                                             </td>
@@ -883,18 +875,18 @@
                                             <tr>
                                             <td>Foundation</td>
                                             <td>                                              
-                                                <input type="radio" name="Foundation" id="Foundationyes" value="Yes">
+                                                <input type="radio" name="foundation" id="Foundationyes" value="Yes">
                                             <label for="Foundationyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Foundation" id="FoundationNo" value="No">
+                                                <input type="radio" name="foundation" id="FoundationNo" value="No">
                                                 <label for="FoundationNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Foundation" id="FoundationNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="foundation" id="FoundationNA" value="NA">
                                                 <label for="FoundationNA"></label>
                                             </label>
                                             </td>
@@ -903,18 +895,18 @@
                                             <tr>
                                             <td>Slab</td>
                                             <td>                                              
-                                                <input type="radio" name="Slab" id="Slabyes" value="Yes">
+                                                <input type="radio" name="slab" id="Slabyes" value="Yes">
                                             <label for="Slabyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Plumbing" id="SlabNo" value="No">
+                                                <input type="radio" name="slab" id="SlabNo" value="No">
                                                 <label for="SlabNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Slab" id="SlabNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="slab" id="SlabNA" value="NA">
                                                 <label for="SlabNA"></label>
                                             </label>
                                             </td>
@@ -923,18 +915,18 @@
                                             <tr>
                                             <td>Driveway</td>
                                             <td>                                              
-                                                <input type="radio" name="Driveway" id="Drivewayyes" value="Yes">
+                                                <input type="radio" name="drive_way" id="Drivewayyes" value="Yes">
                                             <label for="Drivewayyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Driveway" id="DrivewayNo" value="No">
+                                                <input type="radio" name="drive_way" id="DrivewayNo" value="No">
                                                 <label for="DrivewayNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Driveway" id="DrivewayNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="drive_way" id="DrivewayNA" value="NA">
                                                 <label for="DrivewayNA"></label>
                                             </label>
                                             </td>
@@ -943,18 +935,18 @@
                                             <tr>
                                             <td>Sidewalks</td>
                                             <td>                                              
-                                                <input type="radio" name="Sidewalks" id="Sidewalksyes" value="Yes">
+                                                <input type="radio" name="side_walks" id="Sidewalksyes" value="Yes">
                                             <label for="Sidewalksyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Sidewalks" id="SidewalksNo" value="No">
+                                                <input type="radio" name="side_walks" id="SidewalksNo" value="No">
                                                 <label for="SidewalksNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Sidewalks" id="SidewalksNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="side_walks" id="SidewalksNA" value="NA">
                                                 <label for="SidewalksNA"></label>
                                             </label>
                                             </td>
@@ -963,18 +955,18 @@
                                             <tr>
                                             <td>Central Heating</td>
                                             <td>                                              
-                                                <input type="radio" name="Central Heating" id="Heatingyes" value="Yes">
+                                                <input type="radio" name="central_heating" id="Heatingyes" value="Yes">
                                             <label for="Heatingyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Central Heating" id="HeatingNo" value="No">
+                                                <input type="radio" name="central_heating" id="HeatingNo" value="No">
                                                 <label for="HeatingNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Central Heating" id="HeatingNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="central_heating" id="HeatingNA" value="NA">
                                                 <label for="HeatingNA"></label>
                                             </label>
                                             </td>
@@ -983,18 +975,18 @@
                                             <tr>
                                             <td>Heat Pump</td>
                                             <td>                                              
-                                                <input type="radio" name="Heat Pump" id="Pumpyes" value="Yes">
+                                                <input type="radio" name="heat_pump" id="Pumpyes" value="Yes">
                                             <label for="Pumpyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="Heat Pump" id="PumpNo" value="No">
+                                                <input type="radio" name="heat_pump" id="PumpNo" value="No">
                                                 <label for="PumpNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Heat Pump" id="PumpNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="heat_pump" id="PumpNA" value="NA">
                                                 <label for="PumpNA"></label>
                                             </label>
                                             </td>
@@ -1003,16 +995,16 @@
                                             <tr>
                                             <td>Central Air Conditioning</td>
                                             <td>                                              
-                                                <input type="radio" name="Central Air Conditioning" id="Airyes" value="Yes">
+                                                <input type="radio" name="central_air" id="Airyes" value="Yes">
                                             <label for="Airyes"></label>                     
                                             </td>
                                             <td><label class="">
-                                                <input type="radio" name="Central Air Conditioning" id="AirNo" value="No">
+                                                <input type="radio" name="central_air" id="AirNo" value="No">
                                                 <label for="AirNo"></label>
                                             </label>
                                             </td>
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="Central Air Conditioning" id="AirNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="central_air" id="AirNA" value="NA">
                                                 <label for="AirNA"></label>
                                             </label>
                                             </td>
@@ -1025,7 +1017,7 @@
                             <div class="form-group">
                                 <h5 class="col-sm-12">If any of the above in Part B are marked YES, please explain:</h5>
                                 <div class="col-sm-12">
-                                    <textarea rows="12" type="text" class="form-control text-height" id="" name="any_repairs"></textarea>
+                                    <textarea rows="12" type="text" class="form-control text-height" id="" name="partb_details"></textarea>
                                 </div>
                             </div>
 
@@ -1200,18 +1192,18 @@
 
                                             <td>8. Landfill (compacted or otherwise) on the property or any portion thereof?</td>
                                             <td>                                              
-                                                <input type="radio" name="landfill" id="repairsyes" value="Yes">
+                                                <input type="radio" name="land_fill" id="repairsyes" value="Yes">
                                             <label for="landfillyes"></label>                     
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" name="landfill" id="landfillNo" value="No">
+                                                <input type="radio" name="land_fill" id="landfillNo" value="No">
                                                 <label for="landfillNo"></label>
                                             </label>
                                             </td>
 
                                             <td><label class="">
-                                                <input type="radio" class="radio-btn-active" name="landfill" id="landfillNA" value="NA">
+                                                <input type="radio" class="radio-btn-active" name="land_fill" id="landfillNA" value="NA">
                                                 <label for="landfillNA"></label>
                                             </label>
                                             </td>
@@ -1521,7 +1513,7 @@
                                             <td>24. Any septic tank or other private disposal system that does not have adequate capacity and approved design                 
                                                 to comply with present stateand local requirements for the actual land area and number of bedrooms?  
                                                 If residence is on a septic system, the septic system is legally permitted for
-                                                <input type="number" class="readonly" id="text-form-input" min="0" name="legally_permitted_for" value="">
+                                                <input type="number" class="readonly" id="text-form-input" min="0" name="septic_tank_for_bedrooms" value="">
                                                 number of bedrooms.</td>
                                             <td>                                              
                                                 <input type="radio" name="any_septic_tank" id="any_septic_tankyes" value="Yes">
@@ -1602,9 +1594,10 @@
 
                            <div class="btns-green-blue btns-text-align-right">
                                 <div class="col-sm-12">
-                                    <input type="submit" class="btn button btn-blue" name="submit" value="Next">
+<!--                                    <input type="submit" class="btn button btn-blue" name="submit" value="Next">-->
+                                    <a href="{{route('frontend.thankyouDiscloserToolTenant')}}" class="btn btn-blue">submit</a>
                                 </div>
-                            </div>
+                            </div> 
                         </form>
                     </div>
                 </div>

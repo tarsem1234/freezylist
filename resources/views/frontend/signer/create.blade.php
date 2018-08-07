@@ -7,7 +7,7 @@
 <div class="login-page password signer-page">
     <div class="container">
         <div class="row">
-            <div class="col-md-6 col-md-offset-3">
+            <div class="col-md-8 col-md-offset-2">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
                     <div class="panel-body">
@@ -28,7 +28,7 @@
                             </div>
                             <div class="btns-green-blue small-buttons text-center para-text">
                                 <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
-                                <input type="reset" class="button btn btn-green m-right" value="Reset">
+                                <input type="reset" class="button btn btn-green m-left" value="Reset">
                                 <a href="{{ route('frontend.signer.index') }}" type="button" class="btn btn-blue btn-cancel button">Cancel</a>
                             </div>
                         </div>

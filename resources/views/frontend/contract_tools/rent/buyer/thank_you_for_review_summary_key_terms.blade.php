@@ -25,7 +25,7 @@
                         <p><b>FREEZYLIST is not responsible for inadequate disclosures; State disclosure requirements are not standardized and may vary.</b></p>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="#" class="btn btn-blue">Next</a>
+                        <a href="{{route('frontend.disclosuresRentContractToolReviewTenant')}}" class="btn btn-blue">Next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
             </div>

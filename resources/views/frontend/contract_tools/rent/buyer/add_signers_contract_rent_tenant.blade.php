@@ -82,7 +82,7 @@
                             </div>
                         </div>
                         <div class="btns-green-blue first-chlid">
-                            <a href="#" class="btn btn-blue">next</a>
+                            <a href="{{route('frontend.summaryKeyTermsForTenant')}}" class="btn btn-blue">next</a>
                         </div><!--</btns-green-blue>-->
                     </div>
                 </div>

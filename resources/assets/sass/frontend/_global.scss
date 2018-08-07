@@ -66,21 +66,11 @@ select{
         }
     }
 }
-.table > tbody > tr > td{
-    padding: 11px  !important;
-    border-top: 0px solid #ddd  !important;
-    text-align: center  !important;
-}
-.table{
-    tbody{
-        tr{
-            td{
-                padding: 11px;
-                line-height: 1.6;
-                vertical-align: top;
-                border-top: 0px solid #ddd;
-                text-align: center;
-            }
-        }
-    }
+.btn-default:active:active, .btn-default:active:focus, .btn-default:active:hover, .btn:hover, .btn:focus, .btn:active, a{
+    text-decoration: none ! important; 
+    box-shadow: none ! important;
+    outline: none ! important;
+    color: #92c800;
+    border-color: #92c800;
+    background-color: #fff;
 }

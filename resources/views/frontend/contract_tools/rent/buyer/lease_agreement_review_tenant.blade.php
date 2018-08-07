@@ -124,8 +124,8 @@
                                     <h4>4.Rent </h4>
                                     <p> Subject to the provisions of this Lease, the rent for the Premises is $  
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="$90000" readonly="readonly"></span>
-                                    per month (collectively the 'Rent'). -- The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
-                                </div><!--col-md-12-->
+                                    per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
+                                </div><!--col-md-12--> 
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
@@ -134,7 +134,7 @@
                                         The Security Deposit of $  
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="$1000" readonly="readonly"></span>
                                     is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of 
-                                    <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="Arizona" value="" readonly="readonly"></span></p>
+                                    <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="Arizona" value="ARIZONA" readonly="readonly"></span></p>
                                     </p>
 
                                 </div><!--col-md-12-->
@@ -299,7 +299,7 @@
                             <div class="form-group btns-green-blue">
                                 <div class="col-sm-12">
                                     <div class="btns-green-blue">
-                                        <a href="#" class="btn btn-blue">Next</a>
+                                        <a href="{{route('frontend.thankyouLeaseAgreementTenant')}}" class="btn btn-blue">Next</a>
                                     </div>
                                 </div>
                             </div>

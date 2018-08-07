@@ -60,6 +60,9 @@ body {
         margin: 0;
         margin-right: 15px !important;
         border-style: solid;
+        .m-left {
+            margin-left: 20px;
+        }
     } 
     .btn-green:hover {
         color: #92c800;
@@ -186,16 +189,31 @@ body {
             background: #fcfafa ! important;
             color:#000;
         }
+        [type="radio"]:checked + label,
+            [type="radio"]:not(:checked) + label
+            {
+            font-weight: 400  ! important;
+
+        }
     }
 }
-.m-zero {
+.m-zero { 
     margin: 0 0 !important;
+}
+form {
+    .form-group {
+        label.error {
+            padding: 0 !important;
+            padding-bottom: 20px;
+            font-size: 12px !important;
+        } 
+    }
 }
 /*.m-right-zero { 
    margin-right: 0 !important;
-}*/
+}
 .btns-text-align-right {
-    padding-top:10px;
+    padding-top:10px; 
     text-align:right;
 }
 
@@ -244,6 +262,7 @@ form .select2-selection:focus {
     max-height: 22px;
 }
 /*checkbox*/
+
 .checkbox{
     width: 100%;
     display: inline-block;
@@ -255,7 +274,7 @@ form .select2-selection:focus {
             cursor: pointer;
             padding: 0;      
             font-size: 15px;
-            text-transform: inherit;
+            text-transform: uppercase;
             font-weight: 400;
             color: #222222;
             margin-bottom: 20 !important;
@@ -310,28 +329,7 @@ form .select2-selection:focus {
         }
     }
 }
-    .files {
-        opacity: 1;
-        position: relative;
-        z-index: 1;
-    }
-    .files::after {
-        opacity: 1;
-        content: "Browser";
-        display: inline-block;
-        position: absolute;
-        height: auto;
-        left: 0;
-        border-radius: 20px;
-        background-color: #27bbe3;
-        z-index: 11111;
-        color: #fff;
-        padding: 11px 22px;
-        font-size: 14px;
-        font-weight: 800;
-        top: 0px;
-    }
-    .form-group input[disabled], .form-control[disabled] {
+.form-group input[disabled], .form-control[disabled] {
     background-color: transparent;
 }
 /*checkbox-end*/
@@ -367,7 +365,7 @@ form .select2-selection:focus {
     color: #222222;
     margin-bottom: 20px;
     font-size: 14px;
-    font-weight: 400  ! important;
+    font-weight: 600  ! important;
     margin-right: 20px;
 }
 [type="radio"]:checked + label:before,
@@ -410,7 +408,6 @@ form .select2-selection:focus {
         width: 100% !important;
         margin-bottom: 15px;
     }
-
     [type="radio"] + label {
         width: 100%;
         margin-bottom: 15px; 
@@ -434,22 +431,6 @@ form .select2-selection:focus {
 .margin-bottom{
     margin-bottom: 20px; 
 }
-
-.dis-que{ 
-    .table-bordered {
-        tbody {  
-            tr {
-                th
-                td {
-                    text-align: left ! important;
-                }
-             
-            }
-        }
-
-    }    
-}
-
 /*end-radio-button*/ 
 .blog-text p {
     overflow: hidden;
@@ -457,6 +438,8 @@ form .select2-selection:focus {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
 }
-
+.m-left {
+    margin-left: 20px;
+}
 
 

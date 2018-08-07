@@ -1,27 +1,12 @@
 @extends ('frontend.layouts.app')
-
-@section ('title', ('network-portal'))
+@section ('title', ('Network-Portal'))
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>
-    body {
-        background-color: #fff !important;
-    }
-    .contact-page .form-list input.form-control {
-        color: #444 !important;
-        font-weight: normal;
-    }
-    .contact-page .form-list input.form-control::placeholder {
-        color: #444 !important;
-        text-transform: capitalize;
-    }
-   
-</style>
 @endsection 
 @section('content')
 
-<div class="contact-page body-color search">
+<div class="contact-page body-color search network-portal">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">

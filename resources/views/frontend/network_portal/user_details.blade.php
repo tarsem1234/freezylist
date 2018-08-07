@@ -122,12 +122,12 @@
                                     if ($network->status != config('constant.inverse_network_request.pending')) {
                                         ?>
                                         <a type="button"class="button btn btn-blue">Friend</a>
-                                        <a type="button" class="button btn btn-green">Send Message</a>
+                                        <a type="button" class="button btn btn-green m-left">Send Message</a>
                                     <?php } else { ?>
                                         <a type="button" disabled="disabled" class="button btn btn-blue">Request Sent</a>
                                     <?php } ?>
                                 <?php } else { ?>
-                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="button btn btn-green">Add to My Network</a>
+                                    <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="button btn btn-green m-left">Add to My Network</a>
                                 <?php } ?>
                                 <a href="{{ URL::previous() }}" type="button" class="button btn btn-blue">back</a>
 

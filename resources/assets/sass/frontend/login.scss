@@ -24,6 +24,10 @@
             color: #000000;
         }
     }
+    .icon-padding { 
+        padding-left: 40px ! important;
+    }
+
     .panel {
         margin-bottom: 100px;
         background-color:transparent;
@@ -96,25 +100,21 @@
         .form-control { 
             border: 1px solid #f0f0f0;
             border-radius: 30px;
-            text-transform: initial;
+            text-transform: uppercase;
             box-shadow: none;
             font-weight: 700;
-            font-size: 14px; 
+            font-size: 12px; 
             margin-bottom: 20px;
             padding: 22px 20px;
             color: #000 ! important;
             opacity: 1;
             position: relative;
-        }
-        .extra-padding{
-            .form-control {
-                .icon-padding{
-                    padding-left: 40px ! important;
-                }           
-            } 
         } 
         .icon-padding{
-            padding-left: 40px ! important;
+            .form-control { 
+                padding-left: 40px;
+            }
+
         }
         .form-control:focus, .form-control:active  {
             outline: #f0f0f0;

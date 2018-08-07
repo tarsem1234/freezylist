@@ -24,10 +24,10 @@
                             <li> Your Current Mailing Address  </li>
                             <li> Other Contact Information.  </li>
                             <li class="img-hand">To update - Navigate to "My Account"-> "Edit Profile" -> "Full (Legal) Name"</li>
-                        </ul>
+                        </ul> 
                     </div>
                     <div class="btns-green-blue">
-                        <a href="#" class="btn btn-blue">next</a>
+                        <a href="{{route('frontend.addSignersContractRentTenant')}}" class="btn btn-blue">next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
             </div>

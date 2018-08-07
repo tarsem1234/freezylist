@@ -92,9 +92,9 @@ body {
                     border: 2px solid #25bbe2;
                     border-radius: 100%;
                 }
-/*                i.fa.fa-paper-plane-o, i.fa.fa-envelope{
-                    font-size: 40px;    
-                }*/
+                /*                i.fa.fa-paper-plane-o, i.fa.fa-envelope{
+                                    font-size: 40px;    
+                                }*/
             }
         }  
         .right-div{
@@ -239,7 +239,23 @@ body {
     }
 }
 /***********************backends-page-css*********************************/
+
 .contact-page{ 
+    .step-banner {
+        background-image:url("/img/frontend/steps_mobile.jpg"); 
+        background-repeat:no-repeat;
+        height: auto; 
+        background-size: cover;
+        max-width: 260px;
+        margin: 0px auto;
+        min-height:685px;
+        width: 100%;
+        -o-object-fit: contain;
+
+    }
+    .hide-img{
+        display: none;
+    }
     .margin-bottom {
         margin-bottom: 40px;
     }
@@ -284,5 +300,41 @@ body {
             float: left;
         }
     }
+    .body-color{
+        .search{
+            .network-portal {
+                background: #fff;
+            }
+            .form-control, .form-control::placeholder{
+                color: #444 !important;
+                font-weight: normal;
+            }
+        }
+    }
+    @media screen and (max-device-width: 580px) {
+        .step-banner {
+            background-image:url("/img/frontend/steps_mobile.jpg"); 
+            background-repeat:no-repeat;
+            height: auto; 
+            background-size: cover;
+            max-width: 260px;
+            margin: 0px auto;
+            min-height:685px;
+            width: 100%;
+            -o-object-fit: contain;
+
+        }
+        .hide-img{
+            display: none;
+        }
+    }
 }
+
+
+
+
+
+
+
+
 

@@ -68,7 +68,7 @@
                         </div>                                   
                     </div>                     
                     <div class="bottom_btns pull-right btns-green-blue">
-                        <button type="submit" class="button btn btn-blue">Proceed To Review Documents</button>
+                        <a type="submit" href="{{route('frontend.thankYouForReviewSummaryKeyTerms')}}" class="button btn btn-blue">Proceed To Review Documents</a>
                     </div>
                 </div>
             </div> 

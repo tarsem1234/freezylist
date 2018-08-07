@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Recieved Offers'))
+@section ('title', ('Make an Offer'))
 @section('after-styles')
 {{ Html::style(mix('css/make-an-offer.css')) }}
 @endsection 
