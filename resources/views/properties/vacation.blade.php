@@ -7,6 +7,7 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
+
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -152,6 +153,8 @@
                                     <div class="select__arrow"></div>
                                 </div>
                             </div>
+                            <input type="hidden" name="latitude" id="latitude" value="">
+                            <input type="hidden" name="longitude" id="longitude" value="">
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
@@ -558,9 +561,9 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-                                            <div class="col-sm-offset-0 col-sm-12 btns-green-blue">
-                                                <input class="btn btn-primary btn-blue" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                                        <div class="submit-listing form-group text-center">
+                                            <div class="btns-green-blue">
+                                                <input class="btn button btn-blue" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
                                             </div>
                                         </div>
                                     </div>
@@ -577,6 +580,7 @@
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
@@ -772,6 +776,42 @@ $(document).ready(function () {
     });
     $("#country").change(function (e) {
         e.preventDefault();
+        
+        
+        var getAdd = $(this).find(":selected").text();
+        
+        google.maps.event.addDomListener(window, 'load', function () {
+    var places = new google.maps.places.Autocomplete(getAdd);
+    console.log(places);
+    google.maps.event.addListener(places, 'place_changed', function () {
+        
+        console.log(getAdd);
+        var place = places.getPlace();
+        
+        console.log(place);
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var mesg = "Address: " + address;
+        mesg += "\nLatitude: " + latitude;
+        mesg += "\nLongitude: " + longitude;
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+
+    });
+});
+
+        
+        
+        
+//        var geocoder =  new google.maps.Geocoder();
+//        geocoder.geocode( { 'address': 'getAdd'}, function(results, status) {
+//        if (status == google.maps.GeocoderStatus.OK) {
+//            alert("location : " + results[0].geometry.location.lat() + " " +results[0].geometry.location.lng()); 
+//            } else {
+//            alert("Something got wrong " + status);
+//            }
+//        });
 
         var usCountryExists = $('#country option').filter(':selected').val();
         if (usCountryExists == 227) {
@@ -831,7 +871,47 @@ $(document).ready(function () {
             }
         });
     });
+    
 });
+
+//function initialize() {
+//    var options = {
+//      types: ['(country)']
+//    };
+//
+//    var input = document.getElementById('country');
+//    var places = new google.maps.places.Autocomplete(input, options);
+//    console.log(places);
+//}
+
+
+
+//google.maps.event.addDomListener(window, 'load', initialize);
+
+//google.maps.event.addDomListener(window, 'load', function () {
+//    var places = new google.maps.places.Autocomplete(document.getElementById('city'), {types: ['(cities)']} );
+//
+//    google.maps.event.addListener(places, 'place_changed', function () {
+//
+////        $('#region').change(function(){
+////            var places = $(this).find(":selected").text(); 
+////            console.log(places);
+//
+//            var place = places.getPlace();
+//            var address = place.formatted_address;
+//            var latitude = place.geometry.location.lat();
+//            var longitude = place.geometry.location.lng();
+//            var mesg = "Address: " + address;
+//            mesg += "\nLatitude: " + latitude;
+//            mesg += "\nLongitude: " + longitude;
+//            $('#latitude').val(latitude);
+//            $('#longitude').val(longitude);
+//
+////        });
+//    });
+////    
+//});
+
 </script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}

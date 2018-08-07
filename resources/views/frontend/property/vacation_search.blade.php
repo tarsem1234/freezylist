@@ -34,7 +34,7 @@
             <div class="col-sm-12 img-filter">
                <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
             </div>
-            {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get']) }}
+            {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get','id'=>'vacSearch' ]) }}
             <div class="col-sm-12 form-search-property">
                <div class="col-sm-12 nested-div">
                   <div class="col-md-2 col-sm-4 formItem">
@@ -187,7 +187,7 @@
                      </div>
                      <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-4 col-sm-4 formItem less-filter">
+                  <div class="col-md-2 col-sm-4 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="limit" id="limit">
                            <option value selected ="selected">Results per page</option>
@@ -228,6 +228,7 @@
       <div class="col-sm-12 nested-divs first-img-row">
          @foreach($search as $srch)
          <div class="col-sm-6 images">
+             
             <?php if ($srch->images->count()) { ?>
                <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
             <?php } else { ?>
@@ -401,19 +402,46 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
-<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
 
 <script>
 $(document).ready(function () {
-   var map;
-   function initMap() {
-      map = new google.maps.Map(document.getElementById('map'), {
-         center: {lat: -34.397, lng: 150.644},
-         zoom: 8
+    
+    $('select').select2();
+    
+    $('.btn-search button').click(function () {
+        $('#vacSearch').submit();
+    });
+    
+    function initMap(searchArray) {
+            var latLongArr = [];
+            $.each(searchArray, function (i, val) {
+                latLongArr.push({
+                    lat: val.latitude,
+                    lng: val.longitude
       });
+            });
+
+            var map = new google.maps.Map(document.getElementById("map"), {
+                center: new google.maps.LatLng(42.73, -70.34),
+                zoom: 6,
+                mapTypeId: google.maps.MapTypeId.ROADMAP
+            });
+
+            for (var i = 0, length = latLongArr.length; i < length; i++) {
+                var data = latLongArr[i],
+                        latLng = new google.maps.LatLng(data.lat, data.lng);
+                var marker = new google.maps.Marker({
+                    position: latLng,
+                    map: map
+                });
    }
-   initMap();
+        }
+        var searchArray = <?php if(isset($search)){echo json_encode($search);} else {echo "null";}?>;
+        if(searchArray !=null){
+           initMap(searchArray);
+        }
+
    $("#booking-datetimepicker").datetimepicker();
 
    $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {

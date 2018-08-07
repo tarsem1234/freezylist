@@ -442,9 +442,9 @@
                             </div>
 
                             <div>
-                                <div class="formField form-group">
-                                    <div class="col-sm-offset-0 col-sm-12 btns-green-blue">
-                                        <input class="btn btn-primary btn-blue" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
+                                <div class="submit-listing form-group text-center">
+                                    <div class="btns-green-blue">
+                                        <input class="btn button btn-blue" type="submit" value="Submit Listing" id="inputbutton" name="submit" class="btn btn-default">
                                     </div>
                                 </div>
                             </div>
@@ -619,6 +619,8 @@ $(document).ready(function () {
 
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+    
+    places.setComponentRestrictions({'country': ['us']});
 
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
