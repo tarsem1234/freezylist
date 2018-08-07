@@ -24,122 +24,120 @@
                      <h2>Step 1 of 6: Seller Questionnaire</h2>
                   </div>
                   <div class="form-group para-text">
-                     <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
-                     <input type="radio" id="attorneyYes" name="earnest_money"<?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
+                     <div>
+                        <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
+                        <input type="radio" id="attorneyYes" name="earnest_money"<?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
                                }
-                            }
-                            ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                     <label for="attorneyYes">Yes</label>
-                     <input type="radio" id="attorneyNo" name="earnest_money" <?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
+                               ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                        <label for="attorneyYes">Yes</label>
+                        <input type="radio" id="attorneyNo" name="earnest_money" <?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
                                }
-                            }
-                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                     <label for="attorneyNo">No</label>
-                  </div>
-
-                  <div id="attorney" style="display: none">
-                     <div class="form-group para-text">
-                        <p> a.) If Yes, What amount?</p>
-                        <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??""}}">
-                        <p>(Generally $1,000 or &lt;1% of the sales price). </p>
-                        <p> b.)  If Yes, Where will the funds be deposited?</p>
-                        <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}">
+                               ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                        <label for="attorneyNo">No</label>
                      </div>
-                  </div>
-
-                  <div class="form-group para-text">
-                     <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                     <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" required>{{$sellerQuestionnaire->household_items??""}}</textarea>
-                  </div>
-
-                  <div class="form-group para-text">
-                     <h5>3. Do you have a Real Estate Agent?</h5>
-                     <input type="radio" id="AgentYes" name="real_estate_agent" <?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
-                               }
-                            }
-                            ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                     <label for="AgentYes">Yes</label>
-                     <input type="radio" id="AgentNo" name="real_estate_agent" <?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
-                               }
-                            }
-                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                     <label for="AgentNo">No</label>
-                  </div>
-
-                  <div id="Agent" style="display: none">
-                     <div class="form-group  para-text">
-                        <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                        <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}">
-                     </div>
-                     <div class="form-group  para-text">
-                        <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                        <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??""}}">
-                     </div>
-                     <div class="form-group  para-text">
-                        <p class="offer-text">What is the contact information for the Realtor </p>
-                        <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->name??""}}">
-                        <div class="offer-text">
-                           <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->phone??""}}">
+                     <div id="attorney" style="display: none">
+                        <div>
+                           <p> a.) If Yes, What amount?</p>
+                           <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??""}}">
+                           <p>(Generally $1,000 or &lt;1% of the sales price). </p>
+                           <p> b.)  If Yes, Where will the funds be deposited?</p>
+                           <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}">
                         </div>
                      </div>
-                  </div>
-
-                  <div class="form-group  para-text">
-                     <h5>4.  Property Occupancy/Possession Questions?</h5>
-                     <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
-                     <p class="offer-text">OR </p>
-                     <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
-                     <input type="radio" id="OccupancyYes" name="houseowners_associations"  <?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
-                               }
-                            }
-                            ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                     <label for="OccupancyYes">Yes</label>
-                     <input type="radio" id="OccupancyNo" name="houseowners_associations"  <?php
-                     if ($sellerQuestionnaire) {
-                        if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.No')) {
-                           ?>
-                                  checked="checked"
-                                  <?php
-                               }
-                            }
-                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                     <label for="OccupancyNo">No</label>
-                  </div>
-
-                  <div id="Occupancy" style="display: none">
-                     <div class="form-group  para-text">
-                        <p>Date seller acquired the property: </p>
-                        <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??""}}" required>
+                     <div>
+                        <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
+                        <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" placeholder="Enter the household items" required>{{$sellerQuestionnaire->household_items??""}}</textarea>
                      </div>
-                  </div>
-                  <div class="form-group btns-green-blue btns-text-align-right">
-                     <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
-                     <button type="reset" class="btn btn-blue button">Reset</button>
+
+                     <div>
+                        <h5>3. Do you have a Real Estate Agent?</h5>
+                        <input type="radio" id="AgentYes" name="real_estate_agent" <?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                        <label for="AgentYes">Yes</label>
+                        <input type="radio" id="AgentNo" name="real_estate_agent" <?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                        <label for="AgentNo">No</label>
+                     </div>
+
+                     <div id="Agent" style="display: none">
+                        <div>
+                           <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
+                           <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}">
+                        </div>
+                        <div>
+                           <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
+                           <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??""}}">
+                        </div>
+                        <div>
+                           <p class="offer-text">What is the contact information for the Realtor </p>
+                           <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->name??""}}">
+                           <div class="offer-text">
+                              <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->phone??""}}">
+                           </div>
+                        </div>
+                     </div>
+                     <div>
+                        <h5>4.  Property Occupancy/Possession Questions?</h5>
+                        <p class="offer-text"> Is the property currently occupied by a tenant (Leased)? </p>
+                        <p class="offer-text">OR </p>
+                        <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
+                        <input type="radio" id="OccupancyYes" name="houseowners_associations"  <?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                        <label for="OccupancyYes">Yes</label>
+                        <input type="radio" id="OccupancyNo" name="houseowners_associations"  <?php
+                        if ($sellerQuestionnaire) {
+                           if ($sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.No')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                        <label for="OccupancyNo">No</label>
+                     </div>
+                     <div id="Occupancy" style="display: none">
+                        <div>
+                           <p>Date seller acquired the property: </p>
+                           <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??""}}" required>
+                        </div>
+                     </div>
+                     <div class="btns-green-blue btns-text-align-right">
+                        <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
+                        <button type="reset" class="btn btn-blue button">Reset</button>
+                     </div>
                   </div>
                </div>
 
@@ -260,9 +258,12 @@ $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
    /*questions_set_for_seller*/
 
+   $('#datepicker').datepicker();
+
    if ($('#attorneyYes').is(":checked")) {
       $("#attorney").show();
    }
+
    if ($('#AgentYes').is(":checked")) {
       $("#Agent").show();
    }
@@ -270,25 +271,41 @@ $(document).ready(function () {
       $("#Occupancy").show();
    }
 
-   $('#btn-next');
-   $('#datepicker').datepicker();
-   $("#attorneyYes").click(function () {
-      $("#attorney").show();
+   $("input[name='earnest_money']").click(function () {
+      if ($("#attorneyYes").is(":checked")) {
+         $("#attorney").show();
+      } else {
+         $("#attorney").hide();
+      }
    });
+
+
+   $("input[name='real_estate_agent']").click(function () {
+      if ($("#AgentYes").is(":checked")) {
+         $("#Agent").show();
+      } else {
+         $("#Agent").hide();
+      }
+   });
+   $("input[name='houseowners_associations']").click(function () {
+      if ($("#OccupancyYes").is(":checked")) {
+         $("#Occupancy").show();
+      } else {
+         $("#Occupancy").hide();
+      }
+   });
+
+
    $("#attorneyNo").click(function () {
       $(".amount_for_earnest_money").val('');
       $("#attorney").hide();
    });
-   $("#AgentYes").click(function () {
-      $("#Agent").show();
-   });
+
    $("#AgentNo").click(function () {
       $("#Agent input").val('');
       $("#Agent").hide();
    });
-   $("#OccupancyYes").click(function () {
-      $("#Occupancy").show();
-   });
+
    $("#OccupancyNo").click(function () {
       $("#Occupancy input").val('');
       $("#Occupancy").hide();
@@ -353,9 +370,12 @@ $(document).ready(function () {
          },
          url: "{{route('frontend.contractToolSigner')}}",
          success: function (data) {
-            var msg = '<span>' + data.message + '</span>';
-            $('#select-email option').html(msg);
-
+            var option = '';
+            $.each(data.signers, function (i, invited) {
+               option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
+            });
+            $('#select-email').html(option);
+            $('#addSigner')[0].reset();
          },
          error: function (data) {
             swal("Oops", "We couldn't connect to the server!", "error");
