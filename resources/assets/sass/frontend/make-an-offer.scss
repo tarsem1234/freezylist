@@ -24,25 +24,4 @@
     .form-group label {
         margin-bottom: 10px;
     }
-    .files {
-        opacity: 1;
-        position: relative;
-        z-index: 1;
-    }
-    .files::after {
-        opacity: 1;
-        content: "Browser";
-        display: inline-block;
-        position: absolute;
-        height: auto;
-        left: 0;
-        border-radius: 20px;
-        background-color: #27bbe3;
-        z-index: 11111;
-        color: #fff;
-        padding: 11px 22px;
-        font-size: 14px;
-        font-weight: 800;
-        top: 0px;
-    }
 } 
