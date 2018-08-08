@@ -150,6 +150,9 @@ body {
 
         }
     }
+    .network-portal {
+        background: #fff ! important;
+    }
 }
 /***********************Responsive***********************************/
 @media screen and (max-width: 992px) {
@@ -171,6 +174,9 @@ body {
 
 @media screen and (max-width: 767px) {
     .contact-page{ 
+        .contact-banner{
+            margin-bottom: 0;  
+        }            
         .contact-button {
             margin: 20px auto;
             margin-bottom: 20px; 
@@ -215,7 +221,7 @@ body {
 /***********************network***********************************/
 .network{
     #form_text_main{    
-        p {
+        p { 
             margin-bottom: 10px;
             line-height: 28px;
             padding: 30px 30px;
@@ -241,21 +247,6 @@ body {
 /***********************backends-page-css*********************************/
 
 .contact-page{ 
-    .step-banner {
-        background-image:url("/img/frontend/steps_mobile.jpg"); 
-        background-repeat:no-repeat;
-        height: auto; 
-        background-size: cover;
-        max-width: 260px;
-        margin: 0px auto;
-        min-height:685px;
-        width: 100%;
-        -o-object-fit: contain;
-
-    }
-    .hide-img{
-        display: none;
-    }
     .margin-bottom {
         margin-bottom: 40px;
     }
@@ -311,30 +302,24 @@ body {
             }
         }
     }
-    @media screen and (max-device-width: 580px) {
-        .step-banner {
-            background-image:url("/img/frontend/steps_mobile.jpg"); 
-            background-repeat:no-repeat;
-            height: auto; 
-            background-size: cover;
-            max-width: 260px;
-            margin: 0px auto;
-            min-height:685px;
-            width: 100%;
-            -o-object-fit: contain;
-
+    .desktop-step-banner {
+        width: 100%;
+        height: auto;
+        margin: 20px 0px;
+        display: block;
+    }
+    .mobile-step-banner{
+        display: none;
+    }
+    @media screen and (max-device-width: 520px) {
+        .desktop-step-banner {
+            display: none ;
         }
-        .hide-img{
-            display: none;
+        .mobile-step-banner{
+            width: 100%;
+            height: auto;
+            margin: 20px 0px;
+            display: block;
         }
     }
 }
-
-
-
-
-
-
-
-
-

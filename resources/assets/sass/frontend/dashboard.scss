@@ -216,7 +216,9 @@ body {
         margin-bottom: 10px;  
         cursor: pointer;
         text-transform: uppercase; 
-        border:1px;
+        border:1px solid #25bbe2;
+        outline: none;
+        background: #25bbe2;
    }
    .link-button1{
       background: #91c815;
@@ -234,9 +236,10 @@ body {
       background: #57c5e7;
    }
    .btn-default:hover, .btn-default:focus,  .btn-default:active,  {
-      color: #fff;
+      color: #25bbe2;
       outline: none;
-      background: #25bbe2;
+      background: #fff;
+      border:#25bbe2;
    }
    .profile-userpic {
       width: 150px;
@@ -544,7 +547,7 @@ td.active {
       font-weight: bold;
       border-bottom: 2px solid;
    }
-   .btn-default , .related_listing {
+   .btn-default, .related_listing {
       border-radius: 20px;
       background-color: #25bbe2;
       border-color: #25bbe2;

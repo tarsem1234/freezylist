@@ -19,30 +19,30 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b><p>
+                                    <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b></p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <h4>1.  This Post-Closing Occupancy Agreement (Agreement) is entered into between</h4><p><p>
-                                    <p>Seller(s):  <p>
+                                    <h4>1.  This Post-Closing Occupancy Agreement (Agreement) is entered into between</h4>
+                                    <p>Seller(s):  </p>
                                         <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
-                                    <p>Buyer(s):  <p>
+                                    <p>Buyer(s):  </p>
                                         <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
 
-                                    <p>Related to the occupancy of the following property located at:<p>
+                                    <p>Related to the occupancy of the following property located at:</p>
                                     <div class="form-group">                           
-                                        <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" cols="50" rows="10"></textarea>                                           
+                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">   
                                     </div>
                                     <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text">                                          
+                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
                                     </div>
 
                                     <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text">                                           
+                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
                                     </div>
                                     <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off">                                          
+                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                          
                                     </div>
 
                                 </div><!--col-md-12-->
@@ -82,7 +82,7 @@
                                 <div class="col-md-12">
                                     <h4>7. Term of the occupancy</h4>
                                     <p> Rent shall be at the rate of $ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="perday" value="" readonly="readonly"></span>
-                                    per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:
+                                    per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:<br>
                                     <input type="radio" id="will" value="Yes" name="" disabled="disabled">
                                     <label for="will">Yes</label>
                                     <input type="radio" id="will-not" value="" name="" checked="checked">

@@ -3,6 +3,11 @@
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>
+    body {
+        background-color: #fff !important;
+    }
+</style>
 @endsection 
 @section('content')
 

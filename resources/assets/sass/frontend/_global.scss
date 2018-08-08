@@ -66,11 +66,11 @@ select{
         }
     }
 }
-.btn-default:active:active, .btn-default:active:focus, .btn-default:active:hover, .btn:hover, .btn:focus, .btn:active, a{
+.btn-default:active:active, .btn-default:active:focus, .btn-default:active:hover, .btn:hover, .btn:focus, .btn:active{
     text-decoration: none ! important; 
     box-shadow: none ! important;
     outline: none ! important;
     color: #92c800;
     border-color: #92c800;
-    background-color: #fff;
-}
+    background-color: #fff; 
+} 
