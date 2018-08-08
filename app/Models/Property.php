@@ -59,4 +59,8 @@ class Property extends Model
     {
         return $this->hasOne('App\Models\LeadBasedPaintHazards');
     }
+    public function propertyConditionDisclaimer()
+    {
+        return $this->hasOne('App\Models\PropertyConditionDisclaimer','property_id');
+    }
 }

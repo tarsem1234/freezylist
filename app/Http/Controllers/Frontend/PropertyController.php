@@ -463,18 +463,35 @@ class PropertyController extends Controller
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
 //            dd($request->all());
-            $isState     = State::where('id', $data['state'])->first();
-            $isCity      = City::where('id', $data['city'])->first();
+            if (isset($data['state'])) {
+                $isState = State::where('id', $data['state'])->first();
+            }
+            if ($data['city']) {
+                $isCity = City::where('city', $data['city'])->first();
+            } else {
+                $isNonUsCity = NonUsCity::where('city', $data['city'])->first();
+            }
             $isCountry   = Country::where('id', $data['country'])->first();
             $isRegion    = Region::where('id', $data['region'])->first();
             $isSubRegion = SubRegion::where('id', $data['subregion'])->first();
-            if (!$isState) {
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
-                        'State not found.');
+
+            if (isset($data['state'])) {
+                if (!$isState) {
+                    return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                            'State not found.');
+                }
             }
+            if(isset($isCity)){
             if (!$isCity) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger',
                         'City not found.');
+            }
+            }
+            if(isset($isNonUsCity)){
+            if (!$isNonUsCity) {
+                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                        'City not found.');
+            }
             }
             if (!$isCountry) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger',
@@ -493,8 +510,10 @@ class PropertyController extends Controller
 //            dd(explode(',', $available_weeks));
             $vacationProperty = new VacationProperty();
 
+            if (isset($isState)) {
+                $vacationProperty->state_id = $isState->id;
+            }
             $vacationProperty->country_id              = $isCountry->id;
-            $vacationProperty->state_id                = $isState->id;
             $vacationProperty->user_id                 = Auth::id();
             $vacationProperty->city                    = $data['city'];
             $vacationProperty->property_type           = config('constant.inverse_vacation_property_type.'.$data['vacation_property_type']);
@@ -519,8 +538,8 @@ class PropertyController extends Controller
             $vacationProperty->how_many_points         = $data['how_many_points'];
             $vacationProperty->annual_maintenance_fees = $data['annual_maintenance_fees'];
             $vacationProperty->status                  = config('constant.inverse_property_status.Available');
-            $property->latitude                        = $data['latitude'];
-            $property->longitude                       = $data['longitude'];
+            $vacationProperty->latitude                = $data['latitude'];
+            $vacationProperty->longitude               = $data['longitude'];
 
             if ($vacationProperty->save()) {
                 if ($request->images) {                         //store vacation images

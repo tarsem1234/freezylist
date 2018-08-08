@@ -16,6 +16,7 @@
       <!-- Styles -->
       @yield('before-styles')
       {{ Html::style(mix('css/common.css')) }}
+      {{ Html::style('css/custom.css') }}
 
 
       @yield('after-styles')

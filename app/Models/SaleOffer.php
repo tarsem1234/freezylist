@@ -39,4 +39,8 @@ class SaleOffer extends Model
     {
         return $this->hasMany('App\Models\CounterSaleOffer');
     }
+    public function sellerQuestionnaire()
+    {
+        return $this->hasOne('App\Models\SellerQuestionnaire','offer_id');
+    }
 }

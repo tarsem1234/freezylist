@@ -1,4 +1,4 @@
-<option>Select City</option>
+<option value="">Select City</option>
 @foreach($cities as $city)
 <option <?php
 if (!empty($cityName)) {
@@ -15,5 +15,5 @@ if (!empty($cityName)) {
             <?php
         }
     }
-    ?> value="{{$city->id}}">{{$city->city}}</option>
+    ?> value="{{$city->city}}">{{$city->city}}</option>
 @endforeach
