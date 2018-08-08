@@ -14,11 +14,14 @@
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-header with-border">
-        <h3 class="box-title">All Sessions</h3>
-
+        @if($category)
+        <h3 class="box-title">{{$category->category}} Sessions</h3>
         <div class="box-tools pull-right">
-            <!--<a href="{{-- route('admin.sessions.create')--}}" class="btn btn-primary btn-xs">Add Session</a>-->
+            <a href="{{route('admin.sessionCreate', $category->id)}}" class="btn btn-primary btn-xs">Add Session</a>
         </div>
+        @else 
+        <h3 class="box-title">All Sessions</h3>
+        @endif
     </div>
     <div class="box-body">
         <div class="table-responsive">

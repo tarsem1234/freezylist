@@ -41,7 +41,7 @@
                 <div class="col-sm-2">
                     {{ Form::label('Category', 'Category Name:') }}
                 </div>
-                <div class="col-sm-5">
+                <div class="col-sm-8">
                     {{ Form::text('category', null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Category Name']) }}
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div class="col-sm-2">
                     {{ Form::label('description', 'Category Description:') }}
                 </div>
-                <div class="col-sm-5">
+                <div class="col-sm-8">
                     {{ Form::textarea('description',null,['id' => 'ckeditor' ,'class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Category Description']) }}
                 </div>
             </div>

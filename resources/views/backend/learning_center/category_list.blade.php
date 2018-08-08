@@ -35,7 +35,7 @@
                     @foreach($categories as $index=>$category)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $category->category }}</td>
+                        <td><a href="{{route('admin.category.session', $category->id )}}">{{$category->category}}</a></td>
                         <td><a href="{{ route('admin.sessionCreate',$category->id) }}" class="btn btn-xs btn-info">Add New Session</a></td>
                         <td>
                             <a href= "{{ route('admin.categories.edit',$category->id) }}" class="btn btn-xs btn-info edit-icon-btn">

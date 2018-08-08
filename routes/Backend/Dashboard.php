@@ -23,6 +23,9 @@ Route::get('learning-center/category/activation/{id}', 'CategoryController@deact
 Route::resource('learning-center/sessions', 'CategorySessionController');
 Route::get('learning-center/session/activation/{id}', 'CategorySessionController@deactivate')->name('session.deactivate');
 Route::get('learning-center/sessions/create/{id}', 'CategorySessionController@create')->name('sessionCreate');
+Route::post('learning-center/saveSession', 'CategorySessionController@saveSession')->name('sessions.save');
+Route::get('learning-center/catgegory/{id}/sessions/', 'CategorySessionController@index')->name('category.session');
+
 
 Route::resource('document-listing', 'DocumentListingController');
 Route::resource('advertise-images', 'AdvertiseImageController');
