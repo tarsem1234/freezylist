@@ -60,9 +60,13 @@
                 color: #21a0c3;
                 text-align: center;
                 text-decoration: underline;
-                margin: 15px  auto;
+                margin: 15px 60px 15px 60px;
                 float: none;
-                display: block;
+                display: inline-block;
+            }
+            .signup-text:last-child {
+                margin-right: 0;
+                margin-left: 0;
             }
 
             h4 {
@@ -144,6 +148,17 @@
                     border-color: #25bbe2; 
                     outline: none;
                 } */
+    }
+}
+
+.login-page.reset-pswd {
+    .panel .form-group label.control-label {
+        margin-right: 0;
+        line-height: 2.5;
+    }
+    p.form-control-static {
+        margin-bottom: 20px;
+        padding-left: 17px;
     }
 }
 

@@ -24,6 +24,11 @@ body {
          .nextButton,.prevButton {
             top: 145px;
          }
+         .buttonNav .bullet {
+             width: 12px;
+             height: 12px;
+             border-radius: 50%;
+         }
       }
    }
 }
@@ -201,7 +206,7 @@ body {
    }
 }
 .welcome-freezylist-row {
-   background-color: #000;
+   background-color: #2e85a0;
    padding-bottom: 45px;
    .container {
       width:100%;

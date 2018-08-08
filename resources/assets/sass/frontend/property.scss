@@ -162,6 +162,14 @@ body {
         padding-bottom: 0;
         margin-top: -17px;
     }
+    form .form-group textarea#available_weeks::placeholder {
+        font-size: 12px;
+        text-transform: initial;
+        color: #444 !important;
+    }
+    form input.files:after {
+        left: 6px;
+    }
 }
 
 #stored-photos{

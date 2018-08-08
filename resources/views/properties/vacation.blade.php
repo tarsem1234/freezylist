@@ -7,7 +7,6 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -125,15 +124,6 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>City </label>
-                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
-                                        <option value="">Choose a city</option>
-                                    </select>
-                                    <div class="select__arrow"></div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                                <div class="select formField form-group">
                                     <label>USA State : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-state_id="{{$property->state_id??""}}" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
                                         <option value="">Choose a state</option>
@@ -149,6 +139,15 @@
                                                 ?>value="{{ $state->id }}">{{ $state->state }}</option>
                                             <?php }
                                             ?>
+                                    </select>
+                                    <div class="select__arrow"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                <div class="select formField form-group">
+                                    <label>City </label>
+                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
+                                        <option value="">Choose a city</option>
                                     </select>
                                     <div class="select__arrow"></div>
                                 </div>
@@ -260,17 +259,7 @@
                                     @endif
                                     <label>Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
-                                    <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12}     [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true">
-                                        <?php
-                                        if (isset($weeks)) {
-                                            echo $weeks;
-                                        } else {
-                                            echo "";
-                                        }
-                                        ?>
-                                    </textarea>
-                                    <div class="col-sm-12">
-                                    </div>
+                                    <textarea rows="1" type="text" class="form-control text-height" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php if (isset($weeks)) { echo $weeks; } else { } ?></textarea>
                                 </div>
                             </div>
 
@@ -322,7 +311,7 @@
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>If Yes, what locations would you want to go to?  </label>
-                                    <textarea type="text" rows="4" class="form-control" id="locations" name="locations">{{$property->locations??""}}</textarea>
+                                    <textarea type="text" rows="4" class="form-control text-height" id="locations" name="locations">{{$property->locations??""}}</textarea>
                                 </div>
                             </div>
                         </div>
@@ -483,7 +472,7 @@
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
                                             <label>Property Description :  </label>
-                                            <textarea type="text" rows="4" required="true" class="form-control" id="property_description" name="property_description">{{$property->property_description??""}}</textarea>
+                                            <textarea type="text" rows="4" required="true" class="form-control text-height" id="property_description" name="property_description">{{$property->property_description??""}}</textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -777,41 +766,16 @@ $(document).ready(function () {
     $("#country").change(function (e) {
         e.preventDefault();
         
-        
         var getAdd = $(this).find(":selected").text();
-        
-        google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(getAdd);
-    console.log(places);
-    google.maps.event.addListener(places, 'place_changed', function () {
-        
-        console.log(getAdd);
-        var place = places.getPlace();
-        
-        console.log(place);
-        var address = place.formatted_address;
-        var latitude = place.geometry.location.lat();
-        var longitude = place.geometry.location.lng();
-        var mesg = "Address: " + address;
-        mesg += "\nLatitude: " + latitude;
-        mesg += "\nLongitude: " + longitude;
-        $('#latitude').val(latitude);
-        $('#longitude').val(longitude);
-
-    });
-});
-
-        
-        
-        
-//        var geocoder =  new google.maps.Geocoder();
-//        geocoder.geocode( { 'address': 'getAdd'}, function(results, status) {
-//        if (status == google.maps.GeocoderStatus.OK) {
-//            alert("location : " + results[0].geometry.location.lat() + " " +results[0].geometry.location.lng()); 
-//            } else {
-//            alert("Something got wrong " + status);
-//            }
-//        });
+        var geocoder =  new google.maps.Geocoder();
+        geocoder.geocode( {'address': getAdd}, function(results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                $('#latitude').val(results[0].geometry.location.lat());
+                $('#longitude').val(results[0].geometry.location.lng());
+            } else {
+                console.log('Something got wrong');
+            }
+        });
 
         var usCountryExists = $('#country option').filter(':selected').val();
         if (usCountryExists == 227) {
@@ -873,44 +837,6 @@ $(document).ready(function () {
     });
     
 });
-
-//function initialize() {
-//    var options = {
-//      types: ['(country)']
-//    };
-//
-//    var input = document.getElementById('country');
-//    var places = new google.maps.places.Autocomplete(input, options);
-//    console.log(places);
-//}
-
-
-
-//google.maps.event.addDomListener(window, 'load', initialize);
-
-//google.maps.event.addDomListener(window, 'load', function () {
-//    var places = new google.maps.places.Autocomplete(document.getElementById('city'), {types: ['(cities)']} );
-//
-//    google.maps.event.addListener(places, 'place_changed', function () {
-//
-////        $('#region').change(function(){
-////            var places = $(this).find(":selected").text(); 
-////            console.log(places);
-//
-//            var place = places.getPlace();
-//            var address = place.formatted_address;
-//            var latitude = place.geometry.location.lat();
-//            var longitude = place.geometry.location.lng();
-//            var mesg = "Address: " + address;
-//            mesg += "\nLatitude: " + latitude;
-//            mesg += "\nLongitude: " + longitude;
-//            $('#latitude').val(latitude);
-//            $('#longitude').val(longitude);
-//
-////        });
-//    });
-////    
-//});
 
 </script>
 @if (config('access.captcha.registration'))

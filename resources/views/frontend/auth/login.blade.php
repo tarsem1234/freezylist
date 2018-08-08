@@ -49,7 +49,8 @@
                         </div><!--form-group-->
                         <div class="form-group">
                             <div class="col-md-12">
-                                <a class="signup-text" href="#">Sign up</a>
+                                <a class="signup-text" href="{{ route('frontend.userCreate') }}">Signup for user</a>
+                                <a class="signup-text" href="{{ route('frontend.businessCreate') }}">Signup for Business</a>
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         {{ Form::close() }}
@@ -58,7 +59,7 @@
                         </div>
                     </div><!-- panel body -->
                 </div><!-- panel -->
-            </div><!-- col-md-6 -->
+            </div> 
 <!--            <div class="col-sm-6">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Business</span> Sign In</div>
@@ -99,8 +100,8 @@
                         </div>
                     </div> panel body 
                 </div> panel 
-            </div> col-md-6 
-        </div> row -->
+            </div> col-md-6 -->
+        </div> <!-- row -->
     </div><!-- container -->
 </div><!-- login -->
 @endsection
