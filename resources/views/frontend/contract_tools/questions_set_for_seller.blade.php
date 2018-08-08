@@ -26,26 +26,32 @@
                   <div class="form-group para-text">
                      <div>
                         <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
-                        <input type="radio" id="attorneyYes" name="earnest_money"<?php
-                        if ($sellerQuestionnaire) {
-                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
+                        <div>
+                           <input type="radio" id="attorneyYes" name="earnest_money"<?php
+                           if ($sellerQuestionnaire) {
+                              if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                                 ?>
+                                        checked="checked"
+                                        <?php
+                                     }
                                   }
-                               }
-                               ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
-                        <label for="attorneyYes">Yes</label>
-                        <input type="radio" id="attorneyNo" name="earnest_money" <?php
-                        if ($sellerQuestionnaire) {
-                           if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
+                                  ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+
+                           <label for="attorneyYes">Yes</label>
+                           <input type="radio" id="attorneyNo" name="earnest_money" <?php
+                           if ($sellerQuestionnaire) {
+                              if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                                 ?>
+                                        checked="checked"
+                                        <?php
+                                     }
                                   }
-                               }
-                               ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
-                        <label for="attorneyNo">No</label>
+                                  ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
+                           <label for="attorneyNo">No</label>
+                           <div>
+                              <label class="error" id="earnest_money-error" for="earnest_money"></label>
+                           </div>
+                        </div>
                      </div>
                      <div id="attorney" style="display: none">
                         <div>
@@ -83,6 +89,9 @@
                                }
                                ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                         <label for="AgentNo">No</label>
+                        <div>
+                           <label class="error" id="real_estate_agent-error" for="real_estate_agent"></label>
+                        </div>
                      </div>
 
                      <div id="Agent" style="display: none">
@@ -127,6 +136,9 @@
                                }
                                ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                         <label for="OccupancyNo">No</label>
+                        <div>
+                           <label class="error" id="houseowners_associations-error" for="houseowners_associations"></label>
+                        </div>
                      </div>
                      <div id="Occupancy" style="display: none">
                         <div>
@@ -170,6 +182,9 @@
                                   }
                                   ?> >
                            <label for="no-radio-btn" class='label-yes'>No</label>
+                           <div>
+                              <label class="error" id="add_signer-error" for="add_signer"></label>
+                           </div>
                         </div>
                         <div class="show-yes-radio-btn">
                            <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
