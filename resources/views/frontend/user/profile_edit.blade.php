@@ -6,7 +6,7 @@
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-{{-- dd($user->toArray()) --}}
+
 <div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
     @if(isset($user->user_profile))
     <h4></h4>
@@ -55,7 +55,7 @@
                                 </div> 
                             </div>                                  <!-- Close Display Profile Image -->
 
-                            {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                            {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal update-form', 'role' => 'form', 'method' => 'post']) }}
                             @if($user->user_profile)
                             {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                             @endif
@@ -92,15 +92,15 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="" class=" control-label">Confirm Password (optional)</label>
+                                <label for="" class=" control-label">Confirm Password</label>
                                 <div class="">
-                                    <input type="password" class="form-control" id="ncpassword" data-rule-minlength="5" data-rule-maxlength="20" data-rule-equalto="#npassword" data-msg-equalto="Password and confirm password fields do not match" data-msg-required="Please confirm password" name="password_confirmation" value="">
+                                    <input type="password" class="form-control" id="ncpassword" data-rule-minlength="5" data-rule-maxlength="20" data-rule-equalto="#npassword" data-msg-equalto="Please enter the same password as above" data-msg-required="Please confirm password" name="password_confirmation" value="">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label for="" class=" control-label">Zip Code</label>
                                 <div class="">
-                                    {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code']) }}
+                                    {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>'true' ]) }}
                                 </div>
                             </div>
                             <div class="form-group">
@@ -151,7 +151,7 @@
                                     <input type="number" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
                                 </div>
                             </div>
-                           @if(isset($user->business_profile))
+                            @if(isset($user->business_profile))
                             <div class="form-group">
                                 <label for="" class=" control-label">Industry:</label>
                                 <div class="">
@@ -281,14 +281,16 @@
                 </div>
             </div><!--</col>-->
         </div><!--</row>-->
-    </div><!--</contract-tools-seller-common>-->
+    </div>
+</div><!--</contract-tools-seller-common>-->
 
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
-    @endsection
-    @section('after-scripts')
-    <script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+@endsection
+@section('after-scripts')
+<script>
 
 $(document).ready(function () {
+    $('.update-form').validate();
     $('#previewButton').on('click', function () {
         $('#target').show();
     });
@@ -320,8 +322,7 @@ $(document).ready(function () {
         var lname = $("#lname").val();
         $('#signature').val(fname + ' ' + mname + ' ' + lname);
     });
-});
-$(document).ready(function () {
+
     $("#industry").change(function (e) {
         e.preventDefault();
         var $this = $(this);
@@ -341,46 +342,43 @@ $(document).ready(function () {
     });
 });
 google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-
-    google.maps.event.addListener(places, 'place_changed', function () {
+var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+        google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
-        $('#postal_code').val('');
-        $('#state').val('');
-        $('#city').val('');
-        var place = places.getPlace();
-        var address = place.formatted_address;
-        var latitude = place.geometry.location.lat();
-        var longitude = place.geometry.location.lng();
-        var mesg = "Address: " + address;
-        mesg += "\nLatitude: " + latitude;
-        mesg += "\nLongitude: " + longitude;
-        $('#latitude').val(latitude);
-        $('#longitude').val(longitude);
-        $('#formatted_address').val(address);
+                $('#postal_code').val('');
+                $('#state').val('');
+                $('#city').val('');
+                var place = places.getPlace();
+                var address = place.formatted_address;
+                var latitude = place.geometry.location.lat();
+                var longitude = place.geometry.location.lng();
+                var mesg = "Address: " + address;
+                mesg += "\nLatitude: " + latitude;
+                mesg += "\nLongitude: " + longitude;
+                $('#latitude').val(latitude);
+                $('#longitude').val(longitude);
+                $('#formatted_address').val(address);
+                var address_components = place.address_components;
+                //            console.log(place);
+                $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                        $.each(types, function (index, type) {
 
-        var address_components = place.address_components;
-        //            console.log(place);
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
-
-                if (type == 'locality' || type == 'sublocality_level_1') {
-                    $('#city').val(component.long_name);
-                }
-                if (type == "administrative_area_level_1") {
-                    $('#state').val(component.long_name);
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
-                }
-            });
+                        if (type == 'locality' || type == 'sublocality_level_1') {
+                        $('#city').val(component.long_name);
+                        }
+                        if (type == "administrative_area_level_1") {
+                        $('#state').val(component.long_name);
+                        }
+                        if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                        }
+                        if (type == 'administrative_area_level_2') {
+                        $('#county').val(component.long_name);
+                        }
+                        });
+                });
         });
-    });
 });
-    </script>
-</div>
+</script>
 @endsection

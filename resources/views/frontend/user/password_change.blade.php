@@ -11,9 +11,9 @@
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Change</span> Password</div>
                     <div class="panel-body">
+                        {{ Form::open(['route' => ['frontend.password.change'], 'class' => 'form-horizontal', 'method' => 'post']) }}
+                        <!--{{ Form::label('old_password', trans('validation.attributes.frontend.old_password'), ['class' => 'col-md-4 control-label']) }}-->
                         <div class="form-group">
-                            {{ Form::open(['route' => ['frontend.password.change'], 'class' => 'form-horizontal', 'method' => 'post']) }}
-                            <!--{{ Form::label('old_password', trans('validation.attributes.frontend.old_password'), ['class' => 'col-md-4 control-label']) }}-->
                             <div class="col-md-12">
                                 {{ Form::password('old_password', ['class' => 'form-control', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.old_password')]) }}
                             </div>
@@ -43,4 +43,39 @@
         </div>
     </div>
 </div>
+@endsection
+@section('after-scripts')
+<script>
+
+$(document).ready(function () {
+    $('form').validate({
+        rules: {
+            password: {
+                required: true,
+                minlength: 6
+            },
+            password_confirmation: {
+                required: true,
+                minlength: 6,
+                equalTo: "#password"
+            }
+        },
+        messages: {
+            old_password: {
+                required: "Please fill in your old password"
+            },
+            password: {
+                required: "Please fill in the password",
+                minlength: "Password must be atleast 6 characters long"
+            },
+            password_confirmation: {
+                required: "Please fill password again",
+                minlength: "Password must be atleast 6 characters long",
+                equalTo: "Please enter the same password as above"
+            }
+        }
+    });
+});
+
+</script>
 @endsection

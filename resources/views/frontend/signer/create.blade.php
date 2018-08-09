@@ -16,13 +16,13 @@
                             <div class="form-group">
                                 <div class="col-sm-12">
                                     <label for="inputEmail3" class="control-label">Name</label>
-                                    <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                                    <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-msg-required="Please fill your name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
                                 </div>
                             </div>
                             <div class="form-group">                           
                                 <div class="col-sm-12">
                                     <label for="inputEmail3" class="control-label">Email</label>
-                                    <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required="required">
+                                    <input type="text" class="form-control" placeholder="Please enter email" data-msg-required="Please enter your email id" id="email" name="email" aria-required="true" required="required">
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
@@ -45,6 +45,18 @@
 @section('after-scripts')
 <script>
     $(document).ready(function () {
+        $('form').validate({
+            rules: {
+                email: {
+                    email: true
+                }
+            },
+            messages: {
+                email: {
+                    email: "Plese enter correct email id"
+                }
+            }
+        });
         $("#reset-comment").click(function () {
             $("#reply-comment-area").val("");
         });

@@ -8,6 +8,10 @@
 @endsection  
 
 @section('content')
+<style>
+    #cap_error { display: none; }
+</style>
+
 <div class="contact-page body-color"> 
     <div class="content-wrapper">
         <div class="row">
@@ -65,12 +69,12 @@
                                 {{ Form::email('email', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
                             </div><!--col-md-4-->
                             <div class="col-md-4">
-                                {{ Form::number('phone', ' ', ['class' => 'form-control',  'min="0"',  'placeholder' => trans('validation.attributes.frontend.phone')]) }}
+                                {{ Form::number('phone', ' ', ['class' => 'form-control',  'min="0"', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.phone')]) }}
                             </div><!--col-md-4-->
                         </div><!--form-group-->
                         <div class="form-group address">               
                             <div class="col-md-12">
-                                {{ Form::text('address', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.address')]) }}
+                                {{ Form::text('address', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.address')]) }}
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         <div class="form-group">               
@@ -79,11 +83,12 @@
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         @if (config('access.captcha.registration'))
-                        <div class="form-group">
+                        <div class="form-group contact-captcha">
                             <div class="col-md-4 col-md-offset-0">
                                 {!! Form::captcha() !!}
                                 {{ Form::hidden('captcha_status', 'true') }}
                             </div><!--col-md-6-->
+                            <div id="captchaError"></div>
                         </div><!--form-group-->
                         @endif
                         <div class="form-group">
@@ -101,6 +106,43 @@
 @endsection
 
 @section('after-scripts')
+
+<script>
+    $(document).ready(function(){
+        $('form').validate({
+            rules: {
+                email: {
+                    email: true
+                }
+            },
+            messages: {
+                name: "Please fill your name",
+                email: {
+                    required: "Please fill your email id",
+                    email: "Please enter correct email id"
+                },
+                phone: "Please enter your phone number",
+                address: "Please fill your address",
+                comment: "Please enter a few lines"
+            }
+        });
+        $('form').on('submit', function(e) {
+            if(grecaptcha.getResponse() == "") {
+                e.preventDefault();
+                console.log("hi");
+                $('#captchaError').html('<label class="error">You have to check this</label>');
+            } else {
+                $('#captchaError').hide();
+            }
+        });
+        $('.recaptcha-checkbox').click(function(){
+            if($(this).hasClass('recaptcha-checkbox-checked')){
+                $('#captchaError').hide();
+            } else { }
+        });
+    });
+</script>
+
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif
