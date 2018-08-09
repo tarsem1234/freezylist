@@ -1766,5 +1766,65 @@ $(document).ready(function () {
         $(this).blur();
     });
 });
+       $('form').validate({
+           rules: {
+               email: {
+                   email: true
+               },
+               password: {
+                   minlength: 5
+               },
+               password_confirmation: {
+                   minlength: 5,
+                   equalTo: "#user_password"
+               },
+               share_profile: {
+                   required: true
+               },
+               loan_status: {
+                   required: true
+               }
+           },
+           messages: {
+               name: "Please enter your name",
+               email: "Please enter valid email address",
+               password: {
+                   required: "Please provide a password",
+                   minlength: "Your password must be at least 5 characters long"
+               },
+               password_confirmation: {
+                   required: "Please provide a password",
+                   minlength: "Your password must be at least 5 characters long",
+                   equalTo: "Please enter the same password as above"
+               },
+               phone_no: "Please enter your phone number",
+               zip_code: "Please fill zip code",
+               share_profile: {
+                   required: "Please select profile status"
+               },
+               loan_status: {
+                   required: "Please select loan status"
+               }
+           },
+            errorPlacement: function(error, element) 
+            {
+                if ( element.is(":radio") ) 
+                {
+                    error.appendTo( element.parents('.form-group') );
+                }
+                else 
+                { // This is the default behavior 
+                    error.insertAfter( element );
+                }
+             }
+       }); 
+    });
+    
+    $(document).on("change", "#fname, #mname, #lname", function () {
+        var fname = $("#fname").val();
+        var mname = $("#mname").val();
+        var lname = $("#lname").val();
+        $('#signature').val(fname + ' ' + mname + ' ' + lname);
+    });
 </script> 
 @endsection

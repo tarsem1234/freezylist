@@ -28,27 +28,7 @@ select{
     text-transform: uppercase   !important;
     color:#000  !important;
 }
-::-webkit-input-placeholder { /* WebKit browsers */
-    text-transform: uppercase;
-    color:#000  !important;
-}
-:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-    text-transform: uppercaseuppercaseuppercase;
-    color:#000  !important;
-}
-::-moz-placeholder { /* Mozilla Firefox 19+ */
-    text-transform: uppercase;
-    color:#000  !important;
-}
-:-ms-input-placeholder { /* Internet Explorer 10+ */
-    text-transform: uppercase;
-    color:#000  !important;
-}
-::placeholder { /* Recent browsers */
-    text-transform: uppercase;
-    color:#000  !important;
-}
-.mr-top{
+.mr-top{ 
     margin-top: 20px;
 }
 .modal-dialog { 
