@@ -106,23 +106,17 @@
                border: 1px solid #f0f0f0;
                text-transform: lowercase !important;
                box-shadow: none;
-               font-weight: 700;
+               font-weight: 400;
                font-size: 12px;
                padding: 8px 15px;
                color: #222222 !important;
                opacity: 1;
                height: 120px;
                width: 100% !important; 
-               font-size: 13px;
             }
             select:focus,select:active {
                border-color: #98cbe8;
                outline: 0;
-            }
-            label.error {
-               color: red !important;
-               font-size: 14px;
-               padding-top: 7px;
             }
             .btns-green-blue {
                padding-top: 35px;
@@ -183,7 +177,6 @@
       [type="radio"]:not(:checked) + label,[type="radio"]:checked + label{
          margin-bottom: 20px !important;
          padding: 0 20px ! important;
-         text-align: center;
          vertical-align: middle;
          font-size: 15px;
       }
@@ -192,6 +185,8 @@
       }
    }
    .table-bordered {
+      overflow-x: scroll;
+      z-index: -99;
       tbody {  
          tr {
             th{
@@ -251,8 +246,17 @@ th{
    } 
 }
 /*end*/
-
-
-
-
 /*end*/ 
+
+/*seller-sale-rent-common-pages*/
+/*#add-signer-step2 {
+   .error-validations {
+      label {
+         padding: 0 !important;
+         font-size: 14px !important;
+         margin-top: 0 !important;
+         margin-bottom: 20px !important;
+      }
+   }
+}*/
+/*end*/
