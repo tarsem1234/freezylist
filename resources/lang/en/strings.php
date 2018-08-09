@@ -132,5 +132,14 @@ return [
         ],
 
         'welcome_to' => 'Welcome to :place',
+
+        'property'=>[
+            'sale'=>[
+                'stipulationFixedA'=>'Closing Cost Assistance from Seller to Buyer: Up to $:value.',
+                'stipulationPercentageA'=>"Closing Cost Assistance from Seller to Buyer: 'Up to :value% of Sales Price'.",
+                'stipulationB'=>'The property is subject to a lease, or is expected to be occupied until :value. Physical possession of the property will not be available (to the Buyer) until after the date listed here. Further, this agreement may be subject to a Sale-Leaseback agreement or an Occupancy Agreement- If you agree to the date of possession, please consult with an attorney on these secondary agreements.',
+            ],
+            'rent'=>[],
+        ],
     ],
 ];

@@ -13,6 +13,7 @@ use App\Models\Property;
 use App\Models\PropertyConditionDisclaimer;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
+use App\Models\UpdateSaleAgreementBysellerContract;
 use App\Models\SellerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
 use Session;
@@ -105,15 +106,17 @@ class ContractToolController extends Controller
 //        dd($offerData);
         if ($offerData['type'] == config('constant.inverse_property_type.Sale')) {
 
-            $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id',Auth::id())
+            $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id',
+                        Auth::id())
                     ->where('offer_id', $offerData['offer_id'])
                     ->with('saleOffer')->first();
 
             $sellerQuestionnaire = SellerQuestionnaire::where('user_id',
                         Auth::id())
                     ->where('offer_id', $offerData['offer_id'])
-                    ->with(['saleOffer.seller.user_profile','saleOffer.seller.business_profile',
-                        'saleOffer.buyer.user_profile','saleOffer.buyer.business_profile','saleOffer.property'])->first();
+                    ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                        'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                        'saleOffer.property'])->first();
 //        dump($savedQuestionSellerPostClosing->toArray());
 //        dump($sellerQuestionnaire->toArray());
 //        dd($sellerQuestionnaire->property_vacant_date);
@@ -130,8 +133,8 @@ class ContractToolController extends Controller
             //$daysremain= $days-30; display on frontend.
 
             return view('frontend.contract_tools.post_closing_occupancy_agreement',
-                compact('savedQuestionSellerPostClosing','sellerQuestionnaire', 'days',
-                    'currentMortgage'));
+                compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire',
+                    'days', 'currentMortgage'));
         }
         return redirect()->back();
     }
@@ -159,10 +162,12 @@ class ContractToolController extends Controller
                             $query->latest();
                         }])->first();
         } elseif ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer  = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer'=>function($propertyCondDis){
-                        $propertyCondDis->select('property_id','best_knowledge_explain','partb_details','partc_details');
-                    },'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
                             $sellerQuery->with('user_profile',
                                 'business_profile');
                         }, 'buyer' => function($buyerQuery) {
@@ -171,17 +176,23 @@ class ContractToolController extends Controller
                             $query->latest();
                         }])->first();
         }
-        dump($offer->toArray());
+//        dump($offer->toArray());
 
         return view('frontend.contract_tools.update_sale_agreement_byseller_contract',
             compact('offer'));
+    }
+
+    public function thankyouPurchaseAgreement()
+    {
+        Session::forget('OFFER');
+
+        return view('frontend.contract_tools.thankyou_purchase_agreement');
     }
 
     //Buyer Pages
 
     public function summaryKeyTermsForBuyer()
     {
-
         return view('frontend.contract_tools.buyer.summary_key_terms_for_buyer');
     }
 
@@ -324,7 +335,6 @@ class ContractToolController extends Controller
 
     public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request)
     {
-//        dd($request->all());
         $data      = $request->all();
         $offerData = Session::get('OFFER');
 
@@ -340,6 +350,7 @@ class ContractToolController extends Controller
 
                 return redirect()->route('frontend.sellerPropertyConditionDisclosure');
             }
+            dd('out');
             return redirect()->back();
         }
 
@@ -652,12 +663,17 @@ class ContractToolController extends Controller
 //        dump(Auth::id());
 //        dump($request->id);
         PropertyConditionDisclaimer::where('property_id', $request->id)
-                ->where('user_id', Auth::id())->update($input);
+            ->where('user_id', Auth::id())->update($input);
         if ($request->id) {
 
             return redirect()->back();
         }
-            return redirect()->route('frontend.thankyouPd');
+        return redirect()->route('frontend.thankyouPd');
+    }
+
+    public function thankYouLeadBased(){
+
+        return view('frontend.contract_tools.thank_you_lead_based');
     }
 
     public function leadBasedPaintHazards($id = '')
@@ -698,6 +714,36 @@ class ContractToolController extends Controller
             }
 
             return redirect()->route('frontend.thankyouPd');
+        }
+    }
+
+    public function saveUpdateSaleAgreementBysellerContract(Request $request)
+    {
+        $data                                = $request->all();
+//        unset($data['_token']);
+        $offerData                           = Session::get('OFFER');
+//        $addenda = 1;
+//        $addenda                             = ;
+//        unset($data['addenda']);
+//        $dataToBeSaved                       = $data + ['offer_id' => $offerData['offer_id'],
+//            'addenda' => $addenda];
+//        UpdateSaleAgreementBysellerContract::create($dataToBeSaved);
+//        dd('done');
+//        create([UpdateSaleAgreementBysellerContract::request->all()]);
+//
+        $updateSaleAgreementBysellerContract = new UpdateSaleAgreementBysellerContract();
+
+        $updateSaleAgreementBysellerContract->offer_id = $offerData['offer_id'];
+        if (isset($data['addenda'])) {
+            $updateSaleAgreementBysellerContract->addenda = implode(',',$data['addenda']);
+        }
+        $updateSaleAgreementBysellerContract->not_included_insale = $data['not_included_insale'];
+        $updateSaleAgreementBysellerContract->leased_items        = $data['leased_items'];
+        $updateSaleAgreementBysellerContract->other               = $data['other'];
+        $updateSaleAgreementBysellerContract->offer_expiration    = $data['offer_expiration'];
+        if ($updateSaleAgreementBysellerContract->save()) {
+
+            return redirect()->route('frontend.thankyouPurchaseAgreement');
         }
     }
 }

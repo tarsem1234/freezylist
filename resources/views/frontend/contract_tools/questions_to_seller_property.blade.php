@@ -55,7 +55,7 @@
                   <h5 >6. Will you (The Seller) purchase a renter's policy to cover your personal property?</h5 >
                   <input type="radio" name="renter_policy" id="renter_policy" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="renter_policy"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="renter_policy" id="renter_policy_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <input type="radio" name="renter_policy" id="renter_policy_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="renter_policy_no"><p class="m-zero">No</p></label>
                   <p>(Your personal property will not be protected under the Buyer's Home-Owners Insurance policy- Not required)</p>
                </div>
@@ -63,7 +63,7 @@
                   <h5>7. Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </h5>
                   <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="liability_insurance"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="liability_insurance" id="liability_insurance_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <input type="radio" name="liability_insurance" id="liability_insurance_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="liability_insurance_no"><p class="m-zero">No</p></label>
                   <p>(This protects both yourself and the seller against damage to the property, which you (The Seller) will be personally liable for- Not required)</p>
                </div>
