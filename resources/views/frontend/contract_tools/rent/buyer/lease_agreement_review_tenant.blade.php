@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Lease Agreement'))
 @section('after-styles')
-{{ Html::style(mix('css/contract-tools-buyer.css')) }}  
+{{ Html::style(mix('css/contract-tools-buyer.css')) }}   
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
@@ -28,7 +28,7 @@
                                     <h4>FOR THE PROPERTY:</h4>
 
                                     <div class="form-group">                           
-                                        <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                        
                                     </div>
                                     <div class="form-group">                                           
                                         <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
@@ -52,7 +52,7 @@
                                         <input type="text" class="form-control" id="inputPassword3" name="landlord_name[]" value="freezylist seller name" readonly="readonly">                                           
                                     </div>
                                     <div class="form-group">                           
-                                        <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                          
                                     </div>
                                     <div class="form-group">                                           
                                         <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
@@ -76,7 +76,7 @@
                                         <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="TENANT NAME" readonly="readonly">                                          
                                     </div>
                                     <div class="form-group">                           
-                                        <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                           
                                     </div>
                                     <div class="form-group">                                           
                                         <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          

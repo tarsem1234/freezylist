@@ -89,7 +89,7 @@
                                 <?php } else { ?>
                                     <div class="col-md-12 col-sm-12 main-listing-div">
                                         <div class="col-md-12 col-sm-12">
-                                            <h4>Currently you don't have any favorite property.</h4>
+                                            <h4 class="no-data">Currently you don't have any favorite property.</h4>
                                         </div>
                                     </div>
                                 <?php } ?>

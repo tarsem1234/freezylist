@@ -93,7 +93,7 @@
                                 </div>
                                 @endforeach
                             <?php } else { ?>
-                                <h2>No Associates Found.</h2>
+                                <h4 class="no-data">No Associates Found.</h4>
                             <?php } ?>
                         </div>                                                            
                     </div>
