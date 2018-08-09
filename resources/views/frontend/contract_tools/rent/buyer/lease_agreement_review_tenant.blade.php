@@ -22,11 +22,17 @@
                                     <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b><p>
                                 </div><!--col-md-12-->
                             </div>
-
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <h4>THIS LEASE (the 'Lease') dated:</h4>
+                                    <div class="form-group">                           
+                                        <input class="form-control" value="" name="lease_dated" readonly="readonly"> 
+                                    </div>
+                                </div>
+                            </div>
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>FOR THE PROPERTY:</h4>
-
                                     <div class="form-group">                           
                                         <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                        
                                     </div>
@@ -40,16 +46,14 @@
                                     <div class="form-group">               
                                         <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off" readonly="readonly">                                          
                                     </div>
-
                                 </div><!--col-md-12-->
                             </div>
-
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
                                     <h5>LANDLORD</h5>
                                     <div class="form-group">                           
-                                        <input type="text" class="form-control" id="inputPassword3" name="landlord_name[]" value="freezylist seller name" readonly="readonly">                                           
+                                        <input type="text" class="form-control" id="inputPassword3" name="landlord_name[]" value="LANDLORD name" readonly="readonly">                                           
                                     </div>
                                     <div class="form-group">                           
                                         <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                          
@@ -57,7 +61,6 @@
                                     <div class="form-group">                                           
                                         <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
                                     </div>
-
                                     <div class="form-group">                                         
                                         <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
                                     </div>
@@ -91,6 +94,29 @@
                                     <div class="form-group">               
                                         <input type="text" class="form-control"  name="landlord_phone[]" value="8496515151" readonly="readonly">                                         
                                     </div>
+                                    <p>(Collectively and individually the 'Tenant')</p>
+                                </div><!--col-md-12-->
+                                <div class="col-md-12">
+                                    <h5>CO-SIGNER</h5> 
+                                    <div class="form-group">                           
+                                        <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="CO-SIGNER NAME" readonly="readonly">                                          
+                                    </div>
+                                    <div class="form-group">                           
+                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">                                           
+                                    </div>
+                                    <div class="form-group">                                           
+                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                                    </div>
+
+                                    <div class="form-group">                                         
+                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                    </div>
+                                    <div class="form-group">               
+                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off" readonly="readonly">                                          
+                                    </div>
+                                    <div class="form-group">               
+                                        <input type="text" class="form-control"  name="landlord_phone[]" value="8496515151" readonly="readonly">                                         
+                                    </div>
                                     <p>(Collectively and individually the 'Co-Signer')</p>
 
                                     <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
@@ -105,7 +131,7 @@
                                     <p> No guests of the Tenants may occupy the Premises for longer than one week without the prior written consent of the Landlord.</p>
                                     <p> Subject to the provisions of this Lease, the Tenant is entitled to the exclusive use of the following parking (the 'Parking') on or about the Premises: Attached. Only properly insured motor vehicles may be parked in the Tenant's space. </p>
                                     <p>The Landlord agrees to supply and the Tenant agrees to use and maintain in reasonable condition, normal wear and tear expected, the following furnishings:</p>
-                                    <textarea rows="12" type="text" class="form-control text-height" id="" name="furnishings"></textarea> 
+                                    <textarea rows="12" type="text" class="form-control text-height" readonly="readonly" id="" name="furnishings"></textarea> 
                                     <p>No liquid filled furniture of any kind may be kept on the premises. If the structure was built in 1973 or later TENANT may possess a waterbed if he maintains waterbed insurance valued at $100,000 or more. TENANT must furnish LANDLORD with proof of said insurance. TENANT must use bedding that complies with the load capacity of the manufacturer. </p>
                                 </div><!--col-md-12-->
                             </div>
@@ -221,7 +247,7 @@
                                     <textarea rows="12" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense"></textarea>
                                 </div>
                             </div> 
-                                                       
+
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>17. Care and Use of Premises</h4>
@@ -243,33 +269,24 @@
                                     <p>At the expiration of the lease term, the Tenant will quit and surrender the Premises in as good a state and condition as they were at the commencement of this Lease, reasonable use and wear and damages by the elements excepted.</p>                                  
                                 </div>
                             </div>
-                            
-                            
-                            
-                            
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>18.Hazardous Materials</h4>
                                     <p>The Tenant will not keep or have on the Premises any article or thing of a dangerous, flammable, or explosive character that might unreasonably increase the danger of fire on the Premises or that might be considered hazardous by any responsible insurance company.</p>
                                 </div>
                             </div>
-                            
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>19. Rules and Regulations</h4>
                                     <p>The Tenant will obey all rules and regulations posted by the Landlord regarding the use and care of the building, parking lot, laundry room and other common facilities that are provided for the use of the Tenant in and around the building containing the Premises.</p>
                                 </div>
                             </div>
-                            
-                            
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>20.  Lead Warning</h4>
                                     <p> Housing built before 1978 may contain lead based paint. Lead from paint, paint chips, and dust can pose health hazards if not taken care of properly. Lead exposure is especially harmful to young children and pregnant women. Before renting pre-1978 housing, leasers must disclose the presence of known lead-based paint hazards in the dwelling. Lessees must also receive a federally approved pamphlet on lead poisoning prevention</p>
                                 </div>
                             </div>
-                            
-                            
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>21. General Provisions</h4>
@@ -295,7 +312,6 @@
                                     </ul>
                                 </div>
                             </div>
-
                             <div class="form-group btns-green-blue">
                                 <div class="col-sm-12">
                                     <div class="btns-green-blue">
