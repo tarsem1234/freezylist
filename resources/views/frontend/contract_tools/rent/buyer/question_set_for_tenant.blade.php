@@ -16,7 +16,7 @@
                         <h2>Step 1 of 5: Notice to Tenant</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">Congratulations on a finding a home! </p>
+                        <p class="first-child">Congratulations on a finding a home! </p>
                         <p>In the next few steps, you will review the lease agreement and disclosures, which are based on the terms you defined in the accepted offer.</p>
                         <p>Before you begin, it is important that you confirm [& Update, if needed]:</p>  
                         <ul>

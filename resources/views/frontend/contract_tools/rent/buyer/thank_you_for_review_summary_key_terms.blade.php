@@ -16,7 +16,7 @@
                         <h2>Thank you for review the summary</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">Keep going - You're almost there!</p>
+                        <p class="first-child">Keep going - You're almost there!</p>
                         <p>The Property Condition Disclaimer form is a required disclosure.</p>
                         <ul>
                             <li> Please review the form in detail for known defects/issues in the property provided by the Seller.</li>

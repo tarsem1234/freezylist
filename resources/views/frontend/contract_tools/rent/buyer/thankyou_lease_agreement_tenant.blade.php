@@ -16,7 +16,7 @@
                         <h2>Congratulation</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid"><b>Excellent, you have completed your review!</b></p>
+                        <p class="first-child"><b>Excellent, you have completed your review!</b></p>
                         <p>The next step is to electronically sign your documents - Are you Ready?</p>
                         <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!In this form, it is critical that you confirm [& Update, if needed]:</p>  
                         <p> <a href="{{route('frontend.summaryKeyTermsForTenant')}}">Ready? Sign Here!</a></p>

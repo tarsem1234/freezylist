@@ -17,7 +17,7 @@
                     </div>
                     <div class="para-text">
                         <div class="form-group">
-                            <h4 class="first-chlid">Tenant Signers:</h4>
+                            <h4 class="first-child">Tenant Signers:</h4>
                             <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
                             <input type="radio" name="joint_cowners" id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true" class="valid">
                             <label for="joint_cownersyes">Yes</label>
@@ -43,10 +43,10 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group btns-green-blue pull-left first-chlid">
+                                <div class="form-group btns-green-blue pull-left first-child">
                                     <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                                 </div>
-                                <div class="btns-green-blue first-chlid">
+                                <div class="btns-green-blue first-child">
                                     <a href="{{route('frontend.summaryKeyTermsForTenant')}}" type="button" class="btn btn-blue">Submit</a>
                                 </div><!--</btns-green-blue>-->
                             </div>

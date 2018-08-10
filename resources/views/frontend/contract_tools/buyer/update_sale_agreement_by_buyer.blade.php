@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -19,26 +19,26 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">                                      
-                                    <h4  class="first-chlid">1. BUYER NAME(s):  </h5>
-                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
-                                    <h5>2. SELLER NAME(s):  </h5>
-                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
+                                    <h4  class="first-child">1. BUYER NAME(s):  </h5>
+                                        <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
+                                        <h5>2. SELLER NAME(s):  </h5>
+                                        <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
 
-                                    <h5>3. PROPERTY ADDRESS and/or DESCRIPTION:</h5>
-                                    <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
-                                    </div>
-                                    <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
-                                    </div>
+                                        <h5>3. PROPERTY ADDRESS and/or DESCRIPTION:</h5>
+                                        <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
+                                        </div>
+                                        <div class="form-group">                                           
+                                            <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                                        </div>
 
-                                    <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
-                                    </div>
-                                    <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
-                                    </div>
+                                        <div class="form-group">                                         
+                                            <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                        </div>
+                                        <div class="form-group">               
+                                            <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
+                                        </div>
 
                                 </div><!--col-md-12-->
                             </div>
@@ -235,7 +235,7 @@
 
                             <div class="form-group">
                                 <div class="col-md-12 clearfix">
-                                    <h4 class="first-chlid">23. METHOD OF EXECUTION AND DELIVERY:</h5><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
+                                    <h4 class="first-child">23. METHOD OF EXECUTION AND DELIVERY:</h5><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">

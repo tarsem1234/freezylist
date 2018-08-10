@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que ">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -13,13 +13,13 @@
             <div class="col-sm-9">
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
-                        <h2 class="first-chlid">Property Condition Disclaimer</h2>
+                        <h2 class="first-child">Property Condition Disclaimer</h2>
                     </div>
                     <div class="para-text row mar-top">                         
                         <form>
                             <div class="form-group">
                                 <div class="col-sm-12">
-                                    <h4 class="first-chlid">INSTRUCTIONS TO THE SELLER</h4>
+                                    <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
                                     <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
                                 </div>
                             </div>
@@ -598,7 +598,7 @@
                                     <label for="sellerNo">No</label>
                                 </div><!--col-md-12-->
                             </div>     
-                           <div id="seller" style="">
+                            <div id="seller" style="">
                                 <div class="form-group">
                                     <h5 class="col-sm-12">If Yes, Please Explain:</h5>
                                     <div class="col-sm-12">
@@ -1588,7 +1588,7 @@
                                     <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
                                 </div>
                             </div>
-                           <div class="btns-green-blue btns-text-align-right">
+                            <div class="btns-green-blue btns-text-align-right">
                                 <div class="col-sm-12">
                                     <a href="{{route('frontend.thankyouDiscloserToolTenant')}}" class="btn btn-blue">Next</a>
                                 </div>

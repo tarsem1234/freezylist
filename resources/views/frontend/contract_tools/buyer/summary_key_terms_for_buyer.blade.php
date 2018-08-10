@@ -73,7 +73,7 @@
                         </div>                                   
                     </div>                     
                     <div class="bottom_btns pull-right btns-green-blue">
-                        <button type="submit" class="button btn btn-blue">Proceed To Sign Documents</button>
+                        <a href="{{route('frontend.advisoryToBuyersAndSellers')}}" class="btn btn-blue">Proceed To Sign Documents</a>
                     </div>
                 </div>
             </div> 

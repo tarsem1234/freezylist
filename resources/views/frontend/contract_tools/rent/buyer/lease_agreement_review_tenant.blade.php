@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }}   
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -19,7 +19,7 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b><p>
+                                    <p class="first-child"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b><p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
@@ -50,8 +50,8 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
-                                    <h5>LANDLORD</h5>
+                                    <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT) and (CO-SIGNER)</h4>
+                                    <h5>LANDLORD</h5> 
                                     <div class="form-group">                           
                                         <input type="text" class="form-control" id="inputPassword3" name="landlord_name[]" value="LANDLORD name" readonly="readonly">                                           
                                     </div>

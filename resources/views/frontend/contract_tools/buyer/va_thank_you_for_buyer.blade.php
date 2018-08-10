@@ -16,7 +16,7 @@
                         <h2>Signatures Step 6 of 6: Purchase and Sale Agreement</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">Congratulation, this is your last step! </p>
+                        <p class="first-child">Congratulation, this is your last step! </p>
                         <p>You may have also noticed that you skipped a few steps- Don't worry, we customized your documents to your unique needs based on the information provided by both parties.</p>
                         <p>Please review your Purchase and Sale Agreement.</p>
                         <p>Before applying your signature on this form, it is critical that you confirm [& Update, if needed]:</p>                  <ul>

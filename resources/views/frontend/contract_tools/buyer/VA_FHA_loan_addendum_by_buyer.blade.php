@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -19,7 +19,7 @@
                         <form>
                             <div class="form-group">  
                                 <div class="col-md-12">
-                                    <h4 class="first-chlid">PROPERTY ADDRESS:</h4>
+                                    <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
                                         <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
                                     </div>
@@ -146,7 +146,7 @@
                                 </div>                                                             
                             </div> 
                             <div class="btns-green-blue col-lg-12">
-                                <a href="#" class="btn btn-blue">next</a>
+                                <a href="{{route('frontend.vaThankYouForBuyer')}}" class="btn btn-blue">Next</a>
                             </div><!--</btns-green-blue>-->
                         </form>
                     </div>

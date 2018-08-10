@@ -16,12 +16,12 @@
                         <h2>Congratulation</h2>
                     </div>
                     <div class="para-text">
-                        <h5 class="first-chlid"><b>Excellent, you have completed your review!</h5>
+                        <h5 class="first-child"><b>Excellent, you have completed your review!</h5>
                         <p>The next step is to electronically sign your documents - Are you Ready?</p>
-                        <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!In this form, it is critical that you confirm [& Update, if needed]:</p>  
-                        <p> <a href="#">Ready? Sign Here!</a></p>
+                        <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!</p>  
+                        <p><a href="{{route('frontend.summaryKeyTermsForBuyer')}}">Ready? Sign Here!</a></p>
                         <p>Keep in mind that timing is important & keep your seller up to date with good communication.</p>
-                        <p><a href="#">Not Ready? Continue Reviews Here!</a></p>
+                        <p><a href="{{route('frontend.sent.offers')}}">Not Ready? Continue Reviews Here!</a></p>
                     </div>
                 </div>
             </div>

@@ -16,7 +16,7 @@
                         <h2>Step 3 of 3: Lease Agreement</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">Congratulation, this is your last step! </p>
+                        <p class="first-child">Congratulation, this is your last step! </p>
                         <p>Please review your Lease Agreement. </p>
                         <p>In this form, it is critical that you confirm [& Update, if needed]:</p>  
                         <ul>

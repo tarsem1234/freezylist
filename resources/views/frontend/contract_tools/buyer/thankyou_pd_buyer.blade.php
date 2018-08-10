@@ -16,7 +16,7 @@
                         <h2>Signatures Step 4 of 6: VA/FHA Loan Addendum</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">You are getting closer, keep going!</p>
+                        <p class="first-child">You are getting closer, keep going!</p>
                         <p>You may have also noticed that you skipped a step- Don't worry, we customized your documents to your unique needs based on the information provided by both parties.</p>
                         <p>The following form [VA/FHA Loan Addendum] is required if the buyer will be using a VA/FHA insured mortgage loan.</p>
                         <ul>
@@ -25,7 +25,7 @@
                         </ul>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="#" class="btn btn-blue">Next</a>
+                        <a href="{{route('frontend.vaFhaloanAddendumByBuyer')}}" class="btn btn-blue">Next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
             </div>
