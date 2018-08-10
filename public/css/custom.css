@@ -1,0 +1,51 @@
+div#learning-points {
+    margin: 12px 50px 0 0;
+}
+#learning-level img{width:70px}
+.lc_hr{height: 5px; background-color: gray;width: 100%; display: inherit}
+.l-descr p {
+    text-align: left !important;
+}
+h4#l-topics {
+    text-align: center;
+    margin: 20px;
+}
+ul.l_topics {
+    text-align: center;
+    list-style: none;
+}
+ul.l_topics li {
+    display: inline-block;
+    margin: 5px 2px;
+}
+h4.pull-right.category_heading {
+    margin: 0px;
+}
+ul.l_topics .btn {
+    padding: 10px;
+}
+ul.l_topics li.active .btn {background-color:#fff; color: #25bbe2}
+ul.q_options {
+    list-style: none;
+    padding: 0px;
+}
+#quiz-box fieldset{
+    border: 1px solid #c0c0c0;
+    margin: 0 2px;
+    padding: 0.35em 0.625em 0.75em;
+}
+#quiz-box legend {
+    width: auto;
+    border: 0px;
+    margin: 0px;
+    padding: 0px;
+    font-size: 15px;
+}
+.question {
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 13px;
+}
+.submit_question_btn {
+    margin-top: 10px;
+}
