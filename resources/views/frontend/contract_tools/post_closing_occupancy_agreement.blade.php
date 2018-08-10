@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
             <div class="sidebar">
@@ -15,10 +15,10 @@
                     <div class="heading-text">
                         <h2>Post Closing Occupancy Agreement</h2>
                     </div>
-                    <div class="para-text row first-chlid">                         
+                    <div class="para-text row first-child">                         
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b></p>
+                                    <p class="first-child"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b></p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">

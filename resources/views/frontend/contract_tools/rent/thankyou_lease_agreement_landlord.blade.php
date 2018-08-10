@@ -7,7 +7,7 @@
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
    <div class="row">
       <div class="col-sm-12"> 
-         <div class="sidebar">
+         <div class="sidebar"> 
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-sm-9">
@@ -16,7 +16,7 @@
                   <h2>Thank You!</h2>
                </div>
                <div class="para-text">
-                  <h5 class="first-chlid">Thank you for submitting your answers and reviewing your documents!</h5>
+                  <h5 class="first-child">Thank you for submitting your answers and reviewing your documents!</h5>
                   <h5>Next Steps:</h5>  
                   <ol>
                      <li> The Tenant(s) will receive a notification email for directions.</li>

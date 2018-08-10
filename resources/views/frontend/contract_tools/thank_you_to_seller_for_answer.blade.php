@@ -18,7 +18,7 @@
                   <h2>Questionnaire Results</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Thank you for completing your questionnaire!</p>
+                  <p class="first-child">Thank you for completing your questionnaire!</p>
                   <p>
                      Based on the answers you provided, your property is currently occupied by a tenant (Leased), 
                      or you may require additional time after the expected close date to vacate the property- We 

@@ -20,7 +20,7 @@
                   <h2>Step 5 of 5: Lease Agreement Review (Draft)</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Please review your draft Lease Agreement.  </p>
+                  <p class="first-child">Please review your draft Lease Agreement.  </p>
                   <h5>In this form, it is critical that you confirm [& Update, if needed]:</h5>
                   <ul>
                      <li>Landlord Name(s) and Contact Information</li>

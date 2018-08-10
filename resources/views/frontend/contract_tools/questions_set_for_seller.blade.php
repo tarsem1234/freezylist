@@ -25,7 +25,7 @@
                   </div>
                   <div class="form-group para-text">
                      <div>
-                        <h5 class="first-chlid" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
+                        <h5 class="first-child" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
                         <div>
                            <input type="radio" id="attorneyYes" name="earnest_money"<?php
                            if ($sellerQuestionnaire) {
@@ -159,7 +159,7 @@
                         <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
                      </div>
                      <div class="para-text">
-                        <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
+                        <p class="first-child">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                         <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                         <div class="radio-btns">   
                            <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
@@ -217,7 +217,7 @@
                            @endif
                         </select>
                         <div class="error-validations form-group para-text">
-                           <label class="error first-chlid" id="select-email-error" for="select-email"></label>
+                           <label class="error first-child" id="select-email-error" for="select-email"></label>
                         </div>
                         <div class="btns-green-blue">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>

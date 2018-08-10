@@ -18,7 +18,7 @@
                   <h2>Thank you for accepting the offer</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Congratulations! You have found a tenant for your property! </p>
+                  <p class="first-child">Congratulations! You have found a tenant for your property! </p>
                   <p>So, what's next...?</p>
                   <p>Here at FREEZYLIST, we made you a promise to keep things simple, and we keep our promises! We provide the tools and guidance to help you seamlessly prepare your contracts for signing! All you need to do is answer a few simple questions, and we will handle the rest!</p>
                   <p><b>To top it off, we have also created a secure signing process that places you and your tenant under contract securely and legally all here on the site!</b></p>

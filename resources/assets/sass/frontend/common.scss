@@ -139,16 +139,18 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
          p,ul li,ol li { 
             font-size: 15px;
             font-weight: 400; 
+            margin-bottom: 20px;
          }  
          p {
             margin-right: 0 !important;
          }
-         .first-chlid {
+         .first-child {
             margin-top: 20px !important;
          }
          h4,h5 {
             margin-top:0;
             font-weight: 600; 
+            margin-bottom: 10px !important;
          }
          h5 {
             font-size: 15px;
@@ -157,7 +159,6 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             font-family: 'Poppins', sans-serif;
             color: #222222;
             line-height: 25px; 
-            margin-bottom: 20px;
          }   
       }
       .btns-green-blue{
@@ -187,17 +188,6 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             display: inline-block; 
             width: 100%;
             margin-bottom: 20px;
-         }
-      }
-      .bottom-margin{
-         .para-text{  
-            p {
-               margin: 0 0 20px !important;
-            }
-            h4,h5 {
-               margin:0 0 10px !important;;
-            }
-
          }
       }
       [readonly] {

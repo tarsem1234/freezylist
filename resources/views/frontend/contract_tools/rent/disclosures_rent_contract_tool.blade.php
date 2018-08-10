@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract_tools.css')) }}
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que">
    <div class="row">
       <div class="col-sm-12">
          <div class="sidebar">
@@ -23,7 +23,7 @@
                      {{ Form::open(['route' => 'frontend.saveSellerPropertyConditionDisclosure','role' => 'form', 'method' => 'post']) }}
                   <?php } ?>
                   <div class="col-sm-12">
-                     <h4 class="first-chlid">INSTRUCTIONS TO THE SELLER</h4>
+                     <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
                      <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the  AWARE ture and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
                   </div>
                   <div class="lowercase">
