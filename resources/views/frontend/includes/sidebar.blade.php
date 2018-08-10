@@ -42,13 +42,13 @@
                                     <span class="div-network">7</span>
                                 </a>
                                 <ul id="submenu-network" class="collapse">
-                                    <li><a class="my_network1" id="myassociates" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
+                                    <li><a class="my_network1" id="myassociates1" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
                                     <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
                                     <li><a id="sentrequest" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Listing">
+                                <a id="rent-pages" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Listing">
                                     <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listing
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-listing">4</span>
@@ -60,7 +60,7 @@
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Messages">
+                                <a id="messages" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Messages">
                                     <span class="icons-dashboard"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>My Messages
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-message">4</span>
@@ -75,7 +75,7 @@
                                     <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                                 </a>
                             </li>                        
-                            <li class="dropdown">
+                            <li class="dropdown"> 
                                 <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Documents">
                                     <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
@@ -87,7 +87,7 @@
                                 </ul>
                             </li>
                             <li class="dropdown">
-                                <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Offer">
+                                <a id="Offer" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Offer">
                                     <span class="icons-dashboard"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span>My Offer
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                     <span class="div-offer">4</span>
@@ -98,12 +98,12 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.learning.center') }}">
+                                <a id="learning_center"  href="{{ route('frontend.learning.center') }}">
                                     <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('frontend.auth.logout') }}" >
+                                <a id="logout" href="{{ route('frontend.auth.logout') }}" >
                                     <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout
                                 </a>
                             </li>

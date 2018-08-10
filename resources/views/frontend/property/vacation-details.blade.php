@@ -37,7 +37,7 @@
       </div>
       @endif
 
-      <div class="col-md-6 col-sm-12 left-div table-responsive  no-padding">
+      <div class="col-md-6 col-sm-12 left-div table-responsive">
          <table class="table">
             <tbody>
                <tr class="bg-grey">
@@ -137,7 +137,7 @@
          </div>
          <div class="row general-information-li">
             <div class="col-sm-12">
-               <div class="col-lg-6 col-md-12 left-div table-responsive  no-padding">
+               <div class="col-lg-6 col-md-12 left-div table-responsive">
                   <div id="ere-overview" class="tab-pane fade in active">                           
                      <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                         <tbody>
@@ -169,7 +169,7 @@
                      </table>
                   </div>
                </div>
-               <div class="col-lg-6 col-md-12 right-div table-responsive  no-padding">
+               <div class="col-lg-6 col-md-12 right-div table-responsive">
                   <div id="ere-overview" class="tab-pane fade in active">                           
                      <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                         <tbody>

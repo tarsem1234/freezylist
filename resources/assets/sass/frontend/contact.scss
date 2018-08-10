@@ -133,9 +133,9 @@ body {
     } 
     .contact-button:hover, .contact-button:focus, .contact-button:active,{
         color: #25bbe2;
-        background-color: #fff;
+        background-color: #fff; 
         border:1px solid #25bbe2;
-        outline: none;
+        outline: none ! important; 
     } 
     .rc-anchor-light.rc-anchor-normal {
         border: 1px solid #f0f0f0;

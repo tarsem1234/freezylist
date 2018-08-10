@@ -1,8 +1,8 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Vacations List')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>#rent-pages{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view listing signer-page">    
@@ -118,8 +118,8 @@
                             ?>
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 main-listing-div">
-                                    <div class="listing-box">
-                                        <h2>No Listing Found.</h2>
+                                    <div class="">
+                                        <h2 class="no-data">No Listing Found.</h2>
                                     </div><!--profile-sidebar-->
                                 </div>
                             </div>

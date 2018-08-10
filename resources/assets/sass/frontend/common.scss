@@ -74,6 +74,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
       color: #92c800;
       border-color: #92c800;
       background-color: #fff;
+      outline: none;
    }
    .btn-green:active,.btn-green:focus{
       outline: 0;
@@ -91,7 +92,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
       outline: 0;
    }
 }
-.small-buttons{
+.small-buttons, .modal-dialog{
    .btns-green-blue{
       a,.button {
          padding: 15px 27px; 
@@ -277,10 +278,10 @@ form.contact-page {
          cursor: pointer;
          padding: 0;      
          font-size: 15px;
-         text-transform: inherit;
-         font-weight: 400;
+         text-transform: inherit; 
+         font-weight: 400; 
          color: #222222;
-         margin-bottom: 20 !important;
+         margin-bottom: 10 !important;
          max-height: inherit;
          margin-right: 25px;
       }

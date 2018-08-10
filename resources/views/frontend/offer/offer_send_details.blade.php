@@ -1,8 +1,8 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Sent Offers')) 
 @section('after-styles') 
-{{ Html::style(mix('css/dashboard.css')) }}
-<style>#submenu-Offer{ font-weight: bold; color: #000;}</style>
+{{ Html::style(mix('css/dashboard.css')) }} 
+<style>#Offer{ font-weight: bold; color: #000;}</style>
 @endsection
 @section('content')
 <div class="forum-page signer-page dashboard-page associates profile-view">
