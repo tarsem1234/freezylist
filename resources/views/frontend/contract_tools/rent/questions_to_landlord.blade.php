@@ -14,7 +14,7 @@
          <div class="col-sm-9">
             <div class="nested-div">
                {{ Form::open(['id'=>'question-signer-rent-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
-               <div id="question-seller-rent-step1">
+               <div id="question-seller-step1">
                   <div class="form-group para-text">
                      <div class="heading-text">
                         <h2>Step 1 of 5: Questions to Landlord</h2>
@@ -33,7 +33,7 @@
 
                         <input type="radio" name="pets_welcome" id="pets_welcome_no" value="config('constant.inverse_common_yes_no.Yes')" required>
                         <label for="pets_welcome_no">No</label>
-                        <div>
+                        <div class="error-validations form-group">
                            <label class="error" id="pets_welcome-error" for="pets_welcome"></label>
                         </div>
                      </div>
@@ -50,11 +50,11 @@
                      </div>
                      <div>
                         <h5>4. What furnishings are included in the lease? </h5>
-                        <textarea id="optional_message" class="form-control text-height" name="household_items" placeholder="Example: Furnished Living Room,Furnished Bed_Room,Furnished Dinning Room,Washer/Dryer etc. " required></textarea>
+                        <textarea id="optional_message_furnishings" class="form-control text-height" name="household_items" placeholder="Example: Furnished Living Room,Furnished Bed_Room,Furnished Dinning Room,Washer/Dryer etc. " required></textarea>
                      </div>
                      <div>
                         <h5>5. What Utilities/Services are covered in the lease agreement (If any)? </h5>
-                        <textarea id="optional_message" class="form-control text-height" name="household_items" placeholder="Example:Landlord will pay upto $75/month in gas/electric.OR Landlord will provide TV and Internet services monthly.(Please explain your policy) " required></textarea>
+                        <textarea id="optional_message_services" class="form-control text-height" name="household_items" placeholder="Example:Landlord will pay upto $75/month in gas/electric.OR Landlord will provide TV and Internet services monthly.(Please explain your policy) " required></textarea>
                      </div>
                      <div>
                         <h5>6. Will you require a Co-Signer on the Lease?</h5>
@@ -62,7 +62,7 @@
                         <label for="require_cosigner_yes" class='label-yes'>Yes</label>
                         <input type="radio" name="require_cosigner" id="require_cosigner_no" value="config('constant.inverse_common_yes_no.Yes')" required>
                         <label for="require_cosigner_no" class='label-yes'>No</label>
-                        <div>
+                        <div class="error-validations form-group">
                            <label class="error" id="require_cosigner-error" for="require_cosigner"></label>
                         </div>
                      </div>
@@ -73,7 +73,7 @@
                   </div>
                </div>
 
-               <div id="add-signer-rent-step2" style="display: none" class="ownership-interest-additional-required-signers">
+               <div id="add-signer-step2" style="display: none" class="ownership-interest-additional-required-signers">
                   <div class="nested-div">
                      <div class="heading-text">
                         <h2>Step 2 of 5: Ownership Interest and Additional Required Signers</h2>
@@ -86,7 +86,7 @@
                            <label for="joint_cowners_yes" class='label-yes'>Yes</label>
                            <input type="radio" name='joint_cowners' value="config('constant.inverse_common_yes_no.No')" id='joint_cowners_no' required>
                            <label for="joint_cowners_no" class='label-yes'>No</label>
-                           <div>
+                           <div class="error-validations form-group">
                               <label class="error" id="joint_cowners-error" for="joint_cowners"></label>
                            </div>
                         </div>
@@ -111,8 +111,11 @@
                      <div class="select-box-div show-yes-radio-btn">
                         <select name="select-email[]" id="select-email" multiple="multiple" required>
                            <option>aa@aa.com</option>
-                           <option>xcx@gmail.com></option>
+                           <option>xcx@gmail.com</option>
                         </select>
+                        <div class="error-validations form-group para-text">
+                           <label class="error first-chlid" id="select-email-error" for="select-email"></label>
+                        </div>
                         <div class="btns-green-blue">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                         </div>
@@ -168,9 +171,6 @@
 
 <script>
 $(document).ready(function () {
-//   $('.ownership-interest-additional-required-signers-text').hide
-   /*questions_set_for_seller*/
-
    $('#datepicker').datepicker();
 
    if ($('#pets_welcome_yes').is(":checked")) {
@@ -205,8 +205,8 @@ $(document).ready(function () {
       form = $('#question-signer-rent-action input, textarea,select');
       form.validate();
       if (form.valid() === true) {
-         $('#question-seller-rent-step1').hide();
-         $("#add-signer-rent-step2").show();
+         $('#question-seller-step1').hide();
+         $("#add-signer-step2").show();
          if ($('#joint_cowners_yes').is(":checked")) {
             $(".show-yes-radio-btn").show();
          }
@@ -264,6 +264,13 @@ $(document).ready(function () {
 //
 //   });
 
+
+   /*errorvalidations*/
+   $(".error-validations").hide();
+   $("#btn-next").click(function () {
+      $(".error-validations").show();
+   });
+   /*end*/
 });
 
 

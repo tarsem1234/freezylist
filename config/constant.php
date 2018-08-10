@@ -553,5 +553,23 @@ return[
         'Yes' => 1,
         'No' => 2,
     ],
+    'update_sale_agreement_by_seller'=>[
+        1=>'Lead-Based Paint Disclosure',
+        2=>'Occupancy Agreement',
+        3=>'VA/FHA Loan Addendum',
+        4=>'Advisory to Buyers and Sellers',
+        5=>'Addendum',
+        6=>'Other',
+        7=>'Tennessee Residential Property Condition Disclosure',
+    ],
+    'inverse_update_sale_agreement_by_seller'=>[
+        'Lead-Based Paint Disclosure'=>1,
+        'Occupancy Agreement'        =>2,
+        'VA/FHA Loan Addendum'       =>3,
+        'Advisory to Buyers and Sellers'                   =>4,
+        'Addendum'                   =>5,
+        'Other'                      =>6,
+        'Tennessee Residential Property Condition Disclosure'=>7,
+    ],
 ];
 

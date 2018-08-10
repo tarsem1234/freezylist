@@ -24,6 +24,12 @@ class QuestionsSellerPostClosingRequest extends Request
      */
     public function rules()
     {
+        if($this->additional_provisions){
+            $rules = [
+                'additional_provisions'=>'required',
+            ];
+            return $rules;
+        }
         $rules = [
             'current_mortgage' => 'required',
             'additional_charge' => 'required',

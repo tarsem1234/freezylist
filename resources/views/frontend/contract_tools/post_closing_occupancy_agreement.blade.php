@@ -16,7 +16,6 @@
                         <h2>Post Closing Occupancy Agreement</h2>
                     </div>
                     <div class="para-text row first-chlid">                         
-                        <form>
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <p class="first-chlid"><b>Please Note: This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</b></p>
@@ -245,6 +244,7 @@ if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->r
                                     <p>Anything to the contrary here in not with standing, in the event of any arbitration or litigation relating to this Agreement, prior to or after the Term of this Agreement, the arbitrator or court shall award to the prevailing party all reasonable costs and expenses, including attorney fees, legal fees and expenses.</p>
                                 </div>
                             </div>
+                            {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4> 14. ADDITIONAL PROVISIONS:</h4>  
@@ -255,11 +255,11 @@ if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->r
                             <div class="form-group btns-green-blue">
                                 <div class="col-sm-12">
                                     <div class="btns-green-blue">
-                                        <a href="#" class="btn btn-blue">Next</a>
+                                        <button type="submit" class="btn btn-blue">Next</button>
                                     </div>
                                 </div>
                             </div>
-                        </form>
+                            {{Form::close()}}
 
                     </div>
                 </div>

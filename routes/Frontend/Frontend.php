@@ -160,10 +160,13 @@ Route::group(['middleware' => 'auth'],
     Route::get('post-closing-questions-thankyou', 'ContractToolController@postClosingQuestionsThankyou')->name('postClosingQuestionsThankyou');
     Route::get('post-closing-occupancy-agreement', 'ContractToolController@postClosingOccupancyAgreement')->name('postClosingOccupancyAgreement');
     Route::get('update-sale-agreement-byseller-contract', 'ContractToolController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');
+    Route::get('thankyou-purchase-agreement', 'ContractToolController@thankyouPurchaseAgreement')->name('thankyouPurchaseAgreement');
+    Route::get('thank-you-lead-based', 'ContractToolController@thankYouLeadBased')->name('thankYouLeadBased');
 
     Route::post('save-seller-questionnaire{id?}', 'ContractToolController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
     Route::post('save-questions-to-seller-post-closing', 'ContractToolController@saveQuestionSellerPostClosing')->name('saveQuestionSellerPostClosing');
     Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
+    Route::post('save-update-sale-agreement-byseller-contract', 'ContractToolController@saveUpdateSaleAgreementBysellerContract')->name('saveUpdateSaleAgreementBysellerContract');
 
     //Buyer Side
     Route::get('summary-key-terms-for-buyer', 'ContractToolController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');

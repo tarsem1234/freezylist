@@ -481,17 +481,17 @@ class PropertyController extends Controller
                             'State not found.');
                 }
             }
-            if(isset($isCity)){
-            if (!$isCity) {
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
-                        'City not found.');
+            if (isset($isCity)) {
+                if (!$isCity) {
+                    return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                            'City not found.');
+                }
             }
-            }
-            if(isset($isNonUsCity)){
-            if (!$isNonUsCity) {
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
-                        'City not found.');
-            }
+            if (isset($isNonUsCity)) {
+                if (!$isNonUsCity) {
+                    return redirect()->route('frontend.vacationCreate')->with('flash_danger',
+                            'City not found.');
+                }
             }
             if (!$isCountry) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger',

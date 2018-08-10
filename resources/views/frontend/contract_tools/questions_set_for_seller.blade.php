@@ -48,7 +48,7 @@
                                   }
                                   ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                            <label for="attorneyNo">No</label>
-                           <div>
+                           <div class="error-validations form-group">
                               <label class="error" id="earnest_money-error" for="earnest_money"></label>
                            </div>
                         </div>
@@ -89,7 +89,7 @@
                                }
                                ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                         <label for="AgentNo">No</label>
-                        <div>
+                        <div class="error-validations form-group">
                            <label class="error" id="real_estate_agent-error" for="real_estate_agent"></label>
                         </div>
                      </div>
@@ -136,7 +136,7 @@
                                }
                                ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                         <label for="OccupancyNo">No</label>
-                        <div>
+                        <div class="error-validations form-group">
                            <label class="error" id="houseowners_associations-error" for="houseowners_associations"></label>
                         </div>
                      </div>
@@ -161,7 +161,7 @@
                      <div class="para-text">
                         <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                         <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
-                        <div class="radio-btns">
+                        <div class="radio-btns">   
                            <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
                            <?php
                            if ($sellerQuestionnaire) {
@@ -182,7 +182,7 @@
                                   }
                                   ?> >
                            <label for="no-radio-btn" class='label-yes'>No</label>
-                           <div>
+                           <div class="error-validations form-group">
                               <label class="error" id="add_signer-error" for="add_signer"></label>
                            </div>
                         </div>
@@ -216,6 +216,9 @@
                            @endforeach
                            @endif
                         </select>
+                        <div class="error-validations form-group para-text">
+                           <label class="error first-chlid" id="select-email-error" for="select-email"></label>
+                        </div>
                         <div class="btns-green-blue">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                         </div>
@@ -399,6 +402,14 @@ $(document).ready(function () {
 
 
    });
+
+
+   /*errorvalidations*/
+   $(".error-validations").hide();
+   $("#btn-next").click(function () {
+      $(".error-validations").show();
+   });
+   /*end*/
 
    /*end*/
 

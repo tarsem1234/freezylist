@@ -39,7 +39,7 @@ class RentContractToolController extends Controller
     }
     public function thankyouLeaseAgreementLandlord()
     {
-        return view('frontend.contract_tools.rent.lease-agreement');
+        return view('frontend.contract_tools.rent.thankyou_lease_agreement_landlord');
     }
 
 
