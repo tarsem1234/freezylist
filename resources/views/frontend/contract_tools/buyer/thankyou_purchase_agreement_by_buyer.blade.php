@@ -3,7 +3,7 @@
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
-@section('content') 
+@section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="col-sm-12"> 
@@ -11,23 +11,27 @@
                 @include('frontend.includes.sidebar')
             </div>
             <div class="col-sm-9">
-                <div class="nested-div"> 
+                <div class="nested-div">
                     <div class="heading-text">
-                        <h2>Congratulation</h2>
+                        <h2>Congratulations</h2>
                     </div>
                     <div class="para-text">
-                        <h5 class="first-child"><b>Excellent, you have completed your review!</h5>
-                        <p>The next step is to electronically sign your documents - Are you Ready?</p>
-                        <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!</p>  
-                        <p><a href="{{route('frontend.summaryKeyTermsForBuyer')}}">Ready? Sign Here!</a></p>
-                        <p>Keep in mind that timing is important & keep your seller up to date with good communication.</p>
-                        <p><a href="{{route('frontend.sent.offers')}}">Not Ready? Continue Reviews Here!</a></p>
+                        <h5 class="first-child">Congratulations on purchasing your home and thank you for allowing us the opportunity to assist you in preparing your paperwork!</h5>
+                        <p>At present, an email has been sent to the seller with instructions on how to proceed further. In addition to the automated email, it may be beneficial to send an update to your seller to keep in contact through this process - Communication will help enure this is a smooth process.</p>
+                        <h5>Next Steps:</h5>
+                        <ol>
+                            <li>Now that you have signed the documents, please alert your Co-Signer(s) to proceed with signing (If Applicable).</li>
+                            <li>After all the Buyers have signed, the Seller will receive email confirmation that the documents are ready to sign.</li>
+                            <li> Once all signatures are applied, a) The Seller will purchase the signed contracts, b) You will receive a download link, c) and proceed with the Due Diligence Process!</li>                   
+                        </ol>
+                        <h5>The process is simple, just keep good communication channels open throughout the process.</h5>
                     </div>
+                    <div class="btns-green-blue">
+                        <a href="{{route('frontend.sent.offers')}}" class="btn btn-blue">Return to Your Account</a>
+                    </div><!--</btns-green-blue>-->
                 </div>
             </div>
         </div><!--</col>-->
     </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
-
-

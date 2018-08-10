@@ -19,26 +19,26 @@
                         <form>
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h5>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
-                                </div>
-                                <div class="form-group">                                           
-                                    <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
-                                </div>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
+                                    </div>
+                                    <div class="form-group">                                           
+                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                                    </div>
 
-                                <div class="form-group">                                         
-                                    <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
-                                </div>
-                                <div class="form-group">               
-                                    <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
-                                </div>
-                                <h5>A. BUYER NAME(s):  </h5>
-                                <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly">
-                                <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
-                                <h5>B. SELLER NAME(s):  </h5>
-                                <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
-                                <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
-                                <p><b>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</b></p>
+                                    <div class="form-group">                                         
+                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                    </div>
+                                    <div class="form-group">               
+                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
+                                    </div>
+                                    <h5>A. BUYER NAME(s):  </h5>
+                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly">
+                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
+                                    <h5>B. SELLER NAME(s):  </h5>
+                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
+                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
+                                    <p><b>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</b></p>
                             </div><!--col-md-12-->                       
                             <div class="form-group">
                                 <div class="col-md-12">
@@ -123,10 +123,10 @@
                                         <h3>BUYER DETAILS:</h3>
                                     </div>                                   
                                 </div>
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="">                                          
 
@@ -145,11 +145,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="">                                          
 

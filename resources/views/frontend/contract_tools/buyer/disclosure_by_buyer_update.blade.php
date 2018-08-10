@@ -1593,12 +1593,12 @@
                                 <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                     <div class="heading-text-buyer">
                                         <h3>BUYER DETAILS:</h3>
-                                    </div>                                   
+                                    </div> 
                                 </div>
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group">                                           
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -1617,11 +1617,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group">                                            
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -1639,10 +1638,11 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                    <p>Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure.</p>                          
 
+                                </div>                                                                       
                                 <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                    <div class="heading-text-buyer">
+                                    <div class="heading-text-seller">
                                         <h3>SELLER DETAILS:</h3>
                                     </div>
 
@@ -1664,14 +1664,14 @@
 
                                                 <label>IP ADDRESS:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+
                                             </div>
                                         </div>
                                     </div>
-                                </div>                                                             
+                                </div>                                                                                                                                                  
                             </div> 
-
-                            <div class="btns-green-blue btns-text-align-right">
-                                <div class="col-sm-12">
+                            <div class="col-sm-12">
+                                <div class="btns-green-blue btns-text-align-right">
                                     <a href="{{route('frontend.thankyouPdBuyer')}}" class="btn btn-blue">Update</a>
                                 </div>
                             </div> 

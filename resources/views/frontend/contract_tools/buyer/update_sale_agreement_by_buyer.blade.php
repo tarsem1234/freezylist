@@ -19,26 +19,26 @@
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">                                      
-                                    <h4  class="first-child">1. BUYER NAME(s):  </h5>
-                                        <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
-                                        <h5>2. SELLER NAME(s):  </h5>
-                                        <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
+                                    <h4  class="first-child">1. BUYER NAME(s):  </h4>
+                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly"> 
+                                    <h5>2. SELLER NAME(s):  </h5>
+                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly"> 
 
-                                        <h5>3. PROPERTY ADDRESS and/or DESCRIPTION:</h5>
-                                        <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
-                                        </div>
-                                        <div class="form-group">                                           
-                                            <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
-                                        </div>
+                                    <h5>3. PROPERTY ADDRESS and/or DESCRIPTION:</h5>
+                                    <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
+                                    </div>
+                                    <div class="form-group">                                           
+                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                                    </div>
 
-                                        <div class="form-group">                                         
-                                            <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
-                                        </div>
-                                        <div class="form-group">               
-                                            <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
-                                        </div>
+                                    <div class="form-group">                                         
+                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                    </div>
+                                    <div class="form-group">               
+                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
+                                    </div>
 
                                 </div><!--col-md-12-->
                             </div>
@@ -147,8 +147,6 @@
                                     <h5>18. DISBURSEMENT OF EARNEST MONEY, AND ADEQUATE CONSIDERATION:  </h5><p>  The Earnest Money will be applied towards the purchase price at closing. If any contingencies or conditions of this Agreement are not met and the Agreement is cancelled, all Earnest Money must be refunded to Buyer. If Seller fails to perform any obligation under this Agreement, all Earnest Money must be refunded to Buyer. If required, the Escrow Agent may file an interpleader action in a court of law, and recover expenses and reasonable attorney’s fees, and will have no further liability as Escrow Agent. All parties acknowledge that the consideration given, including the promises exchanged, the time limitations imposed, and the notifications required, is sufficient and adequate in exchange for the Buyer's right to legally, properly, and in good faith cancel, reinstate or extend this Agreement in accordance with the other terms of this Agreement.</p>
                                 </div><!--col-md-12-->
                             </div>
-
-
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5>19. TITLE, DEED, & SELLER REPRESENTATIONS:   </h5><p>Seller will convey to Buyer good and marketable title to the property by a valid general warranty deed. Seller, at Seller’s expense, agrees to furnish Buyer at closing a title insurance policy. Title policy will be issued by company acceptable to Buyer and Buyer’s lender. Buyer will receive benefit of simultaneous issue. <b> Seller represents </b> to the best of Seller’s knowledge, unless otherwise disclosed, that:<b>  property is not in a Special Flood Hazard Area or floodplain;</b>  there are no violations of building, zoning or fire codes; there are no encroachments or violations of setback lines, easements or property boundary lines; and there are no boundary line disputes. If at anytime the title examination, mortgage loan inspection, survey, or other information discloses any such defects, or if the Buyer discovers that any representation in this Agreement is in fact untrue, Buyer may, by delivering written Notice to Seller, either (1) accept the Property with the defects, OR (2) cancel this Agreement and all Earnest Money must be refunded to Buyer, OR (3) Buyer may extend the closing date by up to 3 calendar days to perform additional due diligence, retaining the right to exercise option (1) or (2) above.</p>
@@ -230,9 +228,7 @@
                                         <label for="Range">Residential Property Condition Disclosure </label>
                                     </div>
                                 </div><!--col-md-12--> 
-
                             </div> 
-
                             <div class="form-group">
                                 <div class="col-md-12 clearfix">
                                     <h4 class="first-child">23. METHOD OF EXECUTION AND DELIVERY:</h5><p>Signatures and initials transmitted by fax, photocopy, or digital signature methods will be acceptable and treated as originals. This Agreement constitutes the sole and entire agreement between the parties. No verbal agreements, representations, promises, or modifications of this Agreement will be binding unless agreed to in writing by all parties.<b> Delivery </b> will be considered to have been completed as of the date and time a document is either (1) delivered in person, OR (2) transmitted by fax, OR (3) transmitted by email. Delivery of documents to the real estate Licensee assisting a party as that party's agent or facilitator (or to that Licensee’s Broker) will be considered to be Delivery to that party.</p>
@@ -249,17 +245,16 @@
                                     .If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                                 </div><!--col-md-12-->
                             </div>  
-
                             <div class="lease-agreement-inner-box">
                                 <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                     <div class="heading-text-buyer">
                                         <h3>BUYER DETAILS:</h3>
                                     </div>                                   
                                 </div>
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -278,11 +273,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -331,11 +325,11 @@
                                 </div>                                                             
                             </div> 
                             <div class="btns-green-blue col-lg-12">
-                                <a href="#" class="btn btn-blue">Submit</a>
+                                <a href="{{route('frontend.thankyouPurchaseAgreementByBuyer')}}" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->
+                        </form>
                     </div>
                 </div>
-                </form>
             </div> 
         </div><!--</col>-->
     </div><!--</row>-->

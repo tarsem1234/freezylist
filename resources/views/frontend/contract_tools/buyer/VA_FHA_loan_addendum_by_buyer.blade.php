@@ -70,10 +70,11 @@
                                         <h3>BUYER DETAILS:</h3>
                                     </div>                                   
                                 </div>
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
+
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -92,11 +93,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -120,11 +120,9 @@
                                     <div class="heading-text-seller">
                                         <h3>SELLER DETAILS:</h3>
                                     </div>
-
                                     <div class="seller-details">
                                         <div class="seller-details-div">
                                             <div class="form-group"> 
-
                                                 <label>SELLER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="testrrry aaa wqd" readonly="readonly">                                          
 

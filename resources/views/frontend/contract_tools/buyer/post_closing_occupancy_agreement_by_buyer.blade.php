@@ -26,9 +26,9 @@
                                 <div class="col-md-12">
                                     <h4>1.  This Post-Closing Occupancy Agreement (Agreement) is entered into between</h4>
                                     <p>Seller(s):  </p>
-                                        <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
+                                    <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
                                     <p>Buyer(s):  </p>
-                                        <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
+                                    <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
 
                                     <p>Related to the occupancy of the following property located at:</p>
                                     <div class="form-group">                           
@@ -102,7 +102,7 @@
                                 <div class="col-md-12">
                                     <h4>9. Water and sewer</h4>
                                     <p> Water and sewer charges incurred during Seller's occupancy shall be paid by:</p>
-                                        <input type="radio" id="incurred yes" name="incurred electricpaidby"  value="incurred Buyer" disabled="disabled">
+                                    <input type="radio" id="incurred yes" name="incurred electricpaidby"  value="incurred Buyer" disabled="disabled">
                                     <label for="incurred yes">Buyer</label>
                                     <input type="radio" id="incurred no" name="incurred electricpaidby"  value="incurred Seller" checked="checked">
                                     <label for="incurred no">Seller  </label>
@@ -159,10 +159,10 @@
                                         <h3>BUYER DETAILS:</h3>
                                     </div>                                   
                                 </div>
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
@@ -181,11 +181,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="buyer-details">
-                                    <div class="buyer-details-div">
-                                        <div class="form-group"> 
-                                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
                                                 <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
 
