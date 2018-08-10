@@ -23,7 +23,7 @@
 @section('content')
 <section id="add_edit_session" v-cloak>
     <section v-if='successbox.show'>
-        <div class="box box-success" id="edit-add-pages">
+        <div class="box box-success" id="">
             <div class="box-header with-border"></div>
             <div class="box-body">
                 <div class="container text-center col-md-12">
@@ -33,7 +33,7 @@
             </div>
     </section>
     <section v-else>
-        <div class="box box-success" id="edit-add-pages">
+        <div class="box box-success">
             <div class="box-header with-border">
                 @if( isset($categorySession) )
                 <h3 class="box-title">Edit Session</h3>
@@ -108,7 +108,7 @@
                                 <tr v-for="(question, index) in session.questions" v-bind:key="index">
                                     <td>@{{index+1}}</td>
                                     <td>
-                                        <textarea rows="3" name="questions[0][question]" required="true" v-model="question.question"></textarea>
+                                        <textarea rows="3" name="questions[0][question]" required="true" v-model="question.question" class="form-control"></textarea>
                                     </td>
                                     <td>
                                         <select name="questions[0][type]" class="checkbox_or_radio" v-model="question.type" @change="resetCorrectAnswers(question)">
@@ -194,12 +194,20 @@ $emptySession = [
         },
         methods: {
             addRemoveQuestions(index) {
-                if (index != 0)
-                    index === -1 ? this.session.questions.push(<?= json_encode($emptyQuestions[0]) ?>) : this.session.questions.splice(index, 1);
+                if (index === -1) {
+                    this.session.questions.push(<?= json_encode($emptyQuestions[0]) ?>)
+                } else {
+                    if (this.session.questions.length > 1)
+                        this.session.questions.splice(index, 1);
+                }
             },
             addRemoveOptions(question, index) {
-                if (index != 0)
-                    index === -1 ? question.options.push(<?= json_encode($emptyOption[0]) ?>) : question.options.splice(index, 1);
+                if (index === -1) {
+                    question.options.push(<?= json_encode($emptyOption[0]) ?>)
+                } else {
+                    if (question.options.length > 1)
+                        question.options.splice(index, 1);
+                }
             },
             resetCorrectAnswers(question) {
                 for (var i = 0; i < question.options.length; i++) {
