@@ -108,11 +108,12 @@ class UserController extends Controller
         }
         if ($userWithBusiness) {
             $userWithUser = $userWithBusiness;
-
-            $businessIndustry = Industry::find($userWithBusiness->business_profile[0]->industry_id);
+//            dd($userWithBusiness);
+            $businessIndustry = Industry::where('id',$userWithBusiness->business_profile['industry_id'])->first();
         }
         $industries = Industry::get();
 
+//            dd($userWithUser);
         return view('backend.access.edit',
                     ['userWithUser' => $userWithUser, 'industries' => $industries,
                     'businessIndustry' => $businessIndustry])

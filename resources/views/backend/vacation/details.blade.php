@@ -121,15 +121,15 @@
                         </tr>
                         <tr>
                             <td class="table-heading">Available Week(s) </td>
-                                @if(!empty($vacationDetails->availableWeeks))
-                                <?php
-                                $availableWeeks = [];
-                                foreach ($vacationDetails->availableWeeks as $weak) {
-                                    $availableWeeks[] = $weak->available_week;
-                                }
+                            @if(!empty($vacationDetails->availableWeeks))
+                            <?php
+                            $availableWeeks = [];
+                            foreach ($vacationDetails->availableWeeks as $weak) {
+                                $availableWeeks[] = $weak->available_week;
+                            }
 
-                                $weeks       = implode(", ", $availableWeeks);
-                                ?>
+                            $weeks       = implode(", ", $availableWeeks);
+                            ?>
                             <td>{{ $weeks }}</td>
                             @else
                             <td>{{ $notAvailable }}</td>
@@ -193,15 +193,15 @@
                                                     </tr>
                                                     <tr>
                                                         <td class="table-heading">Check-In Day : </td>
-                                                            @if(!empty($vacationDetails->availableWeeks))
-                                                            <?php
-                                                            $checkinDays = [];
-                                                            foreach ($vacationDetails->availableWeeks as $days) {
-                                                                $checkinDays[] = $weak->checkin_day;
-                                                            }
-                                                            $days = implode(", ",
-                                                                $checkinDays);
-                                                            ?>
+                                                        @if(!empty($vacationDetails->availableWeeks))
+                                                        <?php
+                                                        $checkinDays = [];
+                                                        foreach ($vacationDetails->availableWeeks as $days) {
+                                                            $checkinDays[] = $weak->checkin_day;
+                                                        }
+                                                        $days = implode(", ",
+                                                            $checkinDays);
+                                                        ?>
                                                         <td>{{ $days }}</td>
                                                         @else
                                                         <td>{{ $notAvailable }}</td>
@@ -248,9 +248,17 @@
                             </div>
                             <div class="tab-pane fade"  id="profile-pills">
                                 <h4>Photo Gallery</h4>
-                                <div class="col-xs-6 col-md-4">
-                                    <a class="thumbnail"> <img src="{{ asset('uploads' . '/' . $vacationDetails->images->image) }}" alt=""> </a>
-                                </div>
+                                <?php if ($vacationDetails->images->count()) { ?>
+                                    @foreach($vacationDetails->images as $image)
+                                    <div class="col-xs-6 col-md-4">
+                                        <a class="thumbnail">
+                                            <img src="{{ asset('storage' . '/' . $image->image) }}" alt="">
+                                        </a>
+                                    </div>
+                                    @endforeach
+                                <?php } else { ?>
+                                    <p>NA</p>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>

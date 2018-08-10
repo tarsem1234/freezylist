@@ -17,13 +17,13 @@
                         <h2>Step 4 of 6: Lead-Based Paint Disclosure</h2>
                     </div>
                     <div class="para-text">
-                        <p class="first-chlid">You are well on your way! </p>               
+                        <p class="first-child">You are well on your way! </p>
                         <p> You may also have noticed you skipped a few steps... Do not worry, we customize your documents based on the responses you provide in the questionnaire.</p>                
                         <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
                         <h5> Please review and complete the form to the best of your knowledge.</h5>
                 </div>
                 <div class="btns-green-blue">
-                    <a href="#" class="btn btn-blue">Next</a>
+                    <a href="{{route('frontend.leadBasedPaintHazards')}}" class="btn btn-blue">Next</a>
                 </div>
             </div>
         </div>

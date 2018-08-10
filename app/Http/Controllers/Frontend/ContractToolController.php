@@ -53,7 +53,15 @@ class ContractToolController extends Controller
 
     public function sellerPropertyConditionDisclosure()
     {
+        $propertyData = Session::get('PROPERTY');
+        $property     = Property::where('id', $propertyData)
+            ->where('user_id', Auth::id())
+            ->with('architechture')
+            ->first();
+        if ($property->architechture->year_built < 1978) {
 
+            return view('frontend.contract_tools.thank_you_lead_based');
+        }
         return view('frontend.contract_tools.seller_property_condition_disclosure');
     }
 
@@ -671,50 +679,50 @@ class ContractToolController extends Controller
         return redirect()->route('frontend.thankyouPd');
     }
 
-    public function thankYouLeadBased(){
+    public function thankYouLeadBased()
+    {
 
         return view('frontend.contract_tools.thank_you_lead_based');
     }
 
-    public function leadBasedPaintHazards($id = '')
+    public function leadBasedPaintHazards($id = null)
     {
         if ($id) {
-            $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',
-                        $id)
-                    ->where('user_id', Auth::id())->first();
+            $property = Property::where('id',$id)
+                    ->where('user_id', Auth::id())
+                    ->select('lead_based','lead_based_report')->first();
         }
         if (Session::get('PROPERTY')) {
-            $leadBasedPaintHazards = LeadBasedPaintHazards::where('property_id',
-                        Session::get('PROPERTY'))
-                    ->where('user_id', Auth::id())->first();
+            $property  = Property::where('id',Session::get('PROPERTY'))
+                    ->where('user_id', Auth::id())
+                ->select('lead_based','lead_based_report')->first();
         }
-        return view('frontend.contract_tools.lead_based_paint_hazards',
-            compact('leadBasedPaintHazards'));
+//            dd($property);
+        return view('frontend.contract_tools.lead_based_paint_hazards',compact('property'));
     }
 
     public function saveLeadBasedPaintHazards(Request $request)
     {
         $data = $request->all();
-        if ($data['property_id']) {
+
+        if (isset($data['property_id']) && $data['property_id']) {
             $propertyId = $data['property_id'];
         } else {
             $propertyId = Session::get('PROPERTY');
         }
-        $leadBasedPaintHazards = new LeadBasedPaintHazards();
 
-        $leadBasedPaintHazards->property_id = $propertyId;
-        $leadBasedPaintHazards->user_id     = Auth::id();
-        $leadBasedPaintHazards->epa         = $data['epa'];
-        $leadBasedPaintHazards->opportunity = $data['epa'];
+        $input['lead_based']        = $data['lead_based_report'];
+        $input['lead_based_report'] = $data['lead_based_report'];
 
-        if ($leadBasedPaintHazards->save()) {
-            if ($data['property_id']) {
+        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
+            if (isset($data['property_id']) && $data['property_id']) {
 
                 return redirect()->back();
             }
 
             return redirect()->route('frontend.thankyouPd');
         }
+        return redirect()->back();
     }
 
     public function saveUpdateSaleAgreementBysellerContract(Request $request)
@@ -735,7 +743,8 @@ class ContractToolController extends Controller
 
         $updateSaleAgreementBysellerContract->offer_id = $offerData['offer_id'];
         if (isset($data['addenda'])) {
-            $updateSaleAgreementBysellerContract->addenda = implode(',',$data['addenda']);
+            $updateSaleAgreementBysellerContract->addenda = implode(',',
+                $data['addenda']);
         }
         $updateSaleAgreementBysellerContract->not_included_insale = $data['not_included_insale'];
         $updateSaleAgreementBysellerContract->leased_items        = $data['leased_items'];

@@ -16,7 +16,7 @@
                         <h2>Congratulations</h2>
                     </div>
                     <div class="para-text">
-                        <h5 class="first-chlid">Congratulations on selling your home and thank you for allowing us the opportunity to assist you in preparing your paperwork!</h5>
+                        <h5 class="first-child">Congratulations on selling your home and thank you for allowing us the opportunity to assist you in preparing your paperwork!</h5>
                         <p>At present, an email has been sent to the buyer with instructions on how to proceed further. In addition to the automated email, it may be beneficial to send an update to your buyer to keep in contact through this process - Communication will help enure this is a smooth process. </p>
                         <h5>Next Steps:</h5>  
                         <ol>

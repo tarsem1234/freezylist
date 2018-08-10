@@ -33,7 +33,7 @@
             {{ Form::label('company_name', 'Company Name', ['class' => 'col-lg-2 control-label']) }}
 
             <div class="col-lg-10">
-                {{ Form::text('company_name', $userWithUser->business_profile[0]->company_name, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
+                {{ Form::text('company_name', $userWithUser->business_profile->company_name, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
             </div><!--col-lg-10-->
         </div><!--form control-->
 
