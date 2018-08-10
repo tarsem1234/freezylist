@@ -225,6 +225,7 @@ form .form-group label.error {
    margin: 0;
    display: block;
 }
+/*end*/
 
 form .select2-container .select2-selection {
    min-height: 43px;
@@ -247,7 +248,12 @@ form .select2-selection:focus {
    outline: none;
 }
 
-/*end*/ 
+/*input-field-email*/
+body form .form-group input[type="email"] {
+   text-transform: lowercase !important;
+}
+
+/*end*/
 .readonly {
    border-radius: 5px;
    border: 1px solid #f0f0f0;

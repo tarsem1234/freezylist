@@ -16,12 +16,7 @@
                   <h2>Property Condition Disclosure</h2>
                </div>
                <div class="para-text row mar-top">
-                  <?php if (isset($property)) { ?>
-                     {{ Form::open(['route' => ['frontend.saveSellerPropertyConditionDisclosure',$property->id],'role' => 'form', 'method' => 'post']) }}
-                     <input type="hidden" name="property_id" value="{{$property->id}}">
-                  <?php } else { ?>
-                     {{ Form::open(['route' => 'frontend.saveSellerPropertyConditionDisclosure','role' => 'form', 'method' => 'post']) }}
-                  <?php } ?>
+                  {{ Form::open(['role' => 'form', 'method' => 'post']) }}
                   <div class="col-sm-12">
                      <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
                      <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the  AWARE ture and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
@@ -29,78 +24,44 @@
                   <div class="lowercase">
                      <h4 for="" class="col-sm-12 control-label"> 1. Property age <span>(In Years):</span></h4>
                      <div class="col-sm-12">
-                        <input type="number" class="form-control" min="0" name="propertyage" value="{{($diffInYears >= 1)? $diffInYears :''}}">
+                        <input type="number" class="form-control" min="0" name="propertyage" value="22">
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-sm-12">
                         <h4>2. Date seller acquired the property: </h4>
-                        <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="{{$property->disclosure->date_added??""}}">
+                        <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
-                        <input type="radio" name="occupy" id="occupies"
-                        <?php
-                        if (isset($property->disclosure->occupy)) {
-                           if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?> value="{{config('constant.inverse_property_disclaimer_occupy.Seller occupies property')}}" required>
+                        <input type="radio" name="occupy" id="occupies" value="{{config('constant.inverse_property_disclaimer_occupy.Seller occupies property')}}" required>
                         <label for="occupies">Seller occupies property</label>
-                        <input type="radio" name="occupy"
-                        <?php
-                        if (isset($property->disclosure->occupy)) {
-                           if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?>id="notoccupies" value="{{config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')}}">
+                        <input type="radio" name="occupy" id="notoccupies" value="{{config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')}}">
                         <label for="notoccupies">Seller does not occupy property</label>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-sm-12">
                         <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
-                        <input type="text" class="form-control" min="0" name="howlong" value="{{$property->disclosure->how_long??""}}" placeholder="eg: 10 months or 2 years etc.">
+                        <input type="text" class="form-control" min="0" name="howlong" value="" placeholder="eg: 10 months or 2 years etc.">
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>5. The property is a</h4>
-                        <input type="radio" name="propertyis" <?php
-                        if (isset($property->disclosure)) {
-                           if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?> id="site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Site-built Home')}}" required>
+                        <input type="radio" name="propertyis" id="site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Site-built Home')}}" required>
                         <label for="site-built">site-built home</label>
-                        <input type="radio" name="propertyis" <?php
-                        if (isset($property->disclosure->property_is)) {
-                           if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?>  id="non-site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')}}">
+                        <input type="radio" name="propertyis" id="non-site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')}}">
                         <label for="non-site-built">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>6. Roof type</h4>
-                        <input type="text" class="form-control"  name="rooftype" placeholder="composition asphalt shingle, wood, metal, tile" value="{{$property->disclosure->roof_type??""}}">
-                        <input type="number" class="form-control" min="0" name="roofage" placeholder="Approx. age of roof" value="{{$property->disclosure->roof_age??""}}">
+                        <input type="text" class="form-control"  name="rooftype" placeholder="composition asphalt shingle, wood, metal, tile" value="">
+                        <input type="number" class="form-control" min="0" name="roofage" placeholder="Approx. age of roof" value="">
 
                      </div>
                   </div>
@@ -108,26 +69,10 @@
                      <div class="col-md-12">
                         <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
 
-                        <input type="radio" id="chkYes" <?php
-                        if (isset($property->disclosure)) {
-                           if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.Yes')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?>  name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                        <input type="radio" id="chkYes" name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.Yes')}}">
                         <label for="chkYes">Yes</label>
 
-                        <input type="radio" id="chkNo" <?php
-                        if (isset($property->disclosure)) {
-                           if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.No')) {
-                              ?>
-                                     checked="checked"
-                                     <?php
-                                  }
-                               }
-                               ?>  name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.No')}}">
+                        <input type="radio" id="chkNo" name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="chkNo">No</label>
                      </div><!--col-md-12-->
                   </div>
@@ -135,32 +80,32 @@
                      <div class="form-group">
                         <div class="col-md-12">
                            <p>Name &amp; address of HOA:</p>
-                           <input type="text" class="form-control" id=""  name="name_address" value="{{$property->disclosure->name_address??""}}">
+                           <input type="text" class="form-control" id=""  name="name_address" value="">
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-md-6">
                            <p>Monthly Dues:</p>
-                           <input type="number" class="form-control" min="0"  name="monthly_dues" value="{{$property->disclosure->monthly_dues??""}}">
+                           <input type="number" class="form-control" min="0"  name="monthly_dues" value="">
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-md-6">
                            <p>Transfer Fees:</p>
-                           <input type="number" class="form-control" min="0"  name="transfer_fees" value="{{$property->disclosure->transfer_fees??""}}">
+                           <input type="number" class="form-control" min="0"  name="transfer_fees" value="">
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-sm-12">
                            <p>Special Assessments:</p>
-                           <input type="text" class="form-control" id=""  name="special_assessments" value="{{$property->disclosure->special_assessments??""}}">
+                           <input type="text" class="form-control" id=""  name="special_assessments" value="">
                         </div>
                      </div>
                   </div>
                   <?php
-                  if (isset($property->disclosure)) {
-                     $propertyIncludes = explode(',', $property->disclosure->property_includes);
-                  }
+//if (isset($property->disclosure)) {
+//   $propertyIncludes = explode(',', $property->disclosure->property_includes);
+//}
                   ?>
                   <div class="form-group">
                      <div class="col-md-12 col-sm-12 col-xs-12">
@@ -3350,4 +3295,3 @@ $("#Gas-Supply").click(function () {
 //$('.radio-btn-active').attr('checked', true);
 </script> 
 @endsection
-
