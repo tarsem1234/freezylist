@@ -20,7 +20,7 @@
                   <h2>Step 3 (b) of 6: Post-Closing Occupancy Agreement Review</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Based on your answers, we have prepared a draft of your Post-Closing Occupancy Agreement.</p>
+                  <p class="first-child">Based on your answers, we have prepared a draft of your Post-Closing Occupancy Agreement.</p>
                   <p>This form serves as a short-term "Lease" effective after the sale of your property- We have provided this information 
                      as a guide for both yourself and your buyer. </p>
                   <p>Further, we have added a contingency to your final purchase and sale agreement; however, we recommend consulting 

@@ -4,10 +4,10 @@
 {{ Html::style(mix('css/contract_tools.css')) }}  
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
    <div class="row">
       <div class="col-sm-12"> 
-         <div class="sidebar">
+         <div class="sidebar">   
             @include('frontend.includes.sidebar') 
          </div>
          <div class="col-sm-9"> 
@@ -15,10 +15,14 @@
                <div class="heading-text">
                   <h2>Your Lease Agreement</h2>
                </div>
-               <div class="para-text row">                         
+               <div class="para-text row">                            
                   {{ Form::open(['id'=>'','class'=>'', 'role' => 'form', 'method' => 'post']) }}                    
                   <div class="form-group">
                      <div class="col-md-12">
+                        <div class="first-child"> 
+                           <h5 class="first-child">THIS LEASE (the 'Lease') dated:</h5>
+                           <input type="text" class="form-control" name="lease_dated" value="2018-08-10" readonly="readonly">                                          
+                        </div>
                         <h4>FOR THE PROPERTY:</h4>
                         <div class="form-group">                           
                            <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
@@ -26,7 +30,6 @@
                         <div class="form-group">                                           
                            <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
                         </div>
-
                         <div class="form-group">                                         
                            <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
                         </div>
@@ -35,7 +38,6 @@
                         </div>
                      </div>
                   </div>
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
@@ -60,7 +62,6 @@
                            <input type="text" class="form-control" id="inputEmail3" name="landlord_phone[]" value="8496515151" readonly="readonly">                                         
                         </div>
                         <p>(Collectively and individually the 'Landlord')</p>
-
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <h5>TENANT</h5>
@@ -84,7 +85,6 @@
                         </div>
                         <p>(Collectively and individually the 'Tenant')</p>
                      </div><!--col-md-12-->
-
                      <div class="col-md-12">
                         <h5>CO-SIGNER</h5>
                         <div class="form-group">                           
@@ -110,7 +110,6 @@
                         <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
                      </div><!--col-md-12-->
                   </div> 
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>2. Leased Premises  </h4>
@@ -190,14 +189,12 @@
                         <p>If any provision of this agreement is held to be invalid, such invalidity shall not affect the validity or enforceability of any other provision of this agreement.</p>
                      </div>
                   </div>
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>11. Amendment of Lease</h4>
                         <p>Any amendment or modification of this Lease or additional obligation assumed by either party in connection with this Lease will only be binding if evidenced in writing signed by each party or an authorized representative of each party.</p>
                      </div>
                   </div> 
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>12. Co-Signer (Guarantor)</h4>
@@ -235,7 +232,6 @@
                         <textarea rows="12" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense"></textarea>
                      </div>
                   </div> 
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>17. Care and Use of Premises</h4>
@@ -257,33 +253,24 @@
                         <p>At the expiration of the lease term, the Tenant will quit and surrender the Premises in as good a state and condition as they were at the commencement of this Lease, reasonable use and wear and damages by the elements excepted.</p>                                  
                      </div>
                   </div>
-
-
-
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>18.Hazardous Materials</h4>
                         <p>The Tenant will not keep or have on the Premises any article or thing of a dangerous, flammable, or explosive character that might unreasonably increase the danger of fire on the Premises or that might be considered hazardous by any responsible insurance company.</p>
                      </div>
                   </div>
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>19. Rules and Regulations</h4>
                         <p>The Tenant will obey all rules and regulations posted by the Landlord regarding the use and care of the building, parking lot, laundry room and other common facilities that are provided for the use of the Tenant in and around the building containing the Premises.</p>
                      </div>
                   </div>
-
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>20.  Lead Warning</h4>
                         <p> Housing built before 1978 may contain lead based paint. Lead from paint, paint chips, and dust can pose health hazards if not taken care of properly. Lead exposure is especially harmful to young children and pregnant women. Before renting pre-1978 housing, leasers must disclose the presence of known lead-based paint hazards in the dwelling. Lessees must also receive a federally approved pamphlet on lead poisoning prevention</p>
                      </div>
                   </div>
-
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>21. General Provisions</h4>

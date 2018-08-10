@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common bottom-margin register-page ">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page ">
    <div class="row">
       <div class="col-sm-12"> 
          <div class="sidebar">
@@ -18,7 +18,7 @@
                <div class="para-text row"> 
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h4 class="first-chlid">1. Lead Warning Statement</h4><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
+                        <h4 class="first-child">1. Lead Warning Statement</h4><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
                            <i><b>Please note seller's disclosure obligations under 42 U.S.C. 4852d.</b></i></p>
                      </div><!--col-md-12-->
                   </div>
@@ -60,7 +60,7 @@
 
                   <div class="form-group clearfix">
                      <div class="col-md-12"> 
-                        <h5 class="first-chlid">d. Purchaser has check below:</h5>
+                        <h5 class="first-child">d. Purchaser has check below:</h5>
                         <input type="radio" name="opportunity[]" id="opportunity" value="10-day opportunity" disabled="disabled">
                         <label for="opportunity">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or</label>
                         <input type="radio" name="opportunity[]" id="opportunity" value="Waived the opportunity" disabled="disabled">

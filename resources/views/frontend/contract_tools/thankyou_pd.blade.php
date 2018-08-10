@@ -20,7 +20,7 @@
                   <h2>Step 6 of 6: Purchase and Sale Agreement Review (Draft)</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Please review your draft Purchase and Sale Agreement. </p>
+                  <p class="first-child">Please review your draft Purchase and Sale Agreement. </p>
                   <h5>In this form, it is critical that you confirm [& Update, if needed]:</h5>
                   <ul>
                      <li> Seller Name(s)</li>

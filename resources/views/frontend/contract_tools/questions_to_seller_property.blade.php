@@ -17,7 +17,7 @@
                </div>                                   
                {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
                <div class="form-group para-text">
-                  <h5 class="first-chlid">1. What is your current Mortgage Payment per month on this property?</h5>
+                  <h5 class="first-child">1. What is your current Mortgage Payment per month on this property?</h5>
                   <input type="number" class="form-control" id="text-form-input"  data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" value="" aria-required="true">
                   <p>(Our calculation will take your current Mortgage Payment and divide by 30 days to reach a $ Rent per Day. [Please refer to the amount populated in Item "7" in the post-closing occupancy agreement])</p>
                </div>
@@ -71,9 +71,6 @@
                   <input type="submit" class="btn button btn-blue" name="submit" value="Next">
                </div>
                {{Form::close()}}
-               <!--                    <div class="btns-green-blue">
-                                       <a href="#" class="btn btn-blue">Next</a>
-                                   </div></btns-green-blue>-->
             </div>
          </div>
       </div><!--</col>-->

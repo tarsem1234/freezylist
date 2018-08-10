@@ -19,7 +19,7 @@
                   <h2>Step 5 of 6: Property Condition Disclosure</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Keep going- You're almost there!</p>
+                  <p class="first-child">Keep going- You're almost there!</p>
                   <h5>The Property Condition Disclaimer form is a required disclosure:</h5>
                   <ul>
                      <li>Please complete the form to the best of your knowledge.</li>

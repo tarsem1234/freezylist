@@ -20,7 +20,7 @@
                         <h2>Step 1 of 5: Questions to Landlord</h2>
                      </div>
                      <div>
-                        <h5 class="first-chlid">1. What security deposit do you require? </h5>
+                        <h5 class="first-child">1. What security deposit do you require? </h5>
                         <input type="text" id="security_deposit" name="security_deposit" class="form-control" value="33" placeholder="Enter the security deposit" required>
                         <p>(Typically less than two month's rent). </p>
                         <h5>Please Note: Some US States have set limits on the amounts of security deposit collected by landlords</h5>
@@ -79,7 +79,7 @@
                         <h2>Step 2 of 5: Ownership Interest and Additional Required Signers</h2>
                      </div>
                      <div class="para-text">
-                        <p class="first-chlid">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
+                        <p class="first-child">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                         <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                         <div class="radio-btns">
                            <input type="radio" name='joint_cowners' value="config('constant.inverse_common_yes_no.Yes')" id = 'joint_cowners_yes' required>
@@ -114,7 +114,7 @@
                            <option>xcx@gmail.com</option>
                         </select>
                         <div class="error-validations form-group para-text">
-                           <label class="error first-chlid" id="select-email-error" for="select-email"></label>
+                           <label class="error first-child" id="select-email-error" for="select-email"></label>
                         </div>
                         <div class="btns-green-blue">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>

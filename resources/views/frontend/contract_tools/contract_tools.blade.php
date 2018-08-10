@@ -20,7 +20,7 @@
                   <h2>Congratulations on your Offer!</h2>
                </div>
                <div class="para-text">
-                  <p class="first-chlid">Congratulations! You have found a buyer for your property!</p>
+                  <p class="first-child">Congratulations! You have found a buyer for your property!</p>
                   <p>So, what's next...?</p>
                   <p>
                      Here at , we made you a promise to keep things simple, and we keep our promises! 
