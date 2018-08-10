@@ -28,9 +28,9 @@
                <tr>
                   <th>#</th>
                   <th>Image</th>
-                  <th>Title</th>
-                  <th>Description</th>
-                  <th class="actions">Actions</th>
+                  <th width="15%">Title</th>
+                  <th width="50%">Description</th>
+                  <th width="9%" class="actions">Actions</th>
                </tr>
             </thead>
 

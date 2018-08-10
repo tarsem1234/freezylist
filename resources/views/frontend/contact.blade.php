@@ -129,18 +129,33 @@
         $('form').on('submit', function(e) {
             if(grecaptcha.getResponse() == "") {
                 e.preventDefault();
-                console.log("hi");
+//                console.log("hi");
                 $('#captchaError').html('<label class="error">You have to check this</label>');
             } else {
                 $('#captchaError').hide();
             }
         });
-        $('.recaptcha-checkbox').click(function(){
-            if($(this).hasClass('recaptcha-checkbox-checked')){
-                $('#captchaError').hide();
-            } else { }
-        });
+//        $('.recaptcha-checkbox').click(function(){
+//            if($(this).hasClass('recaptcha-checkbox-checked')){
+//                $('#captchaError').hide();
+//            } else { }
+//        });
+
+//        var iFrameElem = $('.g-recaptcha iframe').contents();
+//        iFrameElem.find($('.recaptcha-checkbox')).click(function(){
+//            console.log("abc");
+//        });
+
     });
+    var recaptchaCallback = function () {
+        console.log('recaptcha is ready'); // showing
+        grecaptcha.render("recaptcha", {
+            sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
+            callback: function () {
+                console.log('recaptcha callback');
+            }
+        });
+    }
 </script>
 
 @if (config('access.captcha.registration'))

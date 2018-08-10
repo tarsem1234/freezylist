@@ -145,11 +145,15 @@ body {
         input.form-control {
             padding-bottom: 71px;
             padding-top: 20px;
-
         }
     }
     .network-portal {
         background: #fff ! important;
+    }
+    div#captchaError {
+        float: left;
+        width: 100%;
+        padding-left: 15px;
     }
 }
 /***********************Responsive***********************************/
