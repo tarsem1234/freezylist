@@ -43,4 +43,8 @@ class SaleOffer extends Model
     {
         return $this->hasOne('App\Models\SellerQuestionnaire','offer_id');
     }
+    public function saleAgreement()
+    {
+        return $this->hasOne('App\Models\UpdateSaleAgreementBysellerContract','offer_id');
+    }
 }

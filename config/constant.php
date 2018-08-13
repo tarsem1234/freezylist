@@ -1,5 +1,6 @@
 <?php
 return[
+    'year_built' => 1978,
     'property_image_path' => '/uploads/',
     'document_path' => '/documents/',
     'property_status' => [

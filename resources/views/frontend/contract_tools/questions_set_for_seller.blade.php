@@ -5,7 +5,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css" />
 @endsection
 @section('content')
-{{-- dd($sellerQuestionnaire) --}}
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page dis-que">
    <div class="row">
       <div class="col-sm-12">
@@ -105,9 +104,9 @@
                         </div>
                         <div>
                            <p class="offer-text">What is the contact information for the Realtor </p>
-                           <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->name??""}}">
+                           <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->agent_name??""}}">
                            <div class="offer-text">
-                              <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->phone??""}}">
+                              <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->agent_phone??""}}">
                            </div>
                         </div>
                      </div>

@@ -2666,7 +2666,7 @@ if (isset($property->disclosure)) {
                            <tr>
                               <td>13. Any past or present interior water intrusions(s), standing water within foundation and/or basement?</td>
                               <td>
-                                 <input type="radio" name="interior" id="interioryes"<?php
+                                 <input type="radio" name="interior" id="interioryes" <?php
                                     if (isset($property->disclosure)) {
                                        if ($property->disclosure->interior == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                           ?>
@@ -2699,7 +2699,7 @@ if (isset($property->disclosure)) {
                                        <?php
                                     }
                                  }
-                                 ?>id="repairsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                 ?>id="interiorNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                     <label for="interiorNA"></label>
                                  </label>
                               </td>
@@ -3347,6 +3347,6 @@ $("#Sewer-Disposal").click(function () {
 $("#Gas-Supply").click(function () {
    $("#Gas-Supply-many").toggle();
 });
-//$('.radio-btn-active').attr('checked', true);
+$('.radio-btn-active').attr('checked', true);
 </script> 
 @endsection

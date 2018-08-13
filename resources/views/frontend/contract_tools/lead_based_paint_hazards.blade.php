@@ -44,7 +44,7 @@
                                         <?php }?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
                                 <label for="lead_based_report">Seller has provided the purchaser with all available records and reports pertaining to lead-based paint and/or lead-based paint hazards in the housing (list documents below).Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                                 <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php
-                                if(isset($property->lead_based_report) && ($property->lead_based_report)==config('constant.inverse_common_yes_no.Yes')){ ?>
+                                if(isset($property->lead_based_report) && ($property->lead_based_report)==config('constant.inverse_common_yes_no.No')){ ?>
                                         checked="checked"
                                         <?php }?> value="{{config('constant.inverse_common_yes_no.No')}}">
                                 <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
