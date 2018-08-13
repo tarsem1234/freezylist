@@ -217,7 +217,8 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 /**/ 
 
 /*jquery-validate-error*/
-form .form-group label.error {
+form .form-group label.error,
+form label.error {
    font-size: 12.5px;
    margin-bottom: 20px !important;
    font-weight: 400;
@@ -250,9 +251,13 @@ form .select2-selection:focus {
 }
 
 /*input-field-email*/
-body form .form-group input[type="email"] {
+body form .form-group input[type="email"],
+body form input[type="email"] {
    text-transform: lowercase !important;
 }
+
+/*input fields*/
+body form input { text-transform: initial !important; }
 
 /*end*/
 .readonly {

@@ -17,7 +17,7 @@
          </div>
          <div class="col-sm-12 input-text-row">
             <div class="col-sm-6 col-xs-12 input-text">
-               {{ Form::text('phone', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Phone']) }}
+               {{ Form::number('phone', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Phone']) }}
             </div>
             <div class="col-sm-6 col-xs-12 input-text">
                {{ Form::text('address', null,  ['class' => 'form-control ', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Address']) }}
