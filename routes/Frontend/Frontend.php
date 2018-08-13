@@ -225,7 +225,7 @@ Route::group(['middleware' => 'auth'],
         'SignerController@resendActivation')->name('resend.activation');
     Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
     Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
-    require_once __DIR__.'/learning_center.php';
+    require_once __DIR__.'/other.php';
 });
 
 Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
