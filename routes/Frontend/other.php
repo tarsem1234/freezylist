@@ -11,3 +11,5 @@ Route::middleware('auth')->group(function() {
     Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
     Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
 });
+
+Route::match(['get', 'post'], 'xmlfeed', "XmlFeedController@index")->name('xmlfeed');
