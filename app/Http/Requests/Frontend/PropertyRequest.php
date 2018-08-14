@@ -44,7 +44,6 @@ class PropertyRequest extends Request
                 'school_district' => 'required',
                 'agree' => 'required',
                 'basement' => 'required',
-                'vturl' => 'regex:/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/',
             ];
         }
         if ($this->property_type == config('constant.property_type.3')) {

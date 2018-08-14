@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend;
+namespace App\Http\Controllers\Frontend\ContractTools;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -20,7 +20,7 @@ use Session;
 use Auth;
 use Carbon\Carbon;
 
-class ContractToolController extends Controller
+class ContractToolSellerController extends Controller
 {
 
     public function contractTools()
@@ -68,10 +68,8 @@ class ContractToolController extends Controller
     public function disclosureBySellerUpdate($id = '')
     {
         $propertyData = Session::get('PROPERTY');
-//        dump(Auth::id());
-//        dd($propertyData);
 
-        if (isset($propertyData)) {
+        if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
                     ->where('user_id', Auth::id())
                     ->with('architechture', 'disclosure')->first();
@@ -195,73 +193,6 @@ class ContractToolController extends Controller
         Session::forget('OFFER');
 
         return view('frontend.contract_tools.thankyou_purchase_agreement');
-    }
-
-    //Buyer Pages
-
-    public function summaryKeyTermsForBuyer()
-    {
-        return view('frontend.contract_tools.buyer.summary_key_terms_for_buyer');
-    }
-
-    public function advisoryToBuyersAndSellers()
-    {
-
-        return view('frontend.contract_tools.buyer.advisory_to_buyers_and_sellers');
-    }
-
-    public function advisoryToBuyersAndSellersThank_you_buyer()
-    {
-
-        return view('frontend.contract_tools.buyer.advisory_to_buyers_and_sellers_thank_you_buyer');
-    }
-
-    public function vaThankYouForBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.va_thank_you_for_buyer');
-    }
-
-    public function postClosingOccupancyAgreementByBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.post_closing_occupancy_agreement_by_buyer');
-    }
-
-    public function postClosingThankyouByBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.post_closing_thankyou_by_buyer');
-    }
-
-    public function updateSaleAgreementBybuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.update_sale_agreement_by_buyer');
-    }
-
-    public function thankyouPurchaseAgreementByBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.thankyou_purchase_agreement_by_buyer');
-    }
-
-    public function disclosureByBuyerUpdate()
-    {
-
-        return view('frontend.contract_tools.buyer.disclosure_by_buyer_update');
-    }
-
-    public function vaFhaloanAddendumByBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.VA_FHA_loan_addendum_by_buyer');
-    }
-
-    public function thankyouPdBuyer()
-    {
-
-        return view('frontend.contract_tools.buyer.thankyou_pd_buyer');
     }
 
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request,
