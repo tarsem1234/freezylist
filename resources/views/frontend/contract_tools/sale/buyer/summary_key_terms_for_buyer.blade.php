@@ -70,10 +70,10 @@
                                 </p> 
                             <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="Y" aria-required="true">
                             <label for="agree"><b>I Understand and Agree</b></label>
-                        </div>                                   
+                        </div>                                    
                     </div>                     
                     <div class="bottom_btns pull-right btns-green-blue">
-                        <a href="{{route('frontend.advisoryToBuyersAndSellers')}}" class="btn btn-blue">Proceed To Review Documents</a>
+                        <a href="{{route('frontend.thankYouAcceptOffer')}}" class="btn btn-blue">Proceed To Review Documents</a> 
                     </div>
                 </div>
             </div> 

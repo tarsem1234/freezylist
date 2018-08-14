@@ -28,9 +28,9 @@
                         <h5>* FREEZYLIST's recommendations are provided as information only. *</h5>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.')}}" class="btn btn-blue">Next</a> 
+                        <a href="{{route('frontend.advisoryToBuyersAndSellers')}}" class="btn btn-blue">Next</a> 
                     </div><!--</btns-green-blue>-->
-                </div>
+                </div> 
             </div>
         </div><!--</col>-->
     </div><!--</row>-->

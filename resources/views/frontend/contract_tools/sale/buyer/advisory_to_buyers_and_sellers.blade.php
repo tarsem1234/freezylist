@@ -40,9 +40,9 @@
                                 @include('frontend.contract_tools.include_files.advisory_to_buyers_and_sellers_common_text')
                             </div>
                             <div class="btns-green-blue col-lg-12">
-                                <a href="{{route('frontend.advisoryToBuyersAndSellersThank_you_buyer')}}" class="btn btn-blue">Next</a>
+                                <a href="{{route('frontend.advisoryToBuyersAndSellersThankYouBuyer')}}" class="btn btn-blue">Next</a> 
                             </div>
-                        </form>
+                        </form> 
                     </div><!--</para-text>-->
                 </div><!--</nested-div>-->
             </div><!--</col-9>-->

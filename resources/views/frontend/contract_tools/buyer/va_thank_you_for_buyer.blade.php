@@ -23,7 +23,7 @@
                             <li> Buyer Name(s)</li>
                             <li class="img-hand">To update - Navigate to "My Account"-> "Edit Profile" -> "Full (Legal) Name"</li>
                             <li>Earnest Money Escrow Agent (Third Party Attorney, Broker, Title Company, etc.)</li>
-                            <li><b> Never send money directly to the seller! </b>If the seller has requested earnest money, send the money directly to the agent, with a copy of the purchase and sale agreement!</li>
+                            <li class="img-hand"><b> Never send money directly to the seller! </b>If the seller has requested earnest money, send the money directly to the agent, with a copy of the purchase and sale agreement!</li>
                             <li>Real Estate Commissions (If Applicable)</li>
                             <li> Any designated closing dates and/or offer expiration you requested.</li>
                             <li> Your understanding of the terms of the contract.</li>
