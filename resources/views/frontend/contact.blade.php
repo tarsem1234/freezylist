@@ -1,17 +1,12 @@
 @extends('frontend.layouts.app')
-
-
 @section ('title', ('Contact Us'))
-
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 @endsection  
-
 @section('content')
 <style>
     #cap_error { display: none; }
 </style>
-
 <div class="contact-page body-color"> 
     <div class="content-wrapper">
         <div class="row">
@@ -24,7 +19,6 @@
             </div>
         </div>
     </div>
-
     <div class="container location">
         <div class="row">
             <div class="col-md-6">
@@ -47,7 +41,6 @@
             </div>       
         </div>
     </div>
-
     <div class="row">
         <div class="container">
             <div class="col-md-12">
@@ -157,7 +150,6 @@
         });
     }
 </script>
-
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif

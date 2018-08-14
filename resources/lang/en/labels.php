@@ -117,7 +117,7 @@ return [
 
         'contact' => [
             'box_title' => 'Contact Us',
-            'button' => 'Send Information',
+            'button' => 'Send',
         ],
 
         'passwords' => [
