@@ -226,6 +226,8 @@ form label.error {
    text-transform: initial !important;
    margin: 0;
    display: block;
+   float: left;
+   width: 100%;
 }
 /*end*/
 
@@ -257,9 +259,43 @@ body form input[type="email"] {
 }
 
 /*input fields*/
-body form input { text-transform: initial !important; }
-
+body form input[type="text"] { text-transform: initial !important; }
+body form input[type=number]::-webkit-inner-spin-button, 
+body form input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
 /*end*/
+
+/******* menu active css ***********/
+header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu {
+    position: relative;
+}
+header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after {
+    content: "";
+    position: absolute;
+    height: 4px;
+    left: 0;
+    right: 0;
+    background-color: #44bde1;
+    bottom: -14px;
+}
+.navbar-collapse .navbar-right li a.active-menu:before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    border-style: solid;
+    border-width: 0.25em 0.25em 0 0;
+    height: 13px;
+    border-color: #44bde1;
+    transform: rotate(-45deg);
+    width: 13px;
+    left: 50%;
+    margin-left: -8px;
+}
+/******** ends here ***************/
+
 .readonly {
    border-radius: 5px;
    border: 1px solid #f0f0f0;
@@ -323,10 +359,10 @@ form.contact-page {
          content: '';
          position: absolute;
          left: 4px;
-         top: 9px;
+         top: 7px;
          background: white;
-         width: 2px;
-         height: 2px;
+         width: 3px;
+         height: 3px;
          box-shadow: 
             2px 0 0 white,
             4px 0 0 white,

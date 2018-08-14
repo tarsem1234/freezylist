@@ -28,10 +28,10 @@
                             <div class="col-md-12">
                                 <h5>Any Closing Cost Assistance Requested?</h5>
 
-                                <input type="radio" class="makeofferradio" id="chkYes" name="closing_cost_requested" value="{{ config('constant.closing_cost_requested.1') }}">
+                                <input type="radio" class="makeofferradio closing_cost" id="chkYes" name="closing_cost_requested" value="{{ config('constant.closing_cost_requested.1') }}">
                                 <label for="chkYes">Yes</label>
 
-                                <input type="radio" id="chkNo" class="makeofferradio" id="inlineRadio2" name="closing_cost_requested" value="{{ config('constant.closing_cost_requested.0') }}">
+                                <input type="radio" id="chkNo" class="makeofferradio closing_cost" id="inlineRadio2" name="closing_cost_requested" value="{{ config('constant.closing_cost_requested.0') }}">
                                 <label for="chkNo">No</label>
                             </div><!--col-md-12-->
                         </div>
@@ -67,9 +67,9 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <h5>Any Contingencies?</h5>
-                                <input type="radio" class="makeofferradio" id="contingenciesyes" value="{{ config('constant.any_contingencies.1') }}" name="any_contingencies">
+                                <input type="radio" class="makeofferradio any_cont" id="contingenciesyes" value="{{ config('constant.any_contingencies.1') }}" name="any_contingencies">
                                 <label for="contingenciesyes">Yes</label>
-                                <input type="radio" class="makeofferradio" id="contingenciesNo" value="{{ config('constant.any_contingencies.0') }}" name="any_contingencies">
+                                <input type="radio" class="makeofferradio any_cont" id="contingenciesNo" value="{{ config('constant.any_contingencies.0') }}" name="any_contingencies">
                                 <label for="contingenciesNo">No</label>
                             </div><!--col-md-12-->
                         </div>     
@@ -174,11 +174,80 @@
     </div><!--</container>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
-@section('after-scripts')
-
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+@section('after-scripts')
 <script>
 $(document).ready(function () {
+    
+    $('form').validate({
+        rules: {
+            closing_cost_requested: {
+                required: true
+            },
+            percentage_of_price: {
+                required: function(element) {
+                    if($('.closing_cost').is(':checked')){
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            },
+            fixed_amount: {
+                required: function(element) {
+                    if(($('.closing_cost').is(':checked')) && ($('#percentage_of_price').val()== '')){
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            },
+            any_contingencies: {
+                required: true
+            },
+            contingencies_explain: {
+                required: function(element){
+                    if($('.any_cont').is(':checked')) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            },
+            qualification_documents: {
+                required: true
+            },
+            userfile: {
+                required: function(element){
+                    if(($('#filesYes').is(':checked')) || ($('#Pre-Approved').is(':checked'))) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+            },
+            source_of_cash: {
+                required: function(element){
+                    if($('#cashYes').is(':checked')) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+            }
+        },
+        errorPlacement: function(error, element) 
+        {
+            if ( element.is(":radio") ) 
+            {
+                error.appendTo( element.parents('.form-group') );
+            }
+            else 
+            { // This is the default behavior 
+                error.insertAfter( element );
+            }
+        }
+    });
+    
     $("input[name='closing_cost_requested']").click(function () {
         if ($("#chkYes").is(":checked")) {
             $("#cost").show();
@@ -186,7 +255,10 @@ $(document).ready(function () {
             $("#cost").hide();
         }
     });
-
+    
+    $("#chkNo").click(function(){
+       $("#cost input").val(''); 
+    });
 
     $("input[name='qualification_documents']").click(function () {
         if ($("#cashYes").is(":checked")) {
@@ -202,25 +274,25 @@ $(document).ready(function () {
             $("#contingencies").hide();
         }
     });
+    $("#filesYes").click(function () {
+        $("#document-title-input").val("");
+        $("#files").show();
+    });
+    $("#Pre-Approved").click(function () {
+        $("#document-title-input").val("");
+        $("#files").show();
+    });
+    $("#notApproved").click(function () {
+        $("#document-title-input").val("");
+        $("#userfile-doc").val("");
+        $("#files").hide();
+    });
+    $("#cashYes").click(function () {
+        $("#userfile-doc").val("");
+        $("#files").hide();
+    });
 });
 
-$("#filesYes").click(function () {
-    $("#document-title-input").val("");
-    $("#files").show();
-});
-$("#Pre-Approved").click(function () {
-    $("#document-title-input").val("");
-    $("#files").show();
-});
-$("#notApproved").click(function () {
-    $("#document-title-input").val("");
-    $("#userfile-doc").val("");
-    $("#files").hide();
-});
-$("#cashYes").click(function () {
-    $("#userfile-doc").val("");
-    $("#files").hide();
-});
 
 </script>
 @endsection

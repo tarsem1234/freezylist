@@ -44,7 +44,7 @@
                     </tr>
                     <tr>
                         <th class="table-heading">County</th>
-                        <td>@if($county){{ $county->county }} @else {{ $notAvailable }} @endif</td>
+                        <td class="get_country">@if($county){{ $county->county }} @else {{ $notAvailable }} @endif</td>
                     </tr>
                     <tr class="bg-grey">
                         <th class="table-heading">Beds</th>
@@ -70,7 +70,7 @@
                     </tr>
                     <tr class="bg-grey">
                         <th class="table-heading">Townhouse/APT#</th>
-                        <td>@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
+                        <td class="get_house">@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
                     </tr>
                 </tbody>
             </table>
@@ -82,7 +82,7 @@
             <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
         </div>
         <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-            <a href="#" class="btn" id="direction-btn">Get Directions</a>
+            <a class="btn" id="direction-btn">Get Directions</a>
         </div>
 
 
@@ -114,7 +114,11 @@
 
 <div class="row map-view sale-rent-detail">
     <div class="col-sm-12 img-map">
-        <div id="map"></div>
+        <!--<div id="map"></div>-->
+        <iframe width="100%" height="100%" frameborder="0" style="border:0"
+  src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs
+    &q={{$property->street_address}}" allowfullscreen>
+</iframe>
     </div>
 </div>
 <div class="row all-details-div bg-white-border">
@@ -522,35 +526,41 @@ $(document).ready(function () {
             }
         }
     });
-    function initMap() {
-        
-        var map = new google.maps.Map(document.getElementById("map"), {
-            center: new google.maps.LatLng(42.73, -70.34),
-            zoom: 6,
-            mapTypeId: google.maps.MapTypeId.ROADMAP
-        });
-        
-        var lat;
-        var lng;
-        var address = $('.get_zip').text();
-        console.log(address);
-        var geocoder =  new google.maps.Geocoder();
-        geocoder.geocode({'address': address}, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                lat = results[0].geometry.location.lat();
-                lng = results[0].geometry.location.lng();
-                var latLng = new google.maps.LatLng(lat, lng);
-                map.setCenter(latLng);
-                var marker = new google.maps.Marker({
-                    position: latLng,
-                    map: map
-                });
-            } else {
-                console.log("Geocode was not successful for the following reason: " + status);
-            }
-        });
-
-    } initMap();
+//    function initMap() {
+//        
+//        var map = new google.maps.Map(document.getElementById("map"), {
+//            center: new google.maps.LatLng(42.73, -70.34),
+//            zoom: 6,
+//            mapTypeId: google.maps.MapTypeId.ROADMAP
+//        });
+//        
+//        var lat;
+//        var lng;
+//        var address = $('.get_zip').text();
+//        
+//        var geocoder =  new google.maps.Geocoder();
+//        geocoder.geocode({'address': address}, function (results, status) {
+//            if (status == google.maps.GeocoderStatus.OK) {
+//                lat = results[0].geometry.location.lat();
+//                lng = results[0].geometry.location.lng();
+//                var latLng = new google.maps.LatLng(lat, lng);
+//                map.setCenter(latLng);
+//                var marker = new google.maps.Marker({
+//                    position: latLng,
+//                    map: map
+//                });
+//                var contentString = $('.get_country').text() + ',' + $('.get_house').text();
+//                var infowindow = new google.maps.InfoWindow({
+//                    content: contentString
+////                    pixelOffset: new google.maps.Size(-550,-100)
+//                });
+//                infowindow.open(map, marker);
+//            } else {
+//                console.log("Geocode was not successful for the following reason: " + status);
+//            }
+//        });
+//
+//    } initMap();
 });
 </script>
 @endsection

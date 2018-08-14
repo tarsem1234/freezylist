@@ -159,7 +159,8 @@
 @section('after-scripts')
 
 <script>
-    $(function () {
+    
+    $(function(){
 
         $('.form-we-help-you').validate({
             rules: {

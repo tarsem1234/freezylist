@@ -1,3 +1,30 @@
+<style>
+header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu {
+    position: relative;
+}
+header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after {
+    content: "";
+    position: absolute;
+    height: 4px;
+    left: 0;
+    right: 0;
+    background-color: #44bde1;
+    bottom: -14px;
+}
+.navbar-collapse .navbar-right li a.active-menu:before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    border-style: solid;
+    border-width: 0.25em 0.25em 0 0;
+    height: 13px;
+    border-color: #44bde1;
+    transform: rotate(-45deg);
+    width: 13px;
+    left: 50%;
+    margin-left: -8px;
+}
+</style>
 <div class="container-fluid">
    <header class="frontpanel-header">
       <div class="row top-of-nav ">
@@ -51,7 +78,7 @@
                <div id="navbar-collapse" class="navbar-collapse collapse right-side">
                   <ul class="nav navbar-nav navbar-right">
                      <li class="home{{ (Request::is('Home') ? 'active' : '') }}">
-                        <a href="{{ url('') }}">Home</a>
+                        <a class="active-menu" href="{{ url('') }}">Home</a>
                      </li>
                      <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">
                         <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
@@ -79,3 +106,4 @@
       </nav>
    </header>
 </div>
+
