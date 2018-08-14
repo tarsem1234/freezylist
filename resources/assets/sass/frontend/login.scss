@@ -52,15 +52,14 @@
                 text-align: right;
                 text-decoration: underline;
                 margin: 20px 0px 25px;
-                float: right;
+                float: right; 
             }
-            .signup-text {
+            .signup-text { 
                 font-size: 16px;
                 font-weight: 700;
                 color: #21a0c3;
                 text-align: center;
                 text-decoration: underline;
-                margin: 15px 60px 15px 60px;
                 float: none;
                 display: inline-block;
             }
@@ -132,7 +131,7 @@
             border-radius: 20px;
             border: none;
             background: #25bbe2;
-            text-transform: uppercase;
+            text-transform: uppercase !important;
             display: block;
             font-size: 14px;
             font-weight: 400;
@@ -142,14 +141,14 @@
             letter-spacing: 1px;
             color:#fff;
         }
-        /*        .log-in-button:hover, .log-in-button:focus, .log-in-button:active{ 
-                    color: #25bbe2;
-                    background-color: #fff;
-                    border-color: #25bbe2; 
-                    outline: none;
-                } */
+        .log-in-button:hover, .log-in-button:focus, .log-in-button:active{ 
+            /*color: #25bbe2;
+            background-color: #fff;
+            border-color: #25bbe2; */
+            outline: none;
+        } 
     }
-}
+} 
 
 .login-page.reset-pswd {
     .panel .form-group label.control-label {
@@ -157,7 +156,7 @@
         line-height: 2.5;
     }
     p.form-control-static {
-        margin-bottom: 20px;
+        margin-bottom: 20px; 
         padding-left: 17px;
     }
 }
@@ -166,31 +165,32 @@
     .login-page{ 
         .panel {
             padding: 10px;
-            margin-bottom: 20px;
-        }
-    }
-}
+            max-width: 600px;
+            margin: 0px auto;
+            margin-bottom: 80px;
+        } 
+    } 
+} 
 @media screen and (max-device-width: 767px) { 
-    .login-page{ 
-        .panel {
-            margin-bottom: 20px  !important;
+.login-page{ 
+    .login-banner{ 
+            margin:0px  !important;
         }
-    }
-}
+        .panel {
+            margin-bottom: 40px !important;
+            .input-icon {
+                display: none;
+            }
+        }
+    }  
+}  
 
 @media screen and (max-width: 480px) {
-    .container {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-    }
-    .col-lg-12 {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
     .login-page{  
         .login-banner{
             .text {
                 font-size: 32px;
+                margin:0px  !important;
             } 
         }
         .panel-heading {
@@ -199,10 +199,10 @@
         }
         .panel {
             padding: 10px 0px;
-            margin-bottom: 20px !important;
+            margin-bottom: 40px !important;
             .input-icon {
                 display: none;
             }
         }
     }
-}
+}   
