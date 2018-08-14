@@ -140,7 +140,7 @@
     {{-- dd($user->toArray()) --}}
     <div class="container network dashboard-page associates profile-view">
 
-        <div class="row">
+        <div class="">
             @foreach($search as $user)
             <div class="col-md-6" id="left-col" class="profile-sidebar">
                 <div class="bonus-pic">

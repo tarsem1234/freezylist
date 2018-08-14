@@ -175,9 +175,17 @@ body {
 }
 
 @media screen and (max-width: 767px) {
-    .contact-page{ 
+    .contact-page{
+        .location{
+            .right-div {
+                padding: 5px;
+            }
+            .left-div {
+                padding: 5px;
+            }
+        }
         .contact-banner{
-            margin-bottom: 0;  
+            margin-bottom: 20px;  
         }            
         .contact-button {
             margin: 20px auto;
@@ -216,6 +224,7 @@ body {
             img {
                 margin-left: 15px;
                 float: left;
+                margin-top: 10px;
             }
         }
     }

@@ -52,7 +52,7 @@
                     <h2>What can we help you with?</h2>
                     <h6>Send an message</h6>
                     <p> Save Money & Stress by Hiring a Broker & Listing "By Owner" Simultaneously With Freezylist! Our Owner Solutions Offer Powerful Simplicity, Confidence, and Complete Control.Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors - Connect With Us</p>
-                    <div class="col-md-12">
+                    <div class="">
                         {{ Form::open(['route' => 'frontend.contact.send', 'class' => 'form-horizontal']) }}
                         <div class="form-group">
                             <div class="col-md-4">
