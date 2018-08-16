@@ -1,0 +1,346 @@
+@extends ('frontend.layouts.app')
+@section ('title', ('Questions Set For Buyer'))
+@section('after-styles')
+{{ Html::style(mix('css/contract_tools.css')) }} 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css" />
+@endsection
+@section('content')
+<div class="container purchase-sale-agreement-review contract-tools-seller-common register-page dis-que">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-sm-9">
+                <div class="nested-div">
+                    @if(isset($sellerQuestionnaire))
+                    {{ Form::open(['route' => ['frontend.saveSellerQuestionnaire',$sellerQuestionnaire->id],'id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
+                    @else
+                    {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
+                    @endif
+                    <div id="question-seller-step1">
+                        <div class="heading-text">
+                            <h2>Questions Set For Buyer</h2>
+                        </div>
+                        <div class="form-group para-text">
+                            <div>
+                                <div>
+                                    <h5 class="first-child">1. Will you be using a VA or FHA Loan?</h5>
+                                    <input type="radio" name="using_VA_or_FHA" id="loan_yes" value="Yes" required>
+                                    <label for="loan_yes">Yes</label>
+                                    <input type="radio" name="using_VA_or_FHA" id="loan_no" value="no" required>
+                                    <label for="loan_no">No</label>
+                                    <p><i>(Note: If you are not sure, Select "Yes")</i></p>
+                                </div>
+
+                                <div>
+                                    <h5>2. Do you have a specific date which you would like to close on the property? </h5>
+                                    <input type="radio" name="addendum" id="specific_dateyes" value="Yes" required>
+                                    <label for="specific_dateyes">Yes</label>
+
+                                    <input type="radio" name="addendum" id="specific_dateno" value="no" required>
+                                    <label for="specific_dateno">No</label>
+<!--                                    <div class="error-validations form-group">
+                                        <label class="error" id="loan_no" for=""></label>
+                                    </div>-->
+                                    <div  id="specific_date" style="display: none">
+                                        <div>
+                                            <p>If Yes, When would you like to close?</p>
+                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">                    
+                                            <p><i>(Typically 30 days - please allow a sufficient Due Diligence Period)</i></p>
+                                        </div>
+                                    </div>
+                                    <div  id="specific_date_no" style="display: none">
+                                        <div>
+                                            <p>(If "No", the contract will state [current + 30 days] as a tentative date)</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                                <div>
+                                    <h5>3. Would you like to include an offer expiration date?  </h5>
+                                    <input type="radio" name="set_specific_date" id="set_specific_dateyes" value="Yes">
+                                    <label for="set_specific_dateyes">Yes</label>
+
+                                    <input type="radio" name="set_specific_date" id="set_specific_dateno" value="no">
+                                    <label for="set_specific_dateno">No</label>
+
+<!--                                    <div class="error-validations form-group">
+                                        <label class="error" id="loan_no" for=""></label>
+                                    </div>-->
+                                    <div  id="set_specific_date" style="display: none">
+                                        <div>
+                                            <p>If Yes, Please note the date of expiry?</p>
+                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">                    
+                                            <p><i>(Typically 3-5 days) </i></p>
+                                        </div>
+                                    </div>
+                                    <div  id="set_specific_date_no" style="display: none">
+                                        <div>
+                                            <p>(If "No", the offer will expire in 3 days)</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5>Please note the following Special Item(s), requested by the seller:</h5>
+                                    <ul>
+                                        <li>The seller has requested an Earnest Money Deposit of $ 1000 to be deposited with a 3rd party, which will be applied toward the purchase upon closing.</li>
+                                        <li>The seller has requested to occupy the property (post-closing) until 2018-09-30<i>(Please note: If the seller has requested time after closing, your closing may require a post-closing occupancy agreement or a sell-leaseback agreement.)</i></li>
+                                    </ul>
+                                </div>
+
+
+
+                                <div class="btns-green-blue btns-text-align-right">
+                                    <a class="btn btn-blue button btn-nxt-submit" id="btn-next">Next</a>                                    
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
+                            <div class="nested-div">
+                                <div class="heading-text">
+                                    <h2>Step 2 of 6: Ownership Interest and Additional Required Signers</h2>
+                                </div>
+                                <div class="para-text">
+                                    <p class="first-child">Do you intend to own this property jointly (With Spouse/Co-Owners?) [Optional]</p>
+                                    <div class="radio-btns">   
+                                        <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
+                                        <?php
+                                        if ($sellerQuestionnaire) {
+                                            if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                                ?>
+                                                       checked="checked" <?php
+                                                   }
+                                               }
+                                               ?> required>
+                                        <label for="yes-radio-btn" class='label-yes'>Yes</label>
+                                        <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.No')" id='no-radio-btn'
+                                        <?php
+                                        if ($sellerQuestionnaire) {
+                                            if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
+                                                ?>
+                                                       checked="checked" <?php
+                                                   }
+                                               }
+                                               ?> >
+                                        <label for="no-radio-btn" class='label-yes'>No</label>
+                                        <div class="error-validations form-group">
+                                            <label class="error" id="add_signer-error" for="add_signer"></label>
+                                        </div>
+                                    </div>
+                                    <div class="show-yes-radio-btn">
+                                        <p><i>(The adage for married users is "One to Buy; Two to Sell)</i></p>
+                                        <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
+                                        <ul>
+                                            <li>Please click "Add Signer(s)" below.</li>
+                                            <li>Enter the co-signer's Name. </li>
+                                            <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
+                                            <li>Co-Signer check their email for an activation link! </li>
+                                        </ul>
+                                        <h4>Hold ctrl key to select multiple options:</h4>
+                                    </div>
+                                </div>
+                                <?php
+                                if (isset($sellerQuestionnaire)) {
+                                    if ($sellerQuestionnaire->partners) {
+                                        $selectedEmails = explode(',', $sellerQuestionnaire->partners);
+                                    }
+                                }
+                                ?>
+                                <div class="select-box-div show-yes-radio-btn">
+                                    <select name="select-email[]" id="select-email" multiple="multiple" required>
+                                        @if( isset($signers) )
+                                        @foreach($signers as $signer)
+                                        <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                                        @endforeach
+                                        @elseif( isset($selectedEmails) )
+                                        @foreach($selectedEmails as $selectedEmail)
+                                        <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                                        @endforeach
+                                        @endif
+                                    </select>
+                                    <div class="error-validations form-group para-text">
+                                        <label class="error first-child" id="select-email-error" for="select-email"></label>
+                                    </div>
+                                    <div class="btns-green-blue">
+                                        <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
+                                    </div>
+                                </div>
+                                <div class="btns-green-blue">
+                                    <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                        {{Form::close()}}
+                        <div class="add-signers">
+                            <div class="add-signers-form" style="display:none;">
+                                <div class="panel panel-default panel-body">
+                                    <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                                    {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
+                                    <div id="usersignup-form">
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <label for="inputEmail3" class="control-label">Name</label>
+                                                <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <label for="inputEmail3" class="control-label">Email</label>
+                                                <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required>
+                                                <div id="emailInfo" align="left"></div>
+                                            </div>
+                                        </div>
+                                        <div class="signer-buttons btns-green-blue">
+                                            <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
+                                            <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
+                                            <a class="btn btn-blue btn-cancel button">Cancel</a>
+                                        </div>
+                                    </div>
+                                    {{ Form::close() }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!--</col>-->
+        </div><!--</row>-->
+    </div><!--</contract-tools-seller-common>-->
+    @endsection
+    @section('after-scripts')
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
+
+    <!-- Here by using Id selector the datetime picker will load on this input element -->
+
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>
+    <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
+    <script>
+$(document).ready(function () {
+    //   $('.ownership-interest-additional-required-signers-text').hide
+    /*questions_set_for_seller*/
+
+    $('#datepicker').datepicker();
+
+    $("input[name='addendum']").click(function () {
+        if ($("#specific_dateyes").is(":checked")) {
+            $("#specific_date").show();
+        } else {
+            $("#specific_date").hide();
+        }
+    });
+
+    $("input[name='addendum']").click(function () {
+        if ($("#specific_dateno").is(":checked")) {
+            $("#specific_date_no").show();
+        } else {
+            $("#specific_date_no").hide();
+        }
+    });
+    
+        $("input[name='set_specific_date']").click(function () {
+        if ($("#set_specific_dateyes").is(":checked")) {
+            $("#set_specific_date").show();
+        } else {
+            $("#set_specific_date").hide();
+        }
+    });
+
+    $("input[name='set_specific_date']").click(function () {
+        if ($("#set_specific_dateno").is(":checked")) {
+            $("#set_specific_date_no").show();
+        } else {
+            $("#set_specific_date_no").hide();
+        }
+    });
+    
+    /*end*/
+
+   /*add_signers_contract_sale_seller*/
+
+   $("#question-signer-submit").click(function () {
+      if ($('#select-email').val() !== '') {
+         $("#question-signer-action").submit();
+      }
+   });
+   $(".show-yes-radio-btn").hide();
+   $(document).on('click', '.btn-nxt-submit', function () {
+      form = $('#question-signer-action input, textarea,select');
+      form.validate();
+      if (form.valid() === true) {
+         $('#question-seller-step1').hide();
+         $("#add-signer-step2").show();
+         if ($('#yes-radio-btn').is(":checked")) {
+            $(".show-yes-radio-btn").show();
+         }
+      } else {
+         return false;
+      }
+   });
+   $("input[name='add_signer']").click(function () {
+      if ($("#yes-radio-btn").is(":checked")) {
+         $(".show-yes-radio-btn").show();
+      } else {
+         $(".show-yes-radio-btn").hide();
+         $('.add-signers-form').hide();
+      }
+   });
+   $("#no-radio-btn").click(function () {
+      $('#select-email').val('');
+      $('#name').val('');
+      $('#email').val('');
+   });
+   $(".btn-add-signer").click(function () {
+      $(".add-signers-form").toggle();
+   });
+   $(".btn-cancel").click(function () {
+      $(".add-signers-form").hide();
+   });
+
+   $("#newSigner").click(function (e) {
+      e.preventDefault();
+      var name = $('#signer_name').val(),
+              email = $('#email').val();
+      console.log(name);
+      $.ajax({
+         type: 'POST',
+         dataType: 'json',
+         data: {
+            name: name,
+            email: email
+         },
+         url: "{{route('frontend.contractToolSigner')}}",
+         success: function (data) {
+            var option = '';
+            $.each(data.signers, function (i, invited) {
+               option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
+            });
+            $('#select-email').html(option);
+            $('#addSigner')[0].reset();
+         },
+         error: function (data) {
+            swal("Oops", "We couldn't connect to the server!", "error");
+         }
+      });
+   });
+   /*errorvalidations*/
+   $(".error-validations").hide();
+   $("#btn-next").click(function () {
+      $(".error-validations").show();
+   });
+   /*end*/
+
+   /*end*/
+
+});
+
+</script>
+@endsection 

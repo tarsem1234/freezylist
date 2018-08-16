@@ -34,7 +34,7 @@
                                 <div class="blog-text">
                                     <h4>{{date("d F Y", strtotime($blog->created_at))}}</h4>
                                     <h5>{{$blog->title}}</h5>
-                                    <p>{{$blog->content}}</p>
+                                    <p>{!!$blog->content!!}</p>
                                     <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
                                 </div><!--blog-text-->
                             </a>
