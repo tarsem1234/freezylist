@@ -1,4 +1,4 @@
-<option>Select School</option>
+<option value="">Select School</option>
 @foreach($schools as $key=>$school)
 <option <?php
 if (!empty($school_id)) {

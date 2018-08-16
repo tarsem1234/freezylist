@@ -84,7 +84,7 @@ body {
         background-color: #27bbe3;
         z-index: 11111;
         color: #fff;
-        padding: 11px 22px;
+        padding: 11px 20px;
         font-size: 14px;
         font-weight: 800;
         top: 0px;
@@ -149,27 +149,24 @@ body {
     #agree-error, #display_phone-error {
         display: none;
         color: #ff0000;
-        font-size: 10px;
-        margin-top: -14px;
-        padding-bottom: 15px;
+        font-size: 12.5px;
+        padding-bottom: 20px;
         float: left;
         width: 100%;
-        font-weight: 700;
+        font-weight: 400;
     }
     .info-box-rent.form-group .checkbox label:before {
         margin-bottom: 0;
     }
     label#postal_code-error {
         padding-bottom: 0;
-        margin-top: -17px;
+        margin-top: -20px;
+        margin-bottom: 0 !important;
     }
     form .form-group textarea#available_weeks::placeholder {
         font-size: 12px;
         text-transform: initial;
         color: #444 !important;
-    }
-    form input.files:after {
-        left: 6px;
     }
 }
 

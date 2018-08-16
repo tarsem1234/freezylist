@@ -8,10 +8,6 @@
 @endsection 
 @section('content')
 
-<style>
-    .not-allow { pointer-events: none; }
-</style>
-
 <div class="login-page register-page contact-page">    
     <div class="content-wrapper">
         <div class="row">

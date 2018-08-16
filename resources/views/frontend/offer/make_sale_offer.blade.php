@@ -93,46 +93,47 @@
                             <h4  class="col-sm-12">Please confirm your Loan Status:</h4>
                             <h5  class="col-sm-12 offer-text">My loan status is currently:</h5>
                         </div>
-                        <div id="pre-not-approved">
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <input type="radio" id="filesYes" class="makeofferradio" value="{{ config('constant.qualification_documents.1') }}" name="qualification_documents">
-                                    <label for="filesYes">Pre-Qualified </label></br>
-                                    <p class="offer-text">Income and credit is verified by a lending institution!</p>
-                                </div><!--col-md-12-->
-                            </div>
+                        <div class="qualification_doc_part">
+                            <div id="pre-not-approved">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <input type="radio" id="filesYes" class="makeofferradio" value="{{ config('constant.qualification_documents.1') }}" name="qualification_documents">
+                                        <label for="filesYes">Pre-Qualified </label></br>
+                                        <p class="offer-text">Income and credit is verified by a lending institution!</p>
+                                    </div><!--col-md-12-->
+                                </div>
 
-                            <div id="files" style="display: none;"  class="form-group">
-                                <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
-                                <div class="col-sm-12">
-                                    <input class="files form-control" id="userfile-doc" type="file" name="userfile">
+                                <div id="files" style="display: none;"  class="form-group">
+                                    <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
+                                    <div class="col-sm-12">
+                                        <input class="files form-control" id="userfile-doc" type="file" name="userfile">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <input type="radio" id="Pre-Approved" class="makeofferradio" value="{{ config('constant.qualification_documents.2') }}" name="qualification_documents">
+                                        <label for="Pre-Approved">Pre-Approved</label></br>
+                                        <p class="offer-text">Submitted verbal information to a loan officer, but income and credit is not verified.</p>
+                                    </div><!--col-md-12-->
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <input type="radio" id="Pre-Approved" class="makeofferradio" value="{{ config('constant.qualification_documents.2') }}" name="qualification_documents">
-                                    <label for="Pre-Approved">Pre-Approved</label></br>
-                                    <p class="offer-text">Submitted verbal information to a loan officer, but income and credit is not verified.</p>
+                                    <input type="radio" id="notApproved" class="makeofferradio" value="{{ config('constant.qualification_documents.3') }}" name="qualification_documents">
+                                    <label for="notApproved">Not Approved</label>
                                 </div><!--col-md-12-->
                             </div>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="col-md-12">
-                                <input type="radio" id="notApproved" class="makeofferradio" value="{{ config('constant.qualification_documents.3') }}" name="qualification_documents">
-                                <label for="notApproved">Not Approved</label>
-                            </div><!--col-md-12-->
-                        </div>
-                        <div class="form-group">
-                            <div class="col-md-12">
-                                <input type="radio" id="cashYes" class="makeofferradio" value="{{ config('constant.qualification_documents.4') }}" name="qualification_documents">
-                                <label for="cashYes">Cash Buyer</label>
-                            </div><!--col-md-12-->
-                        </div>
-                        <div id="cash" style="display: none;" class="form-group">
-                            <label class="col-sm-12">Source of Cash:</label>
-                            <div class="col-sm-12">
-                                <input type="text" id="document-title-input" class="form-control" name="source_of_cash">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <input type="radio" id="cashYes" class="makeofferradio" value="{{ config('constant.qualification_documents.4') }}" name="qualification_documents">
+                                    <label for="cashYes">Cash Buyer</label>
+                                </div><!--col-md-12-->
+                            </div>
+                            <div id="cash" style="display: none;" class="form-group">
+                                <label class="col-sm-12">Source of Cash:</label>
+                                <div class="col-sm-12">
+                                    <input type="text" id="document-title-input" class="form-control" name="source_of_cash">
+                                </div>
                             </div>
                         </div>
 
@@ -151,9 +152,8 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <div class="checkbox">                                       
-                                    <input type="checkbox" class="styled-checkbox" data-rule-required="true" data-msg-required="You must select one option" value="1" name="agree" id="styled-checkbox1">
+                                    <input type="checkbox" class="styled-checkbox i_agree" data-rule-required="true" data-msg-required="You must select one option" value="1" name="agree" id="styled-checkbox1">
                                     <label for="styled-checkbox1">I Understand &amp; Agree </label>
-
                                 </div>
                             </div><!--col-md-12-->
                         </div>
@@ -182,6 +182,9 @@ $(document).ready(function () {
     $('form').validate({
         rules: {
             closing_cost_requested: {
+                required: true
+            },
+            agree: {
                 required: true
             },
             percentage_of_price: {
@@ -233,18 +236,51 @@ $(document).ready(function () {
                     } else {
                         return false;
                     }
+                }
             }
+        },
+        messages: {
+            closing_cost_requested: "Please select any one option",
+            any_contingencies: "Please select any one option",
+            qualification_documents: "Please select any one option",
+            percentage_of_price: "Either fill this",
+            fixed_amount: "Or this"
         },
         errorPlacement: function(error, element) 
         {
-            if ( element.is(":radio") ) 
+            if (element.is(":radio") && element.attr("name") === "qualification_documents") {
+                error.insertAfter(".qualification_doc_part");
+                error.css("padding-left","15px");
+            }
+            else if ( element.is(":radio") ) 
             {
                 error.appendTo( element.parents('.form-group') );
+                error.css("padding-left","15px");
+            }
+            else if ( element.is(":checkbox") ){
+                error.appendTo( element.parents('.form-group') );
+                error.css("padding-left","15px");
             }
             else 
             { // This is the default behavior 
                 error.insertAfter( element );
             }
+        }
+    });
+    
+    $("#percentage_of_price").keyup(function(){
+        if( $(this).val() !== '') {
+            $('#fixed_amount-error').hide();
+        } else {
+            $('#fixed_amount-error').show();
+        }
+    });
+    
+    $("#fixed_amount").keyup(function(){
+        if( $(this).val() !== '') {
+            $('#percentage_of_price-error').hide();
+        } else {
+            $('#percentage_of_price-error').show();
         }
     });
     
@@ -258,6 +294,10 @@ $(document).ready(function () {
     
     $("#chkNo").click(function(){
        $("#cost input").val(''); 
+    });
+    
+    $("#contingenciesNo").click(function(){
+        $("#contingencies_explain").val('');
     });
 
     $("input[name='qualification_documents']").click(function () {

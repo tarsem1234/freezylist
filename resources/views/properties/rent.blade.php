@@ -37,46 +37,46 @@
                         <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Property ID </label>
+                                    <label for="property_id">Property ID </label>
                                     <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="{{$property->property_name??'127238'}}" aria-required="true">
                                 </div>
                             </div>
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Zip Code <span style="color: Red;"> * </span></label>
+                                    <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
                                     <input type="number" id="postal_code" class="form-control" data-zip_id="{{$property->zip_code_id??""}}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                 </div>
                             </div>
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>State</label>
+                                    <label for="state">State</label>
                                     <input type="text" id="state" class="form-control not-allow" name="state" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>City</label>
+                                    <label for="city">City</label>
                                     <input type="text" id="city" class="form-control not-allow" data-city_id="{{$property->city_id??""}}" name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>County</label>
+                                    <label for="county">County</label>
                                     <input type="text" id="county" class="form-control not-allow" data-county_id="{{$property->county_id??""}}" name="county" aria-required="true">
                                 </div>
                             </div>
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Townhouse/Apt #  </label>
+                                    <label for="townhouse">Townhouse/Apt #  </label>
                                     <input type="text" class="form-control not-allow" id="townhouse" name="townhouse" value="">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Street Address <span style="color:red"> * (without city/state/zip)</span></label>
+                                    <label for="street_address">Street Address <span style="color:red"> * (without city/state/zip)</span></label>
                                     <input type="text" class="form-control not-allow" id="street_address" name="street_address" aria-required="true">
                                 </div>
                             </div>
@@ -116,7 +116,7 @@
                                 <h4>Price</h4>
                                 <div class="">
                                     <div class="formField form-group">
-                                        <label>Rent Price $/Month <span style="color: Red;"> * </span> </label>
+                                        <label for="price">Rent Price $/Month <span style="color: Red;"> * </span> </label>
                                         <input type="text" class="form-control" value="{{ $property->price ??'' }}" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
                                     </div>
                                 </div>
@@ -136,7 +136,7 @@
                                         <div class="row">
                                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                                 <div class="formField form-group upload-img-area">
-                                                    <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                                    <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
                                                     <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                 </div>
                                             </div>
@@ -158,8 +158,8 @@
                             <div class="">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label>Virtual Tour URL :  </label>
-                                        <input type="text" class="form-control" id="vturl" name="vturl" required="true" value="{{ $property->virtual_tour_url ??'' }}">
+                                        <label for="vturl">Virtual Tour URL :  </label>
+                                        <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
                                     </div>
                                 </div>
                             </div>
@@ -169,7 +169,7 @@
                                 <h4 style="margin-left: 15px;">Home Type</h4>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label>Home Type <span style="color: Red;"> * </span>  </label>
+                                        <label for="">Home Type <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="home_type" data-rule-required="true" data-msg-required="Please select home type" id="home_type" aria-required="true">
                                             <option value="">Select</option>
                                             @foreach(config('constant.home_type') as $key=>$home)
@@ -187,7 +187,7 @@
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label>Beds <span style="color: Red;"> * </span>  </label>
+                                        <label for="beds">Beds <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="beds" data-rule-required="true" data-msg-required="Please select beds" id="beds" aria-required="true">
                                             <option value="">Select</option>
                                             <?php
@@ -219,7 +219,7 @@
                             <div class="">
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label>Baths <span style="color: Red;"> * </span>  </label>
+                                        <label for="baths">Baths <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="baths" data-rule-required="true" data-msg-required="Please select baths" id="baths" aria-required="true">
                                             <option value="">Select</option>
                                             @foreach(config('constant.baths') as $key=>$bath)
@@ -237,7 +237,7 @@
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label>Plot Size (SqFt) <span style="color: Red;"> * </span>  </label>
+                                        <label for="lotsize">Plot Size (SqFt) <span style="color: Red;"> * </span>  </label>
                                         <select class="form-control" name="plotsize" data-rule-required="true" data-msg-required="Please select plot size" id="lotsize" aria-required="true">
                                             <option value="">Select</option>
                                             @foreach(config('constant.plot_size') as $key=>$plotSize)
@@ -259,7 +259,7 @@
                             <div class="">
 
                                 <div class="formField form-group col-lg-12 col-md-12">
-                                    <label>Describe your home <span style="color: Red;"> * </span>  </label>
+                                    <label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
                                     <textarea rows="4" type="text" class="form-control" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true" required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
                                 </div>
                             </div>
@@ -269,20 +269,20 @@
                             <div class="">
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label>Year Built <span style="color: Red;"> * </span>  </label>
+                                        <label for="builtyear">Year Built <span style="color: Red;"> * </span>  </label>
                                         <input type="text" value="{{ $property->architechture->year_built ??'' }}" class="form-control" id="builtyear" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true" required="true">
                                     </div>
                                 </div>
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label>Year Updated (If Any) :  </label>
-                                        <input type="text" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear" required="true">
+                                        <label for="updatedyear">Year Updated (If Any) :  </label>
+                                        <input type="text" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
                                     </div>
                                 </div>
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label>HOA dues/mo ($) :  </label>
-                                        <input type="text" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues" required="true">
+                                        <label for="hoadues">HOA dues/mo ($) :  </label>
+                                        <input type="text" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
                                     </div>
                                 </div>
                             </div>
@@ -345,7 +345,7 @@
                             <!--------------------------------->
                             <div class="col-lg-12">
                                 <div class="formField form-group">
-                                    <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? </h4>
+                                    <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? <span style="color: Red;"> * </span> </h4>
                                     <input type="text" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" class="form-control" required="true">
                                 </div>
                             </div>
@@ -354,7 +354,7 @@
                             <div class="">
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
-                                        <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? </h4>
+                                        <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? <span style="color: Red;"> * </span> </h4>
                                         <input type="text" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" class="form-control" required="true">
                                     </div>
                                 </div>
@@ -365,7 +365,7 @@
                             <div class="">
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
-                                        <h4>Capacity of Garage (1 Car, 2 Car, etc.)? </h4>
+                                        <h4>Capacity of Garage (1 Car, 2 Car, etc.)? <span style="color: Red;"> * </span> </h4>
                                         <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" required="true">
                                     </div>
                                 </div>
@@ -410,17 +410,17 @@
                                         <div class="multiselect">
                                             <div class="selectBox">
                                                 <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
-                                                    <option>Select School</option>
+                                                    <option value="">Select School</option>
                                                 </select>
                                                 <div class="select__arrow" style="margin-top: 15px;"></div>
                                                 <div class="overSelect"></div>
                                             </div>
 
-                                            <div id="checkboxes" style="padding: 8px; display: block;">
+                                            <!--<div id="checkboxes" style="padding: 8px; display: block;">-->
                                                 <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
                                                 <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
                                                 <label for="three"><input type="checkbox" id="three" name="service"/> Third checkbox</label>-->
-                                            </div>
+                                            <!--</div>-->
                                         </div>
                                     </div>
                                 </div>
@@ -472,12 +472,12 @@
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&libraries=places" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
     <div class="new-img-area">
         <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-        <span class="delete-image">&#10005;</span>
+        <span class="delete-image">&#10005</span>
     </div>
 </script>
 <script>
@@ -488,25 +488,14 @@ $(document).ready(function () {
     });
     $('form').validate({
         rules: {
-            pets_welcome: {
-                required: true
-            },
-            lease_term: {
-                required: true
-            },
-            basement: {
-                required: true
-            }
-        },
-        messages: {
-            pets_welcome: {
-                required: "Please select any option"
-            },
-            lease_term: {
-                required: "Please select any option"
-            },
-            basement: {
-                required: "Please select any option"
+            school: {
+                required: function(){
+                    if($("#school_district").val() !== ''){
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
         },
         errorPlacement: function(error, element) {

@@ -8,9 +8,6 @@
 {{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
-<style>
-    .not-allow { pointer-events: none; }
-</style>
 
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">

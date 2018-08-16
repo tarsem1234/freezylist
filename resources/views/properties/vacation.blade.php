@@ -37,7 +37,7 @@
                         <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Property Name : </label>
+                                    <label for="property_name">Property Name : </label>
                                     <input type="text" value="{{$property->property_name??''}}" class="form-control" id="property_name" data-msg-required="Please enter the property name" data-rule-required="true" data-rule-minlength="1" name="resort_name" aria-required="true">
                                 </div>
                             </div>
@@ -74,7 +74,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>Region</label>
+                                    <label for="region">Region</label>
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                         <option value="">Choose a Region</option>
                                         <?php foreach ($regions as $key => $region) { ?>
@@ -93,7 +93,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>Subregion : </label>
+                                    <label for="subregion">Subregion : </label>
                                     <select class="select form-control" id="subregion" data-msg-required="Please select SubRegion" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Choose an item</option>
                                         <?php foreach ($subRegions as $key => $sRegion) { ?>
@@ -113,7 +113,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>Country : </label>
+                                    <label for="country">Country : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" required="true" aria-required="true">
                                         <option value="">Choose a country</option>
                                     </select>
@@ -124,7 +124,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>USA State : </label>
+                                    <label for="state">USA State : </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-state_id="{{$property->state_id??""}}" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
                                         <option value="">Choose a state</option>
                                         <?php
@@ -145,7 +145,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>City </label>
+                                    <label for="city">City </label>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
                                         <option value="">Choose a city</option>
                                     </select>
@@ -213,7 +213,7 @@
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group pnts stnp" style="display:none;">
-                                    <label>If Yes, enter # of Points:(ex: 1025)</label>
+                                    <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
                                     <input type="text" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
                                 </div>
                             </div>
@@ -257,7 +257,7 @@
                                     $weeks = implode(", ", $availableWeeks);
                                     ?>
                                     @endif
-                                    <label>Available Timeshare Week(s) :  </label>
+                                    <label for="available_weeks">Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
                                     <textarea rows="1" type="text" class="form-control text-height" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php if (isset($weeks)) { echo $weeks; } else { } ?></textarea>
                                 </div>
@@ -266,7 +266,7 @@
 
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label>Check-In Day : </label>
+                                    <label for="checkin_day">Check-In Day : </label>
                                     <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
@@ -310,7 +310,7 @@
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>If Yes, what locations would you want to go to?  </label>
+                                    <label for="locations">If Yes, what locations would you want to go to?  </label>
                                     <textarea type="text" rows="4" class="form-control text-height" id="locations" name="locations">{{$property->locations??""}}</textarea>
                                 </div>
                             </div>
@@ -382,7 +382,7 @@
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label>Bathrooms: </label>
+                                            <label for="bathrooms">Bathrooms: </label>
                                             <select class="form-control" name="bathrooms" data-msg-required="Please select the Bathrooms" data-rule-required="true" id="bathrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.baths') as $key=>$bath)
@@ -400,7 +400,7 @@
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label>Bedrooms: </label>
+                                            <label for="bedrooms">Bedrooms: </label>
                                             <select class="form-control" name="bedrooms" data-msg-required="Please select the Bedrooms" data-rule-required="true" id="bedrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.beds') as $key=>$bed)
@@ -421,7 +421,7 @@
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label>Sleeps :  </label>
+                                            <label for="sleeps">Sleeps :  </label>
                                             <select class="form-control" id="sleeps" data-msg-required="Please select the Sleeps" data-rule-required="true" name="sleeps" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.sleeps') as $key=>$sleep)
@@ -439,7 +439,7 @@
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>Rental Price: $  </label>
+                                            <label for="price">Rental Price: $  </label>
                                             <input type="text" value="{{$property->price??""}}" class="form-control" id="price" name="price" required="true">
                                         </div>
                                     </div>
@@ -471,7 +471,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>Property Description :  </label>
+                                            <label for="property_description">Property Description :  </label>
                                             <textarea type="text" rows="4" required="true" class="form-control text-height" id="property_description" name="property_description">{{$property->property_description??""}}</textarea>
                                         </div>
                                     </div>
@@ -503,7 +503,7 @@
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label>Ownership Type:  </label>
+                                            <label for="ownership_type">Ownership Type:  </label>
                                             <select class="form-control" id="ownership_type" name="ownership_type" required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.ownership_type') as $key=>$sleep)
@@ -521,7 +521,7 @@
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>For Sale Price: $ </label>
+                                            <label for="sale_price">For Sale Price: $ </label>
                                             <input type="text" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" required="true">
                                         </div>
                                     </div>
@@ -529,13 +529,13 @@
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>If Leased, enter the year lease will expire (ex: 2018) </label>
+                                            <label for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) </label>
                                             <input type="text" value="{{$property->lease_expire_year??""}}" class="form-control" id="lease_expire_year" name="lease_expire_year">
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>If Points, How many points  (ex: 1025) : </label>
+                                            <label for="how_many_points">If Points, How many points  (ex: 1025) : </label>
                                             <input type="text" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" required="true">
                                         </div>
                                     </div>
@@ -543,7 +543,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label>Annual Maintenance Fees: $ </label>
+                                            <label for="annual_maintenance_fees">Annual Maintenance Fees: $ </label>
                                             <input type="text" value="{{$property->annual_maintenance_fees??""}}" class="form-control" id="annual_maintenance_fees" name="annual_maintenance_fees" required="true">
                                         </div>
                                     </div>
@@ -596,6 +596,15 @@ $(document).ready(function () {
             },
             is_available_for_sale: {
                 required: true
+            },
+            locations: {
+                required: function(element){
+                    if($('#exchange_timeshare-yes').is(":checked")){
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
         },
         messages: {
@@ -619,6 +628,18 @@ $(document).ready(function () {
             },
             is_available_for_sale: {
                 required: "Please select any option"
+            },
+            ownership_type: {
+                required: "Please select ownership type"
+            },
+            sale_price: {
+                required: "Please enter sale price"
+            },
+            how_many_points: {
+                required: "Please enter points"
+            },
+            annual_maintenance_fees: {
+                required: "Please enter annual maintenance fee"
             }
         },
         errorPlacement: function (error, element) {
