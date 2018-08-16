@@ -822,6 +822,9 @@ td.active {
     float: right;
     margin-left: 14px;
 }
+.network-search-div{
+    margin-bottom: 40px;
+}
 #left-col {
     background: #fbfafa;
     display: inline-block;;
@@ -899,6 +902,9 @@ td.active {
     .cross-div {
         margin: 10px ;
     }
+    .network-search-div{
+    margin-bottom: 20px;
+}
 } 
 @media screen and (max-width: 680px) {
     #left-col {

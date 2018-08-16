@@ -138,7 +138,7 @@
 
 <?php if (isset($search)) { ?>
     {{-- dd($user->toArray()) --}}
-    <div class="container network dashboard-page associates profile-view">
+    <div class="container network dashboard-page associates profile-view network-search-div">
 
         <div class="">
             @foreach($search as $user)
