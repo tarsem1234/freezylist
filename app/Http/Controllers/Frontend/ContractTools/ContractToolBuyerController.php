@@ -24,7 +24,16 @@ class ContractToolBuyerController extends Controller
 {
     public function questionSetForBuyer()
     {
-        return view('frontend.contract_tools.sale.buyer.question_set_for_buyer');
+        $signers = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
+
+        $offerSession = Session::get('OFFER');
+
+        $sellerQuestionnaire = SellerQuestionnaire::where('offer_id',
+                    $offerSession['offer_id'])
+                ->where('user_id', Auth::id())->first();
+
+        return view('frontend.contract_tools.sale.buyer.question_set_for_buyer',
+            compact('signers', 'sellerQuestionnaire'));
     }
     public function thankYouToBuyerForAnswer()
     {

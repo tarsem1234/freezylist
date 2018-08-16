@@ -43,7 +43,6 @@ class PropertyRequest extends Request
                 'builtyear' => 'required',
                 'school_district' => 'required',
                 'agree' => 'required',
-                'basement' => 'required',
             ];
         }
         if ($this->property_type == config('constant.property_type.3')) {

@@ -161,6 +161,11 @@ if (!function_exists('homeRoute')) {
         $city = App\Models\City::where('id', $id)->first();
         return $city;
     }
+    function getCityName($id)
+    {
+        $city = App\Models\City::where('id', $id)->first();
+        return $city->name;
+    }
 
     function findState($id)
     {
@@ -216,6 +221,14 @@ if (!function_exists('homeRoute')) {
             $user = App\Models\Access\User\User::where('id', $id)->first();
 
             return $user->email;
+        }
+    }
+    function getIndustryName($id)
+    {
+        if ($id) {
+            $industry = App\Models\Industry::where('id', $id)->first();
+
+            return $industry->industry;
         }
     }
 }

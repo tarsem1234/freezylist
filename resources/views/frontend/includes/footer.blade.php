@@ -14,8 +14,8 @@
          <div class="col-sm-3 col-xs-12">
             <ul>
                <li><h5>Properties & communication</h5></li>
-               <li><a href="{{route('frontend.propertySearch')}}">For Sale</a></li>
-               <li><a href="{{route('frontend.propertySearch')}}">For Rent</a></li>
+               <li><a href="{{route('frontend.searchedSale')}}">For Sale</a></li>
+               <li><a href="{{route('frontend.searchedRent')}}">For Rent</a></li>
                <li><a href="{{route('frontend.vacationSearch')}}">Timeshares / VRBO</a></li>
                <li><a href="{{url('/forums')}}">Member Forum</a></li>
                <li><a href="{{ route('frontend.blogs') }}">Freezylist Blog</a></li>

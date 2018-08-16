@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Backend\Access\User;
 
+use Request;
 use App\Models\Access\User\User;
 use App\Http\Controllers\Controller;
 use App\Repositories\Backend\Access\Role\RoleRepository;
@@ -18,8 +19,15 @@ use App\Models\Industry;
  */
 class AdminController extends Controller
 {
+
     public function index(Request $request)
     {
-        return view('backend.access.index');
+        $adminUsers = User::whereHas('roles',
+                    function($query) {
+                    $query->where('name', 'Administrator');
+                })
+                ->with('business_profile', 'user_profile')->get();
+//                dd($adminUsers);
+        return view('backend.access.admin_index', compact('adminUsers'));
     }
 }

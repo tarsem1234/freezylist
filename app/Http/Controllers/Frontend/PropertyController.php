@@ -43,12 +43,12 @@ class PropertyController extends Controller
     public function rentsList()
     {
         $properties = Property::where('user_id', Auth::id())
-            ->where('property_type',
-                config('constant.inverse_property_type.Rent'))
-            ->where('status',
-                config('constant.inverse_property_status.Available'))
-            ->with(['user', 'architechture', 'images', 'additional_information'])
-            ->get();
+                ->where('property_type',
+                    config('constant.inverse_property_type.Rent'))
+                ->where('status',
+                    config('constant.inverse_property_status.Available'))
+                ->with(['user', 'architechture', 'images', 'additional_information'])
+                ->latest()->get();
 //        dump($properties->toArray());
 
         return view('frontend.property.rents_list',
@@ -58,12 +58,12 @@ class PropertyController extends Controller
     public function salesList()
     {
         $properties = Property::where('user_id', Auth::id())
-            ->where('property_type',
-                config('constant.inverse_property_type.Sale'))
-            ->where('status',
-                config('constant.inverse_property_status.Available'))
-            ->with(['user', 'architechture', 'latestImage', 'additional_information'])
-            ->get();
+                ->where('property_type',
+                    config('constant.inverse_property_type.Sale'))
+                ->where('status',
+                    config('constant.inverse_property_status.Available'))
+                ->with(['user', 'architechture', 'latestImage', 'additional_information'])
+                ->latest()->get();
         dump($properties->toArray());
 
         return view('frontend.property.sales_list',
@@ -282,13 +282,13 @@ class PropertyController extends Controller
                                 'a_i_2.id', '=',
                                 'additional_information.parent_id');
                         }])->first();
-//            dd($property->toArray());
             $additional_information = $property->additional_information->groupBy('parent_name');
 
             $state        = State::where('id', $property->state_id)->first();
             $county       = County::where('id', $property->county_id)->first();
             $city         = City::where('id', $property->city_id)->first();
             $zipCode      = ZipCode::where('id', $property->zip_code_id)->first();
+//            dd($property->toArray());
             $school       = School::where('id',
                     $property->architechture->school_id)->first();
             $allDistricts = SchoolDistrict::get();
@@ -434,28 +434,29 @@ class PropertyController extends Controller
                 $propertyArchitecture->garage_capacity     = $data['capacity_of_garage'];
                 $propertyArchitecture->additional_features = $data['additional_features'];
 
-                $propertyArchitecture->save();
+                if ($propertyArchitecture->save()) {
 
 // save additional informaion
-                if (isset($data['additional_information'])) {
+                    if (isset($data['additional_information'])) {
 
-                    foreach ($data['additional_information'] as $information) {
+                        foreach ($data['additional_information'] as $information) {
 
-                        $additionalInfo                            = new additionalInformationProperty();
-                        $additionalInfo->additional_information_id = $information;
-                        $additionalInfo->property_id               = $property->id;
-                        if ($additionalInfo->save()) {
-
+                            $additionalInfo                            = new additionalInformationProperty();
+                            $additionalInfo->additional_information_id = $information;
+                            $additionalInfo->property_id               = $property->id;
+                            if ($additionalInfo->save()) {
+                                
+                            }
                         }
                     }
-                }
-                if ($request->property_type == config('constant.property_type.1')) {
+                    if ($request->property_type == config('constant.property_type.1')) {
 
-                    return redirect()->route('frontend.property.rentsList')->with('flash_success',
+                        return redirect()->route('frontend.property.rentsList')->with('flash_success',
+                                'Property saved successfully.');
+                    }
+                    return redirect()->route('frontend.property.salesList')->with('flash_success',
                             'Property saved successfully.');
                 }
-                return redirect()->route('frontend.property.salesList')->with('flash_success',
-                        'Property saved successfully.');
             } else {
 
                 return redirect()->back()->with('flash_danger',
@@ -838,13 +839,42 @@ class PropertyController extends Controller
         return view('frontend.property.vacations_home');
     }
 
-    public function propertySearch(Request $request, $type = '')
+    public function rentSearch()
+    {
+        $states = State::get();
+        return view('frontend.property.rent_search_view', compact('states'));
+    }
+
+    public function saleSearch()
+    {
+        $states = State::get();
+
+        return view('frontend.property.sale_search_view', compact('states'));
+    }
+
+    public function searchedSale(Request $request)
     {
         if ($request->type) {
             return $this->_searchedProperty($request);
         }
-        return view('frontend.property.search_view');
+        return view('frontend.property.sale_search_view');
     }
+
+    public function searchedRent(Request $request)
+    {
+        if ($request->type) {
+            return $this->_searchedProperty($request);
+        }
+        return view('frontend.property.rent_search_view');
+    }
+
+//    public function propertySearch(Request $request, $type = '')
+//    {
+//        if ($request->type) {
+//            return $this->_searchedProperty($request);
+//        }
+//        return view('frontend.property.search_view');
+//    }
 
     private function _searchedProperty($request)
     {
@@ -916,8 +946,13 @@ class PropertyController extends Controller
         }
 
         $search = $search->with('architechture', 'images')->latest()->get();
-        dump($search->toArray());
-        return view('frontend.property.search_view', compact('search'));
+        if ($request->type == config('constant.property_type.1')) {
+            $states = State::get();
+
+            return view('frontend.property.rent_search_view', compact('search','states'));
+        }
+            $states = State::get();
+            return view('frontend.property.sale_search_view', compact('search','states'));
     }
 
     public function vacationSearch()

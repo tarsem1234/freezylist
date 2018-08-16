@@ -33,7 +33,6 @@ Route::group([
             Route::resource('user', 'UserController');
             Route::get('business', 'BusinessController@index')->name('business.index');
             Route::get('admin', 'AdminController@index')->name('admin.index');
-            Route::get('history', 'HistoryController@index')->name('history.index');
 
             /*
              * Specific User

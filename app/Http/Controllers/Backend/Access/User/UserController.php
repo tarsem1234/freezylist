@@ -45,8 +45,17 @@ class UserController extends Controller
      */
     public function index(ManageUserRequest $request)
     {
-        return view('backend.access.index');
+        $users = User::whereHas('roles',function($query){
+            $query->where('name','User');
+
+        })->with('user_profile')->get();
+//        dd($users[0]->action_buttons);
+            return view('backend.access.index',compact('users'));
     }
+//    public function index(ManageUserRequest $request)
+//    {
+//        return view('backend.access.index');
+//    }
 
     /**
      * @param ManageUserRequest $request
