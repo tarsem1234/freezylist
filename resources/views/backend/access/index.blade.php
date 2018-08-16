@@ -5,14 +5,12 @@
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
-
 @section('page-header')
 <h1>
    {{ trans('labels.backend.access.users.management') }}
    <small>{{ trans('labels.backend.access.users.active') }}</small>
 </h1>
 @endsection
-
 @section('content')
 <div class="box box-success">
    <div class="box-header with-border">
@@ -35,85 +33,28 @@
                   <th>Phone_no.</th>
                   <th>Created</th>
                   <th>Last Updated</th>
-                  <th>Actions</th>
-               </tr>
-            </thead>
-         </table>
-      </div><!--table-responsive-->
-   </div><!-- /.box-body -->
-</div><!--box-->
-
-
-<div class="box box-success">
-   <div class="box-header with-border">
-      <h3 class="box-title">Active Business</h3>
-
-      <div class="box-tools pull-right">
-         @include('backend.access.includes.partials.user-header-buttons')
-      </div><!--box-tools pull-right-->
-   </div><!-- /.box-header -->
-
-   <div class="box-body">
-      <div class="table-responsive">
-         <table id="users-table" class="table table-condensed table-hover">
-            <thead>
-               <tr>
-
-                  <th>Company Name</th>
-                  <th>{{ trans('labels.backend.access.users.table.email') }}</th>
-                  <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
-                  <th>City</th>
-                  <th>Industry</th>
-                  <th>{{ trans('labels.backend.access.users.table.created') }}</th>
-                  <th>{{ trans('labels.backend.access.users.table.last_updated') }}</th>
                   <th>{{ trans('labels.general.actions') }}</th>
                </tr>
             </thead>
-         </table>
-      </div><!--table-responsive-->
-   </div><!-- /.box-body -->
-</div><!--box-->
-
-
-<div class="box box-success">
-   <div class="box-header with-border">
-      <h3 class="box-title">Active Admin</h3>
-
-      <div class="box-tools pull-right">
-         @include('backend.access.includes.partials.user-header-buttons')
-      </div><!--box-tools pull-right-->
-   </div><!-- /.box-header -->
-
-   <div class="box-body">
-      <div class="table-responsive">
-         <table id="users-table" class="table table-condensed table-hover">
-            <thead>
+            @if( isset($users) )
+            <tbody>
+               @foreach($users as $user)
                <tr>
-                  <th>User Name</th>
-                  <th>Email</th>
-                  <th>Confirmed</th>
-                  <th>Created</th>
-                  <th>Last Updated</th>
-                  <th>{{ trans('labels.general.actions') }}</th>
+                  <td>{{ $user->user_profile->full_name??"NA" }}</td>
+                  <td>{{ $user->email??"NA" }}</td>
+                  <td>{{ ($user->confirmed==1)?"Yes":"No" }}</td>
+                  <td>{{ $user->city??"NA" }}</td>
+                  <td>{{ $user->phone_no??"NA" }}</td>
+                  <td>{{ $user->created_at??"NA" }}</td>
+                  <td>{{ $user->updated_at??"NA" }}</td>
                </tr>
-            </thead>
+               @endforeach
+            </tbody>
+            @endif
          </table>
       </div><!--table-responsive-->
    </div><!-- /.box-body -->
 </div><!--box-->
-
-
-<div class="box box-success">
-   <div class="box-header with-border">
-      <h3 class="box-title">{{ trans('history.backend.recent_history') }}</h3>
-      <div class="box-tools pull-right">
-         <button class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-      </div><!-- /.box tools -->
-   </div><!-- /.box-header -->
-   <div class="box-body">
-      {!! history()->renderType('User') !!}
-   </div><!-- /.box-body -->
-</div><!--box box-success-->
 @endsection
 
 @section('after-scripts')
@@ -126,28 +67,29 @@
          dom: 'lfrtip',
          processing: false,
          serverSide: true,
-         autoWidth: false
-//              ajax: {
-//              url: '{{ route("admin.access.user.get") }}',
-//                      type: 'post',
-//                      data: {status: 1, trashed: false},
-//                      error: function (xhr, err) {
-//                         if (err === 'parsererror')
-//                            location.reload();
-//                      }
-//              },
-//              columns: [
-//              {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
+         autoWidth: false,
+         ajax: {
+            url: '{{ route("admin.access.user.get") }}',
+            type: 'post',
+            data: {status: 1, trashed: false},
+            error: function (xhr, err) {
+               if (err === 'parsererror')
+                  location.reload();
+            }
+         },
+         columns: [
 //              {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
 //              {data: 'email', name: '{{config('access.users_table')}}.email'},
 //              {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
+//              {data: 'city', name: '{{config('access.users_table')}}.city'},
+//              {data: 'phone_no.', name: '{{config('access.users_table')}}.phone_no.'},
 //              {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
 //              {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
-//              {data: 'actions', name: 'actions', searchable: false, sortable: false}
-//              ],
-//              order: [[0, "asc"]],
-//              searchDelay: 500
+            {data: 'actions', name: 'actions', searchable: false, sortable: false}
+         ],
+         order: [[0, "asc"]],
+         searchDelay: 500
       });
    });
 </script>
-@endsection
+@endsection  

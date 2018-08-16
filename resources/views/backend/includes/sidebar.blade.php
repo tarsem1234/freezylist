@@ -162,12 +162,11 @@
                      @if ($pending_approval > 0)
                      <span class="label label-danger pull-right">{{ $pending_approval }}</span>
                      @endif
-                  </a>
                </li>
                <li class="{{ active_class(Active::checkUriPattern('admin/access/user*')) }}">
-                  <a href="{{ route('admin.access.user.index') }}">
+                  <a href="{{ route('admin.access.business.index') }}">
                      <i class="fa fa-circle-o"></i>
-                     <span>{{ trans('labels.backend.access.users.management') }}</span>
+                     <span>Business Management</span>
 
                      @if ($pending_approval > 0)
                      <span class="label label-danger pull-right">{{ $pending_approval }}</span>
@@ -175,19 +174,9 @@
                   </a>
                </li>
                <li class="{{ active_class(Active::checkUriPattern('admin/access/user*')) }}">
-                  <a href="{{ route('admin.access.user.index') }}">
+                  <a href="{{ route('admin.access.admin.index') }}">
                      <i class="fa fa-circle-o"></i>
-                     <span>{{ trans('labels.backend.access.users.management') }}</span>
-
-                     @if ($pending_approval > 0)
-                     <span class="label label-danger pull-right">{{ $pending_approval }}</span>
-                     @endif
-                  </a>
-               </li>
-               <li class="{{ active_class(Active::checkUriPattern('admin/access/user*')) }}">
-                  <a href="{{ route('admin.access.user.index') }}">
-                     <i class="fa fa-circle-o"></i>
-                     <span>{{ trans('labels.backend.access.users.management') }}</span>
+                     <span>Admin Management</span>
 
                      @if ($pending_approval > 0)
                      <span class="label label-danger pull-right">{{ $pending_approval }}</span>
