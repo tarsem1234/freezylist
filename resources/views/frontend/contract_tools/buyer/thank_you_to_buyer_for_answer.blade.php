@@ -1,1 +1,0 @@
-thank_you_to_buyer_for_answer

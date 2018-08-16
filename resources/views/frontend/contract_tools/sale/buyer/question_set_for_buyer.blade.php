@@ -12,13 +12,9 @@
                 @include('frontend.includes.sidebar')
             </div>
             <div class="col-sm-9">
-                <div class="nested-div">
-                    @if(isset($sellerQuestionnaire))
-                    {{ Form::open(['route' => ['frontend.saveSellerQuestionnaire',$sellerQuestionnaire->id],'id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
-                    @else
-                    {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
-                    @endif
-                    <div id="question-seller-step1">
+                <div id="myform" class="nested-div">
+                    {{ Form::open(['id'=>'myform question-signer-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
+                    <div id="question-buyer-step1">
                         <div class="heading-text">
                             <h2>Questions Set For Buyer</h2>
                         </div>
@@ -46,12 +42,14 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="addendum"></label>
                                     </div>
-
                                     <div  id="specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, When would you like to close?</p>
-                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">                    
+                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="" required>                    
                                             <p><i>(Typically 30 days - please allow a sufficient Due Diligence Period)</i></p>
+                                            <div class="error-validations form-group">
+                                                <label class="error" id="add_signer-error" for="date_of_occupancy"></label>
+                                            </div>  
                                         </div>
                                     </div>
                                     <div  id="specific_date_no" style="display: none">
@@ -59,8 +57,8 @@
                                             <p>(If "No", the contract will state [current + 30 days] as a tentative date)</p>
                                         </div>
                                     </div>
-                                </div>                               
-                                <div>
+                                </div>        
+                                <div>  
                                     <h5>3. Would you like to include an offer expiration date?  </h5>
                                     <input type="radio" name="set_specific_date" id="set_specific_dateyes" value="Yes" required>
                                     <label for="set_specific_dateyes">Yes</label>
@@ -72,8 +70,11 @@
                                     <div  id="set_specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, Please note the date of expiry?</p>
-                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">                    
+                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="" required>                    
                                             <p><i>(Typically 3-5 days) </i></p>
+                                            <div class="error-validations form-group">
+                                                <label class="error" id="add_signer-error" for="date_of_occupancy"></label>
+                                            </div>
                                         </div>
                                     </div>
                                     <div  id="set_specific_date_no" style="display: none">
@@ -95,7 +96,6 @@
                             </div>                                           
                         </div>
                     </div>
-
                     <div id="add-signer-step2" style="display:none;" class="ownership-interest-additional-required-signers">
                         <div class="nested-div">
                             <div class="heading-text">
@@ -103,7 +103,7 @@
                             </div>
                             <div class="para-text">
                                 <p class="first-child">Do you intend to own this property jointly (With Spouse/Co-Owners?) [Optional]</p>
-                                 <p><i>(The adage for married users is "One to Buy; Two to Sell)</i></p>
+                                <p><i>(The adage for married users is "One to Buy; Two to Sell)</i></p>
                                 <div class="radio-btns">   
                                     <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
                                     <?php
@@ -208,12 +208,9 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
-
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.min.js"></script>
 <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js"></script>
-
 <script>
 $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
@@ -264,7 +261,7 @@ $(document).ready(function () {
         form = $('#question-signer-action input, textarea,select');
         form.validate();
         if (form.valid() === true) {
-            $('#question-seller-step1').hide();
+            $('#question-buyer-step1').hide();
             $("#add-signer-step2").show();
             if ($('#yes-radio-btn').is(":checked")) {
                 $(".show-yes-radio-btn").show();
@@ -319,6 +316,7 @@ $(document).ready(function () {
             }
         });
 
+
     });
 
     /*errorvalidations*/
@@ -328,8 +326,7 @@ $(document).ready(function () {
     });
     /*end*/
 
-    /*end*/
 });
-
+$('#myform').form-control('form')[0].reset(); 
 </script>
 @endsection
