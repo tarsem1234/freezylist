@@ -2,22 +2,24 @@
 @import "forum.scss";
 @import "login.scss";
 body { 
-    background-color: #f6f6f6 !important; 
+    background-color: #f6f6f6 !important;  
 }
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
     .green::before {border-bottom: 33px solid #91c815;}
 }*/
-.active{
+.active{ 
     color:#000 ;
-    font-weight: bold ;
+    font-weight: bold ; 
+}
+.no-padding{
+    padding: 0px;
+}
+.mail-text{
+    text-transform: lowercase ! important; 
 }
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
-    } 
-    .table-responsive {
-        overflow-x: scroll;
-        z-index: -99;
     } 
     .right-dashboard-div {
         width: 100%;
@@ -155,20 +157,24 @@ body {
             margin: 40px auto;
             margin-bottom: 10px;
         }
-        .change-button {
-            max-width: 300px;
-        }
-        .edit-button {
+        .change-button, .edit-button {
             max-width: 300px;
         }
         .right-dashboard-div-table {
             padding-top: 20px;
+        }
+        .interest-buttons{
+            margin-bottom: 10px;
         }
     }
     @media screen and (max-width: 992px) and (min-width: 767px){
 
     }
     @media screen and (max-width: 767px){
+        .table-responsive {
+            overflow-x: scroll;
+            z-index: -99;
+        } 
         .container {
             padding-left: 0;
             padding-right: 0;
@@ -179,17 +185,11 @@ body {
         }
         .button-div {
             margin: 10px auto;
-            margin-bottom: 22px;
-        }
-        .right-dashboard-div-text {
-            padding: 10px;
+            margin-bottom: 20px;
         }
         .right-dashboard-div {
             padding: 0px;
-            margin: 10px 0px;
-        }
-        .right-dashboard-div-text {
-            padding: 10px;
+            margin: 10px 0px 20px;
         }
     }
 }
@@ -378,9 +378,6 @@ td.active {
     td {
         font-size: 14px;
     }
-    .padding-space{
-        padding: 20px 20px 0px;
-    }
     #addlisting-btn {
         text-align: center;
         border-radius: 20px;
@@ -416,16 +413,11 @@ td.active {
         margin-top: 10px;
     }
     .table {
-        margin-top: 32px ;
+        margin-top: 20px ;
     }
-    @media screen and (max-width: 480px) {
-        h4 {
-            margin-top: 0;
-            text-align: center;
-            margin-bottom: 0px;
-        }
-        #addlisting-btn {
-            float: none ;
+    @media screen and (max-width: 480px) { 
+        #addlisting-btn , h4{
+            float: none !important;
             margin: 10px auto ;
             margin-bottom: 0px ;
         }
@@ -600,9 +592,6 @@ td.active {
             }
         }
     }
-    .right-dashboard-div-text {
-        padding: 0 ! important;
-    }
     .cross-div {
         margin-right: 10px;
     }
@@ -676,8 +665,6 @@ td.active {
             }
         }
     }
-
-
     @media screen and (max-width: 480px) {
         .listing{
             .green, .black {
@@ -891,6 +878,14 @@ td.active {
         margin: 10px 0px 0px;
     }
 }
+.interest-buttons{
+    padding: 4px 15px;
+    margin: 1px;
+    float: none;
+    display: inline-block; 
+}
+
+
 
 @media screen and (max-width: 767px) {
     .no-data {
@@ -903,8 +898,8 @@ td.active {
         margin: 10px ;
     }
     .network-search-div{
-    margin-bottom: 20px;
-}
+        margin-bottom: 20px;
+    }
 } 
 @media screen and (max-width: 680px) {
     #left-col {
@@ -919,7 +914,5 @@ td.active {
         padding: 0 ;
         margin: 0 ;
     }
+
 }
-
-
-

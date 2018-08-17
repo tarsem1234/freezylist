@@ -34,7 +34,7 @@
                                         <tbody>
                                             @foreach($requests as $request)
                                             <tr>
-
+ 
                                                 @if($request->request_from_user->user_profile)
                                                 <td>{{$request->request_from_user->user_profile->full_name}}</td>
                                                 @elseif($request->request_from_user->business_profile)
@@ -46,7 +46,7 @@
                                                 <td>{{date("d F Y", strtotime($request->created_at))}}</td>
                                                 <td>@if($request->status==0) Pending @else Approved @endif</td>
                                                 <td><a href="{{ route('frontend.accept.request',$request->from_user_id) }}" type="button" class="btn btn-info btn-lg icon-btn"  title="Accept Request"><i class="fa fa-check" aria-hidden="true"></i></a>
-                                                    <button type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}"  title="Reject Request"><i class="fa fa-times" aria-hidden="true"></i></button>
+                                                    <button type="button" class="btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}"  title="Reject Request"><i class="fa fa-times" aria-hidden="true"></i></button>
                                                     <!-- Modal -->
                                                     <div class="modal fade" id="myModal-{{$request->id}}" role="dialog">
                                                         <div class="modal-dialog">

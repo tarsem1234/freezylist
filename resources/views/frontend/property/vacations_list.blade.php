@@ -2,8 +2,8 @@
 @section('title', app_name() . ' | Vacations List')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>#rent-pages{ font-weight: bold;color: #000;}</style>
-@endsection 
+<style>#rent-pages{ font-weight: bold;color: #000;}</style>  
+@endsection  
 @section('content')
 <div class="dashboard-page associates profile-view listing signer-page">    
     <div class="container">
@@ -12,11 +12,11 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="right-dashboard-div-text"> 
-                        <div class="row padding-space"> 
-                            <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6">
+                        <div class=""> 
+                            <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6 no-padding">
                                 <h4>My Vacations List</h4>
                             </div>
-                            <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6">
+                            <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6 no-padding">
                                 <a href="{{route('frontend.vacationCreate')}}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Listing </button></a>
                             </div>
                         </div>

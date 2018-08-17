@@ -14,6 +14,7 @@
                     <div class="profile right-dashboard-div-text">
                         <div class="profile-sidebar">
                             <!-- SIDEBAR USERPIC -->
+<!--                            <h4>My Profile</h4> -->
                             <div class="profile-userpic">
                                 @if($user->image)
                                 <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">

@@ -13,7 +13,7 @@
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row">  
-                            <div class="col-md-12 no-padding">
+                            <div class="col-md-12">
                                 <h4 class="pull-left">My Signer</h4>                          
                                 <a href="{{ route('frontend.signer.create') }}"><button class="btn btn-primary btn-lg pull-right" id="addlisting-btn"> Add New Signers </button></a>
                             </div>

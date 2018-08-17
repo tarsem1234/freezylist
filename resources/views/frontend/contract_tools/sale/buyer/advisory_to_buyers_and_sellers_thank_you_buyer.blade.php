@@ -1,6 +1,4 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Advisory To Buyers and Sellers Thank You'))
-@extends ('frontend.layouts.app')
 @section ('title', ('thankyou purchase agreement by buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 

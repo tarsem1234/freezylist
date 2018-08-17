@@ -87,10 +87,10 @@
                                 <p><strong>Name :</strong> {{  $owner->user_profile->full_name??"NA" }}</p>
                                 @endif
                             </td>
-                            <td>&nbsp;</td>
+                            <td>&nbsp;</td> 
                         </tr>
                         <tr>
-                            <td><p><strong>Email :</strong> {{  $owner->email??"NA" }}</p></td>
+                        <td><p><strong>Email :</strong><span class="mail-text"> {{  $owner->email??"NA" }}</span> </p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Phone :</strong> {{  $owner->phone_no??"NA" }}</p></td>
