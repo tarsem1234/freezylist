@@ -45,7 +45,7 @@
                                                 <td>{{date("d F Y", strtotime($request->created_at))}}</td>
                                                 <td>@if($request->status==0) Pending @else Approved @endif</td>
                                                 <td>
-                                                    <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}" title="Cancel Request"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                                    <span type="button" class="btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}" title="Cancel Request"><i class="fa fa-times" aria-hidden="true"></i></span>
                                                     <!-- Modal -->
                                                     <div class="modal fade" id="myModal-{{$request->id}}" role="dialog">
                                                         <div class="modal-dialog">

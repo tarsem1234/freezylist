@@ -74,7 +74,9 @@ select{
     border-color: #92c800;
     background-color: #fff; 
 } 
+@media screen and (max-width: 992px) {
 .table-responsive, .table-bordered {
       overflow-x: scroll;
       z-index: -99;
    } 
+}

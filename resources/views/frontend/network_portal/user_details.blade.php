@@ -86,11 +86,11 @@
                                         <p> <span class="heading-head">Interests:</span>
                                             <?php if ($user->user_profile->user_interests->count()) { ?>
                                                 @foreach($user->user_profile->user_interests as $interest)
-                                                <span class="alert alert-info" style="padding:4px 21px; margin:1px;">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                                <span class="alert alert-info interest-buttons">{{ config('constant.interests.'.$interest->interest_type) }}</span>
                                                 @endforeach
                                             <?php } else { ?>
                                                 NA
-                                            <?php } ?>
+                                            <?php } ?> 
                                         </p>
                                     </li>
                                     <li>

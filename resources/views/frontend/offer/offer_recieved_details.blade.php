@@ -17,7 +17,7 @@
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
                             {{--dd($offers[0]->property->property_type)--}}
-                            <div id="tabs" class="">
+                            <div id="tabs" class="col-md-12">
                                 <ul  class="nav nav-pills">
                                     <li class="active">
                                         <a  href="#Rent" data-toggle="tab">Rent</a>

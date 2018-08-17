@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Update Sale Agreement Byseller Contract'))
+@section ('title', ('Advisory To Buyers and Sellers'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection

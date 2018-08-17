@@ -22,7 +22,7 @@
                             </div>                           
                             <div class="col-sm-12">
                                 <div class="btns-green-blue btns-text-align-right">
-                                    <a href="{{route('frontend.thankyouPdBuyer')}}" class="btn btn-blue">Next</a>
+                                    <a href="{{route('frontend.vaThankYouForBuyer')}}" class="btn btn-blue">Next</a>
                                 </div>
                             </div> 
                         </form>

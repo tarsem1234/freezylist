@@ -19,7 +19,7 @@
     </div><!--content-wrapper-->
     <div class="content-wrapper">
         <div class="container location">
-            <div class="row">
+            <div class="col-md-12">
                 <p>In order to maintain a friendly and collaborative environment, please adhere to the following rules:</p>
                 <div class="col-md-4 col-sm-4">
                     <div class="">             

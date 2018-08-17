@@ -1,12 +1,8 @@
-
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Post Closing Questions Thankyou'))
-
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }}
 @endsection
-
 @section('content')
 <div class="container post-closing-occupancy-agreement-review contract-tools-seller-common">
    <div class="row ">
@@ -38,14 +34,3 @@
    </div>
 </div>
 @endsection
-@section('after-scripts')
-
-<script>
-   $(document).ready(function () {
-
-   });
-
-</script>
-
-
-@endsection   
