@@ -42,7 +42,7 @@
                   @if($adminUser->user_profile)
                   <td>{{ $adminUser->user_profile->full_name??"NA" }}</td>
                   @elseif($adminUser->business_profile)
-                  <td>{{ $adminUser->business_profile->company_name????"NA" }}</td>
+                  <td>{{ $adminUser->business_profile->company_name??"NA" }}</td>
                   @else
                   <td>{{$adminUser->first_name . ' '.$adminUser->last_name??"NA"}}</td>
                   @endif

@@ -44,9 +44,12 @@
                   <td>{{ $user->email??"NA" }}</td>
                   <td>{{ ($user->confirmed==1)?"Yes":"No" }}</td>
                   <td>{{ $user->city??"NA" }}</td>
-                  <td>{{ $user->phone_no??"NA" }}</td>
+                  <td>{{ $user->phone_no??"NA" }}</td>   
                   <td>{{ $user->created_at??"NA" }}</td>
                   <td>{{ $user->updated_at??"NA" }}</td>
+                  <td>
+                     {!!$user->action_buttons!!}
+                  </td>
                </tr>
                @endforeach
             </tbody>

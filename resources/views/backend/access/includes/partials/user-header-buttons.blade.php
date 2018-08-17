@@ -4,6 +4,11 @@ if (isset($businessUsers)) {
    $titles['create'] = 'Create Buisness Users';
    $titles['deactivated'] = 'Deactivated Buisness Users';
    $titles['deleted'] = 'Deleted Buisness Users';
+} elseif (isset($adminUsers)) {
+   $titles['all'] = 'All Admin Users';
+   $titles['create'] = 'Create Admin Users';
+   $titles['deactivated'] = 'Deactivated Admin Users';
+   $titles['deleted'] = 'Deleted Admin Users';
 } else {
    $titles['all'] = 'All Users';
    $titles['create'] = 'Create Users';
