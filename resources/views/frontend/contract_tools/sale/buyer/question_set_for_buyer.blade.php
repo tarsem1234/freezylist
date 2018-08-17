@@ -13,12 +13,12 @@
             </div>
             <div class="col-sm-9">
                 <div id="myform" class="nested-div">
-                    {{ Form::open(['id'=>'myform question-signer-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
+                    {{ Form::open(['id'=>'question-signer-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
                     <div id="question-buyer-step1">
-                        <div class="heading-text">
+                        <div class="heading-text"> 
                             <h2>Questions Set For Buyer</h2>
                         </div>
-                        <div class="form-group para-text">                                         
+                        <div class="form-group para-text reset">                                         
                             <div>
                                 <div>
                                     <h5 class="first-child">1. Will you be using a VA or FHA Loan?</h5>
@@ -326,7 +326,9 @@ $(document).ready(function () {
     });
     /*end*/
 
-});
-$('#myform').form-control('form')[0].reset(); 
+}); 
+$("input[type=radio]").on("click", function() {
+  $("input").val("");
+}); 
 </script>
 @endsection
