@@ -1,0 +1,181 @@
+@extends('frontend.layouts.app')
+@section('title', app_name() . ' | Rent-Listings')
+@section('after-styles')
+{{ Html::style(mix('css/dashboard.css')) }}
+<style>#rent-pages{ font-weight: bold;color: #000;}</style>
+@endsection 
+@section('content')
+<div class="dashboard-page associates profile-view" id="calender-page">    
+    <div class="container">
+        <div class="content"> 
+            @include('frontend.includes.sidebar')
+            <div class="col-md-9 col-sm-8" id="vue-page">
+                <div class="right-dashboard-div">
+                    <div class="right-dashboard-div-text">
+                        <div class="row padding-space"> 
+                            <div class="col-md-12 col-xs-12 col-sm-6 col-lg-6">
+                                <h4>My Scheduled Availability</h4>
+                            </div>
+                            <div class="col-md-12">
+                                {{Form::open(['route'=>'frontend.property.add_availability', "method"=>"Post"])}}
+                                {{Form::hidden('property_id', $property->id)}}
+                                {{Form::hidden('date', null)}}
+                                <div id="calendar"></div>
+                                <div id="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">Start Time</label>
+                                        <select class="form-control" 
+                                                @change="setEndTimes()" v-model='avl.start_time' name="start_time" required>
+                                            <option value="">Select Start Time</option>
+                                            <option 
+                                                v-for="(time, index) in start_times" 
+                                                v-bind:key="index"
+                                                v-bind:value="time.time">@{{time.display}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="form-label">End Time</label>
+                                        <select class="form-control" v-model='avl.end_time' name="end_time" required>
+                                            <option value="">Select End Time</option>
+                                            <option 
+                                                v-for="(time, index) in end_times" 
+                                                v-bind:key="index"
+                                                v-bind:value="time.time">@{{time.display}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 text-center btns-green-blue">
+                                        <button class="btn btn-default" type="submit">Add</button>
+                                    </div>
+                                    {{Form::close()}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row padding-space">
+                            <div class="col-md-12">
+                                <h4>Manage Availability</h4>
+                                <div class="form-group col-md-5"> 
+                                    <label>Year</label>
+                                    <select class="form-control" v-model="search.selectedYear" @change="refreshItems()">
+                                        <option v-for="year in years" v-bind:value="year">@{{year}}</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-5">
+                                    <label>Month</label>
+                                    <select class="form-control" v-model="search.selectedMonth" @change="refreshItems()">
+                                        <option v-for="month in months" v-bind:value="month.key">@{{month.value}}</option>
+                                    </select>
+                                </div> <br>
+                                <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
+                            </div>
+                            <div class="col-md-12">
+                                <table class="table table-bordered avalability_table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Date</th>
+                                            <th>Start Time</th>
+                                            <th>End Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody v-if="items.length > 0">
+                                        <tr v-for="(item, i) in items">
+                                            <td>@{{i+1}}</td>
+                                            <td>@{{item.date}}</td>
+                                            <td>@{{formatTime(item.start_time)}}</td>
+                                            <td>@{{formatTime(item.end_time)}}</td>
+                                            <td>
+                                                <a class="btn btn-danger btn-sm delete_avl" v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
+                                                    <i class="fa fa-times"></i> Remove
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody v-else>
+                                        <tr>
+                                            <td colspan="5">No Records Found</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!--right-dashboard-div-->           
+        </div><!--col-9-->
+    </div><!--row-->
+</div><!--container-->
+@endsection
+@section('after-scripts')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+<script>
+var items = <?= json_encode($property->availability) ?>;
+$(function () {
+    $('#calendar').fullCalendar({
+        header: {
+            left: 'title',
+            right: 'prev,next today'
+        },
+        selectable: true,
+        select: function (start, end, jsEvent) {
+            if (moment().diff(start, 'days') > 0) {
+                $('input[name=date]').val('');
+                $('#calendar').fullCalendar('unselect');
+                return false;
+            }
+            $('input[name=date]').val(start.format());
+        }
+    });
+});
+var vueEl = new Vue({
+    el: '#vue-page',
+    data: {
+        items: items, loadingItems: false,
+        search: {selectedYear: "{{date('Y')}}", selectedMonth: "{{date('m')}}"},
+        avl: {start_time: '', end_time: '', date: ''},
+        start_times: [], end_times: [], years: [], months: []
+    },
+    methods: {
+        times() {
+            var times = [];
+            var time = this.avl.start_time == '' ? moment().startOf('day') : moment(this.avl.start_time).add(30, 'm');
+            var end = time.clone().endOf('day');
+            while (time.isBefore(end)) {
+                times.push({time: time.format(), display: time.format('h:mm a')});
+                time.add(30, 'm');
+            }
+            return times;
+        },
+        setEndTimes() {
+            this.avl.end_time = '';
+            this.end_times = this.times();
+        },
+        refreshItems() {
+            this.loadingItems = true;
+            var ref = this;
+            axios.post("{{route('frontend.property.getAvailabilities')}}", {id: "{{$property->id}}", search: this.search}).then(function (res) {
+                ref.loadingItems = false;
+                ref.items = res.data.availability;
+            });
+        },
+        formatTime(time) {
+            return moment('2018-01-01 ' + time).format('hh:mm a');
+        }
+    },
+    mounted() {
+        this.start_times = this.times();
+        for (var i = 2015; i <= 2025; i++)
+            this.years.push(i);
+        var startMonth = moment().startOf('year');
+        for (var i = 1; i <= 12; i++) {
+            this.months.push({key: startMonth.format('MM'), value: startMonth.format('MMMM')});
+            startMonth.add(1, 'M');
+        }
+    }
+});
+</script>
+@endsection
+
+

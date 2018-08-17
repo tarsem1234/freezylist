@@ -45,7 +45,7 @@ class LearningCenterController extends Controller {
                 $userSession = new UserLearningSession;
                 $userSession->fill($emptySession)->save();
             }
-            $session = $session->with(['questions' => function($query) use($userSession) {
+            $session = $session->where('id', $id)->with(['questions' => function($query) use($userSession) {
                             $query->where('id', '>', $userSession->current_question_id)->with('options');
                         }])->first();
             return view('frontend.learning_center.learning_session', ['session' => $session]);

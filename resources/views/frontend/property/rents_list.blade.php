@@ -92,10 +92,10 @@
 
                                             </div>
                                             <div class="col-md-12 col-sm-12 no-padding">
-                                                <div class="text-center">
-                                                    <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
+                                                <div class="text-center"> 
+                                                    <a href="{{ route('frontend.propertyDetails',$property->id)  }}" class="btn btn-default link-button1">PREVIEW LISTING</a>
                                                     <a href="{{route('frontend.rentCreate',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
-                                                    <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                    <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
                                                     <a href="#" class="btn btn-default link-button4">ADD DISCLOSURE</a>
                                                     <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>
                                                 </div>

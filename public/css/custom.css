@@ -49,3 +49,36 @@ ul.q_options {
 .submit_question_btn {
     margin-top: 10px;
 }
+
+#calendar {
+    margin: 15px 0px;
+}
+
+#calender-page{
+    padding: 20px;
+}
+
+#calendar .fc-widget-header th {
+    background: #25BBE2 !important;
+    color: #FFF;
+    font-weight: bold;
+    padding: 6px;
+    font-size: 18px;
+}
+#calendar .fc-day-number {
+    color: #000;    
+    padding: 16% 43%;
+    cursor: pointer;
+}
+#calendar .fc-row.fc-week {
+    height: 60px !important;
+}
+#calendar .fc-scroller.fc-day-grid-container{
+    height: auto !important;
+}
+.avalability_table th {
+    text-align: center !important;  
+}
+div#vue-page .fa-spin {
+    margin-top: 6px;
+}
