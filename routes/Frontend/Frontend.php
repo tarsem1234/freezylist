@@ -22,8 +22,11 @@ Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
 Route::get('vacations/home', 'PropertyController@vacationsHome')->name('vacations-home');
 
 // Network Portal
-Route::get('network-search', 'NetworkController@networkSearch')->name('network.search');
-Route::get('searched-network', 'NetworkController@searchedNetwork')->name('searched.network');
+Route::get('support-network', 'NetworkController@supportNetwork')->name('network.support');
+Route::get('social-network', 'NetworkController@socialNetwork')->name('network.social');
+
+Route::get('social-searched-network', 'NetworkController@searchedSocialNetwork')->name('searched.socialNetwork');
+Route::get('support-searched-network', 'NetworkController@searchedSupportNetwork')->name('searched.supportnetwork');
 
 Route::get('landing-page', 'FrontendController@landingPage')->name('landing-page');
 

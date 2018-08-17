@@ -4,6 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
+
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">   
     <div class="container">
         <div class="content">
@@ -11,7 +12,7 @@
             <div class="col-sm-9">
                 <div class="nested-div">
                     <div class="heading-text">
-                        <h2>Make an Offer ( Sale)</h2>
+                        <h2>Make an Offer (Sale)</h2>
                     </div>
                     <div class="row para-text">
                         {{ Form::open(['route' => 'frontend.make.offer.save', 'class' => 'form','enctype'=>'multipart/form-data']) }}
@@ -153,7 +154,8 @@
                             <div class="col-md-12">
                                 <div class="checkbox">                                       
                                     <input type="checkbox" class="styled-checkbox i_agree" data-rule-required="true" data-msg-required="You must select one option" value="1" name="agree" id="styled-checkbox1">
-                                    <label for="styled-checkbox1">I Understand &amp; Agree </label>
+                                    <label for="styled-checkbox1" id="i_agree-label">I Understand &amp; Agree </label>
+                                    <span class="error" id="i_agree-error">Please check this to proceed</span>
                                 </div>
                             </div><!--col-md-12-->
                         </div>
@@ -265,6 +267,23 @@ $(document).ready(function () {
             { // This is the default behavior 
                 error.insertAfter( element );
             }
+        }
+    });
+    
+    $("form").submit(function(e){
+        if($('.i_agree').is(":checked")){
+            $('#i_agree-error').hide();
+        } else {
+            $('#i_agree-error').css("display","block");
+            e.preventDefault();
+        }
+    });
+    
+    $('#i_agree-label').mouseup(function () {
+        if ($('.i_agree').prop("checked") == true) {
+            $('#i_agree-error').css("display", "block");
+        } else if ($('.i_agree').prop("checked") == false) {
+            $('#i_agree-error').hide();
         }
     });
     

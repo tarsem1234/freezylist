@@ -7,10 +7,9 @@
 $(document).ready(function(){
     var pgurl = window.location.href;
     $(".navbar-right li a").each(function() {
-        if ($(this).attr("href") == pgurl || $(this).attr("href") == ''){
-            $('.navbar-right li a').removeClass("active-menu");
-            $(this).addClass("active-menu");
+        if ($(this).attr("href") === pgurl || $(this).attr("href") === ''){
+            $('.navbar-right li.main_li').removeClass("active-menu");
+            $(this).closest('.main_li').addClass("active-menu");
         }
     });
 });
-

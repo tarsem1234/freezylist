@@ -1,30 +1,3 @@
-<style>
-header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu {
-    position: relative;
-}
-header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after {
-    content: "";
-    position: absolute;
-    height: 4px;
-    left: 0;
-    right: 0;
-    background-color: #44bde1;
-    bottom: -14px;
-}
-.navbar-collapse .navbar-right li a.active-menu:before {
-    content: "";
-    position: absolute;
-    top: -20px;
-    border-style: solid;
-    border-width: 0.25em 0.25em 0 0;
-    height: 13px;
-    border-color: #44bde1;
-    transform: rotate(-45deg);
-    width: 13px;
-    left: 50%;
-    margin-left: -8px;
-}
-</style>
 <div class="container-fluid">
    <header class="frontpanel-header">
       <div class="row top-of-nav ">
@@ -77,10 +50,10 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after
                </div>
                <div id="navbar-collapse" class="navbar-collapse collapse right-side">
                   <ul class="nav navbar-nav navbar-right">
-                     <li class="home{{ (Request::is('Home') ? 'active' : '') }}">
-                        <a class="active-menu" href="{{ url('') }}">Home</a>
+                     <li class="home{{ (Request::is('Home') ? 'active' : '') }} main_li active-menu">
+                        <a href="{{ url('') }}">Home</a>
                      </li>
-                     <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }}">
+                     <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }} main_li">
                         <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                         <ul class="dropdown-menu" role="menu">
                            <li><a href="{{route('frontend.sales-home')}}">For sale</a></li>
@@ -88,17 +61,21 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after
                            <li class="last-li"><a href="{{route('frontend.vacations-home')}}">Timeshares/VRBO</a></li>
                         </ul>
                      </li>
-                     <li class="{{ (Request::is('Blog') ? 'active' : '') }}">
+                     <li class="{{ (Request::is('Blog') ? 'active' : '') }} main_li">
                         <a href="{{ route('frontend.blogs') }}">Blog</a>
                      </li>
-                     <li class="{{ (Request::is('Forum') ? 'active' : '') }}">
+                     <li class="{{ (Request::is('Forum') ? 'active' : '') }} main_li">
                         <a href="{{ url('/forums') }}">Forum</a>
                      </li>    
-                     <li class="{{ (Request::is('Contact Us ') ? 'active' : '') }}">
+                     <li class="{{ (Request::is('Contact Us ') ? 'active' : '') }} main_li">
                         <a href="{{ route('frontend.contact') }}">Contact Us</a>
                      </li>
-                     <li class="dropdown-{{ (Request::is('Network Portal') ? 'active' : '') }}">
-                        <a href="{{route('frontend.network.search')}}" role="button" aria-expanded="false">Network Portal</a>
+                     <li class="dropdown-{{ (Request::is('Network Portal') ? 'active' : '') }} main_li">
+                        <a href="{{ url('') }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Network Portal<i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="{{route('frontend.network.support')}}">Support network</a></li>
+                            <li class="last-li"><a href="{{route('frontend.network.social')}}">Social network</a></li>
+                        </ul>
                      </li>
                   </ul>
                </div>

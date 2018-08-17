@@ -25,8 +25,8 @@
             <ul>
                <li><h5>Other Information</h5></li>
                <li><a href="{{ route('frontend.index') }}">Home Page</a></li>
-               <li><a href="{{route('frontend.network.search')}}">User Network</a></li>
-               <li><a href="{{route('frontend.network.search')}}">Business Network</a></li>
+               <li><a href="{{route('frontend.network.social')}}">User Network</a></li>
+               <li><a href="{{route('frontend.network.support')}}">Business Network</a></li>
                <li><a href="{{route('frontend.help')}}">Help</a></li>
                <li><a href="{{route('frontend.documentPortal')}}">Document Portal</a></li>
             </ul>

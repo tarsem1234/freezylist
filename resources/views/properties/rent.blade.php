@@ -530,17 +530,19 @@ $(document).ready(function () {
         $('#school_district-error').hide();
     });
     
-    $('#inputbutton').click(function(){
+    $("form").submit(function(e){
         if($('.for_agree').is(':checked')){
             $('#agree-error').hide();
         } else {
             $('#agree-error').css("display","block");
+            e.preventDefault();
         }
 
         if($('.for_phone').is(':checked')){
             $('#display_phone-error').hide();
         } else {
             $('#display_phone-error').css("display","block");
+            e.preventDefault();
         }
     });
     

@@ -116,7 +116,7 @@
                 <h2>Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors</h2>
             </div>
             <div class="col-sm-12 col-xs-12 connect-with-us">
-                <a href="#" class="btn btn-lg">Connect with us</a>
+                <a href="{{ route('frontend.businessCreate') }}" class="btn btn-lg">Connect with us</a>
             </div>
             <div class="col-sm-12 col-xs-12 contact-us">
                 <p>Need some assistance?<a href="#" class="btn btn-lg btn-contact-us">Contact us</a></p>

@@ -10,14 +10,13 @@
 </style>
 @endsection 
 @section('content')
-
 <div class="contact-page body-color search network-portal">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
                     <div class="contact-banner">
-                        <div class="text">NETWORK</div>
+                        <div class="text">Support Network</div>
                     </div>
                 </div>
             </div>
@@ -44,35 +43,14 @@
 
 
             <div class="form-list">
-                {{ Form::open(['route' => 'frontend.searched.network', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                {{ Form::open(['route' => 'frontend.searched.supportnetwork', 'method'=>'get', 'class' => 'form-horizontal']) }}
                 <div class="col-md-12 col-lg-12 col-xs-12 col-sm-12" style="margin-top:2%;">
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <div class="select formField">
-                            <label>Neighbor or Business Lookup</label>
-                            <select class="form-control orderby" name="userfor" id="userfor">
-                                <option value="User" selected="selected">Neighbor</option>
-                                <option value="Business">Business</option>
-                            </select>
+                            <label>Search Local Businesses</label>
+                            <input type="text" class="form-control" name="localBusiness" id="local_business" value="" placeholder="Search local business">
                         </div>
                         <div class="select__arrow"></div>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                        <div class="select formField">
-                            <label>State</label>
-                            <select class="form-control orderby" name="state" id="state">
-                                <option value="">Select State</option>
-                                @foreach($states as $state)
-                                <option value="{{ $state->id }}">{{ $state->state }}</option>;
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="select__arrow"></div>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-                        <div class="formField">
-                            <label>Name/Zip</label>
-                            <input type="text" class="form-control" name="name" id="inputPassword3" value="" placeholder="Name or Zip">
-                        </div>
                     </div>
                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
                         <div class="select formField">
@@ -87,7 +65,25 @@
                         </div>
                         <div class="select__arrow"></div>
                     </div>
-                     <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="" id="limit">
+                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                        <div class="formField">
+                            <label>Name/Zip</label>
+                            <input type="text" class="form-control" name="name" id="inputPassword3" value="" placeholder="Name or Zip">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+                        <div class="select formField">
+                            <label>State</label>
+                            <select class="form-control orderby" name="state" id="state">
+                                <option value="">Select State</option>
+                                @foreach($states as $state)
+                                <option value="{{ $state->id }}">{{ $state->state }}</option>;
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="select__arrow"></div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="" id="limit">
                         <div class="select formField">
                             <label>Results per page</label>
                             <select class="form-control orderby" name="limit" id="limit">

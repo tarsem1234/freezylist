@@ -101,7 +101,7 @@
                                         Existing property photos, If you want to delete photos of this property then click on X button of specific image
                                     </div>
                                     @foreach($property->images as $key=>$image)
-                                    <div class="col-xs-6 col-md-3" id="stored-photos" align="center">
+                                    <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                         <a class="">
                                             <img src="{{asset("storage/".$image->image)}}" alt="">
                                         </a>
@@ -487,10 +487,8 @@ $(document).ready(function () {
             school: {
                 required: function(){
                     if($("#school_district").val() !== '' ){
-                        console.log("sel");
                         return true;
                     } else {
-                        console.log("desel");
                         return false;
                     }
                 }
@@ -534,17 +532,19 @@ $(document).ready(function () {
         $('#school_district-error').hide();
     });
 
-    $('#inputbutton').click(function () {
+    $("form").submit(function(e) {
         if ($('.for_agree').is(':checked')) {
             $('#agree-error').hide();
         } else {
             $('#agree-error').css("display", "block");
+            e.preventDefault();
         }
 
         if ($('.for_phone').is(':checked')) {
             $('#display_phone-error').hide();
         } else {
             $('#display_phone-error').css("display", "block");
+            e.preventDefault();
         }
     });
 
@@ -567,6 +567,19 @@ $(document).ready(function () {
     $('.photo-store-btn').click(function(){
        $(this).parent('#stored-photos').remove();
     });
+    
+//    $('.photo-store-btn').click(function(){
+//        var id = $(this).parent('.photo_holder').attr("id");
+//        console.log(id);
+//        $.ajax(
+//            type: "POST",
+//            url: "",
+//            data: "id="+id,
+//            success: function(msg){
+//               $(id).remove();
+//            }
+//        );
+//    });
 
     var isSelected = $('#school_district option').filter(':selected').val();
     if (isSelected) {

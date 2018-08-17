@@ -229,6 +229,13 @@ form label.error {
    float: left;
    width: 100%;
 }
+span.error {
+    display: none;
+    float: left;
+    width: 100%;
+    font-size: 12.5;
+    color: #ff0000;
+}
 /*end*/
 
 form .select2-container .select2-selection {
@@ -273,10 +280,12 @@ body form input[type=number]::-webkit-outer-spin-button {
 /*end*/
 
 /******* menu active css ***********/
-header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu {
+header .navbar .navbar-row .navbar-collapse .navbar-right li.main_li {
     position: relative;
+    padding-left: 0;
+    margin-left: 25px;
 }
-header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after {
+header .navbar .navbar-row .navbar-collapse .navbar-right li.main_li.active-menu:after {
     content: "";
     position: absolute;
     height: 4px;
@@ -285,7 +294,7 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li a.active-menu:after
     background-color: #44bde1;
     bottom: -14px;
 }
-.navbar-collapse .navbar-right li a.active-menu:before {
+.navbar-collapse .navbar-right li.main_li.active-menu:before {
     content: "";
     position: absolute;
     top: -20px;

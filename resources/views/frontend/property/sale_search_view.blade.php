@@ -18,7 +18,7 @@
     <div class="rent-listings-bg-img">
         <img src="{{URL::asset('/img/frontend/common_banner.jpg')}}" alt="common_banner img" class="img-responsive">
         <div class="rent-listings-text">
-                <h1>Rent&nbsp;Listings</h1>
+                <h1>Sale&nbsp;Listings</h1>
         </div>
     </div>
 </div>
