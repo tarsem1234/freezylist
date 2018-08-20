@@ -13,6 +13,7 @@
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row">
+                            <h4>My Associates</h4>
                             <?php if ($allAssociates->count()) { ?>
                                 @foreach($allAssociates as $associate)
                                 <div class="col-md-6 col-sm-12">

@@ -12,6 +12,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
+                        <h4>My Profile</h4>
                         <div class="profile-sidebar">
                             <!-- SIDEBAR USERPIC -->
 <!--                            <h4>My Profile</h4> -->

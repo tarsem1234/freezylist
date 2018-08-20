@@ -14,6 +14,7 @@
                     <div class="right-dashboard-div-text">
                         <div class="">
                             <div class="row">
+                                <h4>My Favorites</h4>
                                 <?php if ($favorites->count()) { ?>
                                     @foreach($favorites as $favorite)
                                     <div class="col-md-12 col-sm-12 main-listing-div">

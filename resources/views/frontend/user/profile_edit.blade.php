@@ -23,7 +23,7 @@
             </div>
             <div class="col-sm-9">
                 <div class="nested-div register-page"> 
-<!--                     <h4>Edit Profile</h4> -->
+                  <h4>Edit Profile</h4>
                     <div class="para-text mar-top">                                  
                         <div class="col-lg-12">
                             <div id="profile-pic-box">              <!-- Open Display Profile Image -->
