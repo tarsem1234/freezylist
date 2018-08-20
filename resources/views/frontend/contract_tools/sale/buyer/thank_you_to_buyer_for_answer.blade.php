@@ -25,7 +25,7 @@
                         </ul>                  
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.summaryKeyTermsForTenant')}}"  class="btn btn-blue">Next</a>
+                        <a href="{{route('frontend.summaryKeyTermsForBuyer')}}"  class="btn btn-blue">Next</a>
                     </div>
                     <div class="para-text">
                         <h5 class="first-child">

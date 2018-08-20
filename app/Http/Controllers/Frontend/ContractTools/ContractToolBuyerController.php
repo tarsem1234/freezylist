@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Frontend\ContractTools;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Http\Requests\Frontend\SellerQuestionnaireRequest;
+use App\Http\Requests\Frontend\BuyerQuestionnaireRequest;
 use App\Http\Requests\Frontend\QuestionsSellerPostClosingRequest;
 use App\Http\Requests\Frontend\PropertyConditionDisclaimerRequest;
 use App\Models\Signer;
@@ -14,7 +14,7 @@ use App\Models\PropertyConditionDisclaimer;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\UpdateSaleAgreementBysellerContract;
-use App\Models\SellerQuestionnaire;
+use App\Models\BuyerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
 use Session;
 use Auth;
@@ -22,32 +22,100 @@ use Carbon\Carbon;
 
 class ContractToolBuyerController extends Controller
 {
+
     public function questionSetForBuyer()
     {
         $signers = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
 
         $offerSession = Session::get('OFFER');
 
-        $sellerQuestionnaire = SellerQuestionnaire::where('offer_id',
+        $buyerQuestionnaire = BuyerQuestionnaire::where('offer_id',
                     $offerSession['offer_id'])
                 ->where('user_id', Auth::id())->first();
 
         return view('frontend.contract_tools.sale.buyer.question_set_for_buyer',
-            compact('signers', 'sellerQuestionnaire'));
+            compact('signers', 'buyerQuestionnaire'));
     }
+
+    public function storeQuestionSetForBuyer(BuyerQuestionnaireRequest $request)
+    {
+//        dd($request->all());
+        $offerArray = Session::get('OFFER');
+
+        $data               = $request->all();
+        $buyerQuestionnaire = new BuyerQuestionnaire();
+
+        $buyerQuestionnaire->offer_id          = $offerArray['offer_id'];
+        $buyerQuestionnaire->user_id           = Auth::id();
+        $buyerQuestionnaire->using_VA_or_FHA   = $data['using_VA_or_FHA'];
+        $buyerQuestionnaire->set_specific_date = $data['set_specific_date'];
+        $buyerQuestionnaire->addendum          = $data['addendum'];
+        $buyerQuestionnaire->joint_cowners     = $data['add_signer'];
+
+        if ($data['addendum'] == config('constant.inverse_common_yes_no.Yes')) {
+            $formattedDate = str_replace("/","-",$data['close_date']);
+
+            $buyerQuestionnaire->close_date = date('Y-m-d', strtotime($formattedDate));
+        }
+        if ($data['set_specific_date'] == config('constant.inverse_common_yes_no.Yes')) {
+            $formattedDate = str_replace("/","-",$data['date_of_expiry']);
+
+            $buyerQuestionnaire->date_of_expiry = date('Y-m-d', strtotime($formattedDate));
+        }
+
+        if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
+            if (isset($data['select-email']) && count($data['select-email']) > 1) {
+                $emailIds                     = implode(",",
+                    $data['select-email']);
+                $buyerQuestionnaire->partner = $emailIds;
+            } else {
+                $buyerQuestionnaire->partner = $data['select-email'][0];
+            }
+        }
+        if($buyerQuestionnaire->save()){
+            return redirect()->route('frontend.thankYouToBuyerForAnswer');
+        }
+
+        return redirect()->back();
+    }
+
     public function thankYouToBuyerForAnswer()
     {
         return view('frontend.contract_tools.sale.buyer.thank_you_to_buyer_for_answer');
     }
+
     public function summaryKeyTermsForBuyer()
     {
-        return view('frontend.contract_tools.sale.buyer.summary_key_terms_for_buyer');
+        $offerArray = Session::get('OFFER');
+
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.architechture','property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'buyer' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        },'saleAgreement'])->first();
+        }
+//dd($offer->property->propertyConditionDisclaimer->best_knowledge_explain);
+        return view('frontend.contract_tools.sale.buyer.summary_key_terms_for_buyer',compact('offer'));
     }
 
     public function advisoryToBuyersAndSellers()
     {
+        $offerArray = Session::get('OFFER');
 
-        return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers');
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['buyer','seller','property'])->first();
+        }
+        return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers',compact('offer'));
     }
 
     public function advisoryToBuyersAndSellersThank_you_buyer()
@@ -111,9 +179,46 @@ class ContractToolBuyerController extends Controller
 
         return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
     }
+
     public function thankYouAcceptOffer()
     {
 
         return view('frontend.contract_tools.sale.buyer.thank_you_accept_offer');
+    }
+
+    // Sign Documents
+    public function sdThankYouBuyerForPd()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd');
+    }
+
+    public function sdThankyouPurchaseAgreementByBuyer()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd-thankyou_purchase_agreement_by_buyer');
+    }
+
+    public function sdUpdateSaleAgreementByBuyer()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd-update_sale_agreement_by_buyer');
+    }
+
+    public function sdAdvisoryToBuyersAndSellers()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers');
+    }
+
+    public function sdAdvisoryToBuyersAndSellersThankYouBuyer()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers_thank_you_buyer');
+    }
+
+    public function sdDisclosureByBuyerUpdate()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd_disclosure_by_buyer_update');
+    }
+
+    public function sdSummaryKeyTermsForBuyer()
+    {
+        return view('frontend.contract_tools.sale.sign_documents.sd_summary_key_terms_for_buyer');
     }
 }

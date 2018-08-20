@@ -13,7 +13,11 @@
             </div>
             <div class="col-sm-9">
                 <div id="myform" class="nested-div">
-                    {{ Form::open(['id'=>'question-signer-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
+                    @if(isset($buyerQuestionnaire))
+                    {{ Form::open(['route' => ['frontend.storeQuestionSetForBuyer',$buyerQuestionnaire->id],'id'=>'question-signer-action','role' => 'form']) }}
+                    @else
+                    {{ Form::open(['route'=>'frontend.storeQuestionSetForBuyer', 'id'=>'question-signer-action','class'=>'', 'role' => 'form']) }}
+                    @endif
                     <div id="question-buyer-step1">
                         <div class="heading-text"> 
                             <h2>Questions Set For Buyer</h2>
@@ -22,9 +26,27 @@
                             <div>
                                 <div>
                                     <h5 class="first-child">1. Will you be using a VA or FHA Loan?</h5>
-                                    <input type="radio" name="using_VA_or_FHA" id="loan_yes" value="Yes" required>
+                                    <input type="radio" name="using_VA_or_FHA" id="loan_yes" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->using_VA_or_FHA
+                                            == config('constant.inverse_common_yes_no.Yes')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.Yes')}}" required>
                                     <label for="loan_yes">Yes</label>
-                                    <input type="radio" name="using_VA_or_FHA" id="loan_no" value="no" required>
+                                    <input type="radio" name="using_VA_or_FHA" id="loan_no" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->using_VA_or_FHA
+                                            == config('constant.inverse_common_yes_no.No')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.No')}}" required>
                                     <label for="loan_no">No</label>
                                     <p><i>(Note: If you are not sure, Select "Yes")</i></p>
                                     <div class="error-validations form-group">
@@ -34,10 +56,26 @@
 
                                 <div>
                                     <h5>2. Do you have a specific date which you would like to close on the property? </h5>
-                                    <input type="radio" name="addendum" id="specific_dateyes" value="Yes" required>
+                                    <input type="radio" name="addendum" id="specific_dateyes" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->addendum == config('constant.inverse_common_yes_no.Yes')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.Yes')}}" required>
                                     <label for="specific_dateyes">Yes</label>
 
-                                    <input type="radio" name="addendum" id="specific_dateno" value="no" required>
+                                    <input type="radio" name="addendum" id="specific_dateno" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->addendum == config('constant.inverse_common_yes_no.No')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.No')}}" required>
                                     <label for="specific_dateno">No</label>
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="addendum"></label>
@@ -45,10 +83,10 @@
                                     <div  id="specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, When would you like to close?</p>
-                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="" required>                    
+                                            <input type="text" id="datepicker1" class="form-control" placeholder="" name="close_date"  value="" required>
                                             <p><i>(Typically 30 days - please allow a sufficient Due Diligence Period)</i></p>
                                             <div class="error-validations form-group">
-                                                <label class="error" id="add_signer-error" for="date_of_occupancy"></label>
+                                                <label class="error" id="add_signer-error" for="datepicker1"></label>
                                             </div>  
                                         </div>
                                     </div>
@@ -60,9 +98,27 @@
                                 </div>        
                                 <div>  
                                     <h5>3. Would you like to include an offer expiration date?  </h5>
-                                    <input type="radio" name="set_specific_date" id="set_specific_dateyes" value="Yes" required>
+                                    <input type="radio" name="set_specific_date" id="set_specific_dateyes" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->set_specific_date
+                                            == config('constant.inverse_common_yes_no.Yes')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.Yes')}}" required>
                                     <label for="set_specific_dateyes">Yes</label>
-                                    <input type="radio" name="set_specific_date" id="set_specific_dateno" value="no" required>
+                                    <input type="radio" name="set_specific_date" id="set_specific_dateno" <?php
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->set_specific_date
+                                            == config('constant.inverse_common_yes_no.No')) {
+                                            ?>
+                                                   checked="checked"
+                                                   <?php
+                                               }
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.No')}}" required>
                                     <label for="set_specific_dateno">No</label>
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="set_specific_date"></label>
@@ -70,10 +126,10 @@
                                     <div  id="set_specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, Please note the date of expiry?</p>
-                                            <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="" required>                    
+                                            <input type="text" id="datepicker2" class="form-control" placeholder="" name="date_of_expiry"  value="" required>
                                             <p><i>(Typically 3-5 days) </i></p>
                                             <div class="error-validations form-group">
-                                                <label class="error" id="add_signer-error" for="date_of_occupancy"></label>
+                                                <label class="error" id="add_signer-error" for="datepicker2"></label>
                                             </div>
                                         </div>
                                     </div>
@@ -105,20 +161,20 @@
                                 <p class="first-child">Do you intend to own this property jointly (With Spouse/Co-Owners?) [Optional]</p>
                                 <p><i>(The adage for married users is "One to Buy; Two to Sell)</i></p>
                                 <div class="radio-btns">   
-                                    <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
+                                    <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.Yes')}}" id = 'yes-radio-btn'
                                     <?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
                                             ?>
                                                    checked="checked" <?php
                                                }
                                            }
                                            ?> required>
                                     <label for="yes-radio-btn" class='label-yes'>Yes</label>
-                                    <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.No')" id='no-radio-btn'
+                                    <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.No')}}" id='no-radio-btn'
                                     <?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
+                                    if ($buyerQuestionnaire) {
+                                        if ($buyerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
                                             ?>
                                                    checked="checked" <?php
                                                }
@@ -141,9 +197,10 @@
                                 </div>
                             </div>
                             <?php
-                            if (isset($sellerQuestionnaire)) {
-                                if ($sellerQuestionnaire->partners) {
-                                    $selectedEmails = explode(',', $sellerQuestionnaire->partners);
+                            if (isset($buyerQuestionnaire)) {
+                                if ($buyerQuestionnaire->partners) {
+                                    $selectedEmails = explode(',',
+                                        $buyerQuestionnaire->partners);
                                 }
                             }
                             ?>
@@ -214,47 +271,39 @@
 <script>
 $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
-    /*questions_set_for_seller*/
-    $('#datepicker').datepicker();
-    $("input[name='addendum']").click(function () {
-        if ($("#specific_dateyes").is(":checked")) {
-            $("#specific_date").show();
-        } else {
-            $("#specific_date").hide();
-        }
+    $('#datepicker1').datepicker();
+    $('#datepicker2').datepicker();
+
+    if ($('#specific_dateyes').is(":checked")) {
+        $("#specific_date").show();
+    }
+    if ($('#set_specific_dateyes').is(":checked")) {
+        $("#set_specific_date").show();
+    }
+
+    $("#specific_dateyes").click(function () {
+        $('#specific_date').show();
+    });
+    $("#specific_dateno").click(function () {
+        $('#specific_date').hide();
+        $('#datepicker1').val('');
+        $('#specific_date_no').show();
     });
 
-    $("input[name='addendum']").click(function () {
-        if ($("#specific_dateno").is(":checked")) {
-            $("#specific_date_no").show();
-        } else {
-            $("#specific_date_no").hide();
-        }
+    $("#set_specific_dateyes").click(function () {
+        $('#set_specific_date').show();
     });
-
-    $("input[name='set_specific_date']").click(function () {
-        if ($("#set_specific_dateyes").is(":checked")) {
-            $("#set_specific_date").show();
-        } else {
-            $("#set_specific_date").hide();
-        }
-    });
-
-    $("input[name='set_specific_date']").click(function () {
-        if ($("#set_specific_dateno").is(":checked")) {
-            $("#set_specific_date_no").show();
-        } else {
-            $("#set_specific_date_no").hide();
-        }
+    $("#set_specific_dateno").click(function () {
+        $('#set_specific_date').hide();
+        $('#datepicker2').val('');
+        $('#set_specific_date_no').show();
     });
     /*end*/
 
-    /*add_signers_contract_sale_seller*/
+    /*add_signers_contract_sale_buyer*/
 
     $("#question-signer-submit").click(function () {
-        if ($('#select-email').val() !== '') {
-            $("#question-signer-action").submit();
-        }
+        $("#question-signer-action").submit();
     });
     $(".show-yes-radio-btn").hide();
     $(document).on('click', '.btn-nxt-submit', function () {
@@ -326,9 +375,6 @@ $(document).ready(function () {
     });
     /*end*/
 
-}); 
-$("input[type=radio]").on("click", function() {
-  $("input").val("");
-}); 
+});
 </script>
 @endsection

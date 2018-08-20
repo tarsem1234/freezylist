@@ -164,7 +164,7 @@ if (!function_exists('homeRoute')) {
     function getCityName($id)
     {
         $city = App\Models\City::where('id', $id)->first();
-        return $city->name;
+        return $city->city;
     }
 
     function findState($id)

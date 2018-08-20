@@ -247,6 +247,13 @@ class OfferController extends Controller
                         $query->latest();
                     }])->first();
         }
+        $offerArray = [
+            'offer_id'=> $offer->id,
+            'type'=>$offer->property->property_type
+        ];
+
+        Session::put('OFFER',$offerArray);
+        Session::put('PROPERTY',$offer->property_id);
 
         return view('frontend.offer.sent_offer_view',
             ['offer' => $offer, 'owner' => $owner]);

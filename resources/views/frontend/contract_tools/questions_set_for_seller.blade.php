@@ -161,7 +161,7 @@
                         <p class="first-child">Are you married AND/OR do you own this property jointly (Are there any Co-Owners?)</p>
                         <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                         <div class="radio-btns">   
-                           <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.Yes')" id = 'yes-radio-btn'
+                           <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.Yes')}}" id = 'yes-radio-btn'
                            <?php
                            if ($sellerQuestionnaire) {
                               if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
@@ -171,7 +171,7 @@
                                   }
                                   ?> required>
                            <label for="yes-radio-btn" class='label-yes'>Yes</label>
-                           <input type="radio" name='add_signer' value="config('constant.inverse_common_yes_no.No')" id='no-radio-btn'
+                           <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.No')}}" id='no-radio-btn'
                            <?php
                            if ($sellerQuestionnaire) {
                               if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
