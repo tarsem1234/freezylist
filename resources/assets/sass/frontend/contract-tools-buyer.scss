@@ -8,10 +8,24 @@
         box-shadow: none;  
     }
     .form-group {
+        .signature {
+            margin-bottom: 20px;
+            .signature-button{
+                background: #92c800;
+                border:1px solid #92c800;
+                color: #FFF;
+                padding: 6px 15px;
+                border-radius: 5px;
+                font-size: 15px;
+            }
+            .signature-model{
+                padding: 25px;
+            }
+        }
         .checkbox {
             .styled-checkbox + label {
                 margin-bottom: 0px  ! important;
-                 margin-top: 0px  ! important;
+                margin-top: 0px  ! important;
             }
         }
         .text-height { 
@@ -28,4 +42,3 @@
         }
     }   
 }
-  

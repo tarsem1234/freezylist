@@ -71,7 +71,7 @@
                         </div>                                   
                     </div>                     
                     <div class="bottom_btns pull-right btns-green-blue">
-                        <a href="{{route('frontend.advisoryToBuyersAndSellers')}}" class="btn btn-blue">Proceed To Sign Documents</a>
+                        <a href="{{route('frontend.sdAdvisoryToBuyersAndSellers')}}" class="btn btn-blue"> Proceed To Sign Documents</a>
                     </div>
                 </div>
             </div> 

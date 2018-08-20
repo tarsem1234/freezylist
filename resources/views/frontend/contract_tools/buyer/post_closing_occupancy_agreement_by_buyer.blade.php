@@ -64,8 +64,10 @@
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
+                                <div class="col-md-12">
                                     <p><b>5.</b> Buyer shall, at Buyer's sole expense, maintain and repair the heating and cooling systems including ventilation and ducts,plumbing, electrical wiring, roof and structural components of the Property and all appliances in the Property owned by Buyer, and the lawn sprinkler system, if any. Seller shall be responsible for any misuse, waste, neglect or damage to the Property or personal property on the Property caused by Seller or Seller's family or visitors.</p>
-                                </div><!--col-md-12-->                           
+                                </div><!--col-md-12--> 
+                            </div>                          
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <p><b>6.</b> Upon reasonable prior notice to Seller, Buyer shall have access to the Property at all reasonable times and Buyer, or Buyer's designee, may enter the Property without interference or disturbing Seller's possession of the Property. Buyer shall have the right, but not the obligation, to restore the Property and any items of personal property owned by Buyer to the same condition of repair and cleanliness as existed at the date of this Agreement, or Closing, whichever shall be later, and, in such event, Seller shall pay Buyer, in addition to the rent, the costs of such repair or replacement.</p>

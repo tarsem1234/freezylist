@@ -37,7 +37,7 @@ body {
 } 
 .select select::-ms-expand {
     display: none   !important;
-}
+} 
 input { 
     text-transform: uppercase;
 }
@@ -70,8 +70,6 @@ select{
     text-decoration: none ! important; 
     box-shadow: none ! important;
     outline: none ! important;
-    color: #92c800;
-    border-color: #92c800;
     background-color: #fff; 
 } 
 @media screen and (max-width: 992px) {
