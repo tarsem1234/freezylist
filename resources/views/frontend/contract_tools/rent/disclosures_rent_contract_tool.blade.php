@@ -3213,11 +3213,9 @@
                   </div>
                   <div class="btns-green-blue btns-text-align-right">
                      <div class="col-sm-12">
-                        @if(isset($property->disclosure))
-                        <input type="submit" class="btn button btn-blue" name="submit" value="Update">
-                        @else
-                        <input type="submit" class="btn button btn-blue" name="submit" value="Submit">
-                        @endif
+                        <!--<input type="submit" class="btn button btn-blue" name="submit" value="Update">-->
+                        <a href="{{route('frontend.thankyouDiscloserTool')}}" class="btn button btn-blue">Update</a>
+
                      </div>
                   </div>
                   {{Form::close()}}

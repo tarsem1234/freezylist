@@ -300,7 +300,7 @@
                   <div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                           <a href="{{route('frontend.thankyouLeaseAgreementTenant')}}" class="btn btn-blue">Submit</a>
+                           <a href="{{route('frontend.thankyouLeaseAgreementLandlord')}}" class="btn btn-blue">Submit</a>
                         </div>
                      </div>
                   </div>

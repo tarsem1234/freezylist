@@ -25,11 +25,11 @@
                   <p>We highly recommend using our application to prepare your contracts, as our fees are nominal and the results are amazing! There is absolutely NO RISK to you!</p>
                   <p>That being said, we want to help either way! If you prefer, we will provide you with our templates free of charge- just print and prepare. (Please visit our Document Portal for our contract templates)</p>
                   <p>Would you like to use our proprietary contract tools? (Recommended)</p>
-                  
+
                </div>
                <div class="btns-green-blue">
-                   <a href="#" class="btn btn-green">Yes</a>
-                  <a href="#" class="btn btn-blue">No</a>
+                  <a href="{{route('frontend.questionsToLandlord')}}" class="btn btn-green">Yes</a>
+                  <a href="{{route('frontend.documentPortal')}}" class="btn btn-blue">No</a>
                </div>
             </div>
          </div>

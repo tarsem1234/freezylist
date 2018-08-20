@@ -121,7 +121,8 @@
                         </div>
                      </div>
                      <div class="btns-green-blue">
-                        <button type="button" id="question-signer-rent-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                        <!--<button type="button" id="question-signer-rent-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>-->
+                        <a href="{{route('frontend.thankYouToLandlordForAnswer')}}" id="question-signer-rent-submit" class="btn btn-blue button btn-nxt-submit">Submit</a>
                      </div>
                   </div>
                </div>
@@ -195,11 +196,11 @@ $(document).ready(function () {
    });
 
 
-   $("#question-signer-rent-submit").click(function () {
-      if ($('#select-email').val() !== '') {
-         $("#question-signer-rent-action").submit();
-      }
-   });
+//   $("#question-signer-rent-submit").click(function () {
+//      if ($('#select-email').val() !== '') {
+//         $("#question-signer-rent-action").submit();
+//      }
+//   });
 
    $(document).on('click', '.btn-nxt-submit', function () {
       form = $('#question-signer-rent-action input, textarea,select');

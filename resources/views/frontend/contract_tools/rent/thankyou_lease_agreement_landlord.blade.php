@@ -28,7 +28,7 @@
                   <h5>Currently, an email has been sent to the primary tenant to begin their process - Keep Open Communication!.</h5>
                </div>
                <div class="btns-green-blue">
-                  <a href="" class="btn btn-blue">Click Here To Return To Your Account</a>  
+                  <a href="{{route('frontend.recieved.offers')}}" class="btn btn-blue">Click Here To Return To Your Account</a>  
                </div><!--</btns-green-blue>-->
             </div>
          </div>
