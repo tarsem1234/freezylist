@@ -60,10 +60,10 @@ body {
         font-weight: 400;
         padding-left: 30px;
         text-align: left;
-        padding-left: 10px;
+        padding-left: 30px;
     }
     td {
-        padding-right: 10px;
+        padding-right: 30px;
         .active{
             background: transparent;
         }
@@ -338,7 +338,7 @@ td.active {
     .profile-sidebar {
         background: #fbfbfb;
         padding: 20px;
-        margin-bottom: 20px;
+        margin-top: 20px;
         display: inline-block;
         width: 100%;
     }
@@ -861,7 +861,7 @@ td.active {
     color: #25bbe2;
     font-size: 13px;
     outline: none;
-}
+} 
 
 .no-data{
     text-align: center;

@@ -16,7 +16,7 @@
                     <div class="profile right-dashboard-div-text">
                         <div class="row"> 
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                <h4>Send Requests</h4>
+                                <h4>My Sent Requests</h4>
                             </div>
                         </div>
                         <div class="">

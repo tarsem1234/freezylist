@@ -14,11 +14,13 @@
                     <div class="right-dashboard-div-text">
                         <div class="">
                             <div class="row">
+                                <div class="col-md-12 col-sm-12">
                                 <h4>My Favorites</h4>
+                                </div>
                                 <?php if ($favorites->count()) { ?>
                                     @foreach($favorites as $favorite)
                                     <div class="col-md-12 col-sm-12 main-listing-div">
-                                        <div class="">
+                                        <div class="row">
                                             <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$favorite->id}}"><i class="fa fa-times-circle"></i></span></div>
                                             <!-- Modal -->
                                             <div class="modal fade" id="myModal-{{$favorite->id}}" role="dialog">

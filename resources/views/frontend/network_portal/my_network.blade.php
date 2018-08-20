@@ -5,18 +5,18 @@
 <style>#myassociates{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-<div class="dashboard-page associates profile-view">    
+<div class="dashboard-page associates profile-view signer-page">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="row">
+                        <div class="">
                             <h4>My Associates</h4>
                             <?php if ($allAssociates->count()) { ?>
                                 @foreach($allAssociates as $associate)
-                                <div class="col-md-6 col-sm-12">
+                                <div class="col-md-6 col-sm-12 no-padding">
                                     <div class="profile-sidebar">
                                         <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$associate->id}}"><i class="fa fa-times-circle"></i></span></div>
                                         <!-- Modal -->
