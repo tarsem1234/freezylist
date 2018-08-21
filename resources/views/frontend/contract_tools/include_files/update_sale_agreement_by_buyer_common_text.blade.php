@@ -1,30 +1,42 @@
-
+<?php
+if (isset($offer->saleCounterOffers[0])) {
+    $purchasePrice = $offer->saleCounterOffers[0]->counter_offer_price;
+}
+?>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="pprice1" value="" readonly="readonly"></span>
-        Dollars, to be paid in cash or equivalent good funds at closing.</p> 
+        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{isset($purchasePrice)?$purchasePrice:$offer->tentative_offer_price}}" readonly="readonly"></span>
+            Dollars, to be paid in cash or equivalent good funds at closing.</p>
+    </div><!--col-md-12-->
+</div>
+<?php
+if ($offer->sellerQuestionnaire->earnest_money == config('constant.inverse_common_yes_no.No')) {
+    $noEarnestMoney = "";
+}
+if ($offer->sellerQuestionnaire->real_estate_agent == config('constant.inverse_common_yes_no.No')) {
+    $norealEstateAgent = "";
+}
+?>
+<div class="form-group">
+    <div class="col-md-12">
+        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}" readonly="readonly"></span>
+            valid check or money order payable to Escrow Agent:  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}" readonly="readonly"></span>
+            whose address is:<span class="text-readonly"><input type="text" class="readonly" id="text-form-input"  value="{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->agent_name }}" readonly="readonly"></span>
+            will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
     </div><!--col-md-12-->
 </div>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="emoney" value="" readonly="readonly"></span>  
-        valid check or money order payable to Escrow Agent:  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agent" value="" readonly="readonly"></span>
-        whose address is:<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>  
-        will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
-    </div><!--col-md-12-->
-</div>
-<div class="form-group">
-    <div class="col-md-12">
-        <h5>(f) CLOSING, EXPIRATION, & POSSESSION DATE: </h5><p>  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="pdate" value="" readonly="readonly"></span>
-        This is the date that the sale will be closed, or this Agreement will expire on this date at 11:59 PM. If this is not a business day, this date will be extended to the next business day. Any other change in this date must be agreed to in writing by all parties. Possession of the entire property will be given to the Buyer at the time of closing, unless a different time of possession is agreed to in a separate Occupancy Agreement.</p>
+        <h5>(f) CLOSING, EXPIRATION, & POSSESSION DATE: </h5><p>  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->created_at->addMonth()}}" readonly="readonly"></span>
+            This is the date that the sale will be closed, or this Agreement will expire on this date at 11:59 PM. If this is not a business day, this date will be extended to the next business day. Any other change in this date must be agreed to in writing by all parties. Possession of the entire property will be given to the Buyer at the time of closing, unless a different time of possession is agreed to in a separate Occupancy Agreement.</p>
     </div><!--col-md-12-->
 </div>
 <div class="form-group">
     <div class="col-md-12">
         <h5> (g) ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>                                        
-        <textarea type="text" id="optional_message" class="form-control text-height" required="" name="household_items" placeholder="Living sofa set" value="Living sofa set" readonly="readonly"></textarea>
-        <input class="form-control" placeholder="Items that are not included in the sale:" name="notincludedinsale" type="text" value="" readonly="readonly">   
-        <input class="form-control" placeholder="Leased items:" name="leaseditems" type="text" value="" readonly="readonly">
+        <textarea type="text" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->sellerQuestionnaire->household_items??""}}</textarea>
+        <input class="form-control" type="text" value="{{$offer->saleAgreement->not_included_insale??""}}" readonly="readonly">
+        <input class="form-control" type="text" value="{{$offer->saleAgreement->leased_items??""}}" readonly="readonly">
     </div><!--col-md-12-->
 </div>              
 <div class="form-group">
@@ -48,11 +60,11 @@
     <div class="col-md-12">
         <h5>(k) SPECIAL STIPULATIONS:</h5><p>  The following special stipulations, if in conflict with any language contained within the pages of this Purchase and Sale Agreement, will control:</p>
         <p>Stipulation (A)</p>
-        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>
+        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"")}}</textarea>
         <p>Stipulation (B)</p>
-        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>
+        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):""}}</textarea>
         <p>Stipulation (C)</p>
-        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" required="" name="household_items" value="" readonly="readonly"></textarea>       
+        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->contingencies_explain??""}}</textarea>
     </div><!--col-md-12-->
 </div>
 <div class="form-group">
@@ -116,63 +128,122 @@
 </div>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(u) REAL ESTATE COMMISSIONS:    </h5><p> REAL ESTATE COMMISSIONS: Seller authorizes closing company to debit Seller and pay commissions as follows at closing: Real Estate Firm Name: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span> 
-        will receive <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span> 
-        % of the purchase price. Licensee’s Name and Contact Information: 
-        <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>
-        . Other Real Estate Firm Name (if any):<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>  
-        will receive  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>
-        % of the purchase price. Other Licensee’s Name (if any) and Contact Information: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span> 
-        .</p>
+        <h5>(u) REAL ESTATE COMMISSIONS:    </h5><p> REAL ESTATE COMMISSIONS: Seller authorizes closing company to debit Seller and pay commissions as follows at closing: Real Estate Firm Name: 
+            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->real_estate_firm_name??""}}" readonly="readonly"></span>
+            will receive <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->commission??""}}" readonly="readonly"></span>
+            % of the purchase price. Licensee’s Name and Contact Information:
+            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{($offer->sellerQuestionnaire->agent_name. " " . $offer->sellerQuestionnaire->agent_phone)?:""}}" readonly="readonly"></span>
+            . Other Real Estate Firm Name (if any):<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>
+            will receive  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>
+            % of the purchase price. Other Licensee’s Name (if any) and Contact Information: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="agentaddress" value="" readonly="readonly"></span>
+            .</p>
     </div><!--col-md-12-->
 </div>
-
+<?php if(isset($offer->saleAgreement)){
+                       $addendas= explode(',', $offer->saleAgreement->addenda);
+                   }  ?>
 <div class="form-group">
     <div class="col-md-12">
         <h5>(v)  ADDENDA, ATTACHMENTS, EXHIBITS, DISCLAIMERS, AND DISCLOSURES:   </h5>
     </div><!--col-md-12-->
     <div class="col-md-12">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure" name="addenda[]" id="addenda" disabled="disabled">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="addenda" disabled="disabled">
             <label for="addenda">Lead-Based Paint Disclosure<b> (required for housing constructed before 1978)</b> </label>
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox"  value="Occupancy Agreement" name="addenda[]" id="Occupancy" checked="checked">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="Occupancy" disabled="disabled">
             <label for="Occupancy">Post-Closing Occupancy Agreement /or Existing Lease Agreement<b> (See Stipulation B above)</b> </label>
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12 clearfix">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox" value="VA/FHA Loan Addendum" name="addenda[]" id="Addendum" checked="checked">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="Addendum" disabled="disabled">
             <label for="Addendum">VA/FHA Loan Addendum<b> (required if sale involves VA or FHA financing)</b> </label>
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12 clearfix">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox" value="Advisory to Buyers and Sellers" name="addenda[]" id="Advisory" checked="checked">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Advisory to Buyers and Sellers')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="Advisory" disabled="disabled">
             <label for="Advisory">Advisory to Buyers and Sellers </label>
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12 clearfix">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox"  value="Addendum" name="addenda[]" id="Stipulations" disabled="disabled">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Addendum')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="Stipulations" disabled="disabled">
             <label for="Stipulations">Addendum (extra page for additional Special Stipulations, if needed) </label>                                           
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12 clearfix">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox"  value="" name="other" id="other" disabled="disabled">
+            <input type="checkbox" class="styled-checkbox" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Other')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> id="other" disabled="disabled">
             <label for="other">Other</label> 
             <h5 for="other"></h5>
-            <input type="text" class="form-control" id="text-form-input"  name="other" value="" readonly="readonly">
+            <input type="text" class="form-control" id="text-form-input" readonly="readonly" value="{{$pffer->saleAgreement->other??""}}">
             <p>And the following is integral to the residential Purchase and Sale Agreements:</p>
         </div>
     </div><!--col-md-12-->
     <div class="col-md-12 clearfix">
         <div class="checkbox">                                       
-            <input type="checkbox" class="styled-checkbox" name="property_includes[]" id="Range" value="Range" checked="checked">
+            <input type="checkbox" class="styled-checkbox" id="Range" <?php
+                           if(isset($addendas) && $addendas){
+                               foreach ($addendas as $addenda){
+                                   if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Tennessee Residential Property Condition Disclosure')){ ?>
+                                        checked="checked"
+                                            <?php }
+                               }
+                           }
+                           ?> disabled="disabled">
             <label for="Range">Residential Property Condition Disclosure </label>
         </div>
     </div><!--col-md-12--> 
@@ -189,8 +260,9 @@
 </div>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(y) OFFER EXPIRATION DATE & TIME:  </h5><p><span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="offerexpiration" value="" readonly="readonly"></span>   
-        .If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
+        <h5>(y) OFFER EXPIRATION DATE & TIME:  </h5><p><span class="text-readonly">
+                <input type="text" class="readonly" id="text-form-input" name="offerexpiration" value="" readonly="readonly"></span>
+            .If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
     </div><!--col-md-12-->
 </div>  
 

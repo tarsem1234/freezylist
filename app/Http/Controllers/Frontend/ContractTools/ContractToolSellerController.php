@@ -153,21 +153,9 @@ class ContractToolSellerController extends Controller
 
     public function updateSaleAgreementBysellerContract()
     {
-//        dd(Session::get('OFFERID'));
-
         $offerArray = Session::get('OFFER');
 
-        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
-            $offer  = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property', 'seller' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile',
-                                'business_profile');
-                        }, 'buyer' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }])->first();
-        } elseif ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer   = SaleOffer::where('id', $offerArray['offer_id'])
                     ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
@@ -181,11 +169,12 @@ class ContractToolSellerController extends Controller
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
                         },'saleAgreement'])->first();
-        }
-//        dump($offer->toArray());
-
         return view('frontend.contract_tools.update_sale_agreement_byseller_contract',
             compact('offer'));
+        }
+//        dump($offer->toArray());
+        return redirect()->back();
+
     }
 
     public function thankyouPurchaseAgreement()

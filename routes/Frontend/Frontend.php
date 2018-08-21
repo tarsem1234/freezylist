@@ -153,13 +153,13 @@ Route::group(['middleware' => 'auth'],
     Route::get('counter-offer/accept/{id}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
     Route::get('counter-offer/reject/{id}', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
-    // independent from contract tools
-    Route::get('disclosure-by-seller-update/{id?}', 'ContractToolController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
-    Route::get('lead-based-paint-hazards/{id?}', 'ContractToolController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
-    Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
 
     Route::group(['namespace' => 'ContractTools'],
         function () {
+    // independent from contract tools
+    Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
+    Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
+    Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
 
     // Contract Tools Sale    //Seller
     Route::get('contract-tools', 'ContractToolSellerController@contractTools')->name('contractTools');

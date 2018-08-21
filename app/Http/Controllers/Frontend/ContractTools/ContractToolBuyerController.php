@@ -113,7 +113,7 @@ class ContractToolBuyerController extends Controller
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer','seller','property'])->first();
+                    ->with(['buyer.user_profile','buyer.business_profile','seller.user_profile','seller.business_profile','property'])->first();
         }
         return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers',compact('offer'));
     }
@@ -144,8 +144,26 @@ class ContractToolBuyerController extends Controller
 
     public function updateSaleAgreementBybuyer()
     {
+        $offerArray = Session::get('OFFER');
 
-        return view('frontend.contract_tools.sale.buyer.update_sale_agreement_by_buyer');
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'buyer' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        },'saleAgreement'])->first();
+        return view('frontend.contract_tools.sale.buyer.update_sale_agreement_by_buyer',compact('offer'));
+        }
+//        dump($offer->toArray());
+        return redirect()->back();
     }
 
     public function thankyouPurchaseAgreementByBuyer()
@@ -154,9 +172,29 @@ class ContractToolBuyerController extends Controller
         return view('frontend.contract_tools.sale.buyer.thankyou_purchase_agreement_by_buyer');
     }
 
-    public function disclosureByBuyerUpdate()
+    public function disclosureByBuyerUpdate($id = null)
     {
+        $propertyData = Session::get('PROPERTY');
+        if (isset($propertyData) && $propertyData) {
+            $property = Property::where('id', $propertyData)
+                    ->with('architechture', 'disclosure')->first();
+        }
 
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+        $diffInYears = null;
+//        dump($property->toArray());
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
+            return view('frontend.contract_tools.sale.buyer.disclosure_by_buyer_update',
+                compact('diffInYears', 'property'));
+        }
         return view('frontend.contract_tools.sale.buyer.disclosure_by_buyer_update');
     }
 

@@ -18,22 +18,22 @@
                     <div class="para-text row">   
                         <form>
                             <div class="col-md-12">
-                                <h4 class="first-child">PROPERTY ADDRESS:</h5>
+                                <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                            <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" type="text" readonly="readonly">
                                     </div>
 
                                     <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                           <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" type="text" readonly="readonly">
                                     </div>
                                     <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
+                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" type="number" readonly="readonly">
                                     </div>
-                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly" placeholder="freezylist buyer name">
-                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly" placeholder="freezylist seller name"> 
+                                    <input type="text" class="form-control" value="{{$offer->buyer->user_profile?$offer->buyer->user_profile->full_name:$offer->buyer->business_profile->company_name}}" readonly="readonly" placeholder="freezylist buyer name">
+                                    <input type="text" class="form-control" value="{{$offer->seller->user_profile?$offer->seller->user_profile->full_name:$offer->seller->business_profile->company_name}}" readonly="readonly" placeholder="freezylist seller name">
                                     <h5>**It is strongly recommended that Buyers and Sellers include appropriate contingency or other clauses in all Purchase and Sale Agreement offers with respect to these or any other items of concern, and that all such contingencies should include enough time to get a professional evaluation of these items.**</h5>
                             </div><!--col-md-12-->
                             <div class="include-text">

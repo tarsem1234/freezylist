@@ -252,9 +252,10 @@ class OfferController extends Controller
             'type'=>$offer->property->property_type
         ];
 
+        Session::forget('OFFER');
+        Session::forget('PROPERTY');
         Session::put('OFFER',$offerArray);
         Session::put('PROPERTY',$offer->property_id);
-
         return view('frontend.offer.sent_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
     }
@@ -278,7 +279,8 @@ class OfferController extends Controller
             'offer_id'=> $offer->id,
             'type'=>$offer->property->property_type
         ];
-
+        Session::forget('OFFER');
+        Session::forget('PROPERTY');
         Session::put('OFFER',$offerArray);
         Session::put('PROPERTY',$offer->property_id);
 

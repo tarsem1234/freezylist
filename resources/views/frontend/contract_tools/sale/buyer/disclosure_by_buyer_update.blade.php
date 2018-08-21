@@ -18,7 +18,7 @@
                     <div class="para-text row mar-top">                         
                         <form>
                             <div class="include-text">
-                                @include('frontend.contract_tools.include_files.disclosure_by_buyer_update_common_text')
+                                @include('frontend.contract_tools.include_files.disclosure_by_buyer_update_common_text',['property'=>$property,'diffInYears'=>$diffInYears])
                             </div>                           
                             <div class="col-sm-12">
                                 <div class="btns-green-blue btns-text-align-right">

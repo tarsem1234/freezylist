@@ -42,10 +42,7 @@
                            <input type="text" class="form-control" id="inputPassword3" placeholder="Address" value="{{($offer->property->townhouse_apt??"") . ", ".($offer->property->street_address??"")}}" readonly="readonly">
                         </div>
                         <div class="form-group">
-                           <input id="city" class="form-control" placeholder="City" value="<?php
-                           $city = city($offer->property->city_id);
-                           echo $city->city;
-                           ?>" type="text" readonly="readonly">
+                           <input id="city" class="form-control" placeholder="City" value="<?php echo getCityName($offer->property->city_id); ?>" type="text" readonly="readonly">
                         </div>
 
                         <div class="form-group">
@@ -115,18 +112,6 @@
                         <h5>(j)  HOME PROTECTION PLANS:</h5><p> Home Protection plans available for purchase are<b> waived, unless</b> addressed in Special Stipulations. Buyer and Seller understand that an administrative fee may be paid to the Real Estate Company if plan is purchased.</p>
                      </div><!--col-md-12-->
                   </div>
-
-                  <?php
-                  if (isset($offer->closing_cost_requested) && !empty($offer->closing_cost_requested)) {
-                     $stipulationA = null;
-                     if ($offer->percentage_of_price) {
-                        $stipulationA = $offer->percentage_of_price;
-                     } elseif ($offer->fixed_amount) {
-                        $stipulationA = $offer->percentage_of_price;
-                     }
-                  }
-                  ?>
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h5>(k)  SPECIAL STIPULATIONS:</h5><p>  The following special stipulations, if in conflict with any language contained within the pages of this Purchase and Sale Agreement, will control:</p>
@@ -340,7 +325,8 @@
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(y)  OFFER EXPIRATION DATE & TIME:  </h5><p> <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="offer_expiration" value="" readonly="readonly"></span>
+                        <h5>(y)  OFFER EXPIRATION DATE & TIME:  </h5><p> <span class="text-readonly">
+                                <input type="text" class="readonly" id="text-form-input" name="offer_expiration" value="" readonly="readonly"></span>
                            . If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                      </div><!--col-md-12-->
                   </div>
