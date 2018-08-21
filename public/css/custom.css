@@ -67,11 +67,14 @@ ul.q_options {
 }
 #calendar .fc-day-number {
     color: #000;    
-    padding: 16% 43%;
     cursor: pointer;
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
 }
 #calendar .fc-row.fc-week {
-    height: 60px !important;
+    height: auto !important;
+    min-height: 49px;
 }
 #calendar .fc-scroller.fc-day-grid-container{
     height: auto !important;
@@ -82,3 +85,10 @@ ul.q_options {
 div#vue-page .fa-spin {
     margin-top: 6px;
 }
+
+td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
+
+#availablity_modal .modal-body {
+    padding: 15px !important;
+}
+

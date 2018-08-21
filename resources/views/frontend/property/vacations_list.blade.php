@@ -65,8 +65,7 @@
                                                         $availableWeeks[] = $weak->available_week;
                                                     }
 
-                                                    $weeks = implode(", ",
-                                                        $availableWeeks);
+                                                    $weeks = implode(", ", $availableWeeks);
                                                     ?>
                                                     <p>Available Week(s) : {{ $weeks }}</p>
                                                     @else
@@ -106,7 +105,7 @@
                                                 <div class="text-center">
                                                     <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
                                                     <a href="{{route('frontend.vacationCreate',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
-                                                    <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                    <a href="{{route('frontend.manageVacationAvailabilty', $property->id)}}" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
                                                 </div>
                                             </div>
                                         </div><!--profile-sidebar-->

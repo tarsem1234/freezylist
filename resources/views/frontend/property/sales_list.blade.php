@@ -96,7 +96,7 @@
                                                 <div class="text-center">
                                                     <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
                                                     <a href="{{route('frontend.saleCreate',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
-                                                    <a href="#" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
+                                                    <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
                                                     <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button4">ADD DISCLOSURE</a>
                                                     <a href="#" class="btn btn-default link-button5">ADD LEAD-BASED PAINT HAZARDS</a>
                                                 </div>

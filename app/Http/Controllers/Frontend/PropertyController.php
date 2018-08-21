@@ -57,8 +57,6 @@ class PropertyController extends Controller {
                         ->where('status', config('constant.inverse_property_status.Available'))
                         ->with(['user', 'architechture', 'latestImage', 'additional_information'])
                         ->latest()->get();
-        dump($properties->toArray());
-
         return view('frontend.property.sales_list', ['properties' => $properties]);
     }
 
@@ -66,7 +64,6 @@ class PropertyController extends Controller {
         $properties = VacationProperty::where('user_id', Auth::id())
                         ->where('status', config('constant.inverse_property_status.Available'))
                         ->with('images', 'availableWeeks')->get();
-//        dump($properties->toArray());
 
         return view('frontend.property.vacations_list', ['properties' => $properties]);
     }
@@ -875,19 +872,7 @@ class PropertyController extends Controller {
     }
 
     public function propertyDetails($id, $type = "") {
-        if ($type == "vacation" && $id) {
-            $vacation = VacationProperty::where('id', $id)->with(['images', 'user',
-                        'availableWeeks'])->first();
-            $state = State::where('id', $vacation->state_id)->first();
-            $region = Region::where('id', $vacation->region_id)->first();
-            $subRegion = SubRegion::where('id', $vacation->subregion_id)->first();
-            $country = Country::where('id', $vacation->country_id)->first();
-
-            return view("frontend.property.details", ['vacation' => $vacation, 'region' => $region, 'state' => $state,
-                'subRegion' => $subRegion, 'country' => $country]);
-        }
-
-        if ($id) {
+        if (Property::find($id)) {
             $property = Property::where('id', $id)->with(['user', 'favorites', 'architechture',
                         'images', 'additional_information' => function($q) {
                             $q->select('additional_information.*', 'a_i_2.name as parent_name')->join('additional_information as a_i_2', 'a_i_2.id', '=', 'additional_information.parent_id');
@@ -903,11 +888,13 @@ class PropertyController extends Controller {
 
             return view("frontend.property.details", ['property' => $property, 'school' => $school, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
+        } else {
+            return redirect()->back()->withFlashDanger('Property not found.');
         }
     }
 
     public function vacationDetails($id) {
-        if ($id) {
+        if (VacationProperty::find($id)) {
             $vacation = VacationProperty::where('id', $id)->with(['images', 'availableWeeks'])->first();
             $state = State::where('id', $vacation->state_id)->first();
             $region = Region::where('id', $vacation->region_id)->first();
@@ -916,6 +903,8 @@ class PropertyController extends Controller {
 
             return view("frontend.property.vacation-details", ['vacation' => $vacation, 'region' => $region, 'state' => $state,
                 'subRegion' => $subRegion, 'country' => $country]);
+        } else {
+            return redirect()->back()->withFlashDanger('Property not found.');
         }
     }
 
@@ -962,6 +951,26 @@ class PropertyController extends Controller {
         } else {
             $property->delete();
             return redirect()->back()->withFlashSuccess("Availability Deleted");
+        }
+    }
+
+    public function manageVacationAvailabilty(Request $request, $id) {
+        $property = VacationProperty::where(['id' => $id, 'user_id' => Auth::id()])->get()->first();
+        if (!$property) {
+            return redirect()->back()->withFlashDanger("Property not found");
+        }
+        return view("frontend.property.vacation_availability")->with('property', $property);
+    }
+
+    public function updateVacationDates(Request $request, $id) {
+        $property = VacationProperty::where(['id' => $id, 'user_id' => Auth::id()])->get()->first();
+        if ($property) {
+            $data = ['start_date' => $request->get('date')];
+            if ($request->get('date') == 'add')
+                $property->availabilities()->create($data);
+            else
+                $property->availabilities()->where($data)->delete();
+            return response(['status' => true], 200);
         }
     }
 
