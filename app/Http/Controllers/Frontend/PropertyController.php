@@ -966,7 +966,7 @@ class PropertyController extends Controller {
         $property = VacationProperty::where(['id' => $id, 'user_id' => Auth::id()])->get()->first();
         if ($property) {
             $data = ['start_date' => $request->get('date')];
-            if ($request->get('date') == 'add')
+            if ($request->get('type') == 'add')
                 $property->availabilities()->create($data);
             else
                 $property->availabilities()->where($data)->delete();
