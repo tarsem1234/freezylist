@@ -52,7 +52,7 @@
                                                         @else
                                                         <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$sign->invited_users->id}}" title="Re-send confirmation mail"><i class="fa fa-paper-plane"></i></span>
                                                         @endif
-                                                        <span type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}" title="Delete"><i class="fa fa-trash-o"></i> </span>
+                                                        <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#confirm-delete-{{$sign->invited_users->id}}" title="Delete"><i class="fa fa-trash-o"></i> </span>
                                                         <!-- Modal -->
                                                         <div class="modal fade" id="myModal-{{$sign->invited_users->id}}" role="dialog">
                                                             <div class="modal-dialog">

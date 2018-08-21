@@ -820,14 +820,11 @@ td.active {
    color: #25bbe2;
    font-size: 13px;
 }
-.view:hover {
-   font-weight: 800;
-   border: 1px solid #25bbe2;
-   padding: 3px 9px;
+.view:hover, .view:focus, .view:active{
+   border: 1px solid #fff;
    border-radius:20px;
-   background: #fff;
-   color: #25bbe2;
-   font-size: 13px;
+   background: #25bbe2;
+   color: #fff;
    outline: none;
 } 
 .no-data{
@@ -908,5 +905,7 @@ td.active {
 /*end*/
 
 
-
-
+.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
+    background-color: #fff;
+}
+  
