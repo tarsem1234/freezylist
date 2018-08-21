@@ -16,7 +16,7 @@
                             @if(isset($user->user_profile))
                             <h6>Hello, {{ $user->user_profile->full_name }}</h6>
                             @endif
-                            <h5>From your My Account Dashboard you have the ability to view a snapshot of your recent account activity and update your account information. Select a link below to view or edit information.</h5>
+                            <h5 class="m-zero">From your My Account Dashboard you have the ability to view a snapshot of your recent account activity and update your account information. Select a link below to view or edit information.</h5>
                         </div>
                     </div>
                     <div class="">

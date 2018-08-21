@@ -28,8 +28,10 @@ body {
         height: 22px;
         margin-top: 20px;
     }
-    .form-list{ 
-        background-color: #f6f6f6;
+    .form-list {
+        background-color: #fff;
+        display: inline-block;
+        margin: 50px 0px;
     }
     #form_text_main{
         h2{
@@ -57,7 +59,7 @@ body {
             font-weight: 500;
             color: #727272;
             margin-top: 20px;
-            margin-bottom: 70px;
+            margin-bottom: 50px;
             line-height: 28px;
         }
     }
@@ -89,10 +91,9 @@ body {
                     padding: 20px;
                     border: 2px solid #25bbe2;
                     border-radius: 100%;
+                    width: 80px;
+                    height: 80px
                 }
-                /*                i.fa.fa-paper-plane-o, i.fa.fa-envelope{
-                                    font-size: 40px;    
-                                }*/
             }
         }  
         .right-div{
@@ -306,6 +307,8 @@ body {
         .search{
             .network-portal {
                 background: #fff;
+                width: 100%;
+                display: inline-block;
             }
             .form-control, .form-control::placeholder{
                 color: #444 !important;
@@ -334,3 +337,90 @@ body {
         }
     }
 }
+
+.network-search-div{
+    padding-bottom: 40px; 
+    .more-info {
+    background:  #92c800;
+    padding: 5px 10px;
+    color: #fff;
+    font-size: 14px;
+}
+    .no-padding{
+        padding: 0;
+    }
+    .search-user-div{
+        margin-bottom: 20px;
+        .profile-userpics-user-div{
+            position: relative;
+            .more-info{
+                position: absolute;
+                bottom: 0;
+                right: 0;
+            }
+        }
+        .text-user-div{
+            padding-left: 15px;
+            .heading-text {
+                font-size: 16px;
+                font-weight: 600;
+            }
+            .info-icon {
+                color: #92c800;
+                margin-right: 3px;
+            }
+        }
+    }
+    .forum-page{
+        .icon-one, .forum-page .icon-two, .forum-page .icon-three {
+            margin-top: 0 ! important;
+        }  
+    }
+
+    #left-col {
+        background: #fbfafa;
+        display: inline-block;
+        margin: 20px auto;
+        padding: 20px;
+        padding: 20px;
+        width: 47%;
+        margin: 0px auto;
+        margin: 20px 1% 0px;
+        position: relative;
+        min-height: 275px;
+        .bonus-pic {
+            position: absolute;
+            right: 0;
+            top: 0;
+            max-width: 90px;
+            margin: 10px;
+            .profile-userpics img {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    }
+}
+
+
+@media screen and (max-width: 767px) {
+    .network-search-div{
+        padding-bottom: 20px;
+        #left-col {
+            width: 47% ;
+        }
+    }
+}  
+@media screen and (max-width: 680px) {
+    #left-col {
+        display: block;
+        margin: 10px auto;
+        width: 100%;
+        max-width: 410px;       
+    }
+
+}
+.blue-text{
+    color:#25bbe2;
+
+} 

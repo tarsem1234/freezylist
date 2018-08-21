@@ -42,15 +42,15 @@
                                                         <div class="modal-dialog">
                                                             <!-- Modal content-->
                                                             <div class="modal-content signature-model">                                                               
-                                                                    <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                                                                    <p>By affixing your digital signature, you are signing this document. Please confirm your signature</p>                                                                                                                                                                                         
-                                                                    <div class="btns-green-blue text-center small-buttons">
-                                                                        <button type="button" class="button btn btn-green" data-dismiss="modal">Ok</button>
-                                                                        <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
-                                                                    </div>                                                                
+                                                                <h4 class="modal-title">freezylist.lusites.xyz says</h4>
+                                                                <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>                                                                                                                                                                                         
+                                                                <div class="btns-green-blue text-center small-buttons">
+                                                                    <button type="button" class="button btn btn-green" data-dismiss="modal">Ok</button>
+                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    </div><!-- myModal -->
+                                                        </div><!-- modal-dialog -->
+                                                    </div><!-- myModal --> 
                                                 </div>
                                                 <label>Date:</label> 
                                                 <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
