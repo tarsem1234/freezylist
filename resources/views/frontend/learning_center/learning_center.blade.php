@@ -30,7 +30,7 @@
                      </div>
                   </div>
                   <hr class="lc_hr" />
-                  <div class="col-sm-12 description">
+                  <div class="description">
                      <ul>
                         <li>
                            Here at the learning center, we offer a fun and friendly platform which allows you to earn points towards cool prizes and account stature!
@@ -39,38 +39,37 @@
                            It’s fun and simple. Click on the learning links, enjoy the brief training modules at your leisure, and earn points towards your account!
                         </li>
                      </ul>
-                     <h4>*We also offer a new bonus training session each week - Offers bonus points!*</h4>
+                     <h4 class="m-bottom">*We also offer a new bonus training session each week - Offers bonus points!*</h4>
                   </div>
                </div>
 
-               <div class="">
-                  <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12 mar-top">
+               <div class="learning-topics">
+                  <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                      <div class="row"> 
                         <div class="right-dashboard-div-text">
-                           <h4>Learning Topics</h4>
-
-                           <!--</div>-->
+                           <h4 class="m-bottom">Learning Topics</h4>
                            <hr class="lc_hr" />
-                           <div class="col-sm-12">
-                              <ul class="l_topics btns-green-blue">
+                           <div class="l-topic-btns">
+                              <ul>
                                  @if(isset($categories))
-                                 @foreach($categories as $category)
+                                 @foreach($categories as $key=>$category)
                                  <li>
-                                    <a class="btn btn-blue " href="{{ route('frontend.learning.topic',$category->id) }}">
-                                       {{ $category->category }}
-                                    </a>
+                                    <div class="btns-green-blue">
+                                       <a class="btn btn-color-{{$key}} button" href="{{ route('frontend.learning.topic',$category->id) }}">
+                                          {{ $category->category }}
+                                       </a>
+                                    </div>
                                  </li>
                                  @endforeach
                                  @endif
                               </ul>
                            </div>
-                           <div class="col-sm-12">
-                              <hr class="lc_hr" />
-                              <h3 class="customize_exp">&mdash; Click on any of the above links to go customize your learning experience &mdash;</h3>
+                           <div class="description-btns">
+                              <h4 class="m-top"><i>*Click on any of the above links to go customize your learning experience*</i></h4>
                               <h4 id="l-topics">OR</h4>
-                              <hr class="lc_hr" />
-                              <h4 class="click-bonus text-center"><a href="#">Click Here - To Access the Weekly Bonus Training Event (+20 Pts)</a></h4>
-                              <hr class="lc_hr" />
+                              <!--<hr class="lc_hr" />-->
+                              <h4 class="click-bonus m-bottom"><a href="#">Click Here - To Access the Weekly Bonus Training Event (+20 Pts)</a></h4>
+                              <!--<hr class="lc_hr" />-->
                            </div>
                         </div>
                      </div>

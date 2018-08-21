@@ -64,6 +64,7 @@ body {
    }
    td {
       padding-right: 30px;
+      color:#222222 !important;
       .active{
          background: transparent;
       }
@@ -831,8 +832,8 @@ td.active {
    text-align: center;
    padding: 80px;
    color: #222222;
-   font-size: 18px;
-   font-weight:400 !important
+   font-size: 16px !important;
+   font-weight:400 !important;
 }
 .approved{
    color: green;
@@ -877,8 +878,9 @@ td.active {
    }
 
 }
-
-
+.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
+   background-color: #fff;
+}
 /*learning-ceneter*/
 .learning-center {
    .lc_hr {
@@ -889,15 +891,93 @@ td.active {
       ul {
          list-style-image: url("/img/frontend/tick.png");
          li {
-            color: #000;
+            color: #727272;
             font-size: 14px;
             margin-bottom: 10px;
          }
+      }
+      p {
+         margin: 0;
+         font-size: 14px !important;
+         color: #727272;
       }
 
       h4 {
          font-size: 15px !important;
       }
+   }
+   .learning-topics {
+      ul {  
+         margin-bottom: 0 !important;
+         list-style: none;
+         display: inline-flex;
+         padding-left: 0 !important;
+         li {
+            margin: 0 !important;
+            .btns-green-blue {
+               .button {
+                  padding: 15px 44px !important;
+               }
+               .btn-color-0 {
+                  border: 1px solid #25bbe2;
+                  background-color: #25bbe2;
+                  margin-right: 15px !important;
+               }
+               .btn-color-0:hover  {
+                  background-color: #fff;
+                  color: #25bbe2;  
+                  border: 1px solid #25bbe2 !important;
+               } 
+               .btn-color-0:active,.btn-color-0:focus  {
+                  outline: 0;
+               }
+
+               .btn-color-1 {
+                  background-color: #92c800; 
+                  border-color: #92c800;
+                  margin-right: 15px !important;
+               }
+               .btn-color-1:hover, .btn-color-1:active, .btn-color-1:focus {
+                  color: #92c800;
+                  border-color: #92c800;
+                  background-color: #fff;
+                  outline: none;
+               }
+               .btn-color-1:active,.btn-color-1:focus{
+                  outline: 0;
+               }
+
+               .btn-color-2 {
+                  border: 1px solid #25bbe2;
+                  background-color: #25bbe2;
+               }
+               .btn-color-2 {
+                  border: 1px solid #25bbe2;
+                  background-color: #25bbe2;
+                  margin-right: 15px !important;
+               }
+               .btn-color-2:hover  {
+                  background-color: #fff;
+                  color: #25bbe2;  
+                  border: 1px solid #25bbe2 !important;
+               } 
+            }
+         }
+      }
+      .description-btns {
+         h4 {
+            font-size: 15px !important;
+         }
+      }
+   }
+   .m-bottom {
+      margin-bottom: 0 !important;
+   }
+   .m-top {
+      margin-top: 20px !important   ;
+   }
+   .m-zero {
+      margin: 0;
    }
 }
 
@@ -905,7 +985,5 @@ td.active {
 /*end*/
 
 
-.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
-    background-color: #fff;
-}
-  
+
+
