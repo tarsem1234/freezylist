@@ -2,7 +2,6 @@
 @section ('title', ('Blog-Single'))
 @section('after-styles')
 {{ Html::style(mix('css/blog-single.css')) }}
-{{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
 <div class="contact-page blog-page blog-single-page">
