@@ -92,4 +92,5 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
     padding: 0px 15px !important;
 }
 #availablity_modal .modal-body { padding: 5px !important}
+#availablity_modal .modal-footer {text-align: center}
 

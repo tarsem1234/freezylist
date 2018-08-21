@@ -241,18 +241,17 @@
 </div>
 
 <div class="modal fade" role="dialog" id="availablity_modal">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-body">
                 <div id="calendar"></div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            <div class="modal-footer btns-green-blue">
+                <a type="button" class="btn btn-blue" data-dismiss="modal">Close</a>
             </div>
         </div>
     </div>
 </div>
-
 @endsection
 
 @section('after-scripts')
@@ -266,7 +265,7 @@ $(document).ready(function () {
     $('#ere-features-tabs a').on('click', function () {
         var $this = $(this);
         $('#' + $this.attr('data-show')).show().siblings().hide();
-    });
+    }); 
     $("#owl-carousel").owlCarousel({
         responsive: {
             0: {

@@ -16,6 +16,7 @@ Route::middleware('auth')->group(function() {
     Route::get('property/delete_availability/{id}', 'PropertyController@destroyAvailability')->name('property.destroyAvailability');
     Route::get('property/{id}/manage-vacation-availablity/', 'PropertyController@manageVacationAvailabilty')->name('manageVacationAvailabilty');
     Route::post('property/{id}/updateVacationDates/', 'PropertyController@updateVacationDates')->name('updateVacationDates');
+    Route::get('property/confirm_availability/{id}', 'PropertyController@confirmAvailability')->name('confirmAvailability');
 });
 
 Route::match(['get', 'post'], 'xmlfeed', "XmlFeedController@index")->name('xmlfeed');

@@ -29,6 +29,8 @@ use App\Http\Requests\Frontend\TestUserRequest;
 use Illuminate\Support\Facades\Redirect;
 use Auth;
 use App\Models\PropertyAvailability;
+use App\Mail\AvailabilityConfirmation;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Class LanguageController.
@@ -873,10 +875,16 @@ class PropertyController extends Controller {
 
     public function propertyDetails($id, $type = "") {
         if (Property::find($id)) {
-            $property = Property::where('id', $id)->with(['user', 'favorites', 'architechture',
-                        'images', 'additional_information' => function($q) {
-                            $q->select('additional_information.*', 'a_i_2.name as parent_name')->join('additional_information as a_i_2', 'a_i_2.id', '=', 'additional_information.parent_id');
-                        }])->first();
+            $property = Property::where('id', $id)
+                            ->with(['user', 'favorites', 'architechture',
+                                'images',
+                                'availability' => function($q) {
+                                    $q->where('user_id', null);
+                                },
+                                'additional_information' => function($q) {
+                                    $q->select('additional_information.*', 'a_i_2.name as parent_name')->join('additional_information as a_i_2', 'a_i_2.id', '=', 'additional_information.parent_id');
+                                }
+                            ])->first();
             $state = State::where('id', $property->state_id)->first();
             $county = County::where('id', $property->county_id)->first();
             $city = City::where('id', $property->city_id)->first();
@@ -924,8 +932,10 @@ class PropertyController extends Controller {
         } else {
             $availability = new PropertyAvailability;
             $availability->date = $data['date'] ? date('Y-m-d', strtotime($data['date'])) : date('Y-m-d');
-            $availability->start_time = date('H:i:s', strtotime($data['start_time']));
-            $availability->end_time = date('H:i:s', strtotime($data['end_time']));
+            $startTime = new \DateTime($data['start_time']);
+            $endTime = new \DateTime($data['end_time']);
+            $availability->start_time = $startTime->format("H:i:s");
+            $availability->end_time = $endTime->format("H:i:s");
             $property->availability()->save($availability);
             return redirect()->back()->withFlashSuccess("Availability Added");
         }
@@ -971,6 +981,18 @@ class PropertyController extends Controller {
             else
                 $property->availabilities()->where($data)->delete();
             return response(['status' => true], 200);
+        }
+    }
+
+    public function confirmAvailability(Request $reqeust, $id) {
+        $event = PropertyAvailability::find($id);
+        if ($event) {
+            $event->user_id = Auth::id();
+            $event->save();
+            Mail::to($event->property->user)->send(new AvailabilityConfirmation($event, Auth::User()));
+            return redirect()->back()->withFlashSuccess("Thank you for Scheduling the date and time to view the property. We have informed to the property owner via email. The property owner will get back to you as soon as possible.");
+        } else {
+            return redirect()->back()->withFlashDanger("Availability not found for this property");
         }
     }
 

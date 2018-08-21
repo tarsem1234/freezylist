@@ -91,7 +91,7 @@
             @if(!Auth::check())
             <a href="{{route('frontend.auth.login')}}" class="btn">Schedule a Viewing</a>
             @else
-            <a href="" class="btn">Schedule a Viewing</a>
+            <a id="view_availabilites" class="btn">Schedule a Viewing</a>
             @endif
         </div>
         <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
@@ -116,9 +116,9 @@
     <div class="col-sm-12 img-map">
         <!--<div id="map"></div>-->
         <iframe width="100%" height="100%" frameborder="0" style="border:0"
-  src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs
-    &q={{$property->street_address}}" allowfullscreen>
-</iframe>
+                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs
+                &q={{$property->street_address}}" allowfullscreen>
+        </iframe>
     </div>
 </div>
 <div class="row all-details-div bg-white-border">
@@ -495,13 +495,86 @@
     <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
 
+
+<div class="modal fade" role="dialog" id="availablity_modal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Schedule Meeting</h4>
+            </div>
+            <div class="modal-body">
+                @if(!$property->availability->isEmpty())
+                <p class="text tex-info">
+                    Property owner added following selected availability dates. 
+                    You need to click on marked date and confirm the schedule. 
+                    You can schedule only one date.
+                </p>
+                <div id="calendar"></div>
+                @else
+                <div class="alert alert-info">
+                    Property owner not available for any date.
+                </div>
+                @endif
+            </div>
+            <div class="modal fade" role="dialog" id="time-modal">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Meeting Time</h4>
+                        </div>
+                        <div class="modal-body" id="vue-el">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="event,i in events">
+                                        <td>@{{i+1}}</td>
+                                        <td>@{{event.date}}</td>
+                                        <td>@{{formatTime(event.start_time) +" - "+formatTime(event.end_time)}}</td>
+                                        <td class="btns-green-blue"><a class="btn btn-blue" @click="confirmModel(event.id)">Confirm</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" role="dialog" id="confirm-modal">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-body btns-green-blue text-center">
+                <i class="fa fa-warning fa-2x text-success"></i>
+                <p>Are you sure you want to confirm this date and time?</p>
+                <a class="btn btn-blue" href="#" id="confirm_link">Yes</a>
+                <button class="btn btn-default"data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
+var events = <?= $property->availability ?>;
+var eventGroups = <?= $property->availability->groupBy('date') ?>;
+var selectedEvent = [];
 $(document).ready(function () {
     $('#direction-btn').click(function () {
         $('.map-view').toggle();
@@ -526,41 +599,45 @@ $(document).ready(function () {
             }
         }
     });
-//    function initMap() {
-//        
-//        var map = new google.maps.Map(document.getElementById("map"), {
-//            center: new google.maps.LatLng(42.73, -70.34),
-//            zoom: 6,
-//            mapTypeId: google.maps.MapTypeId.ROADMAP
-//        });
-//        
-//        var lat;
-//        var lng;
-//        var address = $('.get_zip').text();
-//        
-//        var geocoder =  new google.maps.Geocoder();
-//        geocoder.geocode({'address': address}, function (results, status) {
-//            if (status == google.maps.GeocoderStatus.OK) {
-//                lat = results[0].geometry.location.lat();
-//                lng = results[0].geometry.location.lng();
-//                var latLng = new google.maps.LatLng(lat, lng);
-//                map.setCenter(latLng);
-//                var marker = new google.maps.Marker({
-//                    position: latLng,
-//                    map: map
-//                });
-//                var contentString = $('.get_country').text() + ',' + $('.get_house').text();
-//                var infowindow = new google.maps.InfoWindow({
-//                    content: contentString
-////                    pixelOffset: new google.maps.Size(-550,-100)
-//                });
-//                infowindow.open(map, marker);
-//            } else {
-//                console.log("Geocode was not successful for the following reason: " + status);
-//            }
-//        });
-//
-//    } initMap();
+
+    /*Schedule Meeting Code starts here*/
+    var vueEl = new Vue({
+        el: '#vue-el',
+        data: {events: []},
+        methods: {
+            formatTime(tm) {
+                return moment("2018-01-01 " + tm).format("hh:mm a");
+            },
+            confirmModel(id) {
+                $('#confirm_link').attr('href', "{{url('property/confirm_availability')}}/" + id);
+                $('#confirm-modal').modal('show');
+            }
+        }
+    });
+    $('#view_availabilites').click(function () {
+        $('#availablity_modal').modal('show');
+    });
+    $('#calendar').fullCalendar({
+        header: {
+            left: 'title',
+            right: 'prev,next today'
+        },
+        selectable: false,
+        eventAfterAllRender() {
+            updateSelectedEvents();
+        }
+    });
+    function updateSelectedEvents() {
+        $.each(events, function (i, event) {
+            $('[data-date=' + event.date + ']').addClass('selectedEvent');
+        });
+    }
+    $('.selectedEvent').on('click', function () {
+        $('#time-modal').modal('show');
+        selectedEvent = eventGroups[$(this).data('date')];
+        vueEl.$data.events = selectedEvent;
+    });
+    /*Schedule Meeting Code ends here*/
 });
 </script>
 @endsection

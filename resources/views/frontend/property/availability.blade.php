@@ -76,6 +76,7 @@
                                             <th>Start Time</th>
                                             <th>End Time</th>
                                             <th>Action</th>
+                                            <th>Accepted By</th>
                                         </tr>
                                     </thead>
                                     <tbody v-if="items.length > 0">
@@ -85,9 +86,15 @@
                                             <td>@{{formatTime(item.start_time)}}</td>
                                             <td>@{{formatTime(item.end_time)}}</td>
                                             <td>
-                                                <a class="btn btn-danger btn-sm delete_avl" v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
+                                                <a
+                                                    class="btn btn-danger btn-sm delete_avl" 
+                                                    v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
                                                     <i class="fa fa-times"></i> Remove
                                                 </a>
+                                            </td>
+                                            <td>
+                                                <span v-if="!item.user_id">NA</span>
+                                                <span v-else>@{{item.user.full_name}}(@{{item.user.email}})</span>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -111,7 +118,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
-var items = <?= json_encode($property->availability) ?>;
+var items = <?= json_encode($property->availability->load('user')) ?>;
 $(function () {
     $('#calendar').fullCalendar({
         header: {
@@ -120,12 +127,15 @@ $(function () {
         },
         selectable: true,
         select: function (start, end, jsEvent) {
+            $('.fc-day-top').removeClass('selectedEvent');
             if (moment().diff(start, 'days') > 0) {
                 $('input[name=date]').val('');
                 $('#calendar').fullCalendar('unselect');
                 return false;
+            } else {
+                $(jsEvent.target).parent().addClass('selectedEvent');
+                $('input[name=date]').val(start.format());
             }
-            $('input[name=date]').val(start.format());
         }
     });
 });
