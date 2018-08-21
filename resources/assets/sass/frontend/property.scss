@@ -1,3 +1,5 @@
+@import "register.scss";
+@import "dashboard.scss";
 body {
     background-color: #fff !important;
 }
@@ -64,8 +66,13 @@ body {
         text-align: right;
         font-size: 12px;
     }
+    .more-button a.add {
+        text-align: center
+    }
     .more-button {
-        text-align: right;
+        text-align: center;
+        float: right;
+        width: 100px;
     }
     .files{
         opacity:1;

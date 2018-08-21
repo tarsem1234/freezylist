@@ -2,8 +2,6 @@
 
 @section ('title', ('Rent'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/register.css')) }}
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
@@ -126,12 +124,24 @@
                             <div class="">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <!--                                        <h4>Photos &amp; Media :</h4>
-                                                                                <h6>Upload Photo :It's always a good idea to upload photos </h6>
+                                        <h4>Photos &amp; Media :</h4>
+                                        @if(isset($property))
+                                        <div class="col-md-12">
+                                            Existing property photos, If you want to delete photos of this property then click on X button of specific image
+                                        </div>
+                                        @foreach($property->images as $key=>$image)
+                                        <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
+                                            <a class="">
+                                                <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
+                                            </a>
+                                            <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
+                                                <i class="fa fa-times" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
 
-                                                                                <div class="choose-button">
-                                                                                    <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                                                </div>-->
+                                        @endforeach
+                                        <input type="hidden" name="image_ids" class="property-hidden">
+                                        @endif
 
                                         <div class="row">
                                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
@@ -161,10 +171,9 @@
                                         <label for="vturl">Virtual Tour URL :  </label>
                                         <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
                                     </div>
-                                </div>
+                                </div>  
                             </div>
                             <!--------------------------------->
-
                             <div class="">
                                 <h4 style="margin-left: 15px;">Home Type</h4>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
@@ -213,9 +222,7 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!--------------------------------->
-
                             <div class="">
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
@@ -255,17 +262,13 @@
                                 </div>
                             </div>
                             <!--------------------------------->
-
                             <div class="">
-
                                 <div class="formField form-group col-lg-12 col-md-12">
                                     <label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
-                                    <textarea rows="4" type="text" class="form-control" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true" required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
+                                    <textarea rows="4" type="text" class="form-control text-height" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true" required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
                                 </div>
                             </div>
-
                             <!--------------------------------->
-
                             <div class="">
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
@@ -287,7 +290,6 @@
                                 </div>
                             </div>
                             <!--------------------------------->
-
                             <!-- additional information -->
                             <div class="">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
@@ -307,17 +309,14 @@
                                         @endforeach
                                     </div>
                                 </div>
-
                                 @if($AdditionalInformation)
                                 @foreach($AdditionalInformation as $information)
 
                                 @if($information->name != 'Basement' && $information->name != 'Lease Terms Available')
-
                                 <div><h4 style="padding-left: 15px;">{{ $information->name }}</h4></div>
                                 @foreach($information->children as $key=>$cat)
                                 <div class="col-md-3 col-lg-3 col-sm-6 col-xs-6">
                                     <div class="">
-
                                         <div class="checkbox">
                                             <input class="styled-checkbox" <?php
                                             if (isset($property)) {
@@ -341,7 +340,6 @@
                                 @endif
 
                             </div>
-
                             <!--------------------------------->
                             <div class="col-lg-12">
                                 <div class="formField form-group">
@@ -349,7 +347,6 @@
                                     <input type="text" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" class="form-control" required="true">
                                 </div>
                             </div>
-
                             <!--------------------------------->
                             <div class="">
                                 <div class="col-lg-12">
@@ -360,8 +357,6 @@
                                 </div>
                             </div>
                             <!--------------------------------->
-
-
                             <div class="">
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
@@ -370,15 +365,12 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!--------------------------------->
-
-
                             <div class="">
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
                                         <h4>Additional Features : </h4>
-                                        <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
+                                        <textarea id="inputEmail3" name="additional_features" class="form-control text-height" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
                                     </div>
 
                                 </div>
@@ -489,8 +481,8 @@ $(document).ready(function () {
     $('form').validate({
         rules: {
             school: {
-                required: function(){
-                    if($("#school_district").val() !== ''){
+                required: function () {
+                    if ($("#school_district").val() !== '') {
                         return true;
                     } else {
                         return false;
@@ -498,69 +490,73 @@ $(document).ready(function () {
                 }
             }
         },
-        errorPlacement: function(error, element) {
-            if ( element.is(":radio") ) 
+        errorPlacement: function (error, element) {
+            if (element.is(":radio"))
             {
-                error.appendTo( element.parents('.rent-radio') );
-            }
-            else if ( element.is("select.form-control") )
-            { 
-                error.appendTo( element.parents('.formField') );
-            }
-            else 
+                error.appendTo(element.parents('.rent-radio'));
+            } else if (element.is("select.form-control"))
             {
-                error.insertAfter( element );
+                error.appendTo(element.parents('.formField'));
+            } else
+            {
+                error.insertAfter(element);
             }
         }
     });
-    
-    $('#home_type').change(function(){
+
+    $('#home_type').change(function () {
         $('#home_type-error').hide();
     });
-    $('#beds').change(function(){
+    $('#beds').change(function () {
         $('#beds-error').hide();
     });
-    $('#baths').change(function(){
+    $('#baths').change(function () {
         $('#baths-error').hide();
     });
-    $('#lotsize').change(function(){
+    $('#lotsize').change(function () {
         $('#lotsize-error').hide();
     });
-    $('#school_district').change(function(){
+    $('#school_district').change(function () {
         $('#school_district-error').hide();
     });
-    
-    $("form").submit(function(e){
-        if($('.for_agree').is(':checked')){
+
+    $("form").submit(function (e) {
+        if ($('.for_agree').is(':checked')) {
             $('#agree-error').hide();
         } else {
-            $('#agree-error').css("display","block");
+            $('#agree-error').css("display", "block");
             e.preventDefault();
         }
 
-        if($('.for_phone').is(':checked')){
+        if ($('.for_phone').is(':checked')) {
             $('#display_phone-error').hide();
         } else {
-            $('#display_phone-error').css("display","block");
+            $('#display_phone-error').css("display", "block");
             e.preventDefault();
         }
     });
-    
-    $('#phone_label').mouseup(function(){
-        if($('.for_phone').prop("checked") == true){
-            $('#display_phone-error').css("display","block");
-        } else if($('.for_phone').prop("checked") == false){
+
+    $('#phone_label').mouseup(function () {
+        if ($('.for_phone').prop("checked") == true) {
+            $('#display_phone-error').css("display", "block");
+        } else if ($('.for_phone').prop("checked") == false) {
             $('#display_phone-error').hide();
         }
     });
-    
-    $('#agree_label').mouseup(function(){
-        if($('.for_agree').prop("checked") == true){
-            $('#agree-error').css("display","block");
-        }
-        else if($('.for_agree').prop("checked") == false){
+
+    $('#agree_label').mouseup(function () {
+        if ($('.for_agree').prop("checked") == true) {
+            $('#agree-error').css("display", "block");
+        } else if ($('.for_agree').prop("checked") == false) {
             $('#agree-error').hide();
         }
+    });
+    
+    var myarray = [];
+    $('.photo-store-btn').click(function(){
+        myarray.push($(this).attr("data-image-id"));
+        $(".property-hidden").val(myarray);
+        $(this).parent('.photo_holder').remove();
     });
 
     var isSelected = $('#school_district option').filter(':selected').val();
@@ -605,29 +601,29 @@ $(document).ready(function () {
 
     //    append upload image div
     $('#addMore').on('click', function (event) {
-        var value = parseInt($(".more-option:last").attr('data-value')); 
-        var copynumber = value+1;
+        var value = parseInt($(".more-option:last").attr('data-value'));
+        var copynumber = value + 1;
         var duplic_div = $('#more_image').html();
         html1 = _.template(duplic_div);
         $('.upload-img-area').append(html1({copynum: copynumber}));
         copynumber++;
-        
-        $('.delete-image').on('click', function(event){
+
+        $('.delete-image').on('click', function (event) {
             console.log('hi');
             $(this).parent('.new-img-area').remove();
         });
     });
-    
+
 });
 
 
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-    
+
     places.setComponentRestrictions({'country': ['us']});
 
     google.maps.event.addListener(places, 'place_changed', function () {
-        
+
         $('#county').val('');
         $('#postal_code').val('');
         $('#state').val('');
@@ -642,7 +638,7 @@ google.maps.event.addDomListener(window, 'load', function () {
         mesg += "\nLongitude: " + longitude;
         $('#latitude').val(latitude);
         $('#longitude').val(longitude);
-        $('body').append("<div id='tmpDiv'>"+place.adr_address+"</div>");
+        $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
         $('#street_address').val($('#tmpDiv').find('span.street-address').text());
         $('#tmpDiv').remove();
 

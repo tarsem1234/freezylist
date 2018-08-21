@@ -1,12 +1,8 @@
 @extends('frontend.layouts.app')
-
 @section ('title', ('Sale'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/register.css')) }}
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -103,15 +99,15 @@
                                     @foreach($property->images as $key=>$image)
                                     <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                         <a class="">
-                                            <img src="{{asset("storage/".$image->image)}}" alt="">
+                                            <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
                                         </a>
-
-                                        <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn">
+                                        <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
                                             <i class="fa fa-times" aria-hidden="true"></i>
                                         </button>
                                     </div>
 
                                     @endforeach
+                                    <input type="hidden" name="image_ids" class="property-hidden">
                                     @endif
 
                                     <!--------------------------------->
@@ -249,7 +245,7 @@
                         <div class="">
                             <div class="formField form-group col-lg-12 col-md-12">
                                 <label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
-                                <textarea rows="4" type="text" class="form-control" id="description" required="true" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
+                                <textarea rows="4" type="text" class="form-control text-height" id="description" required="true" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
                             </div>
                         </div>
 
@@ -327,19 +323,14 @@
                             @endforeach
                             @endif
                         </div>
-
                         <!--------------------------------->
-
                         <div class="col-lg-12">
                             <div class="formField form-group">
                                 <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? <span style="color: Red;"> * </span> </h4>
                                 <input type="text" value="{{ $property->architechture->total_rooms ??'' }}"  name="total_rooms" id="total_rooms" class="form-control" required="true">
                             </div>
                         </div>
-
                         <!--------------------------------->
-
-
                         <div class="">
                             <div class="col-lg-12">
                                 <div class="formField form-group">
@@ -349,8 +340,6 @@
                             </div>
                         </div>
                         <!--------------------------------->
-
-
                         <div class="">
                             <div class="col-lg-12">
                                 <div class="formField form-group">
@@ -359,21 +348,17 @@
                                 </div>
                             </div>
                         </div>
-
                         <!--------------------------------->
-
-
                         <div class="">
                             <div class="col-lg-12">
                                 <div class="formField form-group">
                                     <h4>Additional Features : </h4>
-                                    <textarea id="inputEmail3" name="additional_features" class="form-control" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
+                                    <textarea id="inputEmail3" name="additional_features" class="form-control text-height" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
                                 </div>
 
                             </div>
                         </div>
                         <!--------------------------------->
-
                         <div class="">
                             <div class="col-lg-12">
                                 <div class="select formField form-group">
@@ -415,8 +400,6 @@
                             </div>
                         </div>
                         <!--------------------------------->
-
-
                         <div  class="col-lg-12 info-box-rent form-group">
                             <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
 
@@ -440,7 +423,6 @@
                                 </label>
                                 <span class="error" id="agree-error">Please check this to proceed</span>
                             </div>
-
                             <div>
                                 <div class="submit-listing form-group text-center">
                                     <div class="btns-green-blue">
@@ -449,9 +431,7 @@
                                 </div>
                             </div>
                         </div>
-
                         <!--------------------------------->
-
                         {{ Form::close() }}
                     </div><!-- panel body -->
                 </div><!-- panel -->
@@ -564,22 +544,12 @@ $(document).ready(function () {
         }
     });
     
+    var myarray = [];
     $('.photo-store-btn').click(function(){
-       $(this).parent('#stored-photos').remove();
+        myarray.push($(this).attr("data-image-id"));
+        $(".property-hidden").val(myarray);
+        $(this).parent('.photo_holder').remove();
     });
-    
-//    $('.photo-store-btn').click(function(){
-//        var id = $(this).parent('.photo_holder').attr("id");
-//        console.log(id);
-//        $.ajax(
-//            type: "POST",
-//            url: "",
-//            data: "id="+id,
-//            success: function(msg){
-//               $(id).remove();
-//            }
-//        );
-//    });
 
     var isSelected = $('#school_district option').filter(':selected').val();
     if (isSelected) {

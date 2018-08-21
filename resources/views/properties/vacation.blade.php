@@ -1,9 +1,7 @@
 @extends('frontend.layouts.app')
 
 @section ('title', ('Vacation'))
-@section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/register.css')) }}
+@section('after-styles') 
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 
@@ -253,13 +251,16 @@
                                     foreach ($property->availableWeeks as $weak) {
                                         $availableWeeks[] = $weak->available_week;
                                     }
-
                                     $weeks = implode(", ", $availableWeeks);
                                     ?>
                                     @endif
                                     <label for="available_weeks">Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
-                                    <textarea rows="1" type="text" class="form-control text-height" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php if (isset($weeks)) { echo $weeks; } else { } ?></textarea>
+                                    <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php if (isset($weeks)) {
+                                        echo $weeks;
+                                    } else {
+                                        
+                                    } ?></textarea>
                                 </div>
                             </div>
 
@@ -271,9 +272,9 @@
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
                                         <option  <?php
-                                        if (isset($property) && !empty($property->available_weeks)) {
-                                            if ($key == $property->available_weeks[0]->checkin_day) {
-                                                ?> selected="selected" <?php
+                                            if (isset($property) && !empty($property->available_weeks)) {
+                                                if ($key == $property->available_weeks[0]->checkin_day) {
+                                                    ?> selected="selected" <?php
                                                 }
                                             }
                                             ?>  value="{{ $key }}">{{ $week }}</option>
@@ -289,17 +290,17 @@
                                 <div class="formField form-group rent-radio">
 
                                     <input type="radio" value="Yes" <?php
-                                    if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
-                                            ?> checked="checked" <?php
+                                           if (isset($property)) {
+                                               if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
+                                                   ?> checked="checked" <?php
                                                }
                                            }
                                            ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
                                     <label for="exchange_timeshare-yes">yes</label>
                                     <input type="radio" value="No" <?php
-                                    if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
-                                            ?> checked="checked" <?php
+                                           if (isset($property)) {
+                                               if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
+                                                   ?> checked="checked" <?php
                                                }
                                            }
                                            ?> id="exchange_timeshare-no" name="exchange_timeshare">
@@ -321,63 +322,51 @@
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 m-t-md">
                                 <div class="form-group" style="margin-left: 0px;">
                                     <h4>Photos &amp; Media :</h4>
+                                    @if(isset($property))
+                                    <div class="col-md-12">
+                                        Existing property photos, If you want to delete photos of this property then click on X button of specific image
+                                    </div>
+                                    @foreach($property->images as $key=>$image)
+                                    <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
+                                        <a class="">
+                                            <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
+                                        </a>
+                                        <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
+                                            <i class="fa fa-times" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
 
-                                    <?php
-                                    if (isset($property) && $property->images->count()) {
-                                        ?>
-                                        <div class="col-md-12">
-                                            Existing property photos, If you want to delete photos of this property then click on X button of specific image
-                                        </div>
-                                        @foreach($property->images as $key=>$image)
-                                        <div class="col-xs-6 col-md-3" id="stored-photos" align="center">
-                                            <a class="">
-                                                <img src="{{asset("uploads/".$image->image)}}" alt="">
-                                            </a>
-
-                                            <button type="button" id="stored-photos-btn" class="btn btn-default">
-                                                <i class="fa fa-times" aria-hidden="true"></i>
-                                            </button>
-                                        </div>
-                                        @endforeach
-                                    <?php } ?>
-
-                                    <!--                                    <h6>Upload photos (You can add not more than 15 files)</h6>
-
-                                                                        <div class="choose-button">
-                                                                            <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-
-                                                                        </div>
-                                                                        <span style="color: Red;">No files upload</span>-->
+                                    @endforeach
+                                    <input type="hidden" name="image_ids" class="property-hidden">
+                                    @endif
 
                                     <div class="row">
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                            <div class="formField form-group">
+                                            <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
-                                                <input class="files form-control"  name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                             </div>
                                         </div>
                                     </div>
-
+                                    <div class="more-button"><label><a href="javascript:void(0);" class="add" id="addMore">Add More</a></label></div>
+                                    <div  class="contents"></div>
+                                    <div class="height10"></div>
                                     <!--<div class="choose-button">
                                     <label><span style="color: Red;"></span></label>
                                     <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                     </div>
-                                <label><span style="color: Red;"></span></label>
+                                        </div>
+                                            <label><span style="color: Red;"></span></label>
 
-                                    <div class="more-button"><label><a href="javascript:void(0);" class="add">Add More</a></label></div>
+                                            <label for="exampleInputFile">Upload photos (You can add not more than 15 files)</label>
 
-
-
-                                <label for="exampleInputFile">Upload photos (You can add not more than 15 files)</label>
-
-                                <div class="height20"></div>
-                                <div style="margin: 10px auto;">
-                                    <input class="files" name="images[]" type="file"><span><a href="javascript:void(0);" class="add m-t">Add More</a></span>
-                                    <div class="contents"></div>
-                                    <div class="height10"></div>
-                                </div>
-                            </div>
-                        </div>-->
+                                            <div class="height20"></div>
+                                            <div style="margin: 10px auto;">
+                                                <input class="files" name="images[]" type="file"><span><a href="javascript:void(0);" class="add m-t">Add More</a></span>
+                                                <div class="contents"></div>
+                                                <div class="height10"></div>
+                                            </div>
+                                        </div>
+                                    </div>-->
                                 </div>
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
@@ -387,9 +376,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.baths') as $key=>$bath)
                                                 <option <?php
-                                                if (isset($property)) {
-                                                    if ($key == $property->bathrooms) {
-                                                        ?> selected="selected" <?php
+                                                    if (isset($property)) {
+                                                        if ($key == $property->bathrooms) {
+                                                            ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$bath}}</option>
@@ -405,9 +394,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.beds') as $key=>$bed)
                                                 <option <?php
-                                                if (isset($property)) {
-                                                    if ($key == $property->bedrooms) {
-                                                        ?> selected="selected" <?php
+                                                    if (isset($property)) {
+                                                        if ($key == $property->bedrooms) {
+                                                            ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$bed}}</option>
@@ -426,9 +415,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.sleeps') as $key=>$sleep)
                                                 <option <?php
-                                                if (isset($property)) {
-                                                    if ($key == $property->sleeps) {
-                                                        ?> selected="selected" <?php
+                                                    if (isset($property)) {
+                                                        if ($key == $property->sleeps) {
+                                                            ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$sleep}}</option>
@@ -449,17 +438,17 @@
                                         <h4>Rental Price Negotiable?</h4>
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
-                                                    ?> checked="checked" <?php
+                                                   if (isset($property)) {
+                                                       if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
+                                                           ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-yes" name="rental_price_negotiable">
                                             <label for="rental_price_negotiable-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
-                                                    ?> checked="checked" <?php
+                                                   if (isset($property)) {
+                                                       if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
+                                                           ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-no" name="rental_price_negotiable">
@@ -482,17 +471,17 @@
                                         <div class="formField form-group rent-radio">
 
                                             <input type="radio" value="Yes" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
-                                                    ?> checked="checked" <?php
+                                                   if (isset($property)) {
+                                                       if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
+                                                           ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
                                             <label for="is_available_for_sale-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
-                                                    ?> checked="checked" <?php
+                                                   if (isset($property)) {
+                                                       if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
+                                                           ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="is_available_for_sale-no" name="is_available_for_sale">
@@ -508,9 +497,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.ownership_type') as $key=>$sleep)
                                                 <option <?php
-                                                if (isset($property)) {
-                                                    if ($key == $property->ownership_type) {
-                                                        ?> selected="selected" <?php
+                                                    if (isset($property)) {
+                                                        if ($key == $property->ownership_type) {
+                                                            ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$sleep}}</option>
@@ -570,6 +559,13 @@
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
+<script id="more_image" type="text/html">
+    <div class="new-img-area">
+        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+        <span class="delete-image">&#10005</span>
+    </div>
+</script>
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
@@ -598,8 +594,8 @@ $(document).ready(function () {
                 required: true
             },
             locations: {
-                required: function(element){
-                    if($('#exchange_timeshare-yes').is(":checked")){
+                required: function (element) {
+                    if ($('#exchange_timeshare-yes').is(":checked")) {
                         return true;
                     } else {
                         return false;
@@ -677,12 +673,33 @@ $(document).ready(function () {
     });
     $('#city').change(function () {
         $('#city-error').hide();
-    })
+    });
 
     $('#subregion').prop('disabled', true);
     $('#country').prop('disabled', true);
     $('#state').prop('disabled', true);
     $('#city').prop('disabled', true);
+
+    var myarray = [];
+    $('.photo-store-btn').click(function () {
+        myarray.push($(this).attr("data-image-id"));
+        $(".property-hidden").val(myarray);
+        $(this).parent('.photo_holder').remove();
+    });
+
+    $('#addMore').on('click', function (event) {
+        var value = parseInt($(".more-option:last").attr('data-value'));
+        var copynumber = value + 1;
+        var duplic_div = $('#more_image').html();
+        html1 = _.template(duplic_div);
+        $('.upload-img-area').append(html1({copynum: copynumber}));
+        copynumber++;
+
+        $('.delete-image').on('click', function (event) {
+            console.log('hi');
+            $(this).parent('.new-img-area').remove();
+        });
+    });
 
     var regionId = $('#region option').filter(':selected').val();
     var subregionId = $('#subregion option').filter(':selected').val();
@@ -786,10 +803,10 @@ $(document).ready(function () {
     });
     $("#country").change(function (e) {
         e.preventDefault();
-        
+
         var getAdd = $(this).find(":selected").text();
-        var geocoder =  new google.maps.Geocoder();
-        geocoder.geocode( {'address': getAdd}, function(results, status) {
+        var geocoder = new google.maps.Geocoder();
+        geocoder.geocode({'address': getAdd}, function (results, status) {
             if (status == google.maps.GeocoderStatus.OK) {
                 $('#latitude').val(results[0].geometry.location.lat());
                 $('#longitude').val(results[0].geometry.location.lng());
@@ -856,7 +873,7 @@ $(document).ready(function () {
             }
         });
     });
-    
+
 });
 
 </script>

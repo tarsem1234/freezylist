@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="col-sm-12 img-filter">
-                <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
+                <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive filter-image">
             </div>
             {{ Form::open(['route' => 'frontend.searchedRent', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
             <input type="hidden" value="Rent" name="type">
@@ -435,6 +435,12 @@
         $('.btn-search button').click(function () {
             $('#searchAction').submit();
         });
+        
+        $('.btn-clear-filters').click(function(){
+            $('.form-search-property input').val('');
+            $(".form-search-property select").prop('selectedIndex',0);
+            $('select').select2();
+        });
 
         function initMap(searchArray) {
             var latLongArr = [];
@@ -494,6 +500,10 @@
         $(".btn-search").click(function (e) {
             e.preventDefault();
             $(".map-view,list-view").show();
+        });
+        $('.filter-image').show();
+        $('.filter-image').click(function(){
+            $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
         });
         <?php } ?>
 

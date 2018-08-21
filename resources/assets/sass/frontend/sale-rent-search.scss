@@ -35,6 +35,9 @@ body {
     z-index: 9;
 }
 .sale-rent-detail.map-view .img-map { height: 400px; }
+.filter-image {
+    display: none;
+}
 
 .search-property-row {
    .select2-container .select2-selection span.select2-selection__arrow {
