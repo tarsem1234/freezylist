@@ -104,7 +104,7 @@
                                             <div class="col-md-12 col-sm-12 no-padding">
                                                 <div class="text-center">
                                                     <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
-                                                    <a href="{{route('frontend.vacationCreate',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
+                                                    <a href="{{route('frontend.vacationEdit',$property->id)}}" class="btn btn-default link-button2">EDIT</a>
                                                     <a href="{{route('frontend.manageVacationAvailabilty', $property->id)}}" class="btn btn-default link-button3">MANAGE AVAILABILITY</a>
                                                 </div>
                                             </div>

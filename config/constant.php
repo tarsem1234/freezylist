@@ -1,5 +1,6 @@
 <?php
 return[
+    'image_count'=>10,
     'year_built' => 1978,
     'property_image_path' => '/uploads/',
     'document_path' => '/documents/',

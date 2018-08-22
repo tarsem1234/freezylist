@@ -344,30 +344,26 @@ class RegisterController extends Controller
 
     public function profileImage(Request $request)
     {
-        if (Auth::check()) {
-            $this->validate($request,
-                [
-                'profile_image' => 'required|mimes:jpeg,jpg,png|max:1000',
-            ]);
-            if ($request->hasFile('profile_image')) {
+        $this->validate($request,
+            [
+            'profile_image' => 'required|mimes:jpeg,jpg,png|max:1000',
+        ]);
+        if ($request->hasFile('profile_image')) {
+            $imageName = image_store($request->profile_image);
 
+            $Input['image'] = $imageName;
+            if (User::where('id', Auth::id())->update($Input)) {
 
-                $imageName = image_store($request->profile_image);
-
-                $Input['image'] = $imageName;
-                if (User::where('id', Auth::id())->update($Input)) {
-
-                    return response()->json(['success' => true,
-                            'imageName' => $imageName, 'message' => 'Profile Image saved successfully.'],
-                            200);
-                }
-
-                return response()->json(['success' => false, 'message' => 'Profile Image not saved.'],
-                        500);
+                return response()->json(['success' => true,
+                        'imageName' => $imageName, 'message' => 'Profile Image saved successfully.'],
+                        200);
             }
-            return response()->json(['success' => false, 'message' => 'Please enter a valid image.'],
+
+            return response()->json(['success' => false, 'message' => 'Profile Image not saved.'],
                     500);
         }
+        return response()->json(['success' => false, 'message' => 'Please enter a valid image.'],
+                500);
     }
 
     public function editPassword()

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
+use App\Models\PropertyImage;
 
 class PropertyRequest extends Request
 {
@@ -27,6 +28,7 @@ class PropertyRequest extends Request
         $rules = [
             'property_type' => 'required',
             'city' => 'required',
+            'limit' => 'required|integer|between:1,10',
         ];
         if ($this->property_type == config('constant.property_type.1') || $this->property_type
             == config('constant.property_type.2')) {
@@ -61,7 +63,7 @@ class PropertyRequest extends Request
                 'sleeps' => 'required',
             ];
         }
-        if ($this->property_submit == 'update') {
+        if ($this->property_submit == 'Update') {
             if (!empty($this->images)) {
                 $rules += [
                     'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
@@ -69,22 +71,44 @@ class PropertyRequest extends Request
             }
         } else {
             if (!empty($this->images)) {
-                    $rules += [
-                        'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
-                    ];
+                $rules += [
+                    'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
+                ];
             } else {
                 $rules += [
                     'images' => 'required',
                 ];
             }
         }
-
         return $rules;
     }
 
     public function messages()
     {
-        return [
-        ];
+        $messages = [];
+
+        return $messages;
+    }
+
+    public function all()
+    {
+        $data = parent::all();
+        $storedImageCount  = PropertyImage::where('property_id',
+                $data['property_table_id'])->count();
+        $commingImageCount = count($data['images']);
+
+        if ($data['image_ids']) {
+            $deletedImageIds = explode(',', $data['image_ids']);
+            $totalImages     = $storedImageCount - count($deletedImageIds) + $commingImageCount;
+        }
+        $totalImages = $storedImageCount + $commingImageCount;
+        $data['limit'] = null;
+        if ($totalImages > config('constant.image_count')) {
+            $data['limit'] = 11;
+        } else {
+            $data['limit'] = 1;
+        }
+        parent::merge(['limit'=> $data['limit']]);
+        return parent::all();
     }
 }

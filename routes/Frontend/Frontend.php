@@ -38,7 +38,6 @@ Route::get('privacy', 'PageController@privacyPolicy')->name('privacyPolicy');
 Route::get('e-sign-act-disclosure', 'PageController@eSign')->name('ESignActDisclosure');
 Route::get('help', 'PageController@help')->name('help');
 Route::get('document-portal', 'PageController@documentPortal')->name('documentPortal');
-Route::get('rental-process', 'PageController@rentalProcess')->name('rentalProcess');
 
 // Rent Sale search
 //Route::get('property/search-view', 'PropertyController@propertySearch')->name('propertySearch');
@@ -96,7 +95,8 @@ Route::group(['middleware' => 'auth'],
     Route::get('password/edit', 'RegisterController@editPassword')->name('password.edit');
     Route::post('password/change', 'RegisterController@passwordChange')->name('password.change');
     //property
-    Route::get('rent/create/{id?}', 'PropertyController@rentCreate')->name('rentCreate');
+    Route::get('rent/create', 'PropertyController@rentCreate')->name('rentCreate');
+    Route::get('rent/edit/{id?}', 'PropertyController@rentCreate')->name('rentEdit');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
     Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
 
@@ -108,7 +108,8 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
     Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
 
-    Route::get('sale/create/{id?}', 'PropertyController@saleCreate')->name('saleCreate');
+    Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
+    Route::get('sale/edit/{id?}', 'PropertyController@saleCreate')->name('saleEdit');
     Route::post('sale/store', 'PropertyController@propertyStore')->name('saleStore');
     //property listing
     Route::get('property/rents-list', 'PropertyController@rentsList')->name('property.rentsList');
@@ -116,17 +117,12 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
     Route::post('vacation/update', 'PropertyController@vacationUpdate')->name('vacationUpdate');
 
-    Route::get('vacation/create/{id?}', 'PropertyController@vacationCreate')->name('vacationCreate');
+    Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
+    Route::get('vacation/edit/{id?}', 'PropertyController@vacationCreate')->name('vacationEdit');
     Route::post('vacation/store', 'PropertyController@propertyStore')->name('vacationStore');
 
-    //Learning Center
-//    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-//    Route::get('learning-center/learning_topic/{id}',
-//        'LearningCenterController@learningTopic')->name('learning.topic');
-//    Route::get('learning-center/learning_session/{id}',
-//        'LearningCenterController@learningSession')->name('learning.session');
-//    Route::post('learning-center/learning_session/submit_answer',
-//        'LearningCenterController@submitAnswer')->name('submit.answer');
+//    ajax for storing property image
+    Route::get('property-image', 'PropertyController@propertyImageStore')->name('propertyImageStore');
 
     //Favorites
     Route::get('favorites', 'FavoriteController@index')->name('favorites');

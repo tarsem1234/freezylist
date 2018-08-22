@@ -14,18 +14,6 @@ class PagesTableSeeder extends Seeder
     {
         ManagePage::insert(array(
                 [
-                'name' => 'Information',
-                'slug' => 'information',
-                'description' => '',
-                'created_at' => Carbon::now(),
-            ],
-                [
-                'name' => 'Rental Process',
-                'slug' => 'rental-process',
-                'description' => '',
-                'created_at' => Carbon::now(),
-            ],
-                [
                 'name' => 'About Us',
                 'slug' => 'about-us',
                 'description' => '',
