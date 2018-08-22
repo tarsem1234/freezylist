@@ -320,22 +320,23 @@ body {
         }
     }
 }
-    .form-field-input{
-        margin: 50px 0px;
-        width: 100%;
-        display: inline-block;
-        padding: 50px;
-        background: #fff;
-    }
+.form-field-input{
+    margin: 50px 0px;
+    width: 100%;
+    display: inline-block;
+} 
+.network-portal{
+    background: #fff;
+}  
 .network-search-div{
     padding-bottom: 40px;
     padding-top: 60px;
-
+    background: #f6f6f6;
     .icon-div {
-            margin-bottom: 50px;
-            width: 100%;
-            display: inline-block;
-        }
+        margin-bottom: 50px;
+        width: 100%;
+        display: inline-block;
+    }
     .no-padding{ 
         padding: 0;
     }
@@ -343,11 +344,15 @@ body {
         margin-bottom: 20px;
         .profile-userpics-user-div{
             position: relative;
+            display: inline-block;
+            width: 100%;
+            min-height: 182px;
+            overflow: hidden;
             .more-info{
                 position: absolute;
                 bottom: 0;
                 right: 0;
-                background:  rgba(146, 200, 0, 0.8);;
+                background:  rgba(146, 200, 0, 0.5);
                 padding: 5px 10px;
                 color: #fff;
                 font-size: 14px;
@@ -382,39 +387,54 @@ body {
     }
     #left-col {
         background: #fff;
-        display: inline-block;
+        display: block;
         padding: 20px;
-        margin-bottom: 30px;
-        position: inherit;
         min-height: 205px;
-        .bonus-pic {
-            position: absolute;
-            right: 0;
-            top: 0;
-            max-width: 90px;
-            margin: 10px;
+        width: 100%;
+        margin-bottom: 30px; 
+        .bonus-pic{
+            position: absolute; 
+            left: -15px;
+            top: -30px;
+            width: 60px; 
+            margin: 10px; 
+            height: 60px;
+            background:  rgba(146, 200, 0, 0.5);
+
             .profile-userpics img {
                 width: 90px;
                 height: 90px;
             }
         }
+        .bonus-pic:after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 0;
+            margin-top: -58px;
+            margin-left: 60px;
+            border-top: 30px solid transparent;
+            border-bottom: 30px solid transparent;
+            border-left: 15px solid rgba(146, 200, 0, 0.5);
+        }
     }
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 767px) { 
     .network-search-div{
         padding-bottom: 20px;
         #left-col {
-            
+        display: block;
+        max-width: 500px;
+        margin: 0px auto;
+        margin-bottom: 30px;
         }  
     }
 }  
 @media screen and (max-width: 680px) {
     #left-col {
-             
-    }
 
+    }
 }
 .blue-text{
     color:#25bbe2;
-
 } 

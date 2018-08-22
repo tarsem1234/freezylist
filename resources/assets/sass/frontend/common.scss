@@ -10,9 +10,6 @@
    max-width: 100%  !important;  
    overflow: hidden !important;
 }
-body {  
-   font-family: 'Poppins', sans-serif;
-}
 .panel{
    margin-top: 40px;
 }
@@ -246,6 +243,7 @@ form .select2-container .select2-selection {
    font-size: 12px;
    min-width: 150px;
    font-weight: 700;
+   width: 100% ! important;
 }
 .select2 .select2-selection span.select2-selection__placeholder {
    font-weight: 700;
@@ -525,9 +523,4 @@ form.contact-page {
       border-radius: 100%;
       margin: 0px auto;
    }
-}
-#signature {
-    color: #ff0000;
-    font-size: 18px;
-    font-family: Segoe Script ! important;
 }

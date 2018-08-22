@@ -10,7 +10,7 @@
     text-transform: uppercase;
     color:#000  !important;
 }
-:-ms-input-placeholder { /* Internet Explorer 10+ */
+:-ms-input-placeholder { /* Internet Explorer 10+ */ 
     text-transform: uppercase;
     color:#000  !important;
 }
@@ -23,24 +23,9 @@
 }
 .checkbox input[type="checkbox"], .checkbox-inline input[type="checkbox"] {
     display: none  !important; 
-}
-.select {
-    appearance: none   !important;
-    -webkit-appearance: none  !important;
-    -moz-appearance: none  !important;
 } 
-.select select::-ms-expand {
-    display: none   !important;
-} 
-input { 
-    text-transform: uppercase;
-}
-input, button, select, textarea {
+input, button, select, textarea, body{
     font-family: 'Poppins', sans-serif !important;
-}
-select{
-    text-transform: uppercase   !important;
-    color:#000  !important;
 }
 .mr-top{ 
     margin-top: 20px;
@@ -65,10 +50,18 @@ select{
     box-shadow: none ! important;
     outline: none ! important;
     background-color: #fff; 
-} 
+}
+#signature {
+    color: #ff0000;
+    font-size: 18px;
+    font-family: Segoe Script ! important;
+}
 @media screen and (max-width: 992px) {
 .table-responsive, .table-bordered {
       overflow-x: scroll;
       z-index: -99;
    } 
+}
+.select2-container {
+    width: 100% ! important;
 }

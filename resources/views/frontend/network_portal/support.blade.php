@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/forum.css')) }}
 @endsection 
 @section('content')
-<div class="contact-page body-color search network-portal login-page">
+<div class="contact-page body-color search network-portal">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -67,7 +67,7 @@
             <div class="col-lg-12">
                 {{ Form::open(['route' => 'frontend.searched.supportnetwork', 'method'=>'get', 'class' => 'form-horizontal']) }}
                 <div class="row">                                    
-                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="select formField">
                             <label>State</label>
                             <select class="form-control orderby" name="state" id="state">
@@ -79,13 +79,13 @@
                         </div>
                         <div class="select__arrow"></div>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="formField">
                             <label>Name/Zip</label>
                             <input type="text" class="form-control" name="name" id="inputPassword3" value="" placeholder="Name or Zip">
                         </div>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="select formField">
                             <label>Radius of search</label>
                             <select id="radius" name="radius" class="form-control orderby">
@@ -98,20 +98,18 @@
                         </div>
                         <div class="select__arrow"></div>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="limit">
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" id="limit">
                         <div class="select formField">
                             <label>Results per page</label>
-                            <select class="form-control orderby" name="limit" id="limit">
+                            <select class="form-control orderby" name="limit" id="limit"> 
                                 <option value="10">10</option>
                                 <option value="25">25</option>
                                 <option value="50">50</option>
                                 <option value="100">100</option>
                             </select>
-                        </div>
+                        </div> 
                         <div class="select__arrow"></div>
                     </div>
-                </div>
-                <div class="row">   
                     <div class="col-lg-12 col-md-12 col-sm-6 col-xs-12" id="serve">
                         <div class="select formField">
                             <label>Industry</label>
@@ -125,29 +123,19 @@
                         </div>
                         <div class="select__arrow"></div>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display:none;" id="services_container">
-                    <div class="select formField">
-                        <label>Services</label>
-                        <select class="form-control" name="service" id="service">
-                            <option value="">Select Service</option>
-                        </select>
-                        <input type="hidden" id="service_selected" value="0">
-                    </div>
-                    <div class="select__arrow"></div>
-                </div>
-                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mr-top">
                     <div class="formField form-group btns-green-blue text-center mr-top">
                         <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
                     </div>
+                </div>
+            
                 </div>
             </div>
             </div>
             {{ Form::close() }} 
         </div> 
-    </div><!-- col-md-12 -->
-</div><!-- row -->
-
+    </div><!-- row -->
+</div><!-- network-portal -->
 <?php if (isset($search)) { ?>
     {{-- dd($user->toArray()) --}}
     <div class="network network-search-div">  
@@ -158,17 +146,17 @@
                 <div class="col-md-6 col-sm-6">
                     <div id="left-col" class="search-user-div">
                         <div class="row">
-                            <div class="col-md-6 col-sm-6">
+                            <div class="col-md-6 col-sm-12">
                                 <div class="profile-userpics-user-div">
                                     @if($user->image)
-                                    <img src="{{asset("storage/".$user->image)}}"  class="img-responsive" id="userimage" alt="Responsive image">
+                                    <img src="{{asset("storage/".$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
                                     @else
-                                    <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="Responsive image">
+                                    <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
                                     @endif
                                     <a href="{{ route('frontend.network.userDetails',$user->id) }}" class="more-info" >MORE INFO...</a>
                                 </div>
                             </div>
-                            <div class="col-md-6 col-sm-6 text-user-div">
+                            <div class="col-md-6 col-sm-12 text-user-div">
                                 <?php // dump($user->toArray());?>
                                 @if($user->user_profile)
                                 <p class="heading-text">{{ $user->user_profile->full_name }}</p>

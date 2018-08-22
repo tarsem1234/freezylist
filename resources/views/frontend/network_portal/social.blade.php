@@ -118,67 +118,66 @@
                 </div><!-- col-md-12 -->
             </div><!-- row -->
         </div>
-    </div>
+    </div> 
 </div>
-    <?php if (isset($search)) { ?> 
-        {{-- dd($user->toArray()) --}}
-        <div class="network network-search-div network-portal">
-            <div class="container">
+<?php if (isset($search)) { ?> 
+    {{-- dd($user->toArray()) --}}
+    <div class="network network-search-div">  
+        <div class="container">
+            <div class="row">
                 @foreach($search as $user)
-                <div class="col-md-6" id="left-col" class="profile-sidebar">
-                    <div class="bonus-pic">
-                        <img src="{{asset('img/frontend/Novice.png')}}" width="100%" data-points="0">
+
+                <div class="col-md-6 col-sm-6">
+                    <div id="left-col" class="search-user-div">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="profile-userpics-user-div">
+                                    @if($user->image)
+                                    <img src="{{asset("storage/".$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
+                                    @else
+                                    <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
+                                    @endif                       
+                                    <a href="{{ route('frontend.network.userDetails',$user->id) }}" class="more-info" >MORE INFO...</a>
+                                </div>
+                                <div class="bonus-pic">
+                                    <img src="{{asset('img/frontend/Novice.png')}}" width="100%" data-points="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12 text-user-div">  
+                                <?php // dump($user->toArray());?>
+                                @if($user->user_profile)
+                                <p class="heading-text">{{ $user->user_profile->full_name }}</p>
+                                @elseif($user->business_profile)
+                                <p class="heading-text">{{ $user->business_profile->company_name }}</p>
+                                @else
+                                <p class="heading-text">NA</p>
+                                @endif
+                                <p class="para-text"><span class="text"><span class="info-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>City :</span> <span class="bold">@if($user->city){{ $user->city }} @else NA @endif</span></p>
+                                <p class="para-text"><span class="text"><span class="info-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>State :</span> <span class="bold">@if($user->city)<?php echo findState($user->state_id); ?> @else NA @endif</span></p>
+                                <p class="para-text"><span class="text"><span class="info-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>Zip :</span> <span class="bold">@if($user->city){{ $user->zip_code }} @else NA @endif</span></p>
+                                <p class="para-text"><span class="text"><span class="info-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>County :</span> <span class="bold">@if($user->city){{ $user->county }} @else NA @endif</span></p>
+            <!--                    <p><span class="heading-head">Account Type :</span> 
+                                <?php
+                                if (count($user->roles) > 1) {
+                                    echo $user->roles[1]->name;
+                                } else {
+                                    echo $user->roles[0]->name;
+                                }
+                                ?></p>-->                    
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-3 col-sm-12 profile-userpics">
-                        @if($user->image)
-                        <img src="{{asset("storage/".$user->image)}}"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
-                        @else
-                        <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive img-circle" id="userimage" alt="Responsive image">
-                        @endif
-
-                    </div>
-                    <div class="col-md-6 col-sm-12">
-                        <?php // dump($user->toArray());?>
-                        @if($user->user_profile)
-                        <p>{{ $user->user_profile->full_name }}</p>
-                        @elseif($user->business_profile)
-                        <p>{{ $user->business_profile->company_name }}</p>
-                        @else
-                        <p>NA</p>
-                        @endif
-                        <p><span class="heading-head">City :</span> @if($user->city){{ $user->city }} @else NA @endif</p>
-                        <p><span class="heading-head">State :</span> @if($user->city)<?php echo findState($user->state_id); ?> @else NA @endif</p>
-                        <p><span class="heading-head">Zip :</span> @if($user->city){{ $user->zip_code }} @else NA @endif</p>
-                        <p><span class="heading-head">County :</span> @if($user->city){{ $user->county }} @else NA @endif</p>
-                        <p><span class="heading-head">Account Type :</span> 
-                        <?php
-                        if (count($user->roles) > 1) {
-                            echo $user->roles[1]->name;
-                        } else {
-                            echo $user->roles[0]->name;
-                        }
-                        ?></p>
-
-                        <a href="{{ route('frontend.network.userDetails',$user->id) }}" class=" btn btn-default" >MORE INFO...</a>
-
-                    </div>
-
-
-
                 </div>
                 @endforeach
-
             </div>
         </div>
-    <?php } ?>
-    @endsection
-
-    @section('after-scripts')
-
-    <script>
-        $(document).ready(function () {
-            $('select').select2();
-        });
-    </script>
-
-    @endsection
+    </div>
+<?php } ?>
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function () {
+        $('select').select2();
+    });
+</script>
+@endsection
