@@ -105,7 +105,6 @@
                                             <i class="fa fa-times" aria-hidden="true"></i>
                                         </button>
                                     </div>
-
                                     @endforeach
                                     <input type="hidden" name="image_ids" class="property-hidden">
                                     @endif
@@ -115,10 +114,18 @@
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                <div class="new-img-area">
+                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+
+                                    @if(@$property->image)
+                                    <div class="row" id="showImage">
+                                        <img src="{{ asset('storage'.'/'. $image->image )}}" class='img-responsive' alt="uploaded-photo" class="showUpload">
+                                    </div>
+                                    @endif
                                     <!--------------------------------->
 
 
@@ -451,6 +458,7 @@
         <span class="delete-image">&#10005;</span>
     </div>
 </script>
+{{ Html::script('js/property.js') }}
 <script>
 $(document).ready(function () {
     $('select').select2({
@@ -465,8 +473,8 @@ $(document).ready(function () {
                 required: true
             },
             school: {
-                required: function(){
-                    if($("#school_district").val() !== '' ){
+                required: function () {
+                    if ($("#school_district").val() !== '') {
                         return true;
                     } else {
                         return false;
@@ -512,7 +520,8 @@ $(document).ready(function () {
         $('#school_district-error').hide();
     });
 
-    $("form").submit(function(e) {
+
+    $("form").submit(function (e) {
         if ($('.for_agree').is(':checked')) {
             $('#agree-error').hide();
         } else {
@@ -543,9 +552,9 @@ $(document).ready(function () {
             $('#agree-error').hide();
         }
     });
-    
+
     var myarray = [];
-    $('.photo-store-btn').click(function(){
+    $('.photo-store-btn').click(function () {
         myarray.push($(this).attr("data-image-id"));
         $(".property-hidden").val(myarray);
         $(this).parent('.photo_holder').remove();
@@ -591,27 +600,12 @@ $(document).ready(function () {
         });
     }
 
-    //    append upload image div
-    $('#saleAdd').on('click', function (event) {
-        var value = parseInt($(".more-option:last").attr('data-value'));
-        var copynumber = value + 1;
-        var duplic_div = $('#more_image').html();
-        html1 = _.template(duplic_div);
-        $('.upload-img-area').append(html1({copynum: copynumber}));
-        copynumber++;
-
-        $('.delete-image').on('click', function (event) {
-            console.log('hi');
-            $(this).parent('.new-img-area').remove();
-        });
-    });
-
 });
 
 
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-    
+
     places.setComponentRestrictions({'country': ['us']});
 
     google.maps.event.addListener(places, 'place_changed', function () {
@@ -629,7 +623,7 @@ google.maps.event.addDomListener(window, 'load', function () {
         mesg += "\nLongitude: " + longitude;
         $('#latitude').val(latitude);
         $('#longitude').val(longitude);
-        $('body').append("<div id='tmpDiv'>"+place.adr_address+"</div>");
+        $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
         $('#street_address').val($('#tmpDiv').find('span.street-address').text());
         $('#tmpDiv').remove();
 

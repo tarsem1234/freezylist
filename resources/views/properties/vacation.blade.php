@@ -256,11 +256,13 @@
                                     @endif
                                     <label for="available_weeks">Available Timeshare Week(s) :  </label>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
-                                    <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php if (isset($weeks)) {
-                                        echo $weeks;
-                                    } else {
-                                        
-                                    } ?></textarea>
+                                    <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
+                                        if (isset($weeks)) {
+                                            echo $weeks;
+                                        } else {
+                                            
+                                        }
+                                        ?></textarea>
                                 </div>
                             </div>
 
@@ -344,7 +346,9 @@
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
-                                                <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                <div class="new-img-area">
+                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -566,6 +570,7 @@
         <span class="delete-image">&#10005</span>
     </div>
 </script>
+{{ Html::script('js/property.js') }}
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
@@ -685,20 +690,6 @@ $(document).ready(function () {
         myarray.push($(this).attr("data-image-id"));
         $(".property-hidden").val(myarray);
         $(this).parent('.photo_holder').remove();
-    });
-
-    $('#addMore').on('click', function (event) {
-        var value = parseInt($(".more-option:last").attr('data-value'));
-        var copynumber = value + 1;
-        var duplic_div = $('#more_image').html();
-        html1 = _.template(duplic_div);
-        $('.upload-img-area').append(html1({copynum: copynumber}));
-        copynumber++;
-
-        $('.delete-image').on('click', function (event) {
-            console.log('hi');
-            $(this).parent('.new-img-area').remove();
-        });
     });
 
     var regionId = $('#region option').filter(':selected').val();

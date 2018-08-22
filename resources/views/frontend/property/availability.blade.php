@@ -94,7 +94,7 @@
                                             </td>
                                             <td>
                                                 <span v-if="!item.user_id">NA</span>
-                                                <span v-else>@{{item.user.full_name}}(@{{item.user.email}})</span>
+                                                <span v-else>@{{item.user.full_name}} (@{{item.user.email}})</span>
                                             </td>
                                         </tr>
                                     </tbody>
