@@ -14,18 +14,21 @@
             <div class="right-dashboard-div">
                <div class="profile right-dashboard-div-text">
                   <div class="row">  
-                     <div class="col-md-12">
-                        <h4 class="pull-left">Welcome to your Learning Center!</h4>    
-                     </div>
-                  </div>
-                  <div class="row">
-                     <div class="col-sm-12">
-                        <div id="learning-level" class="pull-left">
-                           <img src="{{$level['level_image']}}" class="img-responsive">
-                        </div>   
-                        <div id="learning-points" class="pull-left">
-                           <span style="color: #F57925; "><b><i> Current Standing: </i>{{$level['points']}} Pts </b></span> <br>
-                           <span style="color: #659BD7; "><i>[Next Level: {{$level['next_level_points']}} Pts!]</i></span>
+                     <div class="col-md-12"> 
+                        <div class="col-sm-7 p-zero">
+                           <h4 class="pull-left">Welcome to your Learning Center!</h4>   
+                        </div>
+                        <!--</div>-->
+                        <!--</div>-->
+                        <!--<div class="row">-->
+                        <div class="col-sm-5 level-img p-zero">
+                           <div id="learning-level" class="pull-left">
+                              <img src="{{$level['level_image']}}" class="img-responsive">   
+                           </div>   
+                           <div id="learning-points" class="pull-left">
+                              <span class="current-std"><b><i> Current Standing: </i>{{$level['points']}} Pts </b></span> <br>
+                              <span class="next-level"><i>[Next Level: {{$level['next_level_points']}} Pts!]</i></span>
+                           </div>
                         </div>
                      </div>
                   </div>

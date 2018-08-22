@@ -19,44 +19,52 @@
                      </div>
                   </div>
                   <hr class="lc_hr" />
-                  <div class="col-sm-12">
+                  <div class="session-desc">
                      <div class="l-descr">{!! $session->description !!}</div>
                   </div>
-                  <hr class="lc_hr" />
-                  <section v-if="!sessionCompleted">
-                     <h4 class="text-center">Time To Review</h4>
-                     <hr class="lc_hr" />
-                     <div class="col-md-12 box-inner">
-                        <div class="question">@{{question.question}}</div>
-                        <fieldset>
-                           <legend>Answer</legend>
-                           <ul class="q_options" v-bind:class="{'checkbox' : question.type=='checkbox'}">
-                              <li v-for="(option, optionIndex) in question.options" v-bind:key="optionIndex"> 
-                                 <input 
-                                    v-bind:type="question.type" 
-                                    v-bind:id="'option_'+option.id" 
-                                    v-bind:value="optionIndex"
-                                    v-model="selectedAnswer"
-                                    v-bind:class=" {'styled-checkbox' : question.type=='checkbox'} "
-                                    @change="checkAnswer(option)"
-                                    >
-                                 <label v-bind:for="'option_'+option.id">@{{option.title}}</label>
-                                 <span class="answer-help" v-html="option.message"></span>
-                              </li>
-                           </ul>
-                        </fieldset>
-                        <div class="btns-green-blue pull-right submit_question_btn" v-if="isCorrect">
-                           <span class="message" v-html="response.message"></span>
-                           <a href="javascript:void(0)" class="btn btn-blue" @click="submitAnswer()">Submit</a>
+               </div>
+
+               <div class="time-to-review">
+                  <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
+                     <div class="row"> 
+                        <div class="right-dashboard-div-text">
+                           <section v-if="!sessionCompleted">
+                              <h4>Time To Review</h4>
+                              <hr class="lc_hr" />
+                              <div class="box-inner">
+                                 <div class="description"><h4>@{{question.question}}</h4></div>
+                                 <fieldset>
+                                    <legend>Answer</legend>
+                                    <ul class="q_options" v-bind:class="{'checkbox' : question.type=='checkbox'}">
+                                       <li v-for="(option, optionIndex) in question.options" v-bind:key="optionIndex"> 
+                                          <input 
+                                             v-bind:type="question.type" 
+                                             v-bind:id="'option_'+option.id" 
+                                             v-bind:value="optionIndex"
+                                             v-model="selectedAnswer"
+                                             v-bind:class=" {'styled-checkbox' : question.type=='checkbox'} "
+                                             @change="checkAnswer(option)"
+                                             >
+                                          <label v-bind:for="'option_'+option.id">@{{option.title}}</label>
+                                          <span class="answer-help" v-html="option.message"></span>
+                                       </li>
+                                    </ul>
+                                 </fieldset>
+                                 <div class="btns-green-blue pull-right submit_question_btn" v-if="isCorrect">
+                                    <span class="message" v-html="response.message"></span>
+                                    <a href="javascript:void(0)" class="btn btn-blue" @click="submitAnswer()">Submit</a>
+                                 </div>
+                              </div>
+                           </section>
+                           <section v-else>
+                              <div class="btns-green-blue">
+                                 <div class="alert alert-success"><strong>Success:</strong> Session completed</div>
+                                 <a href="{{route('frontend.learning.topic', $session->category_id)}}" class="btn btn-blue pull-right">Go Back</a>
+                              </div>
+                           </section>
                         </div>
                      </div>
-                  </section>
-                  <section v-else>
-                     <div class="col-md-12 text-center">
-                        <div class="alert alert-success"><strong>Success:</strong> Session completed</div>
-                        <a href="{{route('frontend.learning.topic', $session->category_id)}}">Go Back</a>
-                     </div>
-                  </section>
+                  </div>
                </div>
             </div>
          </div>

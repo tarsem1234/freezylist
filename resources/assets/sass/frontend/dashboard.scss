@@ -887,6 +887,17 @@ td.active {
       height: 0px !important;
       margin: 20px 0 !important; 
    }
+   .level-img {
+      margin-top: -10px;
+   }
+   #learning-points {
+      .current-std { 
+         color: #F57925;
+      }
+      .next-level {
+         color: #659BD7;
+      }
+   }
    .description {
       ul {
          list-style-image: url("/img/frontend/tick.png");
@@ -970,14 +981,33 @@ td.active {
          }
       }
    }
+   #quiz-box {
+      .session-desc {
+         p {
+            margin-top: 0!important;
+            font-size: 14px !important;
+            color: #727272!important;
+         }
+      }
+      .time-to-review {
+         .submit_question_btn {
+            a {
+               margin-top: 20px !important;
+            }
+         }
+      }
+   }
    .m-bottom {
       margin-bottom: 0 !important;
    }
    .m-top {
-      margin-top: 20px !important   ;
+      margin-top: 20px !important;
    }
    .m-zero {
       margin: 0;
+   }
+   .p-zero {
+      padding: 0;
    }
 }
 

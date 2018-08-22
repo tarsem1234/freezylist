@@ -13,7 +13,7 @@ if (isset($businessUsers)) {
    $titles['all'] = 'All Users';
    $titles['create'] = 'Create Users';
    $titles['deactivated'] = 'Deactivated  Users';
-   $titles['deleted'] = 'Deleted Buisness Users';
+   $titles['deleted'] = 'Deleted Users';
 }
 $user = 'all User';
 ?>

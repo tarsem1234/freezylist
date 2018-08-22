@@ -162,8 +162,9 @@
                      @if ($pending_approval > 0)
                      <span class="label label-danger pull-right">{{ $pending_approval }}</span>
                      @endif
+                  </a>
                </li>
-               <li class="{{ active_class(Active::checkUriPattern('admin/access/user*')) }}">
+               <li class="{{ active_class(Active::checkUriPattern('admin/access/business*')) }}">
                   <a href="{{ route('admin.access.business.index') }}">
                      <i class="fa fa-circle-o"></i>
                      <span>Business Management</span>
@@ -173,7 +174,7 @@
                      @endif
                   </a>
                </li>
-               <li class="{{ active_class(Active::checkUriPattern('admin/access/user*')) }}">
+               <li class="{{ active_class(Active::checkUriPattern('admin/access/admin*')) }}">
                   <a href="{{ route('admin.access.admin.index') }}">
                      <i class="fa fa-circle-o"></i>
                      <span>Admin Management</span>
