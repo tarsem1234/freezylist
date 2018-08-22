@@ -274,9 +274,9 @@
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
                                         <option  <?php
-                                            if (isset($property) && !empty($property->available_weeks)) {
-                                                if ($key == $property->available_weeks[0]->checkin_day) {
-                                                    ?> selected="selected" <?php
+                                        if (isset($property) && !empty($property->available_weeks)) {
+                                            if ($key == $property->available_weeks[0]->checkin_day) {
+                                                ?> selected="selected" <?php
                                                 }
                                             }
                                             ?>  value="{{ $key }}">{{ $week }}</option>
@@ -292,17 +292,17 @@
                                 <div class="formField form-group rent-radio">
 
                                     <input type="radio" value="Yes" <?php
-                                           if (isset($property)) {
-                                               if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
-                                                   ?> checked="checked" <?php
+                                    if (isset($property)) {
+                                        if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
+                                            ?> checked="checked" <?php
                                                }
                                            }
                                            ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
                                     <label for="exchange_timeshare-yes">yes</label>
                                     <input type="radio" value="No" <?php
-                                           if (isset($property)) {
-                                               if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
-                                                   ?> checked="checked" <?php
+                                    if (isset($property)) {
+                                        if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
+                                            ?> checked="checked" <?php
                                                }
                                            }
                                            ?> id="exchange_timeshare-no" name="exchange_timeshare">
@@ -380,9 +380,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.baths') as $key=>$bath)
                                                 <option <?php
-                                                    if (isset($property)) {
-                                                        if ($key == $property->bathrooms) {
-                                                            ?> selected="selected" <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->bathrooms) {
+                                                        ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$bath}}</option>
@@ -398,9 +398,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.beds') as $key=>$bed)
                                                 <option <?php
-                                                    if (isset($property)) {
-                                                        if ($key == $property->bedrooms) {
-                                                            ?> selected="selected" <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->bedrooms) {
+                                                        ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$bed}}</option>
@@ -419,9 +419,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.sleeps') as $key=>$sleep)
                                                 <option <?php
-                                                    if (isset($property)) {
-                                                        if ($key == $property->sleeps) {
-                                                            ?> selected="selected" <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->sleeps) {
+                                                        ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$sleep}}</option>
@@ -442,17 +442,17 @@
                                         <h4>Rental Price Negotiable?</h4>
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-yes" name="rental_price_negotiable">
                                             <label for="rental_price_negotiable-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-no" name="rental_price_negotiable">
@@ -475,17 +475,17 @@
                                         <div class="formField form-group rent-radio">
 
                                             <input type="radio" value="Yes" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
                                             <label for="is_available_for_sale-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
                                                    ?>  id="is_available_for_sale-no" name="is_available_for_sale">
@@ -501,9 +501,9 @@
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.ownership_type') as $key=>$sleep)
                                                 <option <?php
-                                                    if (isset($property)) {
-                                                        if ($key == $property->ownership_type) {
-                                                            ?> selected="selected" <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->ownership_type) {
+                                                        ?> selected="selected" <?php
                                                         }
                                                     }
                                                     ?> value="{{$key}}">{{$sleep}}</option>
@@ -569,6 +569,9 @@
         <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
         <span class="delete-image">&#10005</span>
     </div>
+</script>
+<script>
+var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
 {{ Html::script('js/property.js') }}
 <script>
@@ -642,18 +645,6 @@ $(document).ready(function () {
             annual_maintenance_fees: {
                 required: "Please enter annual maintenance fee"
             }
-        },
-        errorPlacement: function (error, element) {
-            if (element.is(":radio"))
-            {
-                error.appendTo(element.parents('.rent-radio'));
-            } else if (element.is("select.form-control"))
-            {
-                error.appendTo(element.parents('.formField'));
-            } else
-            {
-                error.insertAfter(element);
-            }
         }
     });
 
@@ -684,13 +675,6 @@ $(document).ready(function () {
     $('#country').prop('disabled', true);
     $('#state').prop('disabled', true);
     $('#city').prop('disabled', true);
-
-    var myarray = [];
-    $('.photo-store-btn').click(function () {
-        myarray.push($(this).attr("data-image-id"));
-        $(".property-hidden").val(myarray);
-        $(this).parent('.photo_holder').remove();
-    });
 
     var regionId = $('#region option').filter(':selected').val();
     var subregionId = $('#subregion option').filter(':selected').val();

@@ -15,7 +15,7 @@
         <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
             <?php if ($property->images) { ?>
                 @foreach($property->images as $image)
-                <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+                <div class="item"><img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive"></div>
                 @endforeach
             <?php } else { ?>
                 <p>NA</p>

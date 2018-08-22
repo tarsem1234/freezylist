@@ -46,32 +46,32 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="state">State</label>
+                                    <label>State</label>
                                     <input type="text" id="state" class="form-control not-allow" name="state" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="city">City</label>
+                                    <label>City</label>
                                     <input type="text" id="city" class="form-control not-allow" data-city_id="{{$property->city_id??""}}" name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="county">County</label>
+                                    <label>County</label>
                                     <input type="text" id="county" class="form-control not-allow" data-county_id="{{$property->county_id??""}}" name="county" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="townhouse">Townhouse/Apt #</label>
-                                    <input type="text" class="form-control not-allow" id="townhouse" name="townhouse" value="">
+                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="street_address">Street Address </label>
-                                    <input type="text" class="form-control not-allow" id="street_address" name="street_address" aria-required="true">
+                                    <input type="text" class="form-control" id="street_address" name="street_address" aria-required="true">
                                 </div>
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="">
@@ -458,12 +458,13 @@
         <span class="delete-image">&#10005;</span>
     </div>
 </script>
+<script>
+var imagesLimit = parseInt("{{config('constant.image_count')}}");
+</script>
 {{ Html::script('js/property.js') }}
 <script>
 $(document).ready(function () {
-    $('select').select2({
-        placeholder: "Please select any option"
-    });
+    
     $('form').validate({
         rules: {
             pets_welcome: {
@@ -471,15 +472,6 @@ $(document).ready(function () {
             },
             lease_term: {
                 required: true
-            },
-            school: {
-                required: function () {
-                    if ($("#school_district").val() !== '') {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
             }
         },
         messages: {
@@ -489,75 +481,7 @@ $(document).ready(function () {
             lease_term: {
                 required: "Please select any option"
             }
-        },
-        errorPlacement: function (error, element) {
-            if (element.is(":radio"))
-            {
-                error.appendTo(element.parents('.rent-radio'));
-            } else if (element.is("select.form-control"))
-            {
-                error.appendTo(element.parents('.formField'));
-            } else
-            {
-                error.insertAfter(element);
-            }
         }
-    });
-
-    $('#home_type').change(function () {
-        $('#home_type-error').hide();
-    });
-    $('#beds').change(function () {
-        $('#beds-error').hide();
-    });
-    $('#baths').change(function () {
-        $('#baths-error').hide();
-    });
-    $('#lotsize').change(function () {
-        $('#lotsize-error').hide();
-    });
-    $('#school_district').change(function () {
-        $('#school_district-error').hide();
-    });
-
-
-    $("form").submit(function (e) {
-        if ($('.for_agree').is(':checked')) {
-            $('#agree-error').hide();
-        } else {
-            $('#agree-error').css("display", "block");
-            e.preventDefault();
-        }
-
-        if ($('.for_phone').is(':checked')) {
-            $('#display_phone-error').hide();
-        } else {
-            $('#display_phone-error').css("display", "block");
-            e.preventDefault();
-        }
-    });
-
-    $('#phone_label').mouseup(function () {
-        if ($('.for_phone').prop("checked") == true) {
-            $('#display_phone-error').css("display", "block");
-        } else if ($('.for_phone').prop("checked") == false) {
-            $('#display_phone-error').hide();
-        }
-    });
-
-    $('#agree_label').mouseup(function () {
-        if ($('.for_agree').prop("checked") == true) {
-            $('#agree-error').css("display", "block");
-        } else if ($('.for_agree').prop("checked") == false) {
-            $('#agree-error').hide();
-        }
-    });
-
-    var myarray = [];
-    $('.photo-store-btn').click(function () {
-        myarray.push($(this).attr("data-image-id"));
-        $(".property-hidden").val(myarray);
-        $(this).parent('.photo_holder').remove();
     });
 
     var isSelected = $('#school_district option').filter(':selected').val();
@@ -602,55 +526,6 @@ $(document).ready(function () {
 
 });
 
-
-google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-
-    places.setComponentRestrictions({'country': ['us']});
-
-    google.maps.event.addListener(places, 'place_changed', function () {
-        $('#county').val('');
-        $('#postal_code').val('');
-        $('#state').val('');
-        $('#city').val('');
-        $('#townhouse').val('');
-        var place = places.getPlace();
-        var address = place.formatted_address;
-        var latitude = place.geometry.location.lat();
-        var longitude = place.geometry.location.lng();
-        var mesg = "Address: " + address;
-        mesg += "\nLatitude: " + latitude;
-        mesg += "\nLongitude: " + longitude;
-        $('#latitude').val(latitude);
-        $('#longitude').val(longitude);
-        $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
-        $('#street_address').val($('#tmpDiv').find('span.street-address').text());
-        $('#tmpDiv').remove();
-
-        var address_components = place.address_components;
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
-
-                if (type == 'locality' || type == 'sublocality_level_1') {
-                    $('#city').val(component.long_name);
-                }
-                if (type == "administrative_area_level_1") {
-                    $('#state').val(component.long_name);
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
-                }
-                if (type == 'street_number') {
-                    $('#townhouse').val(component.long_name);
-                }
-            });
-        });
-    });
-});
 
 </script>
 @endsection

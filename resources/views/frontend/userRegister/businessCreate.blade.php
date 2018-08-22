@@ -9,6 +9,14 @@
 @endsection 
 @section('content')
 
+<style>
+    .user-captcha {
+        margin-bottom: 20px;
+        float: left;
+        width: 100%;
+    }
+</style>
+
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
@@ -118,6 +126,15 @@
                         <div class="select__arrow"></div>
                     </div><!--col-md-6-->
                 </div><!--form-group-->
+                @if (config('access.captcha.registration'))
+                    <div class="form-group user-captcha">
+                        <div class="col-md-4 col-md-offset-0">
+                            {!! Form::captcha() !!}
+                            {{ Form::hidden('captcha_status', 'true') }}
+                        </div><!--col-md-6-->
+                        <div id="captchaError"></div>
+                    </div><!--form-group-->
+                @endif
                 <div class="form-group btns-green-blue">
                     <div class="text-center">
                         <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Sign Up">
@@ -218,8 +235,27 @@ $(document).ready(function () {
     $('#area-of-service').change(function(){
         $('#area-of-service-error').hide();
     });
+    
+    $('form').on('submit', function(e) {
+        if(grecaptcha.getResponse() == "") {
+            e.preventDefault();
+            $('#captchaError').html('<label class="error">You have to check this</label>');
+        } else {
+            $('#captchaError').hide();
+        }
+    });
 
 });
+
+    var recaptchaCallback = function () {
+        console.log('recaptcha is ready'); // showing
+        grecaptcha.render("recaptcha", {
+            sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
+            callback: function () {
+                console.log('recaptcha callback');
+            }
+        });
+    }
 
 google.maps.event.addDomListener(window, 'load', function () {
     var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
