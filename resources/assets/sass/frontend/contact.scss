@@ -1,4 +1,3 @@
-
 body {
     background-color: #fff;
 }
@@ -147,9 +146,6 @@ body {
             padding-bottom: 71px;
             padding-top: 20px;
         }
-    }
-    .network-portal {
-        background: #fff ! important;
     }
     div#captchaError {
         float: left;
@@ -303,19 +299,6 @@ body {
             float: left;
         }
     }
-    .body-color{
-        .search{
-            .network-portal {
-                background: #fff;
-                width: 100%;
-                display: inline-block;
-            }
-            .form-control, .form-control::placeholder{
-                color: #444 !important;
-                font-weight: normal;
-            }
-        }
-    }
     .desktop-step-banner {
         width: 100%;
         height: auto;
@@ -337,16 +320,23 @@ body {
         }
     }
 }
-
+    .form-field-input{
+        margin: 50px 0px;
+        width: 100%;
+        display: inline-block;
+        padding: 50px;
+        background: #fff;
+    }
 .network-search-div{
-    padding-bottom: 40px; 
-    .more-info {
-    background:  #92c800;
-    padding: 5px 10px;
-    color: #fff;
-    font-size: 14px;
-}
-    .no-padding{
+    padding-bottom: 40px;
+    padding-top: 60px;
+
+    .icon-div {
+            margin-bottom: 50px;
+            width: 100%;
+            display: inline-block;
+        }
+    .no-padding{ 
         padding: 0;
     }
     .search-user-div{
@@ -357,37 +347,46 @@ body {
                 position: absolute;
                 bottom: 0;
                 right: 0;
+                background:  rgba(146, 200, 0, 0.8);;
+                padding: 5px 10px;
+                color: #fff;
+                font-size: 14px;
             }
         }
         .text-user-div{
             padding-left: 15px;
             .heading-text {
-                font-size: 16px;
+                font-size: 18px;
                 font-weight: 600;
+                color: #424242;
+                text-transform: capitalize;
             }
             .info-icon {
                 color: #92c800;
-                margin-right: 3px;
+                margin-right: 10px;
+            }
+            .bold {
+                font-weight: 600;
             }
         }
     }
     .forum-page{
         .icon-one, .forum-page .icon-two, .forum-page .icon-three {
             margin-top: 0 ! important;
-        }  
+        } 
+        .icon-div {
+            margin-bottom: 50px;
+            width: 100%;
+            display: inline-block;
+        }
     }
-
     #left-col {
-        background: #fbfafa;
+        background: #fff;
         display: inline-block;
-        margin: 20px auto;
         padding: 20px;
-        padding: 20px;
-        width: 47%;
-        margin: 0px auto;
-        margin: 20px 1% 0px;
-        position: relative;
-        min-height: 275px;
+        margin-bottom: 30px;
+        position: inherit;
+        min-height: 205px;
         .bonus-pic {
             position: absolute;
             right: 0;
@@ -401,22 +400,17 @@ body {
         }
     }
 }
-
-
 @media screen and (max-width: 767px) {
     .network-search-div{
         padding-bottom: 20px;
         #left-col {
-            width: 47% ;
-        }
+            
+        }  
     }
 }  
 @media screen and (max-width: 680px) {
     #left-col {
-        display: block;
-        margin: 10px auto;
-        width: 100%;
-        max-width: 410px;       
+             
     }
 
 }

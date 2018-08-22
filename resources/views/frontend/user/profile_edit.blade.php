@@ -1,8 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('User-Profile'))
 @section('after-styles')
-{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
-{{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/dashboard.css')) }} 
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
@@ -15,28 +14,26 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-<div class="container dashboard-page purchase-sale-agreement-review contract-tools-seller-common register-page rent-page">
-    <div class="row">
-        <div class="col-sm-12"> 
-            <div class="sidebar">
-                @include('frontend.includes.sidebar') 
-            </div>
-            <div class="col-sm-9">
-                <div class="nested-div register-page"> 
-                  <h4>Edit Profile</h4>
-                    <div class="para-text mar-top">                                  
+<div class="dashboard-page profile-view register-page">    
+    <div class="container">
+        <div class="content">
+            @include('frontend.includes.sidebar')
+            <div class="col-md-9 col-sm-8">
+                <div class="right-dashboard-div">
+                    <div class="profile right-dashboard-div-text">
+                        <h4>Edit Profile</h4>
                         <div class="col-lg-12">
                             <div id="profile-pic-box">              <!-- Open Display Profile Image -->
-                                <div class="row" id="preview">
+                                <div id="preview">
                                     @if($user->image)
                                     <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
                                     @else
                                     <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
                                     @endif
-                                </div>
-                                <div class="btns-green-blue">
+                                </div> 
+                                <div class="btns-green-blue row">
                                     @if($user->image)
-                                    <button id="previewButton" type="submit" class="button btn-blue" >Change</button><br>
+                                    <button id="previewButton" type="submit" class="button btn-blue pull-right" >Change</button><br>
                                     @else
                                     <button id="previewButton" type="submit" class="button btn-blue" >Upload</button><br>
                                     @endif
@@ -123,7 +120,7 @@
                             <div class="form-group">
                                 <label for="" class=" control-label">Address</label>
                                 <div class="">
-                                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
+                                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
                                 </div>
                             </div>
                             @endif
@@ -166,14 +163,14 @@
                                 <div class="" id="businesssignup-checkbox">
                                     <div id="afererror">
                                         <div class="selectBox">
-                                            <select style="padding:8px">
+                                            <select">
                                                 <option disabled="disabled" selected="" hidden="">Select Service</option>
                                             </select>
                                             <div class="overSelect"></div>
                                         </div>
-                                        <div id="services-checkboxes" style="padding: 2px 0 0 15px; display: block; border: 1px #999 solid;">
+                                        <div id="services-checkboxes">
                                             @foreach($industry->services as $service)
-                                            <div class="service-checkbox"style="padding: 8px; display: block;">
+                                            <div class="service-checkbox"style="display: block;">
                                                 <input type="checkbox" name="services[]" value="{{ $service->id }}"> {{ $service->service }}
                                             </div>
                                             @endforeach
@@ -239,7 +236,7 @@
 
                             <div class="form-group">
                                 <div class="">
-                                    <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                                    <p class="no-padding">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                                 </div>
                             </div>
                             <div class="form-group">
@@ -263,7 +260,7 @@
                             <div class="form-group">
                                 <label for="inputEmail3" class="control-label">Signature:</label>
                                 <div class="">
-                                    <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
+                                    <input type="text" class="form-control valid" name="electronic_signature" id="signature" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
                                 </div>
                             </div>
                             @endif
@@ -277,10 +274,11 @@
                         </div> 
                     </div>
                 </div>
-            </div><!--</col>-->
-        </div><!--</row>-->
-    </div>
-</div><!--</contract-tools-seller-common>-->
+            </div<!--right-dashboard-div-->
+        </div><!--col-9-->
+    </div><!--row-->
+</div><!--container-->
+</div><!--dashboard-->
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
 @endsection
