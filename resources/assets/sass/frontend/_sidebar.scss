@@ -26,6 +26,9 @@
                                 color:#727272;
                                 font-weight:400;
                                 font-size: 13px;
+                                clear: both;
+                                width: 100%;
+                                display: inline-block;
                                 .icons-dashboard {
                                     margin-right: 15px;
                                 }
@@ -41,11 +44,10 @@
                     .dropdown { 
                         ul{
                             li {
-                                margin: 10px 0px 10px 0 !important;
+                                margin: 10px 0px 0px 0 !important;
                                 padding-left: 20px;
                             }
                         } 
-
                     }
                     .div-network, .div-listing, .div-message, .div-document, .div-offer {
                         height: 22px;
@@ -86,6 +88,15 @@
                     }
                 } 
             }
+            .small-div{
+                .div-network, .div-listing, .div-message, .div-document, .div-offer {
+                    height: 19px ! important;
+                    width: 19px ! important; 
+                    font-size: 13px ! important;
+
+                }
+            }
+
         }
         /*responsive*/
         @media screen and (max-width: 767px){
@@ -136,6 +147,3 @@
         }         
     }
 }
-
-
-
