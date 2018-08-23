@@ -93,6 +93,21 @@
 <script>
    $(function () {
       CKEDITOR.replace('ckeditor');
+      
+        $(document).on('click', '.edit-create-btn', function () {
+      form = $('#question-signer-action input, textarea');
+      form.validate();
+//      if (form.valid() === true) {
+//         $('#question-seller-step1').hide();
+//         $("#add-signer-step2").show();
+//         if ($('#yes-radio-btn').is(":checked")) {
+//            $(".show-yes-radio-btn").show();
+//         }
+//      } else {
+//         return false;
+//      }
+   });
+   
    });
 </script>
 @endsection

@@ -7,14 +7,14 @@
 @endsection
 @section('page-header')
 <h1>
-   Business Management
+   Business Management 
    <small>Active Business</small>
 </h1>
 @endsection
 
 @section('content')
 
-<div class="box box-success">
+<div class="box box-success business">
    <div class="box-header with-border">
       <h3 class="box-title">Active Business</h3>
 
@@ -34,7 +34,7 @@
                   <th>Industry</th>
                   <th>Created</th>
                   <th>Last Updated</th>
-                  <th>Actions</th>
+                  <th class="actions">Actions</th>
                </tr>
             </thead>
             @if( isset($businessUsers) )
@@ -48,7 +48,7 @@
                   <td>{{ getIndustryName($businessUser->business_profile['industry_id'])??"NA" }}</td>
                   <td>{{ $businessUser->created_at??"NA" }}</td>
                   <td>{{ $businessUser->updated_at??"NA" }}</td>
-                  <td>
+                  <td class="actions">
                      {!!$businessUser->action_buttons!!}
                   </td>
                </tr>

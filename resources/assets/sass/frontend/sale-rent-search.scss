@@ -1,3 +1,5 @@
+@import "../plugin/owl-carousel/_owl-carousel";  
+@import "../plugin/owl-carousel/_owl-carousel-theme";
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6;
@@ -32,11 +34,11 @@ body {
 }
 
 .bg-white-border .table-responsive {
-    z-index: 9;
+   z-index: 9;
 }
 .sale-rent-detail.map-view .img-map { height: 400px; }
 .filter-image {
-    display: none;
+   display: none;
 }
 
 .search-property-row {

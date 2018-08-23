@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', app_name() . ' | Learning Center')
+@section('title', app_name() . ' | Learning Center') 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}  
 <style>#learning_center{ font-weight: bold;color: #000;}</style>
@@ -18,17 +18,14 @@
                         <div class="col-sm-7 p-zero">
                            <h4 class="pull-left">Welcome to your Learning Center!</h4>   
                         </div>
-                        <!--</div>-->
-                        <!--</div>-->
-                        <!--<div class="row">-->
                         <div class="col-sm-5 level-img p-zero">
-                           <div id="learning-level" class="pull-left">
-                              <img src="{{$level['level_image']}}" class="img-responsive">   
-                           </div>   
                            <div id="learning-points" class="pull-left">
                               <span class="current-std"><b><i> Current Standing: </i>{{$level['points']}} Pts </b></span> <br>
                               <span class="next-level"><i>[Next Level: {{$level['next_level_points']}} Pts!]</i></span>
                            </div>
+                           <div id="learning-level" class="pull-left">
+                              <img src="{{$level['level_image']}}" class="img-responsive">   
+                           </div>  
                         </div>
                      </div>
                   </div>
@@ -45,7 +42,6 @@
                      <h4 class="m-bottom">*We also offer a new bonus training session each week - Offers bonus points!*</h4>
                   </div>
                </div>
-
                <div class="learning-topics">
                   <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                      <div class="row"> 
@@ -53,26 +49,34 @@
                            <h4 class="m-bottom">Learning Topics</h4>
                            <hr class="lc_hr" />
                            <div class="l-topic-btns">
-                              <ul>
-                                 @if(isset($categories))
-                                 @foreach($categories as $key=>$category)
-                                 <li>
-                                    <div class="btns-green-blue">
-                                       <a class="btn btn-color-{{$key}} button" href="{{ route('frontend.learning.topic',$category->id) }}">
-                                          {{ $category->category }}
-                                       </a>
-                                    </div>
-                                 </li>
-                                 @endforeach
+                              <?php
+                              $x = 0;
+                              ?>
+                              <div class="row">
+                                 @foreach ($categories as $category) 
+                                 @if ($x != 0 && $x % 4 == 0)  
+
+                              </div> <br> <div class='row'>
                                  @endif
-                              </ul>
+                                 <!--<div class="col-sm-3">-->
+                                 <div class="col-sm-3 btns-green-blue"> 
+                                    <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
+                                       {{ $category->category }}
+                                    </a>
+                                 </div>
+                                 <!--</div>-->
+
+                                 <?php
+                                 ++$x;
+                                 ?>
+                                 @endforeach
+                              </div>
+
                            </div>
                            <div class="description-btns">
                               <h4 class="m-top"><i>*Click on any of the above links to go customize your learning experience*</i></h4>
                               <h4 id="l-topics">OR</h4>
-                              <!--<hr class="lc_hr" />-->
                               <h4 class="click-bonus m-bottom"><a href="#">Click Here - To Access the Weekly Bonus Training Event (+20 Pts)</a></h4>
-                              <!--<hr class="lc_hr" />-->
                            </div>
                         </div>
                      </div>
