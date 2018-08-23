@@ -170,7 +170,6 @@ body {
         }
     }
 }
-
 @media screen and (max-width: 767px) {
     .contact-page{
         .location{
@@ -253,7 +252,6 @@ body {
     }
 }
 /***********************backends-page-css*********************************/
-
 .contact-page{ 
     .margin-bottom {
         margin-bottom: 40px;
@@ -346,13 +344,14 @@ body {
             position: relative;
             display: inline-block;
             width: 100%;
-            min-height: 182px;
+            max-height: 182px;
+            min-height: 182px; 
             overflow: hidden;
             .more-info{
                 position: absolute;
                 bottom: 0;
                 right: 0;
-                background:  rgba(146, 200, 0, 0.5);
+                background:  rgba(146, 200, 0, 0.6);
                 padding: 5px 10px;
                 color: #fff;
                 font-size: 14px;
@@ -396,26 +395,23 @@ body {
             position: absolute; 
             left: -15px;
             top: -30px;
-            width: 60px; 
+            width: 110px; 
             margin: 10px; 
-            height: 60px;
-            background:  rgba(146, 200, 0, 0.5);
-
-            .profile-userpics img {
+            height: 110px;
+            background-image: url("/img/frontend/div.png");
+            background-repeat:no-repeat;
+            background-size: cover;
+            background-position: left top;
+            img{
+                width: 68px;
+                height: 60px;
+                margin-top: 1px; 
+                margin-left: 2px;
+            }
+            .bonus-pic img {
                 width: 90px;
                 height: 90px;
             }
-        }
-        .bonus-pic:after {
-            content: "";
-            display: block;
-            width: 0;
-            height: 0;
-            margin-top: -58px;
-            margin-left: 60px;
-            border-top: 30px solid transparent;
-            border-bottom: 30px solid transparent;
-            border-left: 15px solid rgba(146, 200, 0, 0.5);
         }
     }
 }
@@ -423,10 +419,10 @@ body {
     .network-search-div{
         padding-bottom: 20px;
         #left-col {
-        display: block;
-        max-width: 500px;
-        margin: 0px auto;
-        margin-bottom: 30px;
+            display: block;
+            max-width: 500px;
+            margin: 0px auto;
+            margin-bottom: 30px;
         }  
     }
 }  

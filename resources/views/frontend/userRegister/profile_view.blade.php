@@ -15,19 +15,13 @@
                         <h4>My Profile</h4>
                         <div class="profile-sidebar">
                             <!-- SIDEBAR USERPIC -->
-<!--                            <h4>My Profile</h4> -->
-                            <div class="profile-userpic">
+                            <div class="profile-userpic m-bottom">
                                 @if($user->image)
                                 <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
                                 @else
                                 <img src="http://www.freezylist.com/img/nophoto.jpg" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
-                            </div>
-                            <div class="profile-usertitle">
-                                <div class="profile-usertitle-name">
-                                    {{$user->user_profile->full_name}}
-                                </div>
-                            </div>
+                            </div>                           
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
@@ -52,7 +46,7 @@
 
                                     <li>
                                         <p>
-                                            <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i>
+                                    <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i></span>
                                              <span class="fdcfg">{{$user->user_profile->address}}</span>
                                         </p>
                                         </li>

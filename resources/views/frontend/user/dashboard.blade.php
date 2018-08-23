@@ -31,14 +31,13 @@
                                     <img src="http://www.freezylist.com/img/nophoto.jpg" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                     @endif
                                 </div>
-                                <h3>FOLLOW</h3>
                             </div>
 
                             <div class="right-dashboard-div-table">
                                 <table width="100%">
                                     <tbody>
                                         <tr>
-                                        <th width="30%">Name</th>
+                                        <th width="30%"><span><i class="fa fa-user-circle" aria-hidden="true"></i></span>Name</th>
                                         @if($logged_in_user->phone_no)
                                         <td width="50%">{{ $logged_in_user->name }}</td>
                                         @else
@@ -46,7 +45,7 @@
                                         @endif
                                         </tr>
                                         <tr>
-                                        <th width="30%">Email</th>
+                                        <th width="30%"><span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>Email</th>
                                         @if($logged_in_user->phone_no)
                                         <td width="50%">{{ $logged_in_user->email }}</td>
                                         @else
@@ -54,7 +53,7 @@
                                         @endif
                                         </tr>
                                         <tr>
-                                        <th width="30%">Phone</th>
+                                        <th width="30%"><span><i class="fa fa-phone" aria-hidden="true"></i></span>Phone</th>
                                         @if($logged_in_user->phone_no)
                                         <td width="50%">{{ $logged_in_user->phone_no }}</td>
                                         @else
@@ -62,7 +61,7 @@
                                         @endif
                                         </tr>
                                         <tr>
-                                        <th width="30%">Address</th>
+                                        <th width="30%"><span><i class="fa fa-paper-plane-o" aria-hidden="true"></i>Address</th>
                                         @if(isset($user->user_profile))
                                         <td width="50%">{{ $user->user_profile->address }}</td>
                                         @elseif(isset($user->user_profile))

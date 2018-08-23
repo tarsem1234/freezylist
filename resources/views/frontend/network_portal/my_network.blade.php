@@ -12,11 +12,11 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="">
-                            <h4>My Associates</h4>
+                        <h4>My Associates</h4>
+                        <div class="row">  
                             <?php if ($allAssociates->count()) { ?>
-                                @foreach($allAssociates as $associate)
-                                <div class="col-md-6 col-sm-12 no-padding">
+                                @foreach($allAssociates as $associate) 
+                                <div class="col-md-6 col-sm-12">
                                     <div class="profile-sidebar">
                                         <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$associate->id}}"><i class="fa fa-times-circle"></i></span></div>
                                         <!-- Modal -->
@@ -67,7 +67,6 @@
                                                 </li>
                                                 <li>
                                                     <i class="fa fa-globe"></i>
-
                                                     <p>
                                                         {{$associate->request_to_user->county}}
 
@@ -91,12 +90,14 @@
                                             <a href="{{ route('frontend.network.userDetails',$associate->to_user_id) }}" type="button" class="btn btn-blue">MORE INFO</a>
                                         </div>
                                     </div><!--profile-sidebar-->
+
                                 </div>
                                 @endforeach
-                            <?php } else { ?>
-                                <h4 class="no-data">No Associates Found.</h4>
-                            <?php } ?>
-                        </div>                                                            
+                            </div>
+
+                        <?php } else { ?>
+                            <h4 class="no-data">No Associates Found.</h4>
+                        <?php } ?>                                                          
                     </div>
                 </div>
             </div<!--right-dashboard-div-->           
@@ -105,9 +106,7 @@
 </div><!--container-->
 </div><!--dashboard-->
 @endsection
-
 @section('after-scripts')
-
 <script>
     $(document).ready(function () {
 

@@ -43,15 +43,21 @@
                                 </a>
                                 <ul id="submenu-network" class="collapse">
                                     <li><a class="my_network1" id="myassociates1" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                    <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests</a></li>
-                                    <li><a id="sentrequest" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests</a></li>
+                                    <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests<span class="div-listing pull-right right">4</span></a></li>
+                                    <li>
+                                        <span class="pull-left">
+                                        <a id="sentrequest" href="{{route('frontend.sent.requests')}}">
+                                            <i class="fa fa-angle-double-right"></i>Sent Requests 
+                                            </a>
+                                        </span>
+                                    <span class="div-listing pull-right">3</span>
+                                    </li>
                                 </ul>
                             </li>
                             <li class="dropdown">
                                 <a id="rent-pages" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Listing">
                                     <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listing
-                                    <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                                    <span class="div-listing">4</span>
+                                    <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>                              
                                 </a>
                                 <ul id="submenu-Listing" class="collapse">
                                     <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
@@ -79,7 +85,7 @@
                                 <a href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Documents">
                                     <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                                    <span class="div-document">4</span>
+<!--                                    <span class="div-document">4</span>-->
                                 </a>
                                 <ul id="submenu-Documents" class="collapse">                                       
                                     <li><a href="#"><i class="fa fa-angle-double-right"></i> Received</a></li>
@@ -93,8 +99,8 @@
                                     <span class="div-offer">4</span>
                                 </a>
                                 <ul id="submenu-Offer" class="collapse">
-                                    <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
-                                    <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
+                                    <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received</a><span class="div-document right">4</span></li>
+                                    <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send</a><span class="div-document right">4</span></li>
                                 </ul>
                             </li>
                             <li>
@@ -122,4 +128,16 @@ $(document).ready(function () {
         $(this).addClass("active");
     });
 });
+
+//$(document).click(function (e) {
+//    e.stopPropagation();
+//    var container = $(".dropdown");
+//
+//    //check if the clicked area is dropdown or not
+//    if (container.has(e.target).length === 0) {
+//        $('.collapse').hide();
+//    }
+//}); 
+
+
 </script>

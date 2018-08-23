@@ -5,7 +5,6 @@
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-
 <div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
     @if(isset($user->user_profile))
     <h4></h4>
@@ -24,22 +23,23 @@
                         <h4>Edit Profile</h4>
                         <div class="col-lg-12">
                             <div id="profile-pic-box">              <!-- Open Display Profile Image -->
-                                <div id="preview">
+                             <div class="row">    
+                                <div id="preview" class="change-pic"> 
                                     @if($user->image)
                                     <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
                                     @else
                                     <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
                                     @endif
-                                </div> 
-                                <div class="btns-green-blue row">
+                                    <div class="change-pic-button">
                                     @if($user->image)
-                                    <button id="previewButton" type="submit" class="button btn-blue pull-right" >Change</button><br>
+                                    <button id="previewButton"  class="pic-button" type="submit" class="text-center"> <span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
                                     @else
                                     <button id="previewButton" type="submit" class="button btn-blue" >Upload</button><br>
                                     @endif
-                                </div> 
-
-                                <div id="target" style="display:none;" class="row">
+                                </div>
+                                </div>
+                        </div>
+                                <div id="target" style="display:none;" class="row mr-top">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                                         <div class="form-group">
                                             <div class="">
