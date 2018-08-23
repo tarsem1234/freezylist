@@ -1,4 +1,4 @@
-<option value="">Select City</option>
+<option value="">{{empty($city_id) ? "US Cities" : "Select City"}}</option>
 @foreach($cities as $city)
 <option <?php
 if (!empty($cityName)) {

@@ -82,8 +82,8 @@
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                 <h4>Price</h4>
                                 <div class="formField form-group">
-                                    <label for="price">Rent Price $/Month <span style="color: Red;"> * </span> </label>
-                                    <input type="text" value="{{ $property->price ??'' }}" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
+                                    <label for="price">Sale Price $/Month <span style="color: Red;"> * </span> </label>
+                                    <input type="number" value="{{ $property->price ??'' }}" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
                                 </div>
                             </div>
                         </div>
@@ -262,19 +262,19 @@
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="builtyear">Year Built <span style="color: Red;"> * </span>  </label>
-                                    <input type="text" value="{{ $property->architechture->year_built ??'' }}"  class="form-control" id="builtyear" required="true" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true">
+                                    <input type="number" value="{{ $property->architechture->year_built ??'' }}"  class="form-control" id="builtyear" required="true" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="updatedyear">Year Updated (If Any) :  </label>
-                                    <input type="text" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
+                                    <input type="number" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
                                 </div>
                             </div>
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="hoadues">HOA dues/mo ($) :  </label>
-                                    <input type="text" value="{{ $property->architechture->HOA_dues ??'' }}"  class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
+                                    <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}"  class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
                                 </div>
                             </div>
                         </div>
@@ -391,7 +391,7 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                            <select class="form-control" name="school" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
                                             <div class="select__arrow" style="margin-top: 15px;"></div>

@@ -17,6 +17,7 @@
             </div>
         </div>
     </div>
+    {{--dump(getCityName($property->city_id))--}}
     <div class="container">
         <div class="row">
             <div class="">
@@ -116,7 +117,7 @@
                                 <div class="">
                                     <div class="formField form-group">
                                         <label for="price">Rent Price $/Month <span style="color: Red;"> * </span> </label>
-                                        <input type="text" class="form-control" value="{{ $property->price ??'' }}" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
+                                        <input type="number" class="form-control" value="{{ $property->price ??'' }}" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
                                     </div>
                                 </div>
                             </div>
@@ -214,7 +215,7 @@
                                                     }
                                                     ?> value="<?php
                                                     if ($i == 10) {
-                                                        echo $i . "+";
+                                                        echo $i."+";
                                                     } else {
                                                         echo $i;
                                                     }
@@ -276,19 +277,19 @@
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label for="builtyear">Year Built <span style="color: Red;"> * </span>  </label>
-                                        <input type="text" value="{{ $property->architechture->year_built ??'' }}" class="form-control" id="builtyear" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true" required="true">
+                                        <input type="number" value="{{ $property->architechture->year_built ??'' }}" class="form-control" id="builtyear" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true" required="true">
                                     </div>
                                 </div>
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label for="updatedyear">Year Updated (If Any) :  </label>
-                                        <input type="text" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
+                                        <label for="updatedyear">Year Updated (If Applicable) :  </label>
+                                        <input type="number" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
                                     </div>
                                 </div>
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label for="hoadues">HOA dues/mo ($) :  </label>
-                                        <input type="text" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
+                                        <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
                                     </div>
                                 </div>
                             </div>
@@ -324,7 +325,9 @@
                                             <input class="styled-checkbox" <?php
                                             if (isset($property)) {
                                                 foreach ($property->additional_information as $savedInterest) {
-                                                    if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
+                                                    if ($savedInterest->name == $cat->name
+                                                        && $savedInterest->parent_name
+                                                        == $information->name) {
                                                         ?> checked="checked" <?php
                                                            }
                                                        }
@@ -335,7 +338,6 @@
                                             </label>
                                         </div>
                                     </div>
-
                                 </div>
                                 @endforeach
                                 @endif
@@ -344,107 +346,109 @@
 
                             </div>
                             <!--------------------------------->
-                            <div class="col-lg-12">
-                                <div class="formField form-group">
-                                    <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? <span style="color: Red;"> * </span> </h4>
-                                    <input type="text" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" class="form-control" required="true">
-                                </div>
-                            </div>
-                            <!--------------------------------->
-                            <div class="">
+                            <style>
+                                .after-additional-info {
+                                    float: left;
+                                    width: 100%;
+                                }
+                            </style>
+                            <div class="after-additional-info">
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
-                                        <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? <span style="color: Red;"> * </span> </h4>
-                                        <input type="text" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" class="form-control" required="true">
+                                        <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? <span style="color: Red;"> * </span> </h4>
+                                        <input type="text" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" class="form-control" required="true">
                                     </div>
                                 </div>
-                            </div>
-                            <!--------------------------------->
-                            <div class="">
-                                <div class="col-lg-12">
-                                    <div class="formField form-group">
-                                        <h4>Capacity of Garage (1 Car, 2 Car, etc.)? <span style="color: Red;"> * </span> </h4>
-                                        <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" required="true">
-                                    </div>
-                                </div>
-                            </div>
-                            <!--------------------------------->
-                            <div class="">
-                                <div class="col-lg-12">
-                                    <div class="formField form-group">
-                                        <h4>Additional Features : </h4>
-                                        <textarea id="inputEmail3" name="additional_features" class="form-control text-height" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
-                                    </div>
-
-                                </div>
-                            </div>
-                            <!--------------------------------->
-
-                            <div class="">
-                                <div class="col-lg-12">
-                                    <div class="select formField form-group">
-                                        <h4>School District <span style="color: Red;"> * </span> </h4>
-                                        <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
-                                            <option value="">Select School District</option>
-                                            @foreach($allDistricts as $key=>$district)
-                                            <option  <?php
-                                            if (isset($property)) {
-                                                if ($key == $property->architechture->school_district_id) {
-                                                    ?> selected="selected" <?php
-                                                    }
-                                                }
-                                                ?>  value="{{$key}}">{{$district->district}}</option>
-                                            @endforeach
-                                        </select>
-                                        <div class="select__arrow" style="margin-top: 15px;"></div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="select formField form-group">
-                                        <h4>School </h4>
-                                        <div class="multiselect">
-                                            <div class="selectBox">
-                                                <select class="form-control" name="school" data-district_id="{{$property->architechture->school_id??''}}" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
-                                                    <option value="">Select School</option>
-                                                </select>
-                                                <div class="select__arrow" style="margin-top: 15px;"></div>
-                                                <div class="overSelect"></div>
-                                            </div>
-
-                                            <!--<div id="checkboxes" style="padding: 8px; display: block;">-->
-                                                <!--<label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
-                                                <label for="two"><input type="checkbox" id="two" name="service"/> Second checkbox </label>
-                                                <label for="three"><input type="checkbox" id="three" name="service"/> Third checkbox</label>-->
-                                            <!--</div>-->
+                                <!--------------------------------->
+                                <div class="">
+                                    <div class="col-lg-12">
+                                        <div class="formField form-group">
+                                            <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? <span style="color: Red;"> * </span> </h4>
+                                            <input type="text" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" class="form-control" required="true">
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!--------------------------------->
-
-                            <div  class="col-lg-12 info-box-rent form-group">
-                                <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
-
-                                <div class="checkbox">
-                                    <input class="styled-checkbox for_phone" required="true" name="display_phone" id="display_phone" type="checkbox"
-                                    <?php
-                                    if (isset($property)) {
-                                        if ($property->agree == 1) {
-                                            ?>
-                                                   checked="checked" <?php
-                                               }
-                                           }
-                                           ?>  value="Yes">
-                                    <label for="display_phone" id="phone_label">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
-                                    <span class="error" id="display_phone-error">Please check this to proceed</span>
-                                    <input class="styled-checkbox for_agree" required="true" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
-                                    <label for="agree" id="agree_label">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
-                                        (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span>
-                                        (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span>
-                                        (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
-                                    <span class="error" id="agree-error">Please check this to proceed</span>
+                                <!--------------------------------->
+                                <div class="">
+                                    <div class="col-lg-12">
+                                        <div class="formField form-group">
+                                            <h4>Capacity of Garage (1 Car, 2 Car, etc.)? <span style="color: Red;"> * </span> </h4>
+                                            <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" required="true">
+                                        </div>
+                                    </div>
                                 </div>
+                                <!--------------------------------->
+                                <div class="">
+                                    <div class="col-lg-12">
+                                        <div class="formField form-group">
+                                            <h4>Additional Features : </h4>
+                                            <textarea id="inputEmail3" name="additional_features" class="form-control text-height" type="text" rows="4">{{ $property->architechture->additional_features ??'' }}</textarea>
+                                        </div>
 
+                                    </div>
+                                </div>
+                                <!--------------------------------->
+
+                                <div class="">
+                                    <div class="col-lg-12">
+                                        <div class="select formField form-group">
+                                            <h4>School District <span style="color: Red;"> * </span> </h4>
+                                            <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                                <option value="">Select School District</option>
+                                                @foreach($allDistricts as $key=>$district)
+                                                <option  <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->architechture->school_district_id) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?>  value="{{$key}}">{{$district->district}}</option>
+                                                @endforeach
+                                            </select>
+                                            <div class="select__arrow" style="margin-top: 15px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="select formField form-group">
+                                            <h4>School </h4>
+                                            <div class="multiselect">
+                                                <div class="selectBox">
+                                                    <select class="form-control" name="school[]" data-district_id="{{$property->architechture->school_id??''}}" multiple="multiple" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
+                                                        <option value="">Select School</option>
+                                                    </select>
+                                                    <div class="select__arrow" style="margin-top: 15px;"></div>
+                                                    <div class="overSelect"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--------------------------------->
+
+                                <div  class="col-lg-12 info-box-rent form-group">
+                                    <label><b>Contact Information</b> Potential Buyers/Lessees will contact you via the "My Messages" portal in your "My Account". However, you may also provide your phone number for potential buyers/lessees as well. By checking the below box, we will display the number you provided in your account on the listing.</label>
+
+                                    <div class="checkbox">
+                                        <input class="styled-checkbox for_phone" required="true" name="display_phone" id="display_phone" type="checkbox"
+                                        <?php
+                                        if (isset($property)) {
+                                            if ($property->agree == 1) {
+                                                ?>
+                                                       checked="checked" <?php
+                                                   }
+                                               }
+                                               ?>  value="Yes">
+                                        <label for="display_phone" id="phone_label">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
+                                        <span class="error" id="display_phone-error">Please check this to proceed</span>
+                                        <input class="styled-checkbox for_agree" required="true" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?>  value="Yes" name="agree">
+                                        <label for="agree" id="agree_label">I agree to the following: (i) <span class="blue-text">I am (or I have authority to act on behalf of) the owner of this home;</span>
+                                            (ii)<span class="blue-text"> I will provide correct information, to the best of my knowledge; </span>
+                                            (iii)<span class="blue-text"> I will not post illegal discriminatory preferences on my listing; and </span>
+                                            (iv) <span class="blue-text">I will comply with the FreezylistTerms of Use. </span> </label>
+                                        <span class="error" id="agree-error">Please check this to proceed</span>
+                                    </div>
+
+                                </div>
                             </div>
                             <div class="submit-listing">
                                 <div class="formField form-group">
@@ -480,49 +484,49 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
 {{ Html::script('js/property.js') }}
 <script>
-$(document).ready(function () {
+    $(document).ready(function () {
 
-    var isSelected = $('#school_district option').filter(':selected').val();
-    if (isSelected) {
-        var school_id = $("#school-select").attr('data-district_id');
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.schoolSearch') }}",
-            data: {
-                district_id: parseInt(isSelected),
-                school_id: parseInt(school_id),
-            },
-            success: function (response) {
-                console.log(response);
-                $('#school-select').children('option').remove();
-                $('#school-select').append(response.schools);
-            },
-            error: function (error) {
-            }
-        });
-    } else {
-        $("#school_district").change(function (e) {
-            e.preventDefault();
-
-            var $this = $(this);
+        var isSelected = $('#school_district option').filter(':selected').val();
+        if (isSelected) {
+            var school_id = $("#school-select").attr('data-district_id');
             $.ajax({
                 type: "get",
                 url: "{{ route('frontend.schoolSearch') }}",
                 data: {
-                    district_id: parseInt($this.val()),
+                    district_id: parseInt(isSelected),
+                    school_id: parseInt(school_id),
                 },
                 success: function (response) {
-                    $('#school-select').prop("disabled", false);
+                    console.log(response);
                     $('#school-select').children('option').remove();
                     $('#school-select').append(response.schools);
                 },
                 error: function (error) {
                 }
             });
-        });
-    }
+        } else {
+            $("#school_district").change(function (e) {
+                e.preventDefault();
 
-});
+                var $this = $(this);
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.schoolSearch') }}",
+                    data: {
+                        district_id: parseInt($this.val()),
+                    },
+                    success: function (response) {
+                        $('#school-select').prop("disabled", false);
+                        $('#school-select').children('option').remove();
+                        $('#school-select').append(response.schools);
+                    },
+                    error: function (error) {
+                    }
+                });
+            });
+        }
+
+    });
 
 </script>
 @if (config('access.captcha.registration'))

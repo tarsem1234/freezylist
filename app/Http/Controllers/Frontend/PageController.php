@@ -21,13 +21,6 @@ class PageController extends Controller
 //        return view('backend.pages.index', ['pages' => $pages]);
 //    }
 
-
-    public function getPage($slug)
-    {
-        $page = Page::where('slug', $slug)->first();
-
-        return view('frontend.information', compact('page'));
-    }
     public function aboutUs()
     {
         $page = Page::where('title','About Us')->first();
@@ -73,11 +66,5 @@ class PageController extends Controller
     public function documentPortal()
     {
         return view('frontend.pages.document_portal');
-    }
-    public function rentalProcess()
-    {
-        $page = Page::where('title','Rental Process')->first();
-
-        return view('frontend.pages.rental_process', compact('page'));
     }
 }

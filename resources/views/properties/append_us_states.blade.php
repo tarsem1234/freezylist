@@ -1,4 +1,4 @@
-<option>Select State</option>
+<option value="">Select State</option>
 @foreach($states as $state)
 <option <?php
 if (!empty($state_id)) {
