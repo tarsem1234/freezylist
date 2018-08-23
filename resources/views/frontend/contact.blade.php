@@ -21,7 +21,7 @@
     </div>
     <div class="container location">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-sm-6 col-md-6">
                 <div class="left-div">             
                     <div class="icon-text">
                         <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-6 col-sm-6">
                 <div class="right-div">             
                     <div class="icon-text">
                         <i class="fa fa-envelope" aria-hidden="true"></i>
@@ -78,7 +78,7 @@
                         @if (config('access.captcha.registration'))
                         <div class="form-group contact-captcha">
                             <div class="col-md-4 col-md-offset-0">
-                                {!! Form::captcha() !!}
+                                {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
                                 {{ Form::hidden('captcha_status', 'true') }}
                             </div><!--col-md-6-->
                             <div id="captchaError"></div>
@@ -152,5 +152,10 @@
 </script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
+<script>
+    function recaptcha_callback() {
+        $('#captchaError').hide();
+    }
+</script>
 @endif
 @endsection

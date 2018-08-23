@@ -116,11 +116,11 @@
                                     {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                 </div>
                             </div>
-                            @if(isset($user->user_profile->address))
+                           @if(isset($user->user_profile->address))
                             <div class="form-group">
                                 <label for="" class=" control-label">Address</label>
                                 <div class="">
-                                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height','readonly'=>"readonly", 'aria-invalid'=>"false"]) }}
+                                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height', 'aria-invalid'=>"false"]) }}
                                 </div>
                             </div>
                             @endif
@@ -336,45 +336,60 @@ $(document).ready(function () {
             }
         });
     });
+    $("#postal_code").change(function(){
+        $("#formatted_address").val('');
+    });
 });
 google.maps.event.addDomListener(window, 'load', function () {
-var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
-        google.maps.event.addListener(places, 'place_changed', function () {
+    var place_loc = document.getElementById('postal_code');
+    var options = {
+        componentRestrictions: {'country':'us'},
+        types: ['(regions)'] // (cities)
+    };
+    var places = new google.maps.places.Autocomplete(place_loc,options);
+    google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
-                $('#postal_code').val('');
-                $('#state').val('');
-                $('#city').val('');
-                var place = places.getPlace();
-                var address = place.formatted_address;
-                var latitude = place.geometry.location.lat();
-                var longitude = place.geometry.location.lng();
-                var mesg = "Address: " + address;
-                mesg += "\nLatitude: " + latitude;
-                mesg += "\nLongitude: " + longitude;
-                $('#latitude').val(latitude);
-                $('#longitude').val(longitude);
-                $('#formatted_address').val(address);
-                var address_components = place.address_components;
-                //            console.log(place);
-                $.each(address_components, function (index, component, e) {
-                var types = component.types;
-                        $.each(types, function (index, type) {
-
-                        if (type == 'locality' || type == 'sublocality_level_1') {
-                        $('#city').val(component.long_name);
-                        }
-                        if (type == "administrative_area_level_1") {
-                        $('#state').val(component.long_name);
-                        }
-                        if (type == 'postal_code') {
-                        $('#postal_code').val(component.long_name);
-                        }
-                        if (type == 'administrative_area_level_2') {
-                        $('#county').val(component.long_name);
-                        }
-                        });
-                });
+        $('#postal_code').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var mesg = "Address: " + address;
+        mesg += "\nLatitude: " + latitude;
+        mesg += "\nLongitude: " + longitude;
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+        var address_components = place.address_components;
+        //            console.log(place);
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
+                if (type == 'locality' || type == 'sublocality_level_1') {
+                $('#city').val(component.long_name);
+                }
+                if (type == "administrative_area_level_1") {
+                $('#state').val(component.long_name);
+                }
+                if (type == 'postal_code') {
+                $('#postal_code').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                $('#county').val(component.long_name);
+                }
+            });
         });
+        
+        // if county empty then remove class disable code
+        if($("#county").val() === "") {
+            console.log("empty");
+            $("#county").removeAttr("readonly");
+        } else if($("#county").val() !== "") {
+            console.log("ne");
+            $("#county").attr( "readonly","readonly" );
+        };
+    });
 });
 </script>
 @endsection

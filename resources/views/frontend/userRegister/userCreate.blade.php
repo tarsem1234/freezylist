@@ -80,7 +80,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control not-allow', 'placeholder' => 'Address' ]) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control', 'placeholder' => 'Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -191,7 +191,7 @@
                 @if (config('access.captcha.registration'))
                 <div class="form-group user-captcha">
                     <div class="col-md-4 col-md-offset-0">
-                        {!! Form::captcha() !!}
+                        {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
                         {{ Form::hidden('captcha_status', 'true') }}
                     </div><!--col-md-6-->
                     <div id="captchaError"></div>
@@ -217,6 +217,17 @@
 <script>
 
 $(document).ready(function () {
+
+
+    $(document).on('click', '.rc-anchor-center-container', function () {
+        console.log('2');
+        var attr = $(this).attr('aria-disabled');
+        if (attr == false) {
+            console.log('diksha');
+        } else {
+
+        }
+    });
     $('form').validate({
         rules: {
             email: {
@@ -269,6 +280,7 @@ $(document).ready(function () {
         }
     });
 
+
     $('form').on('submit', function (e) {
         if (grecaptcha.getResponse() == "") {
             e.preventDefault();
@@ -277,6 +289,16 @@ $(document).ready(function () {
             $('#captchaError').hide();
         }
     });
+
+    $('.g-recaptcha').on('keyup', function (e) {
+        if (grecaptcha.getResponse() == "") {
+            e.preventDefault();
+            $('#captchaError').html('<label class="error">You have to check this</label>');
+        } else {
+            $('#captchaError').hide();
+        }
+    });
+
 });
 
 $(document).on("change", "#fname, #mname, #lname", function () {
@@ -286,18 +308,13 @@ $(document).on("change", "#fname, #mname, #lname", function () {
     $('#signature').val(fname + ' ' + mname + ' ' + lname);
 });
 
-var recaptchaCallback = function () {
-    console.log('recaptcha is ready'); // showing
-    grecaptcha.render("recaptcha", {
-        sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
-        callback: function () {
-            console.log('recaptcha callback');
-        }
-    });
-}
-
 google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+    var place_loc = document.getElementById('postal_code');
+    var options = {
+        componentRestrictions: {'country':'us'},
+        types: ['(regions)'] // (cities)
+    };
+    var places = new google.maps.places.Autocomplete(place_loc, options);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#postal_code').val('');
@@ -306,7 +323,7 @@ google.maps.event.addDomListener(window, 'load', function () {
         var place = places.getPlace();
         var address = place.formatted_address;
         var mesg = "Address: " + address;
-        $('#formatted_address').val(address);
+//        $('#formatted_address').val(address);
         var address_components = place.address_components;
         //        console.log(address_components);
         $.each(address_components, function (index, component, e) {
@@ -327,10 +344,24 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         });
+        
+        // if county empty then remove class disable code
+        if($("#county").val() === "") {
+            console.log("empty");
+            $("#county").removeClass("not-allow");
+        } else if($("#county").val() !== "") {
+            console.log("ne");
+            $("#county").addClass("not-allow");
+        };
     });
 });
 </script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
+<script>
+    function recaptcha_callback() {
+        $('#captchaError').hide();
+    }
+</script>
 @endif
 @endsection

@@ -78,7 +78,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control not-allow', 'placeholder' => 'Company Address' ]) }}
+                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control', 'placeholder' => 'Company Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -129,7 +129,7 @@
                 @if (config('access.captcha.registration'))
                     <div class="form-group user-captcha">
                         <div class="col-md-4 col-md-offset-0">
-                            {!! Form::captcha() !!}
+                            {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
                             {{ Form::hidden('captcha_status', 'true') }}
                         </div><!--col-md-6-->
                         <div id="captchaError"></div>
@@ -258,7 +258,12 @@ $(document).ready(function () {
     }
 
 google.maps.event.addDomListener(window, 'load', function () {
-    var places = new google.maps.places.Autocomplete(document.getElementById('postal_code'));
+    var place_loc = document.getElementById('postal_code');
+    var options = {
+        componentRestrictions: {'country':'us'},
+        types: ['(regions)'] // (cities)
+    };
+    var places = new google.maps.places.Autocomplete(place_loc, options);
 
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
@@ -274,7 +279,7 @@ google.maps.event.addDomListener(window, 'load', function () {
         mesg += "\nLongitude: " + longitude;
         $('#latitude').val(latitude);
         $('#longitude').val(longitude);
-        $('#address').val(address);
+//        $('#address').val(address);
 
         var address_components = place.address_components;
 //        console.log(place);
@@ -296,10 +301,23 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         });
+        // if county empty then remove class disable code
+        if($("#county").val() === "") {
+            console.log("empty");
+            $("#county").removeClass("not-allow");
+        } else if($("#county").val() !== "") {
+            console.log("ne");
+            $("#county").addClass("not-allow");
+        };
     });
 });
 </script>
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
+<script>
+    function recaptcha_callback() {
+        $('#captchaError').hide();
+    }
+</script>
 @endif
 @endsection

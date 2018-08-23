@@ -104,7 +104,7 @@
                         </div>
                         <div>
                            <p class="offer-text">What is the contact information for the Realtor </p>
-                           <input class="form-control real_estate_agent_name" id="name" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->agent_name??""}}">
+                           <input class="form-control real_estate_agent_name" id="agentName" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->agent_name??""}}">
                            <div class="offer-text">
                               <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->agent_phone??""}}">
                            </div>

@@ -18,10 +18,10 @@
                {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
                <div class="form-group para-text">
                   <h5 class="first-child">1. What is your current Mortgage Payment per month on this property?</h5>
-                  <input type="number" class="form-control" id="text-form-input"  data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" value="" aria-required="true">
+                  <input type="number" class="form-control" id="text-form-input" data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" value="" aria-required="true">
                   <p>(Our calculation will take your current Mortgage Payment and divide by 30 days to reach a $ Rent per Day. [Please refer to the amount populated in Item "7" in the post-closing occupancy agreement])</p>
                </div>
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5>2.  Do you agree to be charged an additional 25% per day for each day you hold the property above the specified time period?</h5 >
                   <input type="radio" id="additional_charge" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
                   <label for="additional_charge"><p class="m-zero">Yes</p></label>
@@ -29,7 +29,7 @@
                   <label for="charge_no"><p class="m-zero">No</p></label>
                   <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])</p>
                </div>                               
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5>3. Do you agree to place a refundable security deposit of 1.5 x the monthly rent amount?</h5>
                   <input type="radio" name="refundable_security" id="refundable_security" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="refundable_security"><p class="m-zero">Yes</p></label>
@@ -37,21 +37,21 @@
                   <label for="refundable_security_no"><p class="m-zero">No</p></label>
                   <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])(The Buyer will require a refundable security deposit to cover damages to the property during your (The Seller) post occupancy period. Our calculation will multiply your current mortgage payment by 100% or 150%, dependent upon your answer. [Please refer to the amount populated in Item "12" in the post-closing occupancy agreement])</p>
                </div>
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5>4. If you vacate the property prior to the date specified in the contract, may the Buyer retain the unearned rents?</h5>
                   <input type="radio" name="unearned_rents" id="unearned_rents" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="unearned_rents"><p class="m-zero">Yes</p></label>
                   <input type="radio" name="unearned_rents" id="unearned_rents_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="unearned_rents_no"><p class="m-zero">No</p></label>
                </div>
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5>5. Do you consent to pay the utilities during your period of post-occupancy (Water/Sewer/Electric/Gas)?</h5 >
                   <input type="radio" name="utilities" id="utilities" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="utilities"><p class="m-zero">Yes</p></label>
                   <input type="radio" name="utilities" id="utilities_no" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="utilities_no"><p class="m-zero">No</p></label>
                </div>
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5 >6. Will you (The Seller) purchase a renter's policy to cover your personal property?</h5 >
                   <input type="radio" name="renter_policy" id="renter_policy" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="renter_policy"><p class="m-zero">Yes</p></label>
@@ -59,7 +59,7 @@
                   <label for="renter_policy_no"><p class="m-zero">No</p></label>
                   <p>(Your personal property will not be protected under the Buyer's Home-Owners Insurance policy- Not required)</p>
                </div>
-               <div class="form-group para-text">
+               <div class="form-group para-text btn-radio">
                   <h5>7. Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </h5>
                   <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select the option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="liability_insurance"><p class="m-zero">Yes</p></label>
@@ -76,4 +76,21 @@
       </div><!--</col>-->
    </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function(){
+        $('form').validate({
+            errorPlacement: function (error, element) {
+                if (element.is(":radio"))
+                {
+                    error.appendTo(element.parents('.btn-radio'));
+                } else
+                {
+                    error.insertAfter(element);
+                }
+            }
+        }); 
+    });
+</script>
 @endsection

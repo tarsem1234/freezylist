@@ -16,186 +16,190 @@
                         <h2>Post Closing Occupancy Agreement</h2>
                     </div>
                     <div class="para-text row first-child">                         
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p class="first-child"><b>Please Note: </b>This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
-                                    <p>Seller(s):  </p>
-                                    @if(isset($sellerQuestionnaire->saleOffer->seller->user_profile))
-                                    <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->full_name}}" readonly="readonly">
-                                    @elseif(isset($sellerQuestionnaire->saleOffer->seller->business_profile))
-                                    <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->company_name}}" readonly="readonly">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p class="first-child"><b>Please Note: </b>This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</p>
+                            </div><!--col-md-12-->
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
+                                <p>Seller(s):  </p>
+                                @if(isset($sellerQuestionnaire->saleOffer->seller->user_profile))
+                                <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->full_name}}" readonly="readonly">
+                                @elseif(isset($sellerQuestionnaire->saleOffer->seller->business_profile))
+                                <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->company_name}}" readonly="readonly">
+                                @else
+                                <input type="text" class="form-control" value="" readonly="readonly">
+                                @endif
+                                <p>Buyer(s):  </p>
+                                @if(isset($sellerQuestionnaire->saleOffer->buyer->user_profile))
+                                <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->full_name}}" readonly="readonly">
+                                @elseif(isset($sellerQuestionnaire->saleOffer->buyer->business_profile))
+                                <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->company_name}}" readonly="readonly">
+                                @else
+                                <input type="text" class="form-control" value="" readonly="readonly">
+                                @endif
+
+                                <p>Related to the occupancy of the following property located at:</p>
+                                <div class="form-group">
+                                    @if(isset($sellerQuestionnaire->saleOffer->property))
+                                    <input id="formatted_address" class="form-control" placeholder="Address" value="{{$sellerQuestionnaire->saleOffer->property->street_address}}" readonly="readonly">
                                     @else
-                                    <input type="text" class="form-control" value="" readonly="readonly">
+                                    <input id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">
                                     @endif
-                                    <p>Buyer(s):  </p>
-                                    @if(isset($sellerQuestionnaire->saleOffer->buyer->user_profile))
-                                    <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->full_name}}" readonly="readonly">
-                                    @elseif(isset($sellerQuestionnaire->saleOffer->buyer->business_profile))
-                                    <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->company_name}}" readonly="readonly">
-                                    @else
-                                    <input type="text" class="form-control" value="" readonly="readonly">
-                                    @endif
+                                </div>
+                                <?php
+                                if (isset($sellerQuestionnaire->saleOffer->property->city_id)) {
+                                    $city = city($sellerQuestionnaire->saleOffer->property->city_id);
+                                }
+                                ?>
+                                <div class="form-group">                                           
+                                    <input id="city" class="form-control" placeholder="City" type="text" value="{{isset($city)?$city->city:""}}" readonly="readonly">
+                                </div>
 
-                                    <p>Related to the occupancy of the following property located at:</p>
-                                    <div class="form-group">
-                                        @if(isset($sellerQuestionnaire->saleOffer->property))
-                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" value="{{$sellerQuestionnaire->saleOffer->property->street_address}}" readonly="readonly">
-                                        @else
-                                        <input id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly">
-                                        @endif
-                                    </div>
-                                    <?php if (isset($sellerQuestionnaire->saleOffer->property->city_id)) {
-                                        $city = city($sellerQuestionnaire->saleOffer->property->city_id);
-                                    } ?>
-                                    <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" value="{{isset($city)?$city->city:""}}" readonly="readonly">
-                                    </div>
+                                <div class="form-group">                                         
+                                    <input id="state" class="form-control" placeholder="State"type="text" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->city_id) ? findState($sellerQuestionnaire->saleOffer->property->state_id):"" }}">
+                                </div>
+                                <div class="form-group">               
+                                    <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" type="number" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->zip_code_id) ? findZipCode($sellerQuestionnaire->saleOffer->property->zip_code_id):"" }}">
+                                </div>
 
-                                    <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->city_id) ? findState($sellerQuestionnaire->saleOffer->property->state_id):"" }}">
-                                    </div>
-                                    <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->zip_code_id) ? findZipCode($sellerQuestionnaire->saleOffer->property->zip_code_id):"" }}">
-                                    </div>
+                            </div><!--col-md-12-->
+                        </div>
 
-                                </div><!--col-md-12-->
-                            </div>
-
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p> <b>2.</b> Buyer and Seller entered into that certain Contract to Buy and Sell Real Estate dated <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="" readonly="readonly"></span>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p> <b>2.</b> Buyer and Seller entered into that certain Contract to Buy and Sell Real Estate dated <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="" readonly="readonly"></span>
                                     and any amendments (Contract). All terms of the Contract are incorporated herein by reference. In the event of any conflict between this Agreement and the Contract, this Agreement shall control, subject to subsequent amendments to the Contract or this Agreement.</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="{{round($days)??""}}" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>4. </b> During the Term of this Agreement, Seller shall, at Seller's sole expense, keep the improvements and any personal property on the Property and owned by Buyer in the same condition and repair, normal wear and tear excepted, as of Closing, except as set forth in § 5. Unless such services are provided by a third party (e.g., homeowner's association), Seller also shall maintain the landscaping and mow the lawn as previously maintained. Seller shall provide timely notice to Buyer of any improvement requiring maintenance or repair.</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b> 5.</b> Buyer shall, at Buyer's sole expense, maintain and repair the heating and cooling systems including ventilation and ducts,plumbing, electrical wiring, roof and structural components of the Property and all appliances in the Property owned by Buyer, and the lawn sprinkler system, if any. Seller shall be responsible for any misuse, waste, neglect or damage to the Property or personal property on the Property caused by Seller or Seller's family or visitors.</p>
-                                </div><!--col-md-12-->
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>6.</b> Upon reasonable prior notice to Seller, Buyer shall have access to the Property at all reasonable times and Buyer, or Buyer's designee, may enter the Property without interference or disturbing Seller's possession of the Property. Buyer shall have the right, but not the obligation, to restore the Property and any items of personal property owned by Buyer to the same condition of repair and cleanliness as existed at the date of this Agreement, or Closing, whichever shall be later, and, in such event, Seller shall pay Buyer, in addition to the rent, the costs of such repair or replacement.</p>
-                                </div><!--col-md-12-->
-                            </div>
+                            </div><!--col-md-12-->
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="{{round($days)??""}}" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
+                            </div><!--col-md-12-->
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>4. </b> During the Term of this Agreement, Seller shall, at Seller's sole expense, keep the improvements and any personal property on the Property and owned by Buyer in the same condition and repair, normal wear and tear excepted, as of Closing, except as set forth in § 5. Unless such services are provided by a third party (e.g., homeowner's association), Seller also shall maintain the landscaping and mow the lawn as previously maintained. Seller shall provide timely notice to Buyer of any improvement requiring maintenance or repair.</p>
+                            </div><!--col-md-12-->
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b> 5.</b> Buyer shall, at Buyer's sole expense, maintain and repair the heating and cooling systems including ventilation and ducts,plumbing, electrical wiring, roof and structural components of the Property and all appliances in the Property owned by Buyer, and the lawn sprinkler system, if any. Seller shall be responsible for any misuse, waste, neglect or damage to the Property or personal property on the Property caused by Seller or Seller's family or visitors.</p>
+                            </div><!--col-md-12-->
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>6.</b> Upon reasonable prior notice to Seller, Buyer shall have access to the Property at all reasonable times and Buyer, or Buyer's designee, may enter the Property without interference or disturbing Seller's possession of the Property. Buyer shall have the right, but not the obligation, to restore the Property and any items of personal property owned by Buyer to the same condition of repair and cleanliness as existed at the date of this Agreement, or Closing, whichever shall be later, and, in such event, Seller shall pay Buyer, in addition to the rent, the costs of such repair or replacement.</p>
+                            </div><!--col-md-12-->
+                        </div>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>7.</b> Rent shall be at the rate of $
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>7.</b> Rent shall be at the rate of $
                                     <span class="text-readonly">
-                                        <input type="text" class="readonly" id="text-form-input" name="perday" value="<?php if (isset($currentMortgage)) {
-                                        echo $currentMortgage;
-                                    } ?>" readonly="readonly">
+                                        <input type="text" class="readonly" id="text-form-input" value="<?php
+                                        if (isset($currentMortgage)) {
+                                            echo $currentMortgage;
+                                        }
+                                        ?>" readonly="readonly">
                                     </span>
                                     per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:
 
                                     <input type="radio" id="will" value="Yes"
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.Yes')) {
-    ?>
-                                               checked="checked" <?php } ?> name="" disabled="disabled">
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
+                                               checked="checked" <?php } ?> disabled="disabled">
                                     <label for="will">Yes</label>
 
                                     <input type="radio" id="will-not" value=""
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No')) {
-    ?>
-                                               checked="checked" <?php } ?> name="">
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
+                                               checked="checked" <?php } ?> >
                                     <label for="will-not">No</label>
                                     Will Not  be refunded to Seller.</p>
-                                </div>
-                            </div> 
+                            </div>
+                        </div> 
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <?php
-                                    if (isset($additional_charge) && isset($currentMortgage)) {
-                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.Yes')) {
-                                            $additional_charge = $currentMortgage * 125 / 100;
-                                        } else {
-                                            $additional_charge = $currentMortgage;
-                                        }
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <?php
+                                if (isset($additional_charge) && isset($currentMortgage)) {
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.Yes')) {
+                                        $additional_charge = $currentMortgage * 125 / 100;
+                                    } else {
+                                        $additional_charge = $currentMortgage;
                                     }
-                                    ?>
-                                    <p><b>8.</b> Should Seller not timely surrender possession of the Property to Buyer, Seller shall be subject to eviction and shall be additionally liable to Buyer for payment of $  
+                                }
+                                ?>
+                                <p><b>8.</b> Should Seller not timely surrender possession of the Property to Buyer, Seller shall be subject to eviction and shall be additionally liable to Buyer for payment of $  
                                     <span class="text-readonly">
                                         <input type="text" class="readonly" id="text-form-input" name="perday" value="{{isset($additional_charge)?round($additional_charge):""}}" readonly="readonly">
                                     </span>
                                     per day from and after the Term, until possession is delivered to Buyer.</p>
-                                </div><!--col-md-12-->
-                            </div>
+                            </div><!--col-md-12-->
+                        </div>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-  
-                                    <p><b>9.</b> Water and sewer charges incurred during Seller's occupancy shall be paid by:<br>
+                        <div class="form-group">
+                            <div class="col-md-12">
+
+                                <p><b>9.</b> Water and sewer charges incurred during Seller's occupancy shall be paid by:<br>
                                     <input type="radio" id="incurred yes" name=""
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
-    ?>
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
                                                checked="checked" <?php } ?> value="incurred Buyer" disabled="disabled">
                                     <label for="incurred yes">Buyer</label>
                                     <input type="radio" id="incurred no" name=""
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
-    ?>
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
                                                checked="checked" <?php } ?> value="incurred Seller">
                                     <label for="incurred no">Seller  </label></p>
-                                </div>
                             </div>
+                        </div>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>10.</b> Electric and gas service incurred during Seller's occupancy shall be paid by:<br>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>10.</b> Electric and gas service incurred during Seller's occupancy shall be paid by:<br>
                                     <input type="radio" id="electricpaidbyyes" name="electricpaidby"
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
-    ?>
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
                                                checked="checked" <?php } ?> value="Buyer" disabled="disabled">
                                     <label for="electricpaidbyyes">Buyer</label>
                                     <input type="radio" id="electricpaidbyno" name="electricpaidby"
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
-    ?>
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
                                                checked="checked" <?php } ?> value="Seller">
                                     <label for="electricpaidbyno">Seller  </label>
                                     Arrangements for the final reading and payments for said utilities and services shall be made by both parties.</p>
-                                </div>
                             </div>
+                        </div>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>11. </b>
-                                        <input type="radio" id="payBuyer" name=""
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.Yes')) {
-    ?>
-                                                   checked="checked" <?php } ?> value="Buyer" disabled="disabled">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>11. </b>
+                                    <input type="radio" id="payBuyer" name=""
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
+                                               checked="checked" <?php } ?> value="Buyer" disabled="disabled">
                                     <label for="payBuyer">Will</label>
                                     <input type="radio" id="paySeller" name="waterpaidby"
-<?php
-if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.No')) {
-    ?>
+                                    <?php
+                                    if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
                                                checked="checked" <?php } ?>value="Seller">
                                     <label for="paySeller">Will Not</label>
                                     Will Not  maintain and pay the cost of (1) a Seller's "Renters Policy" covering Seller's personal property on the Property and (2)
                                     <input type="radio" id="costBuyer" name=""  <?php
                                     if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.Yes')) {
-    ?>
+                                        ?>
                                                checked="checked" <?php } ?> value="Buyer" disabled="disabled">
                                     <label for="costBuyer">Will</label>
                                     <input type="radio" id="costSeller" name="waterpaidbyr" <?php
@@ -204,14 +208,14 @@ if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->r
                                                checked="checked" <?php } ?>  value="Seller">
                                     <label for="costSeller">Will Not</label>
                                     maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).</p>
-                                </div>
                             </div>
+                        </div>
 
-<?php ?>
+                        <?php ?>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>12. </b>Seller agrees that a security deposit in the amount of  $
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>12. </b>Seller agrees that a security deposit in the amount of  $
                                     <span class="text-readonly">
                                         <?php
                                         if (isset($savedQuestionSellerPostClosing)) {
@@ -225,30 +229,30 @@ if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->r
                                         <input type="text" class="readonly" id="" name="security_deposit" value="{{isset($deposit_security)??""}}" readonly="readonly">
                                     </span>
                                     will be held by the Buyer from Closing until Seller vacates the Property. The security deposit shall be held and disbursed pursuant to the laws of the state. Generally, within one month after the Term of this Agreement.</p>
-                                </div>
                             </div>
+                        </div>
 
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>13.</b> Anything to the contrary here in not with standing, in the event of any arbitration or litigation relating to this Agreement, prior to or after the Term of this Agreement, the arbitrator or court shall award to the prevailing party all reasonable costs and expenses, including attorney fees, legal fees and expenses.</p>
-                                </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>13.</b> Anything to the contrary here in not with standing, in the event of any arbitration or litigation relating to this Agreement, prior to or after the Term of this Agreement, the arbitrator or court shall award to the prevailing party all reasonable costs and expenses, including attorney fees, legal fees and expenses.</p>
                             </div>
-                            {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <p><b>14.</b> ADDITIONAL PROVISIONS:</p>  
-                                    <textarea rows="12" type="text" class="form-control text-height" id="" name="additional_provisions"></textarea>
-                                </div>
+                        </div>
+                        {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <p><b>14.</b> ADDITIONAL PROVISIONS:</p>  
+                                <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions"></textarea>
                             </div>
+                        </div>
 
-                            <div class="form-group btns-green-blue">
-                                <div class="col-sm-12">
-                                    <div class="btns-green-blue">
-                                        <button type="submit" class="button btn btn-blue">Next</button>
-                                    </div>
+                        <div class="form-group btns-green-blue">
+                            <div class="col-sm-12">
+                                <div class="btns-green-blue">
+                                    <button type="submit" class="button btn btn-blue">Next</button>
                                 </div>
                             </div>
-                            {{Form::close()}}
+                        </div>
+                        {{Form::close()}}
                     </div>
                 </div>
             </div>
@@ -259,6 +263,13 @@ if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->r
 @section('after-scripts')
 <script>
     $(document).ready(function () {
+        $('form').validate({
+            messages: {
+                additional_provisions: {
+                    required: "Please fill additional provision"
+                }
+            }
+        });
         $(':input[type=number]').on('mousewheel', function (e) {
             $(this).blur();
         });
