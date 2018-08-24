@@ -148,3 +148,25 @@ $margin-padding: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;
 
 
 /*end*/
+
+/*jquery-validate-error*/
+form .form-group label.error,
+form label.error {
+   font-size: 12.5px;
+   margin-bottom: 20px !important;
+   font-weight: 400  !important;
+   color: #ff0000 !important;
+   text-transform: initial !important;
+   margin: 0;
+   display: block;
+   float: left;
+   width: 100%;
+}
+span.error {
+    display: none;
+    float: left;
+    width: 100%;
+    font-size: 12.5;
+    color: #ff0000;
+}
+/*end*/

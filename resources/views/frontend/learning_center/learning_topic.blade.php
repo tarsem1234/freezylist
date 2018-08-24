@@ -32,80 +32,89 @@
                         <div class="right-dashboard-div-text">
                            <h4 class="m-bottom">Learning Topics</h4>
                            <hr class="lc_hr" />
+
                            <div class="l-topic-btns">
-                              <ul>
-                                 @if(isset($categories))
-                                 @foreach($categories as $key=>$cat)
-                                 <li class="{{$cat->id===$category->id ? 'active': ''}}">
-                                    <div class="btns-green-blue">
-                                       <a class="btn btn-color-{{$key}}" href="{{ route('frontend.learning.topic',$cat->id) }}">
-                                          {{ $cat->category }}
-                                       </a>
-                                    </div>
-                                 </li>
-                                 @endforeach
+                              <?php
+                              $x = 0;
+                              ?>
+                              <div class="row">
+                                 @foreach ($categories as $cat) 
+                                 @if ($x != 0 && $x % 4 == 0)  
+                              </div> 
+                              <br> 
+                              <div class='row'>
                                  @endif
-                              </ul>
+                                 <div class="col-sm-3 btns-green-blue all-buttons"> 
+                                    <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
+                                       {{ $cat->category }}
+                                    </a>
+                                 </div>
+                                 <?php
+                                 ++$x;
+                                 ?>
+                                 @endforeach
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="table-buy-home">
+                     <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
+                        <div class="row"> 
+                           <div class="right-dashboard-div-text">
+                              <h4 class="m-bottom">{{$category->category}}</h4>
+                              <hr class="lc_hr" />
+                              <div class="table-responsive">
+                                 <table class="table m-zero">
+                                    <thead>
+                                       <tr>
+                                          <th>Session</th>
+                                          <th>Description</th>
+                                          <th>Points/Status</th>
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+                                       @forelse($sessions as $session)
+                                       <tr>
+                                          <td class="list-heading">{{ $session->name }}</td>
+                                          <td class="list-heading">
+                                             <a href="{{ route('frontend.learning.session',$session->id) }}" class="">
+                                                {{ strip_tags(substr($session->description,0,25)) }}..
+                                             </a>
+                                          </td>
+                                          @if(auth()->user()->lerning_points()->where('category_session_id', $session->id)->get()->count() == 0)
+                                          <td class="list-heading">+{{ $session->points }}/New</td>
+                                          @else 
+                                          <td class="list-heading">+{{ config('lc_config.next_attempt_points') }}/Completed</td>
+                                          @endif
+                                       </tr>
+                                       @empty
+                                       <tr><td colspan="3">No Sessions Available</td></tr>
+                                       @endforelse
+                                    </tbody>
+                                 </table> 
+                              </div>
                            </div>
                         </div>
                      </div>
                   </div>
                </div>
-
-               <div class="table-buy-home">
-                  <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
-                     <div class="row"> 
-                        <div class="right-dashboard-div-text">
-                           <h4 class="m-bottom">{{$category->category}}</h4>
-                           <hr class="lc_hr" />
-                           <div class="table-responsive">
-                              <table class="table m-zero">
-                                 <thead>
-                                    <tr>
-                                       <th>Session</th>
-                                       <th>Description</th>
-                                       <th>Points/Status</th>
-                                    </tr>
-                                 </thead>
-                                 <tbody>
-                                    @forelse($sessions as $session)
-                                    <tr>
-                                       <td class="list-heading">{{ $session->name }}</td>
-                                       <td class="list-heading">
-                                          <a href="{{ route('frontend.learning.session',$session->id) }}" class="">
-                                             {{ strip_tags(substr($session->description,0,25)) }}..
-                                          </a>
-                                       </td>
-                                       @if(auth()->user()->lerning_points()->where('category_session_id', $session->id)->get()->count() == 0)
-                                       <td class="list-heading">+{{ $session->points }}/New</td>
-                                       @else 
-                                       <td class="list-heading">+{{ config('lc_config.next_attempt_points') }}/Completed</td>
-                                       @endif
-                                    </tr>
-                                    @empty
-                                    <tr><td colspan="3">No Sessions Available</td></tr>
-                                    @endforelse
-                                 </tbody>
-
-                              </table> 
-                           </div>
-
-                        </div>
-                     </div>
-                  </div>
-               </div>
-
             </div>
          </div>
       </div>
    </div>
-</div>
-@endsection
+   @endsection
 
-@section('after-scripts')
-@if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
-@endif
-@endsection
-
+   @section('after-scripts')
+   @if (config('access.captcha.registration'))
+   {!! Captcha::script() !!}
+   @endif
+   <script>
+      $(document).ready(function () {
+         var url = window.location.pathname;
+         var result = url.split('/');
+         $('.right-dashboard-div-text').find('[data-value="' + result[3] + '"]').addClass('active-btns');
+      });
+   </script>
+   @endsection
 

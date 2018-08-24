@@ -29,6 +29,13 @@ class BlogController extends Controller
 
     public function store(StoreBlogPost $request)
     {
+       $this->validate($request,
+            [
+            'blog_title' => 'required',
+            'blog_description' => 'required',
+            'blog_content' => 'required',
+            'blog_image' => 'required|image',
+        ]);
         $input = $request->all();
 
         if ((strpos($input['blog_title'], '"'))) {

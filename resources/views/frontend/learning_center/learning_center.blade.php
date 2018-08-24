@@ -55,17 +55,15 @@
                               <div class="row">
                                  @foreach ($categories as $category) 
                                  @if ($x != 0 && $x % 4 == 0)  
-
-                              </div> <br> <div class='row'>
+                              </div> 
+                              <br> 
+                              <div class='row'>
                                  @endif
-                                 <!--<div class="col-sm-3">-->
-                                 <div class="col-sm-3 btns-green-blue"> 
+                                 <div class="col-sm-3 btns-green-blue all-buttons"> 
                                     <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
                                        {{ $category->category }}
                                     </a>
                                  </div>
-                                 <!--</div>-->
-
                                  <?php
                                  ++$x;
                                  ?>
@@ -93,4 +91,6 @@
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif
+
 @endsection
+
