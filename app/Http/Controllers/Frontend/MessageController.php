@@ -4,59 +4,47 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\Network;
 use Illuminate\Http\Request;
+use Auth;
+use App\Models\Access\User\User;
 
-class MessageController extends Controller
-{
+class MessageController extends Controller {
 
-    public function index()
-    {
-        $messages = Message::where('from_user_id',Auth::id())->latest()->get();
-//        dump($messages->toArray());
-//        $count = 10;
-        return view('frontend.message.index', compact('messages', 'count'));
+    public function index() {
+        $messages = Auth::User()->messages()->with('fromUser')->orderBy('created_at', 'desc')->get()->groupBy('user_id');
+        return view('frontend.messages.index', compact('messages'));
     }
 
-    public function signleMessage()
-    {
-        return view('frontend.message.single');
+    public function conversation(Request $request, $id) {
+        $id = decrypt($id);
+        if ($this->areFriends($id, Auth::id())) {
+            $fromUser = User::find($id);
+            if ($request->isMethod('post')) {
+                $message = new Message;
+                $message->user_id = Auth::id();
+                $message->to_user_id = $id;
+                $message->message = $request->get('message', '');
+                $message->save();
+                return redirect()->back()->withFlashSuccess("Message has been sent");
+            }
+            $messages = Message::whereIn('user_id', [$id, Auth::id()])->with('fromUser')->get();
+            return view('frontend.messages.conversation', compact('messages', 'fromUser'));
+        }
+        return redirect()->back()->withFlashDanger('User is not in your network anymore');
     }
 
-    public function create()
-    {
-        //
+    public function areFriends($firstUser, $secondUser) {
+        $friends = Network::where(function ($query) use($firstUser, $secondUser) {
+                    $query->where('from_user_id', $firstUser)
+                    ->where('to_user_id', $secondUser);
+                })
+                ->orWhere(function ($query) use($firstUser, $secondUser) {
+                    $query->where('to_user_id', $firstUser)->where('from_user_id', $secondUser);
+                })
+                ->where('status', 1)
+                ->first();
+        return $friends ? true : false;
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->all();
-
-        $message               = new Message();
-        $message->from_user_id = Auth::id();
-        $message->to_user_id   = $data['message_to'];
-        $message->message      = $data['message'];
-        $message->save();
-    }
-
-    public function show($id)
-    {
-//        $message = Message::where('id', $id)->first();
-//        dump($message->toArray());
-//        return view('frontend.message.show', compact('message'));
-    }
-
-    public function edit(Message $message)
-    {
-        //
-    }
-
-    public function update(Request $request, Message $message)
-    {
-        //
-    }
-
-    public function destroy(Message $message)
-    {
-        //
-    }
 }

@@ -87,6 +87,7 @@
                                         </div>
                                         <!-- END MENU -->
                                         <div class="btns-green-blue text-center">
+                                            <a href="{{ route('frontend.messages.conversation',encrypt($associate->to_user_id)) }}" type="button" class="btn btn-green">Send Message</a>
                                             <a href="{{ route('frontend.network.userDetails',$associate->to_user_id) }}" type="button" class="btn btn-blue">MORE INFO</a>
                                         </div>
                                     </div><!--profile-sidebar-->

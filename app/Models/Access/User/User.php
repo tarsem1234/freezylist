@@ -14,8 +14,7 @@ use App\Models\Access\User\Traits\Relationship\UserRelationship;
 /**
  * Class User.
  */
-class User extends Authenticatable
-{
+class User extends Authenticatable {
 
     use UserScope,
         UserAccess,
@@ -24,6 +23,7 @@ class User extends Authenticatable
         UserAttribute,
         UserRelationship,
         UserSendPasswordReset;
+
     /**
      * The database table used by the model.
      *
@@ -60,43 +60,41 @@ class User extends Authenticatable
     /**
      * @param array $attributes
      */
-    public function __construct(array $attributes = [])
-    {
+    public function __construct(array $attributes = []) {
         parent::__construct($attributes);
         $this->table = config('access.users_table');
     }
 
-    public function business_profile()
-    {
+    public function business_profile() {
         return $this->hasOne('App\Models\BusinessProfile');
     }
 
-    public function user_profile()
-    {
+    public function user_profile() {
         return $this->hasOne('App\Models\UserProfile');
     }
 
-    public function forums()
-    {
+    public function forums() {
         return $this->hasMany('App\Models\Forum');
     }
 
-    public function offer()
-    {
+    public function offer() {
         return $this->hasOne('App\Models\Offer');
     }
 
-    public function lerning_points()
-    {
+    public function lerning_points() {
         return $this->hasMany('App\Models\Backend\UserLearningPoint');
     }
 
-    public function network()
-    {
+    public function network() {
         return $this->hasOne('App\Models\Network');
     }
-    public function signer()
-    {
+
+    public function signer() {
         return $this->hasOne('App\Models\Signer');
     }
+
+    public function messages() {
+        return $this->hasMany(\App\Models\Message::class, 'to_user_id');
+    }
+
 }
