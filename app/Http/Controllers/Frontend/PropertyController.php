@@ -84,11 +84,11 @@ class PropertyController extends Controller
 
     public function schoolSearch(Request $request)
     {
-        $schools   = School::where('school_district', $request->district_id)->get();
-        $school_id = $request->school_id;
+        $schools    = School::where('school_district', $request->district_id)->get();
+        $school_ids = $request->school_id;
         if ($schools) {
             $schools = view('properties.append_schools',
-                compact('schools', 'school_id'))->render();
+                compact('schools', 'school_ids'))->render();
             return response(['schools' => $schools, 'success' => true], 200);
         }
 
@@ -144,19 +144,20 @@ class PropertyController extends Controller
             if ($request->country_id == 227) {
 
                 $cities  = City::where('state_id', $request->state_id)->get();
-                $city_id = '';
+                $usCities = $cities;
+                $city_id = $request->city_id;
                 $cities  = view('properties.append_cities',
-                    compact('cities', 'city_id'))->render();
-                return response(['cities' => $cities, 'usCities' => $cities, 'success' => true],
+                    compact('cities', 'city_id','usCities'))->render();
+                return response(['cities' => $cities,'city_id'=>$city_id, 'usCities' => $cities, 'success' => true],
                     200);
             } else {
-                $cities = NonUsCity::where('city_code', $country->city_code)->get();
+                $cities   = NonUsCity::where('city_code', $country->city_code)->get();
+                $cityName = $request->city_id;
+                $cities   = view('properties.append_cities',
+                    compact('cities', 'cityName'))->render();
+                return response(['cities' => $cities, 'nonUsCities' => $cities, 'success' => true],
+                    200);
             }
-            $cityName = $request->city_name;
-            $cities   = view('properties.append_cities',
-                compact('cities', 'cityName'))->render();
-            return response(['cities' => $cities, 'nonUsCities' => $cities, 'success' => true],
-                200);
         } else {
 
             return response(['message' => 'Something went wrong.', 'success' => false],
@@ -335,15 +336,15 @@ class PropertyController extends Controller
             compact('regions', 'subRegions', 'countries', 'states', 'cities'));
     }
 
+//Store property
     public function propertyStore(PropertyRequest $request)
     {
 //        dd($request->all());
 
         $data = $request->all();
-
+        //Store Rent and Sale
         if ($request->property_type == config('constant.property_type.1') || $request->property_type
             == config('constant.property_type.2')) {
-//Store property
             $isState = State::where('state', $data['state'])->first();
             $isCity  = City::where('city', $data['city'])->first();
             if ($data['county']) {
@@ -393,7 +394,7 @@ class PropertyController extends Controller
 
             $property = new Property();
 
-            if ($request->property_type == config('constant.property_type.1')) {
+            if ($request->property_type == config('constant.property_type.1')) {        //For Remt
                 $property->pets = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
             }
             if ($request->property_type == config('constant.property_type.1')) {
@@ -436,7 +437,8 @@ class PropertyController extends Controller
                 $propertyArchitecture                      = new PropertyArchitecture;
                 $propertyArchitecture->property_id         = $property->id;
                 $propertyArchitecture->school_district_id  = $isSchoolDistrict->id;
-                $propertyArchitecture->school_id           = implode(',',$data['school']);
+                $propertyArchitecture->school_id           = implode(',',
+                    $data['school']);
                 $propertyArchitecture->home_type           = config('constant.inverse_home_type.'.$data['home_type']);
                 $propertyArchitecture->beds                = $data['beds'];
                 $propertyArchitecture->baths               = $data['baths'];

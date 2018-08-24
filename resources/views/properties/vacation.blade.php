@@ -11,7 +11,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="register-banner">
-                        <div class="text">Add Property for Timeshare</div>
+                        <div class="text">{{ $property?"Edit Property for Timeshare":"Add Property for Timeshare"}}</div>
                     </div>
                 </div>
             </div>
@@ -49,7 +49,8 @@
                                         <div class="col-md-12">
                                             <input type="radio" name="vacation_property_type" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_vacation_property_type.Timeshare') == $property->property_type) {
+                                                if (config('constant.inverse_vacation_property_type.Timeshare')
+                                                    == $property->property_type) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -58,7 +59,8 @@
 
                                             <input type="radio" name="vacation_property_type" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_vacation_property_type.Owner Property') == $property->property_type) {
+                                                if (config('constant.inverse_vacation_property_type.Owner Property')
+                                                    == $property->property_type) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -144,7 +146,7 @@
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
                                     <label for="city">City </label>
-                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_name="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
+                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_id="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
                                         <option value="">Choose a city</option>
                                     </select>
                                     <div class="select__arrow"></div>
@@ -161,7 +163,8 @@
                                     <div id="afererror">
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.1') }}" <?php
                                         if (isset($property)) {
-                                            if (config('constant.inverse_point_based_timeshare.Yes') == $property->point_based_timeshare) {
+                                            if (config('constant.inverse_point_based_timeshare.Yes')
+                                                == $property->point_based_timeshare) {
                                                 ?> checked="checked" <?php
                                                    }
                                                }
@@ -169,7 +172,8 @@
                                         <label for="timeshare-yes">yes</label>
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.0') }}" <?php
                                         if (isset($property)) {
-                                            if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
+                                            if (config('constant.inverse_point_based_timeshare.No')
+                                                == $property->point_based_timeshare) {
                                                 ?> checked="checked" <?php
                                                    }
                                                }
@@ -191,7 +195,8 @@
                                         <div id="afererrorlock">
                                             <input type="radio" value="Yes" id="lockout-yes" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_lock_out_unit.Yes') == $property->lock_out_unit) {
+                                                if (config('constant.inverse_lock_out_unit.Yes')
+                                                    == $property->lock_out_unit) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -199,7 +204,8 @@
                                             <label for="lockout-yes">yes</label>
                                             <input type="radio" value="No" id="lockout-no" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
+                                                if (config('constant.inverse_lock_out_unit.No')
+                                                    == $property->lock_out_unit) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -224,7 +230,8 @@
                                     <div id="afererrorvariable">
                                         <input type="radio" <?php
                                         if (isset($property)) {
-                                            if (config('constant.inverse_variable.Yes') == $property->variable) {
+                                            if (config('constant.inverse_variable.Yes')
+                                                == $property->variable) {
                                                 ?> checked="checked" <?php
                                                    }
                                                }
@@ -232,7 +239,8 @@
                                         <label for="variable-yes">yes</label>
                                         <input type="radio" <?php
                                         if (isset($property)) {
-                                            if (config('constant.inverse_variable.No') == $property->variable) {
+                                            if (config('constant.inverse_variable.No')
+                                                == $property->variable) {
                                                 ?> checked="checked" <?php
                                                    }
                                                }
@@ -293,7 +301,8 @@
 
                                     <input type="radio" value="Yes" <?php
                                     if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
+                                        if (config('constant.inverse_exchange_timeshare.Yes')
+                                            == $property->exchange_timeshare) {
                                             ?> checked="checked" <?php
                                                }
                                            }
@@ -301,7 +310,8 @@
                                     <label for="exchange_timeshare-yes">yes</label>
                                     <input type="radio" value="No" <?php
                                     if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
+                                        if (config('constant.inverse_exchange_timeshare.No')
+                                            == $property->exchange_timeshare) {
                                             ?> checked="checked" <?php
                                                }
                                            }
@@ -347,7 +357,7 @@
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
                                                 <div class="new-img-area">
-                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if(!$property){ ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
                                                 </div>
                                             </div>
                                         </div>
@@ -443,7 +453,8 @@
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
+                                                if (config('constant.inverse_rental_price_negotiable.Yes')
+                                                    == $property->rental_price_negotiable) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -451,7 +462,8 @@
                                             <label for="rental_price_negotiable-yes">yes</label>
                                             <input type="radio" value="No" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
+                                                if (config('constant.inverse_rental_price_negotiable.No')
+                                                    == $property->rental_price_negotiable) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -476,7 +488,8 @@
 
                                             <input type="radio" value="Yes" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
+                                                if (config('constant.inverse_is_available_for_sale.Yes')
+                                                    == $property->is_available_for_sale) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -484,7 +497,8 @@
                                             <label for="is_available_for_sale-yes">yes</label>
                                             <input type="radio" value="No" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
+                                                if (config('constant.inverse_is_available_for_sale.No')
+                                                    == $property->is_available_for_sale) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -576,246 +590,225 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 {{ Html::script('js/property.js') }}
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
-$(document).ready(function () {
-    $('select').select2();
-    $('form').validate({
-        rules: {
-            vacation_property_type: {
-                required: true
-            },
-            point_based_timeshare: {
-                required: true
-            },
-            lock_out_unit: {
-                required: true
-            },
-            variable: {
-                required: true
-            },
-            exchange_timeshare: {
-                required: true
-            },
-            rental_price_negotiable: {
-                required: true
-            },
-            is_available_for_sale: {
-                required: true
-            },
-            locations: {
-                required: function (element) {
-                    if ($('#exchange_timeshare-yes').is(":checked")) {
-                        return true;
-                    } else {
-                        return false;
+    $(document).ready(function () {
+        $('select').select2();
+        $('form').validate({
+            rules: {
+                vacation_property_type: {
+                    required: true
+                },
+                point_based_timeshare: {
+                    required: true
+                },
+                lock_out_unit: {
+                    required: true
+                },
+                variable: {
+                    required: true
+                },
+                exchange_timeshare: {
+                    required: true
+                },
+                rental_price_negotiable: {
+                    required: true
+                },
+                is_available_for_sale: {
+                    required: true
+                },
+                locations: {
+                    required: function (element) {
+                        if ($('#exchange_timeshare-yes').is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
                     }
                 }
-            }
-        },
-        messages: {
-            vacation_property_type: {
-                required: "Please select any option"
             },
-            point_based_timeshare: {
-                required: "Please select any option"
-            },
-            lock_out_unit: {
-                required: "Please select any option"
-            },
-            variable: {
-                required: "Please select any option"
-            },
-            exchange_timeshare: {
-                required: "Please select any option"
-            },
-            rental_price_negotiable: {
-                required: "Please select any option"
-            },
-            is_available_for_sale: {
-                required: "Please select any option"
-            },
-            ownership_type: {
-                required: "Please select ownership type"
-            },
-            sale_price: {
-                required: "Please enter sale price"
-            },
-            how_many_points: {
-                required: "Please enter points"
-            },
-            annual_maintenance_fees: {
-                required: "Please enter annual maintenance fee"
-            }
-        }
-    });
-
-    //    removing select errors here
-    $('#region').change(function () {
-        $('#region-error').hide();
-    });
-    $('#checkin_day').change(function () {
-        $('#checkin_day-error').hide();
-    });
-    $('#bathrooms').change(function () {
-        $('#bathrooms-error').hide();
-    });
-    $('#bedrooms').change(function () {
-        $('#bedrooms-error').hide();
-    });
-    $('#sleeps').change(function () {
-        $('#sleeps-error').hide();
-    });
-    $('#ownership_type').change(function () {
-        $('#ownership_type-error').hide();
-    });
-    $('#city').change(function () {
-        $('#city-error').hide();
-    });
-
-    $('#subregion').prop('disabled', true);
-    $('#country').prop('disabled', true);
-    $('#state').prop('disabled', true);
-    $('#city').prop('disabled', true);
-
-    var regionId = $('#region option').filter(':selected').val();
-    var subregionId = $('#subregion option').filter(':selected').val();
-    var city_name = $('#city').attr('data-city_name');
-    var state_id = $('#state option').filter(':selected').val();
-    if (subregionId) {
-        var country_id = $('#country option').filter(':selected').val();
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.countrySearch') }}",
-            data: {
-                region_id: parseInt(regionId),
-                subregion_id: parseInt(subregionId),
-                country_id: parseInt(country_id),
-            },
-            success: function (response) {
-                $('#subregion').children('option').remove();
-                $('#country').children('option').remove();
-                $('#subregion').append(response.subregions);
-                $('#country').append(response.countries);
-            },
-            error: function (error) {
-            }
-        });
-        // US staes AJAX
-        if (country_id == 227) {
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.stateSearch') }}",
-                data: {
-                    country_id: parseInt(country_id),
+            messages: {
+                vacation_property_type: {
+                    required: "Please select any option"
                 },
-                success: function (response) {
-                    $('#state').children('option').remove();
-                    $('#state').append(response.states);
+                point_based_timeshare: {
+                    required: "Please select any option"
                 },
-                error: function (error) {
+                lock_out_unit: {
+                    required: "Please select any option"
+                },
+                variable: {
+                    required: "Please select any option"
+                },
+                exchange_timeshare: {
+                    required: "Please select any option"
+                },
+                rental_price_negotiable: {
+                    required: "Please select any option"
+                },
+                is_available_for_sale: {
+                    required: "Please select any option"
+                },
+                ownership_type: {
+                    required: "Please select ownership type"
+                },
+                sale_price: {
+                    required: "Please enter sale price"
+                },
+                how_many_points: {
+                    required: "Please enter points"
+                },
+                annual_maintenance_fees: {
+                    required: "Please enter annual maintenance fee"
                 }
-            });
-        }
-        if (country_id != "") {
-            $('#state').prop('disabled', true);
-
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.citySearch') }}",
-                data: {
-                    country_id: parseInt(country_id),
-                    city_name: city_name,
-                },
-                success: function (response) {
-                    $('#city').children('option').remove();
-                    $('#city').append(response.cities);
-                },
-                error: function (error) {
-                }
-            });
-        }
-    }
-
-    $("#subregion").change(function (e) {
-        e.preventDefault();
-        $('#city').prop('disabled', true);
-        $('#country').prop('disabled', false);
-        var $this = $(this);
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.countrySearch') }}",
-            data: {
-                subregion_id: parseInt($this.val()),
-            },
-            success: function (response) {
-                $('#country').children('option').remove();
-//                $('#region').prop('selectedIndex',0);
-                $('#country').append(response.countries);
-            },
-            error: function (error) {
-            }
-        });
-    });
-    $("#state").change(function (e) {
-        e.preventDefault();
-//      var stored_state_id = $('#state').attr('data-state_id');
-        $('#city').prop('disabled', true);
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.citySearch') }}",
-            data: {
-                state_id: parseInt($('#state option').filter(':selected').val()),
-                country_id: parseInt($('#country option').filter(':selected').val()),
-                city_name: city_name,
-            },
-            success: function (response) {
-                $('#city').prop('disabled', false);
-                $('#city').children('option').remove();
-                $('#city').append(response.cities);
-            },
-            error: function (error) {
-            }
-        });
-    });
-    $("#country").change(function (e) {
-        e.preventDefault();
-
-        var getAdd = $(this).find(":selected").text();
-        var geocoder = new google.maps.Geocoder();
-        geocoder.geocode({'address': getAdd}, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                $('#latitude').val(results[0].geometry.location.lat());
-                $('#longitude').val(results[0].geometry.location.lng());
-            } else {
-                console.log('Something got wrong');
             }
         });
 
-        var usCountryExists = $('#country option').filter(':selected').val();
-        if (usCountryExists == 227) {
-
+        //    removing select errors here
+        $('#region').change(function () {
+            $('#region-error').hide();
+        });
+        $('#checkin_day').change(function () {
+            $('#checkin_day-error').hide();
+        });
+        $('#bathrooms').change(function () {
+            $('#bathrooms-error').hide();
+        });
+        $('#bedrooms').change(function () {
+            $('#bedrooms-error').hide();
+        });
+        $('#sleeps').change(function () {
+            $('#sleeps-error').hide();
+        });
+        $('#ownership_type').change(function () {
+            $('#ownership_type-error').hide();
+        });
+        $('#city').change(function () {
+            $('#city-error').hide();
+        });
+        var isProperty = "{{$property}}";
+        if (isProperty) {
+            $('#subregion').prop('disabled', false);
+            $('#country').prop('disabled', false);
+            $('#state').prop('disabled', false);
             $('#city').prop('disabled', false);
+        } else {
+            $('#subregion').prop('disabled', true);
+            $('#country').prop('disabled', true);
+            $('#state').prop('disabled', true);
+            $('#city').prop('disabled', true);
+        }
+        var regionId = $('#region option').filter(':selected').val();
+        var subregionId = $('#subregion option').filter(':selected').val();
+        var city_id = $('#city').attr('data-city_id');
+        var state_id = $('#state').attr('data-state_id');
+        var countryId = $('#country').attr('data-country_id');  //stored database values
+        console.log(state_id);
+        if (countryId) {
+            var country_id = countryId;
+        } else {
+            var country_id = $('#country option').filter(':selected').val();
+        }
+        if (subregionId) {
             $.ajax({
                 type: "get",
-                url: "{{ route('frontend.stateSearch') }}",
+                url: "{{ route('frontend.countrySearch') }}",
                 data: {
-                    state_id: parseInt(usCountryExists),
+                    region_id: parseInt(regionId),
+                    subregion_id: parseInt(subregionId),
+                    country_id: parseInt(country_id),
                 },
                 success: function (response) {
-                    $('#state').prop('disabled', false);
-                    $('#state').children('option').remove();
-                    $('#state').append(response.states);
+                    $('#subregion').children('option').remove();
+                    $('#country').children('option').remove();
+                    $('#subregion').append(response.subregions);
+                    $('#country').append(response.countries);
                 },
                 error: function (error) {
                 }
             });
-        } else {
-            $('#state').children('option').remove();
-            $('#state').prop('disabled', true);
+            // US staes AJAX
+            if (country_id == 227) {
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.stateSearch') }}",
+                    data: {
+                        country_id: parseInt(country_id),
+                        state_id: parseInt(state_id),
+                        city_id: city_id,
+                    },
+                    success: function (response) {
+                        $('#state').children('option').remove();
+                        $('#state').append(response.states);
+                    },
+                    error: function (error) {
+                    }
+                });
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.citySearch') }}",
+                    data: {
+                        country_id: parseInt(country_id),
+                        state_id: state_id,
+                        city_id: city_id,
+                    },
+                    success: function (response) {
+                        $('#city').children('option').remove();
+                        $('#city').append(response.cities);
+                    },
+                    error: function (error) {
+                    }
+                });
+            } else {
+                $('#state').prop('disabled', true);
+
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.citySearch') }}",
+                    data: {
+                        country_id: parseInt(country_id),
+                        state_id: state_id,
+                        city_id: city_id,
+                    },
+                    success: function (response) {
+                        $('#city').children('option').remove();
+                        $('#city').append(response.cities);
+                    },
+                    error: function (error) {
+                    }
+                });
+            }
+        }
+
+        $("#subregion").change(function (e) {
+            e.preventDefault();
+            $('#city').prop('disabled', true);
+            $('#country').prop('disabled', false);
+            var $this = $(this);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.countrySearch') }}",
+                data: {
+                    subregion_id: parseInt($this.val()),
+                },
+                success: function (response) {
+                    $('#country').children('option').remove();
+//                $('#region').prop('selectedIndex',0);
+                    $('#country').append(response.countries);
+                },
+                error: function (error) {
+                }
+            });
+        });
+        $("#state").change(function (e) {
+            e.preventDefault();
+//      var stored_state_id = $('#state').attr('data-state_id');
+            $('#city').prop('disabled', true);
             $.ajax({
                 type: "get",
                 url: "{{ route('frontend.citySearch') }}",
                 data: {
+                    state_id: parseInt($('#state option').filter(':selected').val()),
                     country_id: parseInt($('#country option').filter(':selected').val()),
+                    city_name: city_name,
                 },
                 success: function (response) {
                     $('#city').prop('disabled', false);
@@ -825,31 +818,81 @@ $(document).ready(function () {
                 error: function (error) {
                 }
             });
-        }
-    });
-    $("#region").change(function (e) {
-        $('#country').prop('disabled', true);
-        $('#state').prop('disabled', true);
-        $('#city').prop('disabled', true);
-        e.preventDefault();
-        var $this = $(this);
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.countrySearch') }}",
-            data: {
-                region_id: parseInt($this.val()),
-            },
-            success: function (response) {
-                $('#subregion').prop('disabled', false);
-                $('#subregion').children('option').remove();
-                $('#subregion').append(response.subregions);
-            },
-            error: function (error) {
+        });
+        $("#country").change(function (e) {
+            e.preventDefault();
+
+            var getAdd = $(this).find(":selected").text();
+            var geocoder = new google.maps.Geocoder();
+            geocoder.geocode({'address': getAdd}, function (results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    $('#latitude').val(results[0].geometry.location.lat());
+                    $('#longitude').val(results[0].geometry.location.lng());
+                } else {
+                    console.log('Something got wrong');
+                }
+            });
+
+            var usCountryExists = $('#country option').filter(':selected').val();
+            if (usCountryExists == 227) {
+
+                $('#city').prop('disabled', false);
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.stateSearch') }}",
+                    data: {
+                        state_id: parseInt(usCountryExists),
+                    },
+                    success: function (response) {
+                        $('#state').prop('disabled', false);
+                        $('#state').children('option').remove();
+                        $('#state').append(response.states);
+                    },
+                    error: function (error) {
+                    }
+                });
+            } else {
+                $('#state').children('option').remove();
+                $('#state').prop('disabled', true);
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.citySearch') }}",
+                    data: {
+                        country_id: parseInt($('#country option').filter(':selected').val()),
+                    },
+                    success: function (response) {
+                        $('#city').prop('disabled', false);
+                        $('#city').children('option').remove();
+                        $('#city').append(response.cities);
+                    },
+                    error: function (error) {
+                    }
+                });
             }
         });
-    });
+        $("#region").change(function (e) {
+            $('#country').prop('disabled', true);
+            $('#state').prop('disabled', true);
+            $('#city').prop('disabled', true);
+            e.preventDefault();
+            var $this = $(this);
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.countrySearch') }}",
+                data: {
+                    region_id: parseInt($this.val()),
+                },
+                success: function (response) {
+                    $('#subregion').prop('disabled', false);
+                    $('#subregion').children('option').remove();
+                    $('#subregion').append(response.subregions);
+                },
+                error: function (error) {
+                }
+            });
+        });
 
-});
+    });
 
 </script>
 @if (config('access.captcha.registration'))

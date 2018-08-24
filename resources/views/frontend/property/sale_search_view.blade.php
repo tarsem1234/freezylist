@@ -275,7 +275,7 @@
 </div>
 @endif
 @if( isset($search) )
-<div class="list-view">
+<div class="list-view" style="display:none">
     <div class="row properties-for-rent-row">
         <div class="container">
             <div class="row">
@@ -406,6 +406,7 @@
 <script>
     $(document).ready(function () {
 
+        $('properties-for-rent-row').hide();
         $('select').select2();
         $('form').validate();
 
@@ -473,7 +474,7 @@
         });
 
         <?php if (isset($search)) { ?>
-        $(".map-view, .list-view").show();
+        $(".map-view").show();
         $(".btn-search").click(function (e) {
             e.preventDefault();
             $(".map-view, .list-view").show();

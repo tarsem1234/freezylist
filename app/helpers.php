@@ -191,6 +191,14 @@ if (!function_exists('homeRoute')) {
             return $country->country;
         }
     }
+    function findCounty($id)
+    {
+        if ($id) {
+            $county = App\Models\County::where('id', $id)->first();
+
+            return $county->county;
+        }
+    }
     function findRegion($id)
     {
         if ($id) {

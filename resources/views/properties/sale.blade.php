@@ -41,37 +41,37 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
-                                    <input type="number" id="postal_code" class="form-control" data-zip_id="{{$property->zip_code_id??""}}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
+                                    <input type="number" id="postal_code" class="form-control" value="{{ findZipCode($property->zip_code_id) }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                 </div>                  
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State</label>
-                                    <input type="text" id="state" class="form-control not-allow" name="state" aria-required="true">
+                                    <input type="text" id="state" value="{{ findState($property->state_id) }}" class="form-control not-allow" name="state" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>City</label>
-                                    <input type="text" id="city" class="form-control not-allow" data-city_id="{{$property->city_id??""}}" name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ getCityName($property->city_id) }}"  name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>County</label>
-                                    <input type="text" id="county" class="form-control not-allow" data-county_id="{{$property->county_id??""}}" name="county" aria-required="true">
+                                    <input type="text" id="county" class="form-control not-allow" value="{{ findCounty($property->county_id)??"" }}" name="county" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="townhouse">Townhouse/Apt #</label>
-                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="">
+                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="street_address">Street Address </label>
-                                    <input type="text" class="form-control" id="street_address" name="street_address" aria-required="true">
+                                    <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
                                 </div>
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="">
@@ -196,7 +196,7 @@
                                                 }
                                                 ?> value="<?php
                                                 if ($i == 10) {
-                                                    echo $i . "+";
+                                                    echo $i."+";
                                                 } else {
                                                     echo $i;
                                                 }
@@ -313,7 +313,9 @@
                                         <input class="styled-checkbox" <?php
                                         if (isset($property)) {
                                             foreach ($property->additional_information as $savedInterest) {
-                                                if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
+                                                if ($savedInterest->name == $cat->name
+                                                    && $savedInterest->parent_name
+                                                    == $information->name) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
@@ -374,9 +376,9 @@
                                         <option value="">Select School District</option>
                                         @foreach($allDistricts as $key=>$district)
                                         <option  <?php
-                                        if (isset($property)) {
-                                            if ($key == $property->architechture->school_district_id) {
-                                                ?> selected="selected" <?php
+                                            if (isset($property)) {
+                                                if ($key == $property->architechture->school_district_id) {
+                                                    ?> selected="selected" <?php
                                                 }
                                             }
                                             ?>  value="{{$key}}">{{$district->district}}</option>
@@ -463,46 +465,49 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
 {{ Html::script('js/property.js') }}
 <script>
-$(document).ready(function () {
-    
-    $('form').validate({
-        rules: {
-            pets_welcome: {
-                required: true
-            },
-            lease_term: {
-                required: true
-            }
-        },
-        messages: {
-            pets_welcome: {
-                required: "Please select any option"
-            },
-            lease_term: {
-                required: "Please select any option"
-            }
-        }
-    });
+    $(document).ready(function () {
 
-    var isSelected = $('#school_district option').filter(':selected').val();
-    if (isSelected) {
-        var school_id = $("#school-select").attr('data-district_id');
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.schoolSearch') }}",
-            data: {
-                district_id: parseInt(isSelected),
-                school_id: parseInt(school_id),
+        $('form').validate({
+            rules: {
+                pets_welcome: {
+                    required: true
+                },
+                lease_term: {
+                    required: true
+                }
             },
-            success: function (response) {
-                console.log(response);
-                $('#school-select').children('option').remove();
-                $('#school-select').append(response.schools);
-            },
-            error: function (error) {
+            messages: {
+                pets_welcome: {
+                    required: "Please select any option"
+                },
+                lease_term: {
+                    required: "Please select any option"
+                }
             }
         });
-    } else {
+
+        var schools = "{{$property->architechture->school_id}}";
+        var schoolsIds = schools.split(',');
+
+        var isSelected = $('#school_district option').filter(':selected').val();
+        if (isSelected) {
+            var school_id = $("#school-select").attr('data-district_id');
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.schoolSearch') }}",
+                data: {
+                    district_id: parseInt(isSelected),
+                    school_id: schoolsIds,
+                },
+                success: function (response) {
+                    console.log(response);
+                    $('#school-select').children('option').remove();
+                    $('#school-select').append(response.schools);
+                },
+                error: function (error) {
+                }
+            });
+        }
         $("#school_district").change(function (e) {
             e.preventDefault();
 
@@ -522,9 +527,9 @@ $(document).ready(function () {
                 }
             });
         });
-    }
 
-});
+
+    });
 
 
 </script>
