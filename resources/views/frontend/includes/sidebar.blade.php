@@ -65,8 +65,7 @@
                                     <span class="div-message">4</span>
                                 </a>
                                 <ul id="submenu-Messages" class="collapse" class="dropdown-content">
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i> Inbox</a></li>
-                                    <li><a href="#"><i class="fa fa-angle-double-right"></i>Compose new</a></li>
+                                    <li><a href="{{route('frontend.messages.index')}}"><i class="fa fa-angle-double-right"></i> Inbox</a></li>
                                 </ul>
                             </li>
                             <li>
@@ -119,5 +118,10 @@ $(document).ready(function () {
         $('#myNavbar li a').removeClass("active");
         $(this).addClass("active");
     });
+});
+$(document).click(function(e) {
+	if (!$(e.target).is('.dropdown')) {
+    	$('.collapse').collapse('hide');	    
+    }
 });
 </script>

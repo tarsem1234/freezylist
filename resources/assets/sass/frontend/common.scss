@@ -150,7 +150,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             margin-bottom: 10px !important;
          }
          h5 {
-            font-size: 15px;
+            font-size: 15px  !important;
          }
          p,ul li,ol li,h4,h5 {
             font-family: 'Poppins', sans-serif;
@@ -261,9 +261,8 @@ body form .form-group input[type="email"],
 body form input[type="email"] {
    text-transform: lowercase !important;
 }
-
 /*input fields*/
-body form input[type="text"] { text-transform: initial !important; }
+body form input[type="text"] { text-transform: initial !important;}
 body form input[type=number]::-webkit-inner-spin-button, 
 body form input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -332,9 +331,8 @@ form.contact-page {
          text-transform: inherit; 
          font-weight: 400; 
          color: #222222;
-         margin-bottom: 10 !important;
          max-height: inherit;
-         margin-right: 25px;
+         margin-right: 0px ! important;
       }
       & + label:before {
          content: '';
@@ -495,25 +493,6 @@ form.contact-page {
 }
 .m-left{
    margin-left: 15px ! important;
-}
-.register-page{
-    .form-control {
-        border: 1px solid #f0f0f0;
-        border-radius: 30px;
-        box-shadow: none;
-        font-weight: 400;
-        font-size: 14px;
-        margin-bottom: 20px;
-        padding: 12px 20px;
-        color: #8c8c83;
-        opacity: 1;
-        height: 45px;
-    }
-    .form-control:focus {
-        outline: #f0f0f0;
-        -webkit-box-shadow: none;
-        box-shadow: none;
-    }
 }
 #profile-pic-box{
     margin-bottom: 40px;

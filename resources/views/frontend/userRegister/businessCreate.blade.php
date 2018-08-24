@@ -1,28 +1,15 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Business User')
 @section('after-styles')
 {{ Html::style(mix('css/profile-edit.css')) }}
-{{ Html::style(mix('css/contact.css')) }}
-{{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
-
-<style>
-    .user-captcha {
-        margin-bottom: 20px;
-        float: left;
-        width: 100%;
-    }
-</style>
-
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                    <div class="contact-banner">
+                    <div class="login-banner">
                         <div class="text">Business</div>
                     </div>
                 </div>
@@ -78,7 +65,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control', 'placeholder' => 'Company Address' ]) }}
+                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -137,7 +124,7 @@
                 @endif
                 <div class="form-group btns-green-blue">
                     <div class="text-center">
-                        <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Sign Up">
+                        <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Sign Up">
                     </div>
                 </div>
                 {{ Form::close() }}

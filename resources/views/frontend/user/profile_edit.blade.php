@@ -34,7 +34,7 @@
                                     @if($user->image)
                                     <button id="previewButton"  class="pic-button" type="submit" class="text-center"> <span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
                                     @else
-                                    <button id="previewButton" type="submit" class="button btn-blue" >Upload</button><br>
+                                    <button id="previewButton" class="pic-button"  type="submit" class="text-center" ><span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
                                     @endif
                                 </div>
                                 </div>

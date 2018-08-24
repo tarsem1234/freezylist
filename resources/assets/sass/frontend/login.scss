@@ -3,7 +3,6 @@
     .login-banner{ 
         background-image:url("/img/frontend/contact-bg.jpg"); 
         background-repeat:no-repeat;
-        height: 100%; 
         background-size: cover;
         margin: 0px 0px 80px;
         .text{
@@ -41,8 +40,8 @@
             label {
                 font-size: 13px;
                 text-transform: uppercase;
-                font-weight: 700;
-                color: #000;
+                font-weight: 400;
+                color: #8c8c83;
                 margin-right: 15px;
             } 
             a{
@@ -77,10 +76,10 @@
             .checkbox label {
                 font-size: 13px;
                 text-transform: uppercase;
-                font-weight: 700;
-                color: #000;
-                margin-right: 18px;
-                margin-bottom: 10px ! important;
+                font-weight: 400;
+                color: #8c8c83;
+                margin-right: 15px ! important;
+                margin-bottom: 0px ! important;
             }
         }
 
@@ -99,31 +98,12 @@
             z-index: 9999;
             top: -8px;
             color: #26bbe3;
-        }
-        .form-control { 
-            border: 1px solid #f0f0f0;
-            border-radius: 30px;
-            text-transform: uppercase;
-            box-shadow: none;
-            font-weight: 700;
-            font-size: 12px; 
-            margin-bottom: 20px;
-            padding: 22px 20px;
-            color: #000 ! important;
-            opacity: 1;
-            position: relative;
         } 
         .icon-padding{
             .form-control { 
                 padding-left: 40px;
             }
 
-        }
-        .form-control:focus, .form-control:active  {
-            outline: #f0f0f0;
-            -webkit-box-shadow: none;
-            box-shadow: none;
-            border-color: #98cbe8;
         }
         .log-in-button{
             margin: 0px auto;
@@ -163,6 +143,11 @@
         padding-left: 17px;
     }
 }
+.user-captcha {
+    margin-bottom: 20px;
+    float: left;
+    width: 100%;
+}
 
 @media screen and (min-device-width: 767px) and (max-device-width: 992px) { 
     .login-page{ 
@@ -175,15 +160,12 @@
     } 
 } 
 @media screen and (max-device-width: 767px) { 
-.login-page{ 
-    .login-banner{ 
+    .login-page{ 
+        .login-banner{ 
             margin:0px  !important;
         }
         .panel {
             margin-bottom: 40px !important;
-            .input-icon {
-                display: none;
-            }
         }
     }  
 }  
@@ -195,6 +177,9 @@
                 font-size: 32px;
                 margin:0px  !important;
             } 
+        }
+        .icon-padding {
+            padding-left: 10px !important;
         }
         .panel-heading {
             font-size: 24px;
@@ -208,4 +193,7 @@
             }
         }
     }
-}   
+} 
+
+
+

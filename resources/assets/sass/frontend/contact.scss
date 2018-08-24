@@ -99,24 +99,6 @@ body {
             float: left;
         }
     }
-    .form-control {
-        border: 1px solid #f0f0f0;
-        border-radius: 30px;
-        text-transform: lowercase;
-        box-shadow: none;
-        font-weight: 700;
-        font-size: 12px;
-        margin-bottom: 15px;
-        padding: 12px 12px !important;
-        color: #000 !important;
-        opacity: 1;
-        min-height: 45px !important;
-        .form-control:focus {
-            outline: #f0f0f0;
-            -webkit-box-shadow: none;
-            box-shadow: none;
-        }
-    }
     .contact-button{
         margin: 50px auto;
         text-align: center;
@@ -153,30 +135,6 @@ body {
         padding-left: 15px;
     }
 }
-
-/***********************Responsive***********************************/
-/*@media screen and (max-width: 992px) {
-    .contact-page{ 
-        .location{ 
-            .right-div {
-                float: none;
-                margin: 0px auto;
-                margin-bottom: 20px;
-                padding: 5px;
-            }
-            .left-div {
-                float: none;
-                margin: 0px auto;
-                margin-bottom: 20px;
-                padding: 5px;
-            }
-            p {
-                min-width: auto;
-                max-width: 100%;
-            }
-        }
-    }
-}*/ 
 
 @media screen and (max-width: 767px) {
     .contact-page{            
@@ -421,11 +379,20 @@ body {
 @media screen and (max-width: 767px) { 
     .network-search-div{
         padding-bottom: 20px;
+        .search-user-div{
+            margin-bottom: 20px;
+            .profile-userpics-user-div{
+                max-height: 100%;
+                min-height:100%; 
+                overflow: inherit;
+            }
+        }
         #left-col {
             display: block;
             max-width: 500px;
             margin: 0px auto;
             margin-bottom: 30px;
-        }  
+        } 
     }
-}  
+}
+

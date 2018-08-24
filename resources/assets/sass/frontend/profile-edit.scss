@@ -1,6 +1,4 @@
-@import "register.scss";
-@import "contact.scss";
-
+@import "login.scss";
 #profile-pic-box{
     margin-bottom: 40px;
    img{
@@ -25,7 +23,6 @@
 }
 div#services-selection {
     padding: 0 !important;
-    height: auto;
 }
 form .form-group .select2-container {
     width: 100% !important;

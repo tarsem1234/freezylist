@@ -1,25 +1,15 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | User')
 @section('after-styles')
-{{ Html::style(mix('css/profile-edit.css')) }}
-{{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
-
-<style>
-    .user-captcha {
-        margin-bottom: 20px;
-        float: left;
-        width: 100%;
-    }
-</style>
-
-<div class="login-page register-page contact-page">    
+<div class="login-page">    
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
-                    <div class="contact-banner">
+                    <div class="login-banner">
                         <div class="text">User</div>
                     </div>
                 </div>
@@ -80,7 +70,7 @@
                 </div><!--form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control', 'placeholder' => 'Address' ]) }}
+                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'placeholder' => 'Address' ]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
                 <div class="form-group">
@@ -88,50 +78,6 @@
                         {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No', 'required'=>true]) }}
                     </div><!--col-md-6-->
                 </div><!--form-group-->
-                <!--                <div class="form-group">
-                                    {{ Form::label('Share Profile', 'Share Profile', ['class' => 'col-md-12 control-label']) }}
-                                    <div class="col-md-12">
-                                        {{ Form::radio('share_profile', config('constant.share_profile.1'), true, ['class' => 'field']) }}
-                                        {{ Form::radio('share_profile', config('constant.share_profile.0'), null, ['class' => 'field']) }}
-                                    </div>col-md-6
-                                </div>form-group
-                                <div class="form-group">
-                                    {{ Form::label('Loan Status', 'Loan Status', ['class' => 'col-md-12 control-label']) }}
-                                    <div class="col-md-12">
-                                        {{ Form::radio('loan_status', config('constant.loan_status.0'), true, ['class' => 'field']) }}
-                                        {{ Form::radio('loan_status', config('constant.loan_status.1'), null, ['class' => 'field']) }}
-                                        {{ Form::radio('loan_status', config('constant.loan_status.2'), null, ['class' => 'field']) }}
-                                    </div>col-md-6
-                                </div>form-group
-                                <div class="form-group">
-                                    {{ Form::label('Interests', 'Interests', ['class' => 'col-md-12 control-label']) }}
-                                    <div class="col-md-12">
-                                        {{ Form::checkbox('interest[]', config('constant.interests.0'), null, ['class' => 'field']) }}
-                                        {{ Form::checkbox('interest[]', config('constant.interests.1'), null, ['class' => 'field']) }}
-                                        {{ Form::checkbox('interest[]', config('constant.interests.2'), null, ['class' => 'field']) }}
-                                        {{ Form::checkbox('interest[]', config('constant.interests.3'), null, ['class' => 'field']) }}
-                                        {{ Form::checkbox('interest[]', config('constant.interests.4'), null, ['class' => 'field']) }}
-                                    </div>col-md-6
-                                </div>form-group
-                                <div class="form-group">
-                                    {{ Form::label('Full (Legal) Name', 'Full (Legal) Name', ['class' => 'col-md-12 control-label']) }}
-                                    <div class="col-md-12">
-                                        {{ Form::text('first_name', null, ['id'=>'fname', 'class' => 'form-control', 'placeholder' => 'First Name']) }}
-                                        {{ Form::text('middle_name', null, ['id'=>'mname', 'class' => 'form-control', 'placeholder' => 'Middle Name']) }}
-                                        {{ Form::text('last_name', null, ['id'=>'lname', 'class' => 'form-control', 'placeholder' => 'Last Name']) }}
-                                    </div>col-md-6
-                                </div>form-group
-                                <div class="form-group">
-                                    <label for="inputEmail3" class="col-md-12 control-label">Signature:</label>
-                                    <div class="col-md-12">
-                                        <input type="text" class="form-control" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <div class="col-md-12">
-                                        {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'btn btn-primary pull-right']) }}
-                                    </div>col-md-6
-                                </div>form-group-->
                 <div class="form-group">
                     <div class="col-md-12">
                         <div class="checkbox">
@@ -169,7 +115,7 @@
                 <div class="form-group">
                     <div class="row col-md-12 "> 
                         <div class="col-sm-12 col-xs-12">
-                            <label for="inputEmail3" class="control-label"><span class="left-text">Full (Legal) Name:</span></label>
+                            <h4 class="">Full (Legal) Name:</h4>
                         </div>
                         <div class="col-sm-4 col-xs-12">
                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
@@ -183,9 +129,9 @@
                     </div>
                 </div>
                 <div class="form-group col-md-12">
-                    <label for="inputEmail3" class="control-label">Signature:</label>
+                    <h4>Signature:</h4>
                     <div class="">
-                        <input type="text" class="form-control valid" name="electronic_signature" id="signature" style="color: #ff0000; font-size: 18px; font-family: Segoe Script;" readonly="readonly" value="" aria-invalid="false">
+                        <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="" aria-invalid="false">
                     </div>
                 </div>
                 @if (config('access.captcha.registration'))
@@ -195,11 +141,11 @@
                         {{ Form::hidden('captcha_status', 'true') }}
                     </div><!--col-md-6-->
                     <div id="captchaError"></div>
-                </div><!--form-group-->
+                </div><!--form-group--> 
                 @endif
                 <div class="form-group btns-green-blue">
                     <div class="text-center">
-                        <input type="submit" class="btn btn-default button btn-blue" name="submit" id="inputbutton" value="Create">
+                        <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Create">
                     </div>
                 </div>
                 {{ Form::close() }}
