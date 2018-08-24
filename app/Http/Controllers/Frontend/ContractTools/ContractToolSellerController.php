@@ -315,7 +315,6 @@ class ContractToolSellerController extends Controller
 
             return redirect()->route('frontend.postClosingQuestionsThankyou');
         }
-
         return redirect()->back();
     }
 

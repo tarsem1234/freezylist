@@ -24,7 +24,7 @@ class QuestionsSellerPostClosingRequest extends Request
      */
     public function rules()
     {
-        if(isset($this->additional_provisions)||$this->additional_provisions==null){
+        if(isset($this->additional_provisions) && ($this->additional_provisions==null ||$this->additional_provisions)){
             $rules = [
                 'additional_provisions'=>'required',
             ];
