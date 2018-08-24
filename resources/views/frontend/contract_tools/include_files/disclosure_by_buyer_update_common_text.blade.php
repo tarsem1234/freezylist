@@ -1,12 +1,12 @@
 
 <div class="form-group">
     <div class="col-sm-12">
-        <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
+        <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4> 
         <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
     </div>
-</div>
-<div class="form-group">
-    <h4 for="" class="col-sm-12 control-label"> 1. Property age: </h4>
+</div> 
+<div class="form-group"> 
+    <h5 class="col-sm-12"> 1. Property age: </h5>
     <div class="col-sm-12">
         <input type="text" class="form-control" disabled="disabled" value="{{($diffInYears >= 1)? $diffInYears :''}}">
     </div>
@@ -14,14 +14,14 @@
 
 <div class="form-group">                                    
     <div class="col-sm-12">
-        <h4>2. Date seller acquired the property: </h4>
+        <h5>2. Date seller acquired the property: </h5>
         <input type="text" class="form-control" disabled="disabled"  value="{{$property->disclosure->date_added??''}}">
     </div>
 </div>
 
 <div class="form-group">
     <div class="col-md-12">
-        <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
+        <h5>3. Does seller currently occupy the property?Any Contingencies?</h5>
         <input type="radio"  disabled="disabled" id="occupies" <?php
         if (isset($property->disclosure->occupy)) {
             if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
@@ -47,14 +47,14 @@
 
 <div class="form-group">
     <div class="col-sm-12">
-        <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
+        <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
         <input type="text" class="form-control" disabled="disabled" value="{{$property->disclosure->how_long??""}}">
     </div>
 </div>
 
 <div class="form-group">
     <div class="col-md-12">
-        <h4>5. The property is a</h4>
+        <h5>5. The property is a</h5>
         <input type="radio"  disabled="disabled" <?php
         if (isset($property->disclosure)) {
             if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
@@ -80,7 +80,7 @@
 
 <div class="form-group">
     <div class="col-md-12">
-        <h4>6. Roof type</h4>
+        <h5>6. Roof type</h5>
         <input type="text" class="form-control"   disabled="disabled"  value="{{$property->disclosure->roof_type??""}}">
         <input type="number" class="form-control"   disabled="disabled" min="0" value="{{$property->disclosure->roof_age??""}}">
     </div>
@@ -88,7 +88,7 @@
 
 <div class="form-group">
     <div class="col-md-12">
-        <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
+        <h5>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h5>
         <input type="radio"  disabled="disabled"  id="chkYes" <?php
         if (isset($property->disclosure)) {
             if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.Yes')) {

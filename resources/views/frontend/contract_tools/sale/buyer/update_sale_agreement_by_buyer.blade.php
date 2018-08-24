@@ -18,7 +18,8 @@
                     <div class="para-text row">  
                         <form>
                             <div class="form-group">
-                                <div class="col-md-12">                                      
+                                <div class="col-md-12">
+                                    <h5  class="first-child">(a) BUYER NAME(s):  </h5>
                                     @if($offer && $offer->buyer->user_profile)
                                     <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
                                     @elseif($offer && $offer->buyer->business_profile)
