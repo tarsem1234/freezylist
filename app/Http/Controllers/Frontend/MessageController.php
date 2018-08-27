@@ -28,7 +28,11 @@ class MessageController extends Controller {
                 $message->save();
                 return redirect()->back()->withFlashSuccess("Message has been sent");
             }
-            $messages = Message::whereIn('user_id', [$id, Auth::id()])->with('fromUser')->get();
+            $messages = Message::where(function ($query) use($id) {
+                        $query->where('user_id', $id)->where('to_user_id', Auth::id());
+                    })->orWhere(function ($query) use($id) {
+                        $query->where('user_id', Auth::id())->where('to_user_id', $id);
+                    })->with('fromUser')->get();
             return view('frontend.messages.conversation', compact('messages', 'fromUser'));
         }
         return redirect()->back()->withFlashDanger('User is not in your network anymore');
@@ -36,10 +40,8 @@ class MessageController extends Controller {
 
     public function areFriends($firstUser, $secondUser) {
         $friends = Network::where(function ($query) use($firstUser, $secondUser) {
-                    $query->where('from_user_id', $firstUser)
-                    ->where('to_user_id', $secondUser);
-                })
-                ->orWhere(function ($query) use($firstUser, $secondUser) {
+                    $query->where('from_user_id', $firstUser)->where('to_user_id', $secondUser);
+                })->orWhere(function ($query) use($firstUser, $secondUser) {
                     $query->where('to_user_id', $firstUser)->where('from_user_id', $secondUser);
                 })
                 ->where('status', 1)

@@ -114,19 +114,13 @@ class NetworkController extends Controller {
     }
 
     public function myNetwork() {
-//        dd(config('constant.inverse_network_request.accepted'));
-
         $allAssociates = Network::where(function($query) {
-                            $query
-                            ->where('from_user_id', Auth::id())
-                            ->orWhere('to_user_id', Auth::id());
-                        })->where('status', config('constant.inverse_network_request.accepted'))
-                        ->with(['request_to_user' => function($query) {
-                                $query->with('user_profile', 'business_profile');
-                            }])->get();
-
-
-//        dump($allAssociates->toArray());
+                    $query
+                    ->where('from_user_id', Auth::id())
+                    ->orWhere('to_user_id', Auth::id());
+                })
+                ->where('status', config('constant.inverse_network_request.accepted'))
+                ->get();
         return view('frontend.network_portal.my_network', compact('allAssociates'));
     }
 

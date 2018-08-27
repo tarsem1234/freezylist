@@ -25,7 +25,7 @@
                                         <div 
                                             class="message {{$message->user_id === auth()->id() ? 'message-right' : ''}} {{$message->status==0 || $loop->last ? 'unread' : ''}}">
                                             <div class="avatar">
-                                                <img class="img-circle avatar" alt="chat avatar" src="{{$fromUser->picture}}">
+                                                <img class="img-circle avatar" alt="chat avatar" src="{{$message->fromUser->picture}}">
                                             </div>
                                             <div class="message-text-wrapper">
                                                 <div class="message-text">

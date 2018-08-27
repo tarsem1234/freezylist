@@ -36,8 +36,8 @@
                                         </div>
                                         <!-- SIDEBAR USERPIC -->
                                         <div class="profile-userpic">
-                                            @if($associate->request_to_user->image)
-                                            <img src="{{asset("storage/".$associate->request_to_user->image)}}" style="height: 100%;" class="img-responsive" alt="profile photo">
+                                            @if($associate->associate->image)
+                                            <img src="{{asset("storage/".$associate->associate->image)}}" style="height: 100%;" class="img-responsive" alt="profile photo">
                                             @else
                                             <img src="{{asset('img/frontend/no_image_available.jpg')}}" style="height: 100%;" class="img-responsive" alt="profile photo">
                                             @endif
@@ -46,39 +46,39 @@
                                             <ul class="nav">
                                                 <li>
                                                     <i class="fa fa-envelope-o pull-left" aria-hidden="true"></i>
-                                                    <p>{{$associate->request_to_user->email}}</p>
+                                                    <p>{{$associate->associate->email}}</p>
                                                 </li>
 
                                                 <li>
                                                     <i class="fa fa-phone" aria-hidden="true"></i>
-                                                    <p>{{$associate->request_to_user->phone_no}} </p>
+                                                    <p>{{$associate->associate->phone_no}} </p>
                                                 </li>
 
                                                 <li>
                                                     <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
                                                     <p>                                                        
-                                                        @if($associate->request_to_user->user_profile)
-                                                        {{$associate->request_to_user->user_profile->address}}
+                                                        @if($associate->associate->user_profile)
+                                                        {{$associate->associate->user_profile->address}}
                                                         @endif
-                                                        @if($associate->request_to_user->business_profile)
-                                                        {{$associate->request_to_user->business_profile->company_address}}
+                                                        @if($associate->associate->business_profile)
+                                                        {{$associate->associate->business_profile->company_address}}
                                                         @endif
                                                     </p>
                                                 </li>
                                                 <li>
                                                     <i class="fa fa-globe"></i>
                                                     <p>
-                                                        {{$associate->request_to_user->county}}
+                                                        {{$associate->associate->county}}
 
                                                     </p>
                                                 </li>
                                                 <li>
                                                     <i class="fa fa-user"></i>
                                                     <p>
-                                                        @if($associate->request_to_user->user_profile)
+                                                        @if($associate->associate->user_profile)
                                                         User
                                                         @endif
-                                                        @if($associate->request_to_user->business_profile)
+                                                        @if($associate->associate->business_profile)
                                                         Business
                                                         @endif
                                                     </p>
@@ -86,9 +86,9 @@
                                             </ul>
                                         </div>
                                         <!-- END MENU -->
-                                        <div class="btns-green-blue text-center">
-                                            <a href="{{ route('frontend.messages.conversation',encrypt($associate->to_user_id)) }}" type="button" class="btn btn-green">Send Message</a>
-                                            <a href="{{ route('frontend.network.userDetails',$associate->to_user_id) }}" type="button" class="btn btn-blue">MORE INFO</a>
+                                        <div class="btns-green-blue text-center row">
+                                            <a href="{{ route('frontend.messages.conversation',encrypt($associate->associate->id)) }}" type="button" class="btn btn-green">Message</a>
+                                            <a href="{{ route('frontend.network.userDetails',$associate->associate->id) }}" type="button" class="btn btn-blue">Details</a>
                                         </div>
                                     </div><!--profile-sidebar-->
 

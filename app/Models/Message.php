@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Auth;
 
 class Message extends Model {
 
@@ -12,7 +13,7 @@ class Message extends Model {
     protected $table = "messages";
 
     public function fromUser() {
-        return $this->belongsTo(Access\User\User::class, 'to_user_id');
+        return $this->belongsTo('App\Models\Access\User\User', $this->user_id === Auth::id() ? 'user_id' : 'to_user_id');
     }
 
 }

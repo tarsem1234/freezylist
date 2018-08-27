@@ -62,7 +62,7 @@
                                 <a id="messages" href="javascript:void(0);" data-toggle="collapse" data-target="#submenu-Messages">
                                     <span class="icons-dashboard"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>My Messages
                                     <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                                    <span class="div-message">4</span>
+                                    <span class="div-message">{{unreadMessagesCount()}}</span>
                                 </a>
                                 <ul id="submenu-Messages" class="collapse" class="dropdown-content">
                                     <li><a href="{{route('frontend.messages.index')}}"><i class="fa fa-angle-double-right"></i> Inbox</a></li>
