@@ -1,12 +1,64 @@
 @import "login.scss";
+
+/***************************   document-portal  ****************************/
+.document-portal{
+    margin: 20px 0px 80px;
+    display: inline-block;
+    width: 100%;
+    .center, h2 {
+        text-align: center;
+        padding-bottom: 23px;
+        color: #424242;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 23px;
+        padding-bottom: 10px;
+        background: #fff;
+        border: 0px solid #f0f0f0;
+        margin-bottom: 20px;
+        padding-top: 10px;
+        max-width: 300px;
+        margin: 10px auto;
+    }
+    .btn-search {
+        background: #92c800;
+        border: #92c800;
+        color: #FFF;
+        padding: 0 15px;
+        margin: 0 auto;
+        overflow: hidden;
+    }
+    .fa-download {
+        display: inline-block;
+        line-height: 30px;
+        margin-right: 10px;
+    }
+    .downloadbtn {
+        display: inline-block;
+        background: inherit;
+        padding: 0;
+        line-height: 28px;
+    }
+    @media screen and (max-width: 480px) { 
+        .col-xs-6 {
+            width: 100%;
+        }
+    }
+} 
+
+
+
+
+
+
 #profile-pic-box{
     margin-bottom: 40px;
-   img{
-      width: 150px;
-      height: 150px;
-      border-radius: 100%;
-      margin: 0px auto;
-   }
+    img{
+        width: 150px;
+        height: 150px;
+        border-radius: 100%;
+        margin: 0px auto;
+    }
 }
 /*userCreate and businessCreate pages css starts here*/
 .form-group textarea {

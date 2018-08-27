@@ -14,15 +14,15 @@
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Create  </span>New Topic</div>
                     <div class="panel-body">
-                        {{ Form::open(['route' => ['frontend.forum.topic.store'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                        {{ Form::open(['route' => ['frontend.forum.topic.store'], 'class' => 'form-group', 'role' => 'form', 'method' => 'post']) }}
                         <div class="form-group">
-                            <label for="" class=" control-label">Topic</label>
+                            <h4 for="" class=" control-label">Topic</h4>
                             <div class="">
                                 <input id="" name="forum_topic" class="form-control" type="text" required="true" >
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="" class=" control-label">Your Details</label>
+                            <h4 for="" class=" control-label">Your Details</h4>
                             <div class="">
                                 <textarea name="forum_detail" class="form-control text-height" required="true" ></textarea>
                             </div>
@@ -57,7 +57,7 @@
     });
     
     $('#topic-reset').click(function(){
-        $('form.form-horizontal .form-control').val('');
+        $('form.form-group .form-control').val('');
     })
 </script>
 

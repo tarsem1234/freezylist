@@ -4,7 +4,6 @@
 {{ Html::style(mix('css/forum.css')) }}
 @endsection 
 @section('content')
-
 <div class="contact-page forum-page">
     <div class="content-wrapper">
         <div class="row">
@@ -80,20 +79,21 @@
                         </div>
                     </div>
                     <?php if ($forums->count()) { ?>
-                        <div class="col-lg-12 table-responsive">
-                            <table class="table table-striped ">
-                                <thead>
-                                    <tr>
+                        <div class="col-lg-12">
+                            <div class="table-responsive"> 
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
                                         <th>#</th>
                                         <th>Topic</th>
                                         <th>Views</th>
                                         <th>replies</th>
                                         <th>Date / Time</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($forums as $index=>$forum)
-                                    <tr>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($forums as $index=>$forum)
+                                        <tr>
                                         <td>{{$index+1}}</td>
                                         <td class="blue-text">
                                             <a href="{{route('frontend.forumReplies.show',$forum->id)}}">{{ $forum->topic }}</a>
@@ -107,18 +107,17 @@
                                             }
                                             ?></td>
                                         <td>{{date("d F Y", strtotime($forum->created_at))}}</td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table><!--table-->
-
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table><!--table-->
+                            </div>
                             <div class="text-center" id="forum-pagination">
                                 {{ $forums->links() }}<!--pagination-->
                             </div>
-
                         </div><!-- col-md-12 -->
                     <?php } else { ?>
-                        <h3>No forum found.</h3>
+                        <h3 class="no-data">No forum found.</h3>
                     <?php } ?>
                 </div><!-- row -->
             </div><!-- container -->

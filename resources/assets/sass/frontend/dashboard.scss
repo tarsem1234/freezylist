@@ -104,6 +104,7 @@ body {
         width: 100%;
         color:#fff;
         letter-spacing: 1px;
+        border: 1px solid #25bbe2; 
 
     }
     .change-button {
@@ -172,10 +173,10 @@ body {
 
     }
     @media screen and (max-width: 767px){
-
         .table-responsive {
             overflow-x: scroll;
             z-index: -99;
+            border: 0px ! important;
         } 
         .container {
             padding-left: 0;
@@ -417,8 +418,12 @@ td.active {
             color: #fff;
         }
     }
-    .inactive, .delete-icon {
-        color: #fe1919;
+    .inactive{
+        color: #f44336;
+    }
+
+    .delete-icon {
+        background: #f44336;
     }
     h4 {
         margin-bottom: 0;
@@ -694,47 +699,6 @@ td.active {
         }
     }
 }
-/***************************   document-portal  ****************************/
-.document-portal{
-    margin: 50px 0px 30px;
-    display: inline-block;
-    width: 100%;
-
-    .center, h2 {
-        text-align: center;
-        padding-bottom: 23px;
-        color: #424242;
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 23px;
-        padding-bottom: 10px;
-        background: #fff;
-        border: 0px solid #f0f0f0;
-        margin-bottom: 20px;
-        padding-top: 10px;
-        max-width: 300px;
-        margin: 10px auto;
-    }
-    .btn-search {
-        background: #92c800;
-        border: #92c800;
-        color: #FFF;
-        padding: 0 15px;
-        margin: 0 auto;
-        overflow: hidden;
-    }
-    .fa-download {
-        display: inline-block;
-        line-height: 30px;
-        margin-right: 10px;
-    }
-    .downloadbtn {
-        display: inline-block;
-        background: inherit;
-        padding: 0;
-        line-height: 28px;
-    }
-}
 /***************************  tabs  ****************************/
 #tabs{
     .nav-pills > li {
@@ -788,7 +752,7 @@ td.active {
     outline: none;
 } 
 .no-data{
-    text-align: center;
+    text-align: center !important;
     padding: 80px;
     color: #222222;
     font-size: 16px !important;
@@ -936,7 +900,3 @@ td.active {
     border: 1px solid #25bbe2 !important;
 }
 /*end*/
-
-
-
-

@@ -16,145 +16,146 @@
             </div>
         </div>
     </div>
-    <div class="col-md-6 col-md-offset-3">
-        <div class="panel panel-default">
-            <!--<div class="panel-heading">User</div>-->
-            <div class="panel-body">
-                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
-                {{ Form::hidden('user_type', config('constant.user_type.3')) }}
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <?php if (isset($user)) { ?>
-                            <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
-                            <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
-                            {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
-                        <?php } else { ?>
-                            {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
-                        <?php } ?>
-                    </div><!--col-md-6-->
-                </div><!--form-group-->               
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::password('password', ['class' => 'form-control', 'id' => 'user_password' , 'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->               
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password', 'required'=>true]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->                                             
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'placeholder' => 'Address' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No', 'required'=>true]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <div class="checkbox">
-                            <h4>Interests</h4>
-                            @foreach(config('constant.interests') as $key=>$interest)
-                            <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">
-                            <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-default">
+                <!--<div class="panel-heading">User</div>-->
+                <div class="panel-body">
+                    {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
+                    {{ Form::hidden('user_type', config('constant.user_type.3')) }}
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <?php if (isset($user)) { ?>
+                                <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
+                                <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                                {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } else { ?>
+                                {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } ?>
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->               
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password', ['class' => 'form-control', 'id' => 'user_password' , 'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->               
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password', 'required'=>true]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->                                             
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'placeholder' => 'Address' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No', 'required'=>true]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="checkbox">
+                                <h4>Interests</h4>
+                                @foreach(config('constant.interests') as $key=>$interest)
+                                <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">
+                                <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
+                                @endforeach
+                            </div>
+                        </div><!--col-md-12-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <h4>Share Profile </h4>
+                            @foreach(config('constant.share_profile') as $key=>$share)
+                            <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}">
+                            <label for="share{{$key+1}}">{{$share}}</label>
                             @endforeach
-                        </div>
-                    </div><!--col-md-12-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <h4>Share Profile </h4>
-                        @foreach(config('constant.share_profile') as $key=>$share)
-                        <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}">
-                        <label for="share{{$key+1}}">{{$share}}</label>
-                        @endforeach
-                    </div><!--col-md-12-->
-                </div>
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <h4>Loan Status </h4>
-                        @foreach(config('constant.loan_status') as $key=>$status)
-                        <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}">
-                        <label for="status{{$key+1}}">{{$status}}</label>
-                        @endforeach
-                    </div><!--col-md-12-->
-                </div>
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                        </div><!--col-md-12-->
                     </div>
-                </div>
-                <div class="form-group">
-                    <div class="row col-md-12 "> 
-                        <div class="col-sm-12 col-xs-12">
-                            <h4 class="">Full (Legal) Name:</h4>
-                        </div>
-                        <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
-                        </div>
-                        <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true" required="true">
-                        </div>
-                        <div class="col-sm-4 col-xs-12">
-                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <h4>Loan Status </h4>
+                            @foreach(config('constant.loan_status') as $key=>$status)
+                            <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}">
+                            <label for="status{{$key+1}}">{{$status}}</label>
+                            @endforeach
+                        </div><!--col-md-12-->
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                         </div>
                     </div>
-                </div>
-                <div class="form-group col-md-12">
-                    <h4>Signature:</h4>
-                    <div class="">
-                        <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="" aria-invalid="false">
+                    <div class="form-group">
+                        <div class="row col-md-12 "> 
+                            <div class="col-sm-12 col-xs-12">
+                                <h4 class="">Full (Legal) Name:</h4>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true" required="true">
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                @if (config('access.captcha.registration'))
-                <div class="form-group user-captcha">
-                    <div class="col-md-4 col-md-offset-0">
-                        {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
-                        {{ Form::hidden('captcha_status', 'true') }}
-                    </div><!--col-md-6-->
-                    <div id="captchaError"></div>
-                </div><!--form-group--> 
-                @endif
-                <div class="form-group btns-green-blue">
-                    <div class="text-center">
-                        <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Create">
+                    <div class="form-group col-md-12">
+                        <h4>Signature:</h4>
+                        <div class="">
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="" aria-invalid="false">
+                        </div>
                     </div>
-                </div>
-                {{ Form::close() }}
-            </div><!-- panel body -->
+                    @if (config('access.captcha.registration'))
+                    <div class="form-group user-captcha">
+                        <div class="col-md-4 col-md-offset-0">
+                            {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
+                            {{ Form::hidden('captcha_status', 'true') }}
+                        </div><!--col-md-6-->
+                        <div id="captchaError"></div>
+                    </div><!--form-group--> 
+                    @endif
+                    <div class="form-group btns-green-blue">
+                        <div class="text-center">
+                            <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Create">
+                        </div>
+                    </div>
+                    {{ Form::close() }}
+                </div><!-- panel body -->
 
-        </div><!-- panel -->
+            </div><!-- panel -->
 
-    </div><!-- col-md-8 -->
-
+        </div><!-- col-md-8 -->
+    </div>
 </div><!-- row -->
 @endsection
 
@@ -257,7 +258,7 @@ $(document).on("change", "#fname, #mname, #lname", function () {
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
-        componentRestrictions: {'country':'us'},
+        componentRestrictions: {'country': 'us'},
         types: ['(regions)'] // (cities)
     };
     var places = new google.maps.places.Autocomplete(place_loc, options);
@@ -290,15 +291,16 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         });
-        
+
         // if county empty then remove class disable code
-        if($("#county").val() === "") {
+        if ($("#county").val() === "") {
             console.log("empty");
             $("#county").removeClass("not-allow");
-        } else if($("#county").val() !== "") {
+        } else if ($("#county").val() !== "") {
             console.log("ne");
             $("#county").addClass("not-allow");
-        };
+        }
+        ;
     });
 });
 </script>

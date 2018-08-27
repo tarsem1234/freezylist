@@ -20,7 +20,6 @@
         </div>
     </div>
     <div class="container location">
-        <div class="row">
             <div class="col-sm-6 col-md-6">
                 <div class="left-div">             
                     <div class="icon-text">
@@ -39,9 +38,7 @@
                     </div>
                 </div>
             </div>       
-        </div>
     </div>
-    <div class="row">
         <div class="container">
             <div class="col-md-12">
                 <div id="form_text_main">
@@ -94,12 +91,10 @@
                 </div><!-- panel -->
             </div><!-- col-md-12 -->
         </div><!-- con-md-12 -->
-    </div><!-- row -->
 </div>
 @endsection
 
 @section('after-scripts')
-
 <script>
     $(document).ready(function(){
         $('form').validate({

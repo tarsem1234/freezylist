@@ -44,14 +44,16 @@
                 color: #8c8c83;
                 margin-right: 15px;
             } 
-            a{
+            .forget a{
                 font-size: 14px;
                 font-weight: 400;
                 color: #b3b3b3;
-                text-align: right;
+                text-align: center;
                 text-decoration: underline;
-                margin: 20px 0px 25px;
-                float: right; 
+                margin: 20px 0px 30px;
+                float: none;
+                width: 100%;
+                display: inline-block;
             }
             .signup-text { 
                 font-size: 16px;
@@ -61,6 +63,7 @@
                 text-decoration: underline;
                 float: none;
                 display: inline-block;
+                margin: 20px 0px 0px; 
             }
             .signup-text:last-child {
                 margin-right: 0;
@@ -71,6 +74,8 @@
                 text-transform: uppercase;
                 font-weight: 700;
                 color: #222222;
+                text-align: left;
+                margin-bottom: 10px;               
             }
             .checkbox label { 
                 font-size: 13px;
@@ -162,12 +167,18 @@
             margin:0px  !important;
         }
         .panel {
-            margin-bottom: 40px !important;
+            margin: 40px !important;
         }
-    }  
+    }   
 }  
 @media screen and (max-width: 480px) {
-    .login-page{  
+    .panel-body {
+        padding: 5px  !important;
+    }
+    .login-page{ 
+        .panel-body {
+            padding: 5px  !important;
+        }
         .login-banner{
             .text {
                 font-size: 32px;
@@ -180,12 +191,20 @@
         .panel-heading {
             font-size: 24px;
             margin-top: 10px;
-        }
+        } 
         .panel {
             padding: 10px 0px;
-            margin-bottom: 40px !important;
+            margin:20px 10px !important;
             .input-icon {
                 display: none;
+            }
+            .form-group{
+                .forget a {
+                    margin: 10px 0px 20px;
+                }
+                .signup-text {
+                    font-size: 14px;
+                }
             }
         }
     }

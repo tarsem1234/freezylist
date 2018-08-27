@@ -16,104 +16,105 @@
             </div>
         </div>
     </div>
-    <div class="col-md-6 col-md-offset-3">
-        <div class="panel panel-default">
-            <!--<div class="panel-heading">Business User</div>-->
-            <div class="panel-body">
-                {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
-                {{ Form::hidden('user_type', config('constant.user_type.2')) }}
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::password('password', ['class' => 'form-control', 'id'=> 'business_password' , 'placeholder' => 'Password', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-default">
+                <!--<div class="panel-heading">Business User</div>-->
+                <div class="panel-body">
+                    {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
+                    {{ Form::hidden('user_type', config('constant.user_type.2')) }}
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password', ['class' => 'form-control', 'id'=> 'business_password' , 'placeholder' => 'Password', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
 
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address' ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::number('phone_no', '', ['class' => 'form-control',  'min="0"',  'placeholder' => 'Phone No', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website', 'required'=>true ]) }}
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group industry-selection">
+                        <div class="col-md-12">
+                            <div class="select formField">
+                                <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true">
+                                    <option value="">Select Industry</option>
+                                    @foreach($industries as $key => $ind)
+                                    <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
+                                    @endforeach
+                                </select>
+                            </div>    
+                            <div class="select__arrow"></div>
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="select formField">
+                                <div class="form-control" id="services-selection" >
+                                </div>
+                            </div>
+                            <div class="select__arrow"></div>
+                        </div><!--col-md-6-->
                     </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address' ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::number('phone_no', '', ['class' => 'form-control',  'min="0"',  'placeholder' => 'Phone No', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website', 'required'=>true ]) }}
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group industry-selection">
-                    <div class="col-md-12">
-                        <div class="select formField">
-                            <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true">
-                                <option value="">Select Industry</option>
-                                @foreach($industries as $key => $ind)
-                                <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
-                                @endforeach
-                            </select>
-                        </div>    
-                        <div class="select__arrow"></div>
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <div class="select formField">
-                        <div class="form-control" id="services-selection" >
-                        </div>
-                        </div>
-                        <div class="select__arrow"></div>
-                    </div><!--col-md-6-->
-                </div><!--col-md-6-->
-                <div class="form-group">
-                    <div class="col-md-12">
-                        <div class="select formField">
-                            <select class="form-control miles-select" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
-                                <option value="">Miles of zip</option>
-                                @foreach(config('constant.area_of_service') as $area)
-                                <option value="{{ $area }}">{{ $area }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="select__arrow"></div>
-                    </div><!--col-md-6-->
-                </div><!--form-group-->
-                @if (config('access.captcha.registration'))
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="select formField">
+                                <select class="form-control miles-select" data-rule-required="true" name="area_of_service" id="area-of-service" aria-required="true">
+                                    <option value="">Miles of zip</option>
+                                    @foreach(config('constant.area_of_service') as $area)
+                                    <option value="{{ $area }}">{{ $area }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="select__arrow"></div>
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    @if (config('access.captcha.registration'))
                     <div class="form-group user-captcha">
                         <div class="col-md-4 col-md-offset-0">
                             {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
@@ -121,16 +122,17 @@
                         </div><!--col-md-6-->
                         <div id="captchaError"></div>
                     </div><!--form-group-->
-                @endif
-                <div class="form-group btns-green-blue">
-                    <div class="text-center">
-                        <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Sign Up">
+                    @endif
+                    <div class="form-group btns-green-blue">
+                        <div class="text-center">
+                            <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Sign Up">
+                        </div>
                     </div>
-                </div>
-                {{ Form::close() }}
-            </div><!-- panel body -->
-        </div><!-- panel -->
-    </div><!-- col-md-12 -->
+                    {{ Form::close() }}
+                </div><!-- panel body -->
+            </div><!-- panel -->
+        </div><!-- col-md-12 -->
+    </div>
 </div><!-- row -->
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
@@ -159,7 +161,7 @@ $(document).ready(function () {
             }
         });
     });
-    
+
     $('select').select2({
         placeholder: "Select any option"
     });
@@ -203,28 +205,27 @@ $(document).ready(function () {
             industry: "Please select industry",
             area_of_service: "Please select miles"
         },
-        errorPlacement: function(error, element) {
-            if ( element.is("select.form-control") ) 
+        errorPlacement: function (error, element) {
+            if (element.is("select.form-control"))
             {
-                error.appendTo( element.parents('.formField') );
-            }
-            else 
+                error.appendTo(element.parents('.formField'));
+            } else
             { // This is the default behavior 
-                error.insertAfter( element );
+                error.insertAfter(element);
             }
         }
-       
+
     });
-    
-    $('#industry').change(function(){
+
+    $('#industry').change(function () {
         $('#industry-error').hide();
     });
-    $('#area-of-service').change(function(){
+    $('#area-of-service').change(function () {
         $('#area-of-service-error').hide();
     });
-    
-    $('form').on('submit', function(e) {
-        if(grecaptcha.getResponse() == "") {
+
+    $('form').on('submit', function (e) {
+        if (grecaptcha.getResponse() == "") {
             e.preventDefault();
             $('#captchaError').html('<label class="error">You have to check this</label>');
         } else {
@@ -234,20 +235,20 @@ $(document).ready(function () {
 
 });
 
-    var recaptchaCallback = function () {
-        console.log('recaptcha is ready'); // showing
-        grecaptcha.render("recaptcha", {
-            sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
-            callback: function () {
-                console.log('recaptcha callback');
-            }
-        });
-    }
+var recaptchaCallback = function () {
+    console.log('recaptcha is ready'); // showing
+    grecaptcha.render("recaptcha", {
+        sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
+        callback: function () {
+            console.log('recaptcha callback');
+        }
+    });
+}
 
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
-        componentRestrictions: {'country':'us'},
+        componentRestrictions: {'country': 'us'},
         types: ['(regions)'] // (cities)
     };
     var places = new google.maps.places.Autocomplete(place_loc, options);
@@ -289,13 +290,14 @@ google.maps.event.addDomListener(window, 'load', function () {
             });
         });
         // if county empty then remove class disable code
-        if($("#county").val() === "") {
+        if ($("#county").val() === "") {
             console.log("empty");
             $("#county").removeClass("not-allow");
-        } else if($("#county").val() !== "") {
+        } else if ($("#county").val() !== "") {
             console.log("ne");
             $("#county").addClass("not-allow");
-        };
+        }
+        ;
     });
 });
 </script>

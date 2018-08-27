@@ -11,7 +11,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="contact-banner">
-                        <div class="text">Terms & Conditions</div>
+                        <div class="text">E-SIGN ACT DISCLOSURE</div>
                     </div>
                 </div>
             </div>

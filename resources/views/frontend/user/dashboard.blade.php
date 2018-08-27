@@ -32,7 +32,7 @@
                                     @endif
                                 </div>
                             </div>
-
+<div class="table-responsive"> 
                             <div class="right-dashboard-div-table">
                                 <table width="100%">
                                     <tbody>
@@ -73,6 +73,7 @@
                                     </tbody>
                                 </table>
                             </div>
+</div>
                         </div>
                         </div>
                         <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12 button-div">

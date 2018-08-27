@@ -1,5 +1,4 @@
 @import "contact.scss";
-@import "common.scss";
 @import "register.scss";
 .pagination { 
     li {
@@ -107,6 +106,7 @@
         border: 1px solid #25bbe2;
         margin: 0px;
         border-radius: 20px;
+        padding: 8px 27px;
     }
     .input-btn:hover, .input-btn:active, .input-btn:focus {
         background: #25bbe2;
@@ -130,7 +130,7 @@
         color: #222222;
     } 
     .table {
-        margin-top: 40px;
+        margin-top: 20px;
         margin-bottom: 15px;
         border-bottom: 0px solid #ddd;
         text-align: center;
@@ -238,7 +238,6 @@
                 right: -22px;
             }
         }
-
         .table {
             thead {
                 tr {
@@ -251,6 +250,8 @@
     }
     .table-responsive {
         overflow-x: hidden; 
+        width: 100%; 
+        float: left;
     } 
 }
 .table > tbody > tr > td{
@@ -263,6 +264,10 @@
 /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px){
     .forum-page {
+        .black-div {
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
         .input-btn {
             float: none;
             margin: 10px auto;
@@ -304,7 +309,6 @@
         .member-button {
             margin: 20px auto;
         }
-
     } 
 }
 @media screen and (max-width: 480px){
@@ -327,9 +331,11 @@
         box-shadow: none;
         padding: 25px;
         background: #FFFF;
-        .form-control {
-            resize: none;
-        }
+        width: 100%;
+        display: inline-block;  
+    }
+    .form-control {
+        resize: none;
     }
     .user-div {
         h1 {
@@ -337,6 +343,7 @@
             color: #222 ;
             font-weight: 600;
             text-transform: capitalize;
+            margin-top: 0px;
         }  
         p {
             color: #222;
@@ -354,6 +361,9 @@
             font-weight: 600;
         }
     }
+    .panel-body {
+        padding-bottom: 0px;
+    }
     .comment_time {
         font-weight: 600;
         float: left;
@@ -364,7 +374,7 @@
         margin-left: 10px;
         color: #727272;
         text-transform: uppercase;
-    }
+    } 
     .reply-text {
         color: #424242;
         font-size: 20px;
@@ -417,23 +427,18 @@
         position: relative;
         z-index: 9999999999;
         padding-left: 20px;
-        width: 100%;
+        width: 100%; 
         margin-bottom: 20px;
     }
-
-}
-@media screen and (max-width: 767px) {
-    .register-page{
+    @media screen and (max-width: 767px) {            
         .panel {
-            padding: 20px ;
+            padding: 10px ! important;
+            margin: 20px 0px;
         }
     }
-}
-@media screen and (max-width: 480px) {
-    .register-page{
-        .panel {
-            padding: 0px ;
-            border:0;
+    @media screen and (max-width: 480px) {            
+        .comment_content {
+            padding-left: 5px;
         }
     }
 }

@@ -75,6 +75,7 @@ body{
 .table-responsive, .table-bordered {
       overflow-x: scroll;
       z-index: -99;
+      border: 0px ! important;
    } 
 }
 .select2-container {

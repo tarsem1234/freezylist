@@ -37,7 +37,7 @@
                   </div><!--form-group-->
                   <div class="form-group">
                      <div class="col-md-12">
-                        <div class="checkbox">
+                        <div class="forget">
                            {{ link_to_route('frontend.auth.password.reset', trans('labels.frontend.passwords.forgot_password')) }}
                         </div>
                      </div><!--col-md-12-->
