@@ -22,9 +22,8 @@
     </div>
     <div class="text-center">
         @include('frontend.common-home-icon.common_home_icon')
-    </div>
-    
-    <div class="row about-freezylist-div">
+    </div>  
+    <div class="about-freezylist-div">
         <div class="container">
             <div class="col-sm-12">
                 <h2>About Freezylist</h2>
@@ -48,10 +47,7 @@
             </div>
         </div>
     </div>
-
-
-
-    <div class="row our-vision-div">
+    <div class="our-vision-div">
         <div class="container col-sm-12 col-xs-12 our-vision-bg-img">
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
                 <div class="col-sm-12 col-xs-12">
@@ -73,8 +69,7 @@
       <!--      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
         </div>
     </div>
-
-    <div class="row support-collaboration-row">
+    <div class="support-collaboration-row">
         <div class="container">
             <div class="subdiv-support-collaboration">
                 <div class="col-md-6 col-md-push-6 support-right-img">
@@ -82,7 +77,6 @@
                     <img src="../../img/frontend/network_portal.png" class="img-responsive">
                 </div>
                 <div class="col-md-6 col-md-pull-6 support-left-para">
-
                     <p>
                         The function of a Realtor is to deliver a <span>"Ready and Willing Buyer."</span>
                     As agents are specialists in marketing real property, they must rely on 
@@ -105,24 +99,25 @@
             </div> 
         </div>
     </div> 
-
-    <div class="row signup-join-div signup-join-banner"><div class="container"> 
+    <div class="signup-join-div signup-join-banner">
+        <div class="container">             
             <div class="col-md-12"> 
                 <div class="col-md-3 col-sm-3 col-xs-12 join-movement-heading">
                     <div class="div_class">
                         <img src="../../img/frontend/signup_girl.png">
-                    </div></div>
-
-
-                <div class="col-md-9 col-sm-9 col-xs-12 join-movement-heading"><div class="innerdiv">
+                    </div>
+                </div>
+                <div class="col-md-9 col-sm-9 col-xs-12 join-movement-text">
+                    <div class="innerdiv">
                         <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
                         <a href="#" class="btn btn-lg">Sign Up</a>
-                    </div></div>           
+                    </div>
+                </div>           
             </div>
-        </div>  </div>
-
+        </div>  
+    </div>
     @include('frontend.common-home-icon.common_home_icon')
-    <div class="row about-freezylist-book-div">
+    <div class="about-freezylist-book-div">
         <div class="container">
             <div class="col-sm-12">
                 <h2>About Freezylist Book</h2>
@@ -156,14 +151,14 @@
             </div>
         </div>
     </div>
-    <div class="row full-img-link layer">
+    <div class="full-img-link layer">
         <div class="container">
             <div class="col-sm-12 nested-div">
                 <p>Full Image:<a>http://freezylist.com/images/EC Narwhal.jpg</a></p>
             </div>
         </div>
     </div> 
-    <div class="row upper-footer-row">
+    <div class="upper-footer-row">
         <div class="container">
             <div class="col-sm-12 nested-div">
                 <div class="row">
@@ -203,14 +198,3 @@
     </div>
 </div>
 @endsection
-
-@section('after-scripts')
-
-<script>
-    $(function () {
-
-    });
-
-
-</script>
-@endsection 

@@ -16,7 +16,7 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <div class="">
         <div class="container">
             <div class="col-md-12">
                 <div id="form_text_main">
@@ -140,9 +140,7 @@
     {{-- dd($user->toArray()) --}}
     <div class="network network-search-div">  
         <div class="container">
-            <div class="row">
                 @foreach($search as $user)
-
                 <div class="col-md-6 col-sm-6">
                     <div id="left-col" class="search-user-div">
                         <div class="row">
@@ -181,9 +179,7 @@
                         </div>
                     </div>
                 </div>
-
                 @endforeach
-            </div>
         </div>
     </div>
 <?php } ?>

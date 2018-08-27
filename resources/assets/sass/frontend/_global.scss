@@ -1,5 +1,9 @@
 body{
-    font-family: 'Poppins', sans-serif !important;
+    font-family: 'Poppins', sans-serif !important; 
+}
+.container {
+    padding-left: 0;
+    padding-right: 0;
 }
  .form-control {
         border: 1px solid #f0f0f0;
@@ -79,5 +83,44 @@ body{
 .form-group {
     margin-bottom: 0  ! important;
 }
+/***************************   select-style  ****************************/
+.select {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+    }
+
+    select::-ms-expand {
+        display: none;
+    }
+    select:disabled {
+        pointer-events: none;
+        opacity: .5;
+    }
+    .select__arrow {
+        position: absolute;
+        top: 48px;
+        right: 24px;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        border-width: 6px 4px 0 4px;
+        border-style: solid;
+        border-color: #000 transparent transparent transparent;
+    }
+
+}
+.user{
+    .select__arrow {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+    }
+} 
 
 

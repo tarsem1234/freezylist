@@ -147,10 +147,11 @@ body {
         }
     }
 }
-
 .support-collaboration-row {
-    padding-top: 90px;
-    padding-bottom: 85px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    display: inline-block;
+    width: 100%;
     .container {
         .subdiv-support-collaboration {
             padding: 0 0;
@@ -179,6 +180,7 @@ body {
                     font-weight: 800;
                     line-height: 22px;
                     text-transform: uppercase;
+                    margin-top: 40px;
                 }
                 img {
                     margin: 0 auto;
@@ -522,7 +524,6 @@ body {
         }
     }
 }
-
 .signup-join-banner {
     background-image: url(/img/frontend/black-bg.jpg);
     background-repeat: no-repeat;
@@ -532,7 +533,7 @@ body {
     background-position: right top;
     height: 432px;
 
-    h2 {
+    h2 { 
         color:  #ffffff;
         font-size: 40px; 
         font-weight: 400;
@@ -560,110 +561,103 @@ body {
         border-color: #25bbe2;
         background-color: #fff;
     }
-}
-.row.signup-join-div.signup-join-banner .container {
-    height: 100% !important;
-}
-.signup-join-banner .col-md-12 {
-    height: 100%;
-    left: 0;
-}
-.col-md-3.col-sm-3.col-xs-12.join-movement-heading {
-    position: relative;
-    height: 100%;
-    left: 0;
-    padding: 0;
-}
-.div_class {
-    padding: 0;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 9;
-}
-.col-md-9.col-sm-9.col-xs-12.join-movement-heading {
-    padding-left: 0;
-    height: 100%;
-}
-.innerdiv {
-    bottom: 23%;
-    position: absolute;
-    left: 6%;
-}
+    .container {
+        height: 100% !important;
+    }
 
-.join-movement-heading h2 {
-    font-size: 40px;
-    line-height: 60px;
-    text-align: left;
-    margin-top: 40px;
-}
-
-.join-movement-heading a {
-    margin-left: 0;
-    margin: 0px auto;
-    float: none;
-    max-width: 158px;
-}
-
-@media screen and (max-width: 767px) {
-    .col-md-9.col-sm-9.col-xs-12.join-movement-heading {
+    .col-md-12 {
+        height: 100%;
+        left: 0;
+    }
+    .join-movement-heading {
+        position: relative;
+        height: 100%;
+        left: 0;
+        padding: 0;
+        .div_class {
+            padding: 0;
+            position: absolute;
+            bottom: 0; 
+            left: 0;
+            z-index: 9;
+        }
+    }
+    .join-movement-text{
         padding-left: 0;
         height: 100%;
-        padding-right: 0;
-        text-align: center;
+        .innerdiv {
+            bottom: 23%;
+            position: absolute;
+            left: 6%;
+        }
     }
-    .innerdiv {
-        bottom: inherit;
-        position: inherit;
-        left: inherit;
-        text-align: center;
-    }
-    .join-movement-heading h2 {
-        font-size: 24px;
-        line-height: 50px;
-        text-align: left;
-        margin-top: 40px;
-        text-align: center;
-    }
+}
+
+@media screen and (max-width: 767px) {      
     .signup-join-banner {
         height: inherit;
         padding-bottom: 40px;
         text-align: center;
-    }
-    .div_class {
-        position: inherit;
-        display: none;
+
+        h2 { 
+            font-size: 24px;
+            line-height: 50px;
+            text-align: left;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .join-movement-heading {
+            padding-left: 0;
+            height: 100%;
+            padding-right: 0;
+            text-align: center;
+            .div_class {
+                position: inherit;
+                display: none;
+            }
+        }
+        .join-movement-text{
+            padding-left: 0;
+            height: 100%;
+            .innerdiv {
+                bottom: inherit;
+                position: inherit;
+                left: inherit;
+                text-align: center;
+            }
+        }
     }
     .mobile-hide {
         display: none;  
     }
 }
 @media screen and (min-width: 1024px) and (max-width: 1280px) {
-    .innerdiv {
-        width:83%;
-
-    }
-
+    .signup-join-banner{
+        .join-movement-text{
+            .innerdiv {
+                width:83%;
+            }
+        } 
+    } 
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
-    .innerdiv {
-
-        bottom: 23%;
-        position: absolute;
-        right: 0;
-        width: 70%;
-        left: inherit;
-
+    .signup-join-banner{
+            h2 {
+                font-size: 31px;
+                line-height: 38px;
+            }
+            a {
+                margin: inherit;
+                float: none;
+            }
+        .join-movement-text{
+            .innerdiv {
+                bottom: 23%;
+                position: absolute;
+                right: 0;
+                width: 70%;
+                left: inherit;
+            }
+        } 
     }
-    .join-movement-heading h2 {
-        font-size: 31px;
-        line-height: 38px;
-    }
-    .join-movement-heading a {
-
-        margin: inherit;
-        float: none;
-
-
-    }
-}  
+} 

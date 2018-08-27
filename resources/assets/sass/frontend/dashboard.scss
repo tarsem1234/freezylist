@@ -7,16 +7,6 @@ body {
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
     .green::before {border-bottom: 33px solid #91c815;}
 }*/
-.active{ 
-    color:#000 ;
-    font-weight: 600 ; 
-}
-.no-padding{
-    padding: 0px;
-}
-.mail-text{
-    text-transform: lowercase ! important; 
-}
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
@@ -41,8 +31,10 @@ body {
     h4 {
         font-weight: 600;
         font-size: 18px;
-        margin:0px 0px 20px !important;
+        margin:0px 0px 10px !important;
         color:#222222;
+        line-height: 20px;
+        text-align: left;
     } 
     h5{
         font-size: 14px;
@@ -210,7 +202,6 @@ body {
         }
     }
 }
-
 /******** create new topic page css starts here ***********/
 .create-topic {
     .form-group textarea.form-control {
@@ -221,9 +212,18 @@ body {
     }
 }
 /******** create new topic page css ends here ***********/
-
 /***************************     profile-view    ****************************/
 .profile-view{
+    .checkbox {
+        .styled-checkbox + label{
+            font-weight: 600;
+            color: #8c8c83;
+            margin-right: 15px !important;
+        }
+    }
+    [type="radio"] + label{
+        color: #8c8c83  ! important;
+    }
     .btn-default {
         border-radius: 20px;
         color: #ffffff;  
@@ -337,7 +337,6 @@ body {
         }
     }
 }
-
 /* Profile Content */
 .profile-content {
     padding: 20px;
@@ -375,7 +374,6 @@ td.active {
     }
 
 }
-
 /***************************     signer-page    ****************************/
 .signer-page{
     tr:nth-of-type(even) {
@@ -437,7 +435,6 @@ td.active {
         }
     }
 }
-
 /***************************   offers-page  ****************************/
 .offers-page{
     margin-top: 40px; 
@@ -584,7 +581,6 @@ td.active {
     }
 
 }
-
 /***************************   listing-page  ****************************/
 .listing{
     .listing-box {
@@ -698,45 +694,6 @@ td.active {
         }
     }
 }
-/***************************   select-style  ****************************/
-.select {
-    position: relative;
-    display: inline-block;
-    width: 100%;
-
-    select {
-        appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-    }
-
-    select::-ms-expand {
-        display: none;
-    }
-    select:disabled {
-        pointer-events: none;
-        opacity: .5;
-    }
-    .select__arrow {
-        position: absolute;
-        top: 48px;
-        right: 24px;
-        width: 0;
-        height: 0;
-        pointer-events: none;
-        border-width: 6px 4px 0 4px;
-        border-style: solid;
-        border-color: #000 transparent transparent transparent;
-    }
-
-}
-.user{
-    .select__arrow {
-        position: absolute;
-        top: 20px;
-        right: 30px;
-    }
-}
 /***************************   document-portal  ****************************/
 .document-portal{
     margin: 50px 0px 30px;
@@ -810,36 +767,9 @@ td.active {
     }
 }
 /*************************** common-classes ****************************/
-.search{
-    .btn-primary{
-        margin-bottom: 20px ! important;
-        margin: 10px auto ! important;
-    }
-}
 .date {
     float: right;
     margin-left: 14px;
-}
-.network-search-div{
-    margin-bottom: 40px;
-}
-.bonus-pic {
-    position: absolute;
-    right: 0;
-    top: 0;
-    max-width: 90px;
-    margin: 10px;
-}
-
-.heading-head {
-    font-weight: 600;
-    min-width: 200px;
-}
-.profile-userpics{
-    img{
-        width: 90px;
-        height: 90px;
-    }
 }
 .view{
     font-weight: 800;
@@ -849,7 +779,7 @@ td.active {
     background: #fff;
     color: #25bbe2;
     font-size: 13px;
-}
+} 
 .view:hover, .view:focus, .view:active{
     border: 1px solid #fff;
     border-radius:20px;
@@ -878,6 +808,19 @@ td.active {
     float: none;
     display: inline-block; 
 }
+.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
+    background-color: #fff;
+}
+.active{ 
+    color:#000 ;
+    font-weight: 600 ; 
+}
+.no-padding{
+    padding: 0px;
+}
+.mail-text{
+    text-transform: lowercase ! important; 
+}
 @media screen and (max-width: 767px) {
     .no-data {
         padding: 40px 0px;
@@ -896,9 +839,7 @@ td.active {
     }
 
 }
-.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
-    background-color: #fff;
-}
+
 /*learning-ceneter*/
 .learning-center {
     .lc_hr {
@@ -993,7 +934,6 @@ td.active {
     background-color: #fff !important;
     color: #25bbe2 !important;  
     border: 1px solid #25bbe2 !important;
-
 }
 /*end*/
 
