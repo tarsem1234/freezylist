@@ -50,7 +50,10 @@
                   @endforeach 
                   @endif
                   @endif
-               </select>                     
+               </select>     
+               @if(count($errors->get('state')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('state') }}</span>
+               @endif
             </div>
          </div>      
          <div class="row form-group">
@@ -64,7 +67,10 @@
                </div>
                {{ Form::file('document') }}
                @else
-               {{ Form::file('document', ['required' => 'required', ]) }}
+               {{ Form::file('document') }}
+               @endif
+               @if(count($errors->get('document')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('document') }}</span>
                @endif
             </div>
          </div>

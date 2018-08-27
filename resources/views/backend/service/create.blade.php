@@ -10,7 +10,6 @@
 <h1>Service Management</h1>    
 @endsection
 
-
 @section('content')
 <div class="box box-success" id="edit-add-pages">
    <div class="box-header with-border"> 
@@ -23,7 +22,6 @@
 
       </div>  
    </div>
-
    <div class="box-body">     
       <div class="container">
          @if( isset($service) )
@@ -41,7 +39,10 @@
                @endif
             </div> 
             <div class="col-sm-5">
-               {{ Form::text('service', isset($service)? $service['service']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Service Name']) }}
+               {{ Form::text('service', isset($service)? $service['service']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Service Name']) }}
+               @if(count($errors->get('service')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('service') }}</span>
+               @endif
             </div>
          </div>     
          <div class="row form-group">                                   
@@ -65,6 +66,9 @@
                   @endif
                   @endif
                </select>
+               @if(count($errors->get('industry')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('industry') }}</span>
+               @endif
             </div>
          </div>
       </div>                                                   

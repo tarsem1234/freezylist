@@ -10,11 +10,9 @@
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
 
-
 @section('page-header')
 <h1>Industry Management</h1>    
 @endsection
-
 
 @section('content')
 <div class="box box-success" id="edit-add-pages">
@@ -28,7 +26,6 @@
 
       </div>  
    </div>
-
    <div class="box-body">
       <div class="container">
          @if( isset($industry) )
@@ -36,7 +33,6 @@
          @else
          {{ Form::open(['route' => 'admin.industries.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
          @endif
-
          <div class="row form-group">
             <div class="col-sm-2">
                @if( isset($industry) )
@@ -46,7 +42,10 @@
                @endif
             </div>
             <div class="col-sm-5">
-               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Industry Name']) }}
+               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Industry Name']) }}
+               @if(count($errors->get('industry')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('industry') }}</span>
+               @endif
             </div>
          </div>             
       </div>

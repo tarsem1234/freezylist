@@ -36,9 +36,9 @@
             </div>
             <div class="col-sm-5">
                {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Title']) }}
-            </div>
-            <div class="error-validations form-group">
-               <label class="error">{{ $errors->first('blog_title') }}</label>
+               @if(count($errors->get('blog_title')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_title') }}</span>
+               @endif
             </div>
          </div>   
 
@@ -48,21 +48,20 @@
             </div>
             <div class="col-sm-5">
                {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea', 'maxlength' => '191', 'placeholder' => 'Description']) }}
-            </div>
-            <div class="error-validations form-group">
-               <label class="error alert-danger" id="blog_description" for="blog_description">{{ $errors->first('blog_description') }}</label>
+               @if(count($errors->get('blog_description')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_description') }}</span>
+               @endif
             </div>
          </div>
-
          <div class="row form-group">  
             <div class="col-sm-2">
                {{ Form::label('blog_content', 'Content:') }}
             </div>
             <div class="col-sm-5">
                {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control ', 'id' => 'ckeditor' , 'required' => 'required']) }}
-            </div>
-            <div class="error-validations form-group para-text">
-               <label class="error first-child" id="select-email-error"></label>
+               @if(count($errors->get('blog_content')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_content') }}</span>
+               @endif
             </div>
          </div>
          <div class="row form-group">
@@ -77,6 +76,9 @@
                {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
                @else
                {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
+               @endif
+               @if(count($errors->get('blog_image')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_image') }}</span>
                @endif
             </div>
          </div>
@@ -99,22 +101,19 @@
 {{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
 <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js"></script>-->
 <script>
-   $(function () {
+   $(document).ready(function () {
       CKEDITOR.replace('ckeditor');
-
-      $(document).on('click', '.edit-create-btn', function () {
-         form = $('#create-edit-blog textarea,input');
-         form.validate();
-//      if (form.valid() === true) {
-//         $('#question-seller-step1').hide();
-//         $("#add-signer-step2").show();
-//         if ($('#yes-radio-btn').is(":checked")) {
-//            $(".show-yes-radio-btn").show();
-//         }
-//      } else {
-//         return false;
-//      }
-      });
+//      $(document).on('click', '.edit-create-btn', function () {
+//       form = $('#question-signer-rent-action input, textarea,select');
+//      form.validate();
+////         $(".backend-errors").show();
+//
+//      });
+//         e.preventDefault();
+//      $(".error").hide();
+//        $(document).on('click', '.edit-create-btn', function () {
+//       
+//      });
 
    });
 </script>

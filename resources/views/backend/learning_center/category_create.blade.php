@@ -18,52 +18,57 @@
 
 @section('content')
 <div class="box box-success" id="edit-add-pages">
-    <div class="box-header with-border">
-        @if( isset($category) )
-        <h3 class="box-title">Edit Category</h3>
-        @else
-        <h3 class="box-title">Create Category</h3>
-        @endif
-        <div class="box-tools pull-right">
+   <div class="box-header with-border">
+      @if( isset($category) )
+      <h3 class="box-title">Edit Category</h3>
+      @else
+      <h3 class="box-title">Create Category</h3>
+      @endif
+      <div class="box-tools pull-right">
 
-        </div>
-    </div>
+      </div>
+   </div>
 
-    <div class="box-body">
-        <div class="container">
-            @if( isset($category) )
-            {{ Form::model($category,['url' => route('admin.categories.update', $category['id']) ,'method' => 'PUT','class' => 'form-horizontal','files' => 'true']) }}
-            @else
-            {{ Form::open(['route' => 'admin.categories.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
-            @endif
-
-            <div class="row form-group">
-                <div class="col-sm-2">
-                    {{ Form::label('Category', 'Category Name:') }}
-                </div>
-                <div class="col-sm-8">
-                    {{ Form::text('category', null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Category Name']) }}
-                </div>
+   <div class="box-body">
+      <div class="container">
+         @if( isset($category) )
+         {{ Form::model($category,['url' => route('admin.categories.update', $category['id']) ,'method' => 'PUT','class' => 'form-horizontal','files' => 'true']) }}
+         @else
+         {{ Form::open(['route' => 'admin.categories.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
+         @endif
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('Category', 'Category Name:') }}
             </div>
-            <div class="row form-group">
-                <div class="col-sm-2">
-                    {{ Form::label('description', 'Category Description:') }}
-                </div>
-                <div class="col-sm-8">
-                    {{ Form::textarea('description',null,['id' => 'ckeditor' ,'class' => 'form-control textarea', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Category Description']) }}
-                </div>
+            <div class="col-sm-8">
+               {{ Form::text('category', null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Category Name']) }}
+               @if(count($errors->get('category')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('category') }}</span>
+               @endif
             </div>
-        </div>
-    </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('description', 'Category Description:') }}
+            </div>
+            <div class="col-sm-8">
+               {{ Form::textarea('description',null,['id' => 'ckeditor' ,'class' => 'form-control textarea', 'maxlength' => '191', 'placeholder' => 'Category Description']) }}
+               @if(count($errors->get('description')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('description') }}</span>
+               @endif
+            </div>
+         </div>
+      </div>
+   </div>
 </div>
 
 <div class="box box-info  create-edit-cancel-btn">
-    @if( isset($category) )
-    {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
-    @else
-    {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
-    @endif
-    <a href="{{route("admin.categories.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
+   @if( isset($category) )
+   {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @else
+   {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @endif
+   <a href="{{route("admin.categories.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
 </div>
 {{ Form::close() }}
 

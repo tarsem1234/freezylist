@@ -27,7 +27,10 @@
                {{ Form::label('title', 'Title:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::text('title', $page['title'],  ['class' => 'form-control title-input', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
+               {{ Form::text('title', $page['title'],  ['class' => 'form-control title-input', 'maxlength' => '191', 'autofocus' => 'autofocus']) }}
+               @if(count($errors->get('title')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('title') }}</span>
+               @endif
             </div>
          </div>   
          <div class="row form-group">  
@@ -35,7 +38,10 @@
                {{ Form::label('content', 'Content:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::textarea('content', $page['content'],['class' => 'form-control edit-blog-content ', 'id' => 'ckeditor', 'required' => 'required']) }}
+               {{ Form::textarea('content', $page['content'],['class' => 'form-control edit-blog-content ', 'id' => 'ckeditor']) }}
+               @if(count($errors->get('content')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('content') }}</span>
+               @endif
             </div>
          </div>
       </div>
