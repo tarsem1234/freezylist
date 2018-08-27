@@ -4,6 +4,18 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
+<style>
+    .addenda_attach_error.error {
+        float: left;
+        width: 100%;
+        display: none;
+        font-size: 12.5px;
+        color: #ff0000;
+        font-weight: 400;
+        margin-bottom: 20px;
+        padding-left: 15px;
+    }
+</style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
    <div class="row">
       <div class="col-sm-12">
@@ -88,12 +100,18 @@
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
-                     <div class="col-md-12">
+                    <div class="col-md-12">
                         <h5> (g) ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>
                         <textarea type="text" id="optional_message" class="form-control text-height" required="" readonly="readonly">{{$offer->sellerQuestionnaire->household_items??""}}</textarea>
-                        <input class="form-control" placeholder="Items that are not included in the sale:" name="not_included_insale" type="text" value="{{$offer->saleAgreement->not_included_insale??""}}">
-                        <input class="form-control" placeholder="Leased items:" name="leased_items" type="text" value="{{$offer->saleAgreement->leased_items??""}}">
-                     </div><!--col-md-12-->
+                        <input class="form-control" placeholder="Items that are not included in the sale:" name="not_included_insale" type="text" required="true" data-msg-required='Please enter items that are not included in this field' value="{{$offer->saleAgreement->not_included_insale??""}}">
+                        @if(count($errors->get('not_included_insale')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('not_included_insale'))}}</span>
+                        @endif
+                        <input class="form-control" placeholder="Leased items:" name="leased_items" required="true" data-msg-required="Please enter leased items" type="text" value="{{$offer->saleAgreement->leased_items??""}}">
+                        @if(count($errors->get('leased_items')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('leased_items'))}}</span>
+                        @endif
+                    </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
@@ -200,13 +218,13 @@
                    <?php if(isset($offer->saleAgreement)){
                        $addendas= explode(',', $offer->saleAgreement->addenda);
                    }  ?>
-                  <div class="form-group">
+                  <div class="form-group addenda_attach">
                      <div class="col-md-12">
                         <h4>(v)   ADDENDA, ATTACHMENTS, EXHIBITS, DISCLAIMERS, AND DISCLOSURES:   </h4>
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')){ ?>
@@ -220,7 +238,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')){ ?>
@@ -234,7 +252,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')){ ?>
@@ -248,7 +266,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Advisory to Buyers and Sellers')){ ?>
@@ -262,7 +280,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Addendum')){ ?>
@@ -276,7 +294,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Other')){ ?>
@@ -290,7 +308,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="text" class="form-control" id="text-form-input"  name="other" value="{{$pffer->saleAgreement->other??""}}">
+                           <input type="text" class="form-control add_attach_other" id="text-form-input" data-msg-required="Please fill other" name="other" value="{{$pffer->saleAgreement->other??""}}">
                         </div>
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
@@ -300,7 +318,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox" name="addenda[]" id="Range" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" name="addenda[]" id="Range" <?php
                            if(isset($addendas) && $addendas){
                                foreach ($addendas as $addenda){
                                    if($addenda == config('constant.inverse_update_sale_agreement_by_seller.Tennessee Residential Property Condition Disclosure')){ ?>
@@ -312,6 +330,7 @@
                            <label for="Range">Residential Property Condition Disclosure </label>
                         </div>
                      </div><!--col-md-12-->
+                     <div class="addenda_attach_error error">Please select anyone of above</div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
@@ -341,4 +360,41 @@
       </div><!--</col>-->
    </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function(){
+        $('form').validate({
+            rules: {
+               other: {
+                    required: function(element) {
+                        if($('#other').is(':checked')){
+                            console.log("hi");
+                            return true;
+                        } else {
+                            console.log("hello");
+                            return false;
+                        }
+                    }
+                }
+            }
+        });
+        $("form").submit(function (e) {
+            if ($('.add_attach').is(":checked")) {
+                $('.addenda_attach_error').hide();
+            } else if ($('.add_attach').is(":not(:checked)")) {
+                $('.addenda_attach_error').show();
+                return false;
+            } 
+        });
+        
+        $('.add_attach').click(function(){
+            if ($('.add_attach').is(":checked")) {
+                $('.addenda_attach_error').hide();
+            } else if ($('.add_attach').is(":not(:checked)")) {
+                $('.addenda_attach_error').show();
+            } 
+        });
+    });
+</script>
 @endsection
