@@ -97,4 +97,8 @@ class User extends Authenticatable {
         return $this->hasMany(\App\Models\Message::class, 'to_user_id');
     }
 
+    public function sessions() {
+        return $this->hasMany(\App\Models\UserLearningSession::class);
+    }
+
 }

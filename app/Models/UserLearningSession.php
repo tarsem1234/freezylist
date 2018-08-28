@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class UserLearningSession extends Model {
 
     protected $table = "user_sessions";
-    protected $fillable = ['category_session_id', 'user_id', 'status', 'current_question_id'];
+    protected $fillable = ['category_session_id', 'user_id', 'status', 'current_question_id', 'type'];
 
     public static function getUserLevel($user) {
         $points = $user->lerning_points()->sum('points');
