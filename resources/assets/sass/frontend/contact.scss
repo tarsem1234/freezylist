@@ -258,118 +258,119 @@ body {
 }   
 /***********************network-portal-page-css*********************************/
 .network-portal{
-    background: #fff; 
-    .form-field-input{
-        margin: 50px 0px;
+    background: #fff;  
+} 
+.form-field-input{
+    margin: 50px 0px;
+    width: 100%;
+    display: inline-block;
+}
+.network-search-div{
+    padding-bottom: 40px;
+    padding-top: 60px;
+    background: #f6f6f6;
+    .icon-div {
+        margin-bottom: 50px;
         width: 100%;
         display: inline-block;
     }
-    .network-search-div{
-        padding-bottom: 40px;
-        padding-top: 60px;
-        background: #f6f6f6;
+    .no-padding{ 
+        padding: 0;
+    }
+    .search-user-div{
+        margin-bottom: 20px;
+        .profile-userpics-user-div{
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            max-height: 182px;
+            min-height: 182px; 
+            overflow: hidden;
+            .more-info{
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                background:  rgba(146, 200, 0, 0.6);
+                padding: 5px 10px;
+                color: #fff;
+                font-size: 14px;
+            }
+        }
+        .text-user-div{
+            padding-left: 15px;
+            .heading-text {
+                font-size: 18px;
+                font-weight: 600;
+                color: #424242;
+                text-transform: capitalize;
+            }
+            .info-icon {
+                color: #92c800;
+                margin-right: 10px;
+            }
+            .bold {
+                font-weight: 600;
+            }
+        }
+    }
+    .forum-page{
+        .icon-one, .forum-page .icon-two, .forum-page .icon-three {
+            margin-top: 0 ! important;
+        } 
         .icon-div {
             margin-bottom: 50px;
             width: 100%;
             display: inline-block;
         }
-        .no-padding{ 
-            padding: 0;
-        }
-        .search-user-div{
-            margin-bottom: 20px;
-            .profile-userpics-user-div{
-                position: relative;
-                display: inline-block;
-                width: 100%;
-                max-height: 182px;
-                min-height: 182px; 
-                overflow: hidden;
-                .more-info{
-                    position: absolute;
-                    bottom: 0;
-                    right: 0;
-                    background:  rgba(146, 200, 0, 0.6);
-                    padding: 5px 10px;
-                    color: #fff;
-                    font-size: 14px;
-                }
-            }
-            .text-user-div{
-                padding-left: 15px;
-                .heading-text {
-                    font-size: 18px;
-                    font-weight: 600;
-                    color: #424242;
-                    text-transform: capitalize;
-                }
-                .info-icon {
-                    color: #92c800;
-                    margin-right: 10px;
-                }
-                .bold {
-                    font-weight: 600;
-                }
-            }
-        }
-        .forum-page{
-            .icon-one, .forum-page .icon-two, .forum-page .icon-three {
-                margin-top: 0 ! important;
-            } 
-            .icon-div {
-                margin-bottom: 50px;
-                width: 100%;
-                display: inline-block;
-            }
-        }
-        #left-col {
-            background: #fff;
-            display: block;
-            padding: 20px;
-            min-height: 205px;
-            width: 100%;
-            margin-bottom: 30px; 
-            .bonus-pic{
-                position: absolute; 
-                left: -15px;
-                top: -30px;
-                width: 110px; 
-                margin: 10px; 
-                height: 110px;
-                background-image: url("/img/frontend/div.png");
-                background-repeat:no-repeat;
-                background-size: cover;
-                background-position: left top;
-                img{
-                    width: 68px;
-                    height: 60px;
-                    margin-top: 1px; 
-                    margin-left: 2px;
-                }
-                .bonus-pic img {
-                    width: 90px;
-                    height: 90px;
-                }
-            }
-        }
     }
-    @media screen and (max-width: 767px) { 
-        .network-search-div{
-            padding-bottom: 20px;
-            .search-user-div{
-                margin-bottom: 20px;
-                .profile-userpics-user-div{
-                    max-height: 100%;
-                    min-height:100%; 
-                    overflow: inherit;
-                }
+    #left-col {
+        background: #fff;
+        display: block;
+        padding: 20px;
+        min-height: 205px;
+        width: 100%;
+        margin-bottom: 30px; 
+        .bonus-pic{
+            position: absolute; 
+            left: -15px;
+            top: -30px;
+            width: 110px; 
+            margin: 10px; 
+            height: 110px;
+            background-image: url("/img/frontend/div.png");
+            background-repeat:no-repeat;
+            background-size: cover;
+            background-position: left top;
+            img{
+                width: 68px;
+                height: 60px;
+                margin-top: 1px; 
+                margin-left: 2px;
             }
-            #left-col {
-                display: block;
-                max-width: 500px;
-                margin: 0px auto;
-                margin-bottom: 30px;
-            } 
+            .bonus-pic img {
+                width: 90px;
+                height: 90px;
+            }
         }
     }
 }
+@media screen and (max-width: 767px) { 
+    .network-search-div{
+        padding-bottom: 20px;
+        .search-user-div{
+            margin-bottom: 20px;
+            .profile-userpics-user-div{
+                max-height: 100%;
+                min-height:100%; 
+                overflow: inherit;
+            }
+        }
+        #left-col {
+            display: block;
+            max-width: 500px;
+            margin: 0px auto;
+            margin-bottom: 30px;
+        } 
+    }
+}
+

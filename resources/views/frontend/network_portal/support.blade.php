@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Network-Portal'))
 @section('after-styles')
-{{ Html::style(mix('css/forum.css')) }}
+{{ Html::style(mix('css/contact.css')) }} 
 @endsection 
 @section('content')
 <div class="contact-page body-color search network-portal">
