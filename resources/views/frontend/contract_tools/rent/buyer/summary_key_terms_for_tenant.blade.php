@@ -2,12 +2,11 @@
 @section ('title', ('Summary Key Terms For Buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/contract_tools.css')) }} 
 @endsection
 @section('content')
-<div class="container register-page offers-page">
+<div class="offers-page summary"> 
     <div class="container">
-        <div class="row col-lg-12">
+        <div class="col-lg-12">
             <div> <h4>Summary of Terms</h4></div>
             <div id="mymessagesviewreply-box">
                 <div>
@@ -16,7 +15,7 @@
                             <tr>
                             <td> <p><strong>$Rent/Month :</strong> <span> $90,000  </span></p></td>
                             </tr>
-                       
+
                             <tr>
                             <td><p><strong>Landlord Full Name(s) :</strong><span class=""> 1. freezylist seller name</span> <span class="">  2.  freezylist seller name </span></p></td>
                             </tr>
@@ -56,19 +55,21 @@
                             <tr>
                             <td><p><strong>Landlord Provided Services/Utilities :</strong><span> asdfdgfhjk</span></p></td>
                             </tr>
-                           
+
                         </tbody>
                     </table>                    
                     <div class="form-group">
                         <div class="checkbox"> 
                             <p class="align-left"><strong>I have reviewed the above (summary) terms and agree this information is correct to the best of my knowledge. Further, I understand that Freezyist.com is not providing legal guidance and recommends I consult with an attorney regarding these and other relevant legal matters.</strong>
-                                </p> 
+                            </p> 
                             <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="Y" aria-required="true">
                             <label for="agree"><b>I Understand and Agree</b></label>
                         </div>                                   
-                    </div>                     
-                    <div class="bottom_btns pull-right btns-green-blue">
-                        <a type="submit" href="{{route('frontend.thankYouForReviewSummaryKeyTerms')}}" class="button btn btn-blue">Proceed To Review Documents</a>
+                    </div>  
+                    <div class="lager-content-button">
+                        <div class="bottom_btns pull-right btns-green-blue">
+                            <a type="submit" href="{{route('frontend.thankYouForReviewSummaryKeyTerms')}}" class="button btn btn-blue">Proceed To Review Documents</a>
+                        </div>
                     </div>
                 </div>
             </div> 
@@ -76,5 +77,3 @@
     </div><!--</container>-->
 </div><!--</offers-page>-->
 @endsection
-
-
