@@ -39,6 +39,25 @@
                                     @endif
                                 </div>
                             </div>
+                            @if(isset($user->business_profile))
+                            <div class="user_rating text-center row" id="user_rating">
+                                <div id="overall-rating"></div>
+                                <div class="col-md-6 col-md-offset-3">
+                                    <div class="rating-box" v-show="showRatingBox">
+                                        <strong>Your Rating</strong>
+                                        <div id="rating"></div>
+                                        <div class="">
+                                            <textarea class="form-control" v-model="rating.review" placeholder="wrtie review"></textarea>
+                                            <div class="text text-danger" v-if="reviewTextInvalid">Review is required</div>
+                                            <button class="btn btn-default link-button1" @click='submitReview()'>Submit</button>
+                                            <button class="btn btn-default link-button1" @click="resetToDefault()">cancel</button>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-default" @click="showRatingBox=true">Rate business</button>
+                                    <button class="btn btn-default">Reviews</button>
+                                </div>
+                            </div>
+                            @endif
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
@@ -67,8 +86,7 @@
                                         foreach ($industry->services as $service) {
                                             $arrServices[] = $service->service;
                                         }
-                                        $exploadedServices = implode(', ',
-                                            $arrServices);
+                                        $exploadedServices = implode(', ', $arrServices);
                                         ?>
                                         <li>
                                             <p> <span class="heading-head">Industry: </span>@if($user->business_profile->industry_id) {{ $industry->industry }} @else NA @endif</p>
@@ -140,4 +158,44 @@
     </div><!--row-->
 </div><!--container-->
 </div><!--dashboard-->
+@endsection
+@section('after-scripts')
+{{HTML::script('js/starr.min.js')}}
+@if(isset($user->business_profile))
+<script>
+    new Vue({
+        el: "#user_rating",
+        data: {showRatingBox: false, rating: {review: '', rating: 0}, overAllRating: 4, reviewTextInvalid: false},
+        methods: {
+            resetToDefault() {
+                this.showRatingBox = false;
+                this.rating = {};
+            },
+            submitReview() {
+                if (this.rating.review == '') {
+                    this.reviewTextInvalid = true;
+                } else {
+                    this.reviewTextInvalid = false;
+                    this.rating.user_id = "{{$user->id}}";
+                    axios.post("{{route('frontend.rateUser')}}", this.rating).then(function (response) {
+                        console.log(response);
+                    });
+                }
+            }
+        },
+        mounted() {
+            $('#overall-rating').starrr({
+                rating: this.overAllRating,
+                readOnly: true
+            });
+            var vr = this;
+            $('#rating').starrr({
+                change(e, v) {
+                    vr.rating.rating = v;
+                }
+            });
+        }
+    });
+</script>
+@endif
 @endsection
