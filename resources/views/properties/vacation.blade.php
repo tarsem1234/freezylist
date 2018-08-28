@@ -11,7 +11,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="register-banner">
-                        <div class="text">{{ $property?"Edit Property for Timeshare":"Add Property for Timeshare"}}</div>
+                        <div class="text">{{ isset($property)?"Edit Property for Timeshare":"Add Property for Timeshare"}}</div>
                     </div>
                 </div>
             </div>
@@ -36,7 +36,7 @@
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="property_name">Property Name : </label>
-                                    <input type="text" value="{{$property->property_name??''}}" class="form-control" id="property_name" data-msg-required="Please enter the property name" data-rule-required="true" data-rule-minlength="1" name="resort_name" aria-required="true">
+                                    <input type="text" value="{{isset($property) ? $property->property_name??'':''}}" class="form-control" id="property_name" data-msg-required="Please enter the property name" data-rule-required="true" data-rule-minlength="1" name="resort_name" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
@@ -357,7 +357,7 @@
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
                                                 <div class="new-img-area">
-                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if(!$property){ ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
+                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if(isset($property) && !$property){ ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
                                                 </div>
                                             </div>
                                         </div>
@@ -573,6 +573,7 @@
         </div><!-- row -->
     </div><!-- container -->
 </div><!-- register-page-->
+
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
@@ -684,7 +685,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $('#city').change(function () {
             $('#city-error').hide();
         });
-        var isProperty = "{{$property}}";
+        var isProperty = "{{$property??''}}";
         if (isProperty) {
             $('#subregion').prop('disabled', false);
             $('#country').prop('disabled', false);

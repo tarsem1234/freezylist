@@ -24,7 +24,7 @@ $(document).on('click', '.more-button', function (e) {
     $(this).next('.warningText').remove();
     totalImages = $('#stored-photos img').length + $('.new-img-area').length;
     if (totalImages == imagesLimit) {
-        $(this).after('<span class="warningText text text-danger">You can upload only '+imagesLimit+' images</span>');
+        $(this).after('<span class="warningText text text-danger">You can upload only ' + imagesLimit + ' images</span>');
     } else {
         var value = parseInt($(".more-option:last").attr('data-value'));
         var copynumber = value + 1;
@@ -40,7 +40,7 @@ $(document).on('click', '.more-button', function (e) {
     }
 });
 
-$(document).ready(function(){
+$(document).ready(function () {
     $('select').select2({
         placeholder: "Please select any option"
     });
@@ -69,7 +69,7 @@ $(document).ready(function(){
             }
         }
     });
-    
+
     $('#home_type').change(function () {
         $('#home_type-error').hide();
     });
@@ -85,23 +85,26 @@ $(document).ready(function(){
     $('#school_district').change(function () {
         $('#school_district-error').hide();
     });
-    
-    $("form").submit(function (e) {
-        if ($('.for_agree').is(':checked')) {
-            $('#agree-error').hide();
-        } else {
-            $('#agree-error').css("display", "block");
-            e.preventDefault();
-        }
 
-        if ($('.for_phone').is(':checked')) {
-            $('#display_phone-error').hide();
-        } else {
-            $('#display_phone-error').css("display", "block");
-            e.preventDefault();
+    $("form").submit(function (e) {
+        if ($('.for_agree').length > 0) {
+            if ($('.for_agree').is(':checked')) {
+                $('#agree-error').hide();
+            } else {
+                $('#agree-error').css("display", "block");
+                e.preventDefault();
+            }
+        }
+        if ($('.for_phone').length > 0) {
+            if ($('.for_phone').is(':checked')) {
+                $('#display_phone-error').hide();
+            } else {
+                $('#display_phone-error').css("display", "block");
+                e.preventDefault();
+            }
         }
     });
-    
+
     $('#phone_label').mouseup(function () {
         if ($('.for_phone').prop("checked") == true) {
             $('#display_phone-error').css("display", "block");
@@ -117,9 +120,9 @@ $(document).ready(function(){
             $('#agree-error').hide();
         }
     });
-    
+
     var myarray = [];
-    $('.photo-store-btn').click(function(){
+    $('.photo-store-btn').click(function () {
         myarray.push($(this).attr("data-image-id"));
         $(".property-hidden").val(myarray);
         $(this).parent('.photo_holder').remove();
@@ -128,64 +131,67 @@ $(document).ready(function(){
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
-    var place_loc = document.getElementById('postal_code');
-    var options = {
-        componentRestrictions: {'country':'us'},
-        types: ['(regions)'] // (cities)
-    };
-    var places = new google.maps.places.Autocomplete(place_loc,options);
+    if ($('#postal_code').length > 0) {
+        var place_loc = document.getElementById('postal_code');
+        var options = {
+            componentRestrictions: {'country': 'us'},
+            types: ['(regions)'] // (cities)
+        };
+        var places = new google.maps.places.Autocomplete(place_loc, options);
 
 //    places.setComponentRestrictions({'country': ['us']});
 
-    google.maps.event.addListener(places, 'place_changed', function () {
-        $('#county').val('');
-        $('#postal_code').val('');
-        $('#state').val('');
-        $('#city').val('');
-        $('#townhouse').val('');
-        var place = places.getPlace();
-        var address = place.formatted_address;
-        var latitude = place.geometry.location.lat();
-        var longitude = place.geometry.location.lng();
-        var mesg = "Address: " + address;
-        mesg += "\nLatitude: " + latitude;
-        mesg += "\nLongitude: " + longitude;
-        $('#latitude').val(latitude);
-        $('#longitude').val(longitude);
-        $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
-        $('#street_address').val($('#tmpDiv').find('span.street-address').text());
-        $('#tmpDiv').remove();
+        google.maps.event.addListener(places, 'place_changed', function () {
+            $('#county').val('');
+            $('#postal_code').val('');
+            $('#state').val('');
+            $('#city').val('');
+            $('#townhouse').val('');
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            var mesg = "Address: " + address;
+            mesg += "\nLatitude: " + latitude;
+            mesg += "\nLongitude: " + longitude;
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
+            $('#street_address').val($('#tmpDiv').find('span.street-address').text());
+            $('#tmpDiv').remove();
 
-        var address_components = place.address_components;
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
-                if (type == 'locality' || type == 'sublocality_level_1') {
-                    $('#city').val(component.long_name);
-                }
-                if (type == "administrative_area_level_1") {
-                    $('#state').val(component.long_name);
-                    $('#state_short').val(component.short_name);
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
-                }
-                if (type == 'street_number') {
-                    $('#townhouse').val(component.long_name);
-                }
+            var address_components = place.address_components;
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
+                    if (type == 'locality' || type == 'sublocality_level_1') {
+                        $('#city').val(component.long_name);
+                    }
+                    if (type == "administrative_area_level_1") {
+                        $('#state').val(component.long_name);
+                        $('#state_short').val(component.short_name);
+                    }
+                    if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        $('#county').val(component.long_name);
+                    }
+                    if (type == 'street_number') {
+                        $('#townhouse').val(component.long_name);
+                    }
+                });
             });
+
+            // if county empty then remove class disable code
+            if ($("#county").val() === "") {
+                console.log("empty");
+                $("#county").removeClass("not-allow");
+            } else if ($("#county").val() !== "") {
+                console.log("ne");
+                $("#county").addClass("not-allow");
+            }
+            ;
         });
-        
-        // if county empty then remove class disable code
-        if($("#county").val() === "") {
-            console.log("empty");
-            $("#county").removeClass("not-allow");
-        } else if($("#county").val() !== "") {
-            console.log("ne");
-            $("#county").addClass("not-allow");
-        };
-    });
+    }
 });

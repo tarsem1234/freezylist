@@ -52,6 +52,9 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="using_VA_or_FHA"></label>
                                     </div>
+                                    @if(count($errors->get('using_VA_or_FHA')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('using_VA_or_FHA'))}}</span>
+                                    @endif
                                 </div>
 
                                 <div>
@@ -80,6 +83,9 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="addendum"></label>
                                     </div>
+                                    @if(count($errors->get('addendum')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('addendum'))}}</span>
+                                    @endif
                                     <div  id="specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, When would you like to close?</p>
@@ -87,7 +93,10 @@
                                             <p><i>(Typically 30 days - please allow a sufficient Due Diligence Period)</i></p>
                                             <div class="error-validations form-group">
                                                 <label class="error" id="add_signer-error" for="datepicker1"></label>
-                                            </div>  
+                                            </div>
+                                            @if(count($errors->get('close_date')) > 0)
+                                            <span class="text text-danger">{{implode('<br>', $errors->get('close_date'))}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                     <div  id="specific_date_no" style="display: none">
@@ -123,6 +132,9 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="add_signer-error" for="set_specific_date"></label>
                                     </div>
+                                    @if(count($errors->get('set_specific_date')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('set_specific_date'))}}</span>
+                                    @endif
                                     <div  id="set_specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, Please note the date of expiry?</p>
@@ -131,6 +143,9 @@
                                             <div class="error-validations form-group">
                                                 <label class="error" id="add_signer-error" for="datepicker2"></label>
                                             </div>
+                                            @if(count($errors->get('date_of_expiry')) > 0)
+                                            <span class="text text-danger">{{implode('<br>', $errors->get('date_of_expiry'))}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                     <div  id="set_specific_date_no" style="display: none">
@@ -273,6 +288,17 @@ $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
     $('#datepicker1').datepicker();
     $('#datepicker2').datepicker();
+    
+    $('form').validate({
+       messages: {
+           addendum: "Please select anyone option",
+           using_VA_or_FHA: "Please select anyone option",
+           set_specific_date: "Please select anyone option",
+           close_date: "Please enter date of closing",
+           date_of_expiry: "Please enter the date of expiry",
+           add_signer: "Please select anyone option"
+       }
+    });
 
     if ($('#specific_dateyes').is(":checked")) {
         $("#specific_date").show();

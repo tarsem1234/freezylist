@@ -4,6 +4,14 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
+<style>
+    #captchaError {
+        float: left;
+        width: 100%;
+        padding-left: 15px;
+        margin-top: 15px;
+    }
+</style>
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
@@ -168,7 +176,6 @@ $(document).ready(function () {
 
     // jquery validation
     $('form').validate({
-
         rules: {
             email: {
                 email: true
@@ -189,11 +196,11 @@ $(document).ready(function () {
             email: "Please enter valid email address",
             password: {
                 required: "Please provide a password",
-                minlength: "Your password must be at least 5 characters long"
+                minlength: "Your password must be at least 6 characters long"
             },
             password_confirmation: {
                 required: "Please provide a password",
-                minlength: "Your password must be at least 5 characters long",
+                minlength: "Your password must be at least 6 characters long",
                 equalTo: "Please enter the same password as above"
             },
             zip_code: "Please enter postal code",
@@ -243,7 +250,7 @@ var recaptchaCallback = function () {
             console.log('recaptcha callback');
         }
     });
-}
+};
 
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');

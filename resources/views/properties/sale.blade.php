@@ -3,6 +3,7 @@
 @section('after-styles')
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
+
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -41,25 +42,25 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
-                                    <input type="number" id="postal_code" class="form-control" value="{{ findZipCode($property->zip_code_id) }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
+                                    <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                 </div>                  
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State</label>
-                                    <input type="text" id="state" value="{{ findState($property->state_id) }}" class="form-control not-allow" name="state" aria-required="true">
+                                    <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" name="state" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>City</label>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ getCityName($property->city_id) }}"  name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}"  name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>County</label>
-                                    <input type="text" id="county" class="form-control not-allow" value="{{ findCounty($property->county_id)??"" }}" name="county" aria-required="true">
+                                    <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
@@ -196,7 +197,7 @@
                                                 }
                                                 ?> value="<?php
                                                 if ($i == 10) {
-                                                    echo $i."+";
+                                                    echo $i . "+";
                                                 } else {
                                                     echo $i;
                                                 }
@@ -293,6 +294,10 @@
                                         if ($key == $property->architechture->basement) {
                                             ?> checked="checked" <?php
                                                }
+                                           } else {
+                                               if ($key == 4) {
+                                                   ?> checked="checked" <?php
+                                               }
                                            }
                                            ?> value="{{$base}}" id="basement-{{$base}}" name="basement">
                                     <label for="basement-{{$base}}">{{$base}}</label>
@@ -313,14 +318,12 @@
                                         <input class="styled-checkbox" <?php
                                         if (isset($property)) {
                                             foreach ($property->additional_information as $savedInterest) {
-                                                if ($savedInterest->name == $cat->name
-                                                    && $savedInterest->parent_name
-                                                    == $information->name) {
+                                                if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
                                                     ?> checked="checked" <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                                }
+                                            }
+                                        }
+                                        ?>  id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
                                         <label for="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}">
                                             {{ $cat->name }}
                                         </label>
@@ -376,12 +379,12 @@
                                         <option value="">Select School District</option>
                                         @foreach($allDistricts as $key=>$district)
                                         <option  <?php
-                                            if (isset($property)) {
-                                                if ($key == $property->architechture->school_district_id) {
-                                                    ?> selected="selected" <?php
-                                                }
+                                               if (isset($property)) {
+                                                   if ($key == $property->architechture->school_district_id) {
+                                                ?> selected="selected" <?php
                                             }
-                                            ?>  value="{{$key}}">{{$district->district}}</option>
+                                        }
+                                        ?>  value="{{$key}}">{{$district->district}}</option>
                                         @endforeach
                                     </select>
                                     <div class="select__arrow" style="margin-top: 15px;"></div>
@@ -393,7 +396,7 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control" name="school" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                            <select class="form-control" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
                                             <div class="select__arrow" style="margin-top: 15px;"></div>
@@ -414,14 +417,14 @@
 
                             <div class="checkbox">
                                 <input class="styled-checkbox for_phone" name="display_phone" id="display_phone" type="checkbox"
-                                <?php
-                                if (isset($property)) {
-                                    if ($property->agree == 1) {
-                                        ?>
+<?php
+if (isset($property)) {
+    if ($property->agree == 1) {
+        ?>
                                                checked="checked" <?php
-                                           }
-                                       }
-                                       ?> value="Yes">
+                                    }
+                                }
+                                ?> value="Yes">
                                 <label for="display_phone" id="phone_label">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
                                 <span class="error" id="display_phone-error">Please check this to proceed</span>
                                 <input class="styled-checkbox for_agree" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?> value="Yes" name="agree">
@@ -486,7 +489,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             }
         });
 
-        var schools = "{{$property->architechture->school_id}}";
+        var schools = "{{isset($property)?$property->architechture->school_id:''}}";
         var schoolsIds = schools.split(',');
 
         var isSelected = $('#school_district option').filter(':selected').val();
