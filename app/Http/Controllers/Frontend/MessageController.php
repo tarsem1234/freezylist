@@ -49,8 +49,4 @@ class MessageController extends Controller {
         return $friends ? true : false;
     }
 
-    public function rateUser(Request $request) {
-        dd($request->all());
-    }
-
 }
