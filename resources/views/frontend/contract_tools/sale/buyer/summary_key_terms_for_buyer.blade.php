@@ -28,7 +28,7 @@
                             ?>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span> 1. {{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
+                                        <span> 1. {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}}
                                         @if(isset($partners))
                                         @foreach($partners as $key=>$partner)
                                         <span class="">  {{$key+2}}.  {{$partner}}</span>
@@ -60,7 +60,7 @@
                                 <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Earnest Money Required :</strong> <span>{{$offer->seller_questionnaire->amount_for_earnest_money??"NA"}}</span></p></td>
+                                <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->seller_questionnaire->amount_for_earnest_money)?('$'.$offer->seller_questionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>

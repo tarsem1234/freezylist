@@ -675,4 +675,26 @@ class ContractToolSellerController extends Controller
             return redirect()->route('frontend.thankyouPurchaseAgreement');
         }
     }
+
+    public function sdSummaryKeyTermsForSeller(){
+        return view('frontend.contract_tools.sale.seller.sd_summary_key_terms_for_seller');
+    }
+    public function sdAdvisoryToBuyersAndSellersSellers(){
+        return view('frontend.contract_tools.sale.seller.sd_advisory_to_buyers_and_sellers_sellers');
+    }
+    public function sdAdvisoryToBuyersAndSellersThankYou(){
+        return view('frontend.contract_tools.sale.seller.sd_advisory_to_buyers_and_sellers_thank_you');
+    }
+    public function sdDisclosureBySellerUpdate(){
+        return view('frontend.contract_tools.sale.seller.sd_disclosure_by_seller_update');
+    }
+    public function sdThankYouSellerForPd(){
+        return view('frontend.contract_tools.sale.seller.sd_thank_you_seller_for_pd');
+    }
+    public function sdUpdateSaleAgreement(){
+        return view('frontend.contract_tools.sale.seller.sd_summary_key_terms_for_seller');
+    }
+    public function sdThankyouPurchaseAgreement(){
+        return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
+    }
 }

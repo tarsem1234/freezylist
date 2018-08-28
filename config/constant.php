@@ -485,10 +485,14 @@ return[
     'signature_type' => [
         1 => 'lead based',
         2 => 'property disclaimer',
+        3 => 'advisory to buyers and sellers',
+        4 => 'sale agreement',
     ],
     'inverse_signature_type' => [
         'lead based' => 1,
         'property disclaimer' => 2,
+        'advisory to buyers and sellers' => 3,
+        'sale agreement' => 4,
     ],
     'seller_questionnaire' => [
         1 => 'Yes',

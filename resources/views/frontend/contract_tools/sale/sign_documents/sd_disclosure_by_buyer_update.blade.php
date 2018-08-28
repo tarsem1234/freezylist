@@ -31,9 +31,20 @@
                                         <div class="buyer-details-div">
                                             <div class="form-group"> 
                                                 <label>BUYER NAME:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_name[]" value="" readonly="readonly">                                          
+                                                <input id="city" class="form-control" id="" value="<?php
+                                                if (isset($offer->buyer->user_profile)) {
+                                                    $firstName  = $offer->buyer->user_profile->first_name;
+                                                    $middleName = $offer->buyer->user_profile->middle_name;
+                                                    $lastName   = $offer->buyer->user_profile->last_name;
+                                                    if ($middleName) {
+                                                        echo $firstName." ".$middleName." ".$lastName;
+                                                    } else {
+                                                        echo $firstName." ".$lastName;
+                                                    }
+                                                }
+                                                ?>" readonly="readonly">
                                                 <label>BUYER SIGNATURE:</label>
-                                                <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="">                                      
+                                                <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">
                                                 <!-- signature-modal -->
                                                 <div class="signature">                                              
                                                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal">Affix Signature</button>
@@ -45,7 +56,7 @@
                                                                 <h4 class="modal-title">freezylist.lusites.xyz says</h4>
                                                                 <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>                                                                                                                                                                                         
                                                                 <div class="btns-green-blue text-center small-buttons">
-                                                                    <button type="button" class="button btn btn-green" data-dismiss="modal">Ok</button>
+                                                                    <button type="button" id="sd-buyer-signature-ok" class="button btn btn-green" data-dismiss="modal">Ok</button>
                                                                     <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                                 </div>
                                                             </div>
@@ -53,11 +64,11 @@
                                                     </div><!-- myModal --> 
                                                 </div>
                                                 <label>Date:</label> 
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+                                                <input class="form-control" id="sd-buyer-date" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'Y-m-d'):"" }}">
                                                 <label>Time:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                <input class="form-control" id="sd-buyer-time" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'H:i a'):"" }}">
                                                 <label>IP ADDRESS:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                <input class="form-control" id="sd-buyer-ip" readonly="readonly" value="{{ $offer->signature->ip??"" }}">
                                             </div>
                                         </div>
                                     </div>
@@ -70,15 +81,26 @@
                                         <div class="seller-details-div">
                                             <div class="form-group"> 
                                                 <label>SELLER NAME:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_name[]" value="testrrry aaa wqd" readonly="readonly">                                          
-                                                <label>SELLER SIGNATURE::</label>
-                                                <input id="city" class="form-control intro" id="" name="buyer_signature[]" readonly="readonly" value="testrrry aaa wqd">                                      
+                                                <input id="city" class="form-control" id="" value="<?php
+                                                if (isset($offer->seller->user_profile)) {
+                                                    $firstName  = $offer->seller->user_profile->first_name;
+                                                    $middleName = $offer->seller->user_profile->middle_name;
+                                                    $lastName   = $offer->seller->user_profile->last_name;
+                                                    if ($middleName) {
+                                                        echo $firstName." ".$middleName." ".$lastName;
+                                                    } else {
+                                                        echo $firstName." ".$lastName;
+                                                    }
+                                                }
+                                                ?>" readonly="readonly">
+                                                <label>SELLER SIGNATURE:</label>
+                                                <input id="city" class="form-control intro" id="" readonly="readonly" value="">                                      
                                                 <label>Date:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                         
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
                                                 <label>Time:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">                                        
                                                 <label>IP ADDRESS:</label>
-                                                <input id="city" class="form-control" id="" name="buyer_date[]" readonly="readonly" value="7/18/2018">                                        
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">                                        
                                             </div>
                                         </div>
                                     </div>
@@ -96,5 +118,80 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
-@endsection
+{{ Html::script(asset('js/moment.min.js')) }}
+<script>
+    $(document).ready(function () {
+        $('#sd-buyer-signature-ok').on('click', function (e) {
+            e.preventDefault();
+            var signature = "{{$offer->buyer->user_profile->electronic_signature}}";
+            $.ajax({
+                type: "post",
+                url: "{{ route('frontend.disclaimerSignature') }}",
+                data: {
+                    signature: signature,
+                },
+                success: function (response) {
+                    if (response.signature) {
+                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                        var time = moment(response.signature.created_at).format('hh:mm a');
+                        $('#sd-buyer-ip').val(response.signature.ip);
+                        $('#sd-buyer-time').val(time);
+                        $('#sd-buyer-date').val(date);
+                    }
+                    $('#sd-buyer-signature').val(signature).css('color', '#ff0000');
+                    $('.signature-button').remove();
+                },
+                error: function (error) {
+                }
+            });
+        });
 
+        if ($("#chkYes").is(":checked")) {
+            $("#house").show();
+        } else {
+            $("#house").hide();
+        }
+    if ($("#Fireplace").is(":checked")) {
+            $("#main-fireplace").show();
+        } else {
+            $("#main-fireplace").hide();
+        }
+    if ($("#Pool").is(":checked")) {
+            $("#Pool-option").show();
+        } else {
+            $("#Pool-option").hide();
+        }
+    if ($("#Garage").is(":checked")) {
+            $("#Garage-option").show();
+        } else {
+            $("#Garage-option").hide();
+        }
+    if ($("#Opener").is(":checked")) {
+            $("#remotes").show();
+        } else {
+            $("#remotes").hide();
+        }
+    if ($("#Heat-Pump").is(":checked")) {
+            $("#Heat-Pump-many").show();
+        }
+    if ($("#CH").is(":checked")) {
+            $("#CH-many").show();
+        }
+    if ($("#CA").is(":checked")) {
+            $("#CA-many").show();
+        }
+    if ($("#WH").is(":checked")) {
+            $("#WH-many").show();
+        }
+    if ($("#WSupply").is(":checked")) {
+            $("#WSupply-many").show();
+        }
+    if ($("#Gas-Supply").is(":checked")) {
+            $("#Gas-Supply-many").show();
+        }
+    if ($("#selleryes").is(":checked")) {
+            $("#seller").show();
+        }
+    });
+</script>
+@endsection

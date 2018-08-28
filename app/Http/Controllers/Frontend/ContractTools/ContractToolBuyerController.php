@@ -16,6 +16,7 @@ use App\Models\RentOffer;
 use App\Models\UpdateSaleAgreementBysellerContract;
 use App\Models\BuyerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
+use App\Models\Signature;
 use Session;
 use Auth;
 use Carbon\Carbon;
@@ -53,26 +54,28 @@ class ContractToolBuyerController extends Controller
         $buyerQuestionnaire->joint_cowners     = $data['add_signer'];
 
         if ($data['addendum'] == config('constant.inverse_common_yes_no.Yes')) {
-            $formattedDate = str_replace("/","-",$data['close_date']);
+            $formattedDate = str_replace("/", "-", $data['close_date']);
 
-            $buyerQuestionnaire->close_date = date('Y-m-d', strtotime($formattedDate));
+            $buyerQuestionnaire->close_date = date('Y-m-d',
+                strtotime($formattedDate));
         }
         if ($data['set_specific_date'] == config('constant.inverse_common_yes_no.Yes')) {
-            $formattedDate = str_replace("/","-",$data['date_of_expiry']);
+            $formattedDate = str_replace("/", "-", $data['date_of_expiry']);
 
-            $buyerQuestionnaire->date_of_expiry = date('Y-m-d', strtotime($formattedDate));
+            $buyerQuestionnaire->date_of_expiry = date('Y-m-d',
+                strtotime($formattedDate));
         }
 
         if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
             if (isset($data['select-email']) && count($data['select-email']) > 1) {
-                $emailIds                     = implode(",",
+                $emailIds                    = implode(",",
                     $data['select-email']);
                 $buyerQuestionnaire->partner = $emailIds;
             } else {
                 $buyerQuestionnaire->partner = $data['select-email'][0];
             }
         }
-        if($buyerQuestionnaire->save()){
+        if ($buyerQuestionnaire->save()) {
             return redirect()->route('frontend.thankYouToBuyerForAnswer');
         }
 
@@ -90,7 +93,7 @@ class ContractToolBuyerController extends Controller
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.architechture','property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                    ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
@@ -101,10 +104,11 @@ class ContractToolBuyerController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
-                        },'saleAgreement'])->first();
+                        }, 'saleAgreement'])->first();
         }
 //dd($offer->property->propertyConditionDisclaimer->best_knowledge_explain);
-        return view('frontend.contract_tools.sale.buyer.summary_key_terms_for_buyer',compact('offer'));
+        return view('frontend.contract_tools.sale.buyer.summary_key_terms_for_buyer',
+            compact('offer'));
     }
 
     public function advisoryToBuyersAndSellers()
@@ -112,10 +116,12 @@ class ContractToolBuyerController extends Controller
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer.user_profile','buyer.business_profile','seller.user_profile','seller.business_profile','property'])->first();
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                        'seller.business_profile', 'property'])->first();
         }
-        return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers',compact('offer'));
+        return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers',
+            compact('offer'));
     }
 
     public function advisoryToBuyersAndSellersThank_you_buyer()
@@ -159,8 +165,9 @@ class ContractToolBuyerController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
-                        },'saleAgreement'])->first();
-        return view('frontend.contract_tools.sale.buyer.update_sale_agreement_by_buyer',compact('offer'));
+                        }, 'saleAgreement'])->first();
+            return view('frontend.contract_tools.sale.buyer.update_sale_agreement_by_buyer',
+                compact('offer'));
         }
 //        dump($offer->toArray());
         return redirect()->back();
@@ -237,12 +244,43 @@ class ContractToolBuyerController extends Controller
 
     public function sdUpdateSaleAgreementByBuyer()
     {
-        return view('frontend.contract_tools.sale.sign_documents.sd-update_sale_agreement_by_buyer');
+        $offerArray = Session::get('OFFER');
+        $offer = null;
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'buyer' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'saleAgreement','signature'=>function($query) {
+                        $query->where('user_id',Auth::id())
+                              ->where('signature_type',config('constant.inverse_signature_type.sale agreement'));
+                        }])->first();
+        }
+
+        return view('frontend.contract_tools.sale.sign_documents.sd-update_sale_agreement_by_buyer',compact('offer'));
     }
 
     public function sdAdvisoryToBuyersAndSellers()
     {
-        return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers');
+        $offerArray = Session::get('OFFER');
+
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                        'seller.business_profile', 'property','signature'])->first();
+        }
+//        dump($offer->toArray());
+
+        return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers',
+            compact('offer'));
     }
 
     public function sdAdvisoryToBuyersAndSellersThankYouBuyer()
@@ -250,13 +288,129 @@ class ContractToolBuyerController extends Controller
         return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers_thank_you_buyer');
     }
 
-    public function sdDisclosureByBuyerUpdate()
+    public function sdDisclosureByBuyerUpdate($id = null)
     {
+        $propertyData = Session::get('PROPERTY');
+        $offerArray = Session::get('OFFER');
+
+        if (isset($propertyData) && $propertyData) {
+            $property = Property::where('id', $propertyData)
+                    ->with('architechture', 'disclosure')->first();
+        }
+
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+        $diffInYears = null;
+//        dump($property->toArray());
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
+            $offer = null;
+            if(!empty($offerArray)){
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                        'seller.business_profile', 'property','signature'=>function($query) {
+                        $query->where('user_id',Auth::id())
+                              ->where('signature_type',config('constant.inverse_signature_type.property disclaimer'));
+                        }])->first();
+            }
+            return view('frontend.contract_tools.sale.sign_documents.sd_disclosure_by_buyer_update',
+                compact('diffInYears', 'property','offer'));
+        }
+
         return view('frontend.contract_tools.sale.sign_documents.sd_disclosure_by_buyer_update');
     }
 
     public function sdSummaryKeyTermsForBuyer()
     {
-        return view('frontend.contract_tools.sale.sign_documents.sd_summary_key_terms_for_buyer');
+        $offerArray = Session::get('OFFER');
+
+        if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'buyer' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'saleAgreement'])->first();
+        }
+
+        return view('frontend.contract_tools.sale.sign_documents.sd_summary_key_terms_for_buyer',
+            compact('offer'));
+    }
+
+    private function _savesignature($request,$offerArray,$ip,$signature,$type)
+    {
+        $signature                 = new Signature;
+        $signature->offer_id       = $offerArray['offer_id'];
+        $signature->user_id        = Auth::id();
+        $signature->signature_type = $type;
+        $signature->ip             = $ip;
+        $signature->signature      = $request->signature;
+
+        if ($signature->save()) {
+
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+
+        return response(['success' => false], 500);
+    }
+
+    public function advisorySignature(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = Signature::where('user_id', Auth::id())
+            ->where('offer_id',$offerArray['offer_id'])
+            ->where('signature_type',config('constant.inverse_signature_type.advisory to buyers and sellers'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type.advisory to buyers and sellers');
+
+        return $this->_savesignature($request,$offerArray,$ip,$signature,$type);
+    }
+
+    public function disclaimerSignature(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = Signature::where('user_id', Auth::id())
+            ->where('offer_id',$offerArray['offer_id'])
+            ->where('signature_type',config('constant.inverse_signature_type.property disclaimer'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type.property disclaimer');
+
+        return $this->_savesignature($request,$offerArray,$ip,$signature,$type);
+    }
+    public function saleAgreementSignature(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = Signature::where('user_id', Auth::id())
+            ->where('offer_id',$offerArray['offer_id'])
+            ->where('signature_type',config('constant.inverse_signature_type.sale agreement'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type.sale agreement');
+
+        return $this->_savesignature($request,$offerArray,$ip,$signature,$type);
     }
 }

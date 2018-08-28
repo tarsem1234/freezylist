@@ -1,16 +1,14 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Recieved Offer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/contract_tools.css')) }} 
 @endsection
 @section('content')
 {{dump(Auth::id())}}
 {{dump($offer->toArray())}}
-<div class="container register-page offers-page contract-tools-seller-common">
+<div class="offers-page"> 
    <div class="container">
-      <div class="row col-lg-12">
+      <div class="col-lg-12">
          @if($owner->business_profile)
          <div> <h4>Recieved To : {{ $owner->business_profile->company_name }}</h4></div>
          @endif
@@ -19,7 +17,7 @@
          @endif
          <div id="mymessagesviewreply-box">
             <div>
-               <table>
+               <table class="summary">
                   <tbody>
                      <tr>
                         @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
@@ -111,16 +109,20 @@
                      @endif
                   </tbody>
                </table>
-               <div  class="bottom_btns pull-right">
+               <div  class="bottom_btns pull-right mr-top">
+
+                    <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
+
+
                   <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
-                    <a href="{{route('frontend.contractTools')}}"> <button type="button" class="btn btn-default related_listing">Contract Tools</button></a>
+                    <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left-right">Contract Tools</a>
                   <?php } ?>
-                  <a href="{{URL::previous()}}"> <button type="button" class="btn btn-default">Back</button></a>
-                  <a href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
+                  <a href="{{URL::previous()}}" type="button" class="btn btn-default mar-left-right">Back</a>
+                  <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left-right">Related Listing</a>
                   <?php
                   if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
                      ?>
-                     <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default">Accept</button>
+                     <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left-right">Accept</button>
                      <div class="row modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
                         <div class="modal-dialog accept-modal-text">
                            <div class="modal-content nested-div">
@@ -171,7 +173,7 @@
                         </div>
                      </div>
 
-                     <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message">Reject</button>
+                     <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message mar-left-right">Reject</button>
                      <div class="modal fade" id="confirm-reject-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
                         <div class="modal-dialog">
                            <div class="modal-content">
@@ -196,9 +198,8 @@
                            </div>
                         </div>
                      </div>
-                     <button type="button" id="counter-offer" class="btn btn-default">Counter Offer</button>
-                  </div>
-
+                     <button type="button" id="counter-offer" class="btn btn-default mar-left-right">Counter Offer</button>
+                  </div> 
                   <div id="flip_counter-offer" style="display:none;">
                      {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
                      <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
@@ -219,10 +220,8 @@
                      </div>
                      {{Form::close()}}
                   </div>
-
-               <?php } ?>
+               <?php } ?> 
                <div class="" id="mymessagesviewreply-box date-box">
-
                   <table></table>
                   <div>
                      <table>
@@ -371,7 +370,6 @@
                   </div>
                   </table>
                </div>
-
             </div>
          </div> 
       </div><!--</row>-->
@@ -389,4 +387,4 @@
       });
    });
 </script>
-@endsection
+@endsection   

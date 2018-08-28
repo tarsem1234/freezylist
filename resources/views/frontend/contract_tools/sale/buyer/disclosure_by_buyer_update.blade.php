@@ -34,5 +34,55 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
+<script>
+    $(document).ready(function () {
+        if ($("#chkYes").is(":checked")) {
+            $("#house").show();
+        } else {
+            $("#house").hide();
+        }
+        if ($("#Fireplace").is(":checked")) {
+            $("#main-fireplace").show();
+        } else {
+            $("#main-fireplace").hide();
+        }
+        if ($("#Pool").is(":checked")) {
+            $("#Pool-option").show();
+        } else {
+            $("#Pool-option").hide();
+        }
+        if ($("#Garage").is(":checked")) {
+            $("#Garage-option").show();
+        } else {
+            $("#Garage-option").hide();
+        }
+        if ($("#Opener").is(":checked")) {
+            $("#remotes").show();
+        } else {
+            $("#remotes").hide();
+        }
+        if ($("#Heat-Pump").is(":checked")) {
+            $("#Heat-Pump-many").show();
+        }
+        if ($("#CH").is(":checked")) {
+            $("#CH-many").show();
+        }
+        if ($("#CA").is(":checked")) {
+            $("#CA-many").show();
+        }
+        if ($("#WH").is(":checked")) {
+            $("#WH-many").show();
+        }
+        if ($("#WSupply").is(":checked")) {
+            $("#WSupply-many").show();
+        }
+        if ($("#Gas-Supply").is(":checked")) {
+            $("#Gas-Supply-many").show();
+        }
+        if ($("#selleryes").is(":checked")) {
+            $("#seller").show();
+        }
+    });
+</script>
 @endsection
 
