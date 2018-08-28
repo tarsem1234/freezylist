@@ -42,7 +42,7 @@
                @endif
             </div>
             <div class="col-sm-5">
-               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Industry Name']) }}
+               {{ Form::text('industry', isset($industry)? $industry['industry']:null,  ['class' => 'form-control title-input','required'=>'required',    'maxlength' => '191', 'placeholder' => 'Industry Name']) }}
                @if(count($errors->get('industry')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('industry') }}</span>
                @endif

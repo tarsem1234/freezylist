@@ -25,6 +25,7 @@
 
    <div class="box-body">
       <div class="container">
+
          @if( isset($blog) )
          {{ Form::open(['url' => route('admin.blogs.update', $blog['id']) ,'method' => 'PUT','id'=>'create-edit-blog','class' => 'form-horizontal','files' => 'true']) }}
          @else
@@ -33,9 +34,9 @@
          <div class="row form-group">
             <div class="col-sm-2">
                {{ Form::label('blog_title', 'Title:') }}
-            </div>
+            </div> 
             <div class="col-sm-5">
-               {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Title']) }}
+               {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Title','required'=>'required']) }}
                @if(count($errors->get('blog_title')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_title') }}</span>
                @endif
@@ -47,7 +48,7 @@
                {{ Form::label('blog_description', 'Description:') }}
             </div>
             <div class="col-sm-5">
-               {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea', 'maxlength' => '191', 'placeholder' => 'Description']) }}
+               {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Description']) }}
                @if(count($errors->get('blog_description')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_description') }}</span>
                @endif
@@ -73,9 +74,9 @@
                <div class="image-div">
                   <img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive">
                </div>
-               {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
+               {{ Form::file('blog_image',null, ['class' => 'form-control','required' => 'required']) }}
                @else
-               {{ Form::file('blog_image',null, ['class' => 'form-control',  'required' => 'required']) }}
+               {{ Form::file('blog_image',null, ['class' => 'form-control','required' => 'required']) }}
                @endif
                @if(count($errors->get('blog_image')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_image') }}</span>

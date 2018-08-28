@@ -50,7 +50,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 .btns-green-blue{
    a,.button {
       border-radius: 20px;
-      color: #ffffff;
+      color: #ffffff !important;
       font-size: 15px;  
       font-weight: 400; 
       line-height: 10px;
@@ -67,7 +67,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
       border-style: solid;
    } 
    .btn-green:hover, .btn-green:active, .btn-green:focus {
-      color: #92c800;
+      color: #92c800 !important;
       border-color: #92c800;
       background-color: #fff;
       outline: none;
@@ -81,7 +81,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
    } 
    .btn-blue:hover  {
       background-color: #fff;
-      color: #25bbe2;  
+      color: #25bbe2 !important;  
       border: 1px solid #25bbe2 !important;
    } 
    .btn-blue:active,.btn-blue:focus  {
@@ -111,6 +111,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
    }
 }
 /*end*/
+
 
 /*common-contract_tools-selling-all-pages*/
 .contract-tools-seller-common {
@@ -158,6 +159,14 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             line-height: 25px; 
          }   
       }
+      /*input,textarea*/
+      input,textarea {
+         color: #000;
+      }
+      input:active,input:focus{
+         border-color: #28bbe3;
+      }
+      /*end*/
       .btns-green-blue{
          padding-top:10px;
          text-align:right;
@@ -198,6 +207,19 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
       }
    }
 }
+@media screen and (max-width: 767px) {
+   .contract-tools-seller-common {
+      .nested-div {
+         margin-bottom: 30px;
+         margin-top: 0;
+         padding: 15px;
+
+         .btns-green-blue {
+            text-align: center;
+         }
+      }
+   }
+}
 .m-zero { 
    margin: 0 0 !important;
 }
@@ -215,7 +237,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 /*jquery-validate-error*/
 form .form-group label.error,
 form label.error {
-   font-size: 12.5px;
+   font-size: 12.5px !important;
    margin-bottom: 20px !important;
    font-weight: 400  !important;
    color: #ff0000 !important;
@@ -226,11 +248,11 @@ form label.error {
    width: 100%;
 }
 span.error {
-    display: none;
-    float: left;
-    width: 100%;
-    font-size: 12.5;
-    color: #ff0000;
+   display: none;
+   float: left;
+   width: 100%;
+   font-size: 12.5;
+   color: #ff0000;
 }
 /*end*/
 
@@ -265,43 +287,43 @@ body form input[type="email"] {
 body form input[type="text"] { text-transform: initial !important;}
 body form input[type=number]::-webkit-inner-spin-button, 
 body form input[type=number]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
+   -webkit-appearance: none;
+   -moz-appearance: none;
+   appearance: none;
 }
 .not-allow {
-    pointer-events: none;
+   pointer-events: none;
 }
 
 /*end*/
 
 /******* menu active css ***********/
 header .navbar .navbar-row .navbar-collapse .navbar-right li.main_li {
-    position: relative;
-    padding-left: 0;
-    margin-left: 25px;
+   position: relative;
+   padding-left: 0;
+   margin-left: 25px;
 }
 header .navbar .navbar-row .navbar-collapse .navbar-right li.main_li.active-menu:after {
-    content: "";
-    position: absolute;
-    height: 4px;
-    left: 0;
-    right: 0;
-    background-color: #44bde1;
-    bottom: -14px;
+   content: "";
+   position: absolute;
+   height: 4px;
+   left: 0;
+   right: 0;
+   background-color: #44bde1;
+   bottom: -14px;
 }
 .navbar-collapse .navbar-right li.main_li.active-menu:before {
-    content: "";
-    position: absolute;
-    top: -20px;
-    border-style: solid;
-    border-width: 0.25em 0.25em 0 0;
-    height: 13px;
-    border-color: #44bde1;
-    transform: rotate(-45deg);
-    width: 13px;
-    left: 50%;
-    margin-left: -8px;
+   content: "";
+   position: absolute;
+   top: -20px;
+   border-style: solid;
+   border-width: 0.25em 0.25em 0 0;
+   height: 13px;
+   border-color: #44bde1;
+   transform: rotate(-45deg);
+   width: 13px;
+   left: 50%;
+   margin-left: -8px;
 }
 /******** ends here ***************/
 
@@ -495,7 +517,7 @@ form.contact-page {
    margin-left: 15px ! important;
 }
 #profile-pic-box{
-    margin-bottom: 40px;
+   margin-bottom: 40px;
    img{
       width: 150px;
       height: 150px;

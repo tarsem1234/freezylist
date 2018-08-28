@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 
 @section ('title', ('Contract Tools'))
-
+ 
 @section('after-styles')
 {{ Html::style(mix('css/contract_tools.css')) }}
 
@@ -9,12 +9,12 @@
 
 @section('content')
 <div class="container congratulations-on-your-offer contract-tools-seller-common">
-   <div class="row ">
+   <div class="row"> 
       <div class="col-sm-12"> 
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9 congratulations-on-your-offer-text">
+         <div class="col-sm-9 col-sm-8 congratulations-on-your-offer-text">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Congratulations on your Offer!</h2>

@@ -39,7 +39,7 @@
                @endif
             </div> 
             <div class="col-sm-5">
-               {{ Form::text('service', isset($service)? $service['service']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Service Name']) }}
+               {{ Form::text('service', isset($service)? $service['service']:null,  ['class' => 'form-control title-input','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Service Name']) }}
                @if(count($errors->get('service')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('service') }}</span>
                @endif
@@ -50,7 +50,7 @@
                {{ Form::label('industry', 'Industry:') }}
             </div>
             <div class="col-sm-5">
-               <select name="industry" id="select_industry" class="form-control title-input">
+               <select name="industry" id="select_industry" class="form-control title-input" required>
                   @if( isset($service) )
                   <option value="{{ $service->industry->id }}" disabled selected hidden>{{ $service->industry->industry }}</option>
                   @foreach($industries as $industry)
