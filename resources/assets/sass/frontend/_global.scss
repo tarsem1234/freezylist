@@ -73,7 +73,7 @@ body{
 }
 @media screen and (max-width: 992px) {
 .table-responsive, .table-bordered {
-      overflow-x: scroll;
+      overflow-x: scroll  ! important; 
       z-index: -99;
       border: 0px ! important;
    } 

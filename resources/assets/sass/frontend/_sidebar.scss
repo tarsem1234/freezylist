@@ -99,6 +99,11 @@
 
         }
         /*responsive*/
+        @media screen and (max-width: 991px){
+            .col-md-3.col-sm-4.sidenav {
+                padding-right: 0px;
+            }
+        }
         @media screen and (max-width: 767px){
             .navbar-default {
                 background-color: transparent;

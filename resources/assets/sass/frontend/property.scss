@@ -15,13 +15,15 @@ body {
     info-box-rent{
         margin-top: 10px;
     }
-    .checkbox label {
-        font-weight: 800 !important;
-        color: #000 !important;
-        font-size: 14px !important;
-        margin-bottom: 10px !important; 
-        margin-right: 5px !important; 
-        text-transform: uppercase;
+    .checkbox{
+        .styled-checkbox + label {
+            font-weight: 700;
+            color: #8c8c83; 
+        }
+    }
+    [type="radio"] + label{
+        font-weight: 700; 
+        color: #8c8c83 ! important;
     }
     .checkbox input[type="checkbox"]{
         display: none;
@@ -30,28 +32,27 @@ body {
         background-color: #fff;
         border: none;
     }
-
     .info-box-rent {
-        margin-top: 20px;
+        margin-top: 10px;
+        display: inline-block;
+        width: 100%;
+        font-size: 14px;
+        color: #8c8c83;
     }
     .register-page{  
-
         .register-banner {
             margin-bottom: 10px !important;
-
             .panel {
                 margin-bottom: 0;
-
                 .form-group{
                     h4 {
                         font-size: 18px;
                     }
-
                 }
             }
         }
     }
-    abel {
+    label {
         margin-bottom: 10px;
     }
     h6 {
@@ -71,16 +72,18 @@ body {
     }
     .more-button {
         text-align: center;
-        float: right;
+        float: right ! important;
         width: 100px;
+        label { 
+            margin-bottom: 0;
+        }
     }
     .files{
-        opacity:1;
+        opacity:1;  
         position: relative;
         z-index: 1;
-
     }
-    .files::after{
+    .files::after{ 
         opacity: 1;
         content: "Browser";
         display: inline-block;
@@ -91,19 +94,20 @@ body {
         background-color: #27bbe3;
         z-index: 11111;
         color: #fff;
-        padding: 11px 25px;
+        padding: 11px 28px;
         font-size: 14px;
         font-weight: 800;
         top: 0px;
     }
+    input[type="file"]:focus, input[type="radio"]:focus, input[type="checkbox"]:focus {
+    outline: 0px auto -webkit-focus-ring-color;
+    outline-offset: 0px;
+}
     .choose-button{
         display: inline-block;
         width: 100%;
         float: left;
         min-height: 40px;
-    }
-    .files{
-
     }
     .m-t{
         margin-top: 10px;
@@ -125,13 +129,13 @@ body {
             margin-right: 0;
         }
     }
-}
-
+}  
 .add-property {
-    .new-img-area {
+    .new-img-area { 
         float: left;
-        width: 100%;
+        width: 23%;
         position: relative;
+        margin: 0;
     }
     span.delete-image {
         position: absolute;
@@ -209,12 +213,9 @@ body {
         .register-banner {
             margin-bottom: 0px !important;
         }
-
-
     }
     .rent-page {
         padding-bottom: 10px;
-
         .register-page{ 
             .register-banner {
                 margin-bottom: 0px !important;
