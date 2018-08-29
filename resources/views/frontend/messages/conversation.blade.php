@@ -31,7 +31,7 @@
                                                 <div class="message-text">
                                                     {{$message->message}}
                                                 </div>
-                                            </div>
+                                            </div> 
                                             <p class="time-stamp"><i class="fa fa-check"></i>{{$message->created_at}}</p>
                                         </div>
                                         @php

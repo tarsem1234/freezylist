@@ -274,7 +274,7 @@
             margin-bottom: 0px;
         }
         .pagination {
-            margin-bottom: 20px;
+            margin-bottom: 25px; 
             margin-top: 0px;
         }
         .table-responsive {
@@ -430,10 +430,13 @@
         width: 100%; 
         margin-bottom: 20px;
     }
-    @media screen and (max-width: 767px) {            
+    @media screen and (max-width: 767px) { 
+        .form-field-input {
+        margin: 30px 0px;
+    }
         .panel {
-            padding: 10px ! important;
-            margin: 20px 0px;
+            padding: 15px ! important; 
+            margin: 30px 0px;
         }
     }
     @media screen and (max-width: 480px) {            
