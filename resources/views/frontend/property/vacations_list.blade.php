@@ -27,7 +27,6 @@
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 main-listing-div">
                                         <div class="listing-box">
-                                            <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
                                             <!-- Modal -->
                                             <div class="modal fade" id="myModal-2" role="dialog">
                                                 <div class="modal-dialog">
@@ -38,7 +37,7 @@
                                                         </div>
                                                         <div class=" btns-green-blue text-center">
                                                             <a href="#" class="btn btn-green">Confirm</a>
-                                                            <button type="button" class="btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                            <button type="button" class="btn btn-blue button" data-dismiss="modal">Cancel</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -53,7 +52,8 @@
                                                     <?php } ?>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 col-sm-12 no-padding">
+                                            <div class="col-md-6 col-sm-12">
+                                                <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
                                                 <div class="listing-div">
                                                     <h4>{{$property->property_name??'NA'}}</h4>
                                                     <p>Points Based Timeshare? :  {{config('constant.point_based_timeshare.'.$property->point_based_timeshare)??'NA'}}</p>

@@ -49,7 +49,7 @@ class PropertyRequest extends Request
         }
         if ($this->property_type == config('constant.property_type.3')) {
             $rules += [
-                'resort_name' => 'required',
+                'resort_name' => 'required|max:191',
                 'region' => 'required',
                 'subregion' => 'required',
                 'country' => 'required',
@@ -64,13 +64,13 @@ class PropertyRequest extends Request
             ];
         }
         if ($this->property_submit == 'Update') {
-            if (!empty($this->images)) {
+            if (isset($this->images) && !empty($this->images)) {
                 $rules += [
                     'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
                 ];
             }
         } else {
-            if (!empty($this->images)) {
+            if (isset($this->images) && !empty($this->images)) {
                 $rules += [
                     'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
                 ];
@@ -98,7 +98,7 @@ class PropertyRequest extends Request
         if (isset($data['property_submit']) && $data['property_submit'] == 'Update') {
             $storedImageCount  = PropertyImage::where('property_id',
                     $data['property_table_id'])->count();
-            $commingImageCount = count($data['images']);
+            $commingImageCount = count($data['images']??[]);
 
             if ($data['image_ids']) {
                 $deletedImageIds = explode(',', $data['image_ids']);
@@ -113,7 +113,7 @@ class PropertyRequest extends Request
             parent::merge(['limit' => $data['limit']]);
             return parent::all();
         }
-        $data['limit'] = count($data['images']);
+        $data['limit'] = count($data['images']??[]);
         parent::merge(['limit' => $data['limit']]);
         return parent::all();
     }

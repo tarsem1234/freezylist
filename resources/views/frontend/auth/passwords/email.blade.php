@@ -22,6 +22,9 @@
                             {{ Form::label('email', trans('validation.attributes.frontend.email'), ['class' => 'col-md-4 control-label']) }}
                             <div class="col-md-8">
                                 {{ Form::email('email', null, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                                @if(count($errors->get('email')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                                @endif
                             </div><!--col-md-6-->
                         </div><!--form-group-->
 
@@ -39,4 +42,21 @@
         </div><!-- row -->
     </div> <!-- wrapper -->
 </div> <!-- login -->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function(){
+        $('form').validate({
+            rules: {
+                email: true
+            },
+            messages: {
+                email: {
+                    required: "Please enter your email address",
+                    email: "Please enter valid email address"
+                }
+            }
+        });
+    });
+</script>
 @endsection

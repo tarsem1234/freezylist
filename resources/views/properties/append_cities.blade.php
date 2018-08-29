@@ -1,15 +1,9 @@
-<option value="">{{isset($usCities) ? "US Cities" : "Select City"}}</option>
+@if(isset($usCities))
+<option  value="">US Cities</option>
 @foreach($cities as $city)
 <option <?php
-if (!empty($cityName)) {
-    if ($city->city == $cityName) {
-        ?>
-            selected="selected"
-            <?php
-        } ?>value="{{$city->city_code}}">{{$city->city}}</option>
-    <?php } ?>
-        <?php if(isset($city_id)){
-        if ($city->id == $city_id) {
+if (isset($city_id)&&$city_id) {
+    if ($city->id == $city_id) {
         ?>
             selected="selected"
             <?php
@@ -17,3 +11,19 @@ if (!empty($cityName)) {
     }
     ?> value="{{$city->id}}">{{$city->city}}</option>
 @endforeach
+@endif
+
+@if(isset($nonUsCities))    
+<option value="">Select City</option>
+@foreach($cities as $city)
+<option <?php
+if (isset($cityName)&& $cityName) {
+    if ($city->city_code == $cityName) {
+        ?>
+            selected="selected"
+            <?php
+        }
+    }
+    ?>  value="{{$city->city_code}}">{{$city->city}}</option>
+@endforeach
+@endif

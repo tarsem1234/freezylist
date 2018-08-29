@@ -10,7 +10,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="register-banner">
-                        <div class="text">Add Property for Sale</div>
+                        <div class="text">@if(isset($property)) Edit @else Add @endif Property for Sale</div>
                     </div>
                 </div>
             </div>
@@ -25,7 +25,7 @@
 
                         @if(isset($property))
                         {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
-                        {{ Form::hidden('property_submit', 'update') }}
+                        {{ Form::hidden('property_submit', 'Update') }}
                         {{ Form::hidden('property_table_id', $property->id) }}
                         {{ Form::hidden('property_architecture_table_id', $property->architechture->id) }}
                         @else
@@ -114,10 +114,17 @@
                                     <div class="row">
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
+                                                @if(isset($property) && !empty($property->images))
+                                                <h6>Upload Photo :It's always a good idea to upload photos</h6>
+                                                <div class="new-img-area">
+                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                </div>
+                                                @else
                                                 <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
                                                 <div class="new-img-area">
                                                     <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                 </div>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>

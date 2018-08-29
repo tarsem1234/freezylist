@@ -27,12 +27,18 @@
                      <div class="col-md-12">
                         <span class="input-icon"><i class="fa fa-user" aria-hidden="true"></i></span>
                         {{ Form::email('email', null, ['class' => 'form-control icon-padding', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
+                        @if(count($errors->get('email')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                        @endif
                      </div><!--col-md-12-->
                   </div><!--form-group-->
                   <div class="form-group">
                      <div class="col-md-12">
                         <span class="input-icon"><i class="fa fa-lock"></i></span>
                         {{ Form::password('password', ['class' => 'form-control icon-padding', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.password')]) }}
+                        @if(count($errors->get('password')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('password'))}}</span>
+                        @endif
                      </div><!--col-md-12-->
                   </div><!--form-group-->
                   <div class="form-group">
@@ -63,4 +69,22 @@
       </div> <!-- row -->
    </div><!-- container -->
 </div><!-- login -->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function(){
+        $('form').validate({
+            rules: {
+                email: true
+            },
+            messages: {
+                email: {
+                    required: "Please enter your email address",
+                    email: "Please enter valid email address"
+                },
+                password: "Please enter your password"
+            }
+        });
+    });
+</script>
 @endsection

@@ -23,11 +23,11 @@
                 <div class="panel panel-default">
                     <div class="panel-body">
                         <!--<div class="panel-heading"></div>-->
-
                         @if(isset($property))
                         {{ Form::open(['route' => 'frontend.vacationUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         {{ Form::hidden('property_id', $property->id) }}
-                        {{ Form::hidden('property_submit', 'update') }}
+                        {{ Form::hidden('property_submit', 'Update') }}
+                        {{ Form::hidden('property_table_id', $property->id) }}
                         @else
                         {{ Form::open(['route' => 'frontend.vacationStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         @endif
@@ -274,7 +274,6 @@
                                 </div>
                             </div>
 
-
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
                                     <label for="checkin_day">Check-In Day : </label>
@@ -282,8 +281,8 @@
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
                                         <option  <?php
-                                        if (isset($property) && !empty($property->available_weeks)) {
-                                            if ($key == $property->available_weeks[0]->checkin_day) {
+                                        if (isset($property) && !empty($property->availableWeeks)) {
+                                            if ($key == $property->availableWeeks[0]->checkin_day) {
                                                 ?> selected="selected" <?php
                                                 }
                                             }
@@ -703,6 +702,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         var state_id = $('#state').attr('data-state_id');
         var countryId = $('#country').attr('data-country_id');  //stored database values
         console.log(state_id);
+        console.log(city_id);
         if (countryId) {
             var country_id = countryId;
         } else {
@@ -754,6 +754,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     success: function (response) {
                         $('#city').children('option').remove();
                         $('#city').append(response.cities);
+                        $('form').validate();
                     },
                     error: function (error) {
                     }
@@ -772,6 +773,10 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     success: function (response) {
                         $('#city').children('option').remove();
                         $('#city').append(response.cities);
+                        $('form').validate();
+                        $('#city').change(function () {
+                            $('#city-error').hide();
+                        });
                     },
                     error: function (error) {
                     }
@@ -809,12 +814,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 data: {
                     state_id: parseInt($('#state option').filter(':selected').val()),
                     country_id: parseInt($('#country option').filter(':selected').val()),
-                    city_name: city_name,
                 },
                 success: function (response) {
                     $('#city').prop('disabled', false);
                     $('#city').children('option').remove();
                     $('#city').append(response.cities);
+                    $('form').validate();
+                    $('#city').change(function () {
+                        $('#city-error').hide();
+                    });
                 },
                 error: function (error) {
                 }
@@ -865,6 +873,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                         $('#city').prop('disabled', false);
                         $('#city').children('option').remove();
                         $('#city').append(response.cities);
+                        $('form').validate();
                     },
                     error: function (error) {
                     }
