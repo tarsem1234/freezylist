@@ -248,15 +248,15 @@ class OfferController extends Controller
                     }])->first();
         }
         $offerArray = [
-            'offer_id'=> $offer->id,
-            'type'=>$offer->property->property_type
+            'offer_id' => $offer->id,
+            'type' => $offer->property->property_type
         ];
 
         Session::forget('OFFER');
         Session::forget('PROPERTY');
-        
-        Session::put('OFFER',$offerArray);
-        Session::put('PROPERTY',$offer->property_id);
+
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $offer->property_id);
         return view('frontend.offer.sent_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
     }
@@ -277,13 +277,13 @@ class OfferController extends Controller
         }
 
         $offerArray = [
-            'offer_id'=> $offer->id,
-            'type'=>$offer->property->property_type
+            'offer_id' => $offer->id,
+            'type' => $offer->property->property_type
         ];
         Session::forget('OFFER');
         Session::forget('PROPERTY');
-        Session::put('OFFER',$offerArray);
-        Session::put('PROPERTY',$offer->property_id);
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $offer->property_id);
 
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
@@ -309,7 +309,9 @@ class OfferController extends Controller
 
             if (isset($rentOffer) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
                 if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
-
+                    if ('frontend.acceptRent.offer' == \Request::route()->getName()) {
+                        return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer has been accepted.');
+                    }
                     return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                 }
             }
@@ -327,9 +329,10 @@ class OfferController extends Controller
     private function _getSaleOffer($id)
     {
         $saleOffer = SaleOffer::where('id', $id)
-            ->where(function($query){
-                    $query->where('owner_id',Auth::id())->orWhere('sender_id',Auth::id());
-                })
+            ->where(function($query) {
+                $query->where('owner_id', Auth::id())->orWhere('sender_id',
+                    Auth::id());
+            })
             ->whereHas('property')
             ->with('property')
             ->first();
@@ -339,9 +342,10 @@ class OfferController extends Controller
     private function _getRentOffer($id)
     {
         $rentOffer = RentOffer::where('id', $id)
-            ->where(function($query){
-                    $query->where('owner_id',Auth::id())->orWhere('buyer_id',Auth::id());
-                })
+            ->where(function($query) {
+                $query->where('owner_id', Auth::id())->orWhere('buyer_id',
+                    Auth::id());
+            })
             ->whereHas('property')
             ->with('property')
             ->first();

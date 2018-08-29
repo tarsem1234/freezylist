@@ -123,6 +123,8 @@
                   if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
                      ?>
                      <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left-right">Accept</button>
+
+
                      <div class="row modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
                         <div class="modal-dialog accept-modal-text">
                            <div class="modal-content nested-div">
@@ -136,6 +138,9 @@
                                           <div id="usersignip-form">
                                              <div class="form-group">
                                                 <div class="col-sm-12 modal-body-content">
+                                                    @if($offer->property->property_type == 1)
+                                                   <p>Are you sure you want to accept this offer?</p>
+                                                   @else
                                                    <h4>Congratulations on your offer!</h4>
                                                    <p>Before accepting this offer, it is very important that you verify a few important items.</p>
                                                    <h4>In the "My Account" => "My Listings" => "For Sale" section of your menu options, please ensure the following items are correct:</h4>
@@ -158,8 +163,14 @@
                                                    </ul>
                                                    <p class="font-weight">Upon accepting this offer, you WILL NOT be able to modify any listing information on this property!</p>
                                                    <p>Would you like to accept this offer? </p>
+                                                   @endif
                                                    <div class="btns-green-blue btns-text-align-right">
+
+                                                    @if($offer->property->property_type == 1)
+                                                      <a href="{{route('frontend.acceptRent.offer',$offer->id)}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>
+                                                   @else
                                                       <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>
+                                                   @endif
                                                       <input type="button" class="btn btn-blue button" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel">
                                                    </div>
                                                 </div>
@@ -384,6 +395,9 @@
       });
       $('#buyer_decline_counter').click(function () {
          $('#buyer_counter-offer').toggle();
+      });
+      $('#toggleclose').click(function () {
+         $('#flip_counter-offer').hide();
       });
    });
 </script>
