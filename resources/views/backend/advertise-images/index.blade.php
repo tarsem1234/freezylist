@@ -18,7 +18,6 @@
          <a href="advertise-images/create" class="btn btn-primary btn-xs">Add Images</a>
       </div>  
    </div>
-
    <div class="box-body">
       <div class="table-responsive">  
          <table id="advertise-image-table" class="table table-condensed table-hover">

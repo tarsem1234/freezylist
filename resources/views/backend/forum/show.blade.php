@@ -15,7 +15,6 @@
 <div class="box box-success">
     <div class="box-header with-border">
         <h3 class="box-title">All Forum Replies</h3>
-
         <div>
             <p class="pull-left">
                 <span class="bld">{{ $forumDetails->topic }} : </span><span>{{ $forumDetails->detail}}</span>

@@ -184,7 +184,6 @@
       @endif
    </div><!-- /.box-body -->
 </div><!--box-->
-
 <div class="box box-success">
    <div class="box-body">
       <div class="pull-left">
@@ -197,7 +196,6 @@
       <div class="clearfix"></div>
    </div><!-- /.box-body -->
 </div><!--box-->
-
 @if ($user->id == 1)
 {{ Form::hidden('status', 1) }}
 {{ Form::hidden('assignees_roles[0]', 1) }}

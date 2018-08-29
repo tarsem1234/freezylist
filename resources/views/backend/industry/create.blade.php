@@ -51,7 +51,6 @@
       </div>
    </div>    
 </div>
-
 <div class="box box-info  create-edit-cancel-btn">
    @if( isset($industry) )
    {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}

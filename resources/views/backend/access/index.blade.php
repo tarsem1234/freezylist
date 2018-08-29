@@ -20,7 +20,6 @@
          @include('backend.access.includes.partials.user-header-buttons')
       </div><!--box-tools pull-right-->
    </div><!-- /.box-header -->
-
    <div class="box-body">
       <div class="table-responsive">
          <table id="users-table" class="table table-condensed table-hover">

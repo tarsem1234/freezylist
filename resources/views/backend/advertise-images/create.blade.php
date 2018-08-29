@@ -14,7 +14,6 @@
 
       </div>  
    </div>
-
    <div class="box-body">
       <div class="container">
          {{ Form::open(['route' => 'admin.advertise-images.store' ,'method' => 'POST','class' => 'form-horizontal','files' => 'true']) }}
