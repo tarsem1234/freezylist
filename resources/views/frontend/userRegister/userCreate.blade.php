@@ -181,10 +181,10 @@ $(document).ready(function () {
                 email: true
             },
             password: {
-                minlength: 5
+                minlength: 6
             },
             password_confirmation: {
-                minlength: 5,
+                minlength: 6,
                 equalTo: "#user_password"
             },
             share_profile: {
@@ -199,11 +199,11 @@ $(document).ready(function () {
             email: "Please enter valid email address",
             password: {
                 required: "Please provide a password",
-                minlength: "Your password must be at least 5 characters long"
+                minlength: "Your password must be at least 6 characters long"
             },
             password_confirmation: {
                 required: "Please provide a password",
-                minlength: "Your password must be at least 5 characters long",
+                minlength: "Your password must be at least 6 characters long",
                 equalTo: "Please enter the same password as above"
             },
             phone_no: "Please enter your phone number",
@@ -220,6 +220,7 @@ $(document).ready(function () {
             if (element.is(":radio"))
             {
                 error.appendTo(element.parents('.form-group'));
+                error.css("padding-left","15px");
             } else
             { // This is the default behavior 
                 error.insertAfter(element);

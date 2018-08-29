@@ -1,7 +1,6 @@
-@import "common.scss";
 @import "forum.scss";
 @import "login.scss";
-body { 
+body {  
     background-color: #f6f6f6 !important;  
 }
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
@@ -183,7 +182,7 @@ body {
             padding-right: 0;
         }
         .right-dashboard-div-text {
-            padding: 10px ;
+            padding: 15px ;
             margin: 0px;
         }
         .button-div {
@@ -203,6 +202,57 @@ body {
         }
     }
 }
+/******** conversation-page css starts here ***********/
+.conversation-page{
+    .panel {
+        margin: 0;
+    }
+    .chat-widget {
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        border: none;
+        .message{
+            margin-bottom: 0;
+            margin-right: 10px;       
+        .message-text {
+            border-radius: 8px;
+            border: 1px solid #f0f0f0;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+    }
+    .panel-body {
+        border-bottom: 0px solid #ccc;
+        margin-top: 20px;
+        padding: 0;
+    }
+
+    #style-6::-webkit-scrollbar
+    {
+        width: 10px;
+        background-color: #F5F5F5;
+    }
+
+/*    #scrollbar::-webkit-scrollbar-thumb
+    {
+        background-color: #F90;	
+        background-image: -webkit-linear-gradient(45deg,
+            rgba(255, 255, 255, .2) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, .2) 50%,
+            rgba(255, 255, 255, .2) 75%,
+            transparent 75%,
+            transparent)
+    }*/
+
+ 
+}
+.panel-footer {
+    padding: 0;
+}
+
+} 
 /******** create new topic page css starts here ***********/
 .create-topic {
     .form-group textarea.form-control {
@@ -447,7 +497,7 @@ td.active {
         margin-top: 20px;
     }
     .bottom_btns {
-        margin: 30px 0px;
+        margin: 20px 0px;
         width: 100%;
         display: inline-block;
         text-align: right;
@@ -501,6 +551,10 @@ td.active {
                     } 
                 }
             }
+        }
+        .mar-left-right{
+            margin-left: 10px;
+            margin-right: 10px; 
         }
     }
     h4 {
@@ -585,7 +639,16 @@ td.active {
         }
     }
 
+}  
+.summary{ 
+    .bottom_btns {
+        margin: 0px 0px 20px;
+    }
+    td {
+        text-align: left;
+    }
 }
+
 /***************************   listing-page  ****************************/
 .listing{
     .listing-box {
@@ -795,16 +858,34 @@ td.active {
     .network-search-div{
         margin-bottom: 20px;
     }
+    .offers-page{
+        .bottom_btns a {
+            margin: 10px 0px;
+        }
+    } 
 } 
 @media screen and (max-width: 480px) {
     .listing-box {
         padding: 0 ;
         margin: 0 ;
     }
-
+}
+@media screen and (max-width: 400px) {
+    .lager-content-button{
+        .btns-green-blue a{
+            padding: 15px 27px; 
+        } 
+    }
 }
 
-/*learning-ceneter*/
+@media screen and (max-width: 420px) {
+    .lager-content-button{
+        .btns-green-blue a{
+            padding: 15px 7px;  
+        } 
+    }
+
+}/*learning-ceneter*/
 .learning-center {
     .lc_hr {
         height: 0px !important;
@@ -888,7 +969,7 @@ td.active {
     }
     .m-zero {
         margin: 0;
-    }
+    } 
     .p-zero {
         padding: 0;
     }

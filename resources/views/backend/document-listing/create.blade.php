@@ -35,7 +35,7 @@
                {{ Form::label('state', 'State:') }}
             </div>
             <div class="col-sm-5">
-               <select name="state" id="state" class="form-control title-input">
+               <select name="state" id="state" class="form-control title-input" required>
                   @if( isset($document) )
                   <option value="{{ $document->state->id }}">{{ $document->state->state }}</option>
 
@@ -65,9 +65,9 @@
                <div class="form-control title-input">
                   {{ $document->document }}
                </div>
-               {{ Form::file('document') }}
+               {{ Form::file('document',['required'=>'required']) }}
                @else
-               {{ Form::file('document') }}
+               {{ Form::file('document',['required'=>'required']) }}
                @endif
                @if(count($errors->get('document')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('document') }}</span>

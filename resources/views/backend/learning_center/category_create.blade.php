@@ -41,7 +41,7 @@
                {{ Form::label('Category', 'Category Name:') }}
             </div>
             <div class="col-sm-8">
-               {{ Form::text('category', null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Category Name']) }}
+               {{ Form::text('category', null,  ['class' => 'form-control title-input','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Category Name']) }}
                @if(count($errors->get('category')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('category') }}</span>
                @endif
@@ -52,7 +52,7 @@
                {{ Form::label('description', 'Category Description:') }}
             </div>
             <div class="col-sm-8">
-               {{ Form::textarea('description',null,['id' => 'ckeditor' ,'class' => 'form-control textarea', 'maxlength' => '191', 'placeholder' => 'Category Description']) }}
+               {{ Form::textarea('description',null,['id' => 'ckeditor' ,'class' => 'form-control textarea','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Category Description']) }}
                @if(count($errors->get('description')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('description') }}</span>
                @endif

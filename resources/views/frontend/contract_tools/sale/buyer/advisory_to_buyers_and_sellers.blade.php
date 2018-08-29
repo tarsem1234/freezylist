@@ -27,10 +27,10 @@
                                     </div>
 
                                     <div class="form-group">                                         
-                                           <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" type="text" readonly="readonly">
+                                           <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" type="number" readonly="readonly">
+                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" readonly="readonly">
                                     </div>
                                     <input type="text" class="form-control" value="{{$offer->buyer->user_profile?$offer->buyer->user_profile->full_name:$offer->buyer->business_profile->company_name}}" readonly="readonly" placeholder="freezylist buyer name">
                                     <input type="text" class="form-control" value="{{$offer->seller->user_profile?$offer->seller->user_profile->full_name:$offer->seller->business_profile->company_name}}" readonly="readonly" placeholder="freezylist seller name">

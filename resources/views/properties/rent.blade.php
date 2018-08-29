@@ -44,27 +44,27 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
-                                    <input type="number" id="postal_code" class="form-control" value="{{ findZipCode($property->zip_code_id) }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
+                                    <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                 </div>
                             </div>
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State</label>
-                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ findState($property->state_id) }}" aria-required="true">
+                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true">
                                     <input type="hidden" id="state_short" name="state_short" value="">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>City</label>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ getCityName($property->city_id) }}" name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>County</label>
-                                    <input type="text" id="county" class="form-control not-allow" value="{{ findCounty($property->county_id)??"" }}" name="county" aria-required="true">
+                                    <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
                                 </div>
                             </div>
 
@@ -91,7 +91,7 @@
                                 <h4>Are Pets Welcome?</h4>
                                 <input type="radio" value="{{ config('constant.pets_welcome.1') }}" <?php if (isset($property)) { ?> checked="{{ $property->pets == 1 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.1') }}"  name="pets_welcome">
                                 <label for="pets-{{ config('constant.pets_welcome.1') }}">yes</label>
-                                <input type="radio" value="{{ config('constant.pets_welcome.0') }}" <?php if (isset($property)) { ?>  checked="{{ $property->pets == 0 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.0') }}"  name="pets_welcome">
+                                <input type="radio" value="{{ config('constant.pets_welcome.0') }}" <?php if (isset($property)) { ?>  checked="{{ $property->pets == 0 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.0') }}"  name="pets_welcome" checked>
                                 <label for="pets-{{ config('constant.pets_welcome.0') }}">no</label>
                             </div><!--col-md-12-->
 
@@ -103,6 +103,10 @@
                                     if (isset($property)) {
                                         if ($key == $property->lease_term) {
                                             ?> checked="checked" <?php
+                                               }
+                                           } else {
+                                               if ($key == 1) {
+                                                   ?> checked="checked" <?php
                                                }
                                            }
                                            ?>  value="{{ $lease }}">
@@ -215,7 +219,7 @@
                                                     }
                                                     ?> value="<?php
                                                     if ($i == 10) {
-                                                        echo $i."+";
+                                                        echo $i . "+";
                                                     } else {
                                                         echo $i;
                                                     }
@@ -307,6 +311,10 @@
                                             if ($key == $property->architechture->basement) {
                                                 ?> checked="checked" <?php
                                                    }
+                                               } else {
+                                                   if ($key == 4) {
+                                                       ?> checked="checked" <?php
+                                                   }
                                                }
                                                ?>  id="basement-{{$base}}" name="basement">
                                         <label for="basement-{{$base}}">{{$base}}</label>
@@ -325,9 +333,7 @@
                                             <input class="styled-checkbox" <?php
                                             if (isset($property)) {
                                                 foreach ($property->additional_information as $savedInterest) {
-                                                    if ($savedInterest->name == $cat->name
-                                                        && $savedInterest->parent_name
-                                                        == $information->name) {
+                                                    if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
                                                         ?> checked="checked" <?php
                                                            }
                                                        }
@@ -485,7 +491,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 {{ Html::script('js/property.js') }}
 <script>
     $(document).ready(function () {
-        var schools = "{{$property->architechture->school_id}}";
+        var schools = "{{isset($property)?$property->architechture->school_id:''}}";
         var schoolsIds = schools.split(',');
         var isSelected = $('#school_district option').filter(':selected').val();
         if (isSelected) {
