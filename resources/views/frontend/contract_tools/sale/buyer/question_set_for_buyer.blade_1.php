@@ -11,7 +11,7 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
                     @if(isset($sellerQuestionnaire))
                     {{ Form::open(['route' => ['frontend.saveSellerQuestionnaire',$sellerQuestionnaire->id],'id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}

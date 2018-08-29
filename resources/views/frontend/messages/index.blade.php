@@ -19,48 +19,50 @@
                                 </div>
                             </div>
                             <div class="col-md-12"> 
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                        <th>Message From</th>
-                                        <th>Last Message Date</th>
-                                        <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse($messages as $index => $message)
-                                        @php $msg =  $message->first() @endphp
-                                        <tr>
-                                        <td>{{$msg->fromUser->full_name}}</td>
-                                        <td>{{$msg->created_at}}</td>
-                                        <td>
-                                        <a href="{{route('frontend.messages.conversation', encrypt($msg->user_id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
-                                        <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#myModal" title="Delete"><i class="fa fa-trash-o"></i> </span>
-                                        <!-- Modal -->
-                                        <div id="myModal" class="modal fade" role="dialog">
-                                            <div class="modal-dialog">
+                                @if($messages->count() > 0)
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                            <th>Message From</th>
+                                            <th>Last Message Date</th>
+                                            <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($messages as $index => $message)
+                                            @php $msg =  $message->first() @endphp
+                                            <tr>
+                                            <td>{{$msg->fromUser->full_name}}</td>
+                                            <td>{{$msg->created_at}}</td>
+                                            <td>
+                                                <a href="{{route('frontend.messages.conversation', encrypt($msg->user_id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#myModal" title="Delete"><i class="fa fa-trash-o"></i> </span>
+                                            <!-- Modal -->
+                                            <div id="myModal" class="modal fade" role="dialog">
+                                                <div class="modal-dialog">
 
-                                                <!-- Modal content-->
-                                                <div class="modal-content">
-                                                    <div class="modal-body">
-                                                        <p>Are you sure you want to delete this message?</p>
-                                                    </div>
-                                                    <div class="text-center btns-green-blue small-buttons">
-                                                        <a href="#" type="button" class="btn btn-green">Confirm</a>
-                                                        <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                    <!-- Modal content-->
+                                                    <div class="modal-content">
+                                                        <div class="modal-body">
+                                                            <p>Are you sure you want to delete this message?</p>
+                                                        </div>
+                                                        <div class="text-center btns-green-blue small-buttons">
+                                                            <a href="#" type="button" class="btn btn-green">Confirm</a>
+                                                            <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                        </div>
                                                     </div>
                                                 </div>
-
                                             </div>
-                                        </div>
-                                        </td>
-                                        </tr>
-                                        @empty
-                                        <tr><td class="no-data">There are no messages for you.</td></tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-<!--                                <h4 class="no-data">There are no messages for you.</h4>-->
+                                            </td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div><!-- table-responsive -->
+                                @else
+                                <h4 class="no-data">There are no messages for you.</h4>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -70,7 +72,6 @@
     </div>
 </div>
 @endsection
-
 @section('after-scripts')
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}

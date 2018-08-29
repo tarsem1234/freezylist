@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('thankyou purchase agreement by buyer'))
+@section ('title', ('Thankyou Purchase Agreement By Buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
@@ -10,7 +10,7 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
                     <div class="heading-text">
                   <h2>Step 2 of 6: Property Condition Disclaimer</h2>

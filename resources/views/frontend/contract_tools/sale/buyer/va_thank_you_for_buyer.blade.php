@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Thankyou Purchase Agreement By Buyer'))
+@section ('title', ('Thankyou Buyer For Pd'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
@@ -10,10 +10,10 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div"> 
                     <div class="heading-text">
-                        <h2> Step 6 of 6: Purchase and Sale Agreement Review</h2>
+                        <h2> Step 6 of 6: Purchase and Sale Agreement Review (Draft)</h2>
                     </div>
                     <div class="para-text">
                         <p class="first-child">Congratulation, this is your last step! </p>

@@ -1,0 +1,174 @@
+@extends ('frontend.layouts.app')
+@section ('title', ('Update Sale Agreement Byseller Contract'))
+@section('after-styles')
+{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
+@endsection
+@section('content')
+<div class="container purchase-sale-agreement-review contract-tools-seller-common">
+    <div class="row">
+        <div class="col-sm-12"> 
+            <div class="sidebar">
+                @include('frontend.includes.sidebar')
+            </div>
+            <div class="col-md-9 col-sm-8">
+                <div class="nested-div register-page"> 
+                    <div class="heading-text">
+                        <h2>PURCHASE AND SALE AGREEMENT</h2>
+                    </div>
+                    <div class="para-text row">  
+                        <form>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <h5  class="first-child">(a) BUYER NAME(s):  </h5>
+                                    @if($offer && $offer->buyer->user_profile)
+                                    <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
+                                    @elseif($offer && $offer->buyer->business_profile)
+                                    <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
+                                    @endif
+                                    <h5>(b) SELLER NAME(s):  </h5>
+                                    @if($offer && $offer->seller->user_profile)
+                                    <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
+                                    @elseif($offer && $offer->buyer->business_profile)
+                                    <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
+                                    @endif
+
+                                    <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
+                                    <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt??"") . ", ".($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                    </div>
+                                    <div class="form-group">                                         
+                                        <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
+                                    </div>
+                                    <div class="form-group">               
+                                        <input id="postal_code" class="form-control" min="0" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" type="number" readonly="readonly">
+                                    </div>
+                                </div><!--col-md-12-->
+                            </div>
+                            <div class="include-text">
+                                @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text',['offer'=>$offer])
+                            </div>
+                            <div class="lease-agreement-inner-box">
+                                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                    <div class="heading-text-buyer">
+                                        <h3>BUYER DETAILS:</h3>
+                                    </div>                                   
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="buyer-details">
+                                        <div class="buyer-details-div">
+                                            <div class="form-group"> 
+                                                <label>BUYER NAME:</label>
+                                                <input class="form-control" id="" value="<?php
+                                                if (isset($offer->buyer->user_profile)) {
+                                                    $firstName = $offer->buyer->user_profile->first_name;
+                                                    $middleName = $offer->buyer->user_profile->middle_name;
+                                                    $lastName = $offer->buyer->user_profile->last_name;
+                                                    if ($middleName) {
+                                                        echo $firstName . " " . $middleName . " " . $lastName;
+                                                    } else {
+                                                        echo $firstName . " " . $lastName;
+                                                    }
+                                                }
+                                                ?>" readonly="readonly">
+                                                <label>BUYER SIGNATURE:</label>
+                                                <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">                                               
+                                                <label>Date:</label>
+                                                <input class="form-control" id="sd-buyer-date" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'Y-m-d'):"" }}">
+                                                <label>Time:</label>
+                                                <input class="form-control" id="sd-buyer-time" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'H:i a'):"" }}">
+                                                <label>IP ADDRESS:</label>
+                                                <input class="form-control" id="sd-buyer-ip" readonly="readonly" value="{{ $offer->signature->ip??"" }}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                    <div class="heading-text-seller">
+                                        <h3>SELLER DETAILS:</h3>
+                                    </div>
+                                    <div class="seller-details">
+                                        <div class="seller-details-div">
+                                            <div class="form-group"> 
+                                                <label>SELLER NAME:</label>
+                                                <input id="city" class="form-control" id="" value="<?php
+                                                if (isset($offer->seller->user_profile)) {
+                                                    $firstName = $offer->seller->user_profile->first_name;
+                                                    $middleName = $offer->seller->user_profile->middle_name;
+                                                    $lastName = $offer->seller->user_profile->last_name;
+                                                    if ($middleName) {
+                                                        echo $firstName . " " . $middleName . " " . $lastName;
+                                                    } else {
+                                                        echo $firstName . " " . $lastName;
+                                                    }
+                                                }
+                                                ?>" readonly="readonly">
+                                                <label>SELLER SIGNATURE:</label>
+                                                <input id="city" class="form-control intro" id="" readonly="readonly" value="">
+                                                <!-- signature-modal -->
+                                                <div class="signature">                                              
+                                                    <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal">Affix Signature</button>
+                                                    <!-- Modal -->
+                                                    <div id="myModal" class="modal fade dashboard-page" role="dialog">
+                                                        <div class="modal-dialog">
+                                                            <!-- Modal content-->
+                                                            <div class="modal-content signature-model">                                                               
+                                                                <h4 class="modal-title">freezylist.lusites.xyz says</h4>
+                                                                <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>                                                                                                                                                                                         
+                                                                <div class="btns-green-blue text-center small-buttons">
+                                                                    <button type="button" id="sd-buyer-signature-ok" class="button btn btn-green" data-dismiss="modal">Ok</button>
+                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                                </div>
+                                                            </div>
+                                                        </div><!-- modal-dialog -->
+                                                    </div><!-- myModal --> 
+                                                </div>
+                                                <label>Date:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <label>Time:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <label>IP ADDRESS:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="seller-details">
+                                        <div class="seller-details-div">
+                                            <div class="form-group"> 
+                                                <label>SELLER NAME:</label>
+                                                <input id="city" class="form-control" id="" value="<?php
+                                                if (isset($offer->seller->user_profile)) {
+                                                    $firstName = $offer->seller->user_profile->first_name;
+                                                    $middleName = $offer->seller->user_profile->middle_name;
+                                                    $lastName = $offer->seller->user_profile->last_name;
+                                                    if ($middleName) {
+                                                        echo $firstName . " " . $middleName . " " . $lastName;
+                                                    } else {
+                                                        echo $firstName . " " . $lastName;
+                                                    }
+                                                }
+                                                ?>" readonly="readonly">
+                                                <label>SELLER SIGNATURE:</label>
+                                                <input id="city" class="form-control intro" id="" readonly="readonly" value="">
+                                                <label>Date:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <label>Time:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <label>IP ADDRESS:</label>
+                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                            </div>
+                                        </div>
+                                    </div> 
+                                </div>                                                              
+                            </div>                                                                                    
+                            <div class="btns-green-blue col-lg-12">
+                                <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" class="btn btn-blue">Submit</a>
+                            </div><!--</btns-green-blue>-->
+                        </form>
+                    </div>
+                </div>
+            </div> 
+        </div><!--</col>-->
+    </div><!--</row>-->
+</div><!--</contract-tools-seller-common>-->
+@endsection

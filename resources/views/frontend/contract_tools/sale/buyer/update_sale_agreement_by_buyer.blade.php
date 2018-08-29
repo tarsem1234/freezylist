@@ -1,5 +1,5 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Update Sale Agreement Byseller Contract'))
+@section ('title', ('Update Sale Agreement By Buyer Contract'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
@@ -10,7 +10,7 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
                         <h2>PURCHASE AND SALE AGREEMENT</h2>

@@ -10,7 +10,7 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page">
                     <div class="heading-text">
                         <h2> Step 1 of 6: Advisory to Buyers and Sellers</h2>

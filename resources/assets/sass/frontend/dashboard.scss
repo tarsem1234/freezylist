@@ -6,6 +6,11 @@ body {
 /*@media screen and (-webkit-min-device-pixel-ratio:0) {
     .green::before {border-bottom: 33px solid #91c815;}
 }*/
+.error { 
+    display: none;
+    font-size: 12.5px;
+    color: #ff0000;
+}
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
@@ -211,46 +216,45 @@ body {
         -webkit-box-shadow: none;
         box-shadow: none;
         border: none;
+        #message {
+            border-radius: 5px;
+            background: #27bbe3; 
+            color: #Fff;
+        }
         .message{
             margin-bottom: 0;
             margin-right: 10px;       
-        .message-text {
-            border-radius: 8px;
-            border: 1px solid #f0f0f0;
-            -webkit-box-shadow: none;
-            box-shadow: none;
+            .message-text {
+                border-radius: 8px;
+                border: 1px solid #f0f0f0;
+                -webkit-box-shadow: none;
+                box-shadow: none; 
+            }
+            .time-stamp {
+                text-align: right;
+                color: #25bbe2; 
+                font-size: 13px;
+                margin: 5px 0px 20px;
+            }
+        }
+        .panel-body {
+            border-bottom: 0px solid #ccc;
+            margin-top: 20px; 
+            padding: 0;
         }
     }
-    .panel-body {
-        border-bottom: 0px solid #ccc;
-        margin-top: 20px;
+    .text-box {
+        position: relative;
+
+        .send-button{
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+        }
+    } 
+    .panel-footer {
         padding: 0;
     }
-
-    #style-6::-webkit-scrollbar
-    {
-        width: 10px;
-        background-color: #F5F5F5;
-    }
-
-/*    #scrollbar::-webkit-scrollbar-thumb
-    {
-        background-color: #F90;	
-        background-image: -webkit-linear-gradient(45deg,
-            rgba(255, 255, 255, .2) 25%,
-            transparent 25%,
-            transparent 50%,
-            rgba(255, 255, 255, .2) 50%,
-            rgba(255, 255, 255, .2) 75%,
-            transparent 75%,
-            transparent)
-    }*/
-
- 
-}
-.panel-footer {
-    padding: 0;
-}
 
 } 
 /******** create new topic page css starts here ***********/
@@ -418,6 +422,9 @@ td.active {
         font-size: 38px;
         color:#fb9678;
         line-height: 38px;
+        i.fa {
+            cursor: pointer;
+        }
     }
     .profile-usermenu li {
         list-style: none;
@@ -501,9 +508,7 @@ td.active {
         width: 100%;
         display: inline-block;
         text-align: right;
-        a{
-            margin: 30px 0px;
-        }
+        margin: 40px 0px 60px;
         .accept-modal {
             .accept-modal-text {
                 margin-top: 30px !important;
@@ -656,6 +661,18 @@ td.active {
         display: inline-block;
         padding: 20px 0 10px;
         margin: 0 20px;
+        .listing-div{
+            padding-top: 5px;
+        }
+        a.btn {
+            border-color: transparent;
+        }
+        a.btn:hover {
+            border-color: #25bbe2;
+        }
+        a.btn-green:hover {
+            border-color: #92c800;
+        }
     }
     .table{
         tbody {
@@ -680,7 +697,7 @@ td.active {
         margin-top: 20px;
     }
     .listing-div-img {
-        padding: 5px 0px;
+        padding: 5px 0px 5px 15px;
     }
     .green,.black {
         color: #fff;
@@ -854,7 +871,7 @@ td.active {
     } 
     .cross-div {
         margin: 10px ;
-    }
+    }  
     .network-search-div{
         margin-bottom: 20px;
     }
@@ -981,3 +998,4 @@ td.active {
     border: 1px solid #25bbe2 !important;
 }
 /*end*/
+ 

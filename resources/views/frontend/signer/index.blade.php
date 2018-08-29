@@ -95,8 +95,7 @@
                                             <?php } ?>
                                         </tbody>
                                     </table><!--table-->
-
-                                </div><!-- col-md-12 -->
+                                </div><!-- table-responsive -->
                             <?php } ?>
                         </div>
                     </div>

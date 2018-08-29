@@ -2,14 +2,13 @@
 @section ('title', ('Summary Key Terms For Buyer'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-{{ Html::style(mix('css/contract_tools.css')) }} 
 @endsection
 @section('content')
-<div class="container register-page offers-page">
+<div class="offers-page summary">
     <div class="container">
-        <div class="row col-lg-12">
-            <div> <h4>Recieved To : aman singh mohalia</h4></div>
-            <div id="mymessagesviewreply-box">
+        <div class="col-lg-12">
+            <div> <h4>Summary of Terms</h4></div>
+            <div id="mymessagesviewreply-box"> 
                 <div>
                     <table>
                         <tbody>
@@ -92,16 +91,44 @@
                         <div class="checkbox"> 
                             <p class="align-left"><strong>I HAVE REVIEWED THE ABOVE (SUMMARY) TERMS AND AGREE THIS INFORMATION IS CORRECT TO THE BEST OF MY KNOWLEDGE. FURTHER, I UNDERSTAND THAT FREEZYIST.COM IS NOT PROVIDING LEGAL GUIDANCE AND RECOMMENDS I CONSULT WITH AN ATTORNEY REGARDING THESE AND OTHER RELEVANT LEGAL MATTERS.</strong>
                             </p>
-                            <input type="checkbox" class="styled-checkbox"  data-rule-required="true" name="agree" id="agree" value="Y" required="required" aria-required="true">
-                            <label for="agree"><b>I Understand and Agree</b></label>
+                            <input type="checkbox" class="styled-checkbox for-agree" data-rule-required="true" name="agree" id="agree" value="Y" required="required" aria-required="true">
+                            <label for="agree" id="agree_label"><b>I Understand and Agree</b></label>
+                            <label class="error" id="agree-error">Please check this to proceed</label>
                         </div>                                    
-                    </div>                     
-                    <div class="bottom_btns pull-right btns-green-blue">
-                        <a href="{{route('frontend.thankYouAcceptOffer')}}" class="btn btn-blue">Proceed To Review Documents</a> 
+                    </div>
+                    <div class="lager-content-button">
+                        <div class="bottom_btns pull-right btns-green-blue">
+                            <a href="{{route('frontend.thankYouAcceptOffer')}}" id="proceed-review" class="btn btn-blue">Proceed To Review Documents</a> 
+                        </div>
                     </div>
                 </div>
             </div> 
         </div><!--</row>-->
     </div><!--</container>-->
 </div><!--</offers-page>-->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function () {
+        $("#proceed-review").click(function (e) {
+            if ($('.for-agree').is(':checked')) {
+                $('#agree-error').hide();
+            } else {
+                $('#agree-error').css("display", "block");
+                return false;
+            }
+        });
+
+        $('#agree_label').mouseup(function () {
+            if ($('.for-agree').prop("checked") === true) {
+                console.log("hi");
+                $('#agree-error').css("display", "block");
+            } else if ($('.for-agree').prop("checked") === false) {
+                console.log("hiiiii");
+                $('#agree-error').hide();
+            }
+        });
+    });
+    
+</script>
 @endsection

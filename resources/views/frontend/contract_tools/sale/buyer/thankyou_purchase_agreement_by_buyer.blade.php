@@ -6,17 +6,17 @@
 @section('content') 
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
-        <div class="col-sm-12"> 
+        <div class="col-md-12"> 
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-sm-9">
+            <div class="col-md-9 col-sm-8">
                 <div class="nested-div"> 
                     <div class="heading-text">
                         <h2>Congratulation</h2>
                     </div>
                     <div class="para-text">
-                        <h5 class="first-child"><b>Excellent, you have completed your review!</h5>
+                        <h5 class="first-child">Excellent, you have completed your review!</h5>
                         <p>The next step is to electronically sign your documents - Are you Ready?</p>
                         <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!</p>  
                         <p><a href="{{route('frontend.summaryKeyTermsForBuyer')}}">Ready? Sign Here!</a></p>
