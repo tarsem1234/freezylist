@@ -14,7 +14,7 @@
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9 col-sm-8 congratulations-on-your-offer-text">
+         <div class="col-md-9 col-sm-8 congratulations-on-your-offer-text">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Congratulations on your Offer!</h2>

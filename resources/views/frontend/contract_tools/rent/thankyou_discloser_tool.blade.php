@@ -14,7 +14,7 @@
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9">
+         <div class="col-md-9 col-sm-8">
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Step 5 of 5: Lease Agreement Review (Draft)</h2>

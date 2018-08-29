@@ -11,7 +11,7 @@
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9">
+         <div class="col-md-9 col-sm-8">
             <div class="nested-div">
                {{ Form::open(['id'=>'question-signer-rent-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
                <div id="question-seller-step1">
