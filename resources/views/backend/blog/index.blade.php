@@ -20,7 +20,6 @@
          <a href="blogs/create" class="btn btn-primary btn-xs">Add Blog</a>
       </div>  
    </div>
-
    <div class="box-body">
       <div class="table-responsive">  
          <table id="blog-table" class="table table-condensed table-hover">
@@ -33,7 +32,6 @@
                   <th width="9%" class="actions">Actions</th>
                </tr>
             </thead>
-
             <tbody>
                @foreach($blogs as $index=>$blog)
                <tr>           
@@ -55,7 +53,6 @@
                </tr>
                @endforeach 
             </tbody>
-
          </table>
       </div>
    </div>  

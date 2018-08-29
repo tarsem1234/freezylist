@@ -10,7 +10,7 @@
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>
-         <div class="col-sm-9">
+         <div class="col-md-9 col-sm-8">
             <div class="nested-div"> 
                <div class="heading-text">
                   <h2>Congratulations</h2>

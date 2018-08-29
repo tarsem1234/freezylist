@@ -22,10 +22,8 @@
 
       </div>  
    </div>
-
    <div class="box-body">
       <div class="container">
-
          @if( isset($blog) )
          {{ Form::open(['url' => route('admin.blogs.update', $blog['id']) ,'method' => 'PUT','id'=>'create-edit-blog','class' => 'form-horizontal','files' => 'true']) }}
          @else
@@ -42,7 +40,6 @@
                @endif
             </div>
          </div>   
-
          <div class="row form-group">
             <div class="col-sm-2">
                {{ Form::label('blog_description', 'Description:') }}

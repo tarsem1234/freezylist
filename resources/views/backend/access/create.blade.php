@@ -11,7 +11,6 @@
 
 @section('content')
 {{ Form::open(['route' => 'admin.access.user.store', 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-
 <div class="box box-success">
    <div class="box-header with-border">
       <h3 class="box-title">{{ trans('labels.backend.access.users.create') }}</h3>
@@ -20,7 +19,6 @@
          @include('backend.access.includes.partials.user-header-buttons')
       </div><!--box-tools pull-right-->
    </div><!-- /.box-header -->
-
    <div class="box-body">
       <div class="form-group">
          {{ Form::label('first_name', trans('validation.attributes.backend.access.users.first_name'), ['class' => 'col-lg-2 control-label']) }}
@@ -32,7 +30,6 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('middle_name', trans('validation.attributes.backend.access.users.middle_name'), ['class' => 'col-lg-2 control-label']) }}
 
@@ -43,7 +40,6 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('last_name', trans('validation.attributes.backend.access.users.last_name'),['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-10">
@@ -53,7 +49,6 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('email', trans('validation.attributes.backend.access.users.email'), ['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-10">
@@ -63,7 +58,6 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('password', trans('validation.attributes.backend.access.users.password'), ['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-10">
@@ -73,7 +67,6 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('password_confirmation', trans('validation.attributes.backend.access.users.password_confirmation'), ['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-10">
@@ -83,14 +76,12 @@
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('status', trans('validation.attributes.backend.access.users.active'), ['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-1">
             {{ Form::checkbox('status', '1', true) }}
          </div><!--col-lg-1-->
       </div><!--form control-->
-
       <div class="form-group">
          {{ Form::label('confirmed', trans('validation.attributes.backend.access.users.confirmed'), ['class' => 'col-lg-2 control-label']) }}
 
@@ -98,7 +89,6 @@
             {{ Form::checkbox('confirmed', '1', true) }}
          </div><!--col-lg-1-->
       </div><!--form control-->
-
       @if (! config('access.users.requires_approval'))
       <div class="form-group">
          <label class="col-lg-2 control-label">{{ trans('validation.attributes.backend.access.users.send_confirmation_email') }}<br/>
@@ -110,10 +100,8 @@
          </div><!--col-lg-1-->
       </div><!--form control-->
       @endif
-
       <div class="form-group">
          {{ Form::label('associated_roles', trans('validation.attributes.backend.access.users.associated_roles'), ['class' => 'col-lg-2 control-label']) }}
-
          <div class="col-lg-3">
             @if (count($roles) > 0)
             @foreach($roles as $role)

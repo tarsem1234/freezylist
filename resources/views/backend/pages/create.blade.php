@@ -18,7 +18,6 @@
 
       </div>  
    </div>
-
    <div class="box-body">
       <div class="container">
          {{ Form::open(['url' => route('admin.pages.update', $page['id']) ,'method' => 'PUT','class' => 'form-horizontal','files' => 'true']) }}

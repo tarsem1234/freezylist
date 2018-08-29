@@ -13,7 +13,6 @@
 @endsection
 
 @section('content')
-
 <div class="box box-success business">
    <div class="box-header with-border">
       <h3 class="box-title">Active Business</h3>
