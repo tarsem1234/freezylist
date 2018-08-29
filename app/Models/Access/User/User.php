@@ -55,7 +55,7 @@ class User extends Authenticatable {
      * The dynamic attributes from mutators that should be returned with the user object.
      * @var array
      */
-    protected $appends = ['full_name', 'name'];
+    protected $appends = ['full_name', 'name', 'rating'];
 
     /**
      * @param array $attributes
@@ -99,6 +99,14 @@ class User extends Authenticatable {
 
     public function sessions() {
         return $this->hasMany(\App\Models\UserLearningSession::class);
+    }
+
+    public function ratings() {
+        return $this->hasMany(\App\Models\ProfileRating::class);
+    }
+
+    public function getRatingAttribute() {
+        return ceil($this->ratings->average('rating'));
     }
 
 }

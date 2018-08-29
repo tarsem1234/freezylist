@@ -40,10 +40,10 @@
                                 </div>
                             </div>
                             @if(isset($user->business_profile))
-                            <div class="user_rating text-center row" id="user_rating">
+                            <div class="user_rating text-center row" id="user_rating" v-cloak>
                                 <div id="overall-rating"></div>
                                 <div class="col-md-6 col-md-offset-3">
-                                    <div class="rating-box" v-show="showRatingBox">
+                                    <div class="rating-box" v-show="showRatingBox" v-if="allowedToRate=='true'">
                                         <strong>Your Rating</strong>
                                         <div id="rating"></div>
                                         <div class="">
@@ -53,8 +53,8 @@
                                             <button class="btn btn-default link-button1" @click="resetToDefault()">cancel</button>
                                         </div>
                                     </div>
-                                    <button class="btn btn-default" @click="showRatingBox=true">Rate business</button>
-                                    <button class="btn btn-default">Reviews</button>
+                                    <button class="btn btn-default" @click="showRatingBox=true" v-if="allowedToRate=='true'">Rate business</button>
+                                    <a class="btn btn-default" href="{{route("frontend.userReviews", $user->id)}}">Reviews</a>
                                 </div>
                             </div>
                             @endif
@@ -165,11 +165,17 @@
 <script>
     new Vue({
         el: "#user_rating",
-        data: {showRatingBox: false, rating: {review: '', rating: 0}, overAllRating: 4, reviewTextInvalid: false},
+        data: {
+            showRatingBox: false,
+            rating: {review: '', rating: 0},
+            overAllRating: "{{$user->rating}}",
+            reviewTextInvalid: false,
+            allowedToRate: "{{$allowedToRate}}"
+        },
         methods: {
             resetToDefault() {
                 this.showRatingBox = false;
-                this.rating = {};
+                this.rating = {review: '', rating: 0};
             },
             submitReview() {
                 if (this.rating.review == '') {
@@ -177,17 +183,25 @@
                 } else {
                     this.reviewTextInvalid = false;
                     this.rating.user_id = "{{$user->id}}";
+                    var vr = this;
                     axios.post("{{route('frontend.rateUser')}}", this.rating).then(function (response) {
-                        console.log(response);
+                        vr.overAllRating = response.data.rating;
+                        vr.renderOverAllRating();
+                        vr.allowedToRate = false;
+                        window.location.reload();
                     });
                 }
+            },
+            renderOverAllRating() {
+                var r = this.overAllRating;
+                $('#overall-rating').starrr({
+                    rating: r,
+                    readOnly: true
+                });
             }
         },
         mounted() {
-            $('#overall-rating').starrr({
-                rating: this.overAllRating,
-                readOnly: true
-            });
+            this.renderOverAllRating();
             var vr = this;
             $('#rating').starrr({
                 change(e, v) {

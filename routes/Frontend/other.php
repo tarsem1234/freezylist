@@ -28,6 +28,7 @@ Route::middleware('auth')->group(function() {
 
     /* Rating */
     Route::post('business/rate_user', 'MessageController@rateUser')->name('rateUser');
+    Route::get('business/reviews/{id}', 'MessageController@userReviews')->name('userReviews');
 });
 
 Route::match(['get', 'post'], 'xmlfeed', "XmlFeedController@index")->name('xmlfeed');

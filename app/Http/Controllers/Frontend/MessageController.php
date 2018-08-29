@@ -8,6 +8,7 @@ use App\Models\Network;
 use Illuminate\Http\Request;
 use Auth;
 use App\Models\Access\User\User;
+use App\Models\ProfileRating;
 
 class MessageController extends Controller {
 
@@ -50,7 +51,23 @@ class MessageController extends Controller {
     }
 
     public function rateUser(Request $request) {
-        dd($request->all());
+        $rating = new ProfileRating;
+        $rating->review = $request->get('review', Null);
+        $rating->user_id = $request->get('user_id', 0);
+        $rating->rating = $request->get('rating', 0);
+        $rating->from_user_id = Auth::id();
+        $user = User::find($rating->user_id);
+        if ($rating->save()) {
+            return response(['rating' => $user->rating]);
+        }
+    }
+
+    public function userReviews($id) {
+        $user = User::find($id);
+        if ($user) {
+            return view('frontend.network_portal.reviews', ['ratings' => $user->ratings]);
+        }
+        return redirect()->back()->withFlashDanger("User not found");
     }
 
 }

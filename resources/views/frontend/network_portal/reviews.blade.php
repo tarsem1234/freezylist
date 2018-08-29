@@ -1,0 +1,72 @@
+@extends ('frontend.layouts.app')
+@section ('title', ('Business Reviews'))
+@section('after-styles')
+{{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/forum.css')) }}
+<style>#myassociates{ font-weight: bold;color: #000;}</style>
+@endsection 
+@section('content')
+
+<div class="forum-page signer-page dashboard-page associates profile-view">    
+    <div class="container">
+        <div class="content">
+            @include('frontend.includes.sidebar')
+            <div class="col-md-9 col-sm-8">
+                <div class="right-dashboard-div">
+                    <div class="profile right-dashboard-div-text">
+                        <div class="row"> 
+                            <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                <h4>Business Reviews</h4>
+                            </div>
+                        </div>
+                        <div class="">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Review User</th>
+                                        <th>Review</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($ratings as $key => $rating)
+                                    <tr>
+                                        <td>{{$key+1}}</td>
+                                        <td>
+                                            @if($rating->ratedBy->user_profile)
+                                            {{$rating->ratedBy->user_profile->full_name}}
+                                            @elseif($rating->ratedBy->business_profile)
+                                            {{$rating->ratedBy->business_profile->company_name}}
+                                            @endif
+                                        </td>
+                                        <td>{{$rating->review}}</td>
+                                        <td><div class="table-user-rating" data-rating='{{$rating->rating}}'></div></td>
+                                    </tr>
+                                    @empty
+                                    <tr><td colspan="4">No Reviews found for this business</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+@section('after-scripts')
+{{HTML::script('js/starr.min.js')}}
+<script>
+    $(function () {
+        $('.table-user-rating').each(function () {
+            rating = $(this).data('rating');
+            $(this).starrr({
+                rating: rating,
+                readOnly: true
+            });
+        });
+    });
+</script>
+@endsection
