@@ -44,6 +44,7 @@ mix
            'resources/assets/js/plugin/select2/select2.min.js',
            'resources/assets/js/plugin/jquery-validate/jquery.validate.min.js',
            'resources/assets/js/plugin/underscore/underscore.min.js',
+           'resources/assets/js/jquery.nicescroll.min.js',
            'resources/assets/js/plugins.js'
         ], 'public/js/frontend.js')
 

@@ -10,7 +10,7 @@
    max-width: 100%  !important;  
    overflow: hidden !important;
 }
-.panel{
+.panel{ 
    margin-top: 40px;
 }
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder { /* Chrome/Opera/Safari */
@@ -19,7 +19,7 @@ input::-webkit-input-placeholder,textarea::-webkit-input-placeholder { /* Chrome
 }
 input::-moz-placeholder,textarea::-moz-placeholder { /* Firefox 19+ */
    color: #8c8c83 !important;
-   font-size: 13px !important;
+   font-size: 13px !important; 
 }
 input:-ms-input-placeholder,textarea:-ms-input-placeholder { /* IE 10+ */
    color: #8c8c83 !important;
@@ -29,7 +29,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
    color: #8c8c83 !important;
    font-size: 13px !important;
 }
-.para-text {
+.para-text {  
    text-transform: initial;
    text-align: left;
    color: #424242;
@@ -88,13 +88,20 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
       outline: 0;
    }
 } 
-.small-buttons, .modal-dialog{
+@media screen and (max-width: 767px) {
    .btns-green-blue{
       a,.button {
-         padding: 12px 27px;  
+         padding: 15px 30px;   
       }
    }
 }
+.small-buttons, .modal-dialog{
+   .btns-green-blue{
+      a,.button {
+         padding: 15px 27px;    
+      }
+   }
+} 
 .btn:hover, .btn:focus, .btn:active, a {
    text-decoration: none ! important; 
    box-shadow: none ! important;
@@ -113,11 +120,11 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 /*end*/
 
 /*backend error css*/
-    .text-danger {
-        margin-bottom: 20px;
-        display: block;
-        font-size: 12.5px;
-    }
+.text-danger {
+   margin-bottom: 20px;
+   display: block;
+   font-size: 12.5px;
+}
 /*end*/
 
 /*common-contract_tools-selling-all-pages*/
@@ -230,8 +237,10 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 .m-zero { 
    margin: 0 0 !important;
 }
-
-/*.m-right-zero { 
+header .navbar .navbar-row .navbar-collapse .navbar-right li.main_li.active-menu:after, .navbar-collapse .navbar-right li.main_li.active-menu:before  {
+   display: none;
+}
+/*.m-right-zero {  
    margin-right: 0 !important;
 }
 .btns-text-align-right {
@@ -284,6 +293,11 @@ form  span.select2-selection__arrow {
 form .select2-selection:focus {
    outline: none;
 }
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+   color: #8c8c83;
+   font-family: 'Poppins', sans-serif !important;
+   font-size: 14px; 
+} 
 
 /*input-field-email*/
 body form .form-group input[type="email"],
