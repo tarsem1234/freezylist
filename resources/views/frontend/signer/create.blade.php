@@ -15,18 +15,18 @@
                         <div id="usersignup-form">
                             <div class="form-group">
                                 <div class="col-sm-12">
-                                    <label for="inputEmail3" class="control-label">Name</label>
+                                    <h4 class="control-label">Name</h4>
                                     <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-msg-required="Please fill your name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
                                 </div>
                             </div>
                             <div class="form-group">                           
                                 <div class="col-sm-12">
-                                    <label for="inputEmail3" class="control-label">Email</label>
+                                    <h4 class="control-label">Email</h4>
                                     <input type="text" class="form-control" placeholder="Please enter email" data-msg-required="Please enter your email id" id="email" name="email" aria-required="true" required="required">
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
-                            <div class="small-buttons">
+                            <div class="small-buttons mr-top">
                             <div class="btns-green-blue text-center">
                                 <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
                                 <input type="reset" class="button btn btn-green m-left" value="Reset">

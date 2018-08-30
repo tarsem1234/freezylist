@@ -13,7 +13,7 @@
     <h4>Edit Business Profile</h4>
     @endif
 </div>
-<div class="dashboard-page profile-view">    
+<div class="dashboard-page profile-view edit-rofile-page">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')

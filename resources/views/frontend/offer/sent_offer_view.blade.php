@@ -6,7 +6,7 @@
 @section('content')
 <div class="container">
     @if(isset($offer) && isset($owner))
-    <div class="container offers-page">
+    <div class="offers-page">
         <div class="row">
             @if($owner->business_profile)
             <div class=""> <h4>Offer To : {{ $owner->business_profile->company_name }}</h4></div>
@@ -16,7 +16,7 @@
             @endif
             <div class="" id="mymessagesviewreply-box">
                 @if($offer->property->property_type == config('constant.inverse_property_type.Sale'))
-                <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+                <table class="summary">
                     <tbody>
                         <tr>
                             <td><p><strong>Offer Price :</strong> <span>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </span></p></td>
@@ -69,7 +69,7 @@
                     </tbody>
                 </table>
                 @else
-                <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+                 <table class="summary">
                     <tbody>
                         <tr>
                             <td><p><strong>Tentative Rent/Month Price Offer : </strong> <span> {{  $offer->rent_price??"NA" }} </span></p></td>
@@ -129,13 +129,13 @@
 
                 <div class="bottom_btns pull-right">
 
-                    <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
+                    <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
 
                     <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
-                        <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Contract Tools</button></a>
+                        <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                     <?php } ?>
-                    <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit">Back</button></a>
-                    <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing">Related Listing</button></a>
+                    <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
+                    <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>
                 </div>
 
                 <div class="" id="mymessagesviewreply-box date-box">

@@ -139,13 +139,11 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
 .chat-widget .message {
     display:block;
     margin-bottom:20px;
-
 }
 
 .chat-widget .message .avatar {
     width:55px;
     float:left;
-
 }
 
 .chat-widget .message.message-right .avatar {
@@ -242,29 +240,47 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
     border-width:9px;
     margin-top:-18px;
 }
-
 .chat-widget .panel-footer {
     border:none;
     background:transparent;
 }
 
 .chat-widget #message {
-    border-radius: 0px;
+border-radius: 0px; 
 }
 #submit_chat_btn{
     margin-top: 10px;
 }
 .chat-widget .panel-body {
-    max-height: 500px;
-    min-height: 500px;
+    max-height: 600px;
+    min-height: 600px; 
     overflow-y: scroll;
     padding: 15px 15px 0px;
     border-bottom: 2px solid #ccc;
-}
-
-/*Chat widget*/
-
+} 
+/*Chat widget*/ 
 /*user rating*/
 [v-cloak] > * { display:none }
 [v-cloak]::before { content: "loading…"; text-align: center }
-.user_rating a.fa {font-size: 25px; color: #27BBE3; cursor: pointer}
+.user_rating a.fa, .table-user-rating a.fa {
+    color: #f2b01e  !important;
+    margin:10px 5px  !important;
+    background-color: transparent;
+    font-size: 25px;
+    cursor: pointer;    
+} 
+.table-user-rating a.fa {
+    margin: 2px 2px !important; 
+    font-size: 15px;
+} 
+.rating-box {
+    padding: 30px;  
+    background: #f6f6f6;
+    margin-top: 40px;
+}
+.heading-head {
+    font-weight: 600;
+}
+.table > tbody > tr > td {
+    border: none;
+}   

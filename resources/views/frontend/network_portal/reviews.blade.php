@@ -19,8 +19,8 @@
                                 <h4>Business Reviews</h4>
                             </div>
                         </div>
-                        <div class="">
-                            <table class="table table-bordered">
+                        <div class="table-responsive">
+                            <table class="table">
                                 <thead>
                                     <tr>
                                         <th>#</th>

@@ -12,23 +12,14 @@
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="profile-sidebar">
-                            <?php // dd($user->toArray()); ?>
-                            <!-- SIDEBAR USERPIC -->
-                            <div class="profile-userpic">
-                                <img src="user.jpg" class="img-responsive img-circle" alt="">
-                                @if($user->image)
-                                <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
-                                @else
-                                <img src="{{ asset('img/frontend/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
-                                @endif
-                            </div>
+                            <?php // dd($user->toArray()); ?>                                                        
+                            @if($user->user_profile)
+                            <h4>User Profile</h4>
+                            @endif
+                            @if($user->business_profile)
+                            <h4>Business Profile</h4>
+                            @endif
                             <div class="profile-usertitle">
-                                @if($user->user_profile)
-                                <h4>User Profile</h4>
-                                @endif
-                                @if($user->business_profile)
-                                <h4>Business Profile</h4>
-                                @endif
                                 <div class="profile-usertitle-name">
                                     @if($user->user_profile)
                                     {{$user->user_profile->full_name}}
@@ -39,35 +30,46 @@
                                     @endif
                                 </div>
                             </div>
+                            <!-- SIDEBAR USERPIC -->
+                            <div class="profile-userpic">
+                                <img src="user.jpg" class="img-responsive img-circle" alt="">
+                                @if($user->image)
+                                <img src="{{ asset('storage'.'/'. $user->image )}}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
+                                @else
+                                <img src="{{ asset('img/frontend/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
+                                @endif
+                            </div> 
                             @if(isset($user->business_profile))
                             <div class="user_rating text-center row" id="user_rating" v-cloak>
-                                <div id="overall-rating"></div>
-                                <div class="col-md-6 col-md-offset-3">
-                                    <div class="rating-box" v-show="showRatingBox" v-if="allowedToRate=='true'">
-                                        <strong>Your Rating</strong>
-                                        <div id="rating"></div>
-                                        <div class="">
-                                            <textarea class="form-control" v-model="rating.review" placeholder="wrtie review"></textarea>
-                                            <div class="text text-danger" v-if="reviewTextInvalid">Review is required</div>
-                                            <button class="btn btn-default link-button1" @click='submitReview()'>Submit</button>
-                                            <button class="btn btn-default link-button1" @click="resetToDefault()">cancel</button>
-                                        </div>
+                                <div id="overall-rating mr-top"></div>
+                                <div class="col-md-12">                                     
+                                    <div class="btns-green-blue mr-top">
+                                        <button class="btn button btn-green" @click="showRatingBox=true" v-if="allowedToRate=='true'">Rate business</button>
+                                        <a class="btn button btn-blue" href="{{route("frontend.userReviews", $user->id)}}">Reviews</a>
                                     </div>
-                                    <button class="btn btn-default" @click="showRatingBox=true" v-if="allowedToRate=='true'">Rate business</button>
-                                    <a class="btn btn-default" href="{{route("frontend.userReviews", $user->id)}}">Reviews</a>
-                                </div>
+                                    <div class="rating-box" v-show="showRatingBox" v-if="allowedToRate=='true'">
+                                        <h5 class="profile-usertitle-name"><b>Your Rating</b></h5>   
+                                        <div id="rating"></div> 
+                                        <div class="btns-green-blue mr-top">
+                                            <textarea class="form-control text-height" v-model="rating.review" placeholder="wrtie review"></textarea>
+                                            <div class="text text-danger" v-if="reviewTextInvalid">Review is required</div>
+                                            <button class="btn button btn-green" @click='submitReview()'>Submit</button>
+                                            <button class="btn button btn-blue" @click="resetToDefault()">cancel</button>
+                                        </div>
+                                    </div> 
+                                </div> 
                             </div>
                             @endif
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
                                         <p><span class="heading-head">Name: </span>
-                                            @if($user->user_profile)
-                                            {{$user->user_profile->full_name}}
-                                            @elseif($user->business_profile)
-                                            {{$user->business_profile->company_name}}
-                                            @endif
-                                        </p>
+                                    @if($user->user_profile)
+                                    {{$user->user_profile->full_name}}
+                                    @elseif($user->business_profile)
+                                    {{$user->business_profile->company_name}}
+                                    @endif
+                                    </p>
                                     </li>
 
                                     <?php if (isset($user->business_profile)) { ?>
@@ -102,14 +104,14 @@
                                     @if($user->user_profile)
                                     <li>
                                         <p> <span class="heading-head">Interests:</span>
-                                            <?php if ($user->user_profile->user_interests->count()) { ?>
-                                                @foreach($user->user_profile->user_interests as $interest)
-                                                <span class="alert alert-info interest-buttons">{{ config('constant.interests.'.$interest->interest_type) }}</span>
-                                                @endforeach
-                                            <?php } else { ?>
-                                                NA
-                                            <?php } ?> 
-                                        </p>
+                                    <?php if ($user->user_profile->user_interests->count()) { ?>
+                                        @foreach($user->user_profile->user_interests as $interest)
+                                        <span class="alert alert-info interest-buttons">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                        @endforeach
+                                    <?php } else { ?>
+                                        NA
+                                    <?php } ?> 
+                                    </p>
                                     </li>
                                     <li>
                                         <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
@@ -142,7 +144,7 @@
                                         <a type="button"class="button btn btn-blue">Friend</a>
                                         <a href="{{ route('frontend.messages.conversation',encrypt($user->id)) }}" type="button" class="button btn btn-green m-left">Send Message</a>
                                     <?php } else { ?>
-                                        <a type="button" disabled="disabled" class="button btn btn-blue">Request Sent</a>
+                                        <a type="button" disabled="disabled" class="button btn btn-green">Request Sent</a>
                                     <?php } ?>
                                 <?php } else { ?>
                                     <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="button btn btn-green m-left">Add to My Network</a>
