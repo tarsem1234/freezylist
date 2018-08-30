@@ -74,7 +74,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>County</label>
+                                    <label>County <span style="color: Red;"> * </span></label>
                                     <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
@@ -84,7 +84,7 @@
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="townhouse">Townhouse/Apt #  </label>
+                                    <label for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></label>
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
                                     @if(count($errors->get('townhouse')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('townhouse'))}}</span>
@@ -176,15 +176,15 @@
                                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                                 <div class="formField form-group upload-img-area">
                                                     @if(isset($property) && !empty($property->images))
-                                                        <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                        <div class="new-img-area">
-                                                            <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
-                                                        </div>
+                                                    <h6>Upload Photo :It's always a good idea to upload photos</h6>
+                                                    <div class="new-img-area">
+                                                        <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                    </div>
                                                     @else
-                                                        <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                        <div class="new-img-area">
-                                                            <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                        </div>
+                                                    <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
+                                                    <div class="new-img-area">
+                                                        <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                    </div>
                                                     @endif
                                                 </div>
                                                 @if(count($errors->get('images[0]')) > 0)
@@ -487,6 +487,9 @@
                                                     </select>
                                                     <div class="select__arrow" style="margin-top: 15px;"></div>
                                                     <div class="overSelect"></div>
+                                                    @if(count($errors->get('school[]')) > 0)
+                                                    <span class="text text-danger">{{implode('<br>', $errors->get('school[]'))}}</span>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
@@ -554,6 +557,33 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 {{ Html::script('js/property.js') }}
 <script>
     $(document).ready(function () {
+
+        $('form').validate({
+            rules: {
+                school: {
+                    required: function () {
+                        if ($("#school_district").val() !== '') {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+            },
+            errorPlacement: function (error, element) {
+                if (element.is(":radio"))
+                {
+                    error.appendTo(element.parents('.rent-radio'));
+                } else if (element.is("select.form-control"))
+                {
+                    error.appendTo(element.parents('.formField'));
+                } else
+                {
+                    error.insertAfter(element);
+                }
+            }
+        });
+
         var schools = "{{isset($property)?$property->architechture->school_id:''}}";
         var schoolsIds = schools.split(',');
         var isSelected = $('#school_district option').filter(':selected').val();

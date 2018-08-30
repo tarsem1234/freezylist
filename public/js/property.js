@@ -44,31 +44,6 @@ $(document).ready(function () {
     $('select').select2({
         placeholder: "Please select any option"
     });
-    $('form').validate({
-        rules: {
-            school: {
-                required: function () {
-                    if ($("#school_district").val() !== '') {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-            }
-        },
-        errorPlacement: function (error, element) {
-            if (element.is(":radio"))
-            {
-                error.appendTo(element.parents('.rent-radio'));
-            } else if (element.is("select.form-control"))
-            {
-                error.appendTo(element.parents('.formField'));
-            } else
-            {
-                error.insertAfter(element);
-            }
-        }
-    });
 
     $('#home_type').change(function () {
         $('#home_type-error').hide();

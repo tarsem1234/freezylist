@@ -37,42 +37,63 @@
                                 <div class="formField form-group">
                                     <label for="property_id">Property ID </label>
                                     <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="{{$property->property_name??'127238'}}" aria-required="true">
+                                    @if(count($errors->get('property_id')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('property_id'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
                                     <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
+                                    @if(count($errors->get('zip')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
+                                    @endif
                                 </div>                  
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>State</label>
                                     <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" name="state" aria-required="true">
+                                    @if(count($errors->get('state')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label>City</label>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}"  name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
+                                    @if(count($errors->get('city')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>County</label>
+                                    <label>County <span style="color: Red;"> * </span></label>
                                     <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
+                                    @if(count($errors->get('county')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="townhouse">Townhouse/Apt #</label>
+                                    <label for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></label>
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
+                                    @if(count($errors->get('townhouse')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('townhouse'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="street_address">Street Address </label>
+                                    <label for="street_address">Street Address <span style="color: Red;"> * </span></label>
                                     <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
+                                    @if(count($errors->get('street_address')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('street_address'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="">
@@ -85,6 +106,9 @@
                                 <div class="formField form-group">
                                     <label for="price">Sale Price $/Month <span style="color: Red;"> * </span> </label>
                                     <input type="number" value="{{ $property->price ??'' }}" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
+                                    @if(count($errors->get('price')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('price'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -185,6 +209,9 @@
                                         @endforeach
                                     </select>
                                     <div class="select__arrow"></div>
+                                    @if(count($errors->get('home_type')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('home_type'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
@@ -212,6 +239,9 @@
                                             <?php } ?>
                                     </select>
                                     <div class="select__arrow"></div>
+                                    @if(count($errors->get('beds')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('beds'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -234,6 +264,9 @@
                                         @endforeach
                                     </select>
                                     <div class="select__arrow"></div>
+                                    @if(count($errors->get('baths')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('baths'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
@@ -251,7 +284,9 @@
                                         @endforeach
                                     </select>
                                     <div class="select__arrow"></div>
-
+                                    @if(count($errors->get('plotsize')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('plotsize'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -261,6 +296,9 @@
                             <div class="formField form-group col-lg-12 col-md-12">
                                 <label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
                                 <textarea rows="4" type="text" class="form-control text-height" id="description" required="true" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
+                                @if(count($errors->get('description')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('description'))}}</span>
+                                @endif
                             </div>
                         </div>
 
@@ -271,6 +309,9 @@
                                 <div class="formField form-group">
                                     <label for="builtyear">Year Built <span style="color: Red;"> * </span>  </label>
                                     <input type="number" value="{{ $property->architechture->year_built ??'' }}"  class="form-control" id="builtyear" required="true" data-rule-required="true" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-required="Please enter built year" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="builtyear" aria-required="true">
+                                    @if(count($errors->get('builtyear')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('builtyear'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
@@ -327,10 +368,10 @@
                                             foreach ($property->additional_information as $savedInterest) {
                                                 if ($savedInterest->name == $cat->name && $savedInterest->parent_name == $information->name) {
                                                     ?> checked="checked" <?php
-                                                }
-                                            }
-                                        }
-                                        ?>  id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
+                                                       }
+                                                   }
+                                               }
+                                               ?>  id="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}" type="checkbox" name="additional_information[]" value="{{ $cat->id }}">
                                         <label for="styled-{{ $information->name }}-{{$cat->name}}{{$key+1}}">
                                             {{ $cat->name }}
                                         </label>
@@ -347,6 +388,9 @@
                             <div class="formField form-group">
                                 <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)? <span style="color: Red;"> * </span> </h4>
                                 <input type="text" value="{{ $property->architechture->total_rooms ??'' }}"  name="total_rooms" id="total_rooms" class="form-control" required="true">
+                                @if(count($errors->get('total_rooms')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('total_rooms'))}}</span>
+                                @endif
                             </div>
                         </div>
                         <!--------------------------------->
@@ -355,6 +399,9 @@
                                 <div class="formField form-group">
                                     <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)? <span style="color: Red;"> * </span> </h4>
                                     <input type="text" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" class="form-control" required="true">
+                                    @if(count($errors->get('no_of_stories')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('no_of_stories'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -364,6 +411,9 @@
                                 <div class="formField form-group">
                                     <h4>Capacity of Garage (1 Car, 2 Car, etc.)? <span style="color: Red;"> * </span> </h4>
                                     <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" required="true">
+                                    @if(count($errors->get('capacity_of_garage')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('capacity_of_garage'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -386,15 +436,18 @@
                                         <option value="">Select School District</option>
                                         @foreach($allDistricts as $key=>$district)
                                         <option  <?php
-                                               if (isset($property)) {
-                                                   if ($key == $property->architechture->school_district_id) {
+                                        if (isset($property)) {
+                                            if ($key == $property->architechture->school_district_id) {
                                                 ?> selected="selected" <?php
+                                                }
                                             }
-                                        }
-                                        ?>  value="{{$key}}">{{$district->district}}</option>
+                                            ?>  value="{{$key}}">{{$district->district}}</option>
                                         @endforeach
                                     </select>
                                     <div class="select__arrow" style="margin-top: 15px;"></div>
+                                    @if(count($errors->get('school_district')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('school_district'))}}</span>
+                                    @endif
                                 </div>
 
                             </div>
@@ -408,6 +461,9 @@
                                             </select>
                                             <div class="select__arrow" style="margin-top: 15px;"></div>
                                             <div class="overSelect"></div>
+                                            @if(count($errors->get('school[]')) > 0)
+                                            <span class="text text-danger">{{implode('<br>', $errors->get('school[]'))}}</span>
+                                            @endif
                                         </div>
                                         <!--<div id="checkboxes" style="padding: 8px; display: block;">
                                             <label for="one"><input type="checkbox" id="one" name="service"/> First checkbox</label>
@@ -424,14 +480,14 @@
 
                             <div class="checkbox">
                                 <input class="styled-checkbox for_phone" name="display_phone" id="display_phone" type="checkbox"
-<?php
-if (isset($property)) {
-    if ($property->agree == 1) {
-        ?>
+                                <?php
+                                if (isset($property)) {
+                                    if ($property->agree == 1) {
+                                        ?>
                                                checked="checked" <?php
-                                    }
-                                }
-                                ?> value="Yes">
+                                           }
+                                       }
+                                       ?> value="Yes">
                                 <label for="display_phone" id="phone_label">Please display the phone number in <span class="blue-text">My Account"</span> on my listing. </label></label>
                                 <span class="error" id="display_phone-error">Please check this to proceed</span>
                                 <input class="styled-checkbox for_agree" id="agree" type="checkbox" <?php if (isset($property)) { ?>  checked="checked" <?php } ?> value="Yes" name="agree">
@@ -484,6 +540,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 },
                 lease_term: {
                     required: true
+                },
+                school: {
+                    required: function () {
+                        if ($("#school_district").val() !== '') {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
                 }
             },
             messages: {
@@ -492,6 +557,18 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 },
                 lease_term: {
                     required: "Please select any option"
+                }
+            },
+            errorPlacement: function (error, element) {
+                if (element.is(":radio"))
+                {
+                    error.appendTo(element.parents('.rent-radio'));
+                } else if (element.is("select.form-control"))
+                {
+                    error.appendTo(element.parents('.formField'));
+                } else
+                {
+                    error.insertAfter(element);
                 }
             }
         });

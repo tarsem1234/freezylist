@@ -29,14 +29,19 @@ class PropertyRequest extends Request
             'property_type' => 'required',
             'city' => 'required',
             'limit' => 'required|integer|between:1,10',
+                'state' => 'required',
+                'price' => 'required',
         ];
         if ($this->property_type == config('constant.property_type.1') || $this->property_type
             == config('constant.property_type.2')) {
             $rules += [
-                'state' => 'required',
                 'zip' => 'required',
+                'county' => 'required',
+                'townhouse' => 'required',
                 'street_address' => 'required',
-                'price' => 'required',
+                'total_rooms' => 'required',
+                'no_of_stories' => 'required',
+                'capacity_of_garage' => 'required',
                 'home_type' => 'required',
                 'beds' => 'required',
                 'baths' => 'required',
@@ -44,6 +49,7 @@ class PropertyRequest extends Request
                 'description' => 'required',
                 'builtyear' => 'required',
                 'school_district' => 'required',
+                'school.*' => 'required',
                 'agree' => 'required',
             ];
         }
@@ -61,6 +67,10 @@ class PropertyRequest extends Request
                 'bathrooms' => 'required',
                 'bedrooms' => 'required',
                 'sleeps' => 'required',
+                'ownership_type' => 'required',
+                'sale_price' => 'required',
+                'annual_maintenance_fees' => 'required',
+                'property_description' => 'required',
             ];
         }
         if ($this->property_submit == 'Update') {
