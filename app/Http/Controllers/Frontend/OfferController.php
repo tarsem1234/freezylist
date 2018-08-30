@@ -282,6 +282,7 @@ class OfferController extends Controller
         ];
         Session::forget('OFFER');
         Session::forget('PROPERTY');
+
         Session::put('OFFER', $offerArray);
         Session::put('PROPERTY', $offer->property_id);
 

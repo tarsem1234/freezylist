@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Frontend\ContractTools;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Http\Requests\Frontend\BuyerQuestionnaireRequest;
+use App\Http\Requests\Frontend\LandlordQuestionnaireRequest;
 use App\Http\Requests\Frontend\QuestionsSellerPostClosingRequest;
 use App\Http\Requests\Frontend\PropertyConditionDisclaimerRequest;
 use App\Models\Signer;
@@ -17,6 +17,7 @@ use App\Models\UpdateSaleAgreementBysellerContract;
 use App\Models\BuyerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
 use App\Models\Signature;
+use App\Models\LandlordQuestionnaire;
 use Session;
 use Auth;
 use Carbon\Carbon;
@@ -32,8 +33,14 @@ class ContractToolLandlordController extends Controller
 
     public function questionsToLandlord()
     {
+        $signers      = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
+        $offerSession = Session::get('OFFER');
 
-        return view('frontend.contract_tools.rent.questions_to_landlord');
+        $landlordQuestionnaire = LandlordQuestionnaire::where('user_id',Auth::id())
+                ->where('offer_id', $offerSession['offer_id'])->first();
+
+        return view('frontend.contract_tools.rent.questions_to_landlord',
+            compact('signers', 'landlordQuestionnaire'));
     }
 
     public function addSignersContractRentLandlord()
@@ -46,8 +53,32 @@ class ContractToolLandlordController extends Controller
         return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer');
     }
 
-    public function disclosuresRentContractTool()
+    public function disclosuresRentContractTool($id = null)
     {
+//        dd(Session::all());
+        $propertyData = Session::get('PROPERTY');
+
+        if (isset($propertyData) && $propertyData) {
+            $property = Property::where('id', $propertyData)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+        $diffInYears = null;
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
+            return view('frontend.contract_tools.rent.disclosures_rent_contract_tool',
+                compact('diffInYears', 'property'));
+        }
+
         return view('frontend.contract_tools.rent.disclosures_rent_contract_tool');
     }
 
@@ -64,5 +95,37 @@ class ContractToolLandlordController extends Controller
     public function thankyouLeaseAgreementLandlord()
     {
         return view('frontend.contract_tools.rent.thankyou_lease_agreement_landlord');
+    }
+
+    public function saveQuestionsToLandlord(LandlordQuestionnaireRequest $request)
+    {
+        $offerArray = Session::get('OFFER');
+
+        if(LandlordQuestionnaire::where('user_id',Auth::id())->where('offer_id', $offerArray['offer_id'])->exists()){
+            return redirect()->route('frontend.thankYouToLandlordForAnswer');
+        }
+
+        $data       = $request->all();
+        $landlordQuestionnaire = new LandlordQuestionnaire;
+
+        $landlordQuestionnaire->user_id              = Auth::id();
+        $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
+        $landlordQuestionnaire->security_deposit     = $data['security_deposit'];
+        $landlordQuestionnaire->pets_welcome         = $data['pets_welcome'];
+        $landlordQuestionnaire->effective_start_date = $data['property_vacant_date'];
+        $landlordQuestionnaire->furnishings          = $data['furnishings'];
+        $landlordQuestionnaire->utilities            = $data['utilities'];
+        $landlordQuestionnaire->joint_cowners        = $data['joint_cowners'];
+
+        if (isset($data['non_refundable_pet_deposit'])) {
+            $landlordQuestionnaire->non_refundable_pet_deposit = $data['non_refundable_pet_deposit'];
+        }
+        if (isset($data['select_email'])) {
+            $landlordQuestionnaire->partner = implode(',',$data['select_email']);
+        }
+        if ($landlordQuestionnaire->save()) {
+            return redirect()->route('frontend.thankYouToLandlordForAnswer');
+        }
+        return redirect()->back();
     }
 }

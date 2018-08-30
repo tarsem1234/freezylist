@@ -375,6 +375,7 @@ class ContractToolBuyerController extends Controller
             ->where('offer_id',$offerArray['offer_id'])
             ->where('signature_type',config('constant.inverse_signature_type.advisory to buyers and sellers'))
             ->first();
+        
         if ($signature) {
             return response(['success' => true, 'signature' => $signature], 200);
         }

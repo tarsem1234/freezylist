@@ -73,6 +73,10 @@ class User extends Authenticatable {
         return $this->hasOne('App\Models\UserProfile');
     }
 
+    public function signature() {
+        return $this->hasOne('App\Models\Signature');
+    }
+
     public function forums() {
         return $this->hasMany('App\Models\Forum');
     }

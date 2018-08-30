@@ -115,7 +115,11 @@
 
 
                   <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
+                    @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                    <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left-right">Contract Tools</a>
+                   @else
                     <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left-right">Contract Tools</a>
+                   @endif
                   <?php } ?>
                   <a href="{{URL::previous()}}" type="button" class="btn btn-default mar-left-right">Back</a>
                   <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left-right">Related Listing</a>
@@ -166,7 +170,7 @@
                                                    @endif
                                                    <div class="btns-green-blue btns-text-align-right">
 
-                                                    @if($offer->property->property_type == 1)
+                                                    @if($offer->property->property_type == config('constant.property_type.Rent'))
                                                       <a href="{{route('frontend.acceptRent.offer',$offer->id)}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>
                                                    @else
                                                       <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>

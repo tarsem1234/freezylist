@@ -43,8 +43,15 @@ class PropertyController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
+    private function _forgetOfferSession(){
+        Session::forget('OFFER');
+        Session::forget('PROPERTY');
+    }
+
     public function rentsList()
     {
+        $this->_forgetOfferSession();
+
         $properties = Property::where('user_id', Auth::id())
                 ->where('property_type',
                     config('constant.inverse_property_type.Rent'))
@@ -60,6 +67,7 @@ class PropertyController extends Controller
 
     public function salesList()
     {
+        $this->_forgetOfferSession();
         $properties = Property::where('user_id', Auth::id())
                 ->where('property_type',
                     config('constant.inverse_property_type.Sale'))

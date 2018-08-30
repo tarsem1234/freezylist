@@ -16,7 +16,12 @@
                   <h2>Property Condition Disclosure</h2>
                </div>
                <div class="para-text row mar-top">
-                  {{ Form::open(['role' => 'form', 'method' => 'post']) }}
+                  <?php if (isset($property->disclosure)) { ?>
+                     {{ Form::open(['route' => ['frontend.saveSellerPropertyConditionDisclosure',$property->id],'role' => 'form', 'method' => 'post']) }}
+                     <input type="hidden" name="property_id" value="{{$property->id}}">
+                  <?php } else { ?>
+                     {{ Form::open(['route' => 'frontend.saveSellerPropertyConditionDisclosure','role' => 'form', 'method' => 'post']) }}
+                  <?php } ?>
                   <div class="col-sm-12">
                      <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
                      <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the  AWARE ture and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
@@ -24,88 +29,159 @@
                   <div class="lowercase">
                      <h4 for="" class="col-sm-12 control-label"> 1. Property age <span>(In Years):</span></h4>
                      <div class="col-sm-12">
-                        <input type="number" class="form-control" min="0" name="propertyage" value="22">
+                         <input type="number" class="form-control" min="0" name="propertyage" readonly="readonly" required="true" data-msg-required="Please enter the age of property" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}">
+                        @if(count($errors->get('propertyage')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('propertyage'))}}</span>
+                        @endif
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-sm-12">
                         <h4>2. Date seller acquired the property: </h4>
-                        <input type="text" id="datetimepicker" class="form-control" placeholder="" name="date_of_occupancy"  value="">
+                        <input type="text" id="datetimepicker" class="form-control" required="true"  maxlength="16" placeholder="" name="date_of_occupancy"  data-msg-required="Please enter the date" value="{{ $property->disclosure->date_added??""}}">
+                        @if(count($errors->get('date_of_occupancy')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('date_of_occupancy'))}}</span>
+                        @endif
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>3. Does seller currently occupy the property?Any Contingencies?</h4>
-                        <input type="radio" name="occupy" id="occupies" value="{{config('constant.inverse_property_disclaimer_occupy.Seller occupies property')}}" required>
+                        <input type="radio" name="occupy" id="occupies" <?php
+                        if (isset($property->disclosure->occupy)) {
+                           if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?>  value="{{config('constant.inverse_property_disclaimer_occupy.Seller occupies property')}}" required>
                         <label for="occupies">Seller occupies property</label>
-                        <input type="radio" name="occupy" id="notoccupies" value="{{config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')}}">
+                        <input type="radio" name="occupy" id="notoccupies" <?php
+                        if (isset($property->disclosure->occupy)) {
+                           if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')}}">
                         <label for="notoccupies">Seller does not occupy property</label>
+                        @if(count($errors->get('occupy')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('occupy'))}}</span>
+                        @endif
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-sm-12">
                         <h4>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h4>
-                        <input type="text" class="form-control" min="0" name="howlong" value="" placeholder="eg: 10 months or 2 years etc.">
+                        <input type="text" class="form-control" min="0" name="howlong" value="{{$property->disclosure->how_long??""}}" placeholder="eg: 10 months or 2 years etc." required="true" data-msg-required="Please enter months or years">
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>5. The property is a</h4>
-                        <input type="radio" name="propertyis" id="site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Site-built Home')}}" required>
+                        <input type="radio" name="propertyis" id="site-built" <?php
+                        if (isset($property->disclosure)) {
+                           if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_property_disclaimer_propertyis.Site-built Home')}}" required="true" >
                         <label for="site-built">site-built home</label>
-                        <input type="radio" name="propertyis" id="non-site-built" value="{{config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')}}">
+                        <input type="radio" name="propertyis" id="non-site-built" <?php
+                        if (isset($property->disclosure->property_is)) {
+                           if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?> value="{{config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')}}" required="true" >
                         <label for="non-site-built">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
+                        @if(count($errors->get('propertyis')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('propertyis'))}}</span>
+                        @endif
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>6. Roof type</h4>
-                        <input type="text" class="form-control"  name="rooftype" placeholder="composition asphalt shingle, wood, metal, tile" value="">
-                        <input type="number" class="form-control" min="0" name="roofage" placeholder="Approx. age of roof" value="">
-
+                        <input type="text" class="form-control"  name="rooftype" placeholder="composition asphalt shingle, wood, metal, tile" value="{{$property->disclosure->roof_type??""}}" required="true" data-msg-required="Please enter the type of roof">
+                        @if(count($errors->get('rooftype')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('rooftype'))}}</span>
+                        @endif
+                        <input type="number" class="form-control" min="0" name="roofage" placeholder="Approx. age of roof" value="{{$property->disclosure->roof_age??""}}" required="true" data-msg-required="Please enter the approx age of roof">
+                        @if(count($errors->get('roofage')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('roofage'))}}</span>
+                        @endif
                      </div>
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h4>
 
-                        <input type="radio" id="chkYes" name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                        <input type="radio" id="chkYes" <?php
+                        if (isset($property->disclosure)) {
+                           if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.Yes')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?>  name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.Yes')}}" required="true">
                         <label for="chkYes">Yes</label>
 
-                        <input type="radio" id="chkNo" name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.No')}}">
+                        <input type="radio" id="chkNo" name="houseowners_associations" <?php
+                        if (isset($property->disclosure)) {
+                           if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.No')) {
+                              ?>
+                                     checked="checked"
+                                     <?php
+                                  }
+                               }
+                               ?>  value="{{config('constant.inverse_common_yes_no.No')}}" required="true">
                         <label for="chkNo">No</label>
+                        @if(count($errors->get('houseowners_associations')) > 0)
+                        <span class="text text-danger">{{implode('<br>', $errors->get('houseowners_associations'))}}</span>
+                        @endif
                      </div><!--col-md-12-->
                   </div>
                   <div id="house" style="display: none">
                      <div class="form-group">
                         <div class="col-md-12">
                            <p>Name &amp; address of HOA:</p>
-                           <input type="text" class="form-control" id=""  name="name_address" value="">
+                           <input type="text" class="form-control" id=""  name="name_address" required="true" value="{{$property->disclosure->name_address??""}}">
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-md-6">
                            <p>Monthly Dues:</p>
-                           <input type="number" class="form-control" min="0"  name="monthly_dues" value="">
+                           <input type="number" class="form-control" min="0"  name="monthly_dues" required="true" value="{{$property->disclosure->monthly_dues??""}}" required="true" >
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-md-6">
                            <p>Transfer Fees:</p>
-                           <input type="number" class="form-control" min="0"  name="transfer_fees" value="">
+                           <input type="number" class="form-control" min="0"  name="transfer_fees" required="true" value="{{$property->disclosure->transfer_fees??""}}">
                         </div>
                      </div>
                      <div class="form-group">
                         <div class="col-sm-12">
                            <p>Special Assessments:</p>
-                           <input type="text" class="form-control" id=""  name="special_assessments" value="">
+                           <input type="text" class="form-control" id=""  name="special_assessments" required="true" value="{{$property->disclosure->special_assessments??""}}">
+                           @if(count($errors->get('special_assessments')) > 0)
+                           <span class="text text-danger">{{implode('<br>', $errors->get('special_assessments'))}}</span>
+                           @endif
                         </div>
                      </div>
                   </div>
                   <?php
-//if (isset($property->disclosure)) {
-//   $propertyIncludes = explode(',', $property->disclosure->property_includes);
-//}
+                    if (isset($property->disclosure)) {
+                       $propertyIncludes = explode(',', $property->disclosure->property_includes);
+                    }
                   ?>
                   <div class="form-group">
                      <div class="col-md-12 col-sm-12 col-xs-12">
@@ -3213,8 +3289,12 @@
                   </div>
                   <div class="btns-green-blue btns-text-align-right">
                      <div class="col-sm-12">
-                        <!--<input type="submit" class="btn button btn-blue" name="submit" value="Update">-->
-                        <a href="{{route('frontend.thankyouDiscloserTool')}}" class="btn button btn-blue">Update</a>
+                         @if(isset($property->disclosure))
+                        <input type="submit" class="btn button btn-blue" name="submit" value="Update">
+                        @else
+                        <input type="submit" class="btn button btn-blue" name="submit" value="Submit">
+                        @endif
+                        <!--<a href="{{route('frontend.thankyouDiscloserTool')}}" class="btn button btn-blue">Update</a>-->
 
                      </div>
                   </div>
@@ -3230,66 +3310,167 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
 
 <!-- Here by using Id selector the datetime picker will load on this input element -->
-
-
 <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>
 <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js"></script>
 <script>
 $(document).ready(function () {
-   $("#Garage").click(function () {
-      $("#Garage-option").toggle();
-   });
-   $("#Pool").click(function () {
-      $("#Pool-option").toggle();
-   });
-   $("input[name='houseowners_associations']").click(function () {
-      if ($("#chkYes").is(":checked")) {
-         $("#house").show();
-      } else {
-         $("#house").hide();
-      }
-   });
+    $('form').validate({
+        rules: {
+            "property_includes[]": {
+                required: true,
+                minlength: 1
+            },
+            propertyage: {
+                maxlength: 4
+            }
+        },
+        messages: {
+            occupy: "Please select anyone option",
+            propertyis: "Please select anyone option",
+            houseowners_associations: "Please select anyone option",
+            bsknowledge: "Please select anyone option"
+        },
+        errorPlacement: function (error, element) {
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.btn-radio'));
+                error.css("padding-left", "15px");
+            } else
+            {
+                error.insertAfter(element);
+            }
+        }
+    });
 
-   $("input[name='bsknowledge']").click(function () {
-      if ($("#selleryes").is(":checked")) {
-         $("#seller").show();
-      } else {
-         $("#seller").hide();
-      }
-   });
-   $.datetimepicker.setLocale('pt-BR');
-   $('#datetimepicker').datetimepicker();
-});
-$("#Fireplace").click(function () {
-   $("#main-fireplace").toggle();
-});
+    $("form").submit(function (e) {
+        if ($('.i_agree').is(":checked")) {
+            $('#i_agree-error').hide();
+        } else {
+            $('#i_agree-error').css("display", "block");
+        }
 
-$("#Opener").click(function () {
-   $("#remotes").toggle();
+        //    property includes item error code on form submit
+        if ($('.prop_inc_check').is(":checked")) {
+            $('.prop_chkbox_error').hide();
+        } else if ($('.prop_inc_check').is(":not(:checked)")) {
+            $('.prop_chkbox_error').show();
+        }
+
+    });
+
+    //    property includes item error code
+    $('.prop_inc_check').click(function () {
+        if ($('.prop_inc_check').is(":checked")) {
+            $('.prop_chkbox_error').hide();
+        } else if ($('.prop_inc_check').is(":not(:checked)")) {
+            $('.prop_chkbox_error').show();
+        }
+    });
+
+    if ($("#chkYes").is(":checked")) {
+        $("#house").show();
+    } else {
+        $("#house").hide();
+    }
+    if ($("#Fireplace").is(":checked")) {
+        $("#main-fireplace").show();
+    } else {
+        $("#main-fireplace").hide();
+    }
+    if ($("#Pool").is(":checked")) {
+        $("#Pool-option").show();
+    } else {
+        $("#Pool-option").hide();
+    }
+    if ($("#Garage").is(":checked")) {
+        $("#Garage-option").show();
+    } else {
+        $("#Garage-option").hide();
+    }
+    if ($("#Opener").is(":checked")) {
+        $("#remotes").show();
+    } else {
+        $("#remotes").hide();
+    }
+    if ($("#Heat-Pump").is(":checked")) {
+        $("#Heat-Pump-many").show();
+    }
+    if ($("#CH").is(":checked")) {
+        $("#CH-many").show();
+    }
+    if ($("#CA").is(":checked")) {
+        $("#CA-many").show();
+    }
+    if ($("#WH").is(":checked")) {
+        $("#WH-many").show();
+    }
+    if ($("#WSupply").is(":checked")) {
+        $("#WSupply-many").show();
+    }
+    if ($("#Gas-Supply").is(":checked")) {
+        $("#Gas-Supply-many").show();
+    }
+    if ($("#selleryes").is(":checked")) {
+        $("#seller").show();
+    }
+
+    $("#Garage").click(function () {
+        $("#Garage-option").toggle();
+    });
+    $("#Pool").click(function () {
+        $("#Pool-option").toggle();
+    });
+    $("input[name='houseowners_associations']").click(function () {
+        if ($("#chkYes").is(":checked")) {
+            $("#house").show();
+        } else {
+            $("#house").hide();
+        }
+    });
+
+    $("input[name='bsknowledge']").click(function () {
+        if ($("#selleryes").is(":checked")) {
+            $("#seller").show();
+        } else {
+            $("#seller").hide();
+        }
+    });
+    $.datetimepicker.setLocale('pt-BR');
+    $('#datetimepicker').datetimepicker();
+
+
+    $("#Fireplace").click(function () {
+        $("#main-fireplace").toggle();
+    });
+
+    $("#Opener").click(function () {
+        $("#remotes").toggle();
+    });
+    $("#Heat-Pump").click(function () {
+        $("#Heat-Pump-many").toggle();
+    });
+    $("#CH").click(function () {
+        $("#CH-many").toggle();
+    });
+    $("#CA").click(function () {
+        $("#CA-many").toggle();
+    });
+    $("#WH").click(function () {
+        $("#WH-many").toggle();
+    });
+    $("#WSupply").click(function () {
+        $("#WSupply-many").toggle();
+    });
+    $("#Sewer-Disposal").click(function () {
+        $("#Sewer-Disposal-option").toggle();
+    });
+    $("#Gas-Supply").click(function () {
+        $("#Gas-Supply-many").toggle();
+    });
+    $('.radio-btn-active').attr('checked', true);
 });
-$("#Heat-Pump").click(function () {
-   $("#Heat-Pump-many").toggle();
-});
-$("#CH").click(function () {
-   $("#CH-many").toggle();
-});
-$("#CA").click(function () {
-   $("#CA-many").toggle();
-});
-$("#WH").click(function () {
-   $("#WH-many").toggle();
-});
-$("#WSupply").click(function () {
-   $("#WSupply-many").toggle();
-});
-$("#Sewer-Disposal").click(function () {
-   $("#Sewer-Disposal-option").toggle();
-});
-$("#Gas-Supply").click(function () {
-   $("#Gas-Supply-many").toggle();
-});
-//$('.radio-btn-active').attr('checked', true);
 </script> 
 @endsection

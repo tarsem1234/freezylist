@@ -9,13 +9,13 @@
         <div class="col-sm-12"> 
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
-            </div> 
+            </div>
             <div class="col-md-9 col-sm-8">
-                <div class="nested-div register-page"> 
+                <div class="nested-div register-page">
                     <div class="heading-text">
                         <h2>Advisory to Buyers and Sellers</h2>
                     </div>
-                    <div class="para-text row">   
+                    <div class="para-text row">
                         <form>
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
@@ -65,11 +65,11 @@
                                                 <label>BUYER SIGNATURE:</label>
                                                 <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">                                               
                                                 <label>Date:</label>
-                                                <input class="form-control" id="sd-buyer-date" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'Y-m-d'):"" }}">
+                                                <input class="form-control" id="sd-buyer-date" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'Y-m-d'):'' }}">
                                                 <label>Time:</label>
-                                                <input class="form-control" id="sd-buyer-time" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'H:i a'):"" }}">
+                                                <input class="form-control" id="sd-buyer-time" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'H:i a'):'' }}">
                                                 <label>IP ADDRESS:</label>
-                                                <input class="form-control" id="sd-buyer-ip" readonly="readonly" value="{{ $offer->signature->ip??"" }}">
+                                                <input class="form-control" id="sd-buyer-ip" readonly="readonly" value="{{ $offer->signature->ip??'' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -95,9 +95,9 @@
                                                 } 
                                                 ?>" readonly="readonly">
                                                 <label>SELLER SIGNATURE:</label>
-                                                <input id="city" class="form-control intro" id="" readonly="readonly" value="">
+                                                <input class="form-control intro" id="sd-seller-signature" readonly="readonly" value="{{$offer->signature->signature??''}}">
                                                  <!-- signature-modal -->
-                                                <div class="signature">                                              
+                                                <div class="signature">
                                                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal">Affix Signature</button>
                                                     <!-- Modal -->
                                                     <div id="myModal" class="modal fade dashboard-page" role="dialog">
@@ -115,11 +115,11 @@
                                                     </div><!-- myModal --> 
                                                 </div>
                                                 <label>Date:</label>
-                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <input class="form-control" id="sd-seller-date" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'Y-m-d'):'' }}">
                                                 <label>Time:</label>
-                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <input  class="form-control" id="sd-seller-time" readonly="readonly" value="{{ isset($offer->signature)?date_format($offer->signature->created_at,'H:i a'):'' }}">
                                                 <label>IP ADDRESS:</label>
-                                                <input id="city" class="form-control" id="" readonly="readonly" value="">
+                                                <input class="form-control" id="sd-seller-ip" readonly="readonly" value="{{ $offer->signature->ip??'' }}">
                                             </div>
                                         </div>
                                     </div>
@@ -163,4 +163,36 @@
     </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
+@section('after-scripts')
+{{ Html::script(asset('js/moment.min.js')) }}
+<script>
+    $(document).ready(function () {
 
+        $('#sd-buyer-signature-ok').on('click', function (e) {
+            e.preventDefault();
+            var signature = "{{$offer->seller->user_profile->electronic_signature}}";
+            $.ajax({
+                type: "post",
+                url: "{{ route('frontend.advisorySignature') }}",
+                data: {
+                    signature: signature,
+                },
+                success: function (response) {
+                    console.log(response.signature);
+                    if (response.signature) {
+                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                        var time = moment(response.signature.created_at).format('hh:mm a');
+                        $('#sd-seller-ip').val(response.signature.ip);
+                        $('#sd-seller-time').val(time);
+                        $('#sd-seller-date').val(date);
+                    }
+                    $('#sd-seller-signature').val(signature).css('color', '#ff0000');
+                    $('.signature-button').remove();
+                },
+                error: function (error) {
+                }
+            });
+        });
+    });
+</script>
+@endsection
