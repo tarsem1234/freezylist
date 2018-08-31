@@ -22,8 +22,7 @@
         <div class="col-lg-12">
             <?php echo $page->content; ?>
       </div><!--  container   -->
-    </div><!--  col-lg-12   --><div class="container margin-bottom">
-</div>
+    </div><!--  col-lg-12   --> 
 </div>
 @endsection
 @section('after-scripts')

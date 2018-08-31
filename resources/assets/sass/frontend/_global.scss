@@ -1,12 +1,27 @@
 body{
     font-family: 'Poppins', sans-serif !important; 
 }
+input#profile_image:focus {
+    outline: none;
+} 
 .container { 
     padding-left: 0;
     padding-right: 0; 
 }
+.mar-left {
+    margin-left: 20px ! important;  
+}
+input[type=number] {
+    -moz-appearance:textfield ! important; 
+}
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none  ! important; 
+    -moz-appearance: none  ! important; 
+    appearance: none  ! important; 
+}
 .form-control {
-    border: 1px solid #f0f0f0;
+    border: 1px solid #f0f0f0; 
     border-radius: 30px;
     box-shadow: none;
     font-weight: 600;
@@ -43,9 +58,10 @@ body{
     color:#000  !important;  
 } 
 .edit-rofile-page{
-   ::placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea { /* Recent browsers */ 
-    color:#8c8c8b  !important;  
-} 
+    ::placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea { /* Recent browsers */ 
+        color:#8c8c8b  !important; 
+        text-transform: uppercase;
+    } 
 }
 .text-height {   
     min-height: 120px ! important;
@@ -80,6 +96,7 @@ body{
         overflow-x: scroll  ! important; 
         z-index: -99;
         border: 0px ! important; 
+        margin-bottom: 10px;
     }   
 }
 .network-portal{

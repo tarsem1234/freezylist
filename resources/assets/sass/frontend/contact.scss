@@ -186,14 +186,23 @@ body {
         display: block;
     }
     .mobile-step-banner{
-        display: none;
+        display: none; 
     }
 
-    @media screen and (max-width: 767px) { 
+    @media screen and (max-width: 767px) {  
+        .margin-bottom {
+            margin-bottom: 30px;
+        }
+        p {
+            padding-bottom: 0px;
+        }
+        h3 {
+            margin-top: 20px;
+        }
         .contact-button {
             margin: 20px auto;
-            margin-bottom: 20px; 
-        }
+            margin-bottom: 30px;  
+        } 
         .form-list {
             margin: 30px 0px;
         }
@@ -216,7 +225,7 @@ body {
             }
         }
         .contact-banner{
-            margin-bottom: 20px; 
+            margin-bottom: 30px; 
             .text {
                 font-size: 28px;
                 padding:60px 20px;
@@ -225,7 +234,7 @@ body {
         #form_text_main{
             h2 {
                 text-align: center;
-                font-size: 22px;
+                font-size: 24px;
                 line-height: 28px; 
             }
         }
@@ -238,14 +247,13 @@ body {
                 margin-top: 10px;
             }
         }
-    }
+    } 
 
     @media screen and (max-device-width: 520px) {
         .contact-banner{
-            margin-bottom: 20px; 
             .text {
                 font-size: 28px;
-                padding:40px 20px;
+                padding:40px 20px; 
             }
         }
         .desktop-step-banner {
@@ -258,6 +266,12 @@ body {
             display: block;
         }
     }
+    .head-img {
+        margin-top: 0;
+    }
+    .img-home-icon img {
+    margin-top: 0;
+    } 
 }   
 /***********************network-portal-page-css*********************************/
 .network-portal{
@@ -376,4 +390,4 @@ body {
             margin-bottom: 15px;  
         } 
     }
-} 
+}    

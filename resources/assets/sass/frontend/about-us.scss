@@ -210,6 +210,17 @@ body {
     }
 }
 @media screen and (max-width: 767px) {
+    .upper-footer-row {
+        padding-bottom: 30px;
+    }
+    .about-freezylist-div {
+        .container {     
+            .btn-read-more { 
+                padding-top:10px;
+                padding-bottom:30px;
+            }
+        }
+    } 
     .support-collaboration-row {
         padding-top: 0;
         .container {
@@ -642,14 +653,14 @@ body {
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
     .signup-join-banner{
-            h2 {
-                font-size: 31px;
-                line-height: 38px;
-            }
-            a {
-                margin: inherit;
-                float: none;
-            }
+        h2 {
+            font-size: 31px;
+            line-height: 38px;
+        }
+        a {
+            margin: inherit;
+            float: none;
+        }
         .join-movement-text{
             .innerdiv {
                 bottom: 23%;
@@ -660,4 +671,4 @@ body {
             }
         } 
     }
-} 
+}  

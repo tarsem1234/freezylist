@@ -10,9 +10,6 @@
    max-width: 100%  !important;  
    overflow: hidden !important;
 }
-.panel{ 
-   margin-top: 40px;
-}
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder { /* Chrome/Opera/Safari */
    color: #8c8c83 !important;
    font-size: 13px !important;
@@ -91,7 +88,8 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
 @media screen and (max-width: 767px) {
    .btns-green-blue{
       a,.button {
-         padding: 15px 30px;   
+         padding: 15px 30px;
+         margin-bottom: 20px; 
       }
    }
 }

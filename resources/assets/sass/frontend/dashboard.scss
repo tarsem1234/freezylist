@@ -162,39 +162,26 @@ body {
     }
     @media screen and (max-width: 992px) {
         .button-div {
-            margin: 40px auto;
-            margin-bottom: 10px;
+            margin: 0px auto;
+            margin-bottom:30px; 
         }
         .change-button, .edit-button {
             max-width: 300px;
         }
         .right-dashboard-div-table {
-            padding-top: 20px;
+            padding: 10px 0px;
         }
         .interest-buttons{
             margin-bottom: 10px;
         }
     }
-    @media screen and (max-width: 992px) and (min-width: 767px){
-
-    }
     @media screen and (max-width: 767px){
-        .table-responsive {
-            overflow-x: scroll;
-            z-index: -99;
-            border: 0px ! important;
-        } 
-        .container {
-            padding-left: 0;
-            padding-right: 0;
+        .mar-top {
+            margin-top: 15px;
         }
         .right-dashboard-div-text {
             padding: 15px ;
-            margin: 0px;
-        }
-        .button-div {
-            margin: 10px auto;
-            margin-bottom: 30px;
+            margin: 0px; 
         }
         .right-dashboard-div {
             padding: 0px;
@@ -208,7 +195,7 @@ body {
             padding-right: 0;
         }
     }
-}  
+} 
 /******** conversation-page css starts here ***********/
 .conversation-page{
     .panel {
@@ -223,8 +210,8 @@ body {
         border: none; 
         #message {
             border-radius: 5px;
-            background: #27bbe3; 
-            color: #fff !important;
+            background: #f6f6f6; 
+            color: #000 !important;
             text-transform: capitalize;
         }
         .message{
@@ -273,7 +260,7 @@ body {
         resize: none;
     }
     .panel {
-        margin-top: 100px;
+        margin-top: 60px;
     } 
 }
 /******** create new topic page css ends here ***********/
@@ -637,28 +624,26 @@ td.active {
         text-decoration: none;
         text-transform: uppercase;
         padding: 8px 27px;
-        min-width: 170px;
+        min-width: 205px;  
         margin: 0px auto;
-        margin-bottom: 10px;
+        margin-bottom: 20px; 
     }
     .related_listing {
         background-color: #92c800;
         border-color: #92c800;
 
     }
-    @media screen and (max-width:768px) {
+    @media screen and (max-width:767px) {
         .bottom_btns {
-            margin: 30px 0px;
-            margin: 15px auto;
+            margin: 20px auto;
             text-align: center;
-            min-width: 200px;
+            margin-bottom: 30px;  
         }
-    }
-
+    } 
 }  
 .summary{ 
     .bottom_btns {
-        margin: 0px 0px 20px;
+        margin: 0px 0px 60px; 
     }
     td {
         text-align: left;
@@ -882,8 +867,26 @@ td.active {
     }
 }
 @media screen and (max-width: 767px) {
-    .mar-left{
-        margin-left: 0px; 
+     .profile-view{
+        .change-pic-button { 
+            left:56%; 
+        }
+    }
+    .offers-page {
+        margin-top: 30px;
+        .bottom_btns {
+            text-align: center;
+        } 
+    }
+    .summary {
+        .bottom_btns {
+            margin: 0px 0px 10px;
+            text-align: center;
+        } 
+    }
+    .mar-left {
+        margin-left: 10px !important;
+        margin-right: 10px ! important;
     }
     .no-data {
         padding: 40px 0px;
@@ -893,34 +896,49 @@ td.active {
     }  
     .network-search-div{
         margin-bottom: 20px;
-    } 
-    .offers-page{
-        .bottom_btns a {
-            margin: 10px 0px;
+    }   
+} 
+@media screen and (max-width: 992px) {
+    .offers-page {
+        margin-top: 30px;
+        .bottom_btns {
+            text-align: center;
+        } 
+    }
+    .profile-view{
+        .change-pic-button {
+            left: 59%; 
         }
     } 
-} 
+}
 @media screen and (max-width: 480px) {
     .listing-box {
         padding: 0 ;
-        margin: 0 ;
+        margin: 0 ;  
     }
 }
-@media screen and (max-width: 400px) {
-    .lager-content-button{
-        .btns-green-blue a{
-            padding: 15px 27px; 
-        } 
-    }
+@media screen and (max-width: 520px) {
+    .profile-view{
+        .change-pic-button {
+            left: 61%;
+        }
+    } 
 }
 @media screen and (max-width: 420px) {
     .lager-content-button{
         .btns-green-blue a{
-            padding: 15px 7px;  
+            padding: 15px 15px;
+            font-size: 12px;  
         } 
     }
+     .profile-view{
+        .change-pic-button { 
+            left: 64%;
+        }
+    }
 
-}/*learning-ceneter*/
+}
+/*learning-ceneter*/
 .learning-center {
     .lc_hr {
         height: 0px !important;
@@ -1007,8 +1025,7 @@ td.active {
     } 
     .p-zero {
         padding: 0;
-    }
-
+    } 
 }
 .active-btns {
     background-color: #fff !important;
@@ -1016,3 +1033,4 @@ td.active {
     border: 1px solid #25bbe2 !important;
 }
 /*end*/ 
+ 
