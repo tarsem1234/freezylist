@@ -7,204 +7,203 @@
 @endsection
 
 @section('content')
-<style>
-   .select2-container .select2-selection span.select2-selection__arrow {
-      display: inline; 
-   }
-</style>
-<div class="row">
-   <div class="rent-listings-bg-img">
-      <img src="{{URL::asset('/img/frontend/common_banner.jpg')}}" alt="common_banner img" class="img-responsive">
-      <div class="rent-listings-text">
-         <h1>Sale&nbsp;Listings</h1>
+<div class="sale-listings">
+   <div class="content-wrapper register-page contact-page">
+      <div class="row">
+         <div class="col-md-12">
+            <div class="row">
+               <div class="contact-banner">
+                  <div class="text">Sale Listings</div>
+               </div>
+            </div>
+         </div> 
       </div>
    </div>
-</div>
-<div class="row search-property-row">
-   <div class="container nested-div">
-      <div class="row bg-white">
-         <div class="col-sm-12 bg-black">
-            <div class=" search-property-text">
-               <h4>Search Property</h4>
+   <div class="row search-property-row">
+      <div class="container nested-div">
+         <div class="row bg-white">
+            <div class="col-sm-12 bg-black">
+               <div class=" search-property-text">
+                  <h4>Search Property</h4>
+               </div>
+               <!--</div>-->
+               <div class="btn-list-map-view">
+                  <a class="btn btn-list-view" data-show="list-view">List View</a>
+                  <a class="btn btn-map-view" data-show="map-view">Map View</a>
+               </div>
             </div>
-            <!--</div>-->
-            <div class="btn-list-map-view">
-               <a class="btn btn-list-view" data-show="list-view">List View</a>
-               <a class="btn btn-map-view" data-show="map-view">Map View</a>
+            <div class="col-sm-12 img-filter">
+               <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive filter-image">
             </div>
+            {{ Form::open(['route' => 'frontend.searchedSale', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
+            <input type="hidden" value="Sale" name="type">
+            <div class="col-sm-12 form-search-property">
+               <div class="col-sm-12 col-xs-12 nested-div">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                     <div class="formField">
+                        <select class="form-control" name="state" id="state">
+                           <option value="" selected ="selected">Select State</option>
+                           <?php foreach ($states as $state) { ?>
+                              <option value="{{$state->id}}">{{$state->state}}</option>
+                           <?php } ?>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                     <div class="formField">
+                        <select class="form-control" name="radius" id="radius">
+                           <option value selected ="selected">Miles of zip</option>
+                           <option value="10">10 Miles</option>
+                           <option value="25">25 Miles</option>
+                           <option value="50">50 Miles</option>
+                           <option value="100">100 Miles</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <select class="form-control" name="beds" id="beds">
+                           <option value selected ="selected">Beds</option>
+                           <option value="1">1</option>
+                           <option value="2">2</option>
+                           <option value="3">3</option>
+                           <option value="4">4</option>
+                           <option value="5">5</option>
+                           <option value="6">6</option>
+                           <option value="7">7</option>
+                           <option value="8">8</option>
+                           <option value="9">9</option>
+                           <option value="10+">10+</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <select class="form-control" name="baths" id="baths">
+                           <option value selected ="selected">Baths</option>
+                           <option value="0.5">.5</option>
+                           <option value="1">1</option>
+                           <option value="1.5">1.5</option>
+                           <option value="2">2</option>
+                           <option value="2.5">2.5</option>
+                           <option value="3">3</option>
+                           <option value="3.5">3.5</option>
+                           <option value="4+">4+</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="form-content">
+                        <select name="proptype" class="form-control">
+                           <option value selected ="selected">Property Type</option>
+                           <option value="Single Family Home">Single Family Home</option>
+                           <option value="Condominium">Condominium</option>
+                           <option value="Modular">Modular</option>
+                           <option value="Townhouse">Townhouse</option>
+                           <option value="Multi-Family">Multi-Family</option>
+                           <option value="Coop Unit">Coop Unit</option>
+                           <option value="Vacant Land">Vacant Land</option>
+                           <option value="Other">Other</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="form-content">
+                        <select id="plotsize" name="plotsize" class="form-control">
+                           <option value selected ="selected">Plot Size &gt;</option>
+                           <option value="250">250-500</option>
+                           <option value="500">500-750</option>
+                           <option value="750">750-1000</option>
+                           <option value="1000">1000-1250</option>
+                           <option value="1250">1250-1500</option>
+                           <option value="1500">1500-1750</option>
+                           <option value="1750">1750-2000</option>
+                        </select>
+                     </div>
+                  </div>
+                  <input type="hidden" name="latitude" id="latitude" value="">
+                  <input type="hidden" name="longitude" id="longitude" value="">
+                  <!--</div>-->
+                  <!--<div class="col-sm-12 col-xs-12 nested-div">-->
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <select class="form-control" name="limit" id="limit">
+                           <option value selected ="selected">Results per page</option>
+                           <option value="10">10</option>
+                           <option value="25">25</option>
+                           <option value="50">50</option>
+                           <option value="100">100</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <select name="pricefrom" class="form-control" id="pricefrom">
+                           <option value selected ="selected">Min Price</option>
+                           <option value="10000">$10000</option>
+                           <option value="20000">$20000</option>
+                           <option value="30000">$30000</option>
+                           <option value="40000">$40000</option>
+                           <option value="50000">$50000</option>
+                           <option value="60000">$60000</option>
+                           <option value="70000">$70000</option>
+                           <option value="80000">$80000</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <select name="priceto" class="form-control">
+                           <option value selected ="selected">Max Price</option>
+                           <option value="10000">$10000</option>
+                           <option value="20000">$20000</option>
+                           <option value="30000">$30000</option>
+                           <option value="40000">$40000</option>
+                           <option value="50000">$50000</option>
+                           <option value="60000">$60000</option>
+                           <option value="70000">$70000</option>
+                           <option value="80000">$80000</option>
+                           <option value="90000">$90000</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="form-content formField">
+                        <input type="text" class="form-control" name="builtYear" value="" placeholder="Built Year from">
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="form-content formField">
+                        <input type="text" class="form-control" name="builtmax" value="" placeholder="Built Year to">
+                     </div>
+                  </div>
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                     <div class="formField">
+                        <input type="text" class="form-control" name="schoolDistrict" placeholder="School District" onkeyup="autocomplet_school()" id="school_id">
+                        <ul id="school_list_id">
+                        </ul>
+                     </div>
+                  </div>
+                  <!--</div>-->
+                  <!--<div class="col-sm-12  col-md-12 nested-div">-->
+                  <div class="col-sm-6 col-xs-12 formItem">
+                     <div class="formField input_container">
+                        <input type="text" class="form-control" name="zip" placeholder="Address & Zip Code" value="" id="country_id">
+                        <ul id="country_list_id"></ul>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-sm-12 col-md-12 btn-search">
+                  <button type="submit" class="btn btn-search" id="search_loc">Search</button>
+               </div>
+            </div>
+            {{ Form::close() }}
          </div>
-         <div class="col-sm-12 img-filter">
-            <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive filter-image">
+         <div class="btn-clear-less-more-filetrs">
+            <a class="btn btn-clear-filters">Clear Filters</a>
+            <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
+            <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
          </div>
-         {{ Form::open(['route' => 'frontend.searchedSale', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
-         <input type="hidden" value="Sale" name="type">
-         <div class="col-sm-12 form-search-property">
-            <div class="col-sm-12 nested-div">
-               <div class="col-sm-2 formItem">
-                  <div class="formField">
-                     <select class="form-control" name="state" id="state">
-                        <option value="" selected ="selected">Select State</option>
-                        <?php foreach ($states as $state) { ?>
-                           <option value="{{$state->id}}">{{$state->state}}</option>
-                        <?php } ?>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem">
-                  <div class="formField">
-                     <select class="form-control" name="radius" id="radius">
-                        <option value selected ="selected">Miles of zip</option>
-                        <option value="10">10 Miles</option>
-                        <option value="25">25 Miles</option>
-                        <option value="50">50 Miles</option>
-                        <option value="100">100 Miles</option>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="formField">
-                     <select class="form-control" name="beds" id="beds">
-                        <option value selected ="selected">Beds</option>
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                        <option value="6">6</option>
-                        <option value="7">7</option>
-                        <option value="8">8</option>
-                        <option value="9">9</option>
-                        <option value="10+">10+</option>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-6 formItem">
-                  <div class="formField input_container">
-                     <input type="text" class="form-control" name="zip" placeholder="Address & Zip Code" value="" id="country_id">
-                     <ul id="country_list_id"></ul>
-                  </div>
-               </div>
-               <input type="hidden" name="latitude" id="latitude" value="">
-               <input type="hidden" name="longitude" id="longitude" value="">
-            </div>
-            <div class="col-sm-12 nested-div">
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="formField">
-                     <select class="form-control" name="baths" id="baths">
-                        <option value selected ="selected">Baths</option>
-                        <option value="0.5">.5</option>
-                        <option value="1">1</option>
-                        <option value="1.5">1.5</option>
-                        <option value="2">2</option>
-                        <option value="2.5">2.5</option>
-                        <option value="3">3</option>
-                        <option value="3.5">3.5</option>
-                        <option value="4+">4+</option>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="form-content">
-                     <select name="proptype" class="form-control">
-                        <option value selected ="selected">Property Type</option>
-                        <option value="Single Family Home">Single Family Home</option>
-                        <option value="Condominium">Condominium</option>
-                        <option value="Modular">Modular</option>
-                        <option value="Townhouse">Townhouse</option>
-                        <option value="Multi-Family">Multi-Family</option>
-                        <option value="Coop Unit">Coop Unit</option>
-                        <option value="Vacant Land">Vacant Land</option>
-                        <option value="Other">Other</option>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="form-content">
-                     <select id="plotsize" name="plotsize" class="form-control">
-                        <option value selected ="selected">Plot Size &gt;</option>
-                        <option value="250">250-500</option>
-                        <option value="500">500-750</option>
-                        <option value="750">750-1000</option>
-                        <option value="1000">1000-1250</option>
-                        <option value="1250">1250-1500</option>
-                        <option value="1500">1500-1750</option>
-                        <option value="1750">1750-2000</option>
-                     </select>
-
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="form-content">
-                     <input type="text" class="form-control" name="schoolDistrict" placeholder="School District" onkeyup="autocomplet_school()" id="school_id">
-                     <ul id="school_list_id">
-                     </ul>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="formField">
-                     <select name="pricefrom" class="form-control" id="pricefrom">
-                        <option value selected ="selected">Min Price</option>
-                        <option value="10000">$10000</option>
-                        <option value="20000">$20000</option>
-                        <option value="30000">$30000</option>
-                        <option value="40000">$40000</option>
-                        <option value="50000">$50000</option>
-                        <option value="60000">$60000</option>
-                        <option value="70000">$70000</option>
-                        <option value="80000">$80000</option>
-                     </select>
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="formField">
-                     <select name="priceto" class="form-control">
-                        <option value selected ="selected">Max Price</option>
-                        <option value="10000">$10000</option>
-                        <option value="20000">$20000</option>
-                        <option value="30000">$30000</option>
-                        <option value="40000">$40000</option>
-                        <option value="50000">$50000</option>
-                        <option value="60000">$60000</option>
-                        <option value="70000">$70000</option>
-                        <option value="80000">$80000</option>
-                        <option value="90000">$90000</option>
-                     </select>
-                  </div>
-               </div>
-            </div>
-            <div class="col-sm-12 nested-div">
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="form-content formField">
-                     <input type="text" class="form-control" name="builtYear" value="" placeholder="Built Year from">
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="form-content formField">
-                     <input type="text" class="form-control" name="builtmax" value="" placeholder="Built Year to">
-                  </div>
-               </div>
-               <div class="col-sm-2 formItem less-filter">
-                  <div class="formField">
-                     <select class="form-control" name="limit" id="limit">
-                        <option value selected ="selected">Results per page</option>
-                        <option value="10">10</option>
-                        <option value="25">25</option>
-                        <option value="50">50</option>
-                        <option value="100">100</option>
-                     </select>
-                  </div>
-               </div>
-            </div>
-            <div class="col-sm-12 col-xs-12 btn-search">
-               <button type="submit" class="btn btn-search" id="search_loc">Search</button>
-            </div>
-         </div>
-         {{ Form::close() }}
-      </div>
-      <div class="btn-clear-less-more-filetrs">
-         <a class="btn btn-clear-filters">Clear Filters</a>
-         <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
-         <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
       </div>
    </div>
 </div>
@@ -287,7 +286,6 @@
                   <?php } ?>
                   <h4>Search your House</h4>
                </div>
-
                <div class="col-sm-9 left-div">
                   @foreach($search as $srch)
                   <div class="col-sm-12 left-div-row">
@@ -402,92 +400,94 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script>
-                               $(document).ready(function () {
+                           $(document).ready(function () {
 
-                                  $('properties-for-rent-row').hide();
-                                  $('select').select2();
-                                  $('form').validate();
+                              $('properties-for-rent-row').hide();
+                              $('select').select2();
+                              $('form').validate();
 
-                                  $('.btn-search button').click(function () {
-                                     $('#searchAction').submit();
-                                  });
+                              $('.btn-search button').click(function () {
+                                 $('#searchAction').submit();
+                              });
 
-                                  function initMap(searchArray) {
-                                     var latLongArr = [];
-                                     $.each(searchArray, function (i, val) {
-                                        latLongArr.push({
-                                           lat: val.latitude,
-                                           lng: val.longitude
-                                        });
-                                     });
+                              function initMap(searchArray) {
+                                 var latLongArr = [];
+                                 $.each(searchArray, function (i, val) {
+                                    latLongArr.push({
+                                       lat: val.latitude,
+                                       lng: val.longitude
+                                    });
+                                 });
 
-                                     var map = new google.maps.Map(document.getElementById("map"), {
-                                        center: new google.maps.LatLng(42.73, -70.34),
-                                        zoom: 6,
-                                        mapTypeId: google.maps.MapTypeId.ROADMAP
-                                     });
+                                 var map = new google.maps.Map(document.getElementById("map"), {
+                                    center: new google.maps.LatLng(42.73, -70.34),
+                                    zoom: 6,
+                                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                                 });
 
-                                     for (var i = 0, length = latLongArr.length; i < length; i++) {
-                                        var data = latLongArr[i],
-                                                latLng = new google.maps.LatLng(data.lat, data.lng);
-                                        var marker = new google.maps.Marker({
-                                           position: latLng,
-                                           map: map
-                                        });
-                                     }
-                                  }
-                                  var searchArray = <?php if (isset($search)) {
+                                 for (var i = 0, length = latLongArr.length; i < length; i++) {
+                                    var data = latLongArr[i],
+                                            latLng = new google.maps.LatLng(data.lat, data.lng);
+                                    var marker = new google.maps.Marker({
+                                       position: latLng,
+                                       map: map
+                                    });
+                                 }
+                              }
+                              var searchArray = <?php
+                        if (isset($search)) {
                            echo json_encode($search);
                         } else {
                            echo "null";
-                        } ?>;
-                                  if (searchArray != null) {
-                                     initMap(searchArray);
-                                  }
+                        }
+                        ?>;
+                              if (searchArray != null) {
+                                 initMap(searchArray);
+                              }
 
 
-//    google.maps.event.addDomListener(window, 'load', initMap);
+                              //    google.maps.event.addDomListener(window, 'load', initMap);
 
-                                  $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
-                                     var $this = $(this);
-                                     $('.' + $this.attr('data-show')).hide().siblings().show();
-                                  });
+                              $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+                                 var $this = $(this);
+                                 $('.' + $this.attr('data-show')).hide().siblings().show();
+                              });
 
-                                  $('.btn-clear-filters').click(function () {
-                                     $('.form-search-property input').val('');
-                                     $(".form-search-property select").prop('selectedIndex', 0);
-                                     $('select').select2();
-                                  });
+                              $('.btn-clear-filters').click(function () {
+                                 $('.form-search-property input').val('');
+                                 $(".form-search-property select").prop('selectedIndex', 0);
+                                 $('select').select2();
+                              });
 
-                                  $(".btn-less-filters").click(function () {
-                                     $(".less-filter").hide();
-                                  });
-                                  $(".btn-more-filters").click(function () {
-                                     $(".less-filter").show();
-                                  });
+                              $(".btn-less-filters").click(function () {
+                                 $(".less-filter").hide();
+                              });
+                              $(".btn-more-filters").click(function () {
+                                 $(".less-filter").show();
+                              });
 
-                                  $(document).on('click', '.btn-list-view', function () {
-                                     $(".list-view").show();
-                                     $(".map-view").hide();
-                                  });
-                                  $(document).on('click', '.btn-map-view', function () {
-                                     $(".map-view").show();
-                                     $(".list-view").hide();
-                                  });
+                              $(document).on('click', '.btn-list-view', function () {
+                                 $(".list-view").show();
+                                 $(".map-view").hide();
+                              });
+                              $(document).on('click', '.btn-map-view', function () {
+                                 $(".map-view").show();
+                                 $(".list-view").hide();
+                              });
 
 <?php if (isset($search)) { ?>
-                                     $(".map-view").show();
-                                     $(".btn-search").click(function (e) {
-                                        e.preventDefault();
-                                        $(".map-view, .list-view").show();
-                                     });
-                                     $('.filter-image').show();
-                                     $('.filter-image').click(function () {
-                                        $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
-                                     });
+                                 $(".map-view").show();
+                                 $(".btn-search").click(function (e) {
+                                    e.preventDefault();
+                                    $(".map-view, .list-view").show();
+                                 });
+                                 $('.filter-image').show();
+                                 $('.filter-image').click(function () {
+                                    $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
+                                 });
 <?php } ?>
 
-                               });
+                           });
 
 
 </script>

@@ -291,13 +291,15 @@ body {
       }
    }
 }
+.recent-home-icon {
+   clear: both;
+}
 .recent-listings {
    padding-bottom:45px;
    .heading-para {
       text-align: center;
       text-transform:uppercase;
       h3 {
-         /*margin-top: 0;*/
          margin-bottom: 6px;
          color: #222222;
          font-size: 32px;
@@ -305,7 +307,6 @@ body {
          line-height: 23px;
       }
       p {
-         margin-bottom: 0;
          color: #615f5f;
          font-size: 14px;
          font-weight: 400;
@@ -313,7 +314,9 @@ body {
       }
    }
    .images-row {
-      padding-top: 45px;
+      .nested-div {
+         padding-top: 10px;
+      }
       .recent-listings-img {
          img {
             width: 100%;
@@ -321,18 +324,16 @@ body {
       }
    }
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1200px) {
    .recent-listings { 
       .images-row {
-         padding-top: 45px;
+         margin: 0;
       }
    }
 }
 @media screen and (max-width: 767px) {
    .recent-listings { 
       .images-row {
-         padding-top: 20px;
-         margin-left: 0;
          .recent-listings-img {
             padding: 25px 15px;
          }
@@ -370,6 +371,7 @@ body {
    background-repeat: no-repeat;
    background-size:cover;
    position: relative;
+   margin:0;
    img {
       visibility: hidden;
    }

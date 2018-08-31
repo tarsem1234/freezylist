@@ -1,5 +1,6 @@
 @import "../plugin/owl-carousel/_owl-carousel";  
 @import "../plugin/owl-carousel/_owl-carousel-theme";
+@import "contact";
 body {
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6;
@@ -7,31 +8,14 @@ body {
 .no-padding {
    padding: 0 !important  ; 
 }
-/*search-map-view*/
-.rent-listings-bg-img{ 
-   background-image: url("/img/frontend/common_banner.jpg");   
-   background-repeat: no-repeat;
-   background-size: cover;
-   position: relative;
-   img {
-      visibility: hidden;
-   } 
-   .rent-listings-text {
-      position: absolute;  
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%,-50%);
-      text-align: center;
-      h1 {
-         color:  #ffffff;
-         font-size: 55px;
-         font-weight: 600;
-         line-height: 59px;
-         margin-top: 11px;
-      }
+.select2-container .select2-selection span.select2-selection__arrow {
+   display: inline; 
+}
+.sale-listings,.rent-listings {
+   .contact-banner {
+      margin-bottom: 0;
    }
 }
-
 .bg-white-border .table-responsive {
    z-index: 9;
 }
@@ -49,28 +33,6 @@ body {
    form .formField .select2-container .select2-selection {
       border-radius: 20px;
       border-color: #dedede;
-   }
-}
-@media screen and (max-width: 1200px) {
-   .rent-listings-bg-img { 
-      .rent-listings-text {
-         a {
-            h1 {
-               font-size: 4.4vw; 
-            }
-         }
-      }
-   }
-}
-@media screen and (max-width: 791px) {
-   .about-usrent-listings-bg-img { 
-      .rent-listings-text {
-         a {
-            h1 {
-               font-size: 4vw;
-            }
-         }
-      }
    }
 }
 .search-property-row { 
@@ -125,9 +87,9 @@ body {
          .form-search-property {
             padding: 25px 0 50px 0;
             .nested-div {
-               padding: 0 15px 10px 0;
+               padding: 0 0px 0px 15px;
                .formItem {
-                  padding-right: 0;
+                  padding-left: 0;
                   .formField,.form-content {
                      select,input {
                         border-radius: 20px;
@@ -141,6 +103,12 @@ body {
                         line-height: 23px;
                         box-shadow: none;   
                         text-transform: none;
+                     }
+                     .select2 {
+                        width: 100% !important;
+                     }
+                     input {
+                        margin-bottom: 0 !important;
                      }
                      ::placeholder {
                         color: #727276 !important;
