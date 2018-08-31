@@ -4,7 +4,7 @@
             <nav class="navbar navbar-default">
                 <!-- Brand and toggle get grouped for better mobile display -->
                 <div class="navbar-header">
-                    <button type="button" class="navbar-toggle collapsed" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
                         <span class="sr-only">Toggle navigation</span>
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
@@ -12,7 +12,7 @@
                     </button>
                 </div>
                 <!-- Collect the nav links, forms, and other content for toggling -->
-                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <div class="collapse navbar-collapse sidebar-nav" id="bs-example-navbar-collapse-1">
                     <ul>
                         <li>
                             <a id="dashboard" href="{{ route('frontend.user.dashboard') }}">
@@ -106,7 +106,7 @@
                             </a>
                         </li>
                     </ul>
-                </div><!-- /.navbar-collapse --> 
+                </div><!-- /.navbar-collapse -->
             </nav>
         </div>
     </div>
@@ -121,12 +121,11 @@ $(document).ready(function () {
 });
 $(document).on('click', '.dropdown', function (e) {
     $(this).find('span.arrow-dashboard i.fa').removeClass('fa-angle-down');
-    $('.collapse').hide();
     $(this).siblings('li.dropdown').removeClass('showing');
     $(this).siblings('li.dropdown').find('span.arrow-dashboard i.fa').addClass('fa-angle-down')
     if ($(this).hasClass('showing')) {
         $(this).find('span.arrow-dashboard i.fa').addClass('fa-angle-down');
-        $(this).removeClass('showing').find('.collapse').slideUp(1000);
+        $(this).removeClass('showing').find('.collapse').slideUp();
     } else {
         $(this).find('span.arrow-dashboard i.fa').addClass('fa-angle-up');
         $(this).addClass('showing').find('.collapse').slideDown();

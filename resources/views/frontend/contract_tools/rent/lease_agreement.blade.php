@@ -16,25 +16,24 @@
                   <h2>Your Lease Agreement</h2>
                </div>
                <div class="para-text row">                            
-                  {{ Form::open(['id'=>'','class'=>'', 'role' => 'form', 'method' => 'post']) }}                    
                   <div class="form-group">
                      <div class="col-md-12">
                         <div class="first-child"> 
                            <h5 class="first-child">THIS LEASE (the 'Lease') dated:</h5>
-                           <input type="text" class="form-control" name="lease_dated" value="2018-08-10" readonly="readonly">                                          
+                           <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? $offer->rentAgreement->created_at : date('Y-m-d') }}" readonly="readonly">
                         </div>
                         <h4>FOR THE PROPERTY:</h4>
                         <div class="form-group">                           
-                           <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                           <textarea id="formatted_address" class="form-control" name="address" readonly="readonly">{{($offer->property->townhouse_apt??"") . ", ".($offer->property->street_address??"")}}</textarea>
                         </div>
                         <div class="form-group">                                           
-                           <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                           <input id="city" class="form-control" value="<?php echo getCityName($offer->property->city_id); ?>" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">                                         
-                           <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                           <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">               
-                           <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off" readonly="readonly">                                          
+                           <input id="postal_code" class="form-control" min="0"  type="number" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" autocomplete="off" readonly="readonly">
                         </div>
                      </div>
                   </div>
@@ -43,48 +42,49 @@
                         <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
                         <h5>LANDLORD</h5>
                         <div class="form-group">                           
-                           <input type="text" class="form-control" id="inputPassword3" name="landlord_name[]" value="Landlord name" readonly="readonly">                                           
+                           <input type="text" class="form-control" id="inputPassword3" value="{{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}" readonly="readonly">
                         </div>
                         <div class="form-group">                           
-                           <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                           <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$offer->landlord->user_profile->address??$offer->landlord->business_profile->company_address??""}}</textarea>
                         </div>
                         <div class="form-group">                                           
-                           <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                        <input id="city" class="form-control" type="text" value="{{ $offer->landlord->city??"" }}" readonly="readonly">
                         </div>
 
                         <div class="form-group">                                         
-                           <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+    <input id="state" class="form-control" value="<?php echo findState($offer->landlord->state_id); ?>" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">               
-                           <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" readonly="readonly">                                          
+                           <input id="postal_code" class="form-control" min="0" type="number" value="{{ $offer->landlord->zip_code??"" }}" readonly="readonly">
                         </div>
                         <div class="form-group">               
-                           <input type="text" class="form-control" id="inputEmail3" name="landlord_phone[]" value="8496515151" readonly="readonly">                                         
+                           <input type="text" class="form-control" id="inputEmail3" value="{{$offer->landlord->phone_no??''}}" readonly="readonly">
                         </div>
                         <p>(Collectively and individually the 'Landlord')</p>
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <h5>TENANT</h5>
                         <div class="form-group">                           
-                           <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="TENANT NAME" readonly="readonly">                                          
+                           <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="{{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}" readonly="readonly">
                         </div>
                         <div class="form-group">                           
-                           <textarea id="formatted_address" class="form-control" placeholder="Address" name="address" readonly="readonly"></textarea>                                           
+                           <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$offer->tenant->user_profile->address ?? $offer->tenant->business_profile->company_address ?? ""}}</textarea>
                         </div>
                         <div class="form-group">                                           
-                           <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                           <input id="city" class="form-control" placeholder="City" value="{{$offer->tenant->city??''}}" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">                                         
-                           <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                           <input id="state" class="form-control" placeholder="State" value="<?php echo findState($offer->tenant->state_id); ?>" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">               
-                           <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off" readonly="readonly">                                          
+                           <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{$offer->tenant->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
                         </div>
                         <div class="form-group">               
-                           <input type="text" class="form-control"  name="landlord_phone[]" value="8496515151" readonly="readonly">                                         
+                           <input type="text" class="form-control" value="{{$offer->tenant->phone_no??''}}" readonly="readonly">
                         </div>
                         <p>(Collectively and individually the 'Tenant')</p>
                      </div><!--col-md-12-->
+                     @if(isset($offer->landlordQuestionnaire) && !empty($offer->landlordQuestionnaire->partner))
                      <div class="col-md-12">
                         <h5>CO-SIGNER</h5>
                         <div class="form-group">                           
@@ -109,6 +109,7 @@
                         <p>(Collectively and individually the 'Co-Signer')</p>
                         <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
                      </div><!--col-md-12-->
+                    @endif
                   </div> 
                   <div class="form-group">
                      <div class="col-md-12">
@@ -118,7 +119,7 @@
                         <p> No guests of the Tenants may occupy the Premises for longer than one week without the prior written consent of the Landlord.</p>
                         <p> Subject to the provisions of this Lease, the Tenant is entitled to the exclusive use of the following parking (the 'Parking') on or about the Premises: Attached. Only properly insured motor vehicles may be parked in the Tenant's space. </p>
                         <p>The Landlord agrees to supply and the Tenant agrees to use and maintain in reasonable condition, normal wear and tear expected, the following furnishings:</p>
-                        <textarea rows="12" type="text" class="form-control text-height" id="" name="furnishings" readonly="readonly"></textarea> 
+                        <textarea rows="12" type="text" class="form-control text-height" id="" name="furnishings" readonly="readonly">{{$offer->landlordQuestionnaire->furnishings??""}}</textarea>
                         <p>No liquid filled furniture of any kind may be kept on the premises. If the structure was built in 1973 or later TENANT may possess a waterbed if he maintains waterbed insurance valued at $100,000 or more. TENANT must furnish LANDLORD with proof of said insurance. TENANT must use bedding that complies with the load capacity of the manufacturer. </p>
                      </div><!--col-md-12-->
                   </div>
@@ -126,9 +127,14 @@
                      <div class="col-md-12">
                         <h4>3. Terms  </h4>
                         <p>The term of the Lease commences at 12:00 noon on  
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="2018-07-31" readonly="readonly"></span>
-                           and ends at 12:00 noon 
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="2018-12-31" readonly="readonly"></span>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
+                           and ends at 12:00 noon
+                           <?php
+                           $mothCount = $offer->month_count-1;
+                            $effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
+                            $d = new DateTime($effectiveDate);
+                            ?>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$effectiveDate??""}}" readonly="readonly"></span>
                            Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
                      </div><!--col-md-12-->
                   </div>
@@ -136,7 +142,7 @@
                      <div class="col-md-12">
                         <h4>4.Rent </h4>
                         <p> Subject to the provisions of this Lease, the rent for the Premises is $  
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="$44" readonly="readonly"></span>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="${{$offer->rent_price??""}}" readonly="readonly"></span>
                            per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
                      </div><!--col-md-12--> 
                   </div>
@@ -145,9 +151,9 @@
                         <h4>5.Security/Damage Deposit</h4>
                         <p> 
                            The Security Deposit of $  
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="$1000" readonly="readonly"></span>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
                            is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of 
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="Arizona" value="ARIZONA" readonly="readonly"></span></p>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
                         </p>
 
                      </div><!--col-md-12-->
@@ -155,7 +161,7 @@
                   <div class="form-group">
                      <div class="col-md-12">
                         <h4>6. Pets</h4>
-                        <textarea rows="12" type="text" class="form-control text-height" id="" name="furnishings" readonly="readonly" placeholder="A reasonable number of pets or animals are allowed to be kept in or about the Premises. If this privilege is abused, the Landlord may revoke this privilege upon thirty (30) days notice. The animals that may be permitted are as follows: Dog/Cat- Non-refundable Pet fee of $500. Any other pets must be given written consent by the landlord before being kept on the premises."></textarea> 
+                        <textarea rows="12" type="text" class="form-control text-height" readonly="readonly">{{__('strings.frontend.property.rent.pets')}}</textarea>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
@@ -176,7 +182,7 @@
                      <div class="col-md-12">
                         <h4>9. Governing Law</h4>
                         <p>It is the intention of the parties to this Lease that the tenancy created by this Lease and the performance under this Lease, and all suits and special proceedings under this Lease, be construed in accordance with and governed, to the exclusion of the law of any other forum, by the laws of the State/District of  
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="Arizona" readonly="readonly"></span>
+                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
                            , without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
                      </div>
                   </div>
@@ -199,7 +205,7 @@
                      <div class="col-md-12">
                         <h4>12. Co-Signer (Guarantor)</h4>
                         <p>The ('Co-Signer') serves as a guarantor of the 'lease'. In the event of default by the tenant, the Co-Signer promises to either 1) assume the tenant's liability under this lease AND/OR 2) fulfill the tenant's contractual obligations as described in the 'lease'.</p>
-                        <textarea rows="12" type="text" class="form-control text-height" id="" name="furnishings" readonly="readonly" placeholder="Our Contingency:"></textarea>
+                        <textarea rows="12" type="text" class="form-control text-height" id="" readonly="readonly"></textarea>
                      </div>
                   </div> 
                   <div class="form-group">
@@ -229,7 +235,7 @@
                         <h4>16. Utilities</h4>
                         <p><b>[Unless indicated otherwise in 'the lease']</b> Electricity, fuel, cable, Water/Sewage, telephone services, rubbish removal, and charges for snow/ice removal are NOT part of this Agreement and shall be paid by Tenant. Tenant agrees to initiate transfer of all utilities into their names one week prior to move in date.</p>
                         <p>The Landlord will provide the following utilities to the tenant at the landlord's expense:</p>
-                        <textarea rows="12" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense"></textarea>
+                        <textarea rows="12" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense">{{$offer->landlordQuestionnaire->utilities??""}}</textarea>
                      </div>
                   </div> 
                   <div class="form-group">
@@ -296,11 +302,11 @@
                         </ul>
                      </div>
                   </div>
-
+                  {{ Form::open(['route' => ['frontend.saveLeaseAgreement'],'role' => 'form']) }}
                   <div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                           <a href="{{route('frontend.thankyouLeaseAgreementLandlord')}}" class="btn btn-blue">Submit</a>
+                            <button  type="submit" class="button btn btn-blue">Submit</button>
                         </div>
                      </div>
                   </div>

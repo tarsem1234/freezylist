@@ -132,7 +132,11 @@
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
 
                     <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
+                    @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                        <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
+                    @else
                         <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
+                    @endif
                     <?php } ?>
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>

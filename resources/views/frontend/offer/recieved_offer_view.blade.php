@@ -113,20 +113,19 @@
 
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
 
-
                   <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
                     @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                    <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left-right">Contract Tools</a>
+                    <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                    @else
-                    <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left-right">Contract Tools</a>
+                    <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                    @endif
                   <?php } ?>
-                  <a href="{{URL::previous()}}" type="button" class="btn btn-default mar-left-right">Back</a>
-                  <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left-right">Related Listing</a>
+                  <a href="{{URL::previous()}}" type="button" class="btn btn-default mar-left">Back</a>
+                  <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
                   <?php
                   if ((!isset($offer->sale_counter_offers[0]) && !isset($offer->rent_counter_offers[0])) && $offer->status == config('constant.inverse_rent_offer.pending')) {
                      ?>
-                     <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left-right">Accept</button>
+                     <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left">Accept</button>
 
 
                      <div class="row modal fade accept-modal" id="confirm-accept-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
@@ -188,7 +187,7 @@
                         </div>
                      </div>
 
-                     <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message mar-left-right">Reject</button>
+                     <button type="button" data-toggle="modal" data-target="#confirm-reject-{{$offer->id}}" class="btn btn-default div-message mar-left">Reject</button>
                      <div class="modal fade" id="confirm-reject-{{$offer->id}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
                         <div class="modal-dialog">
                            <div class="modal-content">
@@ -213,7 +212,7 @@
                            </div>
                         </div>
                      </div>
-                     <button type="button" id="counter-offer" class="btn btn-default mar-left-right">Counter Offer</button>
+                     <button type="button" id="counter-offer" class="btn btn-default mar-left">Counter Offer</button>
                   </div> 
                   <div id="flip_counter-offer" style="display:none;">
                      {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}

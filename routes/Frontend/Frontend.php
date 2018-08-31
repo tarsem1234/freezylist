@@ -230,6 +230,7 @@ Route::group(['middleware' => 'auth'],
 
     Route::post('save-questions-to-landlord', 'ContractToolLandlordController@saveQuestionsToLandlord')->name('saveQuestionsToLandlord');
     Route::post('save-landlord-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveLandlordPropertyConditionDisclosure');
+    Route::post('save-lease-agreement', 'ContractToolLandlordController@saveLeaseAgreement')->name('saveLeaseAgreement');
 
     // Rent contract tool Seller
     Route::get('thankyou-for-rent-offer', 'ContractToolTenantController@thankyouForRentOffer')->name('thankyouForRentOffer');
@@ -244,6 +245,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('lease-agreement-review-tenant', 'ContractToolTenantController@leaseAgreementReviewTenant')->name('leaseAgreementReviewTenant');
     Route::get('thankyou-lease-agreement-tenant', 'ContractToolTenantController@thankyouLeaseAgreementTenant')->name('thankyouLeaseAgreementTenant');
 
+    Route::post('save-add-signers-contract-rent-tenant', 'ContractToolTenantController@saveAddSignersContractRentTenant')->name('saveAddSignersContractRentTenant');
         });
     Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
     //Network searched user details show

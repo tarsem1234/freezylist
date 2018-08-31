@@ -15,7 +15,7 @@
                         <div class="row">  
                             <div class="col-md-12">
                                 <h4>Conversation with {{$fromUser->full_name}}</h4>
-                                {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)]])}}
+                                {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)],'id'=>'conversation_form'])}}
                                 <div class="panel panel-default chat-widget">
                                     <!--                                    <div class="panel-heading">
                                                                             <h3 class="panel-title"><i class="fa fa-comments"></i> </h3>
@@ -44,15 +44,15 @@
                                         <div class="text text-success">Start conversation</div>
                                         @endforelse
                                     </div>
-                                    
-                                        <div class="panel-footer">
-                                            <div class="">
+
+                                    <div class="panel-footer">
+                                        <div class="">
                                             <div class="text-box">
                                                 <textarea class="form-control" name="message" id="message" required></textarea>                                           
-                                            
-                                                <div class="send-button"><span type="button" class="btn btn-info btn-lg icon-btn"><i class="fa fa-send"></i> </span></div>
-                                        </div>
+
+                                                <div class="send-button"><span type="submit" class="btn btn-info btn-lg icon-btn"><i class="fa fa-send"></i> </span></div>
                                             </div>
+                                        </div>
                                     </div>
                                 </div>
                                 {{Form::close()}}
@@ -68,13 +68,13 @@
 @section('after-scripts')
 <script>
     $(function () {
-        var $container = $(".chat-widget .panel-body");
-        var $scrollTo = $('.chat-widget .panel-body .unread:first');
-        $container.animate({scrollTop: $scrollTo.offset().top - $container.offset().top + $container.scrollTop(), scrollLeft: 0}, 0);
-    });
-    $(document).ready(function () {
-        if (!$.browser.webkit) {
-            $('.wrapper').html('<p>Sorry! Non webkit users. :(</p>');
+        $('.send-button').click(function(){
+            $('#conversation_form').submit();
+        });
+        if ($('.unread').length > 0) {
+            var $container = $(".chat-widget .panel-body");
+            var $scrollTo = $('.chat-widget .panel-body .unread:first');
+            $container.animate({scrollTop: $scrollTo.offset().top - $container.offset().top + $container.scrollTop(), scrollLeft: 0}, 0);
         }
     });
 </script>

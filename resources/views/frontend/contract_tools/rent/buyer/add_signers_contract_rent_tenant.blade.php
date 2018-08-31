@@ -11,7 +11,12 @@
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-md-9 col-sm-8">
-            <div class="nested-div"> 
+            <div class="nested-div">
+                @if(isset($buyerQuestionnaire))
+                    {{ Form::open(['route' => ['frontend.storeQuestionSetForBuyer',$buyerQuestionnaire->id],'id'=>'question-signer-action','role' => 'form']) }}
+                    @else
+                    {{ Form::open(['route'=>'frontend.storeQuestionSetForBuyer', 'id'=>'question-signer-action','class'=>'', 'role' => 'form']) }}
+                    @endif
                <div class="heading-text">
                   <h2>Step 3 of 3: Lease Agreement</h2>
                </div>
@@ -37,29 +42,37 @@
                            <h4>Hold ctrl key to select multiple options:</h4>
                            <div class="select-box-div show-yes-radio-btn">
                               <select name="select-email[]" id="select-email" multiple="multiple" required>
-                                 <option id="250" value="250">wefrf, divya@gmail.com</option>
-                                 <option id="249" value="249">ban111, baneet111@yopmail.com</option>
-                                 <option id="244" value="244">sukh, sukhjit.luminoguruz@gmail.com</option>
+                                 @if( isset($signers) )
+                                @foreach($signers as $signer)
+                                <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                                @endforeach
+                                @elseif( isset($selectedEmails) )
+                                @foreach($selectedEmails as $selectedEmail)
+                                <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                                @endforeach
+                                @endif
                               </select>
                            </div>
                         </div>
                         <div class="form-group btns-green-blue pull-left first-child">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                         </div>
-                        <div class="btns-green-blue first-child">
-                           <a href="{{route('frontend.summaryKeyTermsForTenant')}}" type="button" class="btn btn-blue">Submit</a>
-                        </div><!--</btns-green-blue>-->
                      </div>
+                     </div>
+                        <div class="btns-green-blue first-child">
+                            <button type="submit" class="button btn btn-blue">Submit</button>
+                        </div><!--</btns-green-blue>-->
+                     {{Form::close()}}
                      <div class="add-signers"  style="display:none;">
                         <div class="add-signers-form">
                            <div class="panel panel-default panel-body">
                               <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
-
+                              {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
                               <div id="usersignup-form">
                                  <div class="form-group">
                                     <div class="col-sm-12">
                                        <label for="inputEmail3" class="control-label">Name</label>
-                                       <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="name" name="name" aria-required="true" required="required">
+                                       <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="name" aria-required="true" required="required">
                                     </div>
                                  </div>
                                  <div class="form-group">                           
@@ -74,6 +87,7 @@
                                     <a class="btn btn-blue btn-cancel button">Cancel</a>
                                  </div>
                               </div>
+                              {{ Form::close() }}
                            </div>
                         </div>
                      </div>
@@ -97,5 +111,33 @@
    $(".btn-add-signer").click(function () {
       $(".add-signers").toggle();
    });
+   $("#newSigner").click(function (e) {
+        e.preventDefault();
+        var name = $('#signer_name').val(),
+                email = $('#email').val();
+        console.log(name);
+        $.ajax({
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                name: name,
+                email: email
+            },
+            url: "{{route('frontend.contractToolSigner')}}",
+            success: function (data) {
+                var option = '';
+                $.each(data.signers, function (i, invited) {
+                    option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
+                });
+                $('#select-email').html(option);
+                $('#addSigner')[0].reset();
+            },
+            error: function (data) {
+                swal("Oops", "We couldn't connect to the server!", "error");
+            }
+        });
+
+
+    });
 </script> 
 @endsection

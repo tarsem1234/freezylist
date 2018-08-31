@@ -34,9 +34,27 @@ class RentOffer extends Model
     {
         return $this->belongsTo('App\Models\Access\User\User', 'buyer_id');
     }
+    public function landlord()
+    {
+        return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
+    }
+
+    public function tenant()
+    {
+        return $this->belongsTo('App\Models\Access\User\User', 'buyer_id');
+    }
 
     public function rent_counter_offers()
     {
         return $this->hasMany('App\Models\CounterRentOffer');
+    }
+
+    public function landlordQuestionnaire()
+    {
+        return $this->hasOne('App\Models\LandlordQuestionnaire','offer_id');
+    }
+    public function rentAgreement()
+    {
+        return $this->hasOne('App\Models\RentAgreement','rent_offer_id');
     }
 }
