@@ -23,22 +23,22 @@
                         <h4>Edit Profile</h4>
                         <div class="col-lg-12">
                             <div id="profile-pic-box">              <!-- Open Display Profile Image -->
-                             <div class="row">    
-                                <div id="preview" class="change-pic"> 
-                                    @if($user->image)
-                                    <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
-                                    @else
-                                    <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
-                                    @endif
-                                    <div class="change-pic-button">
-                                    @if($user->image)
-                                    <button id="previewButton"  class="pic-button" type="submit" class="text-center"> <span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
-                                    @else
-                                    <button id="previewButton" class="pic-button"  type="submit" class="text-center" ><span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
-                                    @endif
+                                <div class="row">    
+                                    <div id="preview" class="change-pic"> 
+                                        @if($user->image)
+                                        <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
+                                        @else
+                                        <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                        @endif
+                                        <div class="change-pic-button">
+                                            @if($user->image)
+                                            <button id="previewButton"  class="pic-button" type="submit" class="text-center"> <span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
+                                            @else
+                                            <button id="previewButton" class="pic-button"  type="submit" class="text-center" ><span><i class="fa fas fa-pencil" aria-hidden="true"></i></span></button><br>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </div>
-                                </div>
-                        </div>
                                 <div id="target" style="display:none;" class="row mr-top">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                                         <div class="form-group">
@@ -48,6 +48,7 @@
                                         </div>
                                     </form>
                                 </div> 
+                                <div class="hidden" id="image-response"></div>
                             </div>                                  <!-- Close Display Profile Image -->
                             {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal update-form', 'role' => 'form', 'method' => 'post']) }}
                             @if($user->user_profile)
@@ -115,7 +116,7 @@
                                     {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                 </div>
                             </div>
-                           @if(isset($user->user_profile->address))
+                            @if(isset($user->user_profile->address))
                             <div class="form-group">
                                 <h4 class=" control-label">Address</h4>
                                 <div class="">
@@ -292,9 +293,9 @@ $(document).ready(function () {
     $('#profile_image').on('change', function (e) {
         e.preventDefault();
         $("#preview").html('');
-        $("#preview").html('<img src="loader.gif" alt="Uploading...."/>');
+        $("#preview").html('<i class="fa fa-spin fa-spinner fa-4x"></i>');
         var url = $("#imageform").attr('action');
-        console.log(url);
+        $("#image-response").removeClass().addClass('hidden');
         $.ajax({
             type: "POST",
             url: url,
@@ -304,8 +305,12 @@ $(document).ready(function () {
             success: function (response) {
                 $("#preview").html("<img class='img-responsive' src='{{ asset('storage')}}/" + response.imageName + "'/>");
                 $("#profile_image").css('display', 'none');
+                $("#image-response").text("Image updated successfully!!").addClass('alert alert-success').removeClass('hidden');
+
             },
             error: function (error) {
+                $("#preview").html('');
+                $("#image-response").text(error.responseJSON.profile_image.join("<br>")).addClass('alert alert-danger').removeClass('hidden');
             }
         });
     });
@@ -335,17 +340,17 @@ $(document).ready(function () {
             }
         });
     });
-    $("#postal_code").change(function(){
+    $("#postal_code").change(function () {
         $("#formatted_address").val('');
     });
 });
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
-        componentRestrictions: {'country':'us'},
+        componentRestrictions: {'country': 'us'},
         types: ['(regions)'] // (cities)
     };
-    var places = new google.maps.places.Autocomplete(place_loc,options);
+    var places = new google.maps.places.Autocomplete(place_loc, options);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#postal_code').val('');
@@ -366,28 +371,29 @@ google.maps.event.addDomListener(window, 'load', function () {
             var types = component.types;
             $.each(types, function (index, type) {
                 if (type == 'locality' || type == 'sublocality_level_1') {
-                $('#city').val(component.long_name);
+                    $('#city').val(component.long_name);
                 }
                 if (type == "administrative_area_level_1") {
-                $('#state').val(component.long_name);
+                    $('#state').val(component.long_name);
                 }
                 if (type == 'postal_code') {
-                $('#postal_code').val(component.long_name);
+                    $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
-                $('#county').val(component.long_name);
+                    $('#county').val(component.long_name);
                 }
             });
         });
-        
+
         // if county empty then remove class disable code
-        if($("#county").val() === "") {
+        if ($("#county").val() === "") {
             console.log("empty");
             $("#county").removeAttr("readonly");
-        } else if($("#county").val() !== "") {
+        } else if ($("#county").val() !== "") {
             console.log("ne");
-            $("#county").attr( "readonly","readonly" );
-        };
+            $("#county").attr("readonly", "readonly");
+        }
+        ;
     });
 });
 </script>

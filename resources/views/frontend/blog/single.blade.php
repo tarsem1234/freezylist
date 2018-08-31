@@ -58,7 +58,7 @@
                                 <div class="form-group">                                         
                                     <h4 class="chat-text">What's on your mind?</h4>
                                     {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                    <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10"></textarea>
+                                    <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10" data-msg-required="Please leave your comment"></textarea>
                                     <input type="hidden"name="blog_id" value="{{$blog->id}}">
                                     <input class="contact-button" type="submit" value="Submit">
                                     {{ Form::close()}}
@@ -72,4 +72,23 @@
         </div><!--container-->
     </div><!--blog-pics-->
 </div>
+@endsection
+
+@section('after-scripts')
+<script>
+    $(document).ready(function(){
+       $('form').validate({
+           rules: {
+               comment: {
+                   minlength: 50
+               }
+           },
+           messages: {
+               comment: {
+                   minlength: "Your message must contain atleast 50 characters"
+               }
+           }
+       }); 
+    });
+</script>
 @endsection

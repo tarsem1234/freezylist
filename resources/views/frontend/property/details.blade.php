@@ -460,11 +460,11 @@
                 </div>
             </div>
             <!--<div class="row">-->
-            <?php // if($property->favorites->count()){ ?>
+            <?php if($property->favorites->count() == 0){ ?>
             <div class="btn-favorite"> 
                 <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
             </div>  
-            <?php // } ?>
+            <?php } ?>
         </div>
         <div id="schools-details">
             <div class="col-sm-12 all-headings-values">
@@ -494,7 +494,6 @@
 <div class="col-sm-12 btn-back">
     <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
-
 
 <div class="modal fade" role="dialog" id="availablity_modal">
     <div class="modal-dialog modal-lg">
