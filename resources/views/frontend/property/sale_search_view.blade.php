@@ -38,7 +38,7 @@
             {{ Form::open(['route' => 'frontend.searchedSale', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
             <input type="hidden" value="Sale" name="type">
             <div class="col-sm-12 form-search-property">
-               <div class="col-sm-12 col-xs-12 nested-div">
+               <div class="col-sm-12 col-xs-12 nested-div"> 
                   <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                      <div class="formField">
                         <select class="form-control" name="state" id="state">
@@ -47,8 +47,8 @@
                               <option value="{{$state->id}}">{{$state->state}}</option>
                            <?php } ?>
                         </select>
-                     </div>
-                  </div>
+                     </div> 
+                  </div> 
                   <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                      <div class="formField">
                         <select class="form-control" name="radius" id="radius">
@@ -167,7 +167,7 @@
                         </select>
                      </div>
                   </div>
-                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter built-year-from">
                      <div class="form-content formField">
                         <input type="text" class="form-control" name="builtYear" value="" placeholder="Built Year from">
                      </div>
@@ -178,15 +178,13 @@
                      </div>
                   </div>
                   <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
-                     <div class="formField">
+                     <div class="form-content formField">
                         <input type="text" class="form-control" name="schoolDistrict" placeholder="School District" onkeyup="autocomplet_school()" id="school_id">
                         <ul id="school_list_id">
                         </ul>
                      </div>
                   </div>
-                  <!--</div>-->
-                  <!--<div class="col-sm-12  col-md-12 nested-div">-->
-                  <div class="col-sm-6 col-xs-12 formItem">
+                  <div class="col-md-6 col-sm-12 col-xs-12 formItem"> 
                      <div class="formField input_container">
                         <input type="text" class="form-control" name="zip" placeholder="Address & Zip Code" value="" id="country_id">
                         <ul id="country_list_id"></ul>
@@ -194,11 +192,11 @@
                   </div>
                </div>
                <div class="col-sm-12 col-md-12 btn-search">
-                  <button type="submit" class="btn btn-search" id="search_loc">Search</button>
+                  <button type="submit" class="btn" id="search_loc">Search</button>
                </div>
             </div>
             {{ Form::close() }}
-         </div>
+         </div> 
          <div class="btn-clear-less-more-filetrs">
             <a class="btn btn-clear-filters">Clear Filters</a>
             <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>

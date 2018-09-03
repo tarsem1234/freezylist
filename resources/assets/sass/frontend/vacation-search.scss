@@ -15,7 +15,7 @@ h3 {
    color: #fff; 
 }
 .filter-image {
-    display: none;
+   display: none;
 }
 .map-view {
    display:none;
@@ -152,23 +152,17 @@ h3 {
 .right-text {
    float: right;
 }
-.select__arrow {
+/*.select__arrow {
    position: absolute;
    top: 21px;
    right: 15px;
-} 
+} */
 .form-control {
    padding: 12px 12px !important;
 }
-.formItem {
-   margin-top: 20px;
-}
-
 .map-view {
    padding-bottom:65px;
 }
-
-
 .list-view {
    .properties-for-rent-row {
       .container {

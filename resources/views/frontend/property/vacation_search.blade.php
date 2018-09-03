@@ -36,8 +36,8 @@
             </div>
             {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get','id'=>'vacSearch' ]) }}
             <div class="col-sm-12 form-search-property">
-               <div class="col-sm-12 nested-div">
-                  <div class="col-md-2 col-sm-4 formItem">
+               <div class="col-sm-12 col-xs-12 nested-div"> 
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                      <div class="select formField">
                         <select class="form-control" name="category" id="cate">
                            <option value selected ="selected">Category</option>
@@ -46,9 +46,9 @@
                            <option value="Owner Property">Owner Property</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
+                     <!--<div class="select__arrow"></div>-->
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                      <div class="select formField">
                         <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                            <option value="">Choose a Region</option>
@@ -57,9 +57,8 @@
                            <?php } ?>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="select form-control" id="subregion" data-msg-required="Please select SubRegion" data-rule-required="true" name="subregion" aria-required="true">
                            <option value="">Choose an Subregion</option>
@@ -68,41 +67,36 @@
                            <?php } ?>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" required="true" aria-required="true">
                            <option value="">Choose a country</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
                            <option value="">Choose a state</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select disabled="disabled" class="form-control" name="city" id="non-us-city">
                            <option value="City">City</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select disabled="disabled" class="form-control" name="city" id="us-city">
                            <option value="US Cities">US Cities</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="beds" id="beds">
                            <option value selected ="selected">Beds</option>
@@ -118,9 +112,8 @@
                            <option value="10+">10+</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="baths" id="baths">
                            <option value selected ="selected">Baths</option>
@@ -134,9 +127,8 @@
                            <option value="4+">4+</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="pricefrom" id="pricefrom">
                            <option value selected ="selected">Min Price</option>
@@ -150,9 +142,8 @@
                            <option value="80000">$80000</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="priceto" id="priceto">
                            <option value selected ="selected">Max Price</option>
@@ -167,16 +158,13 @@
                            <option value="90000">$90000</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-2 col-sm-4 formItem less-filter">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter booking-date">
                      <div class="select formField">
-                           <!--<input type='text' class="form-control" id='datetimepicker4' />-->
                         <input type="text" class="form-control" name="book" id="booking-datepicker" value="" placeholder="Booking Date">
                      </div>
                   </div>
-
-                  <div class="col-md-6 col-sm-4 formItem less-filter">
+                  <div class="col-md-6 col-sm-6 col-xs-6 formItem less-filter">
                      <div class="select formField">
                         <select class="form-control" name="locks" id="locks">
                            <option value selected ="selected">Lock-Out Units?</option>
@@ -184,9 +172,8 @@
                            <option value="">No</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
-                  <div class="col-md-6 col-sm-4 formItem less-filter">
+                  <div class="col-md-6 col-sm-6 col-xs-6 formItem less-filter"> 
                      <div class="select formField">
                         <select class="form-control" name="limit" id="limit">
                            <option value selected ="selected">Results per page</option>
@@ -196,12 +183,11 @@
                            <option value="">100</option>
                         </select>
                      </div>
-                     <div class="select__arrow"></div>
                   </div>
                </div>
                <div class="col-sm-12 col-xs-12 btn-search">
-                  <button type="submit" class="btn btn-search">Search</button>
-               </div>
+                  <button type="submit" class="btn">Search</button>
+               </div> 
             </div>
             {{ Form::close() }}
          </div>

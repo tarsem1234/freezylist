@@ -11,7 +11,7 @@ body {
 .select2-container .select2-selection span.select2-selection__arrow {
    display: inline; 
 }
-.sale-listings,.rent-listings {
+.sale-listings,.rent-listings,.vacation-rental {
    .contact-banner {
       margin-bottom: 0;
    }
@@ -78,6 +78,28 @@ body {
                }
             }
          }
+         @media screen and (max-width: 767px) {
+            .bg-black {
+               padding-bottom: 60px;
+               .btn-list-map-view  {
+                  a {
+                     padding: 15px 25px;
+                  }
+               }
+            }
+         }
+         @media screen and (max-width: 500px) {
+            .bg-black {
+               padding-bottom: 131px;
+               .search-property-text {
+                  padding-right: 15px;
+               }
+               .btn-list-map-view  {
+                  float: left; 
+                  padding-top: 10px;
+               }
+            }
+         }
          .img-filter {
             padding-top: 15px;
             img {
@@ -88,13 +110,17 @@ body {
             padding: 25px 0 50px 0;
             .nested-div {
                padding: 0 0px 0px 15px;
-               .formItem {
+               .formItem { 
                   padding-left: 0;
+                  padding-bottom:18px;
+                  ul {
+                     margin-bottom: 3px !important;
+                  }
                   .formField,.form-content {
                      select,input {
                         border-radius: 20px;
                         border: 1px solid #dedede;
-                        box-sizing: border-box;
+                        box-sizing: border-box; 
                         background-color: rgba(26, 192, 236, 0);
                         height: 41px; 
                         color: #727276;
@@ -129,7 +155,7 @@ body {
             } 
             .btn-search {
                text-align: center;
-               padding-top: 35px;
+               padding-top: 20px; 
                button {
                   border-radius: 20px;
                   background-color: #92c800;
@@ -143,17 +169,40 @@ body {
                button:hover {
                   background-color: #fff;
                   border-color: #92c800;
-                  color: #92c800;
+                  color: #92c800; 
                }
                button:focus {
                   outline: 0;
                }
             }
          }
+         @media screen and (max-width: 767px) {
+            .form-search-property  {
+               padding-top: 45px;
+               .nested-div {
+                  .built-year-from,.booking-date {
+                     padding-bottom: 21px;
+                  }
+               }
+            }
+         }
+         @media screen and (max-width: 430px) {
+            .form-search-property  {
+               .nested-div {
+                  .formItem {
+                     width: 100%;
+                  }
+               }
+               .btn-search {
+                  button {
+                     width: 100%;
+                  }  
+               }
+            }
+         }
       }
       .btn-clear-less-more-filetrs {
          float: right;
-         padding-bottom: 65px;
          padding-top: 10px;
          a {
             color:#fff;
@@ -194,7 +243,7 @@ body {
    }
 }
 .map-view {
-   padding-bottom:65px;
+   padding: 65px 0;
    display:none;
    .img-map {
       padding: 0 0;
