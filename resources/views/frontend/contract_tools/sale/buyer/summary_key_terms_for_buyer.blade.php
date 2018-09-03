@@ -50,13 +50,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><p><strong>Property Information  :</strong><span> {{$offer->property->architechture->describe_your_home??"NA"}}</span></p></td>
+                                <td><p><strong>Property Information :</strong><span> {{$offer->property->architechture->describe_your_home??"NA"}}</span></p></td>
                             </tr> 
                             <tr>
                                 <td><p><strong>Street Address :</strong><span> {{$offer->property->street_address??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
+                                <td><p><strong>City, State, Zip :</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->seller_questionnaire->amount_for_earnest_money)?('$'.$offer->seller_questionnaire->amount_for_earnest_money):"NA"}}</span></p></td>

@@ -8,7 +8,7 @@ use App\Models\Signer;
 use App\Models\Property;
 use App\Models\PropertyConditionDisclaimer;
 use App\Models\RentOffer;
-use App\Models\BuyerQuestionnaire;
+use App\Http\Requests\Frontend\TenantQuestionnaireRequest;
 use App\Models\Signature;
 use App\Models\TenantQuestionnaire;
 use Session;
@@ -40,25 +40,46 @@ class ContractToolTenantController extends Controller
             compact('signers', 'tenantQuestionnaire'));
     }
 
-    public function saveAddSignersContractRentTenant(Request $request)
+    public function saveAddSignersContractRentTenant(TenantQuestionnaireRequest $request)
     {
-        $offerSession = Session::get('OFFER');
-        if (TenantQuestionnaire::where('user_id', Auth::id)->where('rent_offer_id',
-                $offerSession['offer_id'])->exist()) {
-            return redirect()->route('frontend.summaryKeyTermsForTenant');
+        if (empty(Session::get('OFFER'))) {
+            return redirect()->route('frontend.sent.offers');
         }
-        $data = $request->all();
-        $this->validate($request,
-            [
-            'joint_cowners' => 'required',
-            'select-email.*' => 'required|email',
-        ]);
+        $offerSession = Session::get('OFFER');
+        $data         = $request->all();
+        if ($request->id) {
+            return $this->_updateTenantQue($data, $offerSession);
+        }
         $tenantQuestionnaire                = new TenantQuestionnaire;
         $tenantQuestionnaire->user_id       = Auth::id();
         $tenantQuestionnaire->rent_offer_id = $offerSession['offer_id'];
         $tenantQuestionnaire->joint_cowners = $data['joint_cowners'];
-        $tenantQuestionnaire->partners      = implode(',',$data['select-email']);
+        if ($data['joint_cowners'] && !empty($data['select-email'])) {
+            $tenantQuestionnaire->partners = implode(',', $data['select-email']);
+        }
         if ($tenantQuestionnaire->save()) {
+
+            return redirect()->route('frontend.summaryKeyTermsForTenant');
+        }
+        return redirect()->back();
+    }
+
+    private function _updateTenantQue($data, $offerSession)
+    {
+        $tenantQuestionnaire['user_id']       = Auth::id();
+        $tenantQuestionnaire['rent_offer_id'] = $offerSession['offer_id'];
+        $tenantQuestionnaire['joint_cowners'] = $data['joint_cowners'];
+        if ($data['joint_cowners'] == config('constant.inverse_common_yes_no.Yes')
+            && isset($data['select-email']) && count($data['select-email']) > 0) {
+            $tenantQuestionnaire['partners'] = implode(',',
+                $data['select-email']);
+        } else {
+            $tenantQuestionnaire['partners'] = null;
+        }
+        if (TenantQuestionnaire::where('rent_offer_id',
+                    $offerSession['offer_id'])
+                ->where('user_id', Auth::id())
+                ->update($tenantQuestionnaire)) {
 
             return redirect()->route('frontend.summaryKeyTermsForTenant');
         }
@@ -67,16 +88,41 @@ class ContractToolTenantController extends Controller
 
     public function summaryKeyTermsForTenant()
     {
-        return view('frontend.contract_tools.rent.buyer.summary_key_terms_for_tenant');
+        if (empty(Session::get('OFFER'))) {
+            return redirect()->route('frontend.sent.offers');
+        }
+        $offerSession = Session::get('OFFER');
+        $offer        = RentOffer::where('id', $offerSession['offer_id'])
+                ->where('buyer_id', Auth::id())
+                ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                        $propertyCondDis->select('property_id',
+                            'best_knowledge_explain', 'partb_details',
+                            'partc_details');
+                    }, 'tenantQuestionnaire', 'landlordQuestionnaire',
+                    'landlord' => function($sellerQuery) {
+                        $sellerQuery->with('user_profile', 'business_profile');
+                    }, 'tenant' => function($buyerQuery) {
+                        $buyerQuery->with('user_profile', 'business_profile');
+                    }, 'rent_counter_offers' => function($query) {
+                        $query->latest();
+                    }, 'rentAgreement'])->first();
+        return view('frontend.contract_tools.rent.buyer.summary_key_terms_for_tenant',
+            compact('offer'));
     }
 
-    public function thankYouForReviewSummaryKeyTerms()
+    public function thankYouForReviewSummaryKeyTerms(Request $request)
     {
+        $this->validate($request, [
+            'agree' => 'required',
+        ]);
         return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms');
     }
 
     public function disclosuresRentContractToolReviewTenant($id = null)
     {
+        if(empty(Session::get('PROPERTY'))){
+            return redirect()->route('frontend.sent.offers');
+        }
         $propertyData = Session::get('PROPERTY');
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
@@ -135,5 +181,84 @@ class ContractToolTenantController extends Controller
     {
         forgetPropertyOffer();
         return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
+    }
+
+    //sign documents
+    public function sdThankyouForReviewSummaryKeyTermsTenant()
+    {
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant');
+    }
+
+    public function sdDisclosuresRentTenant($id = null)
+    {
+        if(empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))){
+            return redirect()->route('frontend.sent.offers');
+        }
+
+        $propertyData = Session::get('PROPERTY');
+        $offerArray   = Session::get('OFFER');
+
+        if (isset($propertyData) && $propertyData) {
+            $property = Property::where('id', $propertyData)
+                    ->with('architechture', 'disclosure')->first();
+        }
+
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+        $diffInYears = null;
+//        dump($property->toArray());
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
+            $offer = null;
+            if (!empty($offerArray)) {
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                        ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                            'landlord.business_profile', 'property', 'signatures' => function($query) {
+                                $query->where('user_id', Auth::id())
+                                ->where('signature_type',
+                                    config('constant.inverse_signature_type.property disclaimer'));
+                            }])->first();
+            }
+            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant',
+                compact('diffInYears', 'property', 'offer'));
+        }
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant');
+    }
+    public function sdThankYouTenantForPd()
+    {
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_tenant_for_pd');
+    }
+    public function sdLeaseAgreementByTenant()
+    {
+        $offerArray = Session::get('OFFER');
+
+        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $offer     = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'tenant' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement','signatures'])->first();
+            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
+                compact('offer'));
+        }
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant');
+    }
+    public function sdThankyouLeaseAgreementTenant()
+    {
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thankyou_lease_agreement_tenant');
     }
 }

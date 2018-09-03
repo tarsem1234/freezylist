@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Message;
+use Session;
 
 /**
  * Global helpers file with misc functions.
@@ -256,10 +257,19 @@ if (!function_exists('homeRoute')) {
         SESSION::forget('PROPERTY');
         SESSION::forget('OFFER');
     }
-    function setPropertyOffer($offerArray,$offer)
+
+    function setPropertyOffer($offerArray, $offer)
     {
-       Session::put('OFFER', $offerArray);
+        Session::put('OFFER', $offerArray);
         Session::put('PROPERTY', $offer);
+    }
+
+    function findsigners($storedSigners)
+    {
+        $signers = App\Models\Access\User\User::whereIn('id',
+                    explode(',', $storedSigners))
+                ->with(['user_profile', 'business_profile'])->get();
+        return $signers;
     }
 }
 

@@ -31,7 +31,7 @@ use Auth;
 use App\Models\PropertyAvailability;
 use App\Mail\AvailabilityConfirmation;
 use Illuminate\Support\Facades\Mail;
-
+use Session;
 /**
  * Class LanguageController.
  */

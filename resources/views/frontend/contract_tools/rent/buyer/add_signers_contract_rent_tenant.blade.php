@@ -12,21 +12,21 @@
          </div>
          <div class="col-md-9 col-sm-8">
             <div class="nested-div">
-                @if(isset($buyerQuestionnaire))
-                    {{ Form::open(['route' => ['frontend.storeQuestionSetForBuyer',$buyerQuestionnaire->id],'id'=>'question-signer-action','role' => 'form']) }}
+                @if(isset($tenantQuestionnaire))
+                    {{ Form::open(['route' => ['frontend.saveAddSignersContractRentTenant',$tenantQuestionnaire->id],'id'=>'question-signer-action','role' => 'form']) }}
                     @else
-                    {{ Form::open(['route'=>'frontend.storeQuestionSetForBuyer', 'id'=>'question-signer-action','class'=>'', 'role' => 'form']) }}
+                    {{ Form::open(['route'=>'frontend.saveAddSignersContractRentTenant', 'id'=>'question-signer-action','class'=>'', 'role' => 'form']) }}
                     @endif
                <div class="heading-text">
-                  <h2>Step 3 of 3: Lease Agreement</h2>
+                  <h2>Other Property Tenants / Roommates</h2>
                </div>
                <div class="para-text">
                   <div class="form-group">
                      <h4 class="first-child">Tenant Signers:</h4>
                      <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
-                     <input type="radio" name="joint_cowners" id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="Yes" aria-required="true" class="valid">
+                     <input type="radio" name="joint_cowners" id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.Yes')}}" aria-required="true" class="valid">
                      <label for="joint_cownersyes">Yes</label>
-                     <input type="radio" name="joint_cowners" id="joint_cownersno" data-rule-required="true" data-msg-required="Please select the option" value="No" checked="" aria-required="true" class="valid">
+                     <input type="radio" name="joint_cowners" id="joint_cownersno" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.No')}}" checked="" aria-required="true" class="valid">
                      <label for="joint_cownersno">No</label>
                   </div>
                   <div id="joint_cowners" style="display: none">
@@ -60,7 +60,7 @@
                      </div>
                      </div>
                         <div class="btns-green-blue first-child">
-                            <button type="submit" class="button btn btn-blue">Submit</button>
+                            <button type="submit" id="question-signer-tenant-submit" class="button btn btn-blue">Submit</button>
                         </div><!--</btns-green-blue>-->
                      {{Form::close()}}
                      <div class="add-signers"  style="display:none;">
@@ -101,6 +101,9 @@
 @endsection
 @section('after-scripts')
 <script>
+   if ($("#joint_cownersyes").is(":checked")) {
+         $("#joint_cowners").show();
+      }
    $("input[name='joint_cowners']").click(function () {
       if ($("#joint_cownersyes").is(":checked")) {
          $("#joint_cowners").show();
@@ -108,8 +111,17 @@
          $("#joint_cowners").hide();
       }
    });
+   $("#joint_cownersno").click(function () {
+         $("#joint_cowners").hide();
+      $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
+   });
    $(".btn-add-signer").click(function () {
       $(".add-signers").toggle();
+   });
+   $("#question-signer-tenant-submit").click(function () {
+      $("#question-signer-action").submit();
    });
    $("#newSigner").click(function (e) {
         e.preventDefault();

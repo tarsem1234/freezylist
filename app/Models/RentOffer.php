@@ -53,8 +53,16 @@ class RentOffer extends Model
     {
         return $this->hasOne('App\Models\LandlordQuestionnaire','offer_id');
     }
+    public function tenantQuestionnaire()
+    {
+        return $this->hasOne('App\Models\TenantQuestionnaire','rent_offer_id');
+    }
     public function rentAgreement()
     {
         return $this->hasOne('App\Models\RentAgreement','rent_offer_id');
+    }
+    public function signatures()
+    {
+        return $this->hasMany('App\Models\Signature','offer_id');
     }
 }
