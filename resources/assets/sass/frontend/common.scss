@@ -85,6 +85,13 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         outline: 0;
     }
 } 
+@media screen and (max-width: 1023px) {
+/*    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }*/
+}
+
 @media screen and (max-width: 767px) {
     .btns-green-blue{
         .btn-green {
@@ -233,6 +240,19 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             padding-bottom: 0;
             .btns-green-blue {
                 text-align: center;
+                button.btn-blue, a.btn-green,
+                a.btn-blue, button.btn-green {
+                    margin-bottom: 20px;
+                }
+            }
+        }
+        .ownership-interest-additional-required-signers {
+            .nested-div {
+                .btns-green-blue {
+                    a.btn-green {
+                        margin-bottom: 0;
+                    }
+                }
             }
         }
     }

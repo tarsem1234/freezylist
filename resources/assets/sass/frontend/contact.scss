@@ -227,7 +227,7 @@ body {
         .contact-banner{
             margin-bottom: 30px; 
             .text {
-                font-size: 28px;
+                font-size: 40px;
                 padding:60px 20px;
             }
         }
@@ -274,14 +274,22 @@ body {
     } 
 }   
 /***********************network-portal-page-css*********************************/
-.network-portal{
-    background: #fff;  
+.network-portal {
+    background: #fff;
+    .form-field-input {
+        margin: 50px 0px;
+        width: 100%;
+        display: inline-block;
+        .select {
+            margin-bottom: 20px;
+        }
+    }
+    .form-list {
+        .select {
+            margin-bottom: 20px;
+        }
+    }
 } 
-.form-field-input{
-    margin: 50px 0px;
-    width: 100%;
-    display: inline-block;
-}
 .network-search-div{
     padding-bottom: 40px;
     padding-top: 60px;
@@ -371,7 +379,18 @@ body {
         }
     }
 }
-@media screen and (max-width: 767px) { 
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .network-portal {
+        #form_text_main {
+            h2 {
+                line-height: 1.2;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 767px) {
+
     .network-search-div{
         padding-bottom: 15px;
         padding-top: 30px;

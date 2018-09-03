@@ -209,19 +209,33 @@ body {
 }
 
 @media screen and (max-width: 767px) {
-    .register-page{ 
+    .register-page { 
         .register-banner {
-            margin-bottom: 0px !important;
+            margin-bottom: 20px !important;
         }
     }
     .rent-page {
         padding-bottom: 10px;
+        form {
+            padding-left: 20px;
+            padding-right: 20px;
+            .upload-img-area{
+                .new-img-area {
+                    width: 100%;
+                }
+            }
+        }
         .register-page{ 
             .register-banner {
                 margin-bottom: 0px !important;
             }
             .info-box-rent {
                 margin-top: 0;
+            }
+        }
+        .info-box-rent {
+            label {
+                max-height: none !important;
             }
         }
         .panel-body {
