@@ -246,7 +246,7 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
 }
 
 .chat-widget #message {
-border-radius: 0px; 
+    border-radius: 0px; 
 }
 #submit_chat_btn{
     margin-top: 10px;
@@ -283,4 +283,65 @@ border-radius: 0px;
 }
 .table > tbody > tr > td {
     border: none;
-}   
+} 
+
+.conversation-page .chat-widget .message .message-text, .chat-widget .message.message-right .message-text { 
+    display: inline-block;
+    position: relative;
+    width: 45%;
+    height: auto;
+    background-color: #92c800; 
+    padding: 4px 10px;
+    border-radius: 20px;
+    float: left; 
+    margin-left: 5px; 
+    min-height: 40px;
+}
+
+.chat-widget .message.message-right .message-text { 
+    background-color: #27bbe3;
+    float: right;
+}
+.chat-widget .message.message-right .message-text:after {
+    content: ' ';
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: auto;
+    right: -20px; 
+    top: 18px;
+    bottom: auto;
+    border: 20px solid;
+    border-color: #27bbe3 transparent transparent transparent; 
+} 
+.chat-widget .message.message-right .message-text:before {
+    border-color: rgba(0,0,0,0);
+    border-left-color: #ddd;
+    border-width: 0;
+    margin-top: 0;
+}
+.chat-widget .message .message-text:after {
+    border-color: rgba(213,71,28,0);
+    border-right-color: #fff;
+    border-width: 0;
+    margin-top: 0;
+}
+.chat-widget .message .message-text:before {
+    content: ' ';
+    position: absolute;
+    width: 0;
+    height: 0;
+    left: -20px;
+    right: auto;
+    top: 19px;
+    bottom: auto;
+    border: 20px solid;
+    border-color: #92c800 transparent transparent transparent;
+}
+
+@media screen and (max-width:992px) {
+    .conversation-page .chat-widget .message .message-text, .chat-widget .message.message-right .message-text { 
+        width: 100%;
+        padding-right: 15px; 
+    }
+}

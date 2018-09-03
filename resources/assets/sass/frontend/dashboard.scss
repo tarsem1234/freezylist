@@ -17,7 +17,7 @@ body {
 .dashboard-page{
     .mar-top {
         margin-top: 30px;
-    } 
+    }  
     .right-dashboard-div {
         width: 100%;
         margin: 40px 0px;
@@ -207,49 +207,72 @@ body {
     .chat-widget {
         -webkit-box-shadow: none;
         box-shadow: none;
-        border: none; 
+        border: none;  
         #message {
-            border-radius: 5px;
-            background: #f6f6f6; 
+            border-radius: 0;
+            background: #fff;
             color: #000 !important;
             text-transform: capitalize;
         }
+        p {
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            margin-top: 5px;
+            color: #fff; 
+        }  
         .message{
             margin-bottom: 0;
             margin-right: 10px;       
             .message-text {
-                border-radius: 8px;
-                border: 1px solid #f0f0f0;
+                border-radius: 20px;
+                border: 0px solid #f0f0f0;
                 -webkit-box-shadow: none;
-                box-shadow: none; 
+                box-shadow: none;
+                padding: 15px;
+                color: #fff;
             }
             .time-stamp {
-                text-align: right;
-                color: #25bbe2; 
+                text-align: left; 
+                color: #92c800;  
                 font-size: 13px;
                 margin: 5px 0px 20px;
+            }
+        } 
+        .message-right {
+            .time-stamp {
+                text-align: right ! important;
+                color: #25bbe2; 
             }
         }
         .panel-body {
             border-bottom: 0px solid #ccc;
             margin-top: 20px; 
-            padding: 0;
+            padding: 0px; 
+            background: #fff; 
         }
     }
     .text-box {
         position: relative;
+        position: relative;
+        padding: 20px;
+        background: #f6f6f6;
         .send-button{
             position: absolute;
-            bottom: 10px;
-            right: 20px; 
-        }
+            bottom:30px;
+            right: 38px;  
+        } 
     }
     .icon-btn { 
         background: #fff ! important;  
         .fa {
-            color: #27bbe3 ! important;
-        }
-    }       
+            color: #fff!important;
+            font-size: 15px;
+            background: #27bbe3;
+            padding: 10px;
+            border-radius: 10px;
+        } 
+    }         
     .panel-footer {
         padding: 0;
     }
@@ -867,7 +890,7 @@ td.active {
     }
 }
 @media screen and (max-width: 767px) {
-     .profile-view{
+    .profile-view{
         .change-pic-button { 
             left:56%; 
         }
@@ -931,7 +954,7 @@ td.active {
             font-size: 12px;  
         } 
     }
-     .profile-view{
+    .profile-view{
         .change-pic-button { 
             left: 64%;
         }

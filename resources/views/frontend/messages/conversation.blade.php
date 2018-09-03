@@ -27,7 +27,7 @@
                                             <div class="avatar">
                                                 <img class="img-circle avatar" alt="chat avatar" src="{{$message->fromUser->picture}}">
                                             </div>
-                                            <div class="message-text-wrapper">
+                                            <div class="message-text-wrapper"> 
                                                 <div class="message-text">
                                                     {{$message->message}}
                                                 </div>
@@ -68,7 +68,7 @@
 @section('after-scripts')
 <script>
     $(function () {
-        $('.send-button').click(function(){
+        $('.send-button').click(function () {
             $('#conversation_form').submit();
         });
         if ($('.unread').length > 0) {
