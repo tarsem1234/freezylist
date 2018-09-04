@@ -149,21 +149,17 @@ h3 {
    }
 }
 
-.right-text {
+.right-text { 
    float: right;
 }
-/*.select__arrow {
-   position: absolute;
-   top: 21px;
-   right: 15px;
-} */
+
 .form-control {
    padding: 12px 12px !important;
 }
-.map-view {
+.map-view { 
    padding-bottom:65px;
 }
-.list-view {
+.list-view {  
    .properties-for-rent-row {
       .container {
          .row {
@@ -184,7 +180,6 @@ h3 {
       }
    }
 }
-
 
 @media screen and (max-width: 1300px) { 
    .img-slider-row {

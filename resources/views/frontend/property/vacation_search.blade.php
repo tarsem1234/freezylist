@@ -30,7 +30,7 @@
                   <a class="btn btn-list-view" data-show="list-view">List View</a>
                   <a class="btn btn-map-view" data-show="map-view">Map View</a> 
                </div>
-            </div>  
+            </div>    
             <div class="col-sm-12 img-filter">
                <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive filter-image">
             </div>
@@ -45,8 +45,8 @@
                            <option value="Timeshare">Timeshare</option>
                            <option value="Owner Property">Owner Property</option>
                         </select>
-                     </div>
-                     <!--<div class="select__arrow"></div>-->
+                     </div>  
+                     <div class="select__arrow"></div>
                   </div>
                   <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                      <div class="select formField">
@@ -191,7 +191,7 @@
             </div>
             {{ Form::close() }}
          </div>
-         <div class="btn-clear-less-more-filetrs">
+         <div class="btn-clear-less-more-filetrs margin-bottom">
             <a class="btn btn-clear-filters">Clear Filters</a>
             <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
             <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
@@ -473,6 +473,8 @@ $(document).ready(function () {
       $('.filter-image').show();
       $('.filter-image').click(function () {
          $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
+         $(".map-view").addClass("margin-top");
+
       });
 <?php } ?>
 

@@ -5,6 +5,14 @@ body {
    font-family: 'Poppins', sans-serif;
    background-color: #f7f7f6;
 }
+/*common-css-all-pages*/
+.margin-top {
+   margin-top:65px;
+}
+.margin-bottom {
+   margin-bottom: 65px;
+} 
+/*end*/
 .no-padding {
    padding: 0 !important  ; 
 }
@@ -243,7 +251,8 @@ body {
    }
 }
 .map-view {
-   padding: 65px 0;
+   /*padding: 65px 0;*/
+   padding-bottom: 65px;
    display:none;
    .img-map {
       padding: 0 0;
@@ -426,13 +435,11 @@ body {
             .properties-for-rent-div {
                .properties-for-rent-text {
                   text-transform:uppercase;
-                  margin-top: -35px;
                   h2 {
                      color: #222222;
                      font-size: 32px;
                      font-weight: 700;
                      line-height: 23px;
-                     /*margin-top: 11px;*/
                   }
                   h4 {
                      color: #727272;
@@ -1425,5 +1432,4 @@ body {
    }
 }
 /*end*/
-
 

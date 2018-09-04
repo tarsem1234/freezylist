@@ -217,7 +217,7 @@
             </div>
             {{ Form::close() }}
          </div>
-         <div class="btn-clear-less-more-filetrs">
+         <div class="btn-clear-less-more-filetrs margin-bottom">
             <a class="btn btn-clear-filters">Clear Filters</a>
             <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
             <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
@@ -502,6 +502,8 @@
                                  $('.filter-image').show();
                                  $('.filter-image').click(function () {
                                     $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
+                                    $(".map-view").addClass("margin-top");
+
                                  });
 <?php } ?>
 

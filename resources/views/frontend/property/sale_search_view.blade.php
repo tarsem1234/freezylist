@@ -197,7 +197,7 @@
             </div>
             {{ Form::close() }}
          </div> 
-         <div class="btn-clear-less-more-filetrs">
+         <div class="btn-clear-less-more-filetrs margin-bottom">
             <a class="btn btn-clear-filters">Clear Filters</a>
             <a class="btn btn-less-filters btns-less-more" data-show="btn-less-filters">Less Filters</a>
             <a class="btn btn-more-filters btns-less-more" data-show="btn-more-filters">More Filters</a>
@@ -399,15 +399,14 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script>
                            $(document).ready(function () {
-
                               $('properties-for-rent-row').hide();
                               $('select').select2();
                               $('form').validate();
 
                               $('.btn-search button').click(function () {
                                  $('#searchAction').submit();
-                              });
 
+                              });
                               function initMap(searchArray) {
                                  var latLongArr = [];
                                  $.each(searchArray, function (i, val) {
@@ -481,8 +480,12 @@
                                  });
                                  $('.filter-image').show();
                                  $('.filter-image').click(function () {
-                                    $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
+                                    $('.form-search-property').toggle();
+                                    $('.btn-clear-less-more-filetrs').toggle();
+                                    $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
+                                    $(".map-view,.list-view").addClass("margin-top");
                                  });
+
 <?php } ?>
 
                            });
