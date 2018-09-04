@@ -92,8 +92,18 @@
         }
         .register-banner{
             .text {
-                font-size: 26px !important;
-                padding: 50px 20px !important;
+                font-size: 36px !important;
+                padding: 60px 20px !important;
+            }
+        } 
+    }
+}
+@media screen and (max-device-width: 520px) {
+    .register-page{
+        .register-banner{
+            .text {
+                font-size: 28px !important;
+                padding: 40px 20px !important;
             }
         } 
     }

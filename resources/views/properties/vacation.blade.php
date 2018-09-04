@@ -1,10 +1,8 @@
 @extends('frontend.layouts.app')
-
 @section ('title', ('Vacation'))
 @section('after-styles') 
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -35,7 +33,7 @@
                         <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="property_name">Property Name : </label>
+                                    <h4 for="property_name">Property Name : </h4>
                                     <input type="text" value="{{isset($property) ? $property->property_name??'':''}}" class="form-control" id="property_name" data-msg-required="Please enter the property name" data-rule-required="true" data-rule-minlength="1" name="resort_name" aria-required="true">
                                     @if(count($errors->get('resort_name')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('resort_name'))}}</span>
@@ -47,7 +45,7 @@
                                 <div class="row">
                                     <div class="formField form-group rent-radio">
                                         <div class="col-md-12">
-                                            <label>Property Type : </label>
+                                            <h4>Property Type : </h4>
                                         </div>
                                         <div class="col-md-12">
                                             <input type="radio" name="vacation_property_type" <?php
@@ -78,7 +76,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="region">Region</label>
+                                    <h4 for="region">Region</h4>
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                         <option value="">Choose a Region</option>
 <?php foreach ($regions as $key => $region) { ?>
@@ -100,7 +98,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="subregion">Subregion : </label>
+                                    <h4 for="subregion">Subregion : </h4>
                                     <select class="select form-control" id="subregion" data-msg-required="Please select SubRegion" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Choose an item</option>
 <?php foreach ($subRegions as $key => $sRegion) { ?>
@@ -122,7 +120,7 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="country">Country : </label>
+                                    <h4 for="country">Country : </h4>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" required="true" aria-required="true">
                                         <option value="">Choose a country</option>
                                     </select>
@@ -136,7 +134,7 @@
                         <div class="row">
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="state">USA State : </label>
+                                    <h4 for="state">USA State : </h4>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-state_id="{{$property->state_id??""}}" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
                                         <option value="">Choose a state</option>
 <?php
@@ -160,7 +158,7 @@ if (isset($property)) {
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="city">City </label>
+                                    <h4 for="city">City </h4>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_id="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
                                         <option value="">Choose a city</option>
                                     </select>
@@ -175,8 +173,8 @@ if (isset($property)) {
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <h4>For Timeshare Information</h4>
-                                <label>Points Based Vacation Rentals?</label>
+                                <h4 class="heading">For Timeshare Information</h4>
+                                <h4>Points Based Vacation Rentals?</h4> 
                                 <div class="formField form-group rent-radio">
                                     <div id="afererror">
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.1') }}" <?php
@@ -195,17 +193,11 @@ if (isset($property)) {
                                         }
                                         ?>  id="timeshare-no" name="point_based_timeshare">
                                         <label for="timeshare-no">no</label>
-
-           <!-- <input type="radio" name="point_based_timeshare" data-msg-required="Please select the option" data-rule-required="true" id="point_based_timeshare" value="Yes" aria-required="true">
-            Yes </label>
-        <label class="radio-inline">
-            <input type="radio" name="point_based_timeshare" data-msg-required="Please select the option" data-rule-required="true" id="point_based_timeshare" value="No" aria-required="true">
-            No </label>-->
                                     </div>
                                 </div>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <label>Is this a lock-out unit?</label>
+                                <h4>Is this a lock-out unit?</h4>
                                 <div class="">
                                     <div class="formField form-group rent-radio">
                                         <div id="afererrorlock">
@@ -238,8 +230,8 @@ if (isset($property)) {
                         </div>
                         <div class="row">
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <h4>(Lockout units are two separate condos, which share a common exterior security door)</h4>
-                                <label>Variable Weeks?(Please be as specific as possible with availability.)</label>
+                                <p>(Lockout units are two separate condos, which share a common exterior security door)</p>
+                                <h4>Variable Weeks?(Please be as specific as possible with availability.)</h4>
                                 <div class="formField form-group rent-radio">
                                     <div id="afererrorvariable">
                                         <input type="radio" <?php
@@ -274,7 +266,7 @@ foreach ($property->availableWeeks as $weak) {
 $weeks = implode(", ", $availableWeeks);
 ?>
                                     @endif
-                                    <label for="available_weeks">Available Timeshare Week(s) :  </label>
+                                    <h4 for="available_weeks">Available Timeshare Week(s) :  </h4>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
                                     <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
                                     if (isset($weeks)) {
@@ -291,7 +283,7 @@ $weeks = implode(", ", $availableWeeks);
 
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="checkin_day">Check-In Day : </label>
+                                    <h4 for="checkin_day">Check-In Day : </h4>
                                     <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
@@ -313,7 +305,7 @@ $weeks = implode(", ", $availableWeeks);
                         </div>
                         <div class="row">
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <label>Willing to exchange this vacation rentals with other owners:</label>
+                                <h4>Willing to exchange this vacation rentals with other owners:</h4>
                                 <div class="formField form-group rent-radio">
 
                                     <input type="radio" value="Yes" <?php
@@ -338,7 +330,7 @@ $weeks = implode(", ", $availableWeeks);
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="locations">If Yes, what locations would you want to go to?  </label>
+                                    <h4 for="locations">If Yes, what locations would you want to go to?  </h4>
                                     <textarea type="text" rows="4" class="form-control text-height" id="locations" name="locations">{{$property->locations??""}}</textarea>
                                 </div>
                             </div>
@@ -347,8 +339,8 @@ $weeks = implode(", ", $availableWeeks);
 
 
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 m-t-md">
-                                <div class="form-group" style="margin-left: 0px;">
-                                    <h4>Photos &amp; Media :</h4>
+                                <div class="form-group">
+                                    <h4 class="heading">Photos &amp; Media :</h4>
                                     @if(isset($property))
                                     <div class="col-md-12">
                                         Existing property photos, If you want to delete photos of this property then click on X button of specific image
@@ -380,27 +372,11 @@ $weeks = implode(", ", $availableWeeks);
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add" id="addMore">Add More</a></label></div>
                                     <div  class="contents"></div>
                                     <div class="height10"></div>
-                                    <!--<div class="choose-button">
-                                    <label><span style="color: Red;"></span></label>
-                                    <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                        </div>
-                                            <label><span style="color: Red;"></span></label>
-
-                                            <label for="exampleInputFile">Upload photos (You can add not more than 15 files)</label>
-
-                                            <div class="height20"></div>
-                                            <div style="margin: 10px auto;">
-                                                <input class="files" name="images[]" type="file"><span><a href="javascript:void(0);" class="add m-t">Add More</a></span>
-                                                <div class="contents"></div>
-                                                <div class="height10"></div>
-                                            </div>
-                                        </div>
-                                    </div>-->
                                 </div>
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label for="bathrooms">Bathrooms: </label>
+                                            <h4 for="bathrooms">Bathrooms: </h4>
                                             <select class="form-control" name="bathrooms" data-msg-required="Please select the Bathrooms" data-rule-required="true" id="bathrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.baths') as $key=>$bath)
@@ -421,7 +397,7 @@ $weeks = implode(", ", $availableWeeks);
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label for="bedrooms">Bedrooms: </label>
+                                            <h4 for="bedrooms">Bedrooms: </h4>
                                             <select class="form-control" name="bedrooms" data-msg-required="Please select the Bedrooms" data-rule-required="true" id="bedrooms" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.beds') as $key=>$bed)
@@ -445,7 +421,7 @@ $weeks = implode(", ", $availableWeeks);
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label for="sleeps">Sleeps :  </label>
+                                            <h4 for="sleeps">Sleeps :  </h4>
                                             <select class="form-control" id="sleeps" data-msg-required="Please select the Sleeps" data-rule-required="true" name="sleeps" aria-required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.sleeps') as $key=>$sleep)
@@ -466,7 +442,7 @@ $weeks = implode(", ", $availableWeeks);
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label for="price">Rental Price: $  </label>
+                                            <h4 for="price">Rental Price: $  </h4>
                                             <input type="text" value="{{$property->price??""}}" class="form-control" id="price" name="price" required="true" data-msg-required="Please enter rental price">
                                             @if(count($errors->get('price')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('price'))}}</span>
@@ -501,7 +477,7 @@ $weeks = implode(", ", $availableWeeks);
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label for="property_description">Property Description :  </label>
+                                            <h4 for="property_description">Property Description :  </h4>
                                             <textarea type="text" rows="4" required="true" class="form-control text-height" id="property_description" name="property_description" data-msg-required="Please enter property details">{{$property->property_description??""}}</textarea>
                                             @if(count($errors->get('property_description')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('property_description'))}}</span>
@@ -513,7 +489,6 @@ $weeks = implode(", ", $availableWeeks);
                                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                         <h4>Available for sale?</h4>
                                         <div class="formField form-group rent-radio">
-
                                             <input type="radio" value="Yes" <?php
                                                    if (isset($property)) {
                                                        if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
@@ -536,7 +511,7 @@ $weeks = implode(", ", $availableWeeks);
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
-                                            <label for="ownership_type">Ownership Type:  </label>
+                                            <h4 for="ownership_type">Ownership Type:  </h4>
                                             <select class="form-control" id="ownership_type" name="ownership_type" required="true">
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.ownership_type') as $key=>$sleep)
@@ -557,7 +532,7 @@ $weeks = implode(", ", $availableWeeks);
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label for="sale_price">For Sale Price: $ </label>
+                                            <h4 for="sale_price">For Sale Price: $ </h4>
                                             <input type="number" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" required="true" data-msg-required="Please enter sale price">
                                             @if(count($errors->get('sale_price')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('sale_price'))}}</span>
@@ -568,21 +543,21 @@ $weeks = implode(", ", $availableWeeks);
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) </label>
+                                            <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) </h4>
                                             <input type="number" value="{{$property->lease_expire_year??""}}" class="form-control" id="lease_expire_year" name="lease_expire_year">
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <label for="how_many_points">If Points, How many points  (ex: 1025) : </label>
+                                            <h4 for="how_many_points">If Points, How many points  (ex: 1025) : </h4>
                                             <input type="number" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-                                            <label for="annual_maintenance_fees">Annual Maintenance Fees: $ </label>
+                                        <div class="formField form-group"> 
+                                            <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ </h4>
                                             <input type="number" value="{{$property->annual_maintenance_fees??""}}" class="form-control" id="annual_maintenance_fees" name="annual_maintenance_fees" required="true" data-msg-required="Please enter annual maintenance fees">
                                             @if(count($errors->get('annual_maintenance_fees')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('annual_maintenance_fees'))}}</span>

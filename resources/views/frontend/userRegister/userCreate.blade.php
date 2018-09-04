@@ -71,7 +71,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('address', null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'placeholder' => 'Address' ]) }}
+                            {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' ]) }}
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
@@ -81,7 +81,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            <div class="checkbox">
+                            <div class="checkbox"> 
                                 <h4>Interests</h4>
                                 @foreach(config('constant.interests') as $key=>$interest)
                                 <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">

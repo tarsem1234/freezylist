@@ -28,7 +28,7 @@
                   </ul>
                </div>
                <div class="btns-green-blue">
-                  <a href="{{route('frontend.sent.offers')}}"  class="btn btn-blue">Return to Your Account</a> 
+                  <a href="{{route('frontend.sdLeaseAgreementByTenant')}}" class="btn btn-blue">Next</a>
                </div><!--</btns-green-blue>-->
             </div>
          </div>

@@ -9,7 +9,7 @@
 </style>
 <div class="login-page password signer-page create-topic">
     <div class="container">
-        <div class="row">
+        <div class="">
             <div class="col-md-6 col-md-offset-3">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Create  </span>New Topic</div>

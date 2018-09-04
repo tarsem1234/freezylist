@@ -1,11 +1,4 @@
-
-<div class="form-group">
-    <div class="col-sm-12">
-        <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4> 
-        <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
-    </div>
-</div> 
-<div class="form-group"> 
+ <div class="form-group"> 
     <h5 class="col-sm-12"> 1. Property age: </h5>
     <div class="col-sm-12">
         <input type="text" class="form-control" disabled="disabled" value="{{($diffInYears >= 1)? $diffInYears :''}}">
@@ -1318,7 +1311,7 @@ if (isset($propertyIncludes)) {
 <div class="form-group">
     <h5 class="col-sm-12">Other items included:</h5>
     <div class="col-sm-12">
-        <textarea type="text" rows="4" id="optional_message" disabled="disabled" class="form-control text-height" id="text-form-input">{{$property->disclosure->other_items_included??""}}</textarea>
+        <textarea type="text" rows="2" id="optional_message" disabled="disabled" class="form-control text-height" id="text-form-input">{{$property->disclosure->other_items_included??""}}</textarea>
     </div>
 </div>
 <div class="form-group">
@@ -1350,7 +1343,7 @@ if (isset($propertyIncludes)) {
     <div class="form-group">
         <h5 class="col-sm-12">If Yes, Please Explain:</h5>
         <div class="col-sm-12">
-            <textarea type="text" rows="12" class="form-control text-height" disabled="disabled">{{$property->disclosure->best_knowledge_explain??""}}</textarea>
+            <textarea type="text" rows="2" class="form-control text-height" disabled="disabled">{{$property->disclosure->best_knowledge_explain??""}}</textarea>
         </div>
     </div>
 </div>
@@ -2164,13 +2157,13 @@ if (isset($propertyIncludes)) {
 <div class="form-group">
     <h5 class="col-sm-12">If any of the above in Part B are marked YES, please explain:</h5>
     <div class="col-sm-12">
-        <textarea rows="12" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->partb_details??""}}</textarea>
+        <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->partb_details??""}}</textarea>
     </div>
 </div>
 <div class="form-group">
     <h5 for="" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</h5>
     <div class="col-sm-12">
-        <textarea rows="12" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->any_repairs??""}}</textarea>
+        <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->any_repairs??""}}</textarea>
     </div>
 </div>
 <div class="form-group">
@@ -3284,7 +3277,7 @@ if (isset($property->disclosure)) {
 <div class="form-group">
     <h5 for="inputPassword3" class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</h5>
     <div class="col-sm-12">
-        <textarea rows="12" type="text" class="form-control text-height"  disabled="disabled"  >{{$property->disclosure->partc_details??""}}</textarea>
+        <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled"  >{{$property->disclosure->partc_details??""}}</textarea>
     </div>
 </div>
 

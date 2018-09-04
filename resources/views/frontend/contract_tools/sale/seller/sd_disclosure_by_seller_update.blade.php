@@ -17,6 +17,12 @@
                     </div>
                     <div class="para-text row mar-top">                         
                         <form>
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4> 
+                                    <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
+                                </div>
+                            </div> 
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.disclosure_by_buyer_update_common_text',['property'=>$property,'diffInYears'=>$diffInYears])
                             </div>

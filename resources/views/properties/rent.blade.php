@@ -1,10 +1,8 @@
 @extends('frontend.layouts.app')
-
 @section ('title', ('Rent'))
 @section('after-styles')
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -35,7 +33,7 @@
                         <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="property_id">Property ID </label>
+                                    <h4 for="property_id">Property ID </h4>
                                     <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="{{$property->property_name??'127238'}}" aria-required="true">
                                     @if(count($errors->get('property_id')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('property_id'))}}</span>
@@ -45,7 +43,7 @@
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
+                                    <h4 for="postal_code">Zip Code <span style="color: Red;"> * </span></h4>
                                     <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                     @if(count($errors->get('zip')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
@@ -55,7 +53,7 @@
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>State</label>
+                                    <h4>State</h4>
                                     <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true">
                                     <input type="hidden" id="state_short" name="state_short" value="">
                                     @if(count($errors->get('state')) > 0)
@@ -65,7 +63,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>City</label>
+                                    <h4>City</h4>
                                     <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
@@ -74,7 +72,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>County <span style="color: Red;"> * </span></label>
+                                    <h4>County <span style="color: Red;"> * </span></h4>
                                     <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
@@ -84,7 +82,7 @@
 
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></label>
+                                    <h4 for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></h4>
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
                                     @if(count($errors->get('townhouse')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('townhouse'))}}</span>
@@ -93,7 +91,7 @@
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="street_address">Street Address <span style="color:red"> * (without city/state/zip)</span></label>
+                                    <h4 for="street_address">Street Address <span style="color:red"> * (without city/state/zip)</span></h4>
                                     <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
                                     @if(count($errors->get('street_address')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('street_address'))}}</span>
@@ -108,7 +106,7 @@
 
                         <div class="form-group">
                             <div class="col-md-12 rent-radio">
-                                <h4>Are Pets Welcome?</h4>
+                                <h4 class="heading">Are Pets Welcome?</h4>
                                 <input type="radio" value="{{ config('constant.pets_welcome.1') }}" <?php if (isset($property)) { ?> checked="{{ $property->pets == 1 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.1') }}"  name="pets_welcome">
                                 <label for="pets-{{ config('constant.pets_welcome.1') }}">yes</label>
                                 <input type="radio" value="{{ config('constant.pets_welcome.0') }}" <?php if (isset($property)) { ?>  checked="{{ $property->pets == 0 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.0') }}"  name="pets_welcome" checked>
@@ -117,7 +115,7 @@
 
                             <div class="form-group">
                                 <div class="col-md-12 rent-radio">
-                                    <h4>LEASE TERMS AVAILABLE</h4>
+                                    <h4 class="heading">LEASE TERMS AVAILABLE</h4>
                                     @foreach(config('constant.lease_terms_available') as $key=>$lease)
                                     <input type="radio" id="lease-{{$lease}}" name="lease_term" <?php
                                     if (isset($property)) {
@@ -137,7 +135,7 @@
                             <!----------------------------------------->
 
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <h4>Price</h4>
+                                <h4 class="heading">Price</h4>
                                 <div class="">
                                     <div class="formField form-group">
                                         <label for="price">Rent Price $/Month <span style="color: Red;"> * </span> </label>
@@ -153,7 +151,7 @@
                             <div class="">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <h4>Photos &amp; Media :</h4>
+                                        <h4 class="heading">Photos &amp; Media :</h4>
                                         @if(isset($property))
                                         <div class="col-md-12">
                                             Existing property photos, If you want to delete photos of this property then click on X button of specific image
@@ -209,14 +207,16 @@
                             <div class="">
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label for="vturl">Virtual Tour URL :  </label>
+                                        <h4 for="vturl">Virtual Tour URL :  </h4>
                                         <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
                                     </div>
                                 </div>  
                             </div>
                             <!--------------------------------->
                             <div class="">
-                                <h4 style="margin-left: 15px;">Home Type</h4>
+                                <div class="col-sm-12 col-xs-12">
+                                <h4 class="heading">Home Type</h4>
+                                </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
                                         <label for="">Home Type <span style="color: Red;"> * </span>  </label>
@@ -351,8 +351,8 @@
                             <!--------------------------------->
                             <!-- additional information -->
                             <div class="">
-                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                    <h4 style="font-size: 18px">Additional Information</h4>
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12"> 
+                                    <h4 class="heading">Additional Information</h4>
 
                                     <div class="form-group rent-radio">
                                         <h4>Basement</h4>

@@ -31,7 +31,7 @@
                             <a href="{{route('frontend.sdThankyouLeaseAgreementTenant')}}" type="submit" class="button btn btn-blue">Return to Your Account</a>
                         </div>
                      </div>
-                  </div>
+                  </div> 
             </div>
          </div>
       </div><!--</col>-->

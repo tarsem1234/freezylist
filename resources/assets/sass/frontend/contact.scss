@@ -185,8 +185,17 @@ body {
         margin: 20px 0px;
         display: block;
     }
-    .mobile-step-banner{
+    .mobile-step-banner{ 
         display: none; 
+    }
+    @media screen and (max-width: 1200px) {   
+        .img-home-icon {
+            img {
+                margin-left: 15px;
+                float: left;
+                margin-top: 10px;
+            }
+        }
     }
 
     @media screen and (max-width: 767px) {  
@@ -227,7 +236,7 @@ body {
         .contact-banner{
             margin-bottom: 30px; 
             .text {
-                font-size: 40px;
+                font-size: 36px; 
                 padding:60px 20px;
             }
         }

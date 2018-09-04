@@ -3,7 +3,6 @@
 @section('after-styles')
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
-
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -22,7 +21,6 @@
                 <div class="panel panel-default">
                     <!--<div class="panel-heading"></div>-->
                     <div class="panel-body">
-
                         @if(isset($property))
                         {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         {{ Form::hidden('property_submit', 'Update') }}
@@ -35,7 +33,7 @@
                         <div class="">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="property_id">Property ID </label>
+                                    <h4 for="property_id">Property ID </h4>
                                     <input type="text" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="{{$property->property_name??'127238'}}" aria-required="true">
                                     @if(count($errors->get('property_id')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('property_id'))}}</span>
@@ -44,7 +42,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="postal_code">Zip Code <span style="color: Red;"> * </span></label>
+                                    <h4 for="postal_code">Zip Code <span style="color: Red;"> * </span></h4>
                                     <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
                                     @if(count($errors->get('zip')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
@@ -53,7 +51,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>State</label>
+                                    <h4>State</h4>
                                     <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" name="state" aria-required="true">
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
@@ -62,7 +60,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>City</label>
+                                    <h4>City</h4>
                                     <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
@@ -71,7 +69,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label>County <span style="color: Red;"> * </span></label>
+                                    <h4>County <span style="color: Red;"> * </span></h4>
                                     <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
@@ -80,7 +78,7 @@
                             </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></label>
+                                    <h4 for="townhouse">Townhouse/Apt # <span style="color: Red;"> * </span></h4>
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
                                     @if(count($errors->get('townhouse')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('townhouse'))}}</span>
@@ -89,7 +87,7 @@
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="street_address">Street Address <span style="color: Red;"> * </span></label>
+                                    <h4 for="street_address">Street Address <span style="color: Red;"> * </span></h4>
                                     <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
                                     @if(count($errors->get('street_address')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('street_address'))}}</span>
@@ -116,7 +114,7 @@
                         <div class="">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <h4>Photos &amp; Media :</h4>
+                                    <h4 class="heading">Photos &amp; Media :</h4>
                                     @if(isset($property))
                                     <div class="col-md-12">
                                         Existing property photos, If you want to delete photos of this property then click on X button of specific image
@@ -184,7 +182,7 @@
                         <div class="">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="vturl">Virtual Tour URL :  </label>
+                                    <h4 for="vturl">Virtual Tour URL :  </h4>
                                     <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
                                 </div>
                             </div>
@@ -192,7 +190,9 @@
                         <!--------------------------------->
 
                         <div class="">
-                            <h4 style="margin-left:14px;font-size:18px;">Home Facts</h4>
+                            <div class="col-sm-12 col-xs-12">
+                            <h4 class="heading">Home Facts</h4>
+                            </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
                                     <label for="home_type">Home Type <span style="color: Red;"> * </span>  </label>
@@ -332,7 +332,7 @@
                         <!-- additional information -->
                         <div class="">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <h4 style="font-size: 18px">Additional Information</h4>
+                                <h4 class="heading">Additional Information</h4>
                                 <div class="form-group rent-radio">
                                     <h4>Basement</h4>
                                     @foreach(config('constant.basement') as $key=>$base)
@@ -444,7 +444,7 @@
                                             ?>  value="{{$key}}">{{$district->district}}</option>
                                         @endforeach
                                     </select>
-                                    <div class="select__arrow" style="margin-top: 15px;"></div>
+                                    
                                     @if(count($errors->get('school_district')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('school_district'))}}</span>
                                     @endif
@@ -456,10 +456,10 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                            <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
-                                            <div class="select__arrow" style="margin-top: 15px;"></div>
+                                            
                                             <div class="overSelect"></div>
                                             @if(count($errors->get('school[]')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('school[]'))}}</span>
@@ -620,4 +620,4 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
 
 </script>
-@endsection
+@endsection1

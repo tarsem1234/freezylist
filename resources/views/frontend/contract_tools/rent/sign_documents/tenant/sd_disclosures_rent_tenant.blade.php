@@ -16,18 +16,18 @@
                         <h2 class="first-child">Property Condition Disclaimer</h2>
                     </div>
                     <div class="para-text row mar-top">
-<!--                        <div class="form-group">
+                        <div class="form-group">
                             <div class="col-sm-12">
                                 <h4 class="first-child">INSTRUCTIONS TO THE LANDLORD</h4> 
                                 <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the nature and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
                             </div>
-                        </div> -->
+                        </div> 
                         <form>
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.disclosure_by_buyer_update_common_text',['property'=>$property,'diffInYears'=>$diffInYears])
                             </div>
                              <div class="lease-agreement-inner-box">
-                                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                <div class="row"> 
                                     <div class="heading-text-buyer">
                                         <h3>TENANT DETAILS:</h3>
                                     </div>                                   
@@ -111,8 +111,7 @@
                                         </div>
                                     </div>
                                 </div>                                                             
-                            </div>                            
-                            
+                            </div>                                                        
                             <div class="btns-green-blue btns-text-align-right">
                                 <div class="col-sm-12">
                                     <a href="{{route('frontend.sdThankYouTenantForPd')}}" class="btn btn-blue">Update</a>
