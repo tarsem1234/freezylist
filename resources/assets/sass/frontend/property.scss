@@ -94,15 +94,15 @@ body {
         background-color: #27bbe3;
         z-index: 11111;
         color: #fff;
-        padding: 11px 28px;
+        padding: 11px 26px;
         font-size: 14px;
         font-weight: 800;
         top: 0px;
     }
     input[type="file"]:focus, input[type="radio"]:focus, input[type="checkbox"]:focus {
-    outline: 0px auto -webkit-focus-ring-color;
-    outline-offset: 0px;
-}
+        outline: 0px auto -webkit-focus-ring-color;
+        outline-offset: 0px;
+    }
     .choose-button{
         display: inline-block;
         width: 100%;
@@ -117,7 +117,7 @@ body {
         text-align: left;
         width: 100%;
         margin-top: 10px;
-        font-size: 16px;
+        font-size: 15px;
         text-transform: uppercase;
         font-weight: 700;
         color: #000;
@@ -222,6 +222,15 @@ body {
             .upload-img-area{
                 .new-img-area {
                     width: 100%;
+                    input.more-option {
+                        padding-right: 25px;
+                    }
+                    span.delete-image {
+                        right: 15px;
+                    }
+                    img.tmpImage {
+                        width: 99%;
+                    }
                 }
             }
         }
