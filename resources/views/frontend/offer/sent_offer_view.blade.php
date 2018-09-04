@@ -4,10 +4,10 @@
 {{ Html::style(mix('css/dashboard.css')) }}
 @endsection 
 @section('content')
-<div class="container">
+<div class="container"> 
     @if(isset($offer) && isset($owner))
     <div class="offers-page">
-        <div class="row">
+        <div class="col-lg-12">
             @if($owner->business_profile)
             <div class=""> <h4>Offer To : {{ $owner->business_profile->company_name }}</h4></div>
             @endif

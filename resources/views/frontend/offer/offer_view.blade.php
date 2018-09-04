@@ -1,7 +1,5 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Sales'))
-
 @section('content')
 <div class="col-md-9 col-sm-9">
     @if($owner->business_profile)
@@ -12,7 +10,7 @@
     @endif
     <div class="jumbotron" id="mymessagesviewreply-box">
         {{-- dd($offer->toArray()) --}}
-        <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+        <table>
             <tbody>
                 <tr>
                     <td><p><strong>Offer Price :</strong>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </p></td>
@@ -75,7 +73,7 @@
             <div id="flip" style="display:none;">
                 {{ Form::open(['route' => 'frontend.counter.offer', 'method'=>'post', 'class' => 'form-horizontal']) }}
                 <div class="form-group">
-                    <label for="inputEmail3" class="col-sm-6 control-label">Counter Offer Price</label>
+                    <h4 class="col-sm-6 control-label">Counter Offer Price</h4>
                     <div class="col-sm-6">
                         <input type="text" id="offer_price" data-rule-required="true" data-msg-required="Please enter the price" data-rule-number="true" data-msg-number="Please enter valid price" class="form-control" name="offer_price" value="" placeholder="Enter your counter offer price" aria-required="true">
                     </div>
@@ -91,7 +89,7 @@
             </div>
             @if( $offer->status == config('constant.offer_status.pending') && isset($offer->counter_offers))
             <div class="jumbotron" id="mymessagesviewreply-box">
-                <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+                <table>
                     <tbody>
                         @foreach($offer->counter_offers as $offer)
                         <tr style="border-top: 1px solid;">
@@ -106,7 +104,7 @@
                                 <div id="fliprecount" style="display:none;">
                                     <form class="form-horizontal" role="form" name="reply" id="make-an-offer-form-re-count" method="post" enctype="multipart/form-data" action="http://www.freezylist.com/myoffersviewreply.php?touserid=236&amp;offerid=170&amp;type=sale&amp;listingid=184&amp;ownerid=237" novalidate="novalidate">
                                         <div class="form-group">
-                                            <label for="inputEmail3" class="col-sm-7 control-label">New Counter Offer Price</label>
+                                            <label class="col-sm-7 control-label">New Counter Offer Price</label>
                                             <div class="col-sm-5">
                                                 <input type="text" id="offer_price" class="form-control" name="offer_price_re_counter" data-rule-number="true" data-rule-digits="true" data-rule-required="true" data-msg-number="Please enter valid price" data-msg-digits="Please only enter numbers!" data-msg-required="Please enter the price" value="" placeholder="Enter your counter offer price" aria-required="true">
                                             </div>

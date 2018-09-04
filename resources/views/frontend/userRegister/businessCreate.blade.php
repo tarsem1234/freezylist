@@ -74,8 +74,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address' ]) }}
-                        </div><!--col-md-6-->
+                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address', 'rows' => 2]) }}
+                        </div><!--col-md-6--> 
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
