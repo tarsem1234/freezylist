@@ -58,7 +58,7 @@
                 ajax: {
                     url: '{{ route("admin.access.user.get") }}',
                     type: 'post',
-                    data: {status: false, trashed: true},
+                    data: {status: false, trashed: true, role:3},
                     error: function (xhr, err) {
                         if (err === 'parsererror')
                             location.reload();

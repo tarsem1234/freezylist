@@ -116,12 +116,12 @@ class ContractToolLandlordController extends Controller
 
     public function saveLeaseAgreement()
     {
-        if(!Session::get('OFFER')){
+        if (!Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
         $offerArray = Session::get('OFFER');
-        if (RentAgreement::where('rent_offer_id',$offerArray['offer_id'])) {
-            $rentAgreement           = new RentAgreement;
+        if (RentAgreement::where('rent_offer_id', $offerArray['offer_id'])) {
+            $rentAgreement                = new RentAgreement;
             $rentAgreement->rent_offer_id = $offerArray['offer_id'];
             if ($rentAgreement->save()) {
                 return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
@@ -167,5 +167,37 @@ class ContractToolLandlordController extends Controller
             return redirect()->route('frontend.thankYouToLandlordForAnswer');
         }
         return redirect()->back();
+    }
+
+    //sign documents landlord
+
+    public function sdThankyouForReviewSummaryKeyTermsLandlord()
+    {
+
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thank_you_for_review_summary_key_terms_Landlord');
+    }
+
+    public function sdDisclosuresRentLandlord()
+    {
+
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_disclosures_rent_landlord');
+    }
+
+    public function sdThankYouLandlordForPd()
+    {
+
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thank_you_landlord_for_pd');
+    }
+
+    public function sdLeaseAgreementByLandlord()
+    {
+
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord');
+    }
+
+    public function sdThankyouLeaseAgreementLandlord()
+    {
+
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thankyou_lease_agreement_landlord');
     }
 }

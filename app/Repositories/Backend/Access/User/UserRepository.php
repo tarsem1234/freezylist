@@ -20,6 +20,8 @@ use App\Notifications\Backend\Access\UserAccountActive;
 use App\Repositories\Backend\Access\Role\RoleRepository;
 use App\Events\Backend\Access\User\UserPermanentlyDeleted;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
+use App\Notifications\Frontend\Auth\SenderNeedsRegistration;
+use App\Notifications\Frontend\Auth\BusinessNeedsRegistration;
 
 /**
  * Class UserRepository.
@@ -141,13 +143,25 @@ class UserRepository extends BaseRepository
                 $user->attachRoles($roles['assignees_roles']);
 
                 //Send confirmation email if requested and account approval is off
-                if (isset($data['confirmation_email']) && $user->confirmed == 0 && ! config('access.users.requires_approval')) {
-                    $user->notify(new UserNeedsConfirmation($user->confirmation_code));
-                }
+//                if (isset($data['confirmation_email']) && $user->confirmed == 0 && ! config('access.users.requires_approval')) {
+//                    $user->notify(new UserNeedsConfirmation($user->confirmation_code));
+//                }
 
                 event(new UserCreated($user));
+                //send registration email
+                if($user && $roles){
+//                    foreach ($roles as $role) {
+//                        $givenRole = $role;
+//                    }
+                    if(isset($roles['assignees_roles'][3]) && $roles['assignees_roles'][3] == config('constant.inverse_user_type.User')){
+                        $user->notify(new SenderNeedsRegistration($user));
+                    }
+                    if(isset($roles['assignees_roles'][2]) && $roles['assignees_roles'][2] == config('constant.inverse_user_type.Business')){
+                        $user->notify(new BusinessNeedsRegistration($user));
+                    }
+                }
 
-                return true;
+                return $user;
             }
 
             throw new GeneralException(trans('exceptions.backend.access.users.create_error'));
@@ -431,7 +445,7 @@ class UserRepository extends BaseRepository
         $user->password = bcrypt($input['password']);
         $user->status = isset($input['status']) ? 1 : 0;
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
-        $user->confirmed = isset($input['confirmed']) ? 1 : 0;
+        $user->confirmed =  1;
 
         return $user;
     }

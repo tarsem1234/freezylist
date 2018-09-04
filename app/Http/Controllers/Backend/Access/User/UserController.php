@@ -207,6 +207,6 @@ class UserController extends Controller
     {
         $this->users->delete($user);
 
-        return redirect()->route('admin.access.user.deleted')->withFlashSuccess(trans('alerts.backend.users.deleted'));
+        return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.deleted'));
     }
 }

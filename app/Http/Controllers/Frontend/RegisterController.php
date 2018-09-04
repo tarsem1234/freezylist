@@ -63,12 +63,28 @@ class RegisterController extends Controller
         }
     }
 
-    public function businessCreate()
+    public function businessCreate(Request $request)
     {
         $industries = Industry::get();
 
-        return view('frontend.userRegister.businessCreate',
-            ['industries' => $industries]);
+        $user = false;
+        if ($request->time && $request->code) {
+
+            $user = User::where('confirmation_code', $request->code)->where('created_at',
+                    $request->time)->first();
+            if ($user) {
+
+                return view('frontend.userRegister.businessCreate',
+                    compact('user', 'industries'));
+            } else {
+
+                return redirect()->route('frontend.auth.login')->with('flash_danger',
+                        'Invalid URL.');
+            }
+        } else {
+
+            return view('frontend.userRegister.userCreate');
+        }
     }
 
     public function businessServices(Request $request)

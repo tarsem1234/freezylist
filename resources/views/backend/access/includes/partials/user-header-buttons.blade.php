@@ -1,10 +1,10 @@
 <?php
-if (isset($businessUsers)) {
+if (isset($businessUsers) || isset($business)) {
    $titles['all'] = 'All Buisness Users';
    $titles['create'] = 'Create Buisness Users';
    $titles['deactivated'] = 'Deactivated Buisness Users';
    $titles['deleted'] = 'Deleted Buisness Users';
-} elseif (isset($adminUsers)) {
+} elseif (isset($adminUsers) || isset ($admin)) {
    $titles['all'] = 'All Admin Users';
    $titles['create'] = 'Create Admin Users';
    $titles['deactivated'] = 'Deactivated Admin Users';
@@ -19,10 +19,22 @@ $user = 'all User';
 ?>
 
 <div class="pull-right mb-10 hidden-sm hidden-xs">
-   {{ link_to_route('admin.access.user.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
-   {{ link_to_route('admin.access.user.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
-   {{ link_to_route('admin.access.user.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
-   {{ link_to_route('admin.access.user.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
+         @if(\Request::route()->getName() == "admin.access.business.index" || isset($business))
+         {{ link_to_route('admin.access.business.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
+         {{ link_to_route('admin.access.business.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
+         {{ link_to_route('admin.access.business.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
+         {{ link_to_route('admin.access.business.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
+         @elseif(\Request::route()->getName() == "admin.access.admin.index" || isset($admin))
+         {{ link_to_route('admin.access.admin.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
+         {{ link_to_route('admin.access.admin.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
+         {{ link_to_route('admin.access.admin.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
+         {{ link_to_route('admin.access.admin.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
+         @else
+         {{ link_to_route('admin.access.user.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
+         {{ link_to_route('admin.access.user.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
+         {{ link_to_route('admin.access.user.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
+         {{ link_to_route('admin.access.user.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
+         @endif
 </div><!--pull right-->
 
 <div class="pull-right mb-10 hidden-lg hidden-md">
@@ -30,10 +42,15 @@ $user = 'all User';
       <button type="button" class="btn btn-primary btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
          {{ trans('menus.backend.access.users.main') }} <span class="caret"></span>
       </button>
-
       <ul class="dropdown-menu" role="menu">
          <li>{{ link_to_route('admin.access.user.index', trans('menus.backend.access.users.all')) }}</li>
+         @if(\Request::route()->getName() == "admin.access.user.index")
          <li>{{ link_to_route('admin.access.user.create', trans('menus.backend.access.users.create')) }}</li>
+         @elseif(\Request::route()->getName() == "admin.access.business.index")
+         <li>{{ link_to_route('admin.access.business.create', trans('menus.backend.access.users.business_create')) }}</li>
+         @elseif(\Request::route()->getName() == "admin.access.admin.index")
+         <li>{{ link_to_route('admin.access.admin.create', trans('menus.backend.access.users.admin_create')) }}</li>
+         @endif
          <li class="divider"></li>
          <li>{{ link_to_route('admin.access.user.deactivated', trans('menus.backend.access.users.deactivated')) }}</li>
          <li>{{ link_to_route('admin.access.user.deleted', trans('menus.backend.access.users.deleted')) }}</li>

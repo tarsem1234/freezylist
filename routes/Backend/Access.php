@@ -20,7 +20,7 @@ Route::group([
              * For DataTables
              */
             Route::post('user/get', 'UserTableController')->name('user.get');
-
+            
             /*
              * User Status'
              */
@@ -31,8 +31,17 @@ Route::group([
              * User CRUD
              */
             Route::resource('user', 'UserController');
+            
             Route::get('business', 'BusinessController@index')->name('business.index');
+            Route::get('business/create', 'BusinessController@create')->name('business.create');
+            Route::post('business/store', 'BusinessController@store')->name('business.store');
+            Route::get('business/deactivated', 'BusinessController@deactivated')->name('business.deactivated');
+            Route::get('business/deleted', 'BusinessController@deleted')->name('business.deleted');
+
             Route::get('admin', 'AdminController@index')->name('admin.index');
+            Route::get('admin/create', 'AdminController@create')->name('admin.create');
+            Route::get('admin/deactivated', 'AdminController@deactivated')->name('admin.deactivated');
+            Route::get('admin/deleted', 'AdminController@deleted')->name('admin.deleted');
 
             /*
              * Specific User

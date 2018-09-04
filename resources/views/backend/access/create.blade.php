@@ -24,19 +24,9 @@
          {{ Form::label('first_name', trans('validation.attributes.backend.access.users.first_name'), ['class' => 'col-lg-2 control-label']) }}
 
          <div class="col-lg-10">
-            {{ Form::text('first_name', null, ['class' => 'form-control', 'maxlength' => '191','required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.first_name')]) }}
+            {{ Form::text('first_name', null, ['class' => 'form-control', 'maxlength' => '191', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.first_name')]) }}
             @if(count($errors->get('first_name')) > 0)
             <span class="backend-errors alert-danger">{{ $errors->first('first_name') }}</span>
-            @endif
-         </div><!--col-lg-10-->
-      </div><!--form control-->
-      <div class="form-group">
-         {{ Form::label('middle_name', trans('validation.attributes.backend.access.users.middle_name'), ['class' => 'col-lg-2 control-label']) }}
-
-         <div class="col-lg-10">
-            {{ Form::text('middle_name', null, ['class' => 'form-control', 'maxlength' => '191','required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.middle_name')]) }}
-            @if(count($errors->get('middle_name')) > 0)
-            <span class="backend-errors alert-danger">{{ $errors->first('middle_name') }}</span>
             @endif
          </div><!--col-lg-10-->
       </div><!--form control-->
@@ -83,29 +73,12 @@
          </div><!--col-lg-1-->
       </div><!--form control-->
       <div class="form-group">
-         {{ Form::label('confirmed', trans('validation.attributes.backend.access.users.confirmed'), ['class' => 'col-lg-2 control-label']) }}
-
-         <div class="col-lg-1">
-            {{ Form::checkbox('confirmed', '1', true) }}
-         </div><!--col-lg-1-->
-      </div><!--form control-->
-      @if (! config('access.users.requires_approval'))
-      <div class="form-group">
-         <label class="col-lg-2 control-label">{{ trans('validation.attributes.backend.access.users.send_confirmation_email') }}<br/>
-            <small>{{ trans('strings.backend.access.users.if_confirmed_off') }}</small>
-         </label>
-
-         <div class="col-lg-1">
-            {{ Form::checkbox('confirmation_email', '1') }}
-         </div><!--col-lg-1-->
-      </div><!--form control-->
-      @endif
-      <div class="form-group">
          {{ Form::label('associated_roles', trans('validation.attributes.backend.access.users.associated_roles'), ['class' => 'col-lg-2 control-label']) }}
          <div class="col-lg-3">
             @if (count($roles) > 0)
             @foreach($roles as $role)
-            <input type="checkbox" value="{{ $role->id }}" name="assignees_roles[{{ $role->id }}]" id="role-{{ $role->id }}" {{ is_array(old('assignees_roles')) && in_array($role->id, old('assignees_roles')) ? 'checked' : '' }} /> <label for="role-{{ $role->id }}">{{ $role->name }}</label>
+            @if($role->id == config('constant.inverse_user_type.User'))
+            <input type="hidden"  value="{{ $role->id }}" checked="checked" name="assignees_roles[{{ $role->id }}]" id="role-{{ $role->id }}" {{ is_array(old('assignees_roles')) && in_array($role->id, old('assignees_roles')) ? 'checked' : '' }} /> <label for="role-{{ $role->id }}">{{ $role->name }}</label>
             <a href="#" data-role="role_{{ $role->id }}" class="show-permissions small">
                (
                <span class="show-text">{{ trans('labels.general.show') }}</span>
@@ -129,6 +102,7 @@
                @endif
                @endif
             </div><!--permission list-->
+            @endif
             @endforeach
             @else
             {{ trans('labels.backend.access.users.no_roles') }}
