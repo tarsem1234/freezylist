@@ -46,7 +46,7 @@
                   <!--Get city-->
                   <?php $city = city($sale->city_id); ?> 
                   <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
-                  <td>{{ $sale->price }}</td>
+                  <td>${{ $sale->price }}</td>
                   <td>
                       <a href="{{ route('admin.saleDetail',$sale->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                         <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>

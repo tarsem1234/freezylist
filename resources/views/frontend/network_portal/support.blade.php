@@ -77,7 +77,6 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="formField">
@@ -96,7 +95,6 @@
                                 <option value="100">100 Miles</option>
                             </select>
                         </div>
-                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" id="limit">
                         <div class="select formField">
@@ -108,7 +106,6 @@
                                 <option value="100">100</option>
                             </select>
                         </div> 
-                        <div class="select__arrow"></div>
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-6 col-xs-12" id="serve">
                         <div class="select formField">
@@ -121,7 +118,6 @@
                             </select>
                             <input type="hidden" id="industry_selected" value="0">
                         </div>
-                        <div class="select__arrow"></div>
                     </div>
                         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mr-top">
                     <div class="formField form-group btns-green-blue text-center mr-top">

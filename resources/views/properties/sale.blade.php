@@ -208,7 +208,6 @@
                                             ?>  value="{{ $home }}">{{ $home }}</option>
                                         @endforeach
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('home_type')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('home_type'))}}</span>
                                     @endif
@@ -238,7 +237,6 @@
                                                 ?>">@if($i==10){{$i}}+ @else {{$i}} @endif</option>
                                             <?php } ?>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('beds')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('beds'))}}</span>
                                     @endif
@@ -263,7 +261,6 @@
                                             ?> value="{{$bath}}">{{$bath}}</option>
                                         @endforeach
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('baths')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('baths'))}}</span>
                                     @endif
@@ -283,7 +280,6 @@
                                             ?> value="{{$key}}">{{$plotSize}}</option>
                                         @endforeach
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('plotsize')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('plotsize'))}}</span>
                                     @endif
@@ -620,4 +616,4 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
 
 </script>
-@endsection1
+@endsection

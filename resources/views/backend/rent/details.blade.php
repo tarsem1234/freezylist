@@ -83,15 +83,15 @@
                             <td>@if($details->architechture->year_built){{ $details->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
-                            <th class="table-heading">@if($state){{ $state->state }} @else {{ $notAvailable }} @endif</th>
-                            <td>Connecticut</td>
+                            <th class="table-heading">State</th>
+                            <td>@if($state){{ $state->state }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
                             <th class="table-heading">City</th>
                             <td>@if($city){{ $city->city }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr>
-                            <th class="table-heading">Zip Code</th>
+                            <th class="table-heading">Zipcode</th>
                             <td>@if($zipCode){{ $zipCode->zipcode }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                     </tbody>
@@ -102,7 +102,7 @@
         <div class="">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h4 class="bld"><b>Price : </b><span>@if($details->price){{ $details->price }} @else {{ $notAvailable }} @endif </span></h4>
+                    <h4 class="bld"><b>Price : </b><span>@if($details->price)${{ $details->price }} @else {{ $notAvailable }} @endif </span></h4>
                 </div>
                 <div class="panel-body">
                     <ul class="nav nav-pills">
@@ -289,7 +289,7 @@
                                                 <?php  } ?>
                                             </tr>
                                             <tr>
-                                                <th class="table-heading">Building/Development Amenities</th>
+                                                <th class="table-heading">Development Amenities</th>
                                                 <?php
                                                 if (isset($additional_information['Building/Development Amenities'])) {
                                                     $building = [];

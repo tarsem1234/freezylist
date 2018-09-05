@@ -232,7 +232,6 @@
                                                 ?>   value="{{ $home }}">{{ $home }}</option>
                                             @endforeach
                                         </select>
-                                        <div class="select__arrow"></div>
                                         @if(count($errors->get('home_type')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('home_type'))}}</span>
                                         @endif
@@ -262,7 +261,6 @@
                                                     ?>">@if($i==10){{$i}}+ @else {{$i}} @endif</option>
                                                 <?php } ?>
                                         </select>
-                                        <div class="select__arrow"></div>
                                         @if(count($errors->get('beds')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('beds'))}}</span>
                                         @endif
@@ -286,7 +284,6 @@
                                                 ?> value="{{$bath}}">{{$bath}}</option>
                                             @endforeach
                                         </select>
-                                        <div class="select__arrow"></div>
                                         @if(count($errors->get('baths')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('baths'))}}</span>
                                         @endif
@@ -307,7 +304,6 @@
                                                 ?> value="{{$key}}">{{$plotSize}}</option>
                                             @endforeach
                                         </select>
-                                        <div class="select__arrow"></div>
                                         @if(count($errors->get('plotsize')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('plotsize'))}}</span>
                                         @endif
@@ -471,7 +467,6 @@
                                                     ?>  value="{{$key}}">{{$district->district}}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="select__arrow" style="margin-top: 15px;"></div>
                                             @if(count($errors->get('school_district')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('school_district'))}}</span>
                                             @endif
@@ -485,7 +480,6 @@
                                                     <select class="form-control" name="school[]" data-district_id = "{{$property->architechture->school_id??''}}" multiple="multiple" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
                                                         <option value="">Select School</option>
                                                     </select>
-                                                    <div class="select__arrow" style="margin-top: 15px;"></div>
                                                     <div class="overSelect"></div>
                                                     @if(count($errors->get('school[]')) > 0)
                                                     <span class="text text-danger">{{implode('<br>', $errors->get('school[]'))}}</span>

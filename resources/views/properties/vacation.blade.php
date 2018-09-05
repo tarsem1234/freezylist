@@ -58,12 +58,12 @@
                                             <label for="timeshare-vacation_property_type">Timeshare</label>
 
                                             <input type="radio" name="vacation_property_type" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_vacation_property_type.Owner Property') == $property->property_type) {
-                                                           ?> checked="checked" <?php
-                                                }
-                                            }
-                                            ?> id="owner-vacation_property_type" value="Owner Property">
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_vacation_property_type.Owner Property') == $property->property_type) {
+                                                    ?> checked="checked" <?php
+                                                       }
+                                                   }
+                                                   ?> id="owner-vacation_property_type" value="Owner Property">
                                             <label for="owner-vacation_property_type">Owner Property</label>
                                             @if(count($errors->get('vacation_property_type')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('vacation_property_type'))}}</span>
@@ -79,18 +79,17 @@
                                     <h4 for="region">Region</h4>
                                     <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                         <option value="">Choose a Region</option>
-<?php foreach ($regions as $key => $region) { ?>
+                                        <?php foreach ($regions as $key => $region) { ?>
                                             <option  <?php
                                             if (isset($property)) {
                                                 if ($region->id == $property->region_id) {
                                                     ?> selected="selected" <?php
+                                                    }
                                                 }
-                                            }
-                                            ?>value="{{ $region->id }}">{{ $region->region }}</option>
+                                                ?>value="{{ $region->id }}">{{ $region->region }}</option>
                                             <?php }
                                             ?>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('region')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('region'))}}</span>
                                     @endif
@@ -101,18 +100,17 @@
                                     <h4 for="subregion">Subregion : </h4>
                                     <select class="select form-control" id="subregion" data-msg-required="Please select SubRegion" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Choose an item</option>
-<?php foreach ($subRegions as $key => $sRegion) { ?>
+                                        <?php foreach ($subRegions as $key => $sRegion) { ?>
                                             <option  <?php
                                             if (isset($property)) {
                                                 if ($sRegion->id == $property->subregion_id) {
                                                     ?> selected="selected" <?php
+                                                    }
                                                 }
-                                            }
-                                            ?> value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
+                                                ?> value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
                                             <?php }
                                             ?>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('subregion')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('subregion'))}}</span>
                                     @endif
@@ -124,7 +122,6 @@
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" required="true" aria-required="true">
                                         <option value="">Choose a country</option>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('country')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('country'))}}</span>
                                     @endif
@@ -137,20 +134,19 @@
                                     <h4 for="state">USA State : </h4>
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-state_id="{{$property->state_id??""}}" id="state" data-msg-required="Please select state" data-rule-required="true" name="state" aria-required="true">
                                         <option value="">Choose a state</option>
-<?php
-if (isset($property)) {
-    foreach ($states as $key => $state) {
-        ?>
+                                        <?php
+                                        if (isset($property)) {
+                                            foreach ($states as $key => $state) {
+                                                ?>
                                                 <option  <?php
                                                 if ($state->id == $property->state_id) {
                                                     ?> selected="selected" <?php
+                                                    }
                                                 }
-                                            }
-                                            ?>value="{{ $state->id }}">{{ $state->state }}</option>
+                                                ?>value="{{ $state->id }}">{{ $state->state }}</option>
                                             <?php }
                                             ?>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                                     @endif
@@ -162,7 +158,6 @@ if (isset($property)) {
                                     <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_id="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
                                         <option value="">Choose a city</option>
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -178,20 +173,20 @@ if (isset($property)) {
                                 <div class="formField form-group rent-radio">
                                     <div id="afererror">
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.1') }}" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_point_based_timeshare.Yes') == $property->point_based_timeshare) {
-                                                    ?> checked="checked" <?php
-                                            }
-                                        }
-                                        ?> id="timeshare-yes" name="point_based_timeshare">
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_point_based_timeshare.Yes') == $property->point_based_timeshare) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?> id="timeshare-yes" name="point_based_timeshare">
                                         <label for="timeshare-yes">yes</label>
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.0') }}" <?php
-                                               if (isset($property)) {
-                                                   if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
-                                                       ?> checked="checked" <?php
-                                            }
-                                        }
-                                        ?>  id="timeshare-no" name="point_based_timeshare">
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?>  id="timeshare-no" name="point_based_timeshare">
                                         <label for="timeshare-no">no</label>
                                     </div>
                                 </div>
@@ -202,19 +197,19 @@ if (isset($property)) {
                                     <div class="formField form-group rent-radio">
                                         <div id="afererrorlock">
                                             <input type="radio" value="Yes" id="lockout-yes" <?php
-                                        if (isset($property)) {
-                                            if (config('constant.inverse_lock_out_unit.Yes') == $property->lock_out_unit) {
-                                                ?> checked="checked" <?php
-                                            }
-                                        }
-                                        ?> name="lock_out_unit">
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_lock_out_unit.Yes') == $property->lock_out_unit) {
+                                                    ?> checked="checked" <?php
+                                                       }
+                                                   }
+                                                   ?> name="lock_out_unit">
                                             <label for="lockout-yes">yes</label>
                                             <input type="radio" value="No" id="lockout-no" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
-                                                           ?> checked="checked" <?php
-                                               }
-                                           }
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
+                                                    ?> checked="checked" <?php
+                                                       }
+                                                   }
                                                    ?> name="lock_out_unit">
                                             <label for="lockout-no">no</label>
                                         </div>
@@ -235,12 +230,12 @@ if (isset($property)) {
                                 <div class="formField form-group rent-radio">
                                     <div id="afererrorvariable">
                                         <input type="radio" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_variable.Yes') == $property->variable) {
-                                                    ?> checked="checked" <?php
-                                                }
-                                            }
-                                                   ?> value="Yes" id="variable-yes" name="variable">
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_variable.Yes') == $property->variable) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?> value="Yes" id="variable-yes" name="variable">
                                         <label for="variable-yes">yes</label>
                                         <input type="radio" <?php
                                         if (isset($property)) {
@@ -258,23 +253,23 @@ if (isset($property)) {
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     @if(!empty($property->availableWeeks))
-<?php
-$availableWeeks = [];
-foreach ($property->availableWeeks as $weak) {
-    $availableWeeks[] = $weak->available_week;
-}
-$weeks = implode(", ", $availableWeeks);
-?>
+                                    <?php
+                                    $availableWeeks = [];
+                                    foreach ($property->availableWeeks as $weak) {
+                                        $availableWeeks[] = $weak->available_week;
+                                    }
+                                    $weeks = implode(", ", $availableWeeks);
+                                    ?>
                                     @endif
                                     <h4 for="available_weeks">Available Timeshare Week(s) :  </h4>
                                     <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
                                     <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
-                                    if (isset($weeks)) {
-                                        echo $weeks;
-                                    } else {
-                                        
-                                    }
-                                    ?></textarea>
+                                        if (isset($weeks)) {
+                                            echo $weeks;
+                                        } else {
+                                            
+                                        }
+                                        ?></textarea>
                                     @if(count($errors->get('available_weeks')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('available_weeks'))}}</span>
                                     @endif
@@ -288,15 +283,14 @@ $weeks = implode(", ", $availableWeeks);
                                         <option value="">Choose an item</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
                                         <option  <?php
-                                    if (isset($property) && !empty($property->availableWeeks)) {
-                                        if ($key == $property->availableWeeks[0]->checkin_day) {
-                                            ?> selected="selected" <?php
-                                        }
-                                    }
-                                    ?>  value="{{ $key }}">{{ $week }}</option>
+                                        if (isset($property) && !empty($property->availableWeeks)) {
+                                            if ($key == $property->availableWeeks[0]->checkin_day) {
+                                                ?> selected="selected" <?php
+                                                }
+                                            }
+                                            ?>  value="{{ $key }}">{{ $week }}</option>
                                         @endforeach
                                     </select>
-                                    <div class="select__arrow"></div>
                                     @if(count($errors->get('checkin_day')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('checkin_day'))}}</span>
                                     @endif
@@ -312,9 +306,9 @@ $weeks = implode(", ", $availableWeeks);
                                     if (isset($property)) {
                                         if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
                                             ?> checked="checked" <?php
-                                        }
-                                    }
-                                    ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
+                                               }
+                                           }
+                                           ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
                                     <label for="exchange_timeshare-yes">yes</label>
                                     <input type="radio" value="No" <?php
                                     if (isset($property)) {
@@ -381,15 +375,14 @@ $weeks = implode(", ", $availableWeeks);
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.baths') as $key=>$bath)
                                                 <option <?php
-                                           if (isset($property)) {
-                                               if ($key == $property->bathrooms) {
-                                                   ?> selected="selected" <?php
-                                               }
-                                           }
-                                           ?> value="{{$key}}">{{$bath}}</option>
+                                                if (isset($property)) {
+                                                    if ($key == $property->bathrooms) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{$key}}">{{$bath}}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="select__arrow"></div>
                                             @if(count($errors->get('bathrooms')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('bathrooms'))}}</span>
                                             @endif
@@ -402,15 +395,14 @@ $weeks = implode(", ", $availableWeeks);
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.beds') as $key=>$bed)
                                                 <option <?php
-                                           if (isset($property)) {
-                                               if ($key == $property->bedrooms) {
-                                                   ?> selected="selected" <?php
-                                               }
-                                           }
-                                           ?> value="{{$key}}">{{$bed}}</option>
+                                                if (isset($property)) {
+                                                    if ($key == $property->bedrooms) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{$key}}">{{$bed}}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="select__arrow"></div>
                                             @if(count($errors->get('bedrooms')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('bedrooms'))}}</span>
                                             @endif
@@ -426,15 +418,14 @@ $weeks = implode(", ", $availableWeeks);
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.sleeps') as $key=>$sleep)
                                                 <option <?php
-                                           if (isset($property)) {
-                                               if ($key == $property->sleeps) {
-                                                   ?> selected="selected" <?php
-                                               }
-                                           }
-                                           ?> value="{{$key}}">{{$sleep}}</option>
+                                                if (isset($property)) {
+                                                    if ($key == $property->sleeps) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{$key}}">{{$sleep}}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="select__arrow"></div>
                                             @if(count($errors->get('sleeps')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('sleeps'))}}</span>
                                             @endif
@@ -455,20 +446,20 @@ $weeks = implode(", ", $availableWeeks);
                                         <h4>Rental Price Negotiable?</h4>
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
-                                           if (isset($property)) {
-                                               if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
-                                                   ?> checked="checked" <?php
-                                               }
-                                           }
-                                           ?>  id="rental_price_negotiable-yes" name="rental_price_negotiable">
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_rental_price_negotiable.Yes') == $property->rental_price_negotiable) {
+                                                    ?> checked="checked" <?php
+                                                       }
+                                                   }
+                                                   ?>  id="rental_price_negotiable-yes" name="rental_price_negotiable">
                                             <label for="rental_price_negotiable-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                           if (isset($property)) {
-                                               if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
-                                                   ?> checked="checked" <?php
-                                                }
-                                            }
-                                            ?>  id="rental_price_negotiable-no" name="rental_price_negotiable">
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
+                                                    ?> checked="checked" <?php
+                                                       }
+                                                   }
+                                                   ?>  id="rental_price_negotiable-no" name="rental_price_negotiable">
                                             <label for="rental_price_negotiable-no">no</label>
                                         </div>
                                     </div>
@@ -490,20 +481,20 @@ $weeks = implode(", ", $availableWeeks);
                                         <h4>Available for sale?</h4>
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
-                                            ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
+                                                   ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
                                             <label for="is_available_for_sale-yes">yes</label>
                                             <input type="radio" value="No" <?php
-                                                   if (isset($property)) {
-                                                       if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
-                                                           ?> checked="checked" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
+                                                    ?> checked="checked" <?php
                                                        }
                                                    }
-                                            ?>  id="is_available_for_sale-no" name="is_available_for_sale">
+                                                   ?>  id="is_available_for_sale-no" name="is_available_for_sale">
                                             <label for="is_available_for_sale-no">no</label>
                                         </div>
                                     </div>
@@ -516,15 +507,14 @@ $weeks = implode(", ", $availableWeeks);
                                                 <option value="">Choose an item</option>
                                                 @foreach(config('constant.ownership_type') as $key=>$sleep)
                                                 <option <?php
-                                                   if (isset($property)) {
-                                                       if ($key == $property->ownership_type) {
-                                                           ?> selected="selected" <?php
-                                                       }
-                                                   }
-                                                   ?> value="{{$key}}">{{$sleep}}</option>
+                                                if (isset($property)) {
+                                                    if ($key == $property->ownership_type) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{$key}}">{{$sleep}}</option>
                                                 @endforeach
                                             </select>
-                                            <div class="select__arrow"></div>
                                             @if(count($errors->get('ownership_type')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('ownership_type'))}}</span>
                                             @endif
@@ -646,7 +636,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     maxlength: 4
                 },
                 how_many_points: {
-                    required: function(element) {
+                    required: function (element) {
                         if ($("#ownership_type").val() == 3) {
                             return true;
                         } else {
@@ -721,8 +711,8 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $('#city').change(function () {
             $('#city-error').hide();
         });
-        $("#ownership_type").change(function(){
-           $("#how_many_points-error, #lease_expire_year-error").hide(); 
+        $("#ownership_type").change(function () {
+            $("#how_many_points-error, #lease_expire_year-error").hide();
         });
         var isProperty = "{{$property??''}}";
         if (isProperty) {
