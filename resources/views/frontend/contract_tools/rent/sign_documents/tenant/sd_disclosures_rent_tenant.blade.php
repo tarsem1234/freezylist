@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que register-page">
+<div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que register-page dis-que"> 
     <div class="row">
         <div class="col-sm-12">
             <div class="sidebar">
@@ -26,7 +26,7 @@
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.disclosure_by_buyer_update_common_text',['property'=>$property,'diffInYears'=>$diffInYears])
                             </div>
-                             <div class="lease-agreement-inner-box">
+                            <div class="lease-agreement-inner-box">
                                 <div class="row"> 
                                     <div class="heading-text-buyer">
                                         <h3>TENANT DETAILS:</h3>
@@ -39,17 +39,17 @@
                                                 <label>TENANT NAME:</label>
                                                 <input id="city" class="form-control" id="" value="<?php
                                                 if (isset($offer->buyer->user_profile)) {
-                                                    $firstName  = $offer->buyer->user_profile->first_name;
+                                                    $firstName = $offer->buyer->user_profile->first_name;
                                                     $middleName = $offer->buyer->user_profile->middle_name;
-                                                    $lastName   = $offer->buyer->user_profile->last_name;
+                                                    $lastName = $offer->buyer->user_profile->last_name;
                                                     if ($middleName) {
-                                                        echo $firstName." ".$middleName." ".$lastName;
+                                                        echo $firstName . " " . $middleName . " " . $lastName;
                                                     } else {
-                                                        echo $firstName." ".$lastName;
+                                                        echo $firstName . " " . $lastName;
                                                     }
                                                 }
                                                 ?>" readonly="readonly"> 
-                                                <label>TENANT DETAILS:</label>
+                                                <label>TENANT SIGNATURE:</label>
                                                 <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">
                                                 <!-- signature-modal -->
                                                 <div class="signature">                                              
@@ -63,7 +63,7 @@
                                                                 <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>                                                                                                                                                                                         
                                                                 <div class="btns-green-blue text-center small-buttons">
                                                                     <button type="button" id="sd-buyer-signature-ok" class="button btn btn-green" data-dismiss="modal">Ok</button>
-                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button> 
                                                                 </div>
                                                             </div>
                                                         </div><!-- modal-dialog -->
@@ -76,6 +76,7 @@
                                                 <label>IP ADDRESS:</label>
                                                 <input class="form-control" id="sd-buyer-ip" readonly="readonly" value="{{ $offer->signature->ip??"" }}">
                                             </div>
+                                            <p>Tenant understands that this Disclosure is not intended as a substitute for any inspection, and that tenant has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -89,13 +90,13 @@
                                                 <label>LANDLORD NAME:</label>
                                                 <input id="city" class="form-control" id="" value="<?php
                                                 if (isset($offer->seller->user_profile)) {
-                                                    $firstName  = $offer->seller->user_profile->first_name;
+                                                    $firstName = $offer->seller->user_profile->first_name;
                                                     $middleName = $offer->seller->user_profile->middle_name;
-                                                    $lastName   = $offer->seller->user_profile->last_name;
+                                                    $lastName = $offer->seller->user_profile->last_name;
                                                     if ($middleName) {
-                                                        echo $firstName." ".$middleName." ".$lastName;
+                                                        echo $firstName . " " . $middleName . " " . $lastName;
                                                     } else {
-                                                        echo $firstName." ".$lastName;
+                                                        echo $firstName . " " . $lastName;
                                                     }
                                                 }
                                                 ?>" readonly="readonly">

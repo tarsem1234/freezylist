@@ -30,10 +30,12 @@ body {
         margin: 0;
     }
     .right-dashboard-div-table {
-        width: 100%;
+        width: 100%; 
         background: #fff;
         margin: 0;
         padding: 30px 0px;
+        display: inline-block;
+        min-width: 420px;
     }
     h4 {
         font-weight: 600;
@@ -294,7 +296,7 @@ body {
             font-weight: 600;
             color: #8c8c83;
             margin-right: 15px !important;
-        }
+        } 
     }
     [type="radio"] + label{
         color: #8c8c83  ! important;
@@ -1055,3 +1057,27 @@ td.active {
 .heading {
     font-size: 18px  ! important;
 } 
+ 
+@media screen and (max-width: 1200px) {
+.margin-left {
+    margin-left: 15px;
+    float: right;
+}
+}
+@media screen and (max-width: 768px) { 
+.margin-left {
+    margin-left: 30px;
+    float: left;
+    margin: 10px;
+    margin-left: 30px;
+}
+}
+
+@media screen and (max-width: 480px) {   
+.margin-left {
+    margin-left: 30px;
+    float: left;
+    margin: 10px;
+    margin-left: 30px;
+}
+}

@@ -42,3 +42,12 @@
         }
     }   
 }
+.dis-que{  
+    .checkbox .styled-checkbox + label { 
+        margin-right: 10px !important;
+        margin-bottom: 10px;
+    } 
+}  
+.dis-que .table-bordered{  
+    min-width: 530px; 
+} 

@@ -28,7 +28,7 @@
                 <div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                            <a href="{{route('frontend.sdThankyouLeaseAgreementTenant')}}" type="submit" class="button btn btn-blue">Return to Your Account</a>
+                            <a href="{{route('frontend.sent.offers')}}" type="submit" class="button btn btn-blue">Return to Your Account</a>
                         </div>
                      </div>
                   </div> 

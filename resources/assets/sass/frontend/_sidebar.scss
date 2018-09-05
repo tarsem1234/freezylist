@@ -119,26 +119,27 @@
                         }
                     } 
                     .navbar-default {
-                        .collapsed {
+                        .navbar-toggle-dashboard { 
                             margin-right: auto;
                             margin: 30px 0 20px; 
                             float: left;
                             display: block;
                             background: #03a9f3;
                             border: none;
-                            .icon-bar {
+                            .icon-bar { 
                                 background-color: #fff;
-                            }
-                            .collapsed:hover {
+                            } 
+                            .navbar-toggle:hover, .navbar-toggle:active, .navbar-toggle:focus {
                                 background: #03a9f3;
                                 border: 0px;                        
                             }
-                        }
+                        } 
                     }
-                    .navbar-collapse{
+                    .navbar-collapse{ 
                         background: #fff;
                         border: 0px;
-                        padding:0px 15px;
+                        padding:15px;
+                        margin-bottom: 20px;
                         li {
                             margin-bottom: 20px;
                             a{
@@ -164,5 +165,25 @@
             .sidenav{
                 padding-right:15px;
             }
+        
+    
+    
+    .navbar-default {
+        .navbar-toggle-dashboard { 
+            margin-right: auto;
+            margin: 30px 0 20px; 
+            float: left;
+            display: block;
+            background: #03a9f3;
+            border: none;
+            .icon-bar { 
+                background-color: #fff;
+            }
+            .navbar-toggle:hover, .navbar-toggle:active, .navbar-toggle:focus {
+                background: #03a9f3;
+                border: 0px;                        
+            } 
         }
+    } 
     }
+    }  

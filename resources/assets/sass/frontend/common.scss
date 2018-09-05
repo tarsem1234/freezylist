@@ -58,14 +58,14 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
     }
     .btn-green {
         background-color: #92c800; 
-        border-color: #92c800;
+        border: 1px solid #92c800 !important;  
         margin: 0;
         margin-right: 15px !important;
         border-style: solid;
     } 
     .btn-green:hover, .btn-green:active, .btn-green:focus {
-        color: #92c800 !important;
-        border-color: #92c800;
+        color: #92c800 !important; 
+        border: 1px solid #92c800 !important;
         background-color: #fff;
         outline: none;
     }
@@ -92,12 +92,12 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
     }
     .btns-green-blue{
         .btn-green {
-            margin-right: 0px !important;
-        } 
-        a,.button {
+            margin-right: 5px !important;
+        }  
+         a,.button {
             padding: 15px 30px;
-            margin-bottom: 20px; 
-            margin-left: 5px;
+            margin-bottom: 20px !important; 
+            margin-left: 5px  !important;
             margin-right: 5px !important;
         }
     }
@@ -329,8 +329,10 @@ form .select2-container .select2-selection {
     font-weight: 700;
     text-transform: uppercase;
 }
-form  span.select2-selection__arrow {
-    display: none;
+form .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 50%;
+    margin-top: -13px;
+    right: 10px;
 }
 form .select2-selection:focus {
     outline: none;

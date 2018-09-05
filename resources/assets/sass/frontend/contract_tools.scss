@@ -160,7 +160,11 @@
 /*end*/
 
 /*common-some-pages*/
-.dis-que{ 
+.dis-que{  
+    .checkbox .styled-checkbox + label { 
+    margin-right: 10px !important;
+    margin-bottom: 10px;
+}
    .lowercase {
       h4 {
          span {
@@ -255,3 +259,7 @@ th{
    }
 }*/
 /*end*/
+
+.dis-que .table-bordered{ 
+    min-width: 530px;  
+}

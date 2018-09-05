@@ -418,4 +418,15 @@ body {
             margin-bottom: 15px;  
         } 
     }
-}    
+}  
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+    @media screen and (max-width: 520px) {
+        .contact-page .contact-banner .text, .login-page .login-banner .text {
+            font-size: 28px;
+        } 
+        .text {
+            font-size: 28px  ! important; 
+        }
+    }
+}   

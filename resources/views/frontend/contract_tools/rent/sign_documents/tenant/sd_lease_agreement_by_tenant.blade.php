@@ -38,7 +38,7 @@
                                                     }
                                                 }
                                                 ?>" readonly="readonly"> 
-                                                <label>TENANT DETAILS:</label>
+                                                <label>TENANT SIGNATURE:</label>
                                                 <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">
                                                 <!-- signature-modal -->
                                                 <div class="signature">                                              
