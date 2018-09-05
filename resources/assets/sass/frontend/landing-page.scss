@@ -25,9 +25,9 @@ body {
             top: 145px;
          }
          .buttonNav .bullet {
-             width: 12px;
-             height: 12px;
-             border-radius: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
          }
       }
    }
@@ -337,15 +337,23 @@ body {
       .btn-support:hover {
          background-color:  #fff;
          border-color: #25bbe2;
-         color: #25bbe2;
+         color: #25bbe2; 
       }
    }
-   .images-row {
-      /*padding: 0 120px;*/
+   .images-row { 
       padding-top: 45px;
       .main-support-img {
          img {
             width: 100%;
+         } 
+      }
+   }
+} 
+@media screen and (max-width: 1200px) {
+   .btn-main-support-div { 
+      .images-row {
+         .grid {
+            margin: 0;
          }
       }
    }
