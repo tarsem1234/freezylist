@@ -77,7 +77,7 @@
          <div class="col-lg-3">
             @if (count($roles) > 0)
             @foreach($roles as $role)
-            @if($role->id == config('constant.inverse_user_type.User'))
+            @if($role->id == config('constant.inverse_user_type.Administrator'))
             <input type="hidden"  value="{{ $role->id }}" checked="checked" name="assignees_roles[{{ $role->id }}]" id="role-{{ $role->id }}" {{ is_array(old('assignees_roles')) && in_array($role->id, old('assignees_roles')) ? 'checked' : '' }} /> <label for="role-{{ $role->id }}">{{ $role->name }}</label>
             <a href="#" data-role="role_{{ $role->id }}" class="show-permissions small">
                (
@@ -119,7 +119,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-         {{ Form::submit(trans('buttons.general.crud.create'), ['class' => 'btn btn-success btn-xs']) }}
+          <button type="submit" name="submit" class="btn btn-success btn-xs" value="Administrator">{{trans('buttons.general.crud.create')}}</button>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

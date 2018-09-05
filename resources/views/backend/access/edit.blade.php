@@ -26,9 +26,10 @@
         @foreach($user->roles as $role)
         @if($role->name == config('constant.user_type.3') )
         <h3 class="box-title">{{ trans('labels.backend.access.users.edit') }}</h3>
-        @endif
-        @if($role->name == config('constant.user_type.2') )
+        @elseif($role->name == config('constant.user_type.2') )
         <h3 class="box-title">Edit Business User</h3>
+        @else
+        <h3 class="box-title">Edit Admin User</h3>
         @endif
         @endforeach
         <div class="box-tools pull-right">
@@ -41,7 +42,7 @@
         <div class="form-group">
             {{ Form::label('company_name', 'Company Name', ['class' => 'col-lg-2 control-label']) }}
             <div class="col-lg-10">
-                {{ Form::text('company_name', $userWithUser->business_profile->company_name, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
+                {{ Form::text('company_name', $userWithUser->business_profile->company_name??"", ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Company Name']) }}
                 @if(count($errors->get('company_name')) > 0)
                 <span class="backend-errors alert-danger">{{ $errors->first('company_name') }}</span>
                 @endif
@@ -99,17 +100,41 @@
 
         @endif
         <!--Edit Simple User-->
+        @if($role->name == config('constant.user_type.1'))
+        <div class="form-group">
+            {{ Form::label('first_name', trans('validation.attributes.backend.access.users.first_name'), ['class' => 'col-lg-2 control-label']) }}
+
+            <div class="col-lg-10">
+               {{ Form::text('first_name', null, ['class' => 'form-control', 'maxlength' => '191', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.first_name')]) }}
+               @if(count($errors->get('first_name')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('first_name') }}</span>
+               @endif
+            </div><!--col-lg-10-->
+         </div><!--form control-->
+         <div class="form-group">
+            {{ Form::label('last_name', trans('validation.attributes.backend.access.users.last_name'),['class' => 'col-lg-2 control-label']) }}
+            <div class="col-lg-10">
+               {{ Form::text('last_name', null, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'placeholder' => trans('validation.attributes.backend.access.users.last_name')]) }}
+               @if(count($errors->get('last_name')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('last_name') }}</span>
+               @endif
+            </div><!--col-lg-10-->
+         </div><!--form control-->
+        @endif
+
         @if($role->name == config('constant.user_type.3'))
         <div class="form-group">
             {{ Form::label('name', 'Name', ['class' => 'col-lg-2 control-label']) }}
             <div class="col-lg-10">
-                {{ Form::text('name', $userWithUser->user_profile->full_name, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Full Name']) }}
+                {{ Form::text('name', $userWithUser->user_profile->full_name??"", ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => 'Full Name']) }}
                 @if(count($errors->get('name')) > 0)
                 <span class="backend-errors alert-danger">{{ $errors->first('name') }}</span>
                 @endif
             </div><!--col-lg-10-->
         </div><!--form control-->
+        @endif
 
+        @if($role->name == config('constant.user_type.3') || $role->name == config('constant.user_type.1'))
         <div class="form-group">
             {{ Form::label('email', trans('validation.attributes.backend.access.users.email'), ['class' => 'col-lg-2 control-label']) }}
             <div class="col-lg-10">
@@ -119,7 +144,9 @@
                 @endif
             </div><!--col-lg-10-->
         </div><!--form control-->
+        @endif
 
+        @if($role->name == config('constant.user_type.3'))
         <div class="form-group">
             {{ Form::label('city', 'City', ['class' => 'col-lg-2 control-label']) }}
             <!--<label for="city" class="col-lg-2 control-label">City</label>-->
@@ -257,7 +284,17 @@
         </div><!--pull-left-->
 
         <div class="pull-right">
+            @foreach($user->roles as $role)
+            @if($role->id == config('constant.inverse_user_type.Business') )
+            <button type="submit" value="Business" name="submit" class="btn btn-success btn-xs">Update</button>
+            @endif
+            @if($role->id == config('constant.inverse_user_type.Administrator') )
+            <button type="submit" value="Administrator" name="submit" class="btn btn-success btn-xs">Update</button>
+            @endif
+            @if($role->id == config('constant.inverse_user_type.User') )
             {{ Form::submit(trans('buttons.general.crud.update'), ['class' => 'btn btn-success btn-xs']) }}
+            @endif
+            @endforeach
         </div><!--pull-right-->
         <div class="clearfix"></div>
     </div><!-- /.box-body -->

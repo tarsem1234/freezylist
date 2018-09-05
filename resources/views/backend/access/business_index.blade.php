@@ -44,7 +44,7 @@
                   <td>{{ $businessUser->email??"NA" }}</td>
                   <td>{{ ($businessUser->confirmed==1)?"Yes":"No" }}</td>
                   <td>{{  $businessUser->city??"NA" }}</td>
-                  <td>{{ getIndustryName($businessUser->business_profile['industry_id'])??"NA" }}</td>
+                  <td>{{ $businessUser->business_profile ? getIndustryName($businessUser->business_profile['industry_id']):"NA" }}</td>
                   <td>{{ $businessUser->created_at??"NA" }}</td>
                   <td>{{ $businessUser->updated_at??"NA" }}</td>
                   <td class="actions">
@@ -76,8 +76,10 @@
             type: 'post',
             data: {status: 1, trashed: false},
             error: function (xhr, err) {
-               if (err === 'parsererror')
-                  location.reload();
+               if (err === 'parsererror'){
+
+//                  location.reload();
+               }
             }
          },
          columns: [

@@ -257,10 +257,10 @@ Route::group(['middleware' => 'auth'],
 
     //Sign documents landlord
     Route::get('sd-thank-you-for-review-summary-key-terms-landlord', 'ContractToolLandlordController@sdThankyouForReviewSummaryKeyTermsLandlord')->name('sdThankyouForReviewSummaryKeyTermsLandlord');
-    Route::get('sd-disclosures-rent-landlord', 'ContractToolTenantController@sdDisclosuresRentLandlord')->name('sdDisclosuresRentLandlord');
-    Route::get('sd-thank-you-landlord-for-pd', 'ContractToolTenantController@sdThankYouLandlordForPd')->name('sdThankYouLandlordForPd');
-    Route::get('sd-lease-agreement-by-landlord', 'ContractToolTenantController@sdLeaseAgreementByLandlord')->name('sdLeaseAgreementByLandlord');
-    Route::get('sd-thankyou-lease-agreement-landlord', 'ContractToolTenantController@sdThankyouLeaseAgreementLandlord')->name('sdThankyouLeaseAgreementLandlord');
+    Route::get('sd-disclosures-rent-landlord', 'ContractToolLandlordController@sdDisclosuresRentLandlord')->name('sdDisclosuresRentLandlord');
+    Route::get('sd-thank-you-landlord-for-pd', 'ContractToolLandlordController@sdThankYouLandlordForPd')->name('sdThankYouLandlordForPd');
+    Route::get('sd-lease-agreement-by-landlord', 'ContractToolLandlordController@sdLeaseAgreementByLandlord')->name('sdLeaseAgreementByLandlord');
+    Route::get('sd-thankyou-lease-agreement-landlord', 'ContractToolLandlordController@sdThankyouLeaseAgreementLandlord')->name('sdThankyouLeaseAgreementLandlord');
 
         });
     Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');

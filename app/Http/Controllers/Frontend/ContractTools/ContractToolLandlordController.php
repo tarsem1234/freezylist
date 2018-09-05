@@ -177,9 +177,45 @@ class ContractToolLandlordController extends Controller
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thank_you_for_review_summary_key_terms_Landlord');
     }
 
-    public function sdDisclosuresRentLandlord()
+    public function sdDisclosuresRentLandlord($id=null)
     {
+        if(empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))){
+            return redirect()->route('frontend.sent.offers');
+        }
 
+        $propertyData = Session::get('PROPERTY');
+        $offerArray   = Session::get('OFFER');
+
+        if (isset($propertyData) && $propertyData) {
+            $property = Property::where('id', $propertyData)
+                    ->with('architechture', 'disclosure')->first();
+        }
+
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->with('architechture', 'disclosure')->first();
+        }
+        $diffInYears = null;
+//        dump($property->toArray());
+        if (isset($property)) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+
+            $offer = null;
+            if (!empty($offerArray)) {
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                        ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                            'landlord.business_profile', 'property', 'signatures' => function($query) {
+                                $query->where('user_id', Auth::id())
+                                ->where('signature_type',
+                                    config('constant.inverse_signature_type.property disclaimer'));
+                            }])->first();
+            }
+            return view('frontend.contract_tools.rent.sign_documents.landlord.sd_disclosures_rent_landlord',
+                compact('diffInYears', 'property', 'offer'));
+        }
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_disclosures_rent_landlord');
     }
 
@@ -191,7 +227,25 @@ class ContractToolLandlordController extends Controller
 
     public function sdLeaseAgreementByLandlord()
     {
+        $offerArray = Session::get('OFFER');
 
+        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $offer     = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'tenant' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement','signatures'])->first();
+            return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord',
+                compact('offer'));
+        }
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord');
     }
 

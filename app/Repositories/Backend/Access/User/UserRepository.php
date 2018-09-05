@@ -186,6 +186,8 @@ class UserRepository extends BaseRepository
         $user->last_name = $data['last_name'];
         $user->email = $data['email'];
         $user->status = isset($data['status']) ? 1 : 0;
+        $user->city = $data['city'];
+        $user->phone_no = $data['phone_no'];
 
         DB::transaction(function () use ($user, $data, $roles) {
             if ($user->save()) {

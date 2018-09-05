@@ -35,6 +35,8 @@ Route::group([
             Route::get('business', 'BusinessController@index')->name('business.index');
             Route::get('business/create', 'BusinessController@create')->name('business.create');
             Route::post('business/store', 'BusinessController@store')->name('business.store');
+            Route::get('business/edit/{id}', 'BusinessController@edit')->name('business.edit');
+            Route::post('business/update', 'BusinessController@update')->name('business.update');
             Route::get('business/deactivated', 'BusinessController@deactivated')->name('business.deactivated');
             Route::get('business/deleted', 'BusinessController@deleted')->name('business.deleted');
 

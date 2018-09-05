@@ -100,7 +100,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-         {{ Form::submit(trans('buttons.general.crud.create'), ['class' => 'btn btn-success btn-xs']) }}
+          <button type="submit" value="Create" name="submit" class="btn btn-success btn-xs" >Create</button>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

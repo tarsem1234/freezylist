@@ -248,7 +248,7 @@ if (!function_exists('homeRoute')) {
         if ($id) {
             $industry = App\Models\Industry::where('id', $id)->first();
 
-            return $industry->industry;
+            return $industry ? $industry->industry : 'NA';
         }
     }
 

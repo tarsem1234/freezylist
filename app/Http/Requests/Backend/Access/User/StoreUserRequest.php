@@ -10,6 +10,7 @@ use Illuminate\Validation\Rule;
  */
 class StoreUserRequest extends Request
 {
+
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -27,10 +28,16 @@ class StoreUserRequest extends Request
      */
     public function rules()
     {
+        if ($this->submit == 'Create') {
+            return [
+                'email' => ['required', 'email', 'max:191', Rule::unique('users')],
+                'password' => 'required|min:6|confirmed',
+            ];
+        }
         return [
-            'first_name'     => 'required|max:191',
-            'last_name'  => 'required|max:191',
-            'email'    => ['required', 'email', 'max:191', Rule::unique('users')],
+            'first_name' => 'required|max:191',
+            'last_name' => 'required|max:191',
+            'email' => ['required', 'email', 'max:191', Rule::unique('users')],
             'password' => 'required|min:6|confirmed',
         ];
     }
