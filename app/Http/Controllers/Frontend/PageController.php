@@ -23,48 +23,75 @@ class PageController extends Controller
 
     public function aboutUs()
     {
-        $page = Page::where('title','About Us')->first();
-//        dump($aboutUs->toArray());
+        $page = Page::where('title', 'About Us')->first();
 
         return view('frontend.pages.about_us', compact('page'));
     }
+
     public function corporate()
     {
-        $page = Page::where('title','Corporate')->first();
-//        dump($aboutUs->toArray());
+        $page = Page::where('title', 'Corporate')->first();
 
         return view('frontend.pages.corporate', compact('page'));
     }
+
     public function termOfUse()
     {
-        $page = Page::where('title','Term of Use & Limited Liability')->first();
-//        dump($aboutUs->toArray());
+        $page = Page::where('title', 'Term of Use & Limited Liability')->first();
 
         return view('frontend.pages.terms', compact('page'));
     }
+
     public function privacyPolicy()
     {
-        $page = Page::where('title','Privacy')->first();
-//        dump($page->toArray());
+        $page = Page::where('title', 'Privacy Policy')->first();
 
         return view('frontend.pages.privacy_policy', compact('page'));
     }
+
     public function eSign()
     {
-        $page = Page::where('title','E-Sign Act Disclosure')->first();
-//        dump($page->toArray());
+        $page = Page::where('title', 'E-Sign Act Disclosure')->first();
 
         return view('frontend.pages.e-sign_act_disclosure', compact('page'));
     }
+
     public function help()
     {
-        $page = Page::where('title','Help')->first();
-//        dump($aboutUs->toArray());
+        $page = Page::where('title', 'Help')->first();
 
         return view('frontend.pages.help', compact('page'));
     }
+
     public function documentPortal()
     {
         return view('frontend.pages.document_portal');
+    }
+
+    public function getPage($slug = null)
+    {
+        if (!$slug) {
+            return redirect()->back();
+        }
+
+        if ($slug == "about-us") {
+            return $this->aboutUs();
+        }
+        if ($slug == "corporate") {
+            return $this->corporate();
+        }
+        if ($slug == "help") {
+            return $this->help();
+        }
+        if ($slug == "privacy-policy") {
+            return $this->privacyPolicy();
+        }
+        if ($slug == "term-of-use-&-limited-liability") {
+            return $this->termOfUse();
+        }
+        if ($slug == "e-sign-act-disclosure") {
+            return $this->eSign();
+        }
+        return redirect()->back();
     }
 }

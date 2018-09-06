@@ -12,9 +12,8 @@
 
 
 @section('page-header')
-<h1>Add New Category</h1>
+<h1>{{isset($category)?"Edit Category":"Add New Category"}}</h1>
 @endsection
-
 
 @section('content')
 <div class="box box-success" id="edit-add-pages">

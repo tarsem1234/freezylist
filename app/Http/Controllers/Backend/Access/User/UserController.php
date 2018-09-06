@@ -48,7 +48,7 @@ class UserController extends Controller
         $users = User::whereHas('roles',
                 function($query) {
                 $query->where('name', 'User');
-            })->with('user_profile')->get();
+            })->with('user_profile')->where('status',1)->get();
 //        dd($users[0]->action_buttons);
         return view('backend.access.index', compact('users'));
     }
@@ -129,14 +129,14 @@ class UserController extends Controller
 //        dd($user->hasRole(config('constant.user_type.2')));
             $admin = false;
             $business = false;
-        if ($user->hasRole(config('constant.user_type.3'))) {
-        } elseif ($user->hasRole(config('constant.user_type.2'))) {
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+        } 
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
             $business = true;
-        } else {
+        } 
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))){
             $admin = true;
         }
-//            dump($admin);
-//            dd($business);
         return view('backend.access.edit',
                     ['userWithUser' => $userWithUser, 'industries' => $industries,
                     'businessIndustry' => $businessIndustry,'business'=>$business,'admin'=>$admin])

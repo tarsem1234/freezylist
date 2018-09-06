@@ -11,7 +11,7 @@
     @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.user_management') }}
     <small>{{ trans('labels.backend.access.users.edit_user') }}</small>
-    @elseif(in_array(config('constant.inverse_user_type.Admin'), array_column($user->roles->toArray(), 'id')))
+    @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.admin_management') }}
     <small>{{ trans('labels.backend.access.users.edit_admin') }}</small>
     @endif
@@ -66,7 +66,7 @@
             <div class="col-lg-10">
                 <select name="industry" id="select_industry" class="form-control title-input">
                     @if(isset($businessIndustry) && !empty($businessIndustry))
-                    <option value="{{ $businessIndustry->id }}" disabled selected hidden>{{ $businessIndustry->industry }}</option>
+                    <option value="{{ $businessIndustry->id }}" selected>{{ $businessIndustry->industry }}</option>
                     @foreach($industries as $industry)
                     <option value="{{ $industry->id }}">{{ $industry->industry }}</option>
                     @endforeach

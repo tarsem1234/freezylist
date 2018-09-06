@@ -113,6 +113,8 @@ return [
                 ],
 
                 'view' => 'View User',
+                'business_view' => 'View Business',
+                'admin_view' => 'View Business',
             ],
         ],
     ],

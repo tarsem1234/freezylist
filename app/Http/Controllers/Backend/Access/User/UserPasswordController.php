@@ -34,8 +34,21 @@ class UserPasswordController extends Controller
      */
     public function edit(User $user, ManageUserRequest $request)
     {
-        return view('backend.access.change-password')
-            ->withUser($user);
+        $admin    = false;
+        $business = false;
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            $business = true;
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
+            $admin = true;
+        }
+
+        return view('backend.access.change-password',
+                    compact('admin', 'business'))
+                ->withUser($user);
     }
 
     /**
@@ -48,6 +61,16 @@ class UserPasswordController extends Controller
     {
         $this->users->updatePassword($user, $request->only('password'));
 
-        return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+            return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
+            return redirect()->route('admin.access.admin.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        }
+
+        return redirect()->back()->withFlashDanger(trans('alerts.backend.users.updated_password_not'));
     }
 }

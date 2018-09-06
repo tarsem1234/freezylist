@@ -83,7 +83,7 @@ class RegisterController extends Controller
             }
         } else {
 
-            return view('frontend.userRegister.userCreate');
+            return view('frontend.userRegister.businessCreate',compact('industries'));
         }
     }
 

@@ -4,8 +4,18 @@
 
 @section('page-header')
 <h1>
-   {{ trans('labels.backend.access.users.management') }}
-   <small>{{ trans('labels.backend.access.users.change_password') }}</small>
+    @if (count($user->roles) > 0)
+    @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
+    {{ trans('labels.backend.access.users.business_management') }}
+    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
+    @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
+    {{ trans('labels.backend.access.users.user_management') }}
+    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
+    @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
+    {{ trans('labels.backend.access.users.admin_management') }}
+    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
+    @endif
+    @endif
 </h1>
 @endsection
 
@@ -14,7 +24,7 @@
 
 <div class="box box-success">
    <div class="box-header with-border">
-      <h3 class="box-title">{{ trans('labels.backend.access.users.change_password_for', ['user' => $user->name]) }}</h3>
+      <h3 class="box-title">{{ trans('labels.backend.access.users.change_password_for', ['user' => getFullName($user)]) }}</h3>
 
       <div class="box-tools pull-right">
          @include('backend.access.includes.partials.user-header-buttons')

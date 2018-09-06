@@ -60,12 +60,7 @@ trait UserAttribute {
      * @return mixed
      */
     public function getPicture($size = false) {
-        return url('storage/' . $this->image);
-        if (!$size) {
-            $size = config('gravatar.default.size');
-        }
-
-        return gravatar()->get($this->email, ['size' => $size]);
+        return $this->image ? url('storage/' . $this->image) : url("img/frontend/no_image_available.jpg");
     }
 
     /**

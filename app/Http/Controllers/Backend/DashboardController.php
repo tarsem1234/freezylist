@@ -18,14 +18,37 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        //get business profile
-        $businessProfiles = User::whereHas('business_profile')->with('business_profile')->count();
+        $usersObject = new User;
+        //get business users
+        $businessUsers = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.Business'));
+                })->count();
+        //get users
+        $users = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.User'));
+                })->count();
+        $adminUsers = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.Administrator'));
+                })->count();
 
         //deactivated users
-        $deactivatedUsers = User::where('status',0)->count();
+        $deactivatedUsers = $usersObject->where('status',0)->count();
 
-        //get user profile
-        $userUser = User::whereHas('user_profile')->with('user_profile')->count();
+        $deactivatedUsers = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.User'));
+                })->where('status',0)->count();
+        $deactivatedAdminUsers = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.Administrator'));
+                })->where('status',0)->count();
+        $deactivatedBusinessUsers = $usersObject->whereHas('roles',
+                    function($query) {
+                    $query->where('role_id', config('constant.inverse_user_type.Business'));
+                })->where('status',0)->count();
 
         //get rent property
         $rents    = Property::where('property_type',
@@ -48,7 +71,8 @@ class DashboardController extends Controller
                 ->with('images', 'availableWeeks')->get()->count();
 
         return view('backend.dashboard',
-            ['businessProfiles' => $businessProfiles, 'userUser' => $userUser,
-            'rents' => $rents, 'sales' => $sales, 'vacations' => $vacations,'deactivatedUsers'=>$deactivatedUsers]);
+            ['businessUsers' => $businessUsers, 'users' => $users,'adminUsers'=>$adminUsers,
+            'rents' => $rents, 'sales' => $sales, 'vacations' => $vacations,'deactivatedUsers'=>$deactivatedUsers,
+                'deactivatedAdminUsers'=>$deactivatedAdminUsers,'deactivatedBusinessUsers'=>$deactivatedBusinessUsers]);
     }
 }

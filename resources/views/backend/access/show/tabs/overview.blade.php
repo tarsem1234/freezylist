@@ -1,12 +1,12 @@
 <table class="table table-striped table-hover">
     <tr>
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.avatar') }}</th>
-        <td><img src="{{ $user->picture }}" class="user-profile-image" /></td>
+        <td><img src="{{ $user->picture }}" class="user-profile-image image-respinsive" style="max-width: 200px;" /></td>
     </tr>
 
     <tr>
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.name') }}</th>
-        <td>{{ $user->name }}</td>
+        <td>{{ getFullName($user) }}</td>
     </tr>
 
     <tr>
