@@ -406,9 +406,6 @@
                         <h3>Additional Features</h3>
                         <p>@if($details->architechture->additional_features){{ $details->architechture->additional_features }} @endif</p>
                         <br>
-                        <a href="#" target="_blank">
-                            <button style="text-align: left; margin:10px; margin-bottom:0" type="submit" class="btn btn-info">View Disclosure</button>
-                        </a>
                     </div>
 
                     <div class="tab-pane fade" id="home-pills">

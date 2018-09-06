@@ -36,9 +36,9 @@
                @foreach($rents as $index=>$rent)
                <tr>
                   <td>{{ $index+1 }}</td>
-                  <td>{{ $rent->name }}</td>
-                  <td>{{ $rent->architechture->describe_your_home }}</td>
-                  <td>{{ $rent->street_address }}</td>
+                  <td>{{ $rent->property_name??"NA" }}</td>
+                  <td>{{ $rent->architechture->describe_your_home??"NA" }}</td>
+                  <td>{{ $rent->street_address??"" }}</td>
                   <!--Get city-->
                   <?php $city = city($rent->city_id); ?> 
                   <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>

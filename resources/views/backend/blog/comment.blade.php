@@ -42,13 +42,15 @@
                         <td>{{  Auth::user()->first_name }} / {{  Auth::user()->email }}</td>
                         <td>@if($comment->status == 1) Approved @else Unapproved @endif</td>
                         <td>
-                            <a href="{{route('admin.approval.comment',$comment->id) }}" class="btn btn-xs btn-info edit-icon-btn">
-                                @if($comment->status == 1)
-                                <i class=" fa fa-unlock-alt" data-toggle="tooltip" data-placement="top" data-original-title="Unapproved"></i>
-                                @else
-                                <i class=" fa fa-lock" data-toggle="tooltip" data-placement="top" data-original-title="Approved"></i>
-                                @endif
+                            @if($comment->status == 1)
+                            <a href="{{route('admin.approval.comment',$comment->id) }}" class="btn btn-xs btn-info edit-icon-btn button-approved">
+                                <i class=" fa fa-unlock-alt" data-toggle="tooltip" data-placement="top" data-original-title="Approved"></i>
                             </a>
+                            @else
+                            <a href="{{route('admin.approval.comment',$comment->id) }}" class="btn btn-xs btn-info edit-icon-btn button-unapproved">
+                                <i class=" fa fa-lock" data-toggle="tooltip" data-placement="top" data-original-title="Unpproved"></i>
+                            </a>
+                            @endif
                             <a data-id='{{ $comment->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                                 <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
                             </a>

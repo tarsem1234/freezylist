@@ -48,8 +48,8 @@
     <div class="panel panel-default" class="table_main" style="padding:10px 50px 0 50px;overflow: hidden;">
         <?php $notAvailable  = "NA" ?>
 
-        <span class="bld"><b>@if($details->townhouse_apt){{ $details->townhouse_apt }} @else {{ $notAvailable }} @endif : </b></span>
-        <span>@if($details->street_address){{ $details->street_address }} @else {{ $notAvailable }} @endif</span>
+        <span class="bld"><b>{{ isset($details->townhouse_apt) ? $details->townhouse_apt : $notAvailable }}: </b></span>
+        <span>{{ isset($details->street_address) ? $details->street_address :$notAvailable }}</span>
         <hr>
         <!--if property field is not available-->
         <div class="row">
@@ -398,9 +398,8 @@
                         <h3>Additional Features</h3>
                         <p>@if($details->architechture->additional_features){{ $details->architechture->additional_features }} @endif</p>
                         <br>
-                        <a href="#" target="_blank">
-                            <button style="text-align: left; margin:10px; margin-bottom:0" type="submit" class="btn btn-info">View Disclosure</button>
-                        </a>
+                        <a href="#" style="text-align: left; margin:10px; margin-bottom:0" class="btn btn-info">View Disclosure</a>
+                        <a href="#" style="text-align: left; margin:10px; margin-bottom:0" class="btn btn-info">VIEW LEAD-BASED PAINT HAZARDS</a>
                     </div>
 
                     <div class="tab-pane fade" id="home-pills">

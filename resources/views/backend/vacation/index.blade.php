@@ -39,7 +39,7 @@
                   <td>{{ $vacation->property_name }}</td>
                   <td>{{ $vacation->property_type }}</td>
                   <td>{{ $vacation->variable }}</td>
-                  <td>{{ $vacation->price }}</td>
+                  <td>${{ $vacation->price }}</td>
                   @if(!empty($vacation->availableWeeks))
                   <?php
                   $availableWeeks = [];

@@ -113,7 +113,7 @@
                         var msg = '<span>' + data.message + '</span>';
                         $('#del-success-msg').html(msg);
                         $("#del-success-msg").show();
-                        forumsTable.row($this.parents('tr')).remove().draw();
+                        forumsTable.row($this.parents('tr')).remove().draw(true);
                     },
                     error: function (data) {
                         swal("Oops", "We couldn't connect to the server!", "error");

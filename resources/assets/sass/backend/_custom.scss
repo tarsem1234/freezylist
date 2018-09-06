@@ -160,3 +160,23 @@ $margin-padding: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;
    width: 100%;
 }
 /*end*/ 
+
+
+.nav-pills>li>a {
+    color: #337ab7;
+}
+.user-panel>.image>img {
+    max-width: 37px;
+    min-height: 37px;
+}
+.form-control.title-input {
+    min-height: 34px;
+    height: auto;
+    word-wrap: break-word;
+}
+.table th.actions.sorting:after {
+    display: none;
+}
+a.btn-info.button-approved {
+    background-color: #337ab7;
+}

@@ -36,13 +36,9 @@
                @foreach($sales as $index => $sale)
                <tr>
                   <td>{{ $index+1 }}</td>
-                  <td>{{ $sale->name }}</td>  
-                  @if(!empty($sale->architechture))
-                  <td>{{ $sale->architechture->describe_your_home }}</td>
-                  @else
-                  <td></td>
-                  @endif
-                  <td>{{ $sale->street_address }}</td>
+                  <td>{{ $sale->property_name??"NA" }}</td>  
+                  <td>{{ $sale->architechture->describe_your_home??"NA" }}</td>
+                  <td>{{ $sale->street_address??"" }}</td>
                   <!--Get city-->
                   <?php $city = city($sale->city_id); ?> 
                   <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
