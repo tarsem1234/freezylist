@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/blog-single.css')) }}
 @endsection 
 @section('content')
-<div class="contact-page blog-page blog-single-page">
+<div class="contact-page blog-page blog-single-page blog-bg"> 
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -16,7 +16,7 @@
             </div><!--coi-12-->
         </div><!--row-->
     </div><!--content-wrapper-->
-    <div class="blog-pics">
+    <div class="blog-pics comment-page">
         <div class="container">
             <div class="">                
                 <div class="col-lg-12"> 
@@ -24,10 +24,19 @@
                         <div class="blog-pic">
                             <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}"/></div>
                         </div><!--blog-pic-->
-                        <div class="blog-text">
-                            <h4>{{date("d F Y", strtotime($blog->created_at))}}</h4>
-                            <h5>{{$blog->title}}</h5>
-                            <p><?php echo $blog->content; ?></p>
+                        <div class="blog-text user-div">                            
+                            <!--                            <h1>{{strip_tags($blog->title)}}</h1>
+                                                        <div class="time-div">
+                                                            <h5><?php echo strip_tags($blog->content); ?></h5>
+                                                            <time class="comment_time">{{date("d F Y", strtotime($blog->created_at))}}</time>
+                                                        </div>-->
+
+                            <h1>{{strip_tags($blog->title)}}</h1>
+                            <div class="time-div">
+                                <time class="comment_time">{{date("d F Y", strtotime($blog->created_at))}}</time>
+                            </div>
+                            <p><?php echo strip_tags($blog->content); ?></p>
+
                             <p>After going through the underwater issue ourselves, and using Owners.com with no success (and a mountain of paperwork...), we built a platform that addresses ALL the needs of real people, with common sense solutions.</p>
                             <div class="blog-button-div">                                  
                                 <a class="member-button">Member Comments</a>
@@ -36,7 +45,7 @@
                                     <div class="comment-page panel-box panel-default">
                                         <div class="user-div" style="text-align: left;">
                                             <!--<h1 style="color: #25bbe2;">first topic</h1>-->
-                                            <p>{{$comment->comment}}</p><p></p>
+                                            <p>{{$comment->comment}}</p>
                                             @if($comment->user->user_profile)
                                             <h5>By: {{$comment->user->user_profile->full_name}}</h5>
                                             @elseif($comment->user->business_profile)
@@ -64,7 +73,7 @@
                                     {{ Form::close()}}
                                 </div>                           
                             </div>
-                            @endif
+                            @endif 
                         </div><!--blog-text-->    
                     </div><!--blog-box-->
                 </div><!--col-6-->
@@ -76,19 +85,19 @@
 
 @section('after-scripts')
 <script>
-    $(document).ready(function(){
-       $('form').validate({
-           rules: {
-               comment: {
-                   minlength: 50
-               }
-           },
-           messages: {
-               comment: {
-                   minlength: "Your message must contain atleast 50 characters"
-               }
-           }
-       }); 
+    $(document).ready(function () {
+        $('form').validate({
+            rules: {
+                comment: {
+                    minlength: 50
+                }
+            },
+            messages: {
+                comment: {
+                    minlength: "Your message must contain atleast 50 characters"
+                }
+            }
+        });
     });
 </script>
 @endsection

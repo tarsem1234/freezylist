@@ -160,6 +160,10 @@ input[type=number]::-webkit-outer-spin-button {
     color: #25bbe2 !important;
     border: 1px solid #25bbe2 !important;
 }
+.pagination > .disabled > span{
+    background-color: transparent;
+} 
 
 
 
+ 

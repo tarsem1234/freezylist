@@ -35,9 +35,8 @@
                 <ul class="contact_information">
                     <li><h5>Contact Information</h5></li>
                      <li>NARWHAL REALTY, INC</li>
-                     <li>Resident Agents Inc</li>
-                     <li>8 The Green, STE R</li>
-                     <li>Dover, DE 19901</li>
+                     <li>Resident Agents Inc 8 The</li>
+                     <li> Green, STE R Dover, DE 19901</li>
 <!--                    <li>NARWHAL REALTY, INC
                         Resident Agents Inc 
                         8 The Green, STE R

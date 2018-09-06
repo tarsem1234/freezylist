@@ -1,9 +1,12 @@
 @import "contact.scss";
 @import "forum.scss";
+.blog-bg{
+    background: #f6f6f6 ! important;  
+}
 /*--------------------------blog-single-page-css--------------------------*/
 .blog-single-page{
     .contact-banner {
-        margin-bottom: 80px;
+        margin-bottom: 60px;
     }
     .panel-box {
         margin-top: 20px;
@@ -48,8 +51,7 @@
                 width: 100%;
                 color: #fff;
                 border: 8px solid #626060;
-                margin-bottom: 80px auto;
-                text-decoration: none;
+                margin-bottom:60px;
                 .text{
                     font-size: 23px;
                     display: inline-block;
@@ -58,7 +60,7 @@
             }
             .member-button {
                 margin: 50px auto;
-                background: transparent;
+                background: #fff;
                 border: 8px solid #f0f0f0;
                 color:#000;
             }
@@ -68,18 +70,28 @@
 
     .blog-pic-1{
         img {
-            width: 100%;
+            width: 100%; 
         }
+    }
+    .time-div{
+        display: inline-block;
+        widows: 100%;
     }
 } 
 /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 992px){
     .blog-single-page{
+        .contact-banner {
+            margin-bottom: 30px;
+        } 
+    } 
+    .blog-single-page{
         .blog-button-div{
             .member-button, .click-button {
                 font-size: 22px;
                 padding:20px;
-                .text{
+                margin-bottom:30px;
+                .text{ 
                     font-size: 22px;
                 }
             }
@@ -118,7 +130,7 @@
                     margin: 20px auto;
                     margin-bottom: 20px auto;
                     font-size: 16px;
-                    padding:10px;
+                    padding:20px 10px;
 
                     .text{
                         font-size: 16px;
@@ -126,11 +138,12 @@
                 }
                 .member-button {
                     margin: 20px auto;
+                    margin-bottom: 0;
                 }
             }
         }
+        .pagination {
+            margin: 0;
+        }
     } 
 }
-
-
-

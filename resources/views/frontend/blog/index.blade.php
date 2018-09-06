@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/blog.css')) }}
 @endsection 
 @section('content')
-<div class="contact-page blog-page">
+<div class="contact-page blog-page blog-bg">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -20,33 +20,45 @@
         <div class="container">
             <div class="row" id="blog-data-append">
                 <div class="col-lg-12">
-                <?php
-                // dump($blogs);
-                if ($blogs) {
-                    ?>
-                    @foreach($blogs as $blog)
-                    <div class="col-md-6 col-sm-6">
-                        <div class="blog-box">
-                            <a href="{{ route('frontend.signle.blog',$blog->id) }}">
-                                <div class="blog-pic">
-                                    <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}" style="height: 309px;" alt="blog-pic"/></div>
-                                </div><!--blog-pic-->
-                                <div class="blog-text">
-                                    <h4>{{date("d F Y", strtotime($blog->created_at))}}</h4>
-                                    <h5>{{$blog->title}}</h5>
-                                    <p>{{strip_tags($blog->content)}}</p>
-                                    <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
-                                </div><!--blog-text-->
-                            </a>
-                        </div><!--blog-box-->
-                    </div><!--col-6-->
-                    @endforeach
-                <?php } else { ?>
-                    <h2>No Blog Found.</h2>
-                <?php } ?>
-                <div class="col-md-12" id="blog-pagination">
-                    {{ $blogs->links() }}
-                </div>
+                    <?php
+                    // dump($blogs);
+                    if ($blogs) {
+                        ?>
+                        @foreach($blogs as $blog)
+                        <div class="col-md-6 col-sm-6">
+                            <div class="blog-box">
+                                <a href="{{ route('frontend.signle.blog',$blog->id) }}">
+                                    <div class="blog-pic">
+                                        <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}" style="height: 309px;" alt="blog-pic"/></div>
+                                    </div><!--blog-pic-->
+                                    <div class="blog-text">
+                                        <h4>{{date("d F Y", strtotime($blog->created_at))}}</h4>
+                                        <h5>{{$blog->title}}</h5>
+                                        <p>{{strip_tags(substr($blog->content, 0, 150))}}..</p>
+                                        @if(strlen($blog->content) > 150)
+                                        <h6>Read more <span><i class="fa fa-long-arrow-right"></i></span></h6>
+                                        @endif
+                                    </div><!--blog-text-->
+                                </a>
+                            </div><!--blog-box-->
+                        </div><!--col-6-->
+                        @endforeach
+                    <?php } else { ?>
+                        <h2>No Blog Found.</h2>
+                    <?php } ?>
+                    <div class="col-md-12" id="blog-pagination">
+                        {{ $blogs->links() }}
+                    </div>
+                    <div class="text-center" id="blog-pagination">
+                        <ul class="pagination">
+                            <!-- Previous Page Link -->
+                            <li><a href="#" rel="prev">«</a></li>
+                            <li><a href="#">1</a></li>
+                            <li class="active"><span>2</span></li>
+                            <!-- Next Page Link -->
+                            <li class="disabled"><span>»</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div><!--row-->
         </div><!--container-->

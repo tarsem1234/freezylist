@@ -1,19 +1,16 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Topic'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-@section('content')
-{{-- dd($user->toArray()) --}}
-<style>
-    
-</style>
-<div class="login-page password signer-page create-topic">
+{{ Html::style(mix('css/login.css')) }} 
+@section('content') 
+{{-- dd($user->toArray()) --}} 
+<div class="login-page create-topic">
     <div class="container">
-        <div class="">
+        <div class="row"> 
             <div class="col-md-6 col-md-offset-3">
-                <div class="panel panel-default1">
+                <div class="panel"> 
                     <div class="panel-heading"><span class="black-text">Create  </span>New Topic</div>
-                    <div class="panel-body">
+                    <div class="panel-default1">
                         {{ Form::open(['route' => ['frontend.forum.topic.store'], 'class' => 'form-group', 'role' => 'form', 'method' => 'post']) }}
                         <div class="form-group">
                             <h4 for="" class=" control-label">Topic</h4>

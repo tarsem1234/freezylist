@@ -1,3 +1,4 @@
+
 .login-page{ 
     .login-banner{ 
         background-image:url("/img/frontend/contact-bg.jpg"); 
@@ -34,7 +35,8 @@
         box-shadow: none;
         padding: 25px;
         margin-bottom: 100px;
-        max-width: 640px; 
+        display: inline-block;  
+        width: 100%;
         .form-group {
             margin-bottom: 0;
             label {
@@ -43,6 +45,7 @@
                 font-weight: 400;
                 color: #8c8c83;
                 margin-right: 15px;
+                margin-bottom: 10px; 
             } 
             .forget a{
                 font-size: 14px;
@@ -148,20 +151,22 @@
 }
 .user-captcha {
     margin-bottom: 20px;
-    float: left;
+    float: left; 
     width: 100%; 
 }
-@media screen and (-webkit-min-device-pixel-ratio:0) {
-    @media screen and (max-device-width: 992px) {   
-        .login-page{ 
-            .panel {
-                padding: 15px;
-                margin: 60px auto; 
-                max-width: 580px;    
-            }  
-        }  
-    }
-} 
+@media screen and (max-device-width: 992px) {   
+    .login-page{ 
+        .panel {
+            padding: 15px;
+            margin: 60px auto; 
+            max-width: 550px !important;  
+            display: block;
+        } 
+        .btns-green-blue a, .btns-green-blue .button {
+            margin-bottom: 20px !important;
+        }
+    }  
+}
 @media screen and (max-device-width: 767px) { 
     .login-page{ 
         .login-banner{ 
@@ -175,14 +180,15 @@
             margin: 30px auto;
             margin-bottom: 30px;  
             padding: 15px;
-            max-width: 540px ! important;   
+            max-width: 540px ! important;
+           
         }   
         .panel-heading { 
             font-size: 24px;
             margin: 10px 0px;  
         }
         .panel-body {
-            padding: 0;
+            padding: 0; 
         }
     }   
 } 
@@ -192,6 +198,7 @@
             margin-left: 15px; 
             margin-right: 15px;
             max-width: inherit ! important;
+            width: auto; 
         }
 
     }
@@ -226,13 +233,11 @@
             }
         }
     }
-}
-@media screen and (-webkit-min-device-pixel-ratio:0) {    
-    @media screen and (max-device-width: 767px) { 
+} 
+@media screen and (max-device-width: 767px) { 
     .login-page{ 
-        .panel-body {
-            padding: 0  ! important;
+        .panel{
+            padding:15px !important;  
         }
-    }   
-} 
-} 
+    }     
+}   
