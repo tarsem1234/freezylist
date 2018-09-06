@@ -66,6 +66,7 @@
                             </a>
                             <ul id="submenu-Messages" class="collapse" class="dropdown-content">
                                 <li><a href="{{route('frontend.messages.index')}}"><i class="fa fa-angle-double-right"></i> Inbox</a></li>
+                                <li><a href="{{route('frontend.messages.new')}}"><i class="fa fa-angle-double-right"></i> Compose New</a></li>
                             </ul>
                         </li>
                         <li>

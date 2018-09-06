@@ -14,7 +14,7 @@
                     <div class="profile right-dashboard-div-text" id="vueEl">
                         <div class="row">  
                             <div class="col-md-12">
-                                <h4>Conversation with {{$fromUser->full_name}}</h4>
+                                <h4>Conversation with {{getFullName($fromUser)}}</h4>
                                 {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)],'id'=>'conversation_form'])}}
                                 <div class="panel panel-default chat-widget">
                                     <!--                                    <div class="panel-heading">

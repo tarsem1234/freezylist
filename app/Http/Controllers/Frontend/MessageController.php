@@ -13,7 +13,7 @@ use App\Models\ProfileRating;
 class MessageController extends Controller {
 
     public function index() {
-        $messages = Auth::User()->messages()->with('fromUser')->orderBy('created_at', 'desc')->get()->groupBy('user_id');
+        $messages = Message::where('to_user_id', Auth::id())->with('fromUserInbox')->orderBy('created_at', 'desc')->get()->groupBy('user_id');
         return view('frontend.messages.index', compact('messages'));
     }
 
@@ -68,6 +68,28 @@ class MessageController extends Controller {
             return view('frontend.network_portal.reviews', ['ratings' => $user->ratings]);
         }
         return redirect()->back()->withFlashDanger("User not found");
+    }
+
+    public function composeNew(Request $request) {
+        $allAssociates = Network::where(function($query) {
+                    $query
+                    ->where('from_user_id', Auth::id())
+                    ->orWhere('to_user_id', Auth::id());
+                })
+                ->where('status', config('constant.inverse_network_request.accepted'))
+                ->get();
+        if ($request->isMethod('post')) {
+            $message = new Message;
+            $message->user_id = Auth::id();
+            $message->to_user_id = $request->get('id');
+            $message->message = $request->get('message', '');
+            $message->save();
+            return redirect()->back()->withFlashSuccess("Message has been sent");
+        }
+        $allAssociates = $allAssociates->map(function($network, $index) {
+                    return ['id' => $network->associate->id, 'name' => getFullName($network->associate)];
+                })->pluck('name', 'id');
+        return view('frontend.messages.new', compact("allAssociates"));
     }
 
 }

@@ -33,7 +33,7 @@
                                             @foreach($messages as $index => $message)
                                             @php $msg =  $message->first() @endphp
                                             <tr>
-                                            <td>{{$msg->fromUser->full_name}}</td>
+                                            <td>{{getFullName($msg->fromUserInbox)}}</td>
                                             <td>{{$msg->created_at}}</td>
                                             <td>
                                                 <a href="{{route('frontend.messages.conversation', encrypt($msg->user_id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>

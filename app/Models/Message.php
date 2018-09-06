@@ -16,4 +16,8 @@ class Message extends Model {
         return $this->belongsTo('App\Models\Access\User\User', $this->user_id === Auth::id() ? 'user_id' : 'to_user_id');
     }
 
+    public function fromUserInbox() {
+        return $this->belongsTo('App\Models\Access\User\User', 'user_id');
+    }
+
 }
