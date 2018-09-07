@@ -24,7 +24,7 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel panel-default">
                 <div class="panel-heading"><span class="black-text">User</span> Sign Up</div>
-                <div class="panel-body">
+                <div class="">
                     {{ Form::open(['route' => 'frontend.auth.register.post', 'class' => 'form-horizontal']) }}
                     <div class="form-group">                       
                         <div class="col-md-12">

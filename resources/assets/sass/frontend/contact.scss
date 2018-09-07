@@ -71,6 +71,9 @@ body {
             text-align: center;
             margin-bottom: 50px;
             color: #333333;
+            width: 100%;
+            display: inline-block;
+            min-height: 306px; 
             .icon-text{
                 h4 {
                     font-size: 18px;
@@ -210,17 +213,13 @@ body {
             margin: 30px 0px;
         }
         .location{ 
-            .right-div {
+            .right-div, .left-div {
                 float: none;
                 margin: 0px auto;
                 margin-bottom: 20px;
                 padding: 5px;
-            }
-            .left-div {
-                float: none;
-                margin: 0px auto;
-                margin-bottom: 20px;
-                padding: 5px;
+                min-height: inherit;
+                display: block;
             }
             p {
                 min-width: auto;
@@ -257,7 +256,7 @@ body {
             .text {
                 font-size: 28px;
                 padding:40px 20px; 
-            }
+            } 
         }
         .desktop-step-banner {
             display: none ;
@@ -418,9 +417,6 @@ body {
     @media screen and (max-width: 520px) {
         .contact-page .contact-banner .text, .login-page .login-banner .text {
             font-size: 28px;
-        } 
-        .text {
-            font-size: 28px  ! important; 
-        }
+        }  
     }
 }   

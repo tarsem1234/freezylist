@@ -178,6 +178,10 @@ body {
         }
     }
     @media screen and (max-width: 767px){
+        .rating-box {
+            padding: 15PX;
+            margin-top: 10px; 
+        }
         .mar-top {
             margin-top: 15px;
         }
@@ -194,9 +198,15 @@ body {
         }
         th {
             padding-left: 10px;
-            padding-right: 0;
-        }
+            padding-right: 0; 
+        }  
     }
+    /*    @media screen and (max-width: 767px){
+    
+            h4 , h6, h5{
+                text-align: center;
+            }
+        }*/
 } 
 /******** conversation-page css starts here ***********/
 .conversation-page{
@@ -518,6 +528,7 @@ td.active {
             float: none !important;
             margin: 10px auto ;
             margin-bottom: 0px ;
+            text-align: center; 
         }
     }
 }
@@ -1058,27 +1069,43 @@ td.active {
 .heading {
     font-size: 18px  ! important;
 } 
- 
-@media screen and (max-width: 1200px) {
-.margin-left {
-    margin-left: 15px;
-    float: right;
-}
-}
-@media screen and (max-width: 768px) { 
-.margin-left {
-    margin-left: 30px;
-    float: left;
-    margin: 10px;
-    margin-left: 30px;
-}
-}
 
+@media screen and (max-width: 1200px) {
+    .margin-left {
+        margin-left: 15px;
+        float: right;
+    }
+}
+@media screen and (max-width: 767px) { 
+    .margin-left {
+        margin-left: 30px;
+        float: left;
+        margin: 10px;
+        margin-left: 30px;
+    }
+    .associates{
+        .profile-sidebar {
+            padding: 10px;
+            margin-top: 10px;
+
+        }  
+    } 
+}
 @media screen and (max-width: 480px) {   
-.margin-left {
-    margin-left: 30px;
-    float: left;
-    margin: 10px;
-    margin-left: 30px;
+    .margin-left {
+        margin-left: 30px;
+        float: left;
+        margin: 10px; 
+        margin-left: 30px;
+    }
 }
-}
+.message-box {
+    width: 100%;
+    padding: 0px;
+    display: inline-block;
+    margin-top: 10px;
+    .btns-green-blue .btn-blue {
+        float: right;
+
+    }
+} 

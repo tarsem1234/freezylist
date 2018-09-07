@@ -52,7 +52,7 @@
                     <?php } ?>
                     @if(Auth::check())
                     <div class="panel-heading border-text"><span class="black-text">Leave</span> Reply</div>
-                    <div class="panel-body">
+                    <div class="">
 
                         <div id="form_text_main">
                             <div class="col-md-12">

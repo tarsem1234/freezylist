@@ -10,7 +10,7 @@
             <div class="col-md-6 col-md-offset-3">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Change</span> Password</div>
-                    <div class="panel-body">
+                    <div class="">
                         {{ Form::open(['route' => ['frontend.password.change'], 'class' => 'form-horizontal', 'method' => 'post']) }}
                         <!--{{ Form::label('old_password', trans('validation.attributes.frontend.old_password'), ['class' => 'col-md-4 control-label']) }}-->
                         <div class="form-group">

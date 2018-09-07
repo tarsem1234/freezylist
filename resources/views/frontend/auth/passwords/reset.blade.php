@@ -16,7 +16,7 @@
                     @endif
                     <div class="panel panel-default1">
                         <div class="panel-heading"><span class="black-text"> Reset </span> Password</div> 
-                        <div class="panel-body">
+                        <div class="">
                             {{ Form::open(['route' => 'frontend.auth.password.reset', 'class' => 'form-horizontal']) }}
                             <input type="hidden" name="token" value="{{ $token }}">
                             <div class="form-group">

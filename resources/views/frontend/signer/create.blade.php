@@ -10,7 +10,7 @@
             <div class="col-md-6 col-md-offset-3">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
-                    <div class="panel-body">
+                    <div class="">
                         {{ Form::open(['route' => 'frontend.signer.store', 'method'=>'post', 'class' => 'form-horizontal']) }}
                         <div id="usersignup-form">
                             <div class="form-group">

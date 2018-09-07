@@ -1,4 +1,3 @@
-
 .login-page{ 
     .login-banner{ 
         background-image:url("/img/frontend/contact-bg.jpg"); 
@@ -26,7 +25,7 @@
     .icon-padding { 
         padding-left: 40px ! important;
     }
-    .panel {
+    .panel { 
         margin: 100px auto;
         background-color: transparent;
         border: 8px solid #f0f0f0;
@@ -35,8 +34,9 @@
         box-shadow: none;
         padding: 25px;
         margin-bottom: 100px;
-        display: inline-block;  
+        display: inline-block;   
         width: 100%;
+        max-width: 632px; 
         .form-group {
             margin-bottom: 0;
             label {

@@ -26,7 +26,7 @@
                     </div>
                     @endif
                     <div class="panel-heading"><span class="black-text">Sign In</span></div>
-                    <div class="panel-body">
+                    <div class="">
                         {{ Form::open(['route' => 'frontend.xmlfeed', 'class' => 'form-horizontal']) }}
                         <div class="form-group">
                             <div class="col-md-12">

@@ -4,6 +4,15 @@ body{
 input#profile_image:focus {
     outline: none;
 } 
+p{
+    word-wrap: break-word;
+}
+#captchaError { 
+    float: left;
+    width: 100%;
+    padding-left: 15px;
+    margin-top: 15px;
+} 
 .container { 
     padding-left: 0;
     padding-right: 0; 
@@ -77,7 +86,7 @@ input[type=number]::-webkit-outer-spin-button {
     .modal-content{
         padding-bottom: 25px;
         .modal-body { 
-            padding: 25px 0px 0px !important;  
+            padding: 30px 15px 0px !important;   
             p{
                 margin: 0px 0px 20px; 
                 white-space: initial;
@@ -93,11 +102,29 @@ input[type=number]::-webkit-outer-spin-button {
 }
 @media screen and (max-width: 992px) {
     .table-responsive, .table-bordered {
-        overflow-x: scroll  ! important; 
+        overflow-x: scroll  ! important;  
         z-index: -99;
         border: 0px ! important; 
         margin-bottom: 10px;
-    }   
+    } 
+    .panel{
+        display: block ! important;  
+    } 
+}
+@media screen and (max-width: 767px) { 
+    .modal-dialog { 
+        .modal-content{
+            .modal-body { 
+
+                .btns-green-blue a, .btns-green-blue .button {
+                    margin-bottom: 0 ! important;    
+                }
+            }
+        }
+    }
+    p {
+        line-height: 28px  ! important;  
+    }
 }
 .network-portal{
     .select2-container {
@@ -162,8 +189,4 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .pagination > .disabled > span{
     background-color: transparent;
-} 
-
-
-
- 
+}  

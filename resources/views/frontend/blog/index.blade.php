@@ -49,15 +49,19 @@
                     <div class="col-md-12" id="blog-pagination">
                         {{ $blogs->links() }}
                     </div>
-                    <div class="text-center" id="blog-pagination">
-                        <ul class="pagination">
-                            <!-- Previous Page Link -->
-                            <li><a href="#" rel="prev">«</a></li>
-                            <li><a href="#">1</a></li>
-                            <li class="active"><span>2</span></li>
-                            <!-- Next Page Link -->
-                            <li class="disabled"><span>»</span></li>
-                        </ul>
+                    <div class="row">
+                        <div class="col-lg-12">    
+                            <div class="text-center" id="blog-pagination">
+                                <ul class="pagination">
+                                    <!-- Previous Page Link -->
+                                    <li><a href="#" rel="prev">«</a></li>
+                                    <li><a href="#">1</a></li>
+                                    <li class="active"><span>2</span></li>
+                                    <!-- Next Page Link -->
+                                    <li class="disabled"><span>»</span></li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div><!--row-->

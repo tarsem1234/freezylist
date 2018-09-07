@@ -21,7 +21,7 @@
             <div class="col-md-6 col-md-offset-3">
                 <div class="panel panel-default1">
                     <div class="panel-heading"><span class="black-text"> Welcome to</span> Freezylist</div> 
-                    <div class="panel-body">
+                    <div class="">
                         {{ Form::open(['route' => 'frontend.auth.login.post', 'class' => 'form-horizontal']) }}
                         <div class="form-group">
                             <div class="col-md-12">

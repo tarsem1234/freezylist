@@ -20,7 +20,7 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel panel-default">
                 <!--<div class="panel-heading">User</div>-->
-                <div class="panel-body">
+                <div class="">
                     {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                     {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                     <div class="form-group">

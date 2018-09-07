@@ -360,7 +360,7 @@ body {
     }
 }
 .upper-footer-row {
-    padding-bottom:45px;
+    padding-bottom:45px; 
     .nested-div {
         .particular-div { 
             background-color:#f7f7f6;
@@ -396,21 +396,22 @@ body {
 }
 @media screen and (max-width: 905px) {
     .upper-footer-row { 
-        .nested-div {
+        .nested-div { 
             .particular-div { 
                 height: 320px;
                 p {
-                    font-size: 1.5vw;
+                    font-size: 14px;
                 }
             }
         }
     }
 }
 @media screen and (max-width: 767px) {
+    padding-bottom:30px; 
     .upper-footer-row { 
         .nested-div {
             .particular-div {
-                margin-top: 30px;
+                margin-top: 20px;
                 height: auto;
                 p {
                     font-size: 14px; 

@@ -4,14 +4,6 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
-<style>
-    #captchaError {
-        float: left;
-        width: 100%;
-        padding-left: 15px;
-        margin-top: 15px;
-    }
-</style>
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
@@ -28,7 +20,7 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel panel-default">
                 <!--<div class="panel-heading">Business User</div>-->
-                <div class="panel-body">
+                <div class="">
                     {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
                     {{ Form::hidden('user_type', config('constant.user_type.2')) }}
                     <div class="form-group">
@@ -173,7 +165,7 @@ $(document).ready(function () {
     $('select').select2({
         placeholder: "Select any option"
     });
-
+ 
     // jquery validation
     $('form').validate({
         rules: {
