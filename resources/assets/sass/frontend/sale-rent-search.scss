@@ -8,9 +8,15 @@ body {
 /*common-css-all-pages*/
 .margin-top {
     margin-top:65px;
+    @media screen and (max-width:767px) {
+        margin-top:40px;
+    }
 }
 .margin-bottom {
     margin-bottom: 65px;
+    @media screen and (max-width:767px) {
+        margin-bottom:40px;
+    }
 } 
 /*end*/
 .no-padding {
@@ -248,9 +254,9 @@ body {
     }
 }
 .map-view {
-    /*padding: 65px 0;*/
     padding-bottom: 65px;
     display:none;
+    margin:0;
     .img-map {
         padding: 0 0;
         height: 600px;
@@ -292,21 +298,25 @@ body {
                     width: 100%;
                 }
                 .adress-home-type {
-                    top: 62%;
+                    bottom:22%;
                     text-decoration: none;
                     position: absolute;
                     color: #fff;
-                    padding-right: 30px;
-                    padding-left: 10px;
+                    padding-right: 15px;
+                    padding-left: 10px; 
                     padding-bottom: 7px;
                     ul {
                         list-style: none;
                         display: inline;
-                        margin-bottom:0;
+                        margin-bottom:0; 
                         .left-text {
                             float: left;
+                            width: 50%;
                         }
                         .right-text { 
+                            padding-right:15px;
+                            float: right !important;
+                            width: 50%;
                             li {
                                 float: right;
                             }
@@ -342,13 +352,16 @@ body {
                                 }
                             }
                         }
+                        .plot-size,.beds {
+                            width:35%;
+                        }
                         .beds {
-                            width:30%;
                             p {
                                 padding-left: 13px; 
                             }
                         }
                         .baths {
+                            width: 30%;
                             padding-left: 18px;
                             p {
                                 margin-left:-15px;
@@ -740,25 +753,34 @@ body {
 /*end*/
 
 /*common-map-list-view*/
+.price,.available-weeks {
+    top:15%;
+    padding-left: 10px;
+    cursor: inherit;
+    transform: none;
+    p {
+        background: rgba(255,255,255,0.85);
+        margin-bottom: 0;
+        padding: 0 10px;
+        font-size:15px;
+        color:  #222;
+        i {
+            font-size: 15px;
+            color: #222;
+        }
+    }
+}
 .more-info {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    cursor:pointer;
     a {
-        position:absolute;
         color:  #ffffff;
         font-size: 17px;
-        font-weight: 500;
-        line-height: 22px;
-        text-align: center;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%,-50%);
-        text-decoration:none;
-        cursor:pointer;
         i {
             color:  #21b6e1;
             font-size: 19px;
-            font-weight: 400;
-            line-height: 31px;
-            padding-right: 8px;
         }
         i:hover {
             color:#fff;
@@ -766,6 +788,20 @@ body {
     }
     a:hover {
         color: #ece7e7; 
+    }
+}
+.more-info,.price,.available-weeks {
+    position:absolute;
+    text-decoration:none;
+    a,p {
+        font-weight: 500;
+        line-height: 22px;
+        text-align: center;
+        i {
+            font-weight: 400;
+            line-height: 31px;
+            padding-right: 8px;
+        }
     }
 }
 

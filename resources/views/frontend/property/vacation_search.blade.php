@@ -212,12 +212,14 @@
         <div class="col-sm-12 nested-divs first-img-row">
             @foreach($search as $srch)
             <div class="col-sm-6 images">
-
                 <?php if ($srch->images->count()) { ?>
                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                 <?php } else { ?>
                     <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
+                <div class="available-weeks">
+                    <p><i class="fa fa-calendar" aria-hidden="true"></i>{{!$srch->availableWeeks->isEmpty() ? config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day):"NA"}}</p>
+                </div>
                 <div class="more-info">
                     <a href="{{ route('frontend.vacationDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
                 </div>
@@ -238,7 +240,7 @@
                     <table>
                         <tbody>
                             <tr>
-                                <td class="nested-all-divs bg-green">
+                                <td class="nested-all-divs bg-green plot-size">
                                     <p><i class="fa fa-square color-black" aria-hidden="true"></i>500&nbsp;SqFt</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
@@ -246,9 +248,6 @@
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
                                     <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms}}</p>
-                                </td>
-                                <td class="nested-all-divs price-div">
-                                    <p><i class="fa fa-calendar" aria-hidden="true"></i>{{!$srch->availableWeeks->isEmpty() ? config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day):"NA"}}</p>
                                 </td>
                             </tr>
                         </tbody>

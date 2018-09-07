@@ -209,7 +209,7 @@
 <div class="row map-view">
     <div class="col-sm-5 img-map">
         <div id="map"></div>
-    </div>
+    </div> 
     <div class="col-sm-7 house-images-row">
         <div class="col-sm-12 properties-for-sale-heading">
             <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
@@ -222,13 +222,16 @@
         </div>
         <div class="col-sm-12 nested-divs first-img-row">
             @foreach($search as $srch)
-
-            <div class="col-sm-6 images">
+            <div class="col-lg-6 col-md-12 col-sm-12 images">  
+                <!--<div class="image">-->
                 <?php if ($srch->images->count()) { ?>
                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                 <?php } else { ?>
                     <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
+                <div class="price">
+                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $srch->price }}</p> 
+                </div>
                 <div class="more-info">
                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
                 </div>
@@ -247,7 +250,7 @@
                     <table>
                         <tbody>
                             <tr>
-                                <td class="nested-all-divs bg-green">
+                                <td class="nested-all-divs bg-green plot-size">
                                     <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size}}&nbsp;SqFt</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
@@ -256,14 +259,12 @@
                                 <td class="nested-all-divs bg-green baths">
                                     <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->architechture->baths}}</p>
                                 </td>
-                                <td class="nested-all-divs price-div">
-                                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$srch->price}}</p>
-                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+            <!--</div>-->
             @endforeach
         </div>
     </div>
@@ -398,97 +399,97 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script>
-                            $(document).ready(function () {
-                                $('properties-for-rent-row').hide();
-                                $('select').select2();
-                                $('form').validate();
+                                    $(document).ready(function () {
+                                        $('properties-for-rent-row').hide();
+                                        $('select').select2();
+                                        $('form').validate();
 
-                                $('.btn-search button').click(function () {
-                                    $('#searchAction').submit();
+                                        $('.btn-search button').click(function () {
+                                            $('#searchAction').submit();
 
-                                });
-                                function initMap(searchArray) {
-                                    var latLongArr = [];
-                                    $.each(searchArray, function (i, val) {
-                                        latLongArr.push({
-                                            lat: val.latitude,
-                                            lng: val.longitude
                                         });
-                                    });
+                                        function initMap(searchArray) {
+                                            var latLongArr = [];
+                                            $.each(searchArray, function (i, val) {
+                                                latLongArr.push({
+                                                    lat: val.latitude,
+                                                    lng: val.longitude
+                                                });
+                                            });
 
-                                    var map = new google.maps.Map(document.getElementById("map"), {
-                                        center: new google.maps.LatLng(42.73, -70.34),
-                                        zoom: 6,
-                                        mapTypeId: google.maps.MapTypeId.ROADMAP
-                                    });
+                                            var map = new google.maps.Map(document.getElementById("map"), {
+                                                center: new google.maps.LatLng(42.73, -70.34),
+                                                zoom: 6,
+                                                mapTypeId: google.maps.MapTypeId.ROADMAP
+                                            });
 
-                                    for (var i = 0, length = latLongArr.length; i < length; i++) {
-                                        var data = latLongArr[i],
-                                                latLng = new google.maps.LatLng(data.lat, data.lng);
-                                        var marker = new google.maps.Marker({
-                                            position: latLng,
-                                            map: map
-                                        });
-                                    }
-                                }
-                                var searchArray = <?php
+                                            for (var i = 0, length = latLongArr.length; i < length; i++) {
+                                                var data = latLongArr[i],
+                                                        latLng = new google.maps.LatLng(data.lat, data.lng);
+                                                var marker = new google.maps.Marker({
+                                                    position: latLng,
+                                                    map: map
+                                                });
+                                            }
+                                        }
+                                        var searchArray = <?php
                                 if (isset($search)) {
                                     echo json_encode($search);
                                 } else {
                                     echo "null";
                                 }
                                 ?>;
-                                if (searchArray != null) {
-                                    initMap(searchArray);
-                                }
+                                        if (searchArray != null) {
+                                            initMap(searchArray);
+                                        }
 
 
-                                //    google.maps.event.addDomListener(window, 'load', initMap);
+                                        //    google.maps.event.addDomListener(window, 'load', initMap);
 
-                                $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
-                                    var $this = $(this);
-                                    $('.' + $this.attr('data-show')).hide().siblings().show();
-                                });
+                                        $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+                                            var $this = $(this);
+                                            $('.' + $this.attr('data-show')).hide().siblings().show();
+                                        });
 
-                                $('.btn-clear-filters').click(function () {
-                                    $('.form-search-property input').val('');
-                                    $(".form-search-property select").prop('selectedIndex', 0);
-                                    $('select').select2();
-                                });
+                                        $('.btn-clear-filters').click(function () {
+                                            $('.form-search-property input').val('');
+                                            $(".form-search-property select").prop('selectedIndex', 0);
+                                            $('select').select2();
+                                        });
 
-                                $(".btn-less-filters").click(function () {
-                                    $(".less-filter").hide();
-                                });
-                                $(".btn-more-filters").click(function () {
-                                    $(".less-filter").show();
-                                });
+                                        $(".btn-less-filters").click(function () {
+                                            $(".less-filter").hide();
+                                        });
+                                        $(".btn-more-filters").click(function () {
+                                            $(".less-filter").show();
+                                        });
 
-                                $(document).on('click', '.btn-list-view', function () {
-                                    $(".list-view").show();
-                                    $(".map-view").hide();
-                                });
-                                $(document).on('click', '.btn-map-view', function () {
-                                    $(".map-view").show();
-                                    $(".list-view").hide();
-                                });
+                                        $(document).on('click', '.btn-list-view', function () {
+                                            $(".list-view").show();
+                                            $(".map-view").hide();
+                                        });
+                                        $(document).on('click', '.btn-map-view', function () {
+                                            $(".map-view").show();
+                                            $(".list-view").hide();
+                                        });
 
 <?php if (isset($search)) { ?>
-                                    $(".map-view").show();
-                                    $(".btn-search").click(function (e) {
-                                        e.preventDefault();
-                                        $(".map-view, .list-view").show();
-                                    });
-                                    $('.filter-image').show();
-                                    $('.filter-image').click(function () {
-                                        $('.form-search-property').toggle();
-                                        $('.btn-clear-less-more-filetrs').toggle();
-                                        $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
-                                        $(".map-view,.list-view").addClass("margin-top");
-                                    });
+                                            $(".map-view").show();
+                                            $(".btn-search").click(function (e) {
+                                                e.preventDefault();
+                                                $(".map-view, .list-view").show();
+                                            });
+                                            $('.filter-image').show();
+                                            $('.filter-image').click(function () {
+                                                $('.form-search-property,.btn-clear-less-more-filetrs').toggle();
+                                                //                                                $('.btn-clear-less-more-filetrs').toggle();
+                                                $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
+                                                $(".map-view,.list-view").addClass("margin-top");
+                                            });
 
 <?php } ?>
 
-                            });
+                                    });
 
 
 </script>
