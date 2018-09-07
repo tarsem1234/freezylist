@@ -50,7 +50,7 @@ class AdminController extends Controller
                 'roles' => $request->only('assignees_roles'),
         ]);
 
-        return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.created'));
+        return redirect()->route('admin.access.admin.index')->withFlashSuccess(trans('alerts.backend.users.created'));
     }
 
     public function deactivated(ManageUserRequest $request)

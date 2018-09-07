@@ -98,7 +98,21 @@ class UserController extends Controller
      */
     public function show(User $user, ManageUserRequest $request)
     {
-        return view('backend.access.show')
+        $admin = false;
+            $business = false;
+            $support = false;
+        if ($user->hasRole(config('constant.user_type.4'))) {
+            $support = true;
+        }
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            $business = true;
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))){
+            $admin = true;
+        }
+        return view('backend.access.show',compact('admin','support','business'))
                 ->withUser($user);
     }
 
@@ -129,8 +143,12 @@ class UserController extends Controller
 //        dd($user->hasRole(config('constant.user_type.2')));
             $admin = false;
             $business = false;
-        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+            $support = false;
+        if ($user->hasRole(config('constant.user_type.4'))) {
+            $support = true;
         } 
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+        }
         if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
             $business = true;
         } 

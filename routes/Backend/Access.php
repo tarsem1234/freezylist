@@ -45,6 +45,11 @@ Route::group([
             Route::get('admin/deactivated', 'AdminController@deactivated')->name('admin.deactivated');
             Route::get('admin/deleted', 'AdminController@deleted')->name('admin.deleted');
 
+            Route::get('support', 'SupportController@index')->name('support.index');
+            Route::get('support/create', 'SupportController@create')->name('support.create');
+            Route::get('support/deactivated', 'SupportController@deactivated')->name('support.deactivated');
+            Route::get('support/deleted', 'SupportController@deleted')->name('support.deleted');
+
             /*
              * Specific User
              */

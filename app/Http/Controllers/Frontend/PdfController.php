@@ -19,27 +19,37 @@ class PdfController extends Controller
      */
     public function leadBasedPaintHazardsPdf($id = null)
     {
-//        dd('in');
         if ($id) {
             $property = Property::where('id', $id)
                     ->select('lead_based', 'lead_based_report')->first();
         }
-        $view     = View::make('pdf.disclosure_pdf', compact('property'));
+        $view     = View::make('pdf.lead_based_paint_hazards',
+                compact('property'));
         $contents = $view->render();
-
         $dompdf = new Dompdf();
         $dompdf->loadHtml($contents);
         $dompdf->render();
-        $dompdf->stream();
-        dd($dompdf);
 
-        return view('frontend.about_us.index', ['aboutUs' => $aboutUs]);
+        $dompdf->stream('lead_based_paint_hazards.pdf', array('Attachment' => 0));
+
+        die;
     }
 
     public function propertyDisclaimerPdf($id = null)
     {
-        dd('in');
+        if ($id) {
+            $property = Property::where('id', $id)
+                    ->select('lead_based', 'lead_based_report')->first();
+        }
+        $view     = View::make('pdf.property_disclosure',
+                compact('property'));
+        $contents = $view->render();
+        $dompdf = new Dompdf();
+        $dompdf->loadHtml($contents);
+        $dompdf->render();
 
-        return view('frontend.about_us.index', ['aboutUs' => $aboutUs]);
+        $dompdf->stream('property_disclosure.pdf', array('Attachment' => 0));
+
+        die;
     }
 }

@@ -54,11 +54,13 @@ return[
         1 => 'Administrator',
         2 => 'Business',
         3 => 'User',
+        4 => 'Support',
     ],
     'inverse_user_type' => [
         'Administrator' => 1,
         'Business' => 2,
         'User' => 3,
+        'Support' => 4,
     ],
     'industry' => [
         0 => 'Title & Settlement (Closing)',

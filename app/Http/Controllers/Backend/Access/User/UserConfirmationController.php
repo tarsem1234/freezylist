@@ -54,7 +54,7 @@ class UserConfirmationController extends Controller
     {
         $this->users->confirm($user);
 
-        return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.confirmed'));
+        return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.confirmed'));
     }
 
     /**
@@ -67,6 +67,6 @@ class UserConfirmationController extends Controller
     {
         $this->users->unconfirm($user);
 
-        return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.unconfirmed'));
+        return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.unconfirmed'));
     }
 }

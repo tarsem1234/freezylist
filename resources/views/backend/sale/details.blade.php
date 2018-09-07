@@ -402,7 +402,7 @@
                         <a href="{{route('frontend.propertyDisclaimerPdf',$details->id)}}" style="text-align: left; margin:10px; margin-bottom:0" class="btn btn-info">View Disclosure</a>
                         <?php } ?>
                         <?php if($isLeadBasedPaintHazards > 0) { ?>
-                        <a href="{{route('frontend.leadBasedPaintHazardsPdf',$details->id)}}" style="text-align: left; margin:10px; margin-bottom:0" class="btn btn-info">VIEW LEAD-BASED PAINT HAZARDS</a>
+                        <a href="{{route('frontend.leadBasedPaintHazardsPdf',$details->id)}}" target="_blank" style="text-align: left; margin:10px; margin-bottom:0" class="btn btn-info">VIEW LEAD-BASED PAINT HAZARDS</a>
                         <?php } ?>
                     </div>
 
