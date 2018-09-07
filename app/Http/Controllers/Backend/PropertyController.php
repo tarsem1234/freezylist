@@ -12,6 +12,8 @@ use App\Models\State;
 use App\Models\School;
 use App\Models\Property;
 use App\Models\VacationProperty;
+use App\Models\PropertyConditionDisclaimer;
+use App\Models\LeadBasedPaintHazards;
 
 /**
  * Class LanguageController.
@@ -76,10 +78,16 @@ class PropertyController extends Controller
         $city    = City::where('id', $details->city_id)->first();
         $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
         $school  = School::where('id', $details->architechture->school_id)->first();
+
+        $isPropertyConditionDisclaimer = PropertyConditionDisclaimer::where('property_id',$id)->count();
+        $isLeadBasedPaintHazards = Property::where('id',$id)
+            ->where('lead_based', '!=', null)
+            ->where('lead_based_report', '!=', null)->count();
         
         return view('backend.sale.details',
             ['details' => $details, 'school' => $school, 'state' => $state,
-            'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
+            'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
+                'isPropertyConditionDisclaimer'=>$isPropertyConditionDisclaimer,'isLeadBasedPaintHazards'=>$isLeadBasedPaintHazards]);
     }
 
     public function rentDetail($id)

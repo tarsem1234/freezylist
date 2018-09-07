@@ -641,6 +641,11 @@ class ContractToolSellerController extends Controller
 
     public function saveLeadBasedPaintHazards(Request $request)
     {
+        $this->validate($request, [
+            'lead_based' => 'required',
+            'lead_based_report' => 'required',
+        ]); 
+
         $data = $request->all();
         if (isset($data['property_id']) && $data['property_id']) {
             $propertyId = $data['property_id'];
@@ -648,7 +653,7 @@ class ContractToolSellerController extends Controller
             $propertyId = Session::get('PROPERTY');
         }
 
-        $input['lead_based']        = $data['lead_based_report'];
+        $input['lead_based']        = $data['lead_based'];
         $input['lead_based_report'] = $data['lead_based_report'];
 
         if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
