@@ -189,4 +189,13 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .pagination > .disabled > span{
     background-color: transparent;
-}  
+}
+@media screen and (max-width: 1060px) {       
+    .pull-right-div , .margin-left{ 
+        margin-left: 20px   ! important;
+        float: left   ! important;
+        margin-top: 10px   ! important; 
+        display: block;
+       width: 100%;
+    }
+} 
