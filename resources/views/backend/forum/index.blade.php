@@ -42,11 +42,13 @@
                         <td>{{ $forum->detail }}</td> 
                         <td>{{ $forum->user->first_name }} / {{ $forum->user->email }}</td>
                         <td>{{ $forum->views }}</td>
-                        <td><?php if (!empty($forum->replies)) {
-    echo $forum->replies->count();
-} else {
-    echo 0;
-} ?></td>
+                        <td><?php
+                            if (!empty($forum->replies)) {
+                                echo $forum->replies->count();
+                            } else {
+                                echo 0;
+                            }
+                            ?></td>
                         <td>
                             <a href="{{ route('admin.forums.show',$forum->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                                 <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
@@ -114,6 +116,7 @@
                         $('#del-success-msg').html(msg);
                         $("#del-success-msg").show();
                         forumsTable.row($this.parents('tr')).remove().draw(true);
+                        window.location.reload();
                     },
                     error: function (data) {
                         swal("Oops", "We couldn't connect to the server!", "error");

@@ -258,6 +258,6 @@ function unreadMessagesCount() {
 
 function getFullName($user = null) {
     $user = $user ?? Auth::User();
-    $name = $user->user_profile ? $user->user_profile->first_name." ".$user->user_profile->last_name : $user->business_profile->company_name;
-    return ucfirst($name ?? $user->full_name);
+    $name = $user->user_profile->full_name ?? $user->business_profile->company_name??$user->full_name;
+    return ucfirst($name);
 }

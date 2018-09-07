@@ -160,12 +160,24 @@
                      </a>
                   </li>
 
+                  <li class="{{ active_class(Active::checkUriPattern('admin/access/support*')) }}">
+                     <a href="{{ route('admin.access.support.index') }}">
+                        <i class="fa fa-circle-o"></i>
+                        <span>Support Management</span>
+
+                        @if ($pending_approval > 0)
+                        <span class="label label-danger pull-right">{{ $pending_approval }}</span>
+                        @endif
+                     </a>
+                  </li>
+                  
                   <li class="{{ active_class(Active::checkUriPattern('admin/access/role*')) }}">
                      <a href="{{ route('admin.access.role.index') }}">
                         <i class="fa fa-circle-o"></i>
                         <span>{{ trans('labels.backend.access.roles.management') }}</span>
                      </a>
                   </li>
+                  
                </ul>
             </li>
             @endauth

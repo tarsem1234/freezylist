@@ -7,13 +7,10 @@
     @if (count($roles) > 0)
     @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.business_management') }}
-    <small>{{ trans('labels.backend.access.users.edit_business') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.user_management') }}
-    <small>{{ trans('labels.backend.access.users.edit_user') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.admin_management') }}
-    <small>{{ trans('labels.backend.access.users.edit_admin') }}</small>
     @endif
     @endif
 </h1>
@@ -187,9 +184,9 @@
                 @if (count($roles) > 0)
                 @foreach($roles as $role)
 
-                @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
-                @if($role->id != config('constant.inverse_user_type.User'))
-                <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
+                @if(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
+                @if($role->id == config('constant.inverse_user_type.User'))
+                <input type="hidden" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
 
 
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
@@ -214,9 +211,9 @@
                     @endif
                 </div><!--permission list-->
                 @endif
-                @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
-                @if($role->id != config('constant.inverse_user_type.Business'))
-                <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
+                @elseif(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
+                @if($role->id == config('constant.inverse_user_type.Business'))
+                <input type="hidden" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
 
 
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
@@ -241,8 +238,9 @@
                     @endif
                 </div><!--permission list-->
                 @endif
-                @else
-                <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
+                @elseif($role->id == config('constant.inverse_user_type.Administrator'))
+                
+                <input type="hidden" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
 
 
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
@@ -280,7 +278,7 @@
 <div class="box box-success">
     <div class="box-body">
         <div class="pull-left">
-            {{ link_to_route('admin.access.user.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
+            <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
         </div><!--pull-left-->
 
         <div class="pull-right">

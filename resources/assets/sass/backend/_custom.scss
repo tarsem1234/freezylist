@@ -174,7 +174,9 @@ $margin-padding: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;
     height: auto;
     word-wrap: break-word;
 }
-.table th.actions.sorting:after {
+.table th.actions.sorting:after,
+.table th.actions.sorting_asc:after,
+.table th.actions.sorting_desc:after {
     display: none;
 }
 a.btn-info.button-approved {

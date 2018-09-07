@@ -9,7 +9,6 @@
 @section('page-header')
     <h1>
         {{ trans('labels.backend.access.users.admin_management') }}
-        <small>{{ trans('labels.backend.access.users.admin_deactivated') }}</small>
     </h1>
 @endsection
 
@@ -28,8 +27,8 @@
                 <table id="users-table" class="table table-condensed table-hover">
                     <thead>
                         <tr>
-                            <th>{{ trans('labels.backend.access.users.table.last_name') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.first_name') }}</th>
+                            <th>#</th>
+                            <th>User Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
@@ -50,7 +49,7 @@
 
     <script>
         $(function() {
-            $('#users-table').DataTable({
+            var adminDeact = $('#users-table').DataTable({
                 dom: 'lfrtip',
                 processing: false,
                 serverSide: true,
@@ -66,8 +65,8 @@
                     }
                 },
                 columns: [
-                    {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
-                    {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
+                    {"defaultContent": ''},
+                    {data: 'full_name', name: '{{config('access.users_table')}}.full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
                     {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},
@@ -78,6 +77,12 @@
                 order: [[0, "asc"]],
                 searchDelay: 500
             });
+            
+            adminDeact.on( 'order.dt search.dt', function () {
+                adminDeact.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+                    cell.innerHTML = i+1;
+                } );
+            } ).draw();
         });
     </script>
 @endsection

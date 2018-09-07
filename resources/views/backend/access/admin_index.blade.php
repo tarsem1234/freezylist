@@ -9,7 +9,6 @@
 @section('page-header')
 <h1>
    Admin Management
-   <small>Active Admin</small>
 </h1>
 @endsection
 

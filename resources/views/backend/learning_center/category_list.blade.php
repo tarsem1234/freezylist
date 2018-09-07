@@ -69,7 +69,7 @@
 
 <script>
     $(function () {
-        $('#category-table').DataTable({
+        var categoryTable = $('#category-table').DataTable({
             dom: 'lfrtip',
             processing: false,
             autoWidth: false,
@@ -100,28 +100,29 @@
                 showCancelButton: true,
                 confirmButtonColor: "#ec6c62"
             },
-                    function () {
-                        $.ajax({
-                            type: 'POST',
-                            dataType: 'json',
-                            data: {
-                                _method: 'DELETE'
-                            },
-                            url: "{{url('/admin/learning-center/categories/')}}" + "/" + categoryId,
-                            success: function (data) {
-                                var msg = '<span>' + data.message + '</span>';
-                                $('#del-success-msg').html(msg);
-                                $("#del-success-msg").show();
-                                $this.closest('tr').remove();
-                            },
-                            error: function (data) {
-                                swal("Oops", "We couldn't connect to the server!", "error");
-                            }
-                        });
-                        setTimeout(function () {
-                            $('.alert-success').fadeOut('fast');
-                        }, 3000);
-                    });
+            function () {
+                $.ajax({
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _method: 'DELETE'
+                    },
+                    url: "{{url('/admin/learning-center/categories/')}}" + "/" + categoryId,
+                    success: function (data) {
+                        var msg = '<span>' + data.message + '</span>';
+                        $('#del-success-msg').html(msg);
+                        $("#del-success-msg").show();
+                        categoryTable.row($this.parents('tr')).remove().draw();
+                        window.location.reload();
+                    },
+                    error: function (data) {
+                        swal("Oops", "We couldn't connect to the server!", "error");
+                    }
+                });
+                setTimeout(function () {
+                    $('.alert-success').fadeOut('fast');
+                }, 3000);
+            });
         }
     });
 </script>

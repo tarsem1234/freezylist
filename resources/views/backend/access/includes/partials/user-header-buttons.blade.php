@@ -1,14 +1,19 @@
 <?php
 if (isset($businessUsers) || (isset($business)  && $business != false)) {
-   $titles['all'] = 'All Buisness Users';
-   $titles['create'] = 'Create Buisness Users';
-   $titles['deactivated'] = 'Deactivated Buisness Users';
-   $titles['deleted'] = 'Deleted Buisness Users';
+   $titles['all'] = 'All Business Users';
+   $titles['create'] = 'Create Business Users';
+   $titles['deactivated'] = 'Deactivated Business Users';
+   $titles['deleted'] = 'Deleted Business Users';
 } elseif (isset($adminUsers) || (isset ($admin) && $admin != false)) {
    $titles['all'] = 'All Admin Users';
    $titles['create'] = 'Create Admin Users';
    $titles['deactivated'] = 'Deactivated Admin Users';
    $titles['deleted'] = 'Deleted Admin Users';
+} else if (isset($supportUsers) || (isset ($support) && $support != false)) {
+   $titles['all'] = 'All Support Users';
+   $titles['create'] = 'Create Support Users';
+   $titles['deactivated'] = 'Deactivated Support Users';
+   $titles['deleted'] = 'Deleted Support Users';
 } else {
    $titles['all'] = 'All Users';
    $titles['create'] = 'Create Users';
@@ -28,6 +33,11 @@ $user = 'all User';
          {{ link_to_route('admin.access.admin.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
          {{ link_to_route('admin.access.admin.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
          {{ link_to_route('admin.access.admin.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
+         <?php } elseif(\Request::route()->getName() == "admin.access.support.index" || (isset ($support) && $support != false)) { ?>
+         {{ link_to_route('admin.access.support.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
+         {{ link_to_route('admin.access.support.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}
+         {{ link_to_route('admin.access.support.deactivated', $titles['deactivated'], [], ['class' => 'btn btn-warning btn-xs']) }}
+         {{ link_to_route('admin.access.support.deleted',  $titles['deleted'], [], ['class' => 'btn btn-danger btn-xs']) }}
          <?php } else { ?>
          {{ link_to_route('admin.access.user.index', $titles['all'], [], ['class' => 'btn btn-primary btn-xs']) }}
          {{ link_to_route('admin.access.user.create', $titles['create'], [], ['class' => 'btn btn-success btn-xs']) }}

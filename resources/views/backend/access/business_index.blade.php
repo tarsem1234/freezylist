@@ -7,56 +7,57 @@
 @endsection
 @section('page-header')
 <h1>
-   Business Management 
-   <small>Active Business</small>
+    Business Management 
 </h1>
 @endsection
 
 @section('content')
 <div class="box box-success business">
-   <div class="box-header with-border">
-      <h3 class="box-title">Active Business</h3>
+    <div class="box-header with-border">
+        <h3 class="box-title">Active Business</h3>
 
-      <div class="box-tools pull-right">
-         @include('backend.access.includes.partials.user-header-buttons')
-      </div><!--box-tools pull-right-->
-   </div><!-- /.box-header -->
-   <div class="box-body">
-      <div class="table-responsive">
-         <table id="users-table" class="table table-condensed table-hover">
-            <thead>
-               <tr>
-                  <th>Company Name</th>
-                  <th>Email</th>
-                  <th>Confirmed</th>
-                  <th>City</th>
-                  <th>Industry</th>
-                  <th>Created</th>
-                  <th>Last Updated</th>
-                  <th class="actions">Actions</th>
-               </tr>
-            </thead>
-            @if( isset($businessUsers) )
-            <tbody>
-               @foreach($businessUsers as $businessUser)
-               <tr>
-                  <td>{{ $businessUser->business_profile->company_name??"NA" }}</td>
-                  <td>{{ $businessUser->email??"NA" }}</td>
-                  <td>{{ ($businessUser->confirmed==1)?"Yes":"No" }}</td>
-                  <td>{{  $businessUser->city??"NA" }}</td>
-                  <td>{{ $businessUser->business_profile ? getIndustryName($businessUser->business_profile['industry_id']):"NA" }}</td>
-                  <td>{{ $businessUser->created_at??"NA" }}</td>
-                  <td>{{ $businessUser->updated_at??"NA" }}</td>
-                  <td class="actions">
-                     {!!$businessUser->action_buttons!!}
-                  </td>
-               </tr>
-               @endforeach
-            </tbody>
-            @endif
-         </table>
-      </div><!--table-responsive-->
-   </div><!-- /.box-body -->
+        <div class="box-tools pull-right">
+            @include('backend.access.includes.partials.user-header-buttons')
+        </div><!--box-tools pull-right-->
+    </div><!-- /.box-header -->
+    <div class="box-body">
+        <div class="table-responsive">
+            <table id="users-table" class="table table-condensed table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Company Name</th>
+                        <th>Email</th>
+                        <th>Confirmed</th>
+                        <th>City</th>
+                        <th>Industry</th>
+                        <th>Created</th>
+                        <th>Last Updated</th>
+                        <th class="actions">Actions</th>
+                    </tr>
+                </thead>
+                @if( isset($businessUsers) )
+                <tbody>
+                    @foreach($businessUsers as $index=>$businessUser)
+                    <tr>
+                        <td>{{ $index+1 }}</td>
+                        <td>{{ $businessUser->business_profile->company_name??"NA" }}</td>
+                        <td>{{ $businessUser->email??"NA" }}</td>
+                        <td>{{ ($businessUser->confirmed==1)?"Yes":"No" }}</td>
+                        <td>{{  $businessUser->city??"NA" }}</td>
+                        <td>{{ $businessUser->business_profile ? getIndustryName($businessUser->business_profile['industry_id']):"NA" }}</td>
+                        <td>{{ $businessUser->created_at??"NA" }}</td>
+                        <td>{{ $businessUser->updated_at??"NA" }}</td>
+                        <td class="actions">
+                            {!!$businessUser->action_buttons!!}
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+                @endif
+            </table>
+        </div><!--table-responsive-->
+    </div><!-- /.box-body -->
 </div><!--box-->
 @endsection
 
@@ -65,24 +66,24 @@
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
-   $(function () {
-      $('#users-table').DataTable({
-         dom: 'lfrtip',
-         processing: false,
-         serverSide: true,
-         autoWidth: false,
-         ajax: {
-            url: '{{ route("admin.access.user.get") }}',
-            type: 'post',
-            data: {status: 1, trashed: false},
-            error: function (xhr, err) {
-               if (err === 'parsererror'){
+    $(function () {
+        $('#users-table').DataTable({
+            dom: 'lfrtip',
+            processing: false,
+            serverSide: true,
+            autoWidth: false,
+            ajax: {
+                url: '{{ route("admin.access.user.get") }}',
+                type: 'post',
+                data: {status: 1, trashed: false},
+                error: function (xhr, err) {
+                    if (err === 'parsererror') {
 
 //                  location.reload();
-               }
-            }
-         },
-         columns: [
+                    }
+                }
+            },
+            columns: [
 //              {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
 //              {data: 'email', name: '{{config('access.users_table')}}.email'},
 //              {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
@@ -90,12 +91,12 @@
 //              {data: 'phone_no.', name: '{{config('access.users_table')}}.phone_no.'},
 //              {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
 //              {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
-            {data: 'actions', name: 'actions', searchable: false, sortable: false}
-         ],
-         order: [[0, "asc"]],
-         searchDelay: 500
-      });
-   });
+                {data: 'actions', name: 'actions', searchable: false, sortable: false}
+            ],
+            order: [[0, "asc"]],
+            searchDelay: 500
+        });
+    });
 </script>
 @endsection  
 

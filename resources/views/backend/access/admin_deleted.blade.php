@@ -9,7 +9,6 @@
 @section('page-header')
     <h1>
         {{ trans('labels.backend.access.users.admin_management') }}
-        <small>{{ trans('labels.backend.access.users.admin_deleted') }}</small>
     </h1>
 @endsection
 
@@ -28,10 +27,8 @@
                 <table id="users-table" class="table table-condensed table-hover">
                     <thead>
                         <tr>
-                            <th>{{ trans('labels.backend.access.users.table.last_name') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.first_name') }}</th>
+                            <th>User Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.created') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.last_updated') }}</th>
@@ -65,10 +62,8 @@
                     }
                 },
                 columns: [
-                    {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
-                    {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
+                    {data: 'full_name', name: '{{config('access.users_table')}}.full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
-                    {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},
                     {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
                     {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},

@@ -41,7 +41,7 @@
             <div class="icon">
                <i class="fa fa-users"></i>
             </div>
-            <a href="{{route('admin.access.business.index')}}" class="small-box-footer">View Details<i class="fa fa-arrow-circle-right arrow-circle-r-icon"></i></a>
+            <a href="{{route('admin.access.admin.index')}}" class="small-box-footer">View Details<i class="fa fa-arrow-circle-right arrow-circle-r-icon"></i></a>
          </div>
       </div>
 

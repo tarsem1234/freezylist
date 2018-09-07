@@ -5,7 +5,6 @@
 @section('page-header')
 <h1>
    {{ trans('labels.backend.access.users.admin_management') }}
-   <small>{{ trans('labels.backend.access.users.admin_create') }}</small>
 </h1>
 @endsection
 
@@ -115,7 +114,7 @@
 <div class="box box-info">
    <div class="box-body">
       <div class="pull-left">
-         {{ link_to_route('admin.access.user.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
+          <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
       </div><!--pull-left-->
 
       <div class="pull-right">

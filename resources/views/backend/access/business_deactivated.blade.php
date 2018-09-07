@@ -9,7 +9,6 @@
 @section('page-header')
     <h1>
         {{ trans('labels.backend.access.users.business_management') }}
-        <small>{{ trans('labels.backend.access.users.business_deactivated') }}</small>
     </h1>
 @endsection
 
@@ -28,6 +27,7 @@
                 <table id="users-table" class="table table-condensed table-hover">
                     <thead>
                         <tr>
+                            <th>#</th>
                             <th>{{ trans('labels.backend.access.users.table.last_name') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.first_name') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
@@ -50,7 +50,7 @@
 
     <script>
         $(function() {
-            $('#users-table').DataTable({
+            var businessDeact = $('#users-table').DataTable({
                 dom: 'lfrtip',
                 processing: false,
                 serverSide: true,
@@ -66,6 +66,7 @@
                     }
                 },
                 columns: [
+                    {"defaultContent": ''},
                     {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
                     {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
@@ -78,6 +79,12 @@
                 order: [[0, "asc"]],
                 searchDelay: 500
             });
+            
+            businessDeact.on( 'order.dt search.dt', function () {
+                businessDeact.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+                    cell.innerHTML = i+1;
+                } );
+            } ).draw();
         });
     </script>
 @endsection
