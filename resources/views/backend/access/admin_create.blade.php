@@ -12,7 +12,7 @@
 {{ Form::open(['route' => 'admin.access.user.store', 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
 <div class="box box-success">
    <div class="box-header with-border">
-      <h3 class="box-title">{{ trans('labels.backend.access.users.create') }}</h3>
+      <h3 class="box-title">{{ trans('labels.backend.access.users.admin_create') }}</h3>
 
       <div class="box-tools pull-right">
          @include('backend.access.includes.partials.user-header-buttons')
@@ -118,7 +118,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-          <button type="submit" name="submit" class="btn btn-success btn-xs" value="Administrator">{{trans('buttons.general.crud.create')}}</button>
+          <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

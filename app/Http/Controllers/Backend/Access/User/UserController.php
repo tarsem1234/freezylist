@@ -157,7 +157,7 @@ class UserController extends Controller
         }
         return view('backend.access.edit',
                     ['userWithUser' => $userWithUser, 'industries' => $industries,
-                    'businessIndustry' => $businessIndustry,'business'=>$business,'admin'=>$admin])
+                    'businessIndustry' => $businessIndustry,'business'=>$business,'admin'=>$admin,'support'=>$support])
                 ->withUser($user)
                 ->withUserRoles($user->roles->pluck('id')->all())
                 ->withRoles($this->roles->getAll());
@@ -209,7 +209,7 @@ class UserController extends Controller
                             ?? 0], $input);
             }
 
-            $abc = $this->users->update($user,
+            $this->users->update($user,
                 [
                 'data' => $request->only(
                     'first_name', 'last_name', 'email', 'city', 'phone_no',
@@ -220,6 +220,9 @@ class UserController extends Controller
             if ($request->submit == "Administrator") {
                 $admin = true;
                 return redirect()->route('admin.access.admin.index')->with(compact("admin"))->withFlashSuccess(trans('alerts.backend.users.updated'));
+            } elseif ($request->submit == "Support") {
+                $support = true;
+                return redirect()->route('admin.access.support.index')->with(compact("support"))->withFlashSuccess(trans('alerts.backend.users.updated'));
             }
             return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated'));
         }

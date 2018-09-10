@@ -185,7 +185,7 @@
 <div class="box box-success">
     <div class="box-body">
         <div class="pull-left">
-            {{ link_to_route('admin.access.user.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
+            <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
         </div><!--pull-left-->
 
         <div class="pull-right">

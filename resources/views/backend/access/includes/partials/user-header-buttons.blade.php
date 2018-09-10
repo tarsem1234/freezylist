@@ -59,6 +59,8 @@ $user = 'all User';
          <li>{{ link_to_route('admin.access.business.create', trans('menus.backend.access.users.business_create')) }}</li>
          @elseif(\Request::route()->getName() == "admin.access.admin.index")
          <li>{{ link_to_route('admin.access.admin.create', trans('menus.backend.access.users.admin_create')) }}</li>
+         @elseif(\Request::route()->getName() == "admin.access.support.index")
+         <li>{{ link_to_route('admin.access.support.create', trans('menus.backend.access.users.support_create')) }}</li>
          @endif
          <li class="divider"></li>
          <li>{{ link_to_route('admin.access.user.deactivated', trans('menus.backend.access.users.deactivated')) }}</li>

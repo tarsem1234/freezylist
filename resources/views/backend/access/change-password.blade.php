@@ -7,13 +7,12 @@
     @if (count($user->roles) > 0)
     @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.business_management') }}
-    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.user_management') }}
-    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.admin_management') }}
-    <small>{{ trans('labels.backend.access.users.change_password') }}</small>
+    @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
+    Support Management
     @endif
     @endif
 </h1>
@@ -57,7 +56,7 @@
 <div class="box box-info">
    <div class="box-body">
       <div class="pull-left">
-         {{ link_to_route('admin.access.user.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
+         <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
       </div><!--pull-left-->
 
       <div class="pull-right">

@@ -9,7 +9,6 @@
 @section('page-header')
     <h1>
         {{ trans('labels.backend.access.users.management') }}
-        <small>{{ trans('labels.backend.access.users.deleted') }}</small>
     </h1>
 @endsection
 
@@ -28,10 +27,9 @@
                 <table id="users-table" class="table table-condensed table-hover">
                     <thead>
                         <tr>
-                            <th>{{ trans('labels.backend.access.users.table.last_name') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.first_name') }}</th>
+                            <th>#</th>
+                            <th>Full Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.created') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.last_updated') }}</th>
@@ -49,8 +47,8 @@
     {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 	<script>
-		$(function() {
-            $('#users-table').DataTable({
+            $(function() {
+            var userDel = $('#users-table').DataTable({
                 dom: 'lfrtip',
                 processing: false,
                 serverSide: true,
@@ -60,15 +58,15 @@
                     type: 'post',
                     data: {status: false, trashed: true, role:3},
                     error: function (xhr, err) {
-                        if (err === 'parsererror')
-                            location.reload();
+                        if (err === 'parsererror'){
+//                            location.reload();
+                        }
                     }
                 },
                 columns: [
-                    {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
-                    {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
+                    {"defaultContent": ''},
+                    {data: 'full_name', name: 'full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
-                    {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},
                     {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
                     {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
@@ -77,6 +75,12 @@
                 order: [[0, "asc"]],
                 searchDelay: 500
             });
+            
+            userDel.on( 'order.dt search.dt', function () {
+                userDel.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+                    cell.innerHTML = i+1;
+                } );
+            }).draw();
 
             $("body").on("click", "a[name='delete_user_perm']", function(e) {
                 e.preventDefault();

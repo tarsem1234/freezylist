@@ -95,7 +95,7 @@ class UserRepository extends BaseRepository
          * be able to differentiate what buttons to show for each row.
          */
         $dataTableQuery = $this->query()
-            ->with('roles')
+            ->with('roles', 'business_profile')
             ->select([
             config('access.users_table').'.id',
             config('access.users_table').'.first_name',

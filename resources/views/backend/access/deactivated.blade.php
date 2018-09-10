@@ -28,8 +28,7 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>{{ trans('labels.backend.access.users.table.last_name') }}</th>
-                            <th>{{ trans('labels.backend.access.users.table.first_name') }}</th>
+                            <th>Full Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
@@ -60,14 +59,14 @@
                     type: 'post',
                     data: {status: 0, trashed: false, role:3},
                     error: function (xhr, err) {
-                        if (err === 'parsererror')
-                            location.reload();
+                        if (err === 'parsererror'){
+//                            location.reload();
+                        }
                     }
                 },
                 columns: [
                     {"defaultContent": ''},
-                    {data: 'last_name', name: '{{config('access.users_table')}}.last_name'},
-                    {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
+                    {data: 'full_name', name: 'full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
                     {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},

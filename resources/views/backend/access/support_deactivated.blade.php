@@ -1,6 +1,6 @@
 @extends ('backend.layouts.app')
 
-@section ('title', trans('labels.backend.access.users.admin_management') . ' | ' . trans('labels.backend.access.users.admin_deactivated'))
+@section ('title', ('Support Management') . ' | ' . ('Support Deactivated'))
 
 @section('after-styles')
     {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -28,7 +28,7 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>User Name</th>
+                            <th>Full Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
@@ -57,7 +57,7 @@
                 ajax: {
                     url: '{{ route("admin.access.user.get") }}',
                     type: 'post',
-                    data: {status: 0, trashed: false, role: 1},
+                    data: {status: 0, trashed: false, role: 4},
                     error: function (xhr, err) {
                         if (err === 'parsererror'){
 //                            location.reload();
@@ -66,7 +66,7 @@
                 },
                 columns: [
                     {"defaultContent": ''},
-                    {data: 'full_name', name: '{{config('access.users_table')}}.full_name'},
+                    {data: 'full_name', name: 'full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
                     {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},

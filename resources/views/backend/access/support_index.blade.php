@@ -29,18 +29,20 @@
          <table id="users-table" class="table table-condensed table-hover">
             <thead>
                <tr>
-                  <th>User Name</th>
-                  <th>Email</th>
-                  <th>Confirmed</th>
-                  <th>Created</th>
-                  <th>Last Updated</th>
-                  <th>actions</th>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Confirmed</th>
+                    <th>Created</th>
+                    <th>Last Updated</th>
+                    <th>actions</th>
                </tr>
             </thead>
             <?php if( isset( $supportUsers) && count($supportUsers)>0) {?>
             <tbody>
-               @foreach( $supportUsers as  $supportUser)
+               @foreach( $supportUsers as $index=>$supportUser)
                <tr>
+                  <td>{{ $index+1 }}</td>
                   <td><?= getFullName($supportUser); ?></td>
                   <td>{{ $supportUser->email??"NA" }}</td>
                   <td>{{ ($supportUser->confirmed==1)?"Yes":"No" }}</td>
@@ -72,13 +74,16 @@
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 <script>
-   $(function () {
-      $('#users-table').DataTable({
-         dom: 'lfrtip',
-         processing: false,
-         serverSide: true,
-         autoWidth: false,
-         ajax: {
+    $(function () {
+        $('#users-table').DataTable({
+            dom: 'lfrtip',
+            autoWidth: false,
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            }
+        });
+        $.ajax ({
             url: '{{ route("admin.access.user.get") }}',
             type: 'post',
             data: {status: 1, trashed: false},
@@ -86,23 +91,13 @@
                if (err === 'parsererror')
                   location.reload();
             }
-         },
-         columns: [
-//              {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
-//              {data: 'email', name: '{{config('access.users_table')}}.email'},
-//              {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
-//              {data: 'city', name: '{{config('access.users_table')}}.city'},
-//              {data: 'phone_no.', name: '{{config('access.users_table')}}.phone_no.'},
-//              {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
-//              {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
- <?php if( isset( $supportUsers) && count($supportUsers)>0) {?>
-            {data: 'actions', name: 'actions', searchable: false, sortable: false}
- <?php } ?>
-         ],
-         order: [[0, "asc"]],
-         searchDelay: 500
-      });
-   });
+        });
+        columns: [
+            <?php if( isset( $supportUsers) && count($supportUsers)>0) {?>
+                       {data: 'actions', name: 'actions', searchable: false, sortable: false}
+            <?php } ?>
+        ]
+    });
 </script>
 @endsection  
 

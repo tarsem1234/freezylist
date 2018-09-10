@@ -66,33 +66,34 @@
 
 <script>
     $(function () {
-        $('#users-table').DataTable({
+        var usersTable = $('#users-table').DataTable({
             dom: 'lfrtip',
-            processing: false,
-            serverSide: true,
             autoWidth: false,
-            ajax: {
-                url: '{{ route("admin.access.user.get") }}',
-                type: 'post',
-                data: {status: 1, trashed: false},
-                error: function (xhr, err) {
-                    if (err === 'parsererror')
-                        location.reload();
-                }
-            },
-            columns: [
-//              {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
-//              {data: 'email', name: '{{config('access.users_table')}}.email'},
-//              {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
-//              {data: 'city', name: '{{config('access.users_table')}}.city'},
-//              {data: 'phone_no.', name: '{{config('access.users_table')}}.phone_no.'},
-//              {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
-//              {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
-                {data: 'actions', name: 'actions', searchable: false, sortable: false}
-            ],
-            order: [[0, "asc"]],
-            searchDelay: 500
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            }
         });
+        
+        setTimeout(function () {
+            $('.alert-success').fadeOut('fast');
+        }, 3000);
+        $(".actions").removeClass("sorting");
+        
+        $.ajax ({
+            url: '{{ route("admin.access.user.get") }}',
+            type: 'post',
+            data: {status: 1, trashed: false},
+            error: function (xhr, err) {
+                if (err === 'parsererror')
+                    location.reload();
+            }
+        });
+        columns: [
+            {data: 'actions', name: 'actions', searchable: false, sortable: false}
+        ]
+//        order: [[0, "asc"]],
+//        searchDelay: 500
     });
 </script>
 @endsection  

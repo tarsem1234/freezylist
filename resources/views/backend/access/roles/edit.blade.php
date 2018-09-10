@@ -5,7 +5,6 @@
 @section('page-header')
     <h1>
         {{ trans('labels.backend.access.roles.management') }}
-        <small>{{ trans('labels.backend.access.roles.edit') }}</small>
     </h1>
 @endsection
 
@@ -70,11 +69,11 @@
         <div class="box box-success">
             <div class="box-body">
                 <div class="pull-left">
-                    {{ link_to_route('admin.access.role.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
+                    <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
                 </div><!--pull-left-->
 
                 <div class="pull-right">
-                    {{ Form::submit(trans('buttons.general.crud.update'), ['class' => 'btn btn-success btn-xs']) }}
+                    <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Update</a>
                 </div><!--pull-right-->
 
                 <div class="clearfix"></div>

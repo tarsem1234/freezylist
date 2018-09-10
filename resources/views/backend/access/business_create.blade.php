@@ -5,7 +5,6 @@
 @section('page-header')
 <h1>
    {{ trans('labels.backend.access.users.business_management') }}
-   <small>{{ trans('labels.backend.access.users.business_create') }}</small>
 </h1>
 @endsection
 
@@ -13,7 +12,7 @@
 {{ Form::open(['route' => 'admin.access.business.store', 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
 <div class="box box-success">
    <div class="box-header with-border">
-      <h3 class="box-title">{{ trans('labels.backend.access.users.create') }}</h3>
+      <h3 class="box-title">{{ trans('labels.backend.access.users.business_create') }}</h3>
 
       <div class="box-tools pull-right">
          @include('backend.access.includes.partials.user-header-buttons')
@@ -100,7 +99,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-          <button type="submit" value="Create" name="submit" class="btn btn-success btn-xs" >Create</button>
+          <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

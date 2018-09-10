@@ -27,7 +27,8 @@
                 <table id="users-table" class="table table-condensed table-hover">
                     <thead>
                         <tr>
-                            <th>User Name</th>
+                            <th>#</th>
+                            <th>Full Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.created') }}</th>
@@ -46,8 +47,8 @@
     {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
 
 	<script>
-		$(function() {
-            $('#users-table').DataTable({
+            $(function() {
+            var adminDel = $('#users-table').DataTable({
                 dom: 'lfrtip',
                 processing: false,
                 serverSide: true,
@@ -62,7 +63,8 @@
                     }
                 },
                 columns: [
-                    {data: 'full_name', name: '{{config('access.users_table')}}.full_name'},
+                    {"defaultContent": ''},
+                    {data: 'full_name', name: 'full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},
                     {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
@@ -72,6 +74,12 @@
                 order: [[0, "asc"]],
                 searchDelay: 500
             });
+            
+            adminDel.on( 'order.dt search.dt', function () {
+                adminDel.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+                    cell.innerHTML = i+1;
+                } );
+            }).draw();
 
             $("body").on("click", "a[name='delete_user_perm']", function(e) {
                 e.preventDefault();

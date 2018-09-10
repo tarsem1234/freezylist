@@ -61,13 +61,16 @@ class UserPasswordController extends Controller
     {
         $this->users->updatePassword($user, $request->only('password'));
 
-        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
-            return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
-        }
-        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2'))) && !$user->hasRole(config('constant.user_type.4')) ) {
             return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
         }
-        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3')) && !$user->hasRole(config('constant.user_type.4'))) {
+            return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        }
+        if ($user->hasRole(config('constant.user_type.4')) && !$user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            return redirect()->route('admin.access.support.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3')) && $user->hasRole(config('constant.user_type.4'))) {
             return redirect()->route('admin.access.admin.index')->withFlashSuccess(trans('alerts.backend.users.updated_password'));
         }
 

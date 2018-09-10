@@ -28,7 +28,7 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>User Name</th>
+                            <th>Full Name</th>
                             <th>{{ trans('labels.backend.access.users.table.email') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.confirmed') }}</th>
                             <th>{{ trans('labels.backend.access.users.table.roles') }}</th>
@@ -66,7 +66,7 @@
                 },
                 columns: [
                     {"defaultContent": ''},
-                    {data: 'full_name', name: '{{config('access.users_table')}}.full_name'},
+                    {data: 'full_name', name: 'full_name'},
                     {data: 'email', name: '{{config('access.users_table')}}.email'},
                     {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
                     {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false},

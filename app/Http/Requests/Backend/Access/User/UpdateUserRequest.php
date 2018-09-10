@@ -35,7 +35,7 @@ class UpdateUserRequest extends Request
                 'city' => 'required|max:15',
             ];
         }
-        if ($this->submit == "Administrator") {
+        if ($this->submit == "Administrator" || $this->submit == "Support") {
             return [
                 'first_name' => 'required|max:191',
                 'last_name' => 'required|max:191',

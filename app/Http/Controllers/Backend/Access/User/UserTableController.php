@@ -43,6 +43,12 @@ class UserTableController extends Controller
         }
         return Datatables::of($users)
                 ->escapeColumns(['first_name', 'last_name', 'email'])
+                ->addColumn('company_name', function($user){
+                    return getFullName($user);
+                })
+                ->addColumn('full_name', function($user){
+                    return getFullName($user);
+                })
                 ->editColumn('confirmed',
                     function ($user) {
                     return $user->confirmed_label;

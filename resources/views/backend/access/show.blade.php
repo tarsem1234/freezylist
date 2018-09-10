@@ -7,13 +7,12 @@
     @if (count($user->roles) > 0)
     @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.business_management') }}
-    <small>{{ trans('labels.backend.access.users.business_view') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.user_management') }}
-    <small>{{ trans('labels.backend.access.users.view') }}</small>
     @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.admin_management') }}
-    <small>{{ trans('labels.backend.access.users.admin_view') }}</small>
+    @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
+    Support Management
     @endif
     @endif
 </h1>
@@ -29,6 +28,8 @@
         <h3 class="box-title">{{ trans('labels.backend.access.users.view') }}</h3>
         @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
         <h3 class="box-title">{{ trans('labels.backend.access.users.admin_view') }}</h3>
+        @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
+        <h3 class="box-title">View Support</h3>
         @endif
         @endif
 

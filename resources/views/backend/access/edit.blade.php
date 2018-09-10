@@ -11,6 +11,8 @@
     {{ trans('labels.backend.access.users.user_management') }}
     @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
     {{ trans('labels.backend.access.users.admin_management') }}
+    @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
+    Support Management
     @endif
     @endif
 </h1>
@@ -25,6 +27,8 @@
         <h3 class="box-title">{{ trans('labels.backend.access.users.edit') }}</h3>
         @elseif($role->name == config('constant.user_type.2') )
         <h3 class="box-title">Edit Business User</h3>
+        @elseif($role->name == config('constant.user_type.4') )
+        <h3 class="box-title">Edit Support User</h3>
         @else
         <h3 class="box-title">Edit Admin User</h3>
         @endif
@@ -97,7 +101,7 @@
 
         @endif
         <!--Edit Simple User-->
-        @if($role->name == config('constant.user_type.1'))
+        @if($role->name == config('constant.user_type.1') || $role->name == config('constant.user_type.4'))
         <div class="form-group">
             {{ Form::label('first_name', trans('validation.attributes.backend.access.users.first_name'), ['class' => 'col-lg-2 control-label']) }}
 
@@ -131,7 +135,7 @@
         </div><!--form control-->
         @endif
 
-        @if($role->name == config('constant.user_type.3') || $role->name == config('constant.user_type.1'))
+        @if($role->name == config('constant.user_type.3') || $role->name == config('constant.user_type.1') || $role->name == config('constant.user_type.4'))
         <div class="form-group">
             {{ Form::label('email', trans('validation.attributes.backend.access.users.email'), ['class' => 'col-lg-2 control-label']) }}
             <div class="col-lg-10">
@@ -238,7 +242,8 @@
                     @endif
                 </div><!--permission list-->
                 @endif
-                @elseif($role->id == config('constant.inverse_user_type.Administrator'))
+                @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
+                @if($role->id == config('constant.inverse_user_type.Administrator'))
                 
                 <input type="hidden" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
 
@@ -265,6 +270,34 @@
                     @endif
                 </div><!--permission list-->
                 @endif
+                @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
+                @if($role->id == config('constant.inverse_user_type.Support'))
+                <input type="hidden" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
+
+
+                <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
+                    (
+                    <span class="show-text">{{ trans('labels.general.show') }}</span>
+                    <span class="hide-text hidden">{{ trans('labels.general.hide') }}</span>
+                    {{ trans('labels.backend.access.users.permissions') }}
+                    )
+                </a>
+                <br/>
+                <div class="permission-list hidden" data-role="role_{{$role->id}}">
+                    @if ($role->all)
+                    {{ trans('labels.backend.access.users.all_permissions') }}<br/><br/>
+                    @else
+                    @if (count($role->permissions) > 0)
+                    <blockquote class="small">{{-- --}}@foreach ($role->permissions as $perm){{-- --}}{{$perm->display_name}}<br/>
+                        @endforeach
+                    </blockquote>
+                    @else
+                    {{ trans('labels.backend.access.users.no_permissions') }}<br/><br/>
+                    @endif
+                    @endif
+                </div><!--permission list-->
+                @endif
+                @endif
 
                 @endforeach
                 @else
@@ -288,6 +321,9 @@
             @endif
             @if($role->id == config('constant.inverse_user_type.Administrator') )
             <button type="submit" value="Administrator" name="submit" class="btn btn-success btn-xs">Update</button>
+            @endif
+            @if($role->id == config('constant.inverse_user_type.Support') )
+            <button type="submit" value="Support" name="submit" class="btn btn-success btn-xs">Update</button>
             @endif
             @if($role->id == config('constant.inverse_user_type.User') )
             {{ Form::submit(trans('buttons.general.crud.update'), ['class' => 'btn btn-success btn-xs']) }}

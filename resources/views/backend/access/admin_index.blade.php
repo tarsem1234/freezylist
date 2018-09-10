@@ -26,23 +26,27 @@
          <table id="users-table" class="table table-condensed table-hover">
             <thead>
                <tr>
-                  <th>User Name</th>
-                  <th>Email</th>
-                  <th>Confirmed</th>
-                  <th>Created</th>
-                  <th>Last Updated</th>
-                  <th>actions</th>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Confirmed</th>
+                    <th>Created</th>
+                    <th>Last Updated</th>
+                    <th>actions</th>
                </tr>
             </thead>
             @if( isset( $adminUsers) )
             <tbody>
-               @foreach( $adminUsers as  $adminUser)
+               @foreach( $adminUsers as $index=>$adminUser)
                <tr>
                   @if($adminUser->user_profile)
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $adminUser->user_profile->full_name??"NA" }}</td>
                   @elseif($adminUser->business_profile)
+                  <td>{{ $index+1 }}</td>
                   <td>{{ $adminUser->business_profile->company_name??"NA" }}</td>
                   @else
+                  <td>{{ $index+1 }}</td>
                   <td>{{$adminUser->first_name . ' '.$adminUser->last_name??"NA"}}</td>
                   @endif
                   <td>{{ $adminUser->email??"NA" }}</td>
@@ -68,12 +72,15 @@
 
 <script>
    $(function () {
-      $('#users-table').DataTable({
-         dom: 'lfrtip',
-         processing: false,
-         serverSide: true,
-         autoWidth: false,
-         ajax: {
+        $('#users-table').DataTable({
+            dom: 'lfrtip',
+            autoWidth: false,
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            }
+       });
+        $.ajax ({
             url: '{{ route("admin.access.user.get") }}',
             type: 'post',
             data: {status: 1, trashed: false},
@@ -81,21 +88,11 @@
                if (err === 'parsererror')
                   location.reload();
             }
-         },
+        });
          columns: [
-//              {data: 'first_name', name: '{{config('access.users_table')}}.first_name'},
-//              {data: 'email', name: '{{config('access.users_table')}}.email'},
-//              {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'},
-//              {data: 'city', name: '{{config('access.users_table')}}.city'},
-//              {data: 'phone_no.', name: '{{config('access.users_table')}}.phone_no.'},
-//              {data: 'created_at', name: '{{config('access.users_table')}}.created_at'},
-//              {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'},
             {data: 'actions', name: 'actions', searchable: false, sortable: false}
-         ],
-         order: [[0, "asc"]],
-         searchDelay: 500
-      });
-   });
+         ]
+    });
 </script>
 @endsection  
 

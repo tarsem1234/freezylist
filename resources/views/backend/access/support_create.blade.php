@@ -1,6 +1,6 @@
 @extends ('backend.layouts.app')
 
-@section ('title', trans('labels.backend.access.users.management') . ' | ' . trans('labels.backend.access.users.create'))
+@section ('title', ('Support Management') . ' | ' . ('Support Create'))
 
 @section('page-header')
 <h1>
@@ -118,7 +118,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-          <button type="submit" name="submit" class="btn btn-success btn-xs" value="Administrator">{{trans('buttons.general.crud.create')}}</button>
+          <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>
