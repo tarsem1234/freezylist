@@ -214,7 +214,10 @@ body {
         padding-bottom: 30px;
     }
     .about-freezylist-div {
-        .container {     
+        .container {
+            h4{ 
+                margin: 0px; 
+            }
             .btn-read-more { 
                 padding-top:10px;
                 padding-bottom:30px;
@@ -286,7 +289,11 @@ body {
 }
 
 @media screen and (max-width: 767px) {
-
+    .contact-page{
+        padding-bottom: 0;
+        margin-top: 0;
+        margin-bottom: 10px;
+    } 
     .about-freezylist-book-div{
         .container{
             h2 {

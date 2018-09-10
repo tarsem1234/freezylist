@@ -52,7 +52,6 @@
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
                 <div class="col-sm-12 col-xs-12">
                     <img src="../../img/frontend/home_icon.png" class="img-responsive">
-
                     <h2>Our vision </h2>
                     <h4>Create an economic shift in how real property is exchanged!</h4>
                     <p>We envision a reality in which property <span>owners are free to choose 
@@ -152,12 +151,14 @@
         </div>
     </div>
     <div class="full-img-link layer">
-        <div class="container">
-            <div class="col-sm-12 nested-div">
-                <p>Full Image:<a>http://freezylist.com/images/EC Narwhal.jpg</a></p>
+        <div class="col-sm-12">
+            <div class="nested-div text-center margin-bottom">
+                <p>Full Image
+                <a href="{{asset('img/frontend/EC Narwhal.jpg')}}" class="img-responsive" target='_blank' >{{asset('img/frontend/EC Narwhal.jpg')}}</a></p>
             </div>
         </div>
-    </div> 
+    </div>
+    
     <div class="upper-footer-row">
         <div class="container">
             <div class="col-sm-12 nested-div">

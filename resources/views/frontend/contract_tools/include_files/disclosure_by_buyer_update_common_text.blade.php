@@ -1,14 +1,14 @@
  <div class="form-group"> 
     <h5 class="col-sm-12"> 1. Property age: </h5>
     <div class="col-sm-12">
-        <input type="text" class="form-control" disabled="disabled" value="{{($diffInYears >= 1)? $diffInYears :''}}">
+        <input type="text" class="form-control" disabled="disabled" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}"> 
     </div>
 </div>
 
 <div class="form-group">                                    
     <div class="col-sm-12">
         <h5>2. Date seller acquired the property: </h5>
-        <input type="text" class="form-control" disabled="disabled"  value="{{$property->disclosure->date_added??''}}">
+        <input type="text" class="form-control" disabled="disabled"  value="{{$property->disclosure->date_added??''}}"> 
     </div>
 </div>
 
