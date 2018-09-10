@@ -43,10 +43,15 @@ class ServiceController extends Controller
      */
     public function store(ServiceRequest $request)
     {
+        $this->validate($request,
+            [
+            'industry' => 'required',
+            'service' => 'required|max:191',
+        ]);
         $checkIfService = Service::where('service', $request->service)->where('industry_id',
-                $request->id)->first();
+                $request->industry)->first();
         if (count($checkIfService) > 0) {
-            return redirect()->route('admin.services.create')->with('flash_warning',
+            return redirect()->route('admin.services.create')->with('flash_danger',
                     'Service already exists.');
         }
         $checkIfIndustry       = Industry::where('id', $request->industry)->first();
@@ -84,7 +89,6 @@ class ServiceController extends Controller
         if ($id) {
             $industries = Industry::get();
             $service    = Service::where('id', $id)->with('industry')->first();
-//            dd($service->toArray());
 
             return view('backend.service.create',
                 ['service' => $service, 'industries' => $industries]);
@@ -100,29 +104,19 @@ class ServiceController extends Controller
      */
     public function update(Request $request, $id)
     {
-//        dd($request->all());
         $this->validate($request,
             [
-//            'industry' => 'required',
             'service' => 'required',
         ]);
-
-//check industry.
+//        dd($request->all());
         if ($request->industry) {
-//check service if exists.
-            $checkIfService = Service::where('service', $request->service)->where('industry_id',
-                    $request->id)->first();
-            if (count($checkIfService) > 0) {
-                return redirect()->route('admin.services.create')->with('flash_warning',
-                        'Service already exists.');
-            }
-            $checkIfIndustry      = Industry::where('id', $request->industry)->first();
-            $input['industry_id'] = $checkIfIndustry->id;
+            $input['industry_id'] = $request->industry;
         }
 
         $input['service'] = $request->service;
 //update fields
-        if (Service::where('id', $id)->update($input)) {
+        if (Service::where('id', $id)->exists()) {
+            Service::where('id', $id)->update($input);
 
             return redirect()->route('admin.services.index')->with('flash_success',
                     'Service updated successfully.');

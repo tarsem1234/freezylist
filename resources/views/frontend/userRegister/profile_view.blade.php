@@ -26,30 +26,30 @@
                                 <ul class="nav">
                                     <li>
                                         <p>
-                                           <span><i class="fa fa-user-circle" aria-hidden="true"></i></span>
-                                            {{$user->user_profile->full_name}}
+                                            <span><i class="fa fa-user-circle" aria-hidden="true"></i></span>
+                                            {{$user->user_profile->full_name??$user->business_profile->company_name??$user->full_name??""}}
                                         </p>
                                     </li>
                                     <li>
                                         <p>
                                             <span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
-                                             {{$user->email}}
+                                            {{$user->email??"NA"}}
                                         </p>
                                     </li>
 
                                     <li>
                                         <p>
                                             <span><i class="fa fa-phone" aria-hidden="true"></i></span>
-                                             {{$user->phone_no}}
+                                            {{$user->phone_no??"NA"}}
                                         </p>
                                     </li>
 
                                     <li>
                                         <p>
-                                    <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i></span>
-                                             <span class="fdcfg">{{$user->user_profile->address}}</span>
+                                            <span><i class="fa fa-paper-plane-o" aria-hidden="true"></i></span>
+                                            <span class="fdcfg">{{$user->user_profile->address??"NA"}}</span>
                                         </p>
-                                        </li>
+                                    </li>
                                 </ul>
                             </div>
                             <!-- END MENU -->

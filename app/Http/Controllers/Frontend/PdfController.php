@@ -8,6 +8,7 @@ use Dompdf\Dompdf;
 use App\Models\Property;
 use Auth;
 use View;
+use Carbon\Carbon;
 
 class PdfController extends Controller
 {
@@ -26,7 +27,7 @@ class PdfController extends Controller
         $view     = View::make('pdf.lead_based_paint_hazards',
                 compact('property'));
         $contents = $view->render();
-        $dompdf = new Dompdf();
+        $dompdf   = new Dompdf();
         $dompdf->loadHtml($contents);
         $dompdf->render();
 
@@ -39,12 +40,17 @@ class PdfController extends Controller
     {
         if ($id) {
             $property = Property::where('id', $id)
-                    ->select('lead_based', 'lead_based_report')->first();
+                    ->with('architechture', 'disclosure')->first();
         }
-        $view     = View::make('pdf.property_disclosure',
-                compact('property'));
+        $diffInYears = null;
+        if (isset($property) && $property) {
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+        }
+        $view     = View::make('pdf.property_disclosure', compact('property'));
         $contents = $view->render();
-        $dompdf = new Dompdf();
+        $dompdf   = new Dompdf();
         $dompdf->loadHtml($contents);
         $dompdf->render();
 

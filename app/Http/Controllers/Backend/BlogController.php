@@ -42,28 +42,29 @@ class BlogController extends Controller
         if ($slug == '') {
             return back()->withFlashDanger(trans('alerts.blog.createFailed'));
         } else {
-            $checkSlug = Blog::where('slug', $slug)->count();
 
-            if ($checkSlug == 0) {
-                $timestamp         = str_replace([' ', ':'], '-',
-                    Carbon::now()->toDateTimeString());
-                $document          = Storage::disk('public')->put($timestamp,
-                    $input['blog_image']);
-                $blog              = new Blog;
-                $blog->title       = $input['blog_title'];
-                $blog->slug        = $slug;
-                $blog->description = $input['blog_description'];
-                $blog->content     = $input['blog_content'];
-                $blog->image       = $document;
-                if ($blog->save()) {
-
-                    return redirect()->route('admin.blogs.index')->with('flash_success',
-                            'Blog saved successfully.');
-                }
-
-                return redirect()->route('backend.blogs.create')->with('flash_danger',
-                        'Blog not saved.');
+            if (Blog::where('slug', $slug)->exists()) {
+                $slug = $slug.'-'.rand('999', '9999');
             }
+
+            $timestamp         = str_replace([' ', ':'], '-',
+                Carbon::now()->toDateTimeString());
+            $document          = Storage::disk('public')->put($timestamp,
+                $input['blog_image']);
+            $blog              = new Blog;
+            $blog->title       = $input['blog_title'];
+            $blog->slug        = $slug;
+            $blog->description = $input['blog_description'];
+            $blog->content     = $input['blog_content'];
+            $blog->image       = $document;
+            if ($blog->save()) {
+
+                return redirect()->route('admin.blogs.index')->with('flash_success',
+                        'Blog saved successfully.');
+            }
+
+            return redirect()->route('backend.blogs.create')->with('flash_danger',
+                    'Blog not saved.');
         }
     }
 
@@ -118,7 +119,7 @@ class BlogController extends Controller
         if ($id) {
             $blog = Blog::where('id', $id)->with('comments')->latest()->first();
 //            dd($blogs->toArray());
-            
+
             return view('backend.blog.comment', compact('blog'));
         }
     }

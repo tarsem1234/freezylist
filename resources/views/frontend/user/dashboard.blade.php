@@ -13,9 +13,7 @@
                     <div class="right-dashboard-div-text">
                         <div class="right-content-div">
                             <h4>My Dashboard</h4>
-                            @if(isset($user->user_profile))
-                            <h6>Hello, {{ $user->user_profile->full_name }}</h6>
-                            @endif
+                            <h6>Hello, {{ getFullName($user) }}</h6>
                             <h5 class="m-zero">From your My Account Dashboard you have the ability to view a snapshot of your recent account activity and update your account information. Select a link below to view or edit information.</h5>
                         </div>
                     </div>
@@ -38,11 +36,7 @@
                                     <tbody>
                                         <tr>
                                         <th width="30%"><span><i class="fa fa-user-circle" aria-hidden="true"></i></span>Name</th>
-                                        @if($logged_in_user->phone_no)
-                                        <td width="50%">{{ $logged_in_user->name }}</td>
-                                        @else
-                                        <td width="50%">NA</td>
-                                        @endif
+                                        <td width="50%">{{ getFullName($user) }}</td>
                                         </tr>
                                         <tr>
                                         <th width="30%"><span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>Email</th>

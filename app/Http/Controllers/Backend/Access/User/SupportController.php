@@ -25,7 +25,7 @@ class SupportController extends Controller
         $supportUsers = User::whereHas('roles',
                     function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.Support'));
-                })->get();
+                })->where('status',1)->get();
 
         return view('backend.access.support_index', compact('supportUsers'));
     }

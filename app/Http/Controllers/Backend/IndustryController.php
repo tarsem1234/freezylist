@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Industry;
+use App\Models\Service;
 
 class IndustryController extends Controller
 {
@@ -39,7 +40,8 @@ class IndustryController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
+        $this->validate($request,
+            [
             'industry' => 'required',
         ]);
 
@@ -94,16 +96,19 @@ class IndustryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->validate($request, [
+        $this->validate($request,
+            [
             'industry' => 'required',
         ]);
 //        dd($request->all());
         $input['industry'] = $request->industry;
         if (Industry::where('id', $id)->update($input)) {
 
-            return redirect()->route('admin.industries.index')->with('flash_success','Industry updated successfully.');
+            return redirect()->route('admin.industries.index')->with('flash_success',
+                    'Industry updated successfully.');
         }
-        return redirect()->back()->with('flash_success','Industry Updation Failed.');
+        return redirect()->back()->with('flash_success',
+                'Industry Updation Failed.');
     }
 
     /**
@@ -115,13 +120,13 @@ class IndustryController extends Controller
     public function destroy($id)
     {
         if (Industry::where('id', $id)->delete()) {
+            Service::where('industry_id', $id)->delete();
 
-            return response()->json(['success'=>true, 'message'=>'Industry deleted successfully'],200);
-//            return redirect()->route('admin.industries.index')->with('flash_success',
-//                    'Industry deleted successfully.');
+            return response()->json(['success' => true, 'message' => 'Industry deleted successfully'],
+                    200);
         }
 
-        return response()->json(['success'=>true, 'message'=>'Industry Deletion Failed'],500);
-//        return redirect()->back()->with('flash_danger', 'Industry Deletion Failed.');
+        return response()->json(['success' => true, 'message' => 'Industry Deletion Failed'],
+                500);
     }
 }
