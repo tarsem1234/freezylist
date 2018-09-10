@@ -242,7 +242,7 @@
         </div>
         <div class="col-sm-12 nested-divs first-img-row">
             @foreach($search as $srch)
-            <div class="col-sm-6 images">
+            <div class="col-lg-6 col-md-12 col-sm-12 images">
                 <?php if ($srch->images->count()) { ?>
                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                 <?php } else { ?>
@@ -304,7 +304,7 @@
                         <h4>Search your House</h4>
                     </div>
 
-                    <div class="col-sm-9 left-div">
+                    <div class="col-sm-9 col-xs-12 left-div">
                         @foreach($search as $srch)
                         <div class="col-sm-12 left-div-row">
                             <div class="col-sm-7 image-div">
@@ -359,7 +359,7 @@
                         </div>
                         @endforeach
                     </div>
-                    <div class="col-sm-3 right-div">
+                    <div class="col-sm-3 col-xs-12 right-div">
                         <div class="col-sm-12 nested-div">
                             <div class="explore-products">
                                 <div class="col-sm-12 bg-black">

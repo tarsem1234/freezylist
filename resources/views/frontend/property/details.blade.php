@@ -84,8 +84,6 @@
         <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
             <a class="btn" id="direction-btn">Get Directions</a>
         </div>
-
-
         @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
         <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
             @if(!Auth::check())
@@ -111,7 +109,6 @@
         </div>
     </div>
 </div>
-
 <div class="row map-view sale-rent-detail">
     <div class="col-sm-12 img-map">
         <!--<div id="map"></div>-->
@@ -146,7 +143,6 @@
             </ul>
         </div>
     </div>
-
     <div class="overview-schools-photos">
         <div class="col-sm-12" id="overview-details">
             <div class="all-headings-values">
@@ -460,10 +456,10 @@
                 </div>
             </div>
             <!--<div class="row">-->
-            <?php if($property->favorites->count() == 0){ ?>
-            <div class="btn-favorite"> 
-                <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
-            </div>  
+            <?php if ($property->favorites->count() == 0) { ?>
+                <div class="btn-favorite"> 
+                    <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
+                </div>  
             <?php } ?>
         </div>
         <div id="schools-details">

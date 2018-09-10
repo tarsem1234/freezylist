@@ -22,7 +22,6 @@
             <?php } ?>    
         </div>
     </div>
-
     <div class="col-sm-8 col-xs-12 right-div-data"> 
         @if( isset($vacation) )
         <div class="col-sm-12 additional-features-row">
@@ -60,7 +59,6 @@
                 </tbody>
             </table>
         </div>
-
         <div class="col-md-6 col-sm-12 right-div table-responsive no-padding">
             <table class="table">
                 <tbody>
@@ -99,7 +97,6 @@
         </div>
     </div>
 </div>
-
 <div class="row all-details-div bg-white-border">
     <div class="price-property-info-tabs">
         <div class="col-sm-12 price-heading">
@@ -111,7 +108,6 @@
                 <a href="#" class="btn btn-contact-seller">Contact Seller</a>
                 @endif
             </div>
-
         </div>
         <div class="col-sm-12 property-info-tabs">
             <ul id="ere-features-tabs" class="nav nav-tabs ">
@@ -122,7 +118,6 @@
             </ul>
         </div>
     </div>
-
     <div class="overview-schools-photos">
         <div class="col-sm-12" id="overview-details" style="">
             <div class="all-headings-values">
@@ -265,7 +260,7 @@ $(document).ready(function () {
     $('#ere-features-tabs a').on('click', function () {
         var $this = $(this);
         $('#' + $this.attr('data-show')).show().siblings().hide();
-    }); 
+    });
     $("#owl-carousel").owlCarousel({
         responsive: {
             0: {

@@ -285,7 +285,7 @@
                         <?php } ?>
                         <h4>Search your House</h4>
                     </div>
-                    <div class="col-sm-9 left-div">
+                    <div class="col-sm-9 col-xs-12 left-div">
                         @foreach($search as $srch)
                         <div class="col-sm-12 left-div-row">
                             <div class="col-sm-7 image-div">
@@ -329,10 +329,10 @@
                                     </table>
                                 </div>
                                 <div class="col-sm-12 rent-list-price">
-                                    <div class="col-sm-6 rent">
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 rent">
                                         <p>For Rent</p>
                                     </div>
-                                    <div class="col-sm-6 list-price">
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
                                         <p>List Price :&nbsp;<span>${{$srch->price}}</span></p>
                                     </div>
                                 </div>
@@ -340,7 +340,7 @@
                         </div>
                         @endforeach
                     </div>
-                    <div class="col-sm-3 right-div">
+                    <div class="col-sm-3 col-xs-12 right-div">
                         <div class="col-sm-12 nested-div">
                             <div class="explore-products">
                                 <div class="col-sm-12 bg-black">
@@ -359,7 +359,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 nested-div">
-                            <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
+                            <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive image">
                             <div class="buyers-div">
                                 <h2>Buyers</h2>
                                 <p>Find your dream home with us</p>
@@ -369,7 +369,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 nested-div p-bottom-0">
-                            <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
+                            <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive image">
                             <div class="sellers-div">
                                 <h2>Sellers</h2>
                                 <div class="btn-more-info">
