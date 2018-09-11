@@ -226,13 +226,13 @@
                 <div class="col-sm-12 adress-home-type">
                     <ul>
                         <div class="left-text">
-                            <li class="address">{{ $srch->price }}</li>
-                            <li class="address">{{ $srch->property_name }}</li>
+                            <li class="address">{{ $srch->price??"NA" }}</li>
+                            <li class="address">{{ $srch->property_name??"NA" }}</li>
                             <li class="address"><?php echo findCountry($srch->country_id); ?></li>
                         </div>
                         <div style="float:right;" class="right-text">
                             <li class="home-type">{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</li><br>
-                            <li class="city">{{ $srch->city }}</li>
+                            <li class="city">{{ $srch->city??"NA" }}</li>
                         </div>
                     </ul>
                 </div>
@@ -244,10 +244,10 @@
                                     <p><i class="fa fa-square color-black" aria-hidden="true"></i>500&nbsp;SqFt</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
-                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms}}</p>
+                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
-                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms}}</p>
+                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms??"NA"}}</p>
                                 </td>
                             </tr>
                         </tbody>
@@ -272,8 +272,8 @@
                     </div>
                     <div class="col-sm-9 col-xs-12 left-div">
                         @foreach($search as $srch)
-                        <div class="col-sm-12 left-div-row">
-                            <div class="col-sm-7 image-div">
+                        <div class="col-sm-12 col-xs-12 left-div-row">
+                            <div class="col-sm-7 col-xs-12 image-div">
                                 <?php if ($srch->images->count()) { ?>
                                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                                 <?php } else { ?>
@@ -283,9 +283,9 @@
                                     <a href="{{ route('frontend.vacationDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
                                 </div>
                             </div>
-                            <div class="col-sm-5 text-div">
+                            <div class="col-sm-5 col-xs-12 text-div">
                                 <div class="address-townhouse">
-                                    <h3 class="townhouse">{{ $srch->property_name }}</h3>
+                                    <h3 class="townhouse">{{ $srch->property_name??"NA" }}</h3>
                                     <p>{{ $srch->city }},<?php echo findCountry($srch->country_id); ?>,<?php echo findRegion($srch->region_id); ?></p>
                                 </div>
                                 <div class="state-plot-home">
@@ -300,24 +300,24 @@
                                         <tbody>
                                             <tr>
                                                 <td>
-                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms}}</p>
+                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>
                                                 </td>
                                                 <td>
-                                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms}}</p>
+                                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms??"NA"}}</p>
                                                 </td>
                                                 <td>
-                                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->sleeps}}</p>
+                                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->sleeps??"NA"}}</p>
                                                 </td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
-                                <div class="col-sm-12 rent-list-price">
-                                    <div class="col-sm-6 rent">
+                                <div class="col-sm-12 col-xs-12 rent-list-price">
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 rent">
                                         <p>For Rent</p>
                                     </div>
-                                    <div class="col-sm-6 list-price">
-                                        <p>$&nbsp;{{$srch->price}}</p>
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
+                                        <p>$&nbsp;{{$srch->price??"NA"}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -325,12 +325,12 @@
                         @endforeach
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">
-                        <div class="col-sm-12 nested-div">
+                        <div class="col-sm-12 col-xs-12 nested-div">
                             <div class="explore-products">
-                                <div class="col-sm-12 bg-black">
+                                <div class="col-sm-12 col-xs-12 bg-black">
                                     <h2>Explore other &nbsp;<span>Products</span></h2>
                                 </div>
-                                <div class="col-sm-12 bg-white">
+                                <div class="col-sm-12 col-xs-12 bg-white">
                                     <div class="text">
                                         <p><i class="fa fa-key" aria-hidden="true"></i>
                                             For Sale Products</p>
@@ -342,7 +342,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 nested-div">
+                        <div class="col-sm-12 col-xs-12 nested-div">
                             <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
                             <div class="buyers-div">
                                 <h2>Buyers</h2>
@@ -352,7 +352,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 nested-div p-bottom-0">
+                        <div class="col-sm-12 col-xs-12 nested-div p-bottom-0">
                             <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
                             <div class="sellers-div">
                                 <h2>Sellers</h2>
@@ -370,11 +370,13 @@
         </div>
     </div>
     <div class="row how-it-works-row">
-        <div class="col-sm-12 nested-div">
+        <div class="col-sm-12 col-xs-12 nested-div">
             @include('frontend.common-home-icon.common_home_icon')
             <h2>How it works</h2>
             <h4>Simple Solution - Amazing Results!</h4>
-            <img src="{{URL::asset('/img/frontend/work.jpg')}}" alt="work img" class="img-responsive img-work">
+            <div class="img-work-div">
+                <img src="{{URL::asset('/img/frontend/work.jpg')}}" alt="work img" class="img-responsive img-work">
+            </div>
         </div>
     </div>
 </div>
@@ -470,8 +472,10 @@ $(document).ready(function () {
         });
         $('.filter-image').show();
         $('.filter-image').click(function () {
-            $('.form-search-property, .btn-clear-less-more-filetrs').toggle();
+            $('.form-search-property,.btn-clear-less-more-filetrs').toggle();
             $(".map-view").addClass("margin-top");
+            $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
+            $(".map-view,.list-view").addClass("margin-top");
 
         });
 <?php } ?>

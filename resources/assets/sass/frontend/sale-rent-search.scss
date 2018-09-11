@@ -7,15 +7,15 @@ body {
 }
 /*common-css-all-pages*/
 .margin-top {
-    margin-top:65px;
-    @media screen and (max-width:767px) {
-        margin-top:40px;
+    margin-top:65px !important;
+    @media screen and (max-width:1200px) {
+        margin-top:40px !important;
     }
 }
 .margin-bottom {
-    margin-bottom: 65px;
-    @media screen and (max-width:767px) {
-        margin-bottom:40px;
+    margin-bottom: 65px !important;
+    @media screen and (max-width:1200px) {
+        margin-bottom:40px !important;
     }
 } 
 /*end*/
@@ -269,7 +269,7 @@ body {
 }
 
 .map-view {
-    padding-bottom: 65px;
+    padding-bottom: 35px;
     display:none;
     margin:0;
     .img-map {
@@ -396,7 +396,6 @@ body {
                         }
                         .bg-green{
                             background-color: #91c815;
-
                         }
                         .bg-black {
                             background-color:#222222;
@@ -452,9 +451,14 @@ body {
         }
     }
 }
-@media screen and (max-width:767px) {
+@media screen and (max-width:1200px) {
     .map-view {
         padding-bottom:10px;
+    }
+}
+@media screen and (max-width:767px) {
+    .map-view {
+        padding-bottom:0px;
         .img-map {
             padding: 0 15px 40px 15px;
         }
@@ -462,10 +466,9 @@ body {
             .nested-divs { 
                 .images {
                     padding:0;
-                    padding-bottom: 30px !important;
+                    padding-bottom: 40px !important;
                 }
             }
-
         }
     }
 }
@@ -490,6 +493,7 @@ body {
                             line-height: 23px;
                         }
                         h4 {
+                            margin-bottom: 0;
                             color: #727272;
                             font-size: 14px;
                             font-weight: 400;
@@ -498,10 +502,11 @@ body {
                     }
                 }
                 .left-div {
+                    margin-bottom:25px;
                     .left-div-row {
                         background-color: #fff;
                         padding: 0 0;
-                        margin-bottom:50px;
+                        margin-bottom:40px;
                         .image-div {
                             img {
                                 width: 100%;
@@ -608,14 +613,22 @@ body {
                                     }
                                 }
                             }
-
+                            @media screen and (max-width:767px) {
+                                padding-left:15px !important;
+                                .rent-list-price {
+                                    .rent::after {
+                                        border-bottom: 50px solid #000;
+                                    }  
+                                }
+                            }
                         }
                         .image-div,.text-div {
                             padding: 15px 15px;
                         }
-
                     }
                     @media screen and (max-width:1200px) and (min-width:768px) {
+                        margin-top:40px !important;
+                        margin-bottom:0;
                         .left-div-row {
                             .text-div {
                                 .rent-list-price {
@@ -670,8 +683,18 @@ body {
                             }
                         }
                     }
+                    @media screen and (max-width:767px) {
+                        margin-top:40px !important;
+                        margin-bottom:0;
+                        .left-div-row {
+                            .text-div {
+                                padding-top: 0;
+                            }
+                        }
+                    }
                 }
                 .right-div {
+                    margin-bottom:45px;
                     .nested-div {
                         padding: 0 0;
                         padding-bottom: 20px;
@@ -739,7 +762,7 @@ body {
                                 color:  #ffffff;
                                 font-size: 25px;
                                 font-weight: 700;
-                                line-height: 20px;
+                                line-height: 22px;
                                 margin: 30px 0;
                             }
                             .btn-more-info {
@@ -797,7 +820,7 @@ body {
                             padding: 6px 0;
                             p {
                                 color:  #ffffff;
-                                font-size: 15px;
+                                font-size: 15px; 
                                 font-weight: 600;
                                 line-height: 18px;
                                 margin-bottom:0;
@@ -807,10 +830,9 @@ body {
                             }
                         }
                     }
-                    .p-bottom-0 {
-                        padding-bottom: 0;
-                    }
                     @media screen and (max-width:1200px) and (min-width: 768px) {
+                        margin-top: 40px !important;
+                        margin-bottom:20px;
                         padding-left:0;
                         .nested-div {
                             clear: both;
@@ -854,9 +876,16 @@ body {
                             }
                         }
                     }
+                    @media screen and (max-width:767px) {
+                        margin-top: 0px !important;
+                        margin-bottom:0;
+                        .nested-div {
+                            padding-bottom:40px;
+                        }
+                    }
                 }
                 .left-div,.right-div {
-                    margin: 65px 0;
+                    margin-top:65px;
                 }
             }
         }
@@ -887,9 +916,24 @@ body {
                 margin-top: 5px;
                 margin-bottom: 0;
             }
-            .img-work {
-                margin: 0 auto;
-                padding: 70px 0;
+            .img-work-div {
+                padding:65px 15px;
+                .img-work {
+                    margin: 0 auto;
+                }
+            }
+        }
+        @media screen and (max-width:767px) {
+            .nested-div {
+                .img-home-icon {
+                    padding-top: 40px;
+                } 
+                .img-work-div {
+                    padding:40px 15px;
+                    .img-work {
+                        margin: 0 auto;
+                    }
+                }
             }
         }
     }
