@@ -34,7 +34,7 @@
                                                     <!-- Modal content-->
                                                     <div class="modal-content text-center">
                                                         <div class="modal-body">
-                                                            <p>Are you sure you want to remove this user from your favorite list?</p>
+                                                            <p>Are you sure you want to delete this property?</p> 
                                                         </div>
                                                         <div class="text-center btns-green-blue text-center">
                                                             <a href="#" class="btn btn-green">Confirm</a>
@@ -84,7 +84,7 @@
                                                                 List Price : {{$property->price??'NA'}}
                                                             </td>
                                                             <td class="black">
-                                                                <a href="">more info</a>
+                                                                <a href="{{route('frontend.saleSearch')}}">PREVIEW LISTING</a>
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -93,8 +93,7 @@
 
                                             </div>
                                             <div class="col-md-12 col-sm-12 no-padding">
-                                                <div class="text-center">
-                                                    <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
+                                                <div class="text-center">                                                   
                                                     <a href="{{route('frontend.saleEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
                                                     <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>

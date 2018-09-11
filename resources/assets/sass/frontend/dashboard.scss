@@ -315,10 +315,10 @@ body {
     .btn-default {
         border-radius: 20px;
         color: #ffffff;  
-        font-size: 15px;
+        font-size: 13px;
         font-weight: 400;
         line-height: 10px;
-        padding: 15px 27px; 
+        padding: 12px 27px; 
         margin-bottom: 10px;  
         cursor: pointer;
         text-transform: uppercase; 
@@ -738,10 +738,10 @@ td.active {
         padding: 6px;
         position: relative;
         width: 50%;
-        font-size: 14px;
+        font-size: 14px; 
         text-align: center;
         a{
-            color: #fff;  
+            color: #fff;   
         }
     }
     .black {
@@ -845,17 +845,17 @@ td.active {
     margin-left: 14px;
 }
 .view{
-    font-weight: 800;
+    font-weight: 600;
     border: 1px solid #25bbe2;
     padding: 3px 9px;
     border-radius: 20px;
     background: #fff;
     color: #25bbe2;
-    font-size: 13px;
+    font-size: 12px;
 } 
 .view:hover, .view:focus, .view:active{
-    border: 1px solid #fff;
-    border-radius:20px;
+    border: 1px solid #25bbe2;
+    border-radius:20px; 
     background: #25bbe2;
     color: #fff; 
     outline: none;

@@ -4,24 +4,30 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>View Disclosures</title>
+        <title>Disclosure</title>
         <style>
             body {
                 font-family: 'Poppins', sans-serif !important;
                 color: #222222;
             }
+            .navbar-header{ 
+                display: block;
+                text-align: center;
+                margin-top: 0; 
+            }
             .heading-text {                               
-                margin-top: 0;
+                margin-top: 30px;    
                 text-transform: uppercase;
                 border-bottom: 1px solid #dcdcd4;
             }
             h2{ 
                 font-size: 18px; 
                 font-weight: 700;
-                line-height: 24px; 
-            }
-            p, h5, h4, a{
-                line-height: 25px;
+                line-height: 28px; 
+                margin-top: 20px; 
+            } 
+            p, h5, h4, a, label{
+                line-height: 25px;  
                 font-size: 15px !important;
                 font-weight: 400;
             }
@@ -64,14 +70,6 @@
                 width: 100% ! important;
                 height: 15px ! important;  
             } 
-            .checkbox .styled-checkbox + label:before {
-                margin-right: 10px ! important;
-                margin-top: 10px  ! important; 
-            } 
-            .checkbox {
-                margin-bottom: 10px; 
-                font-size: 15px; 
-            }
             .readonly {
                 border-radius: 5px;
                 border: 1px solid #f0f0f0;
@@ -82,40 +80,34 @@
             .mr-top{
                 margin-top: 20px; 
             }  
-            input[type="radio"], input[type="checkbox"] {
-                margin: 3px 5px 0px 25px;
-            }
-            input, textarea, select, input[type="checkbox"] {
-                color: initial;
-                letter-spacing: normal;
-                word-spacing: normal; 
-                text-transform: none;
-                text-indent: 0px;
-                text-shadow: none;
-                display: inline-block; 
-                margin: 0em;
-                font: 400 13.3333px Arial;
-            }
-            input:not([type="radio"]), input[type="checkbox"]{
-                box-sizing: border-box;
-            }
-            input[type="radio"], input[type="checkbox"] {
-                -webkit-appearance: radio;
-                box-sizing: border-box;
-            }
+            input[type="radio"]{
+                margin: 3px 5px 10px 0px;
+            } 
             input[type="checkbox"] {
-    margin: 3px 3px 3px 4px;
-}
-        </style>
+                margin: 3px 10px 15px 0px ! important;        
+                float: left;  
+            }
+            .margin-left, .styled-checkbox{ 
+                margin-right: 20px  ! important;     
+            } 
+            .margin-right{
+                margin-left: 20px; 
+            } 
+            .text-height{
+                min-height: 120px  ! important;    
+            }  
+            .table input[type="radio"] {
+                margin: 0px auto ! important;
+                width: 100%  ! important;   
+            }
+        </style>   
     </head> 
     <body>
-        <div class="nested-div register-page">
-            <div class="navbar-header text-center">
+            <div class="navbar-header"> 
                 <a href="#">
                     <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
-                </a>
+                </a> 
             </div>
-
             <div class="heading-text">
                 <h2> Property Condition Disclaimer</h2>
             </div>
@@ -135,17 +127,19 @@
 
             <div class="form-group">
                 <div class="col-md-12">
-                    <h5>3. Does seller currently occupy the property?Any Contingencies?</h5>
-                    <input type="radio"  disabled="disabled"  <?php
-                    if (isset($property->disclosure->occupy)) {
-                        if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
-                            ?>
-                                   checked="checked"
-                                   <?php
+                    <h5>3. Does seller currently occupy the property?Any Contingencies?</h5> 
+                    <span class="margin-left">
+                        <input type="radio"  disabled="disabled"  <?php
+                        if (isset($property->disclosure->occupy)) {
+                            if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
+                                ?>
+                                       checked="checked"
+                                       <?php
+                                   }
                                }
-                           }
-                           ?> id="occupies">
-                    <span class="margin-left">Seller occupies property</span>
+                               ?> id="occupies">
+                        Seller occupies property</span>
+
                     <input type="radio"  disabled="disabled" <?php
                     if (isset($property->disclosure->occupy)) {
                         if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
@@ -169,16 +163,17 @@
             <div class="form-group">
                 <div class="col-md-12">
                     <h5>5. The property is a</h5>
-                    <input type="radio"  disabled="disabled" <?php
-                    if (isset($property->disclosure)) {
-                        if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
-                            ?>
-                                   checked="checked"
-                                   <?php
+                    <span class="margin-left"> 
+                        <input type="radio"  disabled="disabled" <?php
+                        if (isset($property->disclosure)) {
+                            if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
+                                ?>
+                                       checked="checked"
+                                       <?php
+                                   }
                                }
-                           }
-                           ?>  id="site-built">
-                     <span class="margin-left">site-built home</span>
+                               ?>  id="site-built">
+                        site-built home</span>
                     <input type="radio"  disabled="disabled" <?php
                     if (isset($property->disclosure->property_is)) {
                         if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')) {
@@ -186,12 +181,12 @@
                                    checked="checked"
                                    <?php
                                }
-                           } 
+                           }
                            ?>   id="non-site-built">
-                     <span class="margin-left">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></span>
+
+                    <span class="margin-left">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></span>
                 </div><!--col-md-12-->
             </div>
-
             <div class="form-group">
                 <div class="col-md-12">
                     <h5>6. Roof type</h5>
@@ -199,33 +194,36 @@
                     <input type="number" class="form-control mr-top"  min="0" value="{{$property->disclosure->roof_age??""}}" disabled="disabled" >
                 </div>
             </div>
-
             <div class="form-group">
                 <div class="col-md-12">
                     <h5>7. Is there a Homeowners Association (HOA) which has any authority over the subject property?</h5>
-                    <input type="radio"  disabled="disabled"  id="chkYes" <?php
+                    
+                      <span class="margin-left">
+                        <input type="radio"  disabled="disabled"  id="chkYes" <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.Yes')) {
                             ?>
                                    checked="checked"
                                    <?php
                                }
-                           }
-                           ?> >
-                    <label for="chkYes">Yes</label>
-                    <input type="radio"  disabled="disabled"  id="chkNo" <?php
+                           } 
+                           ?> >  
+                        <label for="chkYes" class="">Yes</label>  
+                    </span>
+                    <span class="">
+                     <input type="radio"  disabled="disabled"  id="chkNo" <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.No')) {
                             ?>
                                    checked="checked"
                                    <?php
-                               }
+                               } 
                            }
                            ?> >
                     <label for="chkNo">No</label>
+                    </span> 
                 </div><!--col-md-12-->
-            </div>
-
+            </div>                      
             <div id="house" style="display: none;">
                 <div class="form-group">
                     <div class="col-md-12">
@@ -269,7 +267,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" disabled="disabled"  <?php
+                        <input type="checkbox"  disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Range") {
@@ -277,18 +275,18 @@
                                            checked="checked"
                                            <?php
                                        }
-                                   }
+                                   }  
                                }
-                               ?> id="Range">
+                               ?> id="Range">                       
                         <label for="Range">Range </label>
                     </div>
                 </div><!--col-md-12-->
-            </div>
+            </div> 
 
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Spa/Whirlpool Tub") {
@@ -307,7 +305,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Access to Public Streets") {
@@ -326,7 +324,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Microwave") {
@@ -345,7 +343,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Hot Tub") {
@@ -364,7 +362,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"<?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"<?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Current Termite Contract") {
@@ -383,7 +381,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Garbage Disposal") {
@@ -402,7 +400,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="Sauna" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="Sauna" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Sauna") {
@@ -422,7 +420,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Trash Compactor") {
@@ -441,7 +439,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Water Softener") {
@@ -460,7 +458,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "220 Volt Wiring") {
@@ -479,7 +477,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Washer/Dryer Hookups") {
@@ -498,7 +496,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Window Screens") {
@@ -516,7 +514,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Fireplace") {
@@ -536,7 +534,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"   <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"   <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Gas Starter for Fireplace") {
@@ -554,7 +552,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Gas Fireplace Logs") {
@@ -573,7 +571,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Patio/Decking/Gazebo") {
@@ -592,7 +590,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Irrigation System") {
@@ -611,7 +609,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Installed Outdoor Cooking Grill") {
@@ -631,7 +629,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Intercom") {
@@ -650,7 +648,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Rain Gutters") {
@@ -669,7 +667,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Sump Pump") {
@@ -689,7 +687,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "A key to all exterior doors") {
@@ -710,7 +708,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Carport") {
@@ -729,7 +727,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Smoke Detector") {
@@ -748,7 +746,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Wall/Window Air Conditioning") {
@@ -767,7 +765,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Central Heating") {
@@ -785,7 +783,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "All Landscaping and Outdoor Lighting") {
@@ -803,7 +801,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Pool") {
@@ -844,7 +842,7 @@
             <div class="form-group">
                 <div class="col-md-6 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Garage") {
@@ -886,7 +884,7 @@
             <div class="form-group">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Garage Door Opener") {
@@ -906,7 +904,7 @@
             <div class="form-group">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled"  <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Burglar Alarm/Security System") {
@@ -925,7 +923,7 @@
             <div class="form-group">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "TV Antenna/Satellite Dish") {
@@ -945,7 +943,7 @@
             <div class="form-group">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Central Vacuum System and attachments") {
@@ -964,7 +962,7 @@
             <div class="form-group">
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Heat Pump") {
@@ -991,7 +989,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Central Heating") {
@@ -1005,7 +1003,7 @@
                             <label for="CH">Central Heating <span id='CH-many' style="display: none">(Age:
                                     <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->central_heating_age??""}}">)
                                     <span class="pull-right-div">
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1019,7 +1017,7 @@
                                                }
                                                ?>  id="Electric">
                                         <label for="Electric">Electric</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1033,7 +1031,7 @@
                                                }
                                                ?> id="Gas" >
                                         <label for="Gas">Gas</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1065,7 +1063,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" <<?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <<?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Central Air Conditioning") {
@@ -1079,7 +1077,7 @@
                                    <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none">(Age:
                                     <input type="number" class="readonly" disabled="disabled" min="0" id="text-form-input"  value="{{$property->disclosure->heat_pump_age??""}}">)
                                     <span class="pull-right-div">
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" disabled="disabled" id="AirElectric" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" id="AirElectric" <?php
                                         if (isset($centralAirConditioningTypes)) {
                                             if (isset($centralAirConditioningTypes)) {
                                                 foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
@@ -1093,7 +1091,7 @@
                                                }
                                                ?> >
                                         <label for="AirElectric">Electric</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="AirGas" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="AirGas" <?php
                                         if (isset($centralAirConditioningTypes)) {
                                             if (isset($centralAirConditioningTypes)) {
                                                 foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
@@ -1107,7 +1105,7 @@
                                                }
                                                ?> >
                                         <label for="AirGas">Gas</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="AirOther" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="AirOther" <?php
                                         if (isset($centralAirConditioningTypes)) {
                                             if (isset($centralAirConditioningTypes)) {
                                                 foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
@@ -1139,7 +1137,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" disabled="disabled" <?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" <?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Water Heater") {
@@ -1154,7 +1152,7 @@
                                     <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->water_heater_age??""}}">)
 
                                     <span class="pull-right-div">
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="WHElectric" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHElectric" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1168,7 +1166,7 @@
                                                }
                                                ?> >
                                         <label for="WHElectric">Electric</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="WHGas" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHGas" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1182,7 +1180,7 @@
                                                }
                                                ?> >
                                         <label for="WHGas">Gas</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox"   disabled="disabled" id="WHOther" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHOther" <?php
                                         if (isset($waterHeaterTypes)) {
                                             if (isset($waterHeaterTypes)) {
                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
@@ -1213,7 +1211,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox"  <?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"  <?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Water Supply") {
@@ -1226,7 +1224,7 @@
                                    ?> id="WSupply" >
                             <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
                                     <div class="margin-left">
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="City-Water" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="City-Water" <?php
                                         if (isset($waterSupplyTypes)) {
                                             foreach ($waterSupplyTypes as $waterSupplyType) {
                                                 if ($waterSupplyType == "City Water") {
@@ -1238,7 +1236,7 @@
                                                }
                                                ?> >
                                         <label for="City-Water">City Water </label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Privatew"<?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Privatew"<?php
                                         if (isset($waterSupplyTypes)) {
                                             foreach ($waterSupplyTypes as $waterSupplyType) {
                                                 if ($waterSupplyType == "Private Well") {
@@ -1250,7 +1248,7 @@
                                                }
                                                ?>  >
                                         <label for="Privatew"> Private Well</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Shared"<?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Shared"<?php
                                         if (isset($waterSupplyTypes)) {
                                             foreach ($waterSupplyTypes as $waterSupplyType) {
                                                 if ($waterSupplyType == "Shared Well") {
@@ -1262,7 +1260,7 @@
                                                }
                                                ?>  >
                                         <label for="Shared">Shared Well</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="oWater" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="oWater" <?php
                                         if (isset($waterSupplyTypes)) {
                                             foreach ($waterSupplyTypes as $waterSupplyType) {
                                                 if ($waterSupplyType == "WSOther") {
@@ -1291,7 +1289,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" <?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" <?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Sewage Disposal") {
@@ -1305,7 +1303,7 @@
                             <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">
                                     <span>
                                         <div class="margin-left">
-                                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Sewer" <?php
+                                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Sewer" <?php
                                             if (isset($sewageDisposalTypes)) {
                                                 foreach ($sewageDisposalTypes as $sewageDisposalType) {
                                                     if ($sewageDisposalType == "City Sewer") {
@@ -1317,7 +1315,7 @@
                                                    }
                                                    ?> >
                                             <label for="Sewer">City Sewer</label>
-                                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Septic" <?php
+                                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Septic" <?php
                                             if (isset($sewageDisposalTypes)) {
                                                 foreach ($sewageDisposalTypes as $sewageDisposalType) {
                                                     if ($sewageDisposalType == "Septic Tank") {
@@ -1329,7 +1327,7 @@
                                                    }
                                                    ?> >
                                             <label for="Septic">Septic Tank</label>
-                                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="STEP" <?php
+                                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="STEP" <?php
                                             if (isset($sewageDisposalTypes)) {
                                                 foreach ($sewageDisposalTypes as $sewageDisposalType) {
                                                     if ($sewageDisposalType == "STEP System") {
@@ -1341,7 +1339,7 @@
                                                    }
                                                    ?> >
                                             <label for="STEP">STEP System  </label>
-                                            <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="SDOther" <?php
+                                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="SDOther" <?php
                                             if (isset($sewageDisposalTypes)) {
                                                 foreach ($sewageDisposalTypes as $sewageDisposalType) {
                                                     if ($sewageDisposalType == "SDOther") {
@@ -1373,7 +1371,7 @@
                 <div class="form-group row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <div class="checkbox">
-                            <input type="checkbox" disabled="disabled"  class="styled-checkbox"  <?php
+                            <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"  <?php
                             if (isset($propertyIncludes)) {
                                 foreach ($propertyIncludes as $propertyInclude) {
                                     if ($propertyInclude == "Gas Supply") {
@@ -1386,7 +1384,7 @@
                                    ?> id="Gas-Supply">
                             <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
                                     <div class="margin-left">
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Utility" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Utility" <?php
                                         if (isset($gasSupplyTypes)) {
                                             foreach ($gasSupplyTypes as $gasSupplyType) {
                                                 if ($gasSupplyType == "Utility") {
@@ -1398,7 +1396,7 @@
                                                }
                                                ?> >
                                         <label for="Utility">Utility</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="Propane-Tank" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Propane-Tank" <?php
                                         if (isset($gasSupplyTypes)) {
                                             foreach ($gasSupplyTypes as $gasSupplyType) {
                                                 if ($gasSupplyType == "Propane Tank") {
@@ -1410,7 +1408,7 @@
                                                }
                                                ?>>
                                         <label for="Propane-Tank"> Propane Tank</label>
-                                        <input type="checkbox" disabled="disabled"  class="styled-checkbox" id="GSOther" <?php
+                                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="GSOther" <?php
                                         if (isset($gasSupplyTypes)) {
                                             foreach ($gasSupplyTypes as $gasSupplyType) {
                                                 if ($gasSupplyType == "GSOther") {
@@ -1418,7 +1416,7 @@
                                                            checked="checked"
                                                            <?php
                                                        }
-                                                   }
+                                                   } 
                                                }
                                                ?> >
                                         <label for="GSOther">Other:</label>
@@ -1438,16 +1436,18 @@
             <div class="form-group">
                 <div class="col-md-12">
                     <h5>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</h5>
-                    <input type="radio" disabled="disabled"  class="makeofferradio" id="selleryes" <?php
-                    if (isset($property->disclosure)) {
-                        if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.Yes')) {
-                            ?>
-                                   checked="checked"
-                                   <?php
+                    <span class="margin-left">
+                        <input type="radio" disabled="disabled"  class="makeofferradio" id="selleryes" <?php
+                        if (isset($property->disclosure)) {
+                            if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.Yes')) {
+                                ?>
+                                       checked="checked"
+                                       <?php
+                                   }
                                }
-                           }
-                           ?>  >
-                    <label for="selleryes">Yes</label>
+                               ?>  > 
+                        <label for="selleryes">Yes</label>
+                    </span>
                     <input type="radio" disabled="disabled"  class="makeofferradio" id="sellerNo" <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.No')) {
@@ -3411,7 +3411,6 @@
                     <p class="offer-text">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</p>
                     <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
                 </div>
-            </div>
-        </div>
+            </div> 
     </body>
 </html> 
