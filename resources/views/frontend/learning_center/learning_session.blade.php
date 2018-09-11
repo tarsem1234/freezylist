@@ -106,7 +106,7 @@
                     s_id: this.session.id,
                     q_id: this.question.id,
                     save: saveOrUpdate,
-                    isBonus: <?= $isBonusSession ?>
+                    isBonus: "{{$isBonusSession ? 1 : 0}}"
                 };
                 axios.post("{{route('frontend.submit.answer')}}", dataToBePosted).then(function (res) {
                     result = res.data;

@@ -5,14 +5,6 @@
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-<div class="col-md-12 col-xs-12 col-lg-12 col-sm-12" id="myprofile-text">
-    @if(isset($user->user_profile))
-    <h4></h4>
-    @endif
-    @if(isset($user->business_profile))
-    <h4>Edit Business Profile</h4>
-    @endif
-</div>
 <div class="dashboard-page profile-view edit-rofile-page">    
     <div class="container">
         <div class="content">

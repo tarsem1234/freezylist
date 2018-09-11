@@ -5,7 +5,7 @@
 <style>#rent-pages{ font-weight: bold;color: #000;}</style>  
 @endsection  
 @section('content')
-<div class="dashboard-page associates profile-view listing signer-page">    
+<div class="dashboard-page associates profile-view listing signer-page">
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -14,7 +14,7 @@
                     <div class="right-dashboard-div-text"> 
                         <div class=""> 
                             <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6 no-padding">
-                                <h4>My Vacation Rentals</h4>
+                                <h4>My Vacational Rentals</h4>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6 no-padding">
                                 <a href="{{route('frontend.vacationCreate')}}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Listing </button></a>

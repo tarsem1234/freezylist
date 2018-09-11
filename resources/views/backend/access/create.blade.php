@@ -23,7 +23,7 @@
          {{ Form::label('first_name', trans('validation.attributes.backend.access.users.first_name'), ['class' => 'col-lg-2 control-label']) }}
 
          <div class="col-lg-10">
-            {{ Form::text('first_name', null, ['class' => 'form-control', 'maxlength' => '191', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.first_name')]) }}
+            {{ Form::text('first_name', null, ['class' => 'form-control', 'required' => 'required', 'maxlength' => '191', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.backend.access.users.first_name')]) }}
             @if(count($errors->get('first_name')) > 0)
             <span class="backend-errors alert-danger">{{ $errors->first('first_name') }}</span>
             @endif
@@ -114,11 +114,11 @@
 <div class="box box-info">
    <div class="box-body">
       <div class="pull-left">
-         <a href="{{ URL::previous() }}" class="btn btn-danger btn-xs">Cancel</a>
+         {{ link_to_route('admin.access.user.index', trans('buttons.general.cancel'), [], ['class' => 'btn btn-danger btn-xs']) }}
       </div><!--pull-left-->
 
       <div class="pull-right">
-         <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
+         {{ Form::submit(trans('buttons.general.crud.create'), ['class' => 'btn btn-success btn-xs']) }}
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

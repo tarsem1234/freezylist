@@ -238,7 +238,7 @@
                      ?>
                      <div class="select-box-div show-yes-radio-btn">
                         <select name="select-email[]" id="select-email" multiple="multiple" required>
-                           @if( isset($signers) )
+                           @if( isset($signers))
                            @foreach($signers as $signer)
                            <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
                            @endforeach
@@ -421,6 +421,7 @@ $(document).ready(function () {
 
    $("#newSigner").click(function (e) {
       e.preventDefault();
+      $('#newSigner').prop('disabled',true);
       var name = $('#signer_name').val(),
               email = $('#email').val();
       console.log(name);
@@ -433,6 +434,8 @@ $(document).ready(function () {
          },
          url: "{{route('frontend.contractToolSigner')}}",
          success: function (data) {
+             console.log(data);
+             $('#newSigner').prop('disabled',false);
             var option = '';
             $.each(data.signers, function (i, invited) {
                option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
@@ -441,6 +444,7 @@ $(document).ready(function () {
             $('#addSigner')[0].reset();
          },
          error: function (data) {
+             $('#newSigner').prop('disabled',false);
             swal("Oops", "We couldn't connect to the server!", "error");
          }
       });

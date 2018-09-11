@@ -87,6 +87,10 @@ class UserController extends Controller
 
             return redirect()->route('admin.access.admin.index')->withFlashSuccess(trans('alerts.backend.users.created'));
         }
+        if ($request->submit == "Support") {
+
+            return redirect()->route('admin.access.support.index')->withFlashSuccess("Support user created.");
+        }
         return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.created'));
     }
 

@@ -85,15 +85,16 @@
                                 <li><a href="#"><i class="fa fa-angle-double-right"></i> Send</a></li>
                             </ul>
                         </li>
+                        <?php $offers = offerCount(); ?>
                         <li class="dropdown">
                             <a id="Offer" href="javascript:void(0);" data-target="#submenu-Offer">
                                 <span class="icons-dashboard"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span>My Offer
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                                <span class="div-offer">4</span>
+                                <span class="div-offer">{{$offers['total']}}</span>
                             </a>
                             <ul id="submenu-Offer" class="collapse small-div">
-                                <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received <span class="div-listing pull-right">2</span></a></li>
-                                <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send <span class="div-listing pull-right">2</span></a></li>
+                                <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received <span class="div-listing pull-right">{{$offers['received']}}</span></a></li>
+                                <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send <span class="div-listing pull-right">{{$offers['sent']}}</span></a></li>
                             </ul>
                         </li>
                         <li>

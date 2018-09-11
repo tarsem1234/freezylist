@@ -99,7 +99,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-          <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
+          <button type="submit" value="Create" name="submit" class="btn btn-success btn-xs" >Create</button>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

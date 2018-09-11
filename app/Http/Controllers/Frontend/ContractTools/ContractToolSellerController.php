@@ -31,7 +31,7 @@ class ContractToolSellerController extends Controller
 
     public function questionsSetForSeller()
     {
-        $signers = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
+        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
 
         $offerSession = Session::get('OFFER');
 

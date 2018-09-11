@@ -118,7 +118,7 @@
       </div><!--pull-left-->
 
       <div class="pull-right">
-          <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Create</a>
+          <button type="submit" name="submit" class="btn btn-success btn-xs" value="Administrator">{{trans('buttons.general.crud.create')}}</button>
       </div><!--pull-right-->
 
       <div class="clearfix"></div>

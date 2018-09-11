@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Message;
+use App\Models\SaleOffer;
+use App\Models\RentOffer;
 use Session;
 
 /**
@@ -13,10 +15,10 @@ if (!function_exists('app_name')) {
      *
      * @return mixed
      */
-    function app_name() {
+    function app_name()
+    {
         return config('app.name');
     }
-
 }
 
 if (!function_exists('access')) {
@@ -24,10 +26,10 @@ if (!function_exists('access')) {
     /**
      * Access (lol) the Access:: facade as a simple function.
      */
-    function access() {
+    function access()
+    {
         return app('access');
     }
-
 }
 
 if (!function_exists('history')) {
@@ -35,10 +37,10 @@ if (!function_exists('history')) {
     /**
      * Access the history facade anywhere.
      */
-    function history() {
+    function history()
+    {
         return app('history');
     }
-
 }
 
 if (!function_exists('gravatar')) {
@@ -46,10 +48,10 @@ if (!function_exists('gravatar')) {
     /**
      * Access the gravatar helper.
      */
-    function gravatar() {
+    function gravatar()
+    {
         return app('gravatar');
     }
-
 }
 
 if (!function_exists('includeRouteFiles')) {
@@ -60,13 +62,15 @@ if (!function_exists('includeRouteFiles')) {
      *
      * @param $folder
      */
-    function includeRouteFiles($folder) {
+    function includeRouteFiles($folder)
+    {
         try {
             $rdi = new recursiveDirectoryIterator($folder);
-            $it = new recursiveIteratorIterator($rdi);
+            $it  = new recursiveIteratorIterator($rdi);
 
             while ($it->valid()) {
-                if (!$it->isDot() && $it->isFile() && $it->isReadable() && $it->current()->getExtension() === 'php') {
+                if (!$it->isDot() && $it->isFile() && $it->isReadable() && $it->current()->getExtension()
+                    === 'php') {
                     require $it->key();
                 }
 
@@ -76,7 +80,6 @@ if (!function_exists('includeRouteFiles')) {
             echo $e->getMessage();
         }
     }
-
 }
 
 if (!function_exists('getRtlCss')) {
@@ -90,15 +93,15 @@ if (!function_exists('getRtlCss')) {
      *
      * @return string
      */
-    function getRtlCss($path) {
-        $path = explode('/', $path);
+    function getRtlCss($path)
+    {
+        $path     = explode('/', $path);
         $filename = end($path);
         array_pop($path);
         $filename = rtrim($filename, '.css');
 
-        return implode('/', $path) . '/' . $filename . '.rtl.css';
+        return implode('/', $path).'/'.$filename.'.rtl.css';
     }
-
 }
 
 if (!function_exists('homeRoute')) {
@@ -108,7 +111,8 @@ if (!function_exists('homeRoute')) {
      *
      * @return string
      */
-    function homeRoute() {
+    function homeRoute()
+    {
         if (access()->allow('view-backend')) {
             return 'admin.dashboard';
         } elseif (auth()->check()) {
@@ -118,9 +122,11 @@ if (!function_exists('homeRoute')) {
         return 'frontend.index';
     }
 
-    function image_store($image) {
-        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
-        $document = Storage::disk('public')->put($timestamp, $image);
+    function image_store($image)
+    {
+        $timestamp = str_replace([' ', ':'], '-',
+            \Carbon\Carbon::now()->toDateTimeString());
+        $document  = Storage::disk('public')->put($timestamp, $image);
 //        $picture         = $image;
 //        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
 //                trim($picture->getClientOriginalName()));
@@ -133,9 +139,11 @@ if (!function_exists('homeRoute')) {
         return $document;
     }
 
-    function document_store($doc) {
-        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
-        $document = Storage::disk('public')->put($timestamp, $doc);
+    function document_store($doc)
+    {
+        $timestamp = str_replace([' ', ':'], '-',
+            \Carbon\Carbon::now()->toDateTimeString());
+        $document  = Storage::disk('public')->put($timestamp, $doc);
 
 //        $document        = $doc;
 //        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
@@ -149,28 +157,33 @@ if (!function_exists('homeRoute')) {
         return $document;
     }
 
-    function per_page_search_limit() {
+    function per_page_search_limit()
+    {
         return 1;
     }
 
-    function city($id) {
+    function city($id)
+    {
         $city = App\Models\City::where('id', $id)->first();
         return $city;
     }
 
-    function getCityName($id) {
+    function getCityName($id)
+    {
         $city = App\Models\City::where('id', $id)->first();
         return $city->city;
     }
 
-    function findState($id) {
+    function findState($id)
+    {
         if ($id) {
             $state = App\Models\State::where('id', $id)->first();
             return $state->state;
         }
     }
 
-    function findIndustryWIthServices($id) {
+    function findIndustryWIthServices($id)
+    {
         if ($id) {
             $industry = App\Models\Industry::where('id', $id)->with('services')->first();
 
@@ -178,7 +191,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findCountry($id) {
+    function findCountry($id)
+    {
         if ($id) {
             $country = App\Models\Country::where('id', $id)->first();
 
@@ -186,7 +200,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findCounty($id) {
+    function findCounty($id)
+    {
         if ($id) {
             $county = App\Models\County::where('id', $id)->first();
 
@@ -194,7 +209,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findRegion($id) {
+    function findRegion($id)
+    {
         if ($id) {
             $region = App\Models\Region::where('id', $id)->first();
 
@@ -202,7 +218,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findSubRegion($id) {
+    function findSubRegion($id)
+    {
         if ($id) {
             $subRegion = App\Models\SubRegion::where('id', $id)->first();
 
@@ -210,7 +227,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findZipCode($id) {
+    function findZipCode($id)
+    {
         if ($id) {
             $zipCode = App\Models\ZipCode::where('id', $id)->first();
 
@@ -218,7 +236,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function findSigner($id) {
+    function findSigner($id)
+    {
         if ($id) {
             $user = App\Models\Access\User\User::where('id', $id)->first();
 
@@ -226,7 +245,8 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function getIndustryName($id) {
+    function getIndustryName($id)
+    {
         if ($id) {
             $industry = App\Models\Industry::where('id', $id)->first();
 
@@ -234,30 +254,47 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function forgetPropertyOffer() {
+    function forgetPropertyOffer()
+    {
         SESSION::forget('PROPERTY');
         SESSION::forget('OFFER');
     }
 
-    function setPropertyOffer($offerArray, $offer) {
+    function setPropertyOffer($offerArray, $propertyId=null)
+    {
         Session::put('OFFER', $offerArray);
-        Session::put('PROPERTY', $offer);
+        Session::put('PROPERTY', $propertyId);
     }
 
-    function findsigners($storedSigners) {
-        $signers = App\Models\Access\User\User::whereIn('id', explode(',', $storedSigners))
-                        ->with(['user_profile', 'business_profile'])->get();
+    function findsigners($storedSigners)
+    {
+        $signers = App\Models\Access\User\User::whereIn('id',
+                    explode(',', $storedSigners))
+                ->with(['user_profile', 'business_profile'])->get();
         return $signers;
     }
-
 }
 
-function unreadMessagesCount() {
+function unreadMessagesCount()
+{
     return Message::where('to_user_id', auth()->id())->where('status', 0)->get()->count();
 }
 
-function getFullName($user = null) {
+function offerCount()
+{
+    $received = SaleOffer::where('owner_id', Auth::id())->count() + RentOffer::where('owner_id',
+            Auth::id())->count();
+    $sent     = SaleOffer::where('sender_id', Auth::id())->count() + RentOffer::where('buyer_id',
+            Auth::id())->count();
+    $total    = $sent + $received;
+
+    return ['sent'=>$sent, 'received'=>$received, 'total'=>$total];
+}
+
+function getFullName($user = null)
+{
     $user = $user ?? Auth::User();
-    $name = $user->user_profile->full_name ?? $user->business_profile->company_name??$user->full_name;
+    $name = $user->user_profile->full_name ?? $user->business_profile->company_name
+            ?? $user->full_name;
     return ucfirst($name);
 }
