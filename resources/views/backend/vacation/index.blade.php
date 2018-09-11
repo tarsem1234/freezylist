@@ -1,18 +1,18 @@
 @extends ('backend.layouts.app')
-@section ('title', ('Vacational List'))
+@section ('title', ('Vacation List'))
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
 
 @section('page-header')
-<h1>Vacational List Management</h1>
+<h1>Vacation List Management</h1>
 @endsection
 
 @section('content')
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-header with-border"> 
-        <h3 class="box-title">All Vacational List</h3>
+        <h3 class="box-title">All Vacation List</h3>
         <div class="box-tools pull-right">
 
         </div> 

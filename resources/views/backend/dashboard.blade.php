@@ -129,7 +129,7 @@
                @else
                <h3></h3>
                @endif
-               <p>Total Vacational Listing</p>
+               <p>Total Vacation Listing</p>
             </div>
             <div class="icon">
                <i class="fa fa-spotify"></i>

@@ -264,7 +264,7 @@
                     </div>
                     <!-- /.panel-body -->
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 text-left">
-                        <a href="{{ route('admin.saleIndex') }}"><button type="button" class="btn btn-primary">Back</button> </a>   <br><br>
+                        <a href="{{ route('admin.vacationIndex') }}"><button type="button" class="btn btn-primary">Back</button> </a>   <br><br>
                     </div>
                 </div>
 

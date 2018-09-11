@@ -1,6 +1,6 @@
 @extends ('backend.layouts.app')
 
-@section ('title', trans('labels.backend.access.users.management') . ' | ' . trans('labels.backend.access.users.view'))
+@section ('title', 'Access Management')
 
 @section('page-header')
 <h1>
@@ -27,7 +27,7 @@
         @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
         <h3 class="box-title">{{ trans('labels.backend.access.users.view') }}</h3>
         @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
-        <h3 class="box-title">{{ trans('labels.backend.access.users.admin_view') }}</h3>
+        <h3 class="box-title">View Admin</h3>
         @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
         <h3 class="box-title">View Support</h3>
         @endif

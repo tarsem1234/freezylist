@@ -44,13 +44,15 @@
                             <a data-id='{{ $category->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                                 <i class="fa fa-trash-o" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
                             </a>
-                            <a href= "{{ route('admin.category.deactivate',$category->id) }}" class="btn btn-xs btn-info deactivate-icon-btn">
-                                @if($category->status == 1)
+                            @if($category->status == 1)
+                            <a href= "{{ route('admin.category.deactivate',$category->id) }}" class="btn btn-xs btn-info deactivate-icon-btn button-approved">
                                 <i class="fa fa-toggle-on" data-toggle="tooltip" data-placement="top" data-original-title="deactivate"></i>
-                                @else
-                                <i class="fa fa-toggle-off" data-toggle="tooltip" data-placement="top" data-original-title="activate"></i>
-                                @endif
                             </a>
+                            @else
+                            <a href= "{{ route('admin.category.deactivate',$category->id) }}" class="btn btn-xs btn-info deactivate-icon-btn">
+                                <i class="fa fa-toggle-off" data-toggle="tooltip" data-placement="top" data-original-title="activate"></i>
+                            </a>
+                            @endif
                         </td>
                     </tr>
                     @endforeach
@@ -100,29 +102,29 @@
                 showCancelButton: true,
                 confirmButtonColor: "#ec6c62"
             },
-            function () {
-                $.ajax({
-                    type: 'POST',
-                    dataType: 'json',
-                    data: {
-                        _method: 'DELETE'
-                    },
-                    url: "{{url('/admin/learning-center/categories/')}}" + "/" + categoryId,
-                    success: function (data) {
-                        var msg = '<span>' + data.message + '</span>';
-                        $('#del-success-msg').html(msg);
-                        $("#del-success-msg").show();
-                        categoryTable.row($this.parents('tr')).remove().draw();
-                        window.location.reload();
-                    },
-                    error: function (data) {
-                        swal("Oops", "We couldn't connect to the server!", "error");
-                    }
-                });
-                setTimeout(function () {
-                    $('.alert-success').fadeOut('fast');
-                }, 3000);
-            });
+                    function () {
+                        $.ajax({
+                            type: 'POST',
+                            dataType: 'json',
+                            data: {
+                                _method: 'DELETE'
+                            },
+                            url: "{{url('/admin/learning-center/categories/')}}" + "/" + categoryId,
+                            success: function (data) {
+                                var msg = '<span>' + data.message + '</span>';
+                                $('#del-success-msg').html(msg);
+                                $("#del-success-msg").show();
+                                categoryTable.row($this.parents('tr')).remove().draw();
+                                window.location.reload();
+                            },
+                            error: function (data) {
+                                swal("Oops", "We couldn't connect to the server!", "error");
+                            }
+                        });
+                        setTimeout(function () {
+                            $('.alert-success').fadeOut('fast');
+                        }, 3000);
+                    });
         }
     });
 </script>
