@@ -19,7 +19,8 @@ class SignerController extends Controller
 
     public function index()
     {
-        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with(['invited_users' => function($query) {
+        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with([
+                'invited_users' => function($query) {
                     $query->with('user_profile', 'business_profile');
                 }])->get();
 
@@ -158,7 +159,7 @@ class SignerController extends Controller
             $user = User::where('id', $id)->with('lerning_points')
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
-                        },'business_profile'])->first();
+                        }, 'business_profile'])->first();
             $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
                     $id)->first();
 
@@ -166,7 +167,6 @@ class SignerController extends Controller
 //            dd($network->toArray());
             return view('frontend.signer.user_details',
                 compact('user', 'network'));
-
         }
         return redirect()->route('frontend.index')->with('flash_success',
                 'Something went wrong, please try later.');
@@ -189,14 +189,16 @@ class SignerController extends Controller
 //        return response()->json(['success' => true, 'message' => 'Signer Deletion Failed'],
 //                500);
     }
-    
-    public function contractToolSigner(Request $request){
+
+    public function contractToolSigner(Request $request)
+    {
         $this->validate($request,
             [
             'name' => 'required',
             'email' => 'required|email',
         ]);
-        $exists         = User::where('email', $request->email)->with('roles')->first();
+        $exists         = User::where('email', $request->email)->with('roles',
+                'user_profile', 'business_profile')->first();
         $ifNewUser      = true;
         $ifSignerExists = null;
         if ($exists) {
@@ -204,12 +206,17 @@ class SignerController extends Controller
             $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id',
                     $exists->id)->first();
         }
+        if ($ifSignerExists) {
+            $exists->notify(new SenderNeedsRegistration($exists->confirmation_code));
+
+            return response()->json(['message' => 'You already added the signer. Plese use other email.',
+                    'success' => false], 500);
+        }
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
         }
 //        dd($exists->toArray());
-        if ($exists && $exists->id != Auth::id() && Auth::check() && $exists->roles[0]->name
-            == 'User') {
+        if ($exists && $exists->id != Auth::id() && $exists->roles[0]->name == 'User') {
             $this->_storeSigner($exists);
             $newUser                    = new User();
             $newUser->email             = $exists->email;
@@ -222,13 +229,13 @@ class SignerController extends Controller
                 $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
             }
 
-             $signers = Signer::where('from_user_id', Auth::id())->with(['invited_users' => function($query) {
-                    $query->with('user_profile', 'business_profile');
-                }])->get();
-            return response()->json(['success'=>true,'signers'=>$signers],200);
+            $signers = Signer::where('from_user_id', Auth::id())->has('invited_users')->with(['invited_users' => function($query) {
+                        $query->with('user_profile', 'business_profile');
+                    }])->get();
+            return response()->json(['success' => true, 'signers' => $signers],
+                    200);
         }
 
-            return response()->json(['signers'=>''],500);
-
+        return response()->json(['signers' => ''], 500);
     }
 }

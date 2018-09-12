@@ -25,21 +25,16 @@ class ContractToolSellerController extends Controller
 
     public function contractTools()
     {
-
         return view('frontend.contract_tools.contract_tools');
     }
 
     public function questionsSetForSeller()
     {
-        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
-
         $offerSession = Session::get('OFFER');
-
+        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id',
                     $offerSession['offer_id'])
                 ->where('user_id', Auth::id())->first();
-
-//        dump($sellerQuestionnaire->toArray());
 
         return view('frontend.contract_tools.questions_set_for_seller',
             compact('signers', 'sellerQuestionnaire'));
@@ -63,6 +58,9 @@ class ContractToolSellerController extends Controller
 
     public function sellerPropertyConditionDisclosure()
     {
+        if(!Session::get('PROPERTY') || !Session::get('OFFER')){
+            return redirect()->route('frontend.recieved.offers');
+        }
         return view('frontend.contract_tools.seller_property_condition_disclosure');
     }
 
@@ -104,13 +102,17 @@ class ContractToolSellerController extends Controller
 
     public function questionsToSellerProperty()
     {
-        return view('frontend.contract_tools.questions_to_seller_property');
+        $offerData = Session::get('OFFER');
+        $questionSellerPostClosing = QuestionSellerPostClosing::where('offer_id',
+                        $offerData['offer_id'])
+                    ->where('user_id', Auth::id())->first();
+        
+        return view('frontend.contract_tools.questions_to_seller_property',compact('questionSellerPostClosing'));
     }
 
     public function postClosingOccupancyAgreement()
     {
         $offerData = Session::get('OFFER');
-//        dd($offerData);
         if ($offerData['type'] == config('constant.inverse_property_type.Sale')) {
 
             $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id',
@@ -124,9 +126,6 @@ class ContractToolSellerController extends Controller
                     ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
                         'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
                         'saleOffer.property'])->first();
-//        dump($savedQuestionSellerPostClosing->toArray());
-//        dump($sellerQuestionnaire->toArray());
-//        dd($sellerQuestionnaire->property_vacant_date);
             $currentDate         = date('Y-m-d');
 
             $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
@@ -136,8 +135,6 @@ class ContractToolSellerController extends Controller
                 $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage
                     / 30;
             }
-
-            //$daysremain= $days-30; display on frontend.
 
             return view('frontend.contract_tools.post_closing_occupancy_agreement',
                 compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire',
@@ -320,6 +317,9 @@ class ContractToolSellerController extends Controller
 
     public function saveSellerPropertyConditionDisclosure(PropertyConditionDisclaimerRequest $request)
     {
+        if(!Session::get('PROPERTY') && !Session::get('OFFER')){
+            return redirect()->route('frontend.recieved.offers');
+        }
         $data                       = $request->all();
         $centralHeatingType         = null;
         $propertyIncludes           = null;
@@ -618,7 +618,6 @@ class ContractToolSellerController extends Controller
 
     public function thankYouLeadBased()
     {
-
         return view('frontend.contract_tools.thank_you_lead_based');
     }
 
@@ -670,17 +669,7 @@ class ContractToolSellerController extends Controller
     public function saveUpdateSaleAgreementBysellerContract(Request $request)
     {
         $data                                = $request->all();
-//        unset($data['_token']);
         $offerData                           = Session::get('OFFER');
-//        $addenda = 1;
-//        $addenda                             = ;
-//        unset($data['addenda']);
-//        $dataToBeSaved                       = $data + ['offer_id' => $offerData['offer_id'],
-//            'addenda' => $addenda];
-//        UpdateSaleAgreementBysellerContract::create($dataToBeSaved);
-//        dd('done');
-//        create([UpdateSaleAgreementBysellerContract::request->all()]);
-//
         $updateSaleAgreementBysellerContract = new UpdateSaleAgreementBysellerContract();
 
         $updateSaleAgreementBysellerContract->offer_id = $offerData['offer_id'];

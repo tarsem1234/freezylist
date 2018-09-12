@@ -14,11 +14,11 @@
             <div class="nested-div">
                <div class="heading-text">
                   <h2>Step 3(a) of 6 : Post-Closing Occupancy Questionnaire</h2>
-               </div>    
+               </div>
                {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
                <div class="form-group para-text">
                   <h5 class="first-child">1. What is your current Mortgage Payment per month on this property?</h5>
-                  <input type="number" class="form-control" id="text-form-input" data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" value="" aria-required="true">
+                  <input type="number" class="form-control" value="{{$questionSellerPostClosing->current_mortgage??""}}" id="text-form-input" data-rule-required="true" data-rule-digits="true" data-msg-required="Please enter the current mortgage" name="current_mortgage" aria-required="true">
                   @if(count($errors->get('current_mortgage')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('current_mortgage'))}}</span>
                   @endif
@@ -26,52 +26,84 @@
                </div>
                <div class="form-group para-text btn-radio">
                   <h5>2.  Do you agree to be charged an additional 25% per day for each day you hold the property above the specified time period?</h5 >
-                  <input type="radio" id="additional_charge" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
+                  <input type="radio" id="additional_charge" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.Yes')){ ?>
+                         checked="checked"
+                  <?php } ?> value="{{ config('constant.inverse_common_yes_no.Yes' )}}" name="additional_charge" data-rule-required="true" data-msg-required="Please select the option" aria-required="true">
                   <label for="additional_charge"><p class="m-zero">Yes</p></label>
-                  <input type="radio" id="charge_no" value="{{ config('constant.inverse_common_yes_no.No' )}}" name="additional_charge" data-rule-required="true" data-msg-required="Please select anyone option" aria-required="true">
+                  <input type="radio" id="charge_no" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> value="{{ config('constant.inverse_common_yes_no.No' )}}" name="additional_charge" data-rule-required="true" data-msg-required="Please select anyone option" aria-required="true">
                   <label for="charge_no"><p class="m-zero">No</p></label>
                   @if(count($errors->get('additional_charge')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('additional_charge'))}}</span>
                   @endif
                   <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])</p>
-               </div>                               
+               </div>
+
                <div class="form-group para-text btn-radio">
                   <h5>3. Do you agree to place a refundable security deposit of 1.5 x the monthly rent amount?</h5>
-                  <input type="radio" name="refundable_security" id="refundable_security" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <input type="radio" name="refundable_security" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->refundable_security == config('constant.inverse_common_yes_no.Yes' )){ ?>
+                         checked="checked"
+                  <?php } ?> id="refundable_security" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="refundable_security"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="refundable_security" id="refundable_security_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
+                  <input type="radio" name="refundable_security" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->refundable_security == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> id="refundable_security_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="refundable_security_no"><p class="m-zero">No</p></label>
                   @if(count($errors->get('refundable_security')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('refundable_security'))}}</span>
                   @endif
                   <p>(Our calculation will apply an additional 0% or 25% to the daily rate, dependent upon your answer. [Please refer to the amount populated in Item "8" in the post-closing occupancy agreement])(The Buyer will require a refundable security deposit to cover damages to the property during your (The Seller) post occupancy period. Our calculation will multiply your current mortgage payment by 100% or 150%, dependent upon your answer. [Please refer to the amount populated in Item "12" in the post-closing occupancy agreement])</p>
                </div>
+
                <div class="form-group para-text btn-radio">
                   <h5>4. If you vacate the property prior to the date specified in the contract, may the Buyer retain the unearned rents?</h5>
-                  <input type="radio" name="unearned_rents" id="unearned_rents" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <input type="radio" name="unearned_rents" id="unearned_rents" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.Yes' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="unearned_rents"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="unearned_rents" id="unearned_rents_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
+                  <input type="radio" name="unearned_rents" id="unearned_rents_no" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="unearned_rents_no"><p class="m-zero">No</p></label>
                   @if(count($errors->get('unearned_rents')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('unearned_rents'))}}</span>
                   @endif
                </div>
+
                <div class="form-group para-text btn-radio">
                   <h5>5. Do you consent to pay the utilities during your period of post-occupancy (Water/Sewer/Electric/Gas)?</h5 >
-                  <input type="radio" name="utilities" id="utilities" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
-                  <label for="utilities"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="utilities" id="utilities_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
-                  <label for="utilities_no"><p class="m-zero">No</p></label>
+                  <input type="radio" name="utilities" id="utilities" data-rule-required="true" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <label for="utilities">
+                      <p class="m-zero">Yes</p>
+                  </label>
+                  <input type="radio" name="utilities" id="utilities_no" data-rule-required="true" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
+                  <label for="utilities_no">
+                      <p class="m-zero">No</p>
+                  </label>
                   @if(count($errors->get('utilities')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('utilities'))}}</span>
                   @endif
                </div>
+
                <div class="form-group para-text btn-radio">
                   <h5 >6. Will you (The Seller) purchase a renter's policy to cover your personal property?</h5 >
-                  <input type="radio" name="renter_policy" id="renter_policy" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
-                  <label for="renter_policy"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="renter_policy" id="renter_policy_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
-                  <label for="renter_policy_no"><p class="m-zero">No</p></label>
+                  <input type="radio" name="renter_policy" id="renter_policy" data-rule-required="true" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.Yes' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <label for="renter_policy">
+                      <p class="m-zero">Yes</p>
+                  </label>
+                  <input type="radio" name="renter_policy" id="renter_policy_no" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
+                  <label for="renter_policy_no">
+                      <p class="m-zero">No</p>
+                  </label>
                   @if(count($errors->get('renter_policy')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('renter_policy'))}}</span>
                   @endif
@@ -79,9 +111,13 @@
                </div>
                <div class="form-group para-text btn-radio">
                   <h5>7. Will you (The Seller) purchase a liability insurance policy to cover damage to the property during your period of post-occupancy? </h5>
-                  <input type="radio" name="liability_insurance" id="liability_insurance" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
+                  <input type="radio" name="liability_insurance" id="liability_insurance" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.Yes' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.Yes' )}}" aria-required="true">
                   <label for="liability_insurance"><p class="m-zero">Yes</p></label>
-                  <input type="radio" name="liability_insurance" id="liability_insurance_no" data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
+                  <input type="radio" name="liability_insurance" id="liability_insurance_no" <?php if(isset($questionSellerPostClosing) && $questionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.No' )){ ?>
+                         checked="checked"
+                  <?php } ?> data-rule-required="true" data-msg-required="Please select anyone option" value="{{ config('constant.inverse_common_yes_no.No' )}}" aria-required="true">
                   <label for="liability_insurance_no"><p class="m-zero">No</p></label>
                   @if(count($errors->get('liability_insurance')) > 0)
                   <span class="text text-danger">{{implode('<br>', $errors->get('liability_insurance'))}}</span>

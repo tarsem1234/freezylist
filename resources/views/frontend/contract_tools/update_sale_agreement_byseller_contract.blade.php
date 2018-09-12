@@ -134,11 +134,11 @@
                      <div class="col-md-12">
                         <h5>(k)  SPECIAL STIPULATIONS:</h5><p>  The following special stipulations, if in conflict with any language contained within the pages of this Purchase and Sale Agreement, will control:</p>
                         <p>Stipulation (A)</p>
-                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"")}}</textarea>
+                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"NA")}}</textarea>
                         <p>Stipulation (B)</p>
-                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):""}}</textarea>
+                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):"NA"}}</textarea>
                         <p>Stipulation (C)</p>
-                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->contingencies_explain??""}}</textarea>
+                        <textarea type="text" rows="4" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->contingencies_explain??"NA"}}</textarea>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
@@ -204,15 +204,16 @@
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(u) REAL ESTATE COMMISSIONS:    </h5><p> REAL ESTATE COMMISSIONS: Seller authorizes closing company to debit Seller and pay commissions as follows at closing: Real Estate Firm Name: 
+                        <h5>(u) REAL ESTATE COMMISSIONS: </h5>
+                        <p> REAL ESTATE COMMISSIONS: Seller authorizes closing company to debit Seller and pay commissions as follows at closing: Real Estate Firm Name:
                            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->real_estate_firm_name??""}}" readonly="readonly"></span>
                            will receive <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->commission??""}}" readonly="readonly"></span>
                            % of the purchase price. Licensee’s Name and Contact Information:
                            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{($offer->sellerQuestionnaire->agent_name. " " . $offer->sellerQuestionnaire->agent_phone)?:""}}" readonly="readonly"></span>
                            . Other Real Estate Firm Name (if any):<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>
                            will receive  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>
-                           % of the purchase price. Other Licensee’s Name (if any) and Contact Information: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>
-                           .</p>
+                           % of the purchase price. Other Licensee’s Name (if any) and Contact Information: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>.
+                        </p>
                      </div><!--col-md-12-->
                   </div>
                   <?php

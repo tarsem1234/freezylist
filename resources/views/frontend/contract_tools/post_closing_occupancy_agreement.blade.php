@@ -241,7 +241,7 @@
                   <div class="form-group">
                      <div class="col-md-12">
                         <p><b>14.</b> ADDITIONAL PROVISIONS:</p>  
-                        <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions"></textarea>
+                        <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??"NA"}}</textarea>
                         @if(count($errors->get('additional_provisions')) > 0)
                         <span class="text text-danger">{{implode('<br>', $errors->get('additional_provisions'))}}</span>
                         @endif

@@ -3,7 +3,6 @@
 use App\Models\Message;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
-use Session;
 
 /**
  * Global helpers file with misc functions.
@@ -254,18 +253,6 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function forgetPropertyOffer()
-    {
-        SESSION::forget('PROPERTY');
-        SESSION::forget('OFFER');
-    }
-
-    function setPropertyOffer($offerArray, $propertyId=null)
-    {
-        Session::put('OFFER', $offerArray);
-        Session::put('PROPERTY', $propertyId);
-    }
-
     function findsigners($storedSigners)
     {
         $signers = App\Models\Access\User\User::whereIn('id',
@@ -288,7 +275,7 @@ function offerCount()
             Auth::id())->count();
     $total    = $sent + $received;
 
-    return ['sent'=>$sent, 'received'=>$received, 'total'=>$total];
+    return ['sent' => $sent, 'received' => $received, 'total' => $total];
 }
 
 function getFullName($user = null)
@@ -298,3 +285,13 @@ function getFullName($user = null)
             ?? $user->full_name;
     return ucfirst($name);
 }
+
+//function sendMail($request, $subject)
+//{
+//    $to       = $request->email;
+//    Mail::send('frontend.email.signer', ['request' => $request],
+//        function($mg) use($subject,$to) {
+//        $mg->to($to)
+//            ->subject($subject);
+//    });
+//}

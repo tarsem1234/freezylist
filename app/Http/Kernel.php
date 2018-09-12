@@ -67,6 +67,8 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'timeout'    => \App\Http\Middleware\SessionTimeout::class,
+        'checkOfferValues'    => \App\Http\Middleware\CheckSessionHasOfferValues::class,
+        'checkPropertyId'    => \App\Http\Middleware\CheckSessionHasOfferPropertyId::class,
 
         /*
          * Access Middleware

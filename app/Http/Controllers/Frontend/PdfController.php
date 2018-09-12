@@ -27,8 +27,11 @@ class PdfController extends Controller
         $view     = View::make('pdf.lead_based_paint_hazards',
                 compact('property'));
         $contents = $view->render();
+        echo $contents;
+        die;
         $dompdf   = new Dompdf();
         $dompdf->loadHtml($contents);
+        $dompdf->setPaper('A4', 'landscape');
         $dompdf->render();
 
         $dompdf->stream('lead_based_paint_hazards.pdf', array('Attachment' => 0));
@@ -50,8 +53,11 @@ class PdfController extends Controller
         }
         $view     = View::make('pdf.property_disclosure', compact('property'));
         $contents = $view->render();
+//        echo $contents;
+//        die;
         $dompdf   = new Dompdf();
         $dompdf->loadHtml($contents);
+        $dompdf->setPaper('A4', 'landscape');
         $dompdf->render();
 
         $dompdf->stream('property_disclosure.pdf', array('Attachment' => 0));

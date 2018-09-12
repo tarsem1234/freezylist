@@ -24,7 +24,6 @@ use App\Models\additionalInformationProperty;
 use App\Models\PropertyArchitecture;
 use App\Models\AdditionalInformation;
 use App\Models\Access\User\User;
-use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\TestUserRequest;
 use Illuminate\Support\Facades\Redirect;
 use Auth;
@@ -85,7 +84,7 @@ class PropertyController extends Controller
                 ->where('status',
                     config('constant.inverse_property_status.Available'))
                 ->with('images', 'availableWeeks')->get();
-
+//        dd($properties->toArray());
         return view('frontend.property.vacations_list',
             ['properties' => $properties]);
     }
@@ -1071,13 +1070,12 @@ class PropertyController extends Controller
             $county  = County::where('id', $property->county_id)->first();
             $city    = City::where('id', $property->city_id)->first();
             $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
-            $school  = School::where('id', $property->architechture->school_id)->first();
+            $schools  = School::where('id', $property->architechture->school_id)->with('district')->get();
 
             $additional_information = $property->additional_information->groupBy('parent_name');
-//        dump($property->toArray());
 
             return view("frontend.property.details",
-                ['property' => $property, 'school' => $school, 'state' => $state,
+                ['property' => $property, 'schools' => $schools, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
         } else {
             return redirect()->back()->withFlashDanger('Property not found.');

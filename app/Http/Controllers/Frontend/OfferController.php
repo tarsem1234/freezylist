@@ -13,6 +13,7 @@ use App\Models\CounterRentOffer;
 use App\Models\Access\User\User;
 use App\Models\AutoEmailLog;
 use Auth;
+use App\Notifications\Frontend\Auth\OfferShowsAcceptance;
 use Mail;
 use App\Mail\Frontend\SendOffer;
 use Log;
@@ -34,6 +35,17 @@ class OfferController extends Controller
 //
 //        return view('frontend.learning_center.learning_center',
 //            ['categories' => $categories]);
+    }
+    private function _forgetPropertyOffer()
+    {
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+    }
+
+    private function _setPropertyOffer($offerArray, $propertyId = null)
+    {
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $propertyId);
     }
 
     public function makeSaleOffer($id)
@@ -252,8 +264,8 @@ class OfferController extends Controller
             'type' => $offer->property->property_type
         ];
 
-        forgetPropertyOffer();
-        setPropertyOffer($offerArray,$offer->property_id);
+        $this->_forgetPropertyOffer();
+        $this->_setPropertyOffer($offerArray,$offer->property_id);
 
         return view('frontend.offer.sent_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
@@ -278,8 +290,8 @@ class OfferController extends Controller
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
         ];
-        forgetPropertyOffer();                              //destroy session
-        setPropertyOffer($offerArray,$offer->property_id);  //set session
+        $this->_forgetPropertyOffer();                              //destroy session
+        $this->_setPropertyOffer($offerArray,$offer->property_id);  //set session
 
         return view('frontend.offer.recieved_offer_view',
             ['offer' => $offer, 'owner' => $owner]);
@@ -287,7 +299,6 @@ class OfferController extends Controller
 
     public function viewOffers(Request $request)
     {
-
         if (Auth::check()) {
             $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
             $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
@@ -314,6 +325,8 @@ class OfferController extends Controller
             if (isset($saleOffer) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
                 if (SaleOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
 
+                    $saleOffer->buyer->notify(new OfferShowsAcceptance($saleOffer->buyer));
+
                     return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                 }
             }
@@ -330,7 +343,7 @@ class OfferController extends Controller
                     Auth::id());
             })
             ->whereHas('property')
-            ->with('property')
+            ->with('property','buyer','seller')
             ->first();
         return $saleOffer;
     }
