@@ -223,7 +223,7 @@
                 <div class="more-info">
                     <a href="{{ route('frontend.vacationDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
                 </div>
-                <div class="col-sm-12 adress-home-type">
+                <div class="col-sm-12 col-xs-12 adress-home-type">
                     <ul>
                         <div class="left-text">
                             <li class="address">{{ $srch->price??"NA" }}</li>

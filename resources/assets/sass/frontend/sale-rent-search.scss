@@ -86,18 +86,6 @@ body {
                     }
                 }
             }
-            @media screen and (max-width: 500px) {
-                .bg-black {
-                    padding-bottom: 131px;
-                    .search-property-text {
-                        padding-right: 15px;
-                    }
-                    .btn-list-map-view  {
-                        float: left; 
-                        padding-top: 10px;
-                    }
-                }
-            }
             .img-filter {
                 padding-top: 15px;
                 img {
@@ -267,7 +255,24 @@ body {
         }
     }
 }
-
+@media screen and (max-width: 500px) {
+    .search-property-row { 
+        .nested-div {
+            .bg-white {
+                .bg-black {
+                    padding-bottom: 131px;
+                    .search-property-text {
+                        padding-right: 15px;
+                    }
+                    .btn-list-map-view  {
+                        float: left; 
+                        padding-top: 10px;
+                    }
+                }
+            }
+        }
+    }
+}
 .map-view {
     padding-bottom: 35px;
     display:none;
@@ -321,7 +326,7 @@ body {
                     position: absolute;
                     color: #fff;
                     padding-right: 15px;
-                    padding-left: 10px; 
+                    padding-left: 15px; 
                     padding-bottom: 7px;
                     ul {
                         list-style: none;
@@ -346,7 +351,7 @@ body {
                     table {
                         width:100%;
                         .nested-all-divs {
-                            padding: 6px 10px;
+                            padding: 6px 15px;
                             position:relative;
                             p {
                                 color: #ffffff;
@@ -443,6 +448,13 @@ body {
                 }
                 @media screen and (max-width:1200px) {
                     padding-left:0;
+                    .adress-home-type {
+                        ul {
+                            .right-text { 
+                                padding-right:0px;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -943,7 +955,7 @@ body {
 /*common-map-list-view*/
 .price,.available-weeks {
     top:15%;
-    padding-left: 10px;
+    padding-left: 15px;
     cursor: inherit;
     transform: none;
     p {
