@@ -1,4 +1,4 @@
-{{ Form::open(['class' => 'form-horizontal form-we-help-you','files' => 'true']) }}
+{{ Form::open(['route' => 'frontend.contact.send','class' => 'form-horizontal form-we-help-you','files' => 'true']) }}
 @include('frontend.common-home-icon.common_home_icon')
 <div class="form-div"> 
    <div class="container">

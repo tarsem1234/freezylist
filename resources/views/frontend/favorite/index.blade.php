@@ -41,7 +41,7 @@
                                             <div class="col-md-6 col-sm-12">
                                                 <div class="listing-div-img">
                                                     <?php
-                                                    if ($favorite->property->images->count()) {
+                                                    if (isset($favorite->property) && $favorite->property->images->count()) {
                                                             ?>
                                                             <img src="{{asset("uploads/".$favorite->property->images[0]->image)}}"  class="img-responsive" alt="profile photo">
                                                             <?php
@@ -53,31 +53,31 @@
                                             </div>
                                             <div class="col-md-6 col-sm-12">
                                                 <div class="listing-div">
-                                                    <h4>{{$favorite->property->street_address}}</h4>
-                                                    <p>State : <?php echo findState($favorite->property->state_id); ?></p>
-                                                    <p>Home Type : {{ config('constant.home_type.'.$favorite->property->architechture->home_type) }}</p>
-                                                    <p>Built Year : {{$favorite->property->architechture->year_built}}</p>
+                                                    <h4>{{$favorite->property->street_address??"NA"}}</h4>
+                                <p>State : {{ isset($favorite->property) ? findState($favorite->property->state_id) :"NA" }}</p>
+                                                    <p>Home Type : {{ isset($favorite->property->architechture->home_type)? config('constant.home_type.'.$favorite->property->architechture->home_type) :"NA" }}</p>
+                                                    <p>Built Year : {{$favorite->property->architechture->year_built??"NA"}}</p>
                                                 </div>
                                                 <div class="listing-div-icons">
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$favorite->property->architechture->beds}}</p>
+                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$favorite->property->architechture->beds ?? 'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$favorite->property->architechture->plot_size}}</p>
+                                                        <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$favorite->property->architechture->plot_size ?? 'NA'}}</p>
                                                     </span>
 
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$favorite->property->architechture->baths}}</p>
+                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$favorite->property->architechture->baths ?? 'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$favorite->property->price}}</p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$favorite->property->price ?? 'NA' }}</p>
                                                     </span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         <tr>
                                                             <td class="green">
-                                                                List Price : {{$favorite->property->price}}
+                                                                List Price : {{$favorite->property->price??"NA"}}
                                                             </td>
                                                             <td class="black">
                                                                 <a href="">more info</a>

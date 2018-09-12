@@ -84,7 +84,21 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
     .btn-blue:active,.btn-blue:focus  {
         outline: 0;
     }
-} 
+}
+
+/*css for property details page here*/
+.img-slider-row .all-buttons .phone a.btn {
+    cursor: default;
+}
+.img-slider-row .all-buttons .phone a.btn:hover {
+    background-color: #25bbe2;
+    color: #fff;
+    border-color: #25bbe2;
+}
+#schools-details a {
+    cursor: default;
+}
+/*css for property details page ends here*/
 @media screen and (max-width: 767px) {
     form .form-group label.error,
     form label.error{
@@ -94,7 +108,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         .btn-green {
             margin-right: 5px !important;
         }  
-         a,.button {
+        a,.button {
             padding: 15px 30px;
             margin-bottom: 20px !important; 
             margin-left: 5px  !important;

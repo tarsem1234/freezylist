@@ -88,7 +88,6 @@
                                 <p> Contingencies are special contract requirements which need to be met in order for this transaction to be completed. Helpful Hint! –If you require bank financing and are not currently pre-qualified for a loan, you should speak with a lender before entering any contracts for real estate!</p>
                             </div>
                         </div>
-                        
 
                         <div class="form-group">
                             <h4  class="col-sm-12">Please confirm your Loan Status:</h4>
@@ -191,7 +190,7 @@ $(document).ready(function () {
             },
             percentage_of_price: {
                 required: function(element) {
-                    if($('.closing_cost').is(':checked')){
+                    if($('.closing_cost').is(':checked') && ($('#fixed_amount').val()== '')){
                         return true;
                     } else {
                         return false;
