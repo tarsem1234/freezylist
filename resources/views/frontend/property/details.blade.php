@@ -1,13 +1,10 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
-
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
-
 @section('content')
-
 <div class="row img-slider-row bg-white-border">
     <?php $notAvailable = "NA" ?>
     <!--<div class="row">-->
@@ -465,9 +462,16 @@
         <div id="schools-details">
             <div class="col-sm-12 all-headings-values">
                 <h2>Nearby Schools</h2>
-                <p>School District:-<span>@if($school){{ $school->school_district }} @else {{ $notAvailable }} @endif</span></p>
+                <p>School District :- <a>{{ $schools[0]->district ? $schools[0]->district->district : "NA" }}</a></p>
                 <p>
-                    School Name:-<a href="#"> @if($school){{ $school->name }} @else {{ $notAvailable }} @endif</a>
+                    School Name :- 
+                    <?php if(count($schools) >0){ ?>
+                        @foreach($schools as $school)
+                            <a> {{ $school->name }} </a>
+                        @endforeach
+                    <?php } else { ?>
+                        {{ $notAvailable }} 
+                    <?php } ?>
                 </p>
             </div>
         </div>

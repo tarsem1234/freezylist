@@ -3,9 +3,9 @@
 body {  
     background-color: #f6f6f6 !important;  
 }
-/*@media screen and (-webkit-min-device-pixel-ratio:0) {
-    .green::before {border-bottom: 33px solid #91c815;}
-}*/
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+    .green::before {border-bottom: 32px solid #91c815 !important; }  
+}
 .error {  
     display: none;
     font-size: 12.5px;
@@ -345,7 +345,7 @@ body {
         color: #25bbe2;
         outline: none;
         background: #fff;
-        border:1px solid #25bbe2;
+        border:1px solid #25bbe2 !important;
     }
     .profile-userpic {
         width: 150px;
@@ -693,12 +693,13 @@ td.active {
         background: #fbfafa;
         display: inline-block;
         padding: 20px 0 10px;
-        margin: 0 20px;
+        margin: 0px; 
         .listing-div{
             padding-top: 5px;
         }
         a.btn {
             border-color: transparent;
+             margin: 0px 2px 10px;
         }
         a.btn:hover {
             border-color: #25bbe2;
@@ -738,10 +739,11 @@ td.active {
         padding: 6px;
         position: relative;
         width: 50%;
-        font-size: 14px; 
+        font-size: 13px; 
         text-align: center;
         a{
-            color: #fff;   
+            color: #fff; 
+            font-size: 13px;   
         }
     }
     .black {
@@ -753,7 +755,7 @@ td.active {
         display: block;
         width: 0;
         height: 0;
-        border-bottom: 34px solid #91c815;
+        border-bottom: 33px solid #91c815; 
         border-right: 20px solid transparent;
         position: absolute;
         top: 0;
@@ -766,8 +768,8 @@ td.active {
     }
     table {
         width: 100%;
-        margin-top: 15px;
-        margin-bottom: 20px;
+        margin-top: 8px;
+        margin-bottom: 15px; 
     }
     .listing-div-img {
         margin-bottom: 20px;
@@ -937,18 +939,28 @@ td.active {
         .bottom_btns {
             text-align: center;
         } 
-    }
+    } 
     .profile-view{
         .change-pic-button {
             left: 59%; 
         }
-    } 
+    }  
 }
-@media screen and (max-width: 480px) {
-    .listing-box {
-        padding: 0 ;
-        margin: 0 ;  
-    }
+@media screen and (max-width: 992px) {
+    .listing{
+        .listing-div-img { 
+            padding: 0;
+        }
+        .listing-box {
+            padding: 0 ! important; 
+            margin: 0 ! important; 
+            margin: 20px auto ! important; 
+
+            h4{
+                text-align: left ! important; 
+            } 
+        }
+    }  
 }
 @media screen and (max-width: 520px) {
     .profile-view{
@@ -958,6 +970,17 @@ td.active {
     } 
 }
 @media screen and (max-width: 420px) {
+    .listing{
+        .green, .black {
+            position: inherit;
+            width: 100%;
+            float: right;   
+            .green::before {
+                display: none; 
+                position: inherit;  
+            }
+        }  
+    }
     .lager-content-button{
         .btns-green-blue a{
             padding: 15px 15px;
@@ -1079,12 +1102,73 @@ td.active {
     } 
 }
 .message-box {
-    width: 100%;
+    width: 100%; 
     padding: 0px;
     display: inline-block;
     margin-top: 10px;
     .btns-green-blue .btn-blue {
-        float: right;
-
+        float: right; 
     }
 }  
+/*************************** reviews-page-css ****************************/  
+.table-user-rating {
+    min-width: 90px;
+}
+/* Popup box BEGIN */
+.hover_bkgr_fricc{
+    background:rgba(0,0,0,.4);
+    cursor:pointer;
+    display:none;
+    height:100%;
+    position:fixed;
+    text-align:center;
+    top:0;
+    width:100%;
+    z-index:10000;
+}
+.hover_bkgr_fricc .helper{
+    display:inline-block;
+    height:100%;
+    vertical-align:middle;
+}
+.hover_bkgr_fricc > div {
+    background-color: #fff;
+    box-shadow: 10px 10px 60px #555;
+    display: inline-block;
+    height: auto;
+    max-width: 551px;
+    min-height: 100px;
+    vertical-align: middle;
+    width: 60%;
+    position: relative;
+    border-radius: 8px;
+    padding: 15px 5%;
+}
+.popupCloseButton {
+    background-color: #fff;
+    border: 3px solid #999;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-block;
+    font-family: arial;
+    font-weight: bold;
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 25px;
+    line-height: 30px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+}
+.popupCloseButton:hover {
+    background-color: #ccc;
+}
+.trigger_popup_fricc {
+    cursor: pointer;
+    font-size: 20px;
+    margin: 20px;
+    display: inline-block;
+    font-weight: bold;
+}
+/* Popup box BEGIN */

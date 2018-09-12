@@ -25,24 +25,24 @@
                             foreach ($properties as $property) {
                                 ?>
                                 <div class="row">
-                                    <div class="col-md-12 col-sm-12 main-listing-div">
-                                        <div class="listing-box">
-                                            <!-- Modal -->
-                                            <div class="modal fade" id="myModal-2" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content text-center">
-                                                        <div class="modal-body">
-                                                            <p>Are you sure you want to remove this list?</p>
-                                                        </div>
-                                                        <div class=" btns-green-blue text-center">
-                                                            <a href="#" class="btn btn-green">Confirm</a>
-                                                            <button type="button" class="btn btn-blue button" data-dismiss="modal">Cancel</button>
-                                                        </div>
+                                    <div class="col-md-12 col-sm-12 main-listing-div">                                        
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="myModal-2" role="dialog">
+                                            <div class="modal-dialog">
+                                                <!-- Modal content-->
+                                                <div class="modal-content text-center">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to remove this list?</p>
+                                                    </div>
+                                                    <div class=" btns-green-blue text-center">
+                                                        <a href="#" class="btn btn-green">Confirm</a>
+                                                        <button type="button" class="btn btn-blue button" data-dismiss="modal">Cancel</button>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- SIDEBAR USERPIC -->
+                                        </div>
+                                        <!-- SIDEBAR USERPIC -->
+                                        <div class="listing-box">
                                             <div class="col-md-6 col-sm-12 no-padding">
                                                 <div class="listing-div-img">
                                                     <?php if ($property->images->count()) { ?>
@@ -89,21 +89,18 @@
                                                 <table>
                                                     <tbody>
                                                         <tr>
-                                                            <td class="green">
-                                                                List Price : {{$property->price??'NA'}}
-                                                            </td>
-                                                            <td class="black">
-                                                                <a href="{{ route('frontend.propertyDetails',[$property->id,'vacation']) }}">more info</a>
-                                                            </td>
+                                                        <td class="green">
+                                                            List Price : {{$property->price??'NA'}}
+                                                        </td>
+                                                        <td class="black">
+                                                            <a href="{{ route('frontend.vacationDetails',$property->id) }}">PREVIEW LISTING</a>
+                                                        </td> 
                                                         </tr>
                                                     </tbody>
-                                                </table>
-
-
+                                                </table> 
                                             </div>
                                             <div class="col-md-12 col-sm-12 no-padding">
                                                 <div class="text-center">
-                                                    <a href="#" class="btn btn-default link-button1">PREVIEW LISTING</a>
                                                     <a href="{{route('frontend.vacationEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageVacationAvailabilty', $property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
                                                 </div>

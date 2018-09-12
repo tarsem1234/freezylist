@@ -71,13 +71,13 @@ body {
         }
     }
 }
-
 .our-vision-div {
     .our-vision-bg-img { 
         background-image: url("/img/frontend/about_banner.png");   
         background-repeat: no-repeat;
         background-size: cover;
-        position: relative;
+        position: relative; 
+        background-position: right top; 
         .our-vision-text {
             float: right;
             right: 0;
@@ -112,9 +112,9 @@ body {
         }
     } 
 }
-@media screen and (max-width: 1198px) {
-    .our-vision-div {
-        .our-vision-div .our-vision-bg-img {
+@media screen and (max-width: 1198px) {  
+    .our-vision-div { 
+        .our-vision-bg-img {
             background-image: none;
             background-color: #ccc;
             .our-vision-text {

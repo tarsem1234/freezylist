@@ -115,14 +115,18 @@ input[type=number]::-webkit-outer-spin-button {
     .modal-dialog { 
         .modal-content{
             .modal-body { 
-
                 .btns-green-blue a, .btns-green-blue .button {
                     margin-bottom: 0 ! important;    
+                }
+                p
+                {
+                    font-size: 15px;
+                    line-height: 29px;
                 }
             }
         }
     }
-    p {
+    p { 
         line-height: 28px  ! important;  
     }
 }
