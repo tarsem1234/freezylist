@@ -9,6 +9,28 @@
             body {
                 font-family: 'Poppins', sans-serif !important;
                 color: #222222;
+                margin: 2cm;
+            } 
+            /** Define the header rules **/
+            header {
+                position: fixed;
+                top: 0cm;
+                left: 0cm;
+                right: 0cm;
+                height: 2cm;
+                text-align: center;
+                line-height: 1.5cm;
+            }
+
+            /** Define the footer rules **/
+            footer {
+                position: fixed; 
+                bottom: 0cm; 
+                left: 0cm; 
+                right: 0cm;
+                height: 1cm;
+                text-align: center;
+                line-height: 1.5cm;
             }
             .navbar-header{ 
                 display: block;
@@ -42,7 +64,7 @@
                 margin-bottom: 10px; 
             }  
             table {
-                border-collapse: collapse  !important; 
+                border-collapse: collapse  !important;                 
             }
             .table-bordered {
                 border: 1px solid #f6f6f6 !important;
@@ -93,15 +115,19 @@
             .margin-left{
                 margin-right: 20px;  
             } 
-
         </style>
     </head>
     <body>
-        <div class="navbar-header">
+        <!-- header  -->
+    <header>
+        <div class="navbar-header"> 
             <a href="#">
                 <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
-            </a>
-        </div>
+            </a> 
+        </div> 
+    </header> 
+    <!--  content pdf-->
+    <main>
         <div class="nested-div">
             <div class="heading-text">
                 <h2>Lead-Based Paint Hazards</h2>
@@ -199,6 +225,10 @@
                 </div>
             </div>
         </div>
-
-    </body>
+    </main>
+    <!-- footer  -->
+    <footer>
+        <a>http://freezylist.lusites.xyz</a>
+    </footer>
+</body>
 </html>

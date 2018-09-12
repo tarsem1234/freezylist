@@ -5,10 +5,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>Disclosure</title>
-        <style>
+        <style> 
             body {
-                font-family: 'Poppins', sans-serif !important;
+                font-family: 'Poppins', sans-serif;
                 color: #222222;
+                margin: 2cm;
+            } 
+            /** Define the header rules **/
+            header {
+                position: fixed;
+                top: 0cm;
+                left: 0cm;
+                right: 0cm;
+                height: 2cm;
+                text-align: center;
+                line-height: 1.5cm;
+            }
+
+            /** Define the footer rules **/
+            footer {
+                position: fixed; 
+                bottom: 0cm; 
+                left: 0cm; 
+                right: 0cm;
+                height: 1cm;
+                text-align: center;
+                line-height: 1.5cm;
             }
             .navbar-header{ 
                 display: block;
@@ -28,7 +50,7 @@
             } 
             p, h5, h4, a, label{
                 line-height: 25px;  
-                font-size: 15px !important;
+                font-size: 15px;
                 font-weight: 400;
             }
             a{
@@ -36,39 +58,46 @@
             }
             h5,h4 { 
                 font-weight: 600;
-                margin-bottom: 10px !important;
+                margin-bottom: 10px;
                 color:#222222;
-                text-align: left!important;
+                text-align: left;
+            }
+            tr {
+                clear: both;
             }
             table {
-                border-collapse: collapse  !important; 
+                border-collapse: collapse; 
+                cellpadding:0px;
+                margin: 0px;
+                padding: 0px; 
+                cellspacing:0px; 
             }
             .table-bordered {
-                border: 1px solid #f6f6f6 !important;
-                width: 100%  !important;
+                border: 1px solid #f6f6f6;
+                width: 100%;
             }
             .table-bordered td { 
-                border: 1px solid #f6f6f6 !important;
-                text-align: left !important;
+                border: 1px solid #f6f6f6;
+                text-align: left;
                 font-size: 15px;
                 color: #222222;  
                 font-weight: 400;
-                padding: 12px !important; 
+                padding: 12px; 
             }
             .table-bordered th{
                 padding: 10px;  
-            }
+            } 
             .form-control {
                 border: 1px solid #f0f0f0;
-                border-radius: 20px  ! important; 
+                border-radius: 20px; 
                 text-transform: uppercase;
                 box-shadow: none;
                 font-weight: 700;
                 font-size: 12px;
-                padding: 15px 20px  ! important;
-                color: #000 ! important; 
-                width: 100% ! important;
-                height: 15px ! important;  
+                padding: 15px 20px;
+                color: #000; 
+                width: 100%;
+                height: 15px;  
             } 
             .readonly {
                 border-radius: 5px;
@@ -84,31 +113,32 @@
                 margin: 3px 5px 10px 0px;
             } 
             input[type="checkbox"] {
-                margin: 3px 10px 15px 0px ! important;        
-                float: left;  
+                margin: 3px 10px 15px 0px;       
             }
             .margin-left, .styled-checkbox{ 
-                margin-right: 20px  ! important;     
+                margin-right: 20px;     
             } 
             .margin-right{
                 margin-left: 20px; 
-            } 
-            .text-height{
-                min-height: 120px  ! important;    
-            }  
+            }   
             .table input[type="radio"] {
-                margin: 0px auto ! important;
-                width: 100%  ! important;   
+                margin: 0px auto;
+                width: 100%;   
             }
-        </style>   
+        </style>    
     </head> 
     <body>
+        <!-- header  -->
+        <header>
             <div class="navbar-header"> 
                 <a href="#">
                     <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
                 </a> 
-            </div>
-            <div class="heading-text">
+            </div> 
+        </header>       
+        <!--  content pdf-->
+        <main>
+         <div class="heading-text">
                 <h2> Property Condition Disclaimer</h2>
             </div>
             <div class="form-group"> 
@@ -152,7 +182,6 @@
                     <span class="margin-left">Seller does not occupies property</span>
                 </div><!--col-md-12-->
             </div>
-
             <div class="form-group">
                 <div class="col-sm-12">
                     <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
@@ -221,7 +250,7 @@
                            }
                            ?> >
                     <label for="chkNo">No</label>
-                    </span> 
+                    </span>  
                 </div><!--col-md-12-->
             </div>                      
             <div id="house" style="display: none;">
@@ -1475,10 +1504,10 @@
                 </div><!--col-md-12-->
             </div>    
 
-            <div class="form-group" style="width:100%;">
+            <div class="form-group">
                 <div class="col-sm-12">
                     <div class="table-responsive">
-                        <table class="table table-bordered" id="Seller-checkbox-table" style="width:100%;">
+                        <table class="table table-bordered" id="Seller-checkbox-table">
                             <thead>
                                 <tr>
                                 <th></th>
@@ -2292,15 +2321,15 @@
                 <h5 for="" class="col-sm-12 control-label">C. Is Seller AWARE of any of the following:</h5>
             </div>   
 
-            <div class="form-group"  style="width:100%;">
+            <div class="form-group">
                 <div class="col-sm-12">
                     <div class="table-responsive">
-                        <table class="table table-bordered" id="Seller-checkbox-table2" style="width:100%;">
+                        <table class="table table-bordered" id="Seller-checkbox-table2">
                             <thead>
                                 <tr>
                                 <th></th>
                                 <th style="width:30px;">Yes</th>
-                                <th style="width:30px;">No</th>
+                                <th style="width:30px;">No</th> 
                                 <th style="width:30px;">N/A</th>
                                 </tr>
                             </thead>
@@ -2503,7 +2532,7 @@
                                                    <?php
                                                }
                                            }
-                                           ?>>
+                                           ?>> 
                                     <label for="any_encroachmentsNo"></label>
                                 </label>
                                 </td>
@@ -3411,6 +3440,13 @@
                     <p class="offer-text">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</p>
                     <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
                 </div>
-            </div> 
+            </div>  
+            
+            
+        </main> 
+        <!-- footer  -->
+        <footer>
+            <a>http://freezylist.lusites.xyz</a>
+        </footer>
     </body>
 </html> 
