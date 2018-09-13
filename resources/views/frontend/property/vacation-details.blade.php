@@ -215,7 +215,7 @@
             </div>
         </div>
         <div id="photos-details" style="display: none;">
-            <div class="col-sm-12 all-headings-values p-right-0">
+            <div class="col-sm-12 all-headings-values p-righit-0">
                 <h2>Photo Gallery</h2>
                 <?php if ($vacation->images) { ?>
                     @foreach($vacation->images as $image)

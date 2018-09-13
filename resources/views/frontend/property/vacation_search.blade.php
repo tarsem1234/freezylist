@@ -48,7 +48,7 @@
                             </div>  
                             <div class="select__arrow"></div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="select formField">
                                 <select class="form-control" id="region" data-msg-required="Please select region" data-rule-required="true" name="region" aria-required="true">
                                     <option value="">Choose a Region</option>

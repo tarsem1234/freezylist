@@ -379,7 +379,7 @@
                             <div class="bg-blue">
                                 <p>It's Free & Easy To List Your&nbsp;<span>Properties</span></p>
                             </div>
-                        </div>
+                        </div> 
                     </div>
                 </div>
             </div>

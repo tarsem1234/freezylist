@@ -465,9 +465,9 @@
                 <p>School District :- <a>{{ $schools[0]->district ? $schools[0]->district->district : "NA" }}</a></p>
                 <p>
                     School Name :- 
-                    <?php if(count($schools) >0){ ?>
+                    <?php if (count($schools) > 0) { ?>
                         @foreach($schools as $school)
-                            <a> {{ $school->name }} </a>
+                        <a> {{ $school->name }} </a>
                         @endforeach
                     <?php } else { ?>
                         {{ $notAvailable }} 
