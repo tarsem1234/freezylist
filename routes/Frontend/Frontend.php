@@ -107,6 +107,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
     Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
     Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
+    Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 
     Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
     Route::get('sale/edit/{id?}', 'PropertyController@saleCreate')->name('saleEdit');

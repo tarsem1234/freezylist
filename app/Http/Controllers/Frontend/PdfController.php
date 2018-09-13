@@ -9,6 +9,7 @@ use App\Models\Property;
 use Auth;
 use View;
 use Carbon\Carbon;
+use PDF;
 
 class PdfController extends Controller
 {
@@ -20,23 +21,15 @@ class PdfController extends Controller
      */
     public function leadBasedPaintHazardsPdf($id = null)
     {
+
         if ($id) {
             $property = Property::where('id', $id)
                     ->select('lead_based', 'lead_based_report')->first();
         }
-        $view     = View::make('pdf.lead_based_paint_hazards',
-                compact('property'));
-        $contents = $view->render();
-        echo $contents;
-        die;
-        $dompdf   = new Dompdf();
-        $dompdf->loadHtml($contents);
-        $dompdf->setPaper('A4', 'landscape');
-        $dompdf->render();
+        $pdf = PDF::loadView('pdf.lead_based_paint_hazards', compact('property'));
+        $pdf->setPaper('A4', 'landscape');
 
-        $dompdf->stream('lead_based_paint_hazards.pdf', array('Attachment' => 0));
-
-        die;
+        return $pdf->stream('lead_based_paint_hazards.pdf');
     }
 
     public function propertyDisclaimerPdf($id = null)
@@ -51,17 +44,9 @@ class PdfController extends Controller
             $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;
         }
-        $view     = View::make('pdf.property_disclosure', compact('property'));
-        $contents = $view->render();
-//        echo $contents;
-//        die;
-        $dompdf   = new Dompdf();
-        $dompdf->loadHtml($contents);
-        $dompdf->setPaper('A4', 'landscape');
-        $dompdf->render();
-
-        $dompdf->stream('property_disclosure.pdf', array('Attachment' => 0));
-
-        die;
+        $pdf = PDF::loadView('pdf.property_disclosure', compact('property'));
+        $pdf->setPaper('A4');
+        
+        return $pdf->stream('property_disclosure.pdf');
     }
 }

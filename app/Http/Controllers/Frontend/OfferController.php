@@ -317,6 +317,9 @@ class OfferController extends Controller
             if (isset($rentOffer) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
                 if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
                     if ('frontend.acceptRent.offer' == \Request::route()->getName()) {
+
+//                        $rentOffer->seller->notify(new OfferShowsAcceptance($saleOffer->buyer));
+
                         return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer has been accepted.');
                     }
                     return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');

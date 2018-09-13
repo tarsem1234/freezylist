@@ -244,6 +244,21 @@ if (!function_exists('homeRoute')) {
         }
     }
 
+    function getPartnersName($partners)
+    {
+        if ($partners) {
+            $partners = explode(',',$partners);
+            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile','business_profile')->get();
+            foreach ($allPartners as $part){
+                $partnersName[] = getFullName($part);
+
+            }
+            $names = implode(',',$partnersName);
+
+            return $names;
+        }
+    }
+
     function getIndustryName($id)
     {
         if ($id) {

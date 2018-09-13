@@ -38,7 +38,7 @@
                             <td><p><strong>Any Contingencies :</strong> <span> @if( $offer->any_contingencies) {{ config('constant.any_contingencies.'. $offer->any_contingencies) }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr class="details_text">
-                            <td colspan="2"><p><strong>Details :</strong>  @if( $offer->contingencies_explain) {{ config('constant.any_contingencies.'. $offer->contingencies_explain) }} @else NA @endif  </p></td>
+                            <td colspan="2"><p><strong>Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td colspan="2"><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
@@ -61,7 +61,7 @@
                                     @if( $offer->doc_path)
                                     <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" class="download_btn">Download</a>
                                     @else
-                                    NA
+                                    <span>NA</span>
                                     @endif
                                 </p>
                             </td>

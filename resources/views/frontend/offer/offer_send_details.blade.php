@@ -44,13 +44,7 @@
                                                     <tbody>
                                                         @foreach($rentOffers as $offer)
                                                         <tr>
-                                                            <?php if ($offer->property_owner_user->user_profile) { ?>
-
-                                                                <td>{{ $offer->property_owner_user->user_profile->full_name }}</td>
-                                                            <?php } ?>
-                                                            <?php if ($offer->property_owner_user->business_profile) { ?>
-                                                                <td>{{ $offer->property_owner_user->business_profile->company_name }}</td>
-                                                            <?php } ?>
+                                                            <td>{{ getFullName($offer->property_owner_user) }}</td>
                                                             <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
@@ -60,7 +54,7 @@
                                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">
                                                                 <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
                                                                 <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
-                                                                <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
+                                                                <input type="hidden" name="owner_id" value="{{ $offer->property->user_id }}">
                                                                 <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
                                                                 {{ Form::close() }}
                                                             </td>

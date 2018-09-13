@@ -65,7 +65,7 @@
             tr {
                 clear: both;
             }
-            table {
+            table{  
                 border-collapse: collapse; 
                 cellpadding:0px;
                 margin: 0px;
@@ -96,7 +96,7 @@
                 font-size: 12px;
                 padding: 15px 20px;
                 color: #000; 
-                width: 100%;
+                width: 100%; 
                 height: 15px;  
             } 
             .readonly {
@@ -105,7 +105,7 @@
                 margin: 0 10px;
                 max-width: 90px;
                 max-height: 22px;
-            }  
+            }   
             .mr-top{
                 margin-top: 20px; 
             }  
@@ -125,6 +125,10 @@
                 margin: 0px auto;
                 width: 100%;   
             }
+            table { page-break-inside:auto; }
+            tr { page-break-inside:avoid; page-break-after:auto }
+            thead { display:table-header-group }
+            tfoot { display:table-footer-group }
         </style>    
     </head> 
     <body>
