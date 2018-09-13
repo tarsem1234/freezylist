@@ -1,19 +1,16 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Home Page'))
-
 @section('after-styles')
 {{ Html::style(mix('css/landing-page.css')) }}
 @endsection 
-
 @section('content')
-<!--<div class="container-fluid">-->
-<div class="row bg-img">
+<div class=""> 
+<div class="bg-img">
    <img src="/img/frontend/landing-page.jpg" class="img-responsive img-landing-page" />
    <div class="jquery-carousel">
       <div class="carousel" id="jquery-carousel">
-         <div class="col-sm-12 col-xs-12 slides">
-            <div class="col-xs-12 slideItem">
+         <div class="slides">
+            <div class="slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -21,7 +18,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="col-xs-12 slideItem">
+            <div class="slideItem">
                <a href="#"><img src="../../img/frontend/image2.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -29,23 +26,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="col-xs-12 slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
-               <div class="shadow">
-                  <div class="shadowLeft"></div>
-                  <div class="shadowMiddle"></div>
-                  <div class="shadowRight"></div>
-               </div>
-            </div>
-            <div class="col-xs-12 slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
-               <div class="shadow">
-                  <div class="shadowLeft"></div>
-                  <div class="shadowMiddle"></div>
-                  <div class="shadowRight"></div>
-               </div>
-            </div>
-            <div class="col-xs-12 slideItem">
+            <div class="slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -61,7 +42,7 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="col-xs-12 slideItem">
+            <div class="slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -69,7 +50,23 @@
                   <div class="shadowRight"></div>
                </div>
             </div>
-            <div class="col-xs-12 slideItem">
+            <div class="slideItem">
+               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <div class="shadow">
+                  <div class="shadowLeft"></div>
+                  <div class="shadowMiddle"></div>
+                  <div class="shadowRight"></div>
+               </div>
+            </div>
+            <div class="slideItem">
+               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <div class="shadow">
+                  <div class="shadowLeft"></div>
+                  <div class="shadowMiddle"></div>
+                  <div class="shadowRight"></div>
+               </div>
+            </div>
+            <div class="slideItem">
                <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
@@ -81,6 +78,7 @@
       </div>
    </div> 
 </div>
+</div>  
 <div class="row welcome-freezylist-row">
    <div class="container">
       <div class="img-home-icon">
@@ -113,31 +111,31 @@
          <a data-filter="main" class="btn btn-sm btn-main">Main</a>
          <a  data-filter="support" class="btn btn-sm btn-support">Support</a>
       </div>
-      <div class="col-sm-12 images-row">
+      <div class="col-sm-12 images-row"> 
          <div class="row grid">
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+               <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+               <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+               <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
-               <img src="../../img/frontend/banner.jpg" class="img-responsive">
+               <img src="../../img/frontend/image2.png" class="img-responsive"> 
             </div>
          </div>
       </div>
@@ -146,7 +144,7 @@
 
 <div class="row need-some-assistance"> 
    <div class="container">
-      <div class="col-sm-12 col-xs-12">
+      <div class="col-sm-12 col-xs-12"> 
          <p>
             Need some assistance?<a href="#" class="btn btn-lg btn-contact-us">Contact us</a>
          </p>
@@ -204,12 +202,12 @@
       /*jquery-carousel-plugin*/
 
       $('#jquery-carousel').carousel({
-         carouselWidth: 930,
-         carouselHeight: 330,
+         carouselWidth: 1170,
+         carouselHeight: 383,   
          directionNav: true,
          buttonNav: 'bullets',
-         frontWidth: 400,
-         frontHeight: 330,
+         frontWidth: 500,
+         frontHeight: 390, 
          responsive: true,
          shadow: false,
          reflection: false,
@@ -220,3 +218,4 @@
 
 </script>
 @endsection 
+ 

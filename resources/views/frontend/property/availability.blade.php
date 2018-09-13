@@ -5,7 +5,7 @@
 <style>#rent-pages{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-<div class="dashboard-page associates profile-view" id="calender-page">    
+<div class="dashboard-page associates" id="calender-page">     
     <div class="container">
         <div class="content"> 
             @include('frontend.includes.sidebar')
@@ -21,7 +21,7 @@
                                 {{Form::hidden('property_id', $property->id)}}
                                 {{Form::hidden('date', null)}}
                                 <div id="calendar"></div>
-                                <div id="row">
+                                <div class="row mar-top"> 
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Start Time</label>
                                         <select class="form-control" 
@@ -43,81 +43,90 @@
                                                 v-bind:value="time.time">@{{time.display}}</option>
                                         </select>
                                     </div>
-                                    <div class="col-md-12 text-center btns-green-blue">
-                                        <button class="btn btn-default" type="submit">Add</button>
+                                    <div class="col-lg-12">
+                                        <div class="col-md-12 text-center btns-green-blue">
+                                            <button class="btn button btn-blue mar-top" type="submit">Add </button>
+                                        </div>
+                                        <div class="availability-div"> 
+                                            <div class="row">
+                                                <h4>Manage Availability</h4>
+                                            </div>                          
+                                            <div class="">
+                                                <div class="form-group col-md-6"> 
+                                                    <label>Year</label>
+                                                    <select class="form-control" v-model="search.selectedYear" @change="refreshItems()">
+                                                        <option v-for="year in years" v-bind:value="year">@{{year}}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label>Month</label>
+                                                    <select class="form-control" v-model="search.selectedMonth" @change="refreshItems()">
+                                                        <option v-for="month in months" v-bind:value="month.key">@{{month.value}}</option>
+                                                    </select>
+
+                                                </div> <br>
+                                                <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
+
+                                                <div class="col-md-12">
+                                                    <table class="table table-bordered avalability_table">
+                                                        <thead>
+                                                            <tr>
+                                                            <th>#</th>
+                                                            <th>Date</th>
+                                                            <th>Start Time</th>
+                                                            <th>End Time</th>
+                                                            <th>Action</th>
+                                                            <th>Accepted By</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody v-if="items.length > 0">
+                                                            <tr v-for="(item, i) in items">
+                                                            <td>@{{i+1}}</td>
+                                                            <td>@{{item.date}}</td>
+                                                            <td>@{{formatTime(item.start_time)}}</td>
+                                                            <td>@{{formatTime(item.end_time)}}</td>
+                                                            <td>
+                                                                <a
+                                                                    class="btn btn-danger btn-sm delete_avl" 
+                                                                    v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
+                                                                    <i class="fa fa-times"></i> Remove
+                                                                </a>
+                                                            </td>
+                                                            <td>
+                                                            <span v-if="!item.user_id">NA</span>
+                                                            <span v-else>@{{item.user.full_name}} (@{{item.user.email}})</span>
+                                                            </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tbody v-else>
+                                                            <tr>
+                                                            <td colspan="6" class="no-data">No Records Found</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{Form::close()}}
                                     </div>
-                                    {{Form::close()}}
                                 </div>
                             </div>
                         </div>
-                        <div class="row padding-space">
-                            <div class="col-md-12">
-                                <h4>Manage Availability</h4>
-                                <div class="form-group col-md-5"> 
-                                    <label>Year</label>
-                                    <select class="form-control" v-model="search.selectedYear" @change="refreshItems()">
-                                        <option v-for="year in years" v-bind:value="year">@{{year}}</option>
-                                    </select>
-                                </div>
-                                <div class="form-group col-md-5">
-                                    <label>Month</label>
-                                    <select class="form-control" v-model="search.selectedMonth" @change="refreshItems()">
-                                        <option v-for="month in months" v-bind:value="month.key">@{{month.value}}</option>
-                                    </select>
-                                </div> <br>
-                                <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
-                            </div>
-                            <div class="col-md-12">
-                                <table class="table table-bordered avalability_table">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Date</th>
-                                            <th>Start Time</th>
-                                            <th>End Time</th>
-                                            <th>Action</th>
-                                            <th>Accepted By</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody v-if="items.length > 0">
-                                        <tr v-for="(item, i) in items">
-                                            <td>@{{i+1}}</td>
-                                            <td>@{{item.date}}</td>
-                                            <td>@{{formatTime(item.start_time)}}</td>
-                                            <td>@{{formatTime(item.end_time)}}</td>
-                                            <td>
-                                                <a
-                                                    class="btn btn-danger btn-sm delete_avl" 
-                                                    v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
-                                                    <i class="fa fa-times"></i> Remove
-                                                </a>
-                                            </td>
-                                            <td>
-                                                <span v-if="!item.user_id">NA</span>
-                                                <span v-else>@{{item.user.full_name}} (@{{item.user.email}})</span>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                    <tbody v-else>
-                                        <tr>
-                                            <td colspan="5">No Records Found</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div><!--right-dashboard-div-->           
-        </div><!--col-9-->
-    </div><!--row-->
-</div><!--container-->
-@endsection
-@section('after-scripts')
-<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
-<script>
+                    </div><!--right-dashboard-div-->            
+                </div><!--col-9-->
+            </div><!--row--> 
+        </div><!--container-->
+      </div><!--row--> 
+   </div><!--container--> 
+        @endsection
+        @section('after-scripts')
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+        <script>
+$(document).ready(function () {
+    $('select').select2();
+});
 var items = <?= json_encode($property->availability->load('user')) ?>;
 $(function () {
     $('#calendar').fullCalendar({
@@ -185,7 +194,7 @@ var vueEl = new Vue({
         }
     }
 });
-</script>
-@endsection
+        </script>
+        @endsection
 
 

@@ -924,8 +924,11 @@ td.active {
             font-size: 15px !important;
         }
     }
-    .learning-topics {
+    .learning-topics { 
         .l-topic-btns {
+            .active-btns {
+                color: #25bbe2 !important;
+            }
             .all-buttons,.btns-green-blue {
                 a {
                     padding: 10px 15px !important;
@@ -1019,6 +1022,65 @@ td.active {
 .mar-left{ 
     margin-left: 20px; 
 } 
+#calendar{
+    h2 {
+        font-size: 18px;
+        text-transform: uppercase;
+        padding-top: 5px;
+        color:#25BBE2 ;
+    }
+    .fc .fc-toolbar > * > * { 
+    background: #fff;
+
+}
+th {
+    font-weight: 600;
+    background: #25bbe2;
+    color: #fff;  
+}
+span {
+    font-size: 16px;
+}
+.availability-div {
+    background: #f0f0f0;
+    display: inline-block;
+    width: 100%;
+     padding: 20px
+         h4{
+         text-align:center; 
+     }
+}
+} 
+.fc-state-default.fc-corner-left, .fc-state-default.fc-corner-right { 
+    background: #fff;
+    border: none;
+    box-shadow: none; 
+    color: #25BBE2 ;
+}
+.fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right.fc-state-disabled, .fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right {
+    display: none;
+}
+td, tr{
+    border-color: #f6f6f6;
+}
+.availability-div {
+    background: #f6f6f6;  
+    display: inline-block;
+    width: 100%;
+    padding: 20px;
+    margin-top:30px;     
+    h4{
+        text-align:center;
+        margin: 20px 0px !important; 
+    }
+    .table-bordered {  
+        border: 1px solid #ccc !important;
+        margin-top: 30px !important;
+        font-weight: 600; 
+    }
+} 
+
+/*************************** responsive-css ****************************/  
 @media screen and (max-width: 767px) {
     .profile-view{
         .change-pic-button { 

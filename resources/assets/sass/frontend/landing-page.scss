@@ -5,30 +5,66 @@ body {
     background-color: #fff; 
     margin: 0 0;
 } 
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+    -webkit-margin-before: 0;
+-webkit-margin-after: 0;
+-webkit-margin-start: 0;
+-webkit-margin-end: 0;
+-webkit-padding-start: 0;
+}
+.img-home-icon {
+    padding-top: 20px;
+    padding-bottom: 5px;
+}
 .bg-img { 
     background-image: url("/img/frontend/landing-page.jpg");   
     background-repeat: no-repeat; 
     background-size: cover;
     position: relative;
     overflow:hidden;
+    padding-top: 50px;
     .img-landing-page {
-        visibility: hidden;
+        visibility: hidden; 
     }
-    .jquery-carousel {
+    .jquery-carousel { 
         position: absolute;
-        top: 50%;
+        top: 50%; 
         left: 50%;
         transform: translate(-50%,-50%); 
         text-align: center;
+        padding-top: 20px;   
         .carousel {
+         width: 1170px;
             .nextButton,.prevButton {
-                top: 145px;
+                top: 175px;
+                opacity: 0.8;
+                border-radius: 2px;
+                width: 30px;
+                height: 30px; 
             }
-            .buttonNav .bullet {
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
+            .nextButton {
+                right: -2%;
             }
+            .prevButton {
+                left: -2%;
+            }  
+            .buttonNav{
+                width:176px ! important;
+                height: 25px  ! important;
+                margin: 0px auto; 
+                text-align: center;
+                padding-top:5px;
+                .bullet {
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background: #fff;
+                    opacity: 0.3; 
+                }
+            }
+            .buttonNav .bulletActive {
+                opacity: 0.8 !important;  
+            } 
         }
     }
 }
@@ -37,34 +73,40 @@ body {
         padding-top: 80px;
         .jquery-carousel {
             .carousel {
+                .nextButton,.prevButton {
+                dispaly:none; 
+            }
                 .slides {
                     transform: scale(0.9);
                 }
-                .nextButton {
-                    right: 0%;
+                .nextButton { 
+                    dispaly:none; 
                 }
                 .prevButton{
-                    left: 0%;
+                    dispaly:none;  
                 }
             }
 
         }
     }
 }
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 991px) { 
     .bg-img { 
         padding-top: 80px;
         .jquery-carousel {
+            top: 47%;
             .carousel {
                 .slides {
                     transform: scale(0.8);
                 }
-                .nextButton {
+/*                .nextButton {
                     right: 6%;
+                    dispaly:none; 
                 }
                 .prevButton{
                     left:  6%;
-                }
+                    dispaly:none; 
+                }*/
             }
         }
     }
@@ -88,12 +130,14 @@ body {
                         top:58%;
                     }
                 }
-                .nextButton {
+/*                .nextButton {
                     right: 8%;
+                    dispaly:none; 
                 }
                 .prevButton{
-                    left: 8%; 
-                }
+                    left: 8%;
+                    dispaly:none; 
+                }*/
             }
         }
     }
@@ -102,12 +146,14 @@ body {
     .bg-img { 
         .jquery-carousel {
             .carousel {
-                .nextButton {
+/*                .nextButton {
                     right: 9.8%;
+                    dispaly:none; 
                 }
                 .prevButton{
-                    left: 9.8%; 
-                }
+                    left: 9.8%;
+                    dispaly:none; 
+                }*/
             }
         }
     }
@@ -129,12 +175,14 @@ body {
                         top:58%;
                     }
                 }
-                .nextButton {
+/*                .nextButton {
                     right: 16%;
+                    dispaly:none; 
                 }
                 .prevButton{
                     left: 16%;
-                }
+                    dispaly:none; 
+                }*/
                 .buttonNav {
                     .bullet {
                         margin-bottom: 67px;
@@ -148,12 +196,12 @@ body {
     .bg-img {  
         .jquery-carousel {
             .carousel {
-                .nextButton {
+/*                .nextButton {
                     right: 19.7%;
                 }
                 .prevButton{
                     left: 19.7%;
-                }
+                }*/
                 .buttonNav {
                     .bullet {
                         margin-bottom: 67px;
@@ -166,17 +214,18 @@ body {
 @media screen and (max-width: 590px) {
     .bg-img {  
         .jquery-carousel {
+              top: 37%;
             .carousel {
                 .slides {
                     transform: scale(0.4);
                     margin-bottom: -79px;
-                }
-                .nextButton {
+                } 
+/*                .nextButton {
                     right: 28.9%;
                 }
                 .prevButton{
                     left:  28.9%;
-                }
+                }*/
             }
         }
     }
@@ -195,12 +244,12 @@ body {
                     height: 23px;
                     width: 23px;
                 }
-                .nextButton {
+/*                .nextButton {
                     right: 32.3%;
                 }
                 .prevButton{
                     left:  32.3%;
-                }
+                }*/
             }
         }
     }

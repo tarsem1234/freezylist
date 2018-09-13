@@ -27,9 +27,9 @@
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to remove this user from your network list?</p>
                                                     </div>
-                                                    <div class="text-center text-center btns-green-blue small-buttons">
+                                                    <div class="text-center btns-green-blue small-buttons">
                                                         <a href="{{ route('frontend.delete.connection',$associate->id) }}" class="btn btn-green">Confirm</a>
-                                                        <button type="button" class="button btn-blue" data-dismiss="modal">Cancel</button>
+                                                        <a type="button" class="btn button btn-blue" data-dismiss="modal">Cancel</a> 
                                                     </div>
                                                 </div>
                                             </div>
