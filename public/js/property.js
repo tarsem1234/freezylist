@@ -34,7 +34,6 @@ $(document).on('click', '.more-button', function (e) {
         copynumber++;
 
         $('.delete-image').on('click', function (event) {
-            console.log('hi');
             $(this).parent('.new-img-area').remove();
         });
     }
@@ -70,22 +69,6 @@ $(document).ready(function () {
                 e.preventDefault();
             }
         }
-        if ($('.for_phone').length > 0) {
-            if ($('.for_phone').is(':checked')) {
-                $('#display_phone-error').hide();
-            } else {
-                $('#display_phone-error').css("display", "block");
-                e.preventDefault();
-            }
-        }
-    });
-
-    $('#phone_label').mouseup(function () {
-        if ($('.for_phone').prop("checked") == true) {
-            $('#display_phone-error').css("display", "block");
-        } else if ($('.for_phone').prop("checked") == false) {
-            $('#display_phone-error').hide();
-        }
     });
 
     $('#agree_label').mouseup(function () {
@@ -112,7 +95,8 @@ google.maps.event.addDomListener(window, 'load', function () {
             componentRestrictions: {'country': 'us'},
             types: ['(regions)'] // (cities)
         };
-        var places = new google.maps.places.Autocomplete(place_loc, options);
+        var stateName = null;
+        var places = new google.maps.places.Autocomplete(place_loc, options, stateName);
 
 //    places.setComponentRestrictions({'country': ['us']});
 
@@ -134,7 +118,6 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
             $('#street_address').val($('#tmpDiv').find('span.street-address').text());
             $('#tmpDiv').remove();
-
             var address_components = place.address_components;
             $.each(address_components, function (index, component, e) {
                 var types = component.types;
@@ -144,6 +127,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     }
                     if (type == "administrative_area_level_1") {
                         $('#state').val(component.long_name);
+                        stateName = component.long_name;
                         $('#state_short').val(component.short_name);
                     }
                     if (type == 'postal_code') {
@@ -160,13 +144,24 @@ google.maps.event.addDomListener(window, 'load', function () {
 
             // if county empty then remove class disable code
             if ($("#county").val() === "") {
-                console.log("empty");
                 $("#county").removeClass("not-allow");
             } else if ($("#county").val() !== "") {
-                console.log("ne");
                 $("#county").addClass("not-allow");
             }
-            ;
+
+            var schoolDistrict = $('#district-route-name').attr('data-district_route_name');
+            $.ajax({
+                type: "get",
+                url: schoolDistrict,
+                data: {
+                    state: stateName
+                },
+                success: function (response) {
+                    $('#school_district').children('option').remove();
+                    $('#school_district').append(response.schoolDistrict);
+                }
+            });
+
         });
     }
 });
