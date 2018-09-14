@@ -63,11 +63,10 @@
                                     <span class="text text-danger">{{implode('<br>', $errors->get('amount_for_earnest_money'))}}</span>
                                     @endif
                                     <p>(Generally $1,000 or &lt;1% of the sales price). </p>
-                                    <p> b.)  If Yes, Where will the funds be deposited?</p>
-                                    <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" required name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}">
-                                    @if(count($errors->get('where_funds_deposited')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('where_funds_deposited'))}}</span>
-                                    @endif
+                                    <p> b.)  If Yes, Where will the funds be deposited? <span> If not yet known, leave blank. (Must be a third party attorney, escrow, title, or brokerage)</span></p>
+                                    <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}" placeholder="Where Funds Deposited">
+                                    
+                                    <input type="text" class="form-control amount_for_earnest_money" id="legal-firm-address" name="legal_firm_address" value="{{$sellerQuestionnaire->legal_firm_address??""}}" placeholder="Legal Firm Address">
                                 </div>
                             </div>
                             <div>
@@ -111,7 +110,7 @@
                             <div id="Agent" style="display: none">
                                 <div>
                                     <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                                    <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}">
+                                    <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}" placeholder="Real Estate Firm's Name">
                                     @if(count($errors->get('real_estate_firm_name')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('real_estate_firm_name'))}}</span>
                                     @endif

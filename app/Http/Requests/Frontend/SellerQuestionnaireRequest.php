@@ -32,6 +32,7 @@ class SellerQuestionnaireRequest extends Request
                 $rules += [
                     'amount_for_earnest_money' => 'required',
                     'where_funds_deposited' => 'required',
+                    'legal_firm_address' => 'required',
                 ];
             }
             if ($this->real_estate_agent == config('constant.inverse_seller_questionnaire.Yes')) {

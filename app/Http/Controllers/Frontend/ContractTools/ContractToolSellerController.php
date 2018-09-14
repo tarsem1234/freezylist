@@ -222,6 +222,7 @@ class ContractToolSellerController extends Controller
         $sellerQuestionnaire->household_items          = $data['household_items'];
         $sellerQuestionnaire->amount_for_earnest_money = $data['amount_for_earnest_money'];
         $sellerQuestionnaire->where_funds_deposited    = $data['where_funds_deposited'];
+        $sellerQuestionnaire->legal_firm_address       = $data['legal_firm_address'];
         $sellerQuestionnaire->real_estate_firm_name    = $data['real_estate_firm_name'];
         $sellerQuestionnaire->commission               = $data['commission'];
         $sellerQuestionnaire->agent_name               = $data['name'];

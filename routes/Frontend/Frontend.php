@@ -161,10 +161,13 @@ Route::group(['middleware' => 'auth'],
 
     // Contract Tools Sale    //Seller
         //check Property session through (middleware)
-    Route::group(['middleware' => 'checkOfferValues'],
+    Route::group(['middleware' => 'checkPropertyId'],
         function () {
         Route::get('thank-you-to-seller-for-answer', 'ContractToolSellerController@thankYouToSellerForAnswer')->name('thankYouToSellerForAnswer');
 
+    //Review Offer from Buyer Side
+        Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
+        Route::get('disclosure-by-buyer-update', 'ContractToolBuyerController@disclosureByBuyerUpdate')->name('disclosureByBuyerUpdate');
         });
         //check Offer session through (middleware)
     Route::group(['middleware' => 'checkOfferValues'],
@@ -182,42 +185,41 @@ Route::group(['middleware' => 'auth'],
 
         Route::post('save-update-sale-agreement-byseller-contract', 'ContractToolSellerController@saveUpdateSaleAgreementBysellerContract')->name('saveUpdateSaleAgreementBysellerContract');
         Route::post('save-questions-to-seller-post-closing', 'ContractToolSellerController@saveQuestionSellerPostClosing')->name('saveQuestionSellerPostClosing');
+        
+    //Review Offer from Buyer Side
+        Route::get('question-set-for-buyer', 'ContractToolBuyerController@questionSetForBuyer')->name('questionSetForBuyer');
+        Route::get('summary-key-terms-for-buyer', 'ContractToolBuyerController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');
+        Route::get('thank-you-to-buyer-for-answer', 'ContractToolBuyerController@thankYouToBuyerForAnswer')->name('thankYouToBuyerForAnswer');
+        Route::get('thankyou-pd-buyer', 'ContractToolBuyerController@thankyouPdBuyer')->name('thankyouPdBuyer');
+        Route::get('thank-you-accept-offer', 'ContractToolBuyerController@thankYouAcceptOffer')->name('thankYouAcceptOffer');
+        Route::get('update-sale-agreement-by-buyer', 'ContractToolBuyerController@updateSaleAgreementByBuyer')->name('updateSaleAgreementByBuyer');
+        Route::get('thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@thankyouPurchaseAgreementByBuyer')->name('thankyouPurchaseAgreementByBuyer');
+        Route::get('va-thank-you-for-buyer', 'ContractToolBuyerController@vaThankYouForBuyer')->name('vaThankYouForBuyer');
+        Route::get('post-closing-occupancy-agreement-by-buyer', 'ContractToolBuyerController@postClosingOccupancyAgreementByBuyer')->name('postClosingOccupancyAgreementByBuyer');
+        Route::get('post-closing-thankyou-by-buyer', 'ContractToolBuyerController@postClosingThankyouByBuyer')->name('postClosingThankyouByBuyer');
+        Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@advisoryToBuyersAndSellersThank_you_buyer')->name('advisoryToBuyersAndSellersThankYouBuyer');
+        Route::get('advisory-to-buyers-and-sellers', 'ContractToolBuyerController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
+
+        Route::post('store-question-set-for-buyer/{id?}', 'ContractToolBuyerController@storeQuestionSetForBuyer')->name('storeQuestionSetForBuyer');
+    //sign documents buyer
+        Route::get('sd-advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellersThankYouBuyer')->name('sdAdvisoryToBuyersAndSellersThankYouBuyer');
+        Route::post('disclaimer-signature', 'ContractToolBuyerController@disclaimerSignature')->name('disclaimerSignature');
+        Route::get('sd-summary-key-terms-for-buyer', 'ContractToolBuyerController@sdSummaryKeyTermsForBuyer')->name('sdSummaryKeyTermsForBuyer');
+        Route::get('sd-update-sale-agreement-by-buyer', 'ContractToolBuyerController@sdUpdateSaleAgreementByBuyer')->name('sdUpdateSaleAgreementByBuyer');
+        Route::get('sd-thank-you-buyer-for-pd', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
+        Route::get('sd-advisory-to-buyers-and-sellers', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellers')->name('sdAdvisoryToBuyersAndSellers');
+        Route::get('sd-thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@sdThankyouPurchaseAgreementByBuyer')->name('sdThankyouPurchaseAgreementByBuyer');
+
+        Route::post('sale-agreement-signature', 'ContractToolBuyerController@saleAgreementSignature')->name('saleAgreementSignature');
     });
 
     Route::post('save-seller-questionnaire/{id?}', 'ContractToolSellerController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
     Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
 
-    //Review Offer from Buyer Side
-    Route::get('question-set-for-buyer', 'ContractToolBuyerController@questionSetForBuyer')->name('questionSetForBuyer');
-    Route::get('thank-you-to-buyer-for-answer', 'ContractToolBuyerController@thankYouToBuyerForAnswer')->name('thankYouToBuyerForAnswer');
-    Route::get('summary-key-terms-for-buyer', 'ContractToolBuyerController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');
-    Route::get('advisory-to-buyers-and-sellers', 'ContractToolBuyerController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
-    Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@advisoryToBuyersAndSellersThank_you_buyer')->name('advisoryToBuyersAndSellersThankYouBuyer');
-    Route::get('va-thank-you-for-buyer', 'ContractToolBuyerController@vaThankYouForBuyer')->name('vaThankYouForBuyer');
-    Route::get('post-closing-occupancy-agreement-by-buyer', 'ContractToolBuyerController@postClosingOccupancyAgreementByBuyer')->name('postClosingOccupancyAgreementByBuyer');
-    Route::get('post-closing-thankyou-by-buyer', 'ContractToolBuyerController@postClosingThankyouByBuyer')->name('postClosingThankyouByBuyer');
-    Route::get('update-sale-agreement-by-buyer', 'ContractToolBuyerController@updateSaleAgreementByBuyer')->name('updateSaleAgreementByBuyer');
-    Route::get('thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@thankyouPurchaseAgreementByBuyer')->name('thankyouPurchaseAgreementByBuyer');
-    Route::get('disclosure-by-buyer-update', 'ContractToolBuyerController@disclosureByBuyerUpdate')->name('disclosureByBuyerUpdate');
-    Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
-    Route::get('thankyou-pd-buyer', 'ContractToolBuyerController@thankyouPdBuyer')->name('thankyouPdBuyer');
-    Route::get('thank-you-accept-offer', 'ContractToolBuyerController@thankYouAcceptOffer')->name('thankYouAcceptOffer');
-
-    Route::post('store-question-set-for-buyer/{id?}', 'ContractToolBuyerController@storeQuestionSetForBuyer')->name('storeQuestionSetForBuyer');
-
-
-    //sign documents buyer
-    Route::get('sd-summary-key-terms-for-buyer', 'ContractToolBuyerController@sdSummaryKeyTermsForBuyer')->name('sdSummaryKeyTermsForBuyer');
-    Route::get('sd-advisory-to-buyers-and-sellers', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellers')->name('sdAdvisoryToBuyersAndSellers');
-    Route::get('sd-advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellersThankYouBuyer')->name('sdAdvisoryToBuyersAndSellersThankYouBuyer');
+    //sign documents buyer (use both offer and property_id)
     Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
-    Route::get('sd-thank-you-buyer-for-pd', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
-    Route::get('sd-update-sale-agreement-by-buyer', 'ContractToolBuyerController@sdUpdateSaleAgreementByBuyer')->name('sdUpdateSaleAgreementByBuyer');
-    Route::get('sd-thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@sdThankyouPurchaseAgreementByBuyer')->name('sdThankyouPurchaseAgreementByBuyer');
 
     Route::post('advisory-signature', 'ContractToolBuyerController@advisorySignature')->name('advisorySignature');
-    Route::post('disclaimer-signature', 'ContractToolBuyerController@disclaimerSignature')->name('disclaimerSignature');
-    Route::post('sale-agreement-signature', 'ContractToolBuyerController@saleAgreementSignature')->name('saleAgreementSignature');
 
     //sign documents seller
     Route::get('sd-summary-key-terms-for-seller', 'ContractToolSellerController@sdSummaryKeyTermsForSeller')->name('sdSummaryKeyTermsForSeller');

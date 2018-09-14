@@ -132,7 +132,7 @@ $(function () {
     $('#calendar').fullCalendar({
         header: {
             left: 'title',
-            right: 'prev,next today'
+            right: 'prev,next'
         },
         selectable: true,
         select: function (start, end, jsEvent) {

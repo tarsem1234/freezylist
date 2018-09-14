@@ -2,6 +2,11 @@
 @section ('title', ('Sent Offers'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>
+    .child_spacing {
+            padding-left: 50px !important;
+    }
+</style>
 @endsection 
 @section('content')
 <div class="container"> 
@@ -29,16 +34,16 @@
                             <td><p><strong>Any Closing Cost Assistance Requested? :</strong> <span> @if( $offer->closing_cost_requested) {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested) }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Percentage of Price :</strong> <span> @if( $offer->percentage_of_price) {{  $offer->percentage_of_price }} @else NA @endif </span></p></td>
+                            <td class="child_spacing"><p><strong>-Percentage of Price :</strong> <span> @if( $offer->percentage_of_price) {{  $offer->percentage_of_price }} @else NA @endif </span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
+                            <td class="child_spacing"><p><strong>-Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Any Contingencies :</strong> <span> @if( $offer->any_contingencies) {{ config('constant.any_contingencies.'. $offer->any_contingencies) }} @else NA @endif</span> </p></td>
                         </tr>
-                        <tr class="details_text">
-                            <td colspan="2"><p><strong>Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
+                        <tr class=" child_spacing">
+                            <td colspan="2"><p><strong>-Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td colspan="2"><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>

@@ -1,7 +1,18 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Update Sale Agreement By Buyer Contract'))
 @section('after-styles')
-{{ Html::style(mix('css/contract-tools-buyer.css')) }} 
+{{ Html::style(mix('css/contract-tools-buyer.css')) }}
+<style>
+    .span_with_values {
+        border: 1px solid #f0f0f0;
+        background: #fcfafa !important;
+        padding: 0 5px 0 5px;
+        margin: 5px 0 0 5px;
+    }
+    p {
+        text-align: justify;
+    }
+</style>
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
@@ -20,17 +31,9 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                    @if($offer && $offer->buyer->user_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
-                                    @elseif($offer && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
-                                    @endif
+                                    <input type="text" class="form-control" value="{{ getFullName($offer->buyer) }} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    @if($offer && $offer->seller->user_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
-                                    @elseif($offer && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
-                                    @endif
+                                    <input type="text" class="form-control" value="{{ getFullName($offer->seller) }} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
@@ -48,11 +51,11 @@
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text',['offer'=>$offer])
                             </div> 
-                               <div class="btns-green-blue col-lg-12">
+                            <div class="btns-green-blue col-lg-12">
                                 <a href="{{route('frontend.thankyouPurchaseAgreementByBuyer')}}" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->
                         </form>
-                   </div>
+                    </div>
                 </div>
             </div> 
         </div><!--</col>-->

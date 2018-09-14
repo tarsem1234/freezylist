@@ -169,13 +169,15 @@ class OfferController extends Controller
         if (isset($data['closing_cost_requested'])) {
             $offer->closing_cost_requested = config('constant.inverse_closing_cost_requested.'.$data['closing_cost_requested']);
         }
-        if (isset($data['qualification_document'])) {
+        if (isset($data['qualification_documents'])) {
             $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
         }
-        if (isset($data['userfile'])) {
-
-            $docPath         = document_store($data['userfile']);
-            $offer->doc_path = $docPath;
+        if ($data['qualification_documents'] == "Pre Qualified" || $data['qualification_documents']
+                == "Pre-Approved") {
+            if (isset($data['userfile'])) {
+                $docPath         = document_store($data['userfile']);
+                $offer->doc_path = $docPath;
+            }
         }
         $offer->save();
 

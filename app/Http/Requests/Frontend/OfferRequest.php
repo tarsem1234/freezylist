@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class OfferRequest extends Request
 {
@@ -24,6 +25,7 @@ class OfferRequest extends Request
      */
     public function rules()
     {
+        $documentArr=[1,2,3,4];
         $rules = [
             'property_id' => 'required',
             'type' => 'required',
@@ -58,7 +60,10 @@ class OfferRequest extends Request
                 'tentative_offer_price' => 'required',
                 'closing_cost_requested' => 'required',
                 'any_contingencies' => 'required',
-                'qualification_documents' => 'required',
+                'qualification_documents' => [
+                'required',
+                    Rule::in($documentArr),
+                ],
             ];
             if ($this->closing_cost_requested == "Yes") {
                 if (empty($this->percentage_of_price) && empty($this->fixed_amount)) {

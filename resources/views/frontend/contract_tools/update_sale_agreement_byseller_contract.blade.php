@@ -15,6 +15,15 @@
       margin-bottom: 20px;
       padding-left: 15px;
    }
+   .span_with_values {
+       border: 1px solid #f0f0f0;
+    background: #fcfafa !important;
+    padding: 0 5px 0 5px;
+    margin: 5px 0 0 5px;
+   }
+   p {
+       text-align: justify;
+   }
 </style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
    <div class="row">
@@ -29,7 +38,6 @@
                </div>
                {{ Form::open(['route' => 'frontend.saveUpdateSaleAgreementBysellerContract','role' => 'form', 'method' => 'post']) }}
                <div class="para-text row">
-                   {{dump($offer->toArray())}}
                   <div class="form-group">
                      <div class="col-md-12">
                         <h5 class="first-child">(a) BUYER NAME(s):  </h5>
@@ -80,15 +88,15 @@
                   ?>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}" readonly="readonly"></span>
-                           valid check or money order payable to Escrow Agent:  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}" readonly="readonly"></span>
-                           whose address is:<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->agent_name }}" readonly="readonly"></span>
+                        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values">{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}</span>
+                           valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}</span>
+                           whose address is:<span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->legal_firm_address }}</span>
                            will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(f) CLOSING, EXPIRATION, & POSSESSION DATE: </h5><p>  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->created_at->addMonth()}}" readonly="readonly"></span>
+                        <h5>(f) CLOSING, EXPIRATION, & POSSESSION DATE: </h5><p>  <span class="text-readonly span_with_values">{{$offer->created_at->addMonth()}}</span>
                            This is the date that the sale will be closed, or this Agreement will expire on this date at 11:59 PM. If this is not a business day, this date will be extended to the next business day. Any other change in this date must be agreed to in writing by all parties. Possession of the entire property will be given to the Buyer at the time of closing, unless a different time of possession is agreed to in a separate Occupancy Agreement.</p>
                      </div><!--col-md-12-->
                   </div>
@@ -196,10 +204,10 @@
                      <div class="col-md-12">
                         <h5>(u) REAL ESTATE COMMISSIONS: </h5>
                         <p> REAL ESTATE COMMISSIONS: Seller authorizes closing company to debit Seller and pay commissions as follows at closing: Real Estate Firm Name:
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->real_estate_firm_name??""}}" readonly="readonly"></span>
-                           will receive <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{$offer->sellerQuestionnaire->commission??""}}" readonly="readonly"></span>
+                           <span class="text-readonly span_with_values">{{$offer->sellerQuestionnaire->real_estate_firm_name??"NA"}}</span>
+                           will receive <span class="text-readonly span_with_values">{{$offer->sellerQuestionnaire->commission??"0"}}</span>
                            % of the purchase price. Licensee’s Name and Contact Information:
-                           <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{($offer->sellerQuestionnaire->agent_name. " " . $offer->sellerQuestionnaire->agent_phone)?:""}}" readonly="readonly"></span>
+                           <span class="text-readonly span_with_values">{{($offer->sellerQuestionnaire->agent_name. " " . $offer->sellerQuestionnaire->agent_phone)?:""}}</span>
                            . Other Real Estate Firm Name (if any):<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>
                            will receive  <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>
                            % of the purchase price. Other Licensee’s Name (if any) and Contact Information: <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="" readonly="readonly"></span>.
@@ -314,7 +322,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="text" class="form-control add_attach_other" id="text-form-input" data-msg-required="Please fill other" name="other" value="{{$pffer->saleAgreement->other??""}}">
+                           <input type="text" class="form-control add_attach_other" id="text-form-input" data-msg-required="Please fill other" name="other" value="{{$offer->saleAgreement->other??""}}">
                         </div>
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">

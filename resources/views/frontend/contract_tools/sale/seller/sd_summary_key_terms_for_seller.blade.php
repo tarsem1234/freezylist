@@ -65,13 +65,16 @@
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Stipulations(A) :</strong><span> {{$offer->property->propertyConditionDisclaimer->best_knowledge_explain??"NA"}}</span></p></td>
+                                <!--<td><p><strong>Stipulations(A) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->best_knowledge_explain??"NA"--}}</span></p></td>-->
+                                <td><p><strong>Stipulations(A) :</strong><span> {{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"NA")}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Stipulations(B) :</strong><span> {{$offer->property->propertyConditionDisclaimer->partb_details??"NA"}}</span></p></td>
+                                <!--<td><p><strong>Stipulations(B) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->partb_details??"NA"--}}</span></p></td>-->
+                                <td><p><strong>Stipulations(B) :</strong> {!! $offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):"<span>NA</span>" !!}</p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Stipulations(C) :</strong><span> {{$offer->property->propertyConditionDisclaimer->partc_details??"NA"}}</span></p></td>
+                                <!--<td><p><strong>Stipulations(C) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->partc_details??"NA"--}}</span></p></td>-->
+                                <td><p><strong>Stipulations(C) :</strong><span> {{$offer->contingencies_explain??"NA"}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Real Estate Commisions </strong></p></td>
