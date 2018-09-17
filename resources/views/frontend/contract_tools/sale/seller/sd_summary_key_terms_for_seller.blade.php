@@ -19,10 +19,10 @@
                                 <td><p><strong>Listing Type :</strong> <span> {{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
                             <?php
-                            if (isset($offer->seller_questionnaire->joint_cowners)
-                                && !empty($offer->seller_questionnaire->joint_cowners)) {
+                            if (isset($offer->sellerQuestionnaire->joint_cowners)
+                                && !empty($offer->sellerQuestionnaire->joint_cowners)) {
                                 $partners = explode(',',
-                                    $offer->seller_questionnaire->partners);
+                                    $offer->sellerQuestionnaire->partners);
                             }
                             ?>
                             <tr>
@@ -59,7 +59,7 @@
                                 <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->seller_questionnaire->amount_for_earnest_money)?('$'.$offer->seller_questionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
+                                <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?('$'.$offer->sellerQuestionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>
@@ -80,13 +80,13 @@
                                 <td><p><strong>Real Estate Commisions </strong></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Seller's Realtor :</strong><span> {{$offer->seller_questionnaire->agent_name??"NA"}}</span></p></td>
+                                <td><p><strong>Seller's Realtor :</strong><span> {{$offer->sellerQuestionnaire->agent_name??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->seller_questionnaire->commission??"NA"}}% </span></p></td>
+                                <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->sellerQuestionnaire->commission??"NA"}}% </span></p></td>
                             </tr>
                             <tr> 
-                                <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->seller_questionnaire->offer_expiration??$offer->created_at->addMonth()}}</span></p></td>
+                                <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->sellerQuestionnaire->offer_expiration??$offer->created_at->addMonth()}}</span></p></td>
                             </tr>
                         </tbody>
                     </table>                    

@@ -38,7 +38,7 @@
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt??"") . ", ".($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                         
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">

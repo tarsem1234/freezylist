@@ -70,9 +70,9 @@ class ContractToolBuyerController extends Controller
             if (isset($data['select-email']) && count($data['select-email']) > 1) {
                 $emailIds                    = implode(",",
                     $data['select-email']);
-                $buyerQuestionnaire->partner = $emailIds;
+                $buyerQuestionnaire->partners = $emailIds;
             } else {
-                $buyerQuestionnaire->partner = $data['select-email'][0];
+                $buyerQuestionnaire->partners = $data['select-email'][0];
             }
         }
         if ($buyerQuestionnaire->save()) {
@@ -276,9 +276,10 @@ class ContractToolBuyerController extends Controller
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                     ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                        'seller.business_profile', 'property', 'signature'])->first();
+                        'seller.business_profile', 'property', 'signature'=>function($query){
+                        $query->where('signature_type',config('constant.inverse_signature_type'));
+                        }])->first();
         }
-//        dump($offer->toArray());
 
         return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers',
             compact('offer'));

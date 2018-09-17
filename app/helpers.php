@@ -247,16 +247,33 @@ if (!function_exists('homeRoute')) {
     function getPartnersName($partners)
     {
         if ($partners) {
-            $partners = explode(',',$partners);
-            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile','business_profile')->get();
-            foreach ($allPartners as $part){
+            $partners    = explode(',', $partners);
+            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile',
+                    'business_profile')->get();
+            foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
-
             }
-            $names = implode(',',$partnersName);
+            $names = implode(',', $partnersName);
 
             return $names;
         }
+    }
+
+    function getSinglePartnerName($partner=null)
+    {
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile',
+                'business_profile')->first();
+
+        $partnerName = getFullName($partner);
+
+        return $partnerName;
+    }
+    function getPartnerProfile($partner=null)
+    {
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile',
+                'business_profile','signature')->first();
+
+        return $partner;
     }
 
     function getIndustryName($id)
@@ -300,7 +317,6 @@ function getFullName($user = null)
             ?? $user->full_name;
     return ucfirst($name);
 }
-
 //function sendMail($request, $subject)
 //{
 //    $to       = $request->email;

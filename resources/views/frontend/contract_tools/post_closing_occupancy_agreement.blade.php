@@ -25,21 +25,9 @@
                      <div class="col-md-12">
                         <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
                         <p>Seller(s):  </p>
-                        @if(isset($sellerQuestionnaire->saleOffer->seller->user_profile))
-                        <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->full_name}}" readonly="readonly">
-                        @elseif(isset($sellerQuestionnaire->saleOffer->seller->business_profile))
-                        <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->seller->user_profile->company_name}}" readonly="readonly">
-                        @else
-                        <input type="text" class="form-control" value="" readonly="readonly">
-                        @endif
+                        <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->seller)}} {{ (isset($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
                         <p>Buyer(s):  </p>
-                        @if(isset($sellerQuestionnaire->saleOffer->buyer->user_profile))
-                        <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->full_name}}" readonly="readonly">
-                        @elseif(isset($sellerQuestionnaire->saleOffer->buyer->business_profile))
-                        <input type="text" class="form-control" value="{{$sellerQuestionnaire->saleOffer->buyer->user_profile->company_name}}" readonly="readonly">
-                        @else
-                        <input type="text" class="form-control" value="" readonly="readonly">
-                        @endif
+                        <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->buyer)}} {{ (isset($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                         <p>Related to the occupancy of the following property located at:</p>
                         <div class="form-group">
@@ -94,7 +82,7 @@
                         <p><b>6.</b> Upon reasonable prior notice to Seller, Buyer shall have access to the Property at all reasonable times and Buyer, or Buyer's designee, may enter the Property without interference or disturbing Seller's possession of the Property. Buyer shall have the right, but not the obligation, to restore the Property and any items of personal property owned by Buyer to the same condition of repair and cleanliness as existed at the date of this Agreement, or Closing, whichever shall be later, and, in such event, Seller shall pay Buyer, in addition to the rent, the costs of such repair or replacement.</p>
                      </div><!--col-md-12-->
                   </div>
-
+                   
                   <div class="form-group">
                      <div class="col-md-12">
                         <p><b>7.</b> Rent shall be at the rate of $
@@ -107,27 +95,27 @@
                            </span>
                            per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:
 
-                           <input type="radio" id="will" value="Yes"
+                           <input type="radio" id="will" value=""
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.Yes')) {
                               ?>
                                      checked="checked" <?php } ?> disabled="disabled">
-                           <label for="will">Yes</label>
+                           <label for="will">Will</label>
 
                            <input type="radio" id="will-not" value=""
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No')) {
                               ?>
                                      checked="checked" <?php } ?> >
-                           <label for="will-not">No</label>
-                           Will Not  be refunded to Seller.</p>
+                           <label for="will-not">Will Not be</label>
+                           refunded to Seller.</p>
                      </div>
                   </div> 
 
                   <div class="form-group">
                      <div class="col-md-12">
                         <?php
-                        if (isset($additional_charge) && isset($currentMortgage)) {
+                        if (isset($currentMortgage) && $currentMortgage) {
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.Yes')) {
                               $additional_charge = $currentMortgage * 125 / 100;
                            } else {

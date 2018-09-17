@@ -20,9 +20,9 @@ if ($offer->sellerQuestionnaire->real_estate_agent == config('constant.inverse_c
 <div class="form-group">
     <div class="col-md-12">
         <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values">{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}</span>
-            valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}</span>
-            whose address is:<span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->agent_name }}</span>
-            will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
+           valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}</span>
+           whose address is:<span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->legal_firm_address }}</span>
+           will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
     </div><!--col-md-12-->
 </div>
 <div class="form-group">
@@ -35,7 +35,9 @@ if ($offer->sellerQuestionnaire->real_estate_agent == config('constant.inverse_c
     <div class="col-md-12">
         <h5> (g) ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>                                        
         <textarea type="text" id="optional_message" class="form-control text-height" readonly="readonly">{{$offer->sellerQuestionnaire->household_items??""}}</textarea>
+        <h5>Items that are not included in the sale: </h5>
         <input class="form-control" type="text" value="{{$offer->saleAgreement->not_included_insale??""}}" readonly="readonly">
+        <h5>Leased items: </h5>
         <input class="form-control" type="text" value="{{$offer->saleAgreement->leased_items??""}}" readonly="readonly">
     </div><!--col-md-12-->
 </div>              

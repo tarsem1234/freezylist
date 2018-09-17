@@ -4,6 +4,7 @@ return[
     'year_built' => 1978,
     'property_image_path' => '/uploads/',
     'document_path' => '/documents/',
+    'pagination_count' => 4,
     'property_status' => [
         1 => 'Rented',
         2 => 'Available',

@@ -19,25 +19,28 @@
                             <td><p><strong>Listing Type :</strong> <span>{{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
                             <?php
-                            if (isset($offer->seller_questionnaire->joint_cowners)
-                                && !empty($offer->seller_questionnaire->joint_cowners)) {
-                                $partners = explode(',',
-                                    $offer->seller_questionnaire->partners);
+                            if (isset($offer->sellerQuestionnaire->joint_cowners) && $offer->sellerQuestionnaire->joint_cowners) {
+                                $sellerPartners = explode(',',
+                                    $offer->sellerQuestionnaire->partners);
+                            }
+                            if (isset($offer->buyerQuestionnaire->joint_cowners) && $offer->buyerQuestionnaire->joint_cowners) {
+                                $buyerPartners = explode(',',
+                                    $offer->buyerQuestionnaire->partners);
                             }
                             ?>
                             <tr>
-                            <td><p><strong>Seller Full Name(s) :</strong><span class=""> 1.  {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}}
-                                        @if(isset($partners))
-                                        @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{$partner}}</span>
+                            <td><p><strong>Seller Full Name(s) :</strong><span class=""> 1.  {{getFullName($offer->seller)}}
+                                        @if(isset($sellerPartners))
+                                        @foreach($sellerPartners as $key=>$partner)
+                                        <span class="">  {{$key+2}}.  {{getSinglePartnerName($sellerPartners)}}</span>
                                         @endforeach
                                         @endif </span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Buyer Full Name(s) :</strong> <span class="">1.  {{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
-                                        @if(isset($partners))
-                                        @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{$partner}}</span>
+                            <td><p><strong>Buyer Full Name(s) :</strong> <span class="">1.  {{getFullName($offer->buyer)}}
+                                        @if(isset($buyerPartners))
+                                        @foreach($buyerPartners as $key=>$partner)
+                                        <span class="">  {{$key+2}}.  {{getSinglePartnerName($buyerPartners)}}</span>
                                         @endforeach
                                         @endif   </span></p></td>
                             </tr>
@@ -51,31 +54,31 @@
                             <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->seller_questionnaire->amount_for_earnest_money)?('$'.$offer->seller_questionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
+                            <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?('$'.$offer->sellerQuestionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
                             </tr>
                             <tr>
                             <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Stipulations(A) :</strong><span> {{$offer->property->propertyConditionDisclaimer->best_knowledge_explain??"NA"}}</span></p></td>
+                            <td><p><strong>Stipulations(A) :</strong><span> {{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"NA")}}</span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Stipulations(B) :</strong><span> {{$offer->property->propertyConditionDisclaimer->partb_details??"NA"}}</span></p></td>
+                            <td><p><strong>Stipulations(B) :</strong> {!! $offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):"<span>NA</span>" !!}</p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Stipulations(C) :</strong><span> {{$offer->property->propertyConditionDisclaimer->partc_details??"NA"}}</span></p></td>
+                            <td><p><strong>Stipulations(C) :</strong><span> {{$offer->contingencies_explain??"NA"}}</span></p></td>
                             </tr>
                             <tr>
                             <td><p><strong>Real Estate Commisions :</strong><span> NA</span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Seller's Realtor :</strong><span> {{$offer->seller_questionnaire->agent_name??"NA"}}</span></p></td>
+                            <td><p><strong>Seller's Realtor :</strong><span> {{$offer->sellerQuestionnaire->agent_name??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->seller_questionnaire->commission??"NA"}}% </span></p></td>
+                            <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->sellerQuestionnaire->commission??"NA"}}% </span></p></td>
                             </tr>
                             <tr> 
-                            <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->seller_questionnaire->offer_expiration??$offer->created_at->addMonth()}}</span></p></td>
+                            <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->sellerQuestionnaire->offer_expiration??$offer->created_at->addMonth()}}</span></p></td>
                             </tr>
                         </tbody>
                     </table>                    

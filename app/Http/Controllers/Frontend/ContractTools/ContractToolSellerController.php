@@ -127,10 +127,13 @@ class ContractToolSellerController extends Controller
                         'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
                         'saleOffer.property'])->first();
             $currentDate         = date('Y-m-d');
-
-            $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
-                / (60 * 60 * 24);
-            $days = $days - 30;
+            $days = null;
+            $currentMortgage = null;
+            if($sellerQuestionnaire){
+                $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
+                    / (60 * 60 * 24);
+                $days = $days - 30;
+            }
             if ($savedQuestionSellerPostClosing) {
                 $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage
                     / 30;
