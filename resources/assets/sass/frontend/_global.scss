@@ -135,7 +135,6 @@ input[type=number]::-webkit-outer-spin-button {
         width: 100% ! important;
     }
 }
-
 .form-group {
     margin-bottom: 0  ! important;
 }
@@ -207,4 +206,11 @@ input[type=number]::-webkit-outer-spin-button {
     border-bottom: 0;
     border-right: 0;
     position: inherit; 
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+-webkit-margin-before: 0; 
+-webkit-margin-after: 0;
+-webkit-margin-start: 0;
+-webkit-margin-end: 0;
+-webkit-padding-start: 0;
 }

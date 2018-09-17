@@ -27,18 +27,18 @@
                 position: fixed; 
                 bottom: 0cm; 
                 left: 0cm; 
-                right: 0cm;
-                height: 1cm;
+                right: 0cm; 
+                height: 2cm;    
                 text-align: center;
                 line-height: 1.5cm;
             }
             .navbar-header{ 
                 display: block;
                 text-align: center;
-                margin-top: 0; 
+                margin-top: 0;  
             }
             .heading-text {                               
-                margin-top: 30px;    
+                margin-top: 30px;       
                 text-transform: uppercase;
                 border-bottom: 1px solid #dcdcd4;
             }
@@ -65,12 +65,10 @@
             tr {
                 clear: both;
             }
-            table{  
-                border-collapse: collapse; 
-                cellpadding:0px;
+            table{   
+                border-collapse: collapse;  
                 margin: 0px;
-                padding: 0px; 
-                cellspacing:0px; 
+                padding: 0px;  
             }
             .table-bordered {
                 border: 1px solid #f6f6f6;
@@ -82,7 +80,8 @@
                 font-size: 15px;
                 color: #222222;  
                 font-weight: 400;
-                padding: 12px; 
+                padding: 12px;
+                margin: 0px;    
             }
             .table-bordered th{
                 padding: 10px;  
@@ -91,7 +90,7 @@
                 border: 1px solid #f0f0f0;
                 border-radius: 20px; 
                 text-transform: uppercase;
-                box-shadow: none;
+                box-shadow: none; 
                 font-weight: 700;
                 font-size: 12px;
                 padding: 15px 20px;
@@ -111,9 +110,9 @@
             }  
             input[type="radio"]{
                 margin: 3px 5px 10px 0px;
-            } 
+            }  
             input[type="checkbox"] {
-                margin: 3px 10px 15px 0px;       
+                margin: 6px 10px 15px 0px;        
             }
             .margin-left, .styled-checkbox{ 
                 margin-right: 20px;     
@@ -125,13 +124,13 @@
                 margin: 0px auto;
                 width: 100%;   
             }
-            table { page-break-inside:auto; }
+/*            table { page-break-inside:auto; }
             tr { page-break-inside:avoid; page-break-after:auto }
             thead { display:table-header-group }
-            tfoot { display:table-footer-group }
-        </style>    
+            tfoot { display:table-footer-group }*/
+        </style>     
     </head> 
-    <body>
+    <body> 
         <!-- header  -->
         <header>
             <div class="navbar-header"> 
@@ -256,8 +255,8 @@
                     <label for="chkNo">No</label>
                     </span>  
                 </div><!--col-md-12-->
-            </div>                      
-            <div id="house" style="display: none;">
+            </div>                       
+            <div id="house" style="display: block;">
                 <div class="form-group">
                     <div class="col-md-12">
                         <p>Name &amp; address of HOA:</p>
@@ -558,7 +557,7 @@
                                    }
                                }
                                ?> id="Fireplace">
-                        <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display: none">
+                        <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display:block">
                                 (How many? <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many??""}}">
                                 )</span></label>
                     </div>
@@ -847,7 +846,7 @@
                                ?>  id="Pool" >
                         <label for="Pool">Pool  </label>
                     </div>
-                    <div id="Pool-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">
+                    <div id="Pool-option" style="display: block" class="col-md-12 col-sm-12 col-xs-12">
                         <input type="radio"  disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.In-ground')) {
@@ -888,7 +887,7 @@
                                ?> id="Garage">
                         <label for="Garage">Garage</label>
                     </div>
-                    <div id="Garage-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12">
+                    <div id="Garage-option" style="display: block" class="col-md-12 col-sm-12 col-xs-12">
                         <input type="radio"  disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Attached')) {
@@ -928,7 +927,7 @@
                                    }
                                }
                                ?>  id="Opener">
-                        <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none">
+                        <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: block">
                                 (How many remotes?<input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many_remotes??""}}">
                                 )</span></label>
                     </div>
@@ -1006,7 +1005,7 @@
                                    }
                                }
                                ?>  id="Heat-Pump">
-                        <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: none"> (Approx. age:
+                        <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: block"> (Approx. age:
                                 <input type="number" class="readonly" disabled="disabled" min="0"  value="{{$property->disclosure->heat_pump_age??""}}">)</span></label>
                     </div>
                 </div><!--col-md-12-->
@@ -1033,7 +1032,7 @@
                                        }
                                    }
                                    ?> id="CH">
-                            <label for="CH">Central Heating <span id='CH-many' style="display: none">(Age:
+                            <label for="CH">Central Heating <span id='CH-many' style="display: block">(Age:
                                     <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->central_heating_age??""}}">)
                                     <span class="pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
@@ -1107,7 +1106,7 @@
                                        }
                                    }
                                    ?> id="CA">
-                                   <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none">(Age:
+                                   <label for="CA">Central Air Conditioning <span id='CA-many' style="display: block">(Age:
                                     <input type="number" class="readonly" disabled="disabled" min="0" id="text-form-input"  value="{{$property->disclosure->heat_pump_age??""}}">)
                                     <span class="pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" id="AirElectric" <?php
@@ -1181,7 +1180,7 @@
                                        }
                                    }
                                    ?> id="WH" >
-                            <label for="WH"> Water Heater<span id='WH-many' style="display: none">  (Age:
+                            <label for="WH"> Water Heater<span id='WH-many' style="display: block">  (Age:
                                     <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->water_heater_age??""}}">)
 
                                     <span class="pull-right-div">
@@ -1255,7 +1254,7 @@
                                        }
                                    }
                                    ?> id="WSupply" >
-                            <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
+                            <label for="WSupply">Water Supply<span id='WSupply-many' style="display: block">
                                     <div class="margin-left">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="City-Water" <?php
                                         if (isset($waterSupplyTypes)) {
@@ -1333,7 +1332,7 @@
                                        }
                                    }
                                    ?>  id="Sewer-Disposal">
-                            <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">
+                            <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: block">
                                     <span>
                                         <div class="margin-left">
                                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Sewer" <?php
@@ -1415,7 +1414,7 @@
                                        }
                                    }
                                    ?> id="Gas-Supply">
-                            <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
+                            <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: block">
                                     <div class="margin-left">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Utility" <?php
                                         if (isset($gasSupplyTypes)) {
@@ -1493,7 +1492,7 @@
                     <label for="sellerNo">No</label>
                 </div><!--col-md-12-->
             </div>
-            <div id="seller" style="display: none">
+            <div id="seller" style="display: block">
                 <div class="form-group">
                     <h5 class="col-sm-12">If Yes, Please Explain:</h5>
                     <div class="col-sm-12">
@@ -2324,7 +2323,7 @@
             <div class="form-group">
                 <h5 for="" class="col-sm-12 control-label">C. Is Seller AWARE of any of the following:</h5>
             </div>   
-
+  
             <div class="form-group">
                 <div class="col-sm-12">
                     <div class="table-responsive">
@@ -3450,7 +3449,7 @@
         </main> 
         <!-- footer  -->
         <footer>
-            <a>http://freezylist.lusites.xyz</a>
+            <a href="http://freezylist.lusites.xyz">freezylist.lusites.xyz</a>
         </footer>
     </body>
-</html> 
+</html>     

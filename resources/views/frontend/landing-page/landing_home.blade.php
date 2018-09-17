@@ -4,14 +4,13 @@
 {{ Html::style(mix('css/landing-page.css')) }}
 @endsection 
 @section('content')
-<div class=""> 
 <div class="bg-img">
    <img src="/img/frontend/landing-page.jpg" class="img-responsive img-landing-page" />
    <div class="jquery-carousel">
       <div class="carousel" id="jquery-carousel">
          <div class="slides">
-            <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+            <div class="slideItem"> 
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-08-08-09-08-49/YuxHFw4vuZudXDBewHi9TxFuFYXWaF24tuTgiiXo.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div> 
@@ -19,7 +18,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image2.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-08-16-10-06-17/Arrck2I1l4WEzhPuIarDTilnyxYATwoY7rpMeTYj.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -27,7 +26,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-09-14-08-21-19/8ky9bK9Yr0Dsb3T4cJHQNJqdCmLNwFCnOueS4Fga.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -35,7 +34,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-09-14-08-20-26/mnzvq4HHNaNJIizFl1zGfEiW9y8WWPXaCLNl1rKC.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -43,7 +42,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-09-14-08-14-55/k2cilwB2k3azL0OKB48bhFqohrj2Gr8H7zUwha5i.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -51,7 +50,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-09-14-08-20-26/mnzvq4HHNaNJIizFl1zGfEiW9y8WWPXaCLNl1rKC.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -59,7 +58,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://freezylist.lusites.xyz/storage/2018-08-08-09-08-49/YuxHFw4vuZudXDBewHi9TxFuFYXWaF24tuTgiiXo.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -67,7 +66,7 @@
                </div>
             </div>
             <div class="slideItem">
-               <a href="#"><img src="../../img/frontend/image3.png" class="img-responsive"></a>
+               <a href="#"><img src="http://www.freezylist.com/uploads/792391_1532418716.jpeg" class="img-responsive"></a>
                <div class="shadow">
                   <div class="shadowLeft"></div>
                   <div class="shadowMiddle"></div>
@@ -77,8 +76,7 @@
          </div> 
       </div>
    </div> 
-</div>
-</div>  
+</div> 
 <div class="row welcome-freezylist-row">
    <div class="container">
       <div class="img-home-icon">
@@ -115,7 +113,7 @@
          <div class="row grid">
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="main">
                <img src="../../img/frontend/image3.png" class="img-responsive">
-            </div>
+            </div> 
             <div class="col-sm-3 col-xs-6 main-support-img" data-filter="support">
                <img src="../../img/frontend/image3.png" class="img-responsive">
             </div>

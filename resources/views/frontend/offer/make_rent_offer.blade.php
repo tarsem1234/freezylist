@@ -152,7 +152,7 @@
                                 <input type="submit" class="button btn btn-green" name="submit" id="inputbutton" value="Submit">
                                 <button type="button"  class="button btn btn-blue">Cancel</button>
                             </div>
-                        </div>
+                        </div> 
                         {{ Form::close() }}
                     </div>
                 </div><!--</nested-div>-->
@@ -161,17 +161,19 @@
     </div><!--</container>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
+<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 @section('after-scripts')
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
 <!-- Here by using Id selector the datetime picker will load on this input element -->
-<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js"></script>
 <script src="http://cdn.craig.is/js/rainbow-custom.min.js"></script>
 
-<script type="text/javascript">
-$(function () {
+<script type="text/javascript"> 
+$(function () { 
+     $(document).ready(function () {
+        $('select').select2();
+    }); 
     $("input[name='pets_welcome']").click(function () {
         if ($("#petYes").is(":checked")) {
             $("#pet").show();
@@ -191,5 +193,6 @@ $(function () {
     $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker();
 });
-</script>
+
+</script> 
 @endsection 
