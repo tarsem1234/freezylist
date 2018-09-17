@@ -182,3 +182,13 @@ $margin-padding: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;
 a.btn-info.button-approved {
     background-color: #337ab7;
 }
+#rent-list-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 300px;
+    max-width: 270px;
+}
+#advertise-image-table td img.img-responsive {
+    width: 250px;
+}

@@ -5,6 +5,18 @@
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
 @section('content')
+<div id="fb-root"></div>
+<script>
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id))
+            return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1';
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+</script>
 <div class="row img-slider-row bg-white-border">
     <?php $notAvailable = "NA" ?>
     <!--<div class="row">-->
@@ -103,6 +115,9 @@
         @endif
         <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
             <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
+        </div>
+        <div class="fb-share-button" data-href="https://www.facebook.com/" data-layout="button_count" data-size="large" data-mobile-iframe="true">
+            <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.facebook.com%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
         </div>
     </div>
 </div>
@@ -571,72 +586,72 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
-var events = <?= $property->availability ?>;
-var eventGroups = <?= $property->availability->groupBy('date') ?>;
-var selectedEvent = [];
-$(document).ready(function () {
-    $('#direction-btn').click(function () {
-        $('.map-view').toggle();
-    });
-    $('#ere-features-tabs a').on('click', function () {
-        var $this = $(this);
-        $('#' + $this.attr('data-show')).show().siblings().hide();
-    });
-    $("#owl-carousel").owlCarousel({
-        responsive: {
-            0: {
-                items: 1
-            },
-            480: {
-                items: 1
-            },
-            767: {
-                items: 1
-            },
-            991: {
-                items: 1
-            }
-        }
-    });
-
-    /*Schedule Meeting Code starts here*/
-    var vueEl = new Vue({
-        el: '#vue-el',
-        data: {events: []},
-        methods: {
-            formatTime(tm) {
-                return moment("2018-01-01 " + tm).format("hh:mm a");
-            },
-            confirmModel(id) {
-                $('#confirm_link').attr('href', "{{url('property/confirm_availability')}}/" + id);
-                $('#confirm-modal').modal('show');
-            }
-        }
-    });
-    $('#view_availabilites').click(function () {
-        $('#availablity_modal').modal('show');
-    });
-    $('#calendar').fullCalendar({
-        header: {
-            left: 'title',
-            right: 'prev,next today'
-        },
-        selectable: false,
-        eventAfterAllRender() {
-            updateSelectedEvents();
-        }
-    });
-    function updateSelectedEvents() {
-        $.each(events, function (i, event) {
-            $('[data-date=' + event.date + ']').addClass('selectedEvent');
+    var events = <?= $property->availability ?>;
+    var eventGroups = <?= $property->availability->groupBy('date') ?>;
+    var selectedEvent = [];
+    $(document).ready(function () {
+        $('#direction-btn').click(function () {
+            $('.map-view').toggle();
         });
-    }
-    $('.selectedEvent').on('click', function () {
-        $('#time-modal').modal('show');
-        selectedEvent = eventGroups[$(this).data('date')];
-        vueEl.$data.events = selectedEvent;
+        $('#ere-features-tabs a').on('click', function () {
+            var $this = $(this);
+            $('#' + $this.attr('data-show')).show().siblings().hide();
+        });
+        $("#owl-carousel").owlCarousel({
+            responsive: {
+                0: {
+                    items: 1
+                },
+                480: {
+                    items: 1
+                },
+                767: {
+                    items: 1
+                },
+                991: {
+                    items: 1
+                }
+            }
+        });
+
+        /*Schedule Meeting Code starts here*/
+        var vueEl = new Vue({
+            el: '#vue-el',
+            data: {events: []},
+            methods: {
+                formatTime(tm) {
+                    return moment("2018-01-01 " + tm).format("hh:mm a");
+                },
+                confirmModel(id) {
+                    $('#confirm_link').attr('href', "{{url('property/confirm_availability')}}/" + id);
+                    $('#confirm-modal').modal('show');
+                }
+            }
+        });
+        $('#view_availabilites').click(function () {
+            $('#availablity_modal').modal('show');
+        });
+        $('#calendar').fullCalendar({
+            header: {
+                left: 'title',
+                right: 'prev,next today'
+            },
+            selectable: false,
+            eventAfterAllRender() {
+                updateSelectedEvents();
+            }
+        });
+        function updateSelectedEvents() {
+            $.each(events, function (i, event) {
+                $('[data-date=' + event.date + ']').addClass('selectedEvent');
+            });
+        }
+        $('.selectedEvent').on('click', function () {
+            $('#time-modal').modal('show');
+            selectedEvent = eventGroups[$(this).data('date')];
+            vueEl.$data.events = selectedEvent;
+        });
+        /*Schedule Meeting Code ends here*/
     });
-    /*Schedule Meeting Code ends here*/
-});
 </script>
 @endsection

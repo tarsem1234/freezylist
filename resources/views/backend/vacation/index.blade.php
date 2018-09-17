@@ -36,10 +36,10 @@
                     @foreach($vacations as $index=>$vacation)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $vacation->property_name }}</td>
-                        <td>{{ $vacation->property_type }}</td>
-                        <td>{{ $vacation->variable }}</td>
-                        <td>${{ $vacation->price }}</td>
+                        <td>{{ $vacation->property_name??"" }}</td>
+                        <td>{{ isset($vacation->ownership_type) ? config('constant.ownership_type.'.$vacation->ownership_type) : "NA"}}</td>
+                        <td>{{ isset($vacation->variable) ? config('constant.variable.'.$vacation->variable) : "NA" }}</td>
+                        <td>${{ $vacation->price??"" }}</td>
                         @if(!empty($vacation->availableWeeks))
                         <?php
                         $availableWeeks = [];

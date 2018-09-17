@@ -252,7 +252,16 @@
         overflow-x: hidden; 
         width: 100%; 
         float: left;
-    } 
+    }
+    #forum-pagination {
+        .pagination {
+            li {
+                a{
+                    cursor: pointer !important;
+                }
+            }
+        }
+    }
 }
 .table > tbody > tr > td{
     padding: 11px  !important;

@@ -35,12 +35,9 @@
                             is the <span>freedom of choice and the ability to control one’s own path</span>.
                         </p>
                         <p>In alignment to this ideology, we provide our members solutions for <span>Sale,
-                                Rent, Vacation </span>and Timeshare property transactions!
+                                Rent, Vacation </span>and Timeshare property transactions.
                         </p>
                     </div>
-                </div>
-                <div class="btn-read-more">
-                    <a href="{{route('frontend.contact')}}" class="btn">Read More</a>
                 </div>
             </div>
         </div>
@@ -51,16 +48,16 @@
                 <div class="col-sm-12 col-xs-12">
                     <img src="../../img/frontend/home_icon.png" class="img-responsive">
                     <h2>Our vision </h2>
-                    <h4>Create an economic shift in how real property is exchanged!</h4>
+                    <h4>Create an economic shift in how real property is exchanged.</h4>
                     <p>We envision a reality in which property <span>owners are free to choose 
-                            true alternatives to hiring a Realtor!</span>
+                            true alternatives to hiring a Realtor.</span>
                     </p>
                     <p>We devise an existence where real property <span>transactions are demystied </span>by embracing 
-                        information sharing and <span>integrated technology!</span>
+                        information sharing and <span>integrated technology.</span>
                     </p>
-                    <p>We <span>imagine an economy</span> where individuals are able to influence <span>healthy market competition!</span></p>
+                    <p>We <span>imagine an economy</span> where individuals are able to influence <span>healthy market competition.</span></p>
                     <p>We crave a future where a household is able to sell their <span>“at risk” 
-                            (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission!</span></p>
+                            (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission.</span></p>
                 </div>
             </div>
       <!--      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
@@ -80,15 +77,15 @@
                         the support of their network to facilitate the closing process.
                     </p>   
                     <p>
-                        <span>Our services re-create the Realtor Network model, with Home Owners at the center!</span>
+                        <span>Our services re-create the Realtor Network model, with Home Owners at the center.</span>
                         We provide a marketing interface, a service provider framework, a network of peers
                         and neighbors, scheduling tools, communication channels, and an integrated solution
-                        that can prepare your contracts and facilitate the signing process!
+                        that can prepare your contracts and facilitate the signing process.
                     </p>
 
                     <p>
                         Further, <span>Exclusive Listing Agreements allow simultaneously listing "By Owner"
-                            and with a broker!</span> We challenge Home Owners to leverage this opportunity to strengthen
+                            and with a broker.</span> We challenge Home Owners to leverage this opportunity to strengthen
                         agent performance and potentially avoid a large commission.
                     </p>
 
@@ -177,7 +174,7 @@
                     <div class="col-sm-4 col-xs-12 ">
                         <div class="particular-div">
                             <p>
-                                The Narwhal [what it represents] infuses our company with purpose! It serves as
+                                The Narwhal [what it represents] infuses our company with purpose. It serves as
                                 a constant reminder of our values, creates a deeply personal connection, and
                                 guides the company’s code of ethics and strategy in consideration of families,
                                 much like our own.

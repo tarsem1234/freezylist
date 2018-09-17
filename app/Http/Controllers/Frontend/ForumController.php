@@ -12,7 +12,7 @@ class ForumController extends Controller
 
     public function index()
     {
-        $forums = Forum::with('replies')->latest()->paginate(5);
+        $forums = Forum::with('replies')->latest()->paginate(config('constant.pagination_count'));
 //        dump($forums->toArray());
 
         return view('frontend.forum.index', compact('forums'));
