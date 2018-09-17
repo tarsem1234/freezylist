@@ -92,7 +92,7 @@
             </table>
         </div>
         <div class="col-sm-12 col-xs-12 all-buttons right-div table-responsive no-padding">
-            @if(!Auth::check() || (Auth::check() && Auth::user()->id != $vacation->user_id))
+            @if(!Auth::check() || (Auth::check() && Auth::use r()->id != $vacation->user_id))
             <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                 @if(!Auth::check())
                 <a href="{{route('frontend.auth.login')}}" class="btn">View Availability</a>
@@ -101,7 +101,7 @@
                 @endif
             </div>
             @endif
-            <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
+            <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particu   lar-btn">
                 <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
             </div>
             <div class="fb-share-button" data-href="https://www.facebook.com/" data-layout="button_count" data-size="large" data-mobile-iframe="true">

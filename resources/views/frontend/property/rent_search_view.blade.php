@@ -9,7 +9,7 @@
 @section('content') 
 <div class="rent-listings">
     <div class="content-wrapper register-page contact-page">
-        <div class="row">
+        <div class="row"> 
             <div class="col-md-12">
                 <div class="row">
                     <div class="contact-banner">

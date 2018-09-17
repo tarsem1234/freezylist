@@ -43,6 +43,16 @@ body {
         border-color: #dedede;
     }
 }
+
+/*facebook plugin css*/
+.fb-share-button.fb_iframe_widget {
+    position: fixed;
+    right: 2.5%;
+    top: 11%;
+    z-index: 9999;
+}
+/** ends here **/
+
 .search-property-row { 
     .nested-div {
         padding:0 15px;
@@ -308,6 +318,11 @@ body {
             @media screen and (max-width:1200px) {
                 padding:0;
             }
+            /*            @media screen and (max-width:508px) { 
+                            h2 {
+                                font-size: 23px;
+                            }
+                        }*/
         }
         .nested-divs {
             padding:0 0;
@@ -377,6 +392,9 @@ body {
                         }
                         .plot-size,.beds {
                             width:35%;
+                            @media screen and (max-width:356px) {
+                                width:41%;
+                            }
                         }
                         .beds {
                             p {
@@ -475,10 +493,26 @@ body {
             padding: 0 15px 40px 15px;
         }
         .house-images-row {
+            .properties-for-sale-heading {
+                h2 {
+                    font-size: 28px;
+                }
+            }
             .nested-divs { 
                 .images {
                     padding:0;
                     padding-bottom: 40px !important;
+                }
+            }
+        }
+    }
+}
+@media screen and (max-width:508px) {
+    .map-view {
+        .house-images-row {
+            .properties-for-sale-heading {
+                h2 {
+                    font-size: 22px;
                 }
             }
         }
@@ -949,6 +983,36 @@ body {
             }
         }
     }
+    @media screen and (max-width:767px) {
+        .properties-for-rent-row {
+            .container {
+                .row {
+                    .properties-for-rent-div {
+                        .properties-for-rent-text {
+                            h2 {
+                                font-size: 28px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media screen and (max-width:508px) {
+        .properties-for-rent-row {
+            .container {
+                .row {
+                    .properties-for-rent-div {
+                        .properties-for-rent-text {
+                            h2 {
+                                font-size: 22px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 /*end*/
 
@@ -1096,7 +1160,7 @@ body {
         }
         .left-div,.right-div,.table-responsive{
             padding: 0;
-            /*border:0;*/
+            /*position: initial;*/
             table {
                 border: 0px solid #f8f7f7;
                 margin-bottom:0;
