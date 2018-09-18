@@ -34,7 +34,7 @@
                                                     <table class="table table-striped ">
                                                         <thead>
                                                             <tr>
-                                                                <th>Offer To</th>
+                                                                <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
                                                                 <th>Listing Type</th>
@@ -88,7 +88,7 @@
                                                     <table class="table table-striped ">
                                                         <thead>
                                                             <tr>
-                                                                <th>Offer To</th>
+                                                                <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
                                                                 <th>Listing Type</th>

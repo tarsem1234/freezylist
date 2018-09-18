@@ -30,8 +30,8 @@ class ContractToolSellerController extends Controller
 
     public function questionsSetForSeller()
     {
-        $offerSession = Session::get('OFFER');
-        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
+        $offerSession        = Session::get('OFFER');
+        $signers             = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id',
                     $offerSession['offer_id'])
                 ->where('user_id', Auth::id())->first();
@@ -58,7 +58,7 @@ class ContractToolSellerController extends Controller
 
     public function sellerPropertyConditionDisclosure()
     {
-        if(!Session::get('PROPERTY') || !Session::get('OFFER')){
+        if (!Session::get('PROPERTY') || !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
         return view('frontend.contract_tools.seller_property_condition_disclosure');
@@ -102,12 +102,13 @@ class ContractToolSellerController extends Controller
 
     public function questionsToSellerProperty()
     {
-        $offerData = Session::get('OFFER');
+        $offerData                 = Session::get('OFFER');
         $questionSellerPostClosing = QuestionSellerPostClosing::where('offer_id',
-                        $offerData['offer_id'])
-                    ->where('user_id', Auth::id())->first();
-        
-        return view('frontend.contract_tools.questions_to_seller_property',compact('questionSellerPostClosing'));
+                    $offerData['offer_id'])
+                ->where('user_id', Auth::id())->first();
+
+        return view('frontend.contract_tools.questions_to_seller_property',
+            compact('questionSellerPostClosing'));
     }
 
     public function postClosingOccupancyAgreement()
@@ -127,9 +128,9 @@ class ContractToolSellerController extends Controller
                         'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
                         'saleOffer.property'])->first();
             $currentDate         = date('Y-m-d');
-            $days = null;
-            $currentMortgage = null;
-            if($sellerQuestionnaire){
+            $days                = null;
+            $currentMortgage     = null;
+            if ($sellerQuestionnaire) {
                 $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
                     / (60 * 60 * 24);
                 $days = $days - 30;
@@ -264,6 +265,9 @@ class ContractToolSellerController extends Controller
 
     public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request)
     {
+        if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
+            return redirect()->route('frontend.recieved.offers');
+        }
         $data      = $request->all();
         $offerData = Session::get('OFFER');
 
@@ -285,14 +289,16 @@ class ContractToolSellerController extends Controller
             return redirect()->back();
         }
 
+        if (QuestionSellerPostClosing::where('user_id', Auth::id())->where('offer_id',
+                $offerData['offer_id'])->exists()) {
+            return $this->_updateQuestionSellerPostClosing($data, $offerData);
+        }
         $postClosing = new QuestionSellerPostClosing();
 
         $postClosing->user_id  = Auth::id();
         $postClosing->offer_id = $offerData['offer_id'];
 
-        if ($data['current_mortgage'] == config('constant.inverse_common_yes_no.Yes')) {
-            $postClosing->current_mortgage = $data['current_mortgage'];
-        }
+        $postClosing->current_mortgage = $data['current_mortgage'];
         if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
             $postClosing->additional_charge = $data['additional_charge'];
         }
@@ -319,9 +325,38 @@ class ContractToolSellerController extends Controller
         return redirect()->back();
     }
 
+    private function _updateQuestionSellerPostClosing($data, $offerData)
+    {
+        $input['current_mortgage'] = $data['current_mortgage'];
+        if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['additional_charge'] = $data['additional_charge'];
+        }
+
+        if ($data['refundable_security'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['refundable_security'] = $data['refundable_security'];
+        }
+        if ($data['unearned_rents'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['unearned_rents'] = $data['unearned_rents'];
+        }
+        if ($data['utilities'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['utilities'] = $data['utilities'];
+        }
+        if ($data['renter_policy'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['renter_policy'] = $data['renter_policy'];
+        }
+        if ($data['liability_insurance'] == config('constant.inverse_common_yes_no.Yes')) {
+            $input['liability_insurance'] = $data['liability_insurance'];
+        }
+
+        if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->update($input)) {
+            return redirect()->route('frontend.postClosingQuestionsThankyou');
+        }
+        return redirect()->back();
+    }
+
     public function saveSellerPropertyConditionDisclosure(PropertyConditionDisclaimerRequest $request)
     {
-        if(!Session::get('PROPERTY') && !Session::get('OFFER')){
+        if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
         $data                       = $request->all();
@@ -644,10 +679,11 @@ class ContractToolSellerController extends Controller
 
     public function saveLeadBasedPaintHazards(Request $request)
     {
-        $this->validate($request, [
+        $this->validate($request,
+            [
             'lead_based' => 'required',
             'lead_based_report' => 'required',
-        ]); 
+        ]);
 
         $data = $request->all();
         if (isset($data['property_id']) && $data['property_id']) {

@@ -256,7 +256,7 @@ class OfferController extends Controller
                         $query->latest();
                     }])->first();
         } elseif ($request->type == config('constant.inverse_property_type.Sale')) {
-            $offer = SaleOffer::where('id', $request->offer_id)->with(['property',
+            $offer = SaleOffer::where('id', $request->offer_id)->with(['property','saleAgreement',
                     'sale_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
@@ -265,7 +265,7 @@ class OfferController extends Controller
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
         ];
-
+        dd($offer->toArray());
         $this->_forgetPropertyOffer();
         $this->_setPropertyOffer($offerArray,$offer->property_id);
 

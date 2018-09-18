@@ -139,14 +139,14 @@
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
                               ?>
-                                     checked="checked" <?php } ?> value="incurred Buyer" disabled="disabled">
-                           <label for="incurred yes">Buyer</label>
+                                     checked="checked" <?php } ?> value="incurred Seller" disabled="disabled">
+                           <label for="incurred yes">Seller</label>
                            <input type="radio" id="incurred no" name=""
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?> value="incurred Seller">
-                           <label for="incurred no">Seller  </label></p>
+                                     checked="checked" <?php } ?> value="incurred Buyer">
+                           <label for="incurred no">Buyer</label></p>
                      </div>
                   </div>
 
@@ -157,14 +157,14 @@
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
                               ?>
-                                     checked="checked" <?php } ?> value="Buyer" disabled="disabled">
-                           <label for="electricpaidbyyes">Buyer</label>
+                                     checked="checked" <?php } ?> value="Seller" disabled="disabled">
+                           <label for="electricpaidbyyes">Seller</label>
                            <input type="radio" id="electricpaidbyno" name="electricpaidby"
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?> value="Seller">
-                           <label for="electricpaidbyno">Seller  </label>
+                                     checked="checked" <?php } ?> value="Buyer">
+                           <label for="electricpaidbyno">Buyer  </label>
                            Arrangements for the final reading and payments for said utilities and services shall be made by both parties.</p>
                      </div>
                   </div>
@@ -214,7 +214,7 @@
                                  }
                               }
                               ?>
-                              <input type="text" class="readonly" id="" name="security_deposit" value="{{isset($deposit_security)??""}}" readonly="readonly">
+                              <input type="text" class="readonly" id="" name="security_deposit" value="{{$deposit_security??0}}" readonly="readonly">
                            </span>
                            will be held by the Buyer from Closing until Seller vacates the Property. The security deposit shall be held and disbursed pursuant to the laws of the state. Generally, within one month after the Term of this Agreement.</p>
                      </div>
@@ -229,7 +229,7 @@
                   <div class="form-group">
                      <div class="col-md-12">
                         <p><b>14.</b> ADDITIONAL PROVISIONS:</p>  
-                        <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??"NA"}}</textarea>
+                        <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??""}}</textarea>
                         @if(count($errors->get('additional_provisions')) > 0)
                         <span class="text text-danger">{{implode('<br>', $errors->get('additional_provisions'))}}</span>
                         @endif

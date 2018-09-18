@@ -25,7 +25,7 @@ class OfferRequest extends Request
      */
     public function rules()
     {
-        $documentArr=[1,2,3,4];
+        $documentArr=['Pre Qualified','Pre Approved','Not Approved','Cash Buyer'];
         $rules = [
             'property_id' => 'required',
             'type' => 'required',

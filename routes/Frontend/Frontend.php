@@ -99,6 +99,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('rent/edit/{id?}', 'PropertyController@rentCreate')->name('rentEdit');
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
     Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
+    Route::get('property/delete/{id}', 'PropertyController@propertyDelete')->name('propertyDelete');
 
     //property ajax
     Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
@@ -117,6 +118,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/sales-list', 'PropertyController@salesList')->name('property.salesList');
     Route::get('property/vacations-list', 'PropertyController@vacationsList')->name('property.vacationsList');
     Route::post('vacation/update', 'PropertyController@vacationUpdate')->name('vacationUpdate');
+    Route::get('vacation-property/delete/{id}', 'PropertyController@vacationPropertyDelete')->name('vacation.vacationPropertyDelete');
 
     Route::get('vacation/create', 'PropertyController@vacationCreate')->name('vacationCreate');
     Route::get('vacation/edit/{id?}', 'PropertyController@vacationCreate')->name('vacationEdit');

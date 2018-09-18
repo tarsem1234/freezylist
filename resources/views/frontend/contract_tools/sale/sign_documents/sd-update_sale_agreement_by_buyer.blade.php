@@ -67,7 +67,7 @@
                                                 <label>BUYER SIGNATURE:</label>
                                                 <input class="form-control intro" id="sd-buyer-signature" readonly="readonly" value="{{ $offer->signature->signature??'' }}">
                                                 <!-- signature-modal -->
-                                                @if(Auth::id() == $offer->buyer->id)
+                                                @if(Auth::id() == $offer->buyer->id && count($offer->signature) == 0)
                                                 <div class="signature">
                                                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal">Affix Signature</button>
                                                     <!-- Modal -->
@@ -117,7 +117,7 @@
                                                     <label>BUYER SIGNATURE:</label>
                                                     <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($partnerProfile->signature) && $partnerProfile->signatures) ? $partnerProfile->signatures->signature:"" }}">
                                                     <!-- signature-modal -->
-                                                    @if(Auth::id() == $partner)
+                                                    @if(Auth::id() == $partner && count($offer->signature) == 0)
                                                     <div class="signature">
                                                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $partnerProfile->id + 7; ?>">Affix Signature</button>
                                                         <!-- Modal -->

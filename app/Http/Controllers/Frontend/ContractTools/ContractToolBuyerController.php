@@ -277,9 +277,11 @@ class ContractToolBuyerController extends Controller
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                     ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
                         'seller.business_profile', 'property', 'signature'=>function($query){
-                        $query->where('signature_type',config('constant.inverse_signature_type'));
+                        $query->where('signature_type',config('constant.inverse_signature_type.advisory to buyers and sellers'));
                         }])->first();
         }
+        dump(Auth::id());
+        dump($offer->toArray());
 
         return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers',
             compact('offer'));

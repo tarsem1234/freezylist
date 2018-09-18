@@ -27,7 +27,7 @@
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 main-listing-div">                                        
                                         <!-- Modal -->
-                                        <div class="modal fade" id="myModal-2" role="dialog">
+                                        <div class="modal fade" id="myModal-{{$property->id}}" role="dialog">
                                             <div class="modal-dialog">
                                                 <!-- Modal content-->
                                                 <div class="modal-content text-center">
@@ -35,7 +35,7 @@
                                                         <p>Are you sure you want to delete this property?</p>
                                                     </div>
                                                     <div class="text-center btns-green-blue text-center">
-                                                        <a href="#" class="btn btn-green">Confirm</a>
+                                                        <a href="{{route('frontend.propertyDelete',$property->id)}}" class="btn btn-green">Confirm</a>
                                                         <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                     </div>
                                                 </div>
@@ -53,7 +53,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-6 col-sm-12">
-                                                <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-2"><i class="fa fa-times-circle"></i></span></div>
+                                                <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$property->id}}"><i class="fa fa-times-circle"></i></span></div>
                                                 <div class="listing-div">
                                                     <h4>{{$property->street_address??'NA'}}</h4>
                                                     <p>{{$property->townhouse_apt??'NA'}}</p>
