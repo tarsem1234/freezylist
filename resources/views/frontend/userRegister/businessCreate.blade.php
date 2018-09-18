@@ -26,57 +26,89 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name', 'required'=>true ]) }}
+                            @if(count($errors->get('company_name')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('company_name'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            @if(count($errors->get('email')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::password('password', ['class' => 'form-control', 'id'=> 'business_password' , 'placeholder' => 'Password', 'required'=>true ]) }}
+                            @if(count($errors->get('password')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password', 'required'=>true ]) }}
+                            @if(count($errors->get('password_confirmation')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password_confirmation'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
-
+                            @if(count($errors->get('zip_code')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                            @if(count($errors->get('state')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
+                            @if(count($errors->get('county')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                            @if(count($errors->get('city')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address', 'rows' => 2]) }}
+                            @if(count($errors->get('company_address')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('company_address'))}}</span>
+                            @endif
                         </div><!--col-md-6--> 
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('phone_no', '', ['class' => 'form-control',  'min="0"',  'placeholder' => 'Phone No', 'required'=>true ]) }}
+                            {{ Form::number('phone_no', '', ['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true ]) }}
+                            @if(count($errors->get('phone_no')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website', 'required'=>true ]) }}
+                            @if(count($errors->get('company_website')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group industry-selection">
@@ -141,6 +173,7 @@
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
+    
     $("#industry").change(function (e) {
         e.preventDefault();
         var $this = $(this);
@@ -181,6 +214,10 @@ $(document).ready(function () {
             },
             company_website: {
                 url: true
+            },
+            phone_no: {
+                minlength: 10,
+                maxlength: 10
             }
         },
         messages: {
@@ -196,7 +233,11 @@ $(document).ready(function () {
                 equalTo: "Please enter the same password as above"
             },
             zip_code: "Please enter postal code",
-            phone_no: "Please provide your phone number",
+            phone_no: {
+                required: "Please provide your phone number",
+                minlength: "Please enter valid phone number",
+                maxlength: "Please enter valid phone number"
+            },
             company_website: {
                 required: "Please enter company website",
                 url: "Please enter valid address"

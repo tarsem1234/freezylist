@@ -26,6 +26,9 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            @if(count($errors->get('name')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('name'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
@@ -37,46 +40,73 @@
                             <?php } else { ?>
                                 {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                             <?php } ?>
+                            @if(count($errors->get('email')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->               
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::password('password', ['class' => 'form-control', 'id' => 'user_password' , 'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
+                            @if(count($errors->get('password')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->               
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password', 'required'=>true]) }}
+                            @if(count($errors->get('password_confirmation')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password_confirmation'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->                                             
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                            @if(count($errors->get('zip_code')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                            @if(count($errors->get('state')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
+                            @if(count($errors->get('county')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                            @if(count($errors->get('city')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' ]) }}
+                            @if(count($errors->get('address')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('address'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('phone_no',  '',['class' => 'form-control', 'min="0"', 'placeholder' => 'Phone No', 'required'=>true]) }}
+                            {{ Form::number('phone_no',  '',['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true]) }}
+                            @if(count($errors->get('phone_no')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
@@ -120,12 +150,21 @@
                             </div>
                             <div class="col-sm-4 col-xs-12">
                                 <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
+                                @if(count($errors->get('first_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
+                                @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
                                 <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true" required="true">
+                                @if(count($errors->get('middle_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
+                                @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
                                 <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true">
+                                @if(count($errors->get('last_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -165,6 +204,13 @@
 
 $(document).ready(function () {
 
+    //  numbers and special characters not allowed in first, middle and last name code
+    function testInput(event) {
+        var value = String.fromCharCode(event.which);
+        var pattern = new RegExp(/[a-zåäö ]/i);
+        return pattern.test(value);
+    }
+    $('#fname, #lname, #mname').bind('keypress', testInput);
 
     $(document).on('click', '.rc-anchor-center-container', function () {
         console.log('2');
@@ -192,6 +238,10 @@ $(document).ready(function () {
             },
             loan_status: {
                 required: true
+            },
+            phone_no: {
+                minlength: 10,
+                maxlength: 10
             }
         },
         messages: {
@@ -206,7 +256,11 @@ $(document).ready(function () {
                 minlength: "Your password must be at least 6 characters long",
                 equalTo: "Please enter the same password as above"
             },
-            phone_no: "Please enter your phone number",
+            phone_no: {
+                required: "Please enter your phone number",
+                minlength: "Please enter valid phone number",
+                maxlength: "Please enter valid phone number"
+            },
             zip_code: "Please fill zip code",
             share_profile: {
                 required: "Please select profile status"
@@ -220,7 +274,7 @@ $(document).ready(function () {
             if (element.is(":radio"))
             {
                 error.appendTo(element.parents('.form-group'));
-                error.css("padding-left","15px");
+                error.css("padding-left", "15px");
             } else
             { // This is the default behavior 
                 error.insertAfter(element);

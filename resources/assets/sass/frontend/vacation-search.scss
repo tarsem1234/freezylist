@@ -106,9 +106,12 @@ h3 {
 .right-text { 
     float: right;
 }
-
 .form-control {
     padding: 12px 12px !important;
+}
+.overview-schools-photos .general-information-li {
+    position: relative;
+    z-index: 8;
 }
 @media screen and (max-width: 1300px) { 
     .img-slider-row {

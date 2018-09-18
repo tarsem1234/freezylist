@@ -164,7 +164,7 @@
             {{ Form::label('phone_no', 'Phone Number', ['class' => 'col-lg-2 control-label']) }}
             <!--<label for="phone" class="col-lg-2 control-label">Phone No</label>-->
             <div class="col-lg-10">
-                {{ Form::text('phone_no', null, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'Phone Number']) }}
+                {{ Form::text('phone_no', null, ['class' => 'form-control', 'maxlength' => '10', 'required' => 'required', 'placeholder' => 'Phone Number']) }}
                 <!--<input class="form-control" maxlength="191" placeholder="Phone Number" name="phone" type="number" value="51551515189" id="phone">-->
                 @if(count($errors->get('phone_no')) > 0)
                 <span class="backend-errors alert-danger">{{ $errors->first('phone_no') }}</span>

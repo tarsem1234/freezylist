@@ -96,12 +96,7 @@
     <div class="signup-join-div signup-join-banner">
         <div class="container">             
             <div class="col-md-12"> 
-                <div class="col-md-3 col-sm-3 col-xs-12 join-movement-heading">
-                    <div class="div_class">
-                        <img src="../../img/frontend/signup_girl.png">
-                    </div>
-                </div>
-                <div class="col-md-9 col-sm-9 col-xs-12 join-movement-text">
+                <div class="col-md-12 col-sm-12 col-xs-12 join-movement-text">
                     <div class="innerdiv">
                         <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
                         <div class="btn-sign-up">
@@ -113,86 +108,5 @@
             </div>
         </div>
     </div>
-    @include('frontend.common-home-icon.common_home_icon')
-    <div class="about-freezylist-book-div">
-        <div class="container">
-            <div class="col-sm-12">
-                <h2>About Freezylist Book</h2>
-                <h4>book is titled Animals</h4>
-                <div class="about-freezylist-book-para container">
-                    <div class="col-sm-12 nestediv-about-freezylist-book">
-                        <p>
-                            In our home, we have an evening ritual of reading stories to our young children.
-                            On this particular evening [as we had done so many nights before] we were reading
-                            an illustrative children’s book by one of our favorites, <span>Eric Carle.</span>
-                        </p>
-                        <p>
-                            The book is titled <span>Animals, Animals</span> and in this book are a series of illustrious
-                            paintings and a collection of short poems which seek to capture the essence of each
-                            respective exhibit.
-                        </p>
-                        <p>
-                            While reading this book, my daughter and I played a game to see how many
-                            of the creatures she could recollect. Usually, she was able to name a good portion
-                            of the common animals <span>[dog, cat, alligator, mouse, chicken, bird]</span> as they make normal
-                            appearances in other children’s books; however, the more obscure  <span>[such as the eel or the barracuda]</span>
-                            were harder to remember.
-                        </p>
-                        <p>What always surprised me was that she would always animate with excitement and
-                            emphatically yell,<span>“NARWHAL!”</span> when the appropriate page was turned. In that moment
-                            <span> [fueled by a toddler’s unabashed glee]</span>, the elation entrances any fortunate enough to
-                            be nearby, brightening even the darkest of days!
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="full-img-link layer">
-        <div class="col-sm-12">
-            <div class="nested-div text-center margin-bottom">
-                <p>Full Image
-                    <a href="{{asset('img/frontend/EC Narwhal.jpg')}}" class="img-responsive" target='_blank' >{{asset('img/frontend/EC Narwhal.jpg')}}</a></p>
-            </div>
-        </div>
-    </div>
 
-    <div class="upper-footer-row">
-        <div class="container">
-            <div class="col-sm-12 nested-div">
-                <div class="row">
-                    <div class="col-sm-4 col-xs-12">
-                        <div class="particular-div">
-                            <p>
-                                It was during this moment that we realized the things that invoke passion
-                                are not built on economics; they are built by the conglomeration of the
-                                seemingly small moments of joy that surround us in life.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-4 col-xs-12 ">
-                        <div class="particular-div">
-                            <p>
-                                The Narwhal [what it represents] infuses our company with purpose. It serves as
-                                a constant reminder of our values, creates a deeply personal connection, and
-                                guides the company’s code of ethics and strategy in consideration of families,
-                                much like our own.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-12 p-bottom-0">
-                        <div class="particular-div">
-                            <p>
-                                Today, our company is integrated with philanthropic discussions for the
-                                advancement of children’s education in reading, supporting the efforts to reduce
-                                the risks to the diminishing Narwhal population, and ways to reduce the financial
-                                burden of families with at risk properties.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     @endsection
