@@ -122,9 +122,9 @@
                         </tbody>
                     </table>
                     <div  class="bottom_btns pull-right mr-top">
-
+                        @if($isAgreement)
                         <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
-
+                        @endif
                         <?php if (isset($offer) && $offer->status
                             == config('constant.inverse_offer_status.accepted')) { ?>
                             @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))

@@ -89,7 +89,7 @@
                                     <div  id="specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, When would you like to close?</p>
-                                            <input type="text" id="datepicker1" class="form-control" placeholder="" name="close_date"  value="" required>
+                                            <input type="text" id="datepicker1" class="form-control" placeholder="" name="close_date"  value="{{$buyerQuestionnaire->close_date??""}}" required>
                                             <p><i>(Typically 30 days - please allow a sufficient Due Diligence Period)</i></p>
                                             <div class="error-validations form-group">
                                                 <label class="error" id="add_signer-error" for="datepicker1"></label>
@@ -138,7 +138,7 @@
                                     <div  id="set_specific_date" style="display: none">
                                         <div>
                                             <p>If Yes, Please note the date of expiry?</p>
-                                            <input type="text" id="datepicker2" class="form-control" placeholder="" name="date_of_expiry"  value="" required>
+                                            <input type="text" id="datepicker2" class="form-control" placeholder="" name="date_of_expiry"  value="{{$buyerQuestionnaire->date_of_expiry??""}}" required>
                                             <p><i>(Typically 3-5 days) </i></p>
                                             <div class="error-validations form-group">
                                                 <label class="error" id="add_signer-error" for="datepicker2"></label>
@@ -286,18 +286,16 @@
 <script>
 $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
-    $('#datepicker1').datepicker();
-    $('#datepicker2').datepicker();
-    
+
     $('form').validate({
-       messages: {
-           addendum: "Please select anyone option",
-           using_VA_or_FHA: "Please select anyone option",
-           set_specific_date: "Please select anyone option",
-           close_date: "Please enter date of closing",
-           date_of_expiry: "Please enter the date of expiry",
-           add_signer: "Please select anyone option"
-       }
+        messages: {
+            addendum: "Please select anyone option",
+            using_VA_or_FHA: "Please select anyone option",
+            set_specific_date: "Please select anyone option",
+            close_date: "Please enter date of closing",
+            date_of_expiry: "Please enter the date of expiry",
+            add_signer: "Please select anyone option"
+        }
     });
 
     if ($('#specific_dateyes').is(":checked")) {
@@ -400,6 +398,14 @@ $(document).ready(function () {
         $(".error-validations").show();
     });
     /*end*/
+//    $('#datepicker1').datepicker( "option", "dateFormat", "yy-mm-dd" );
+//    $('#datepicker2').datepicker( "option", "dateFormat", "yy-mm-dd" );
+    $('#datepicker1').datepicker({
+//    dateFormat: "yy-mm-dd"
+    });
+    $('#datepicker2').datepicker({
+//    dateFormat: "yy-mm-dd"
+    });
 
 });
 </script>

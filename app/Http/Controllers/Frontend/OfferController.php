@@ -36,6 +36,7 @@ class OfferController extends Controller
 //        return view('frontend.learning_center.learning_center',
 //            ['categories' => $categories]);
     }
+
     private function _forgetPropertyOffer()
     {
         SESSION::forget('PROPERTY');
@@ -173,7 +174,7 @@ class OfferController extends Controller
             $offer->qualification_document = config('constant.inverse_qualification_documents.'.$data['qualification_documents']);
         }
         if ($data['qualification_documents'] == "Pre Qualified" || $data['qualification_documents']
-                == "Pre-Approved") {
+            == "Pre-Approved") {
             if (isset($data['userfile'])) {
                 $docPath         = document_store($data['userfile']);
                 $offer->doc_path = $docPath;
@@ -252,14 +253,21 @@ class OfferController extends Controller
 
         if ($request->type == config('constant.inverse_property_type.Rent')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
+                    'rentAgreement',
                     'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
         } elseif ($request->type == config('constant.inverse_property_type.Sale')) {
-            $offer = SaleOffer::where('id', $request->offer_id)->with(['property','saleAgreement',
+            $offer = SaleOffer::where('id', $request->offer_id)->with(['property',
+                    'saleAgreement',
                     'sale_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
+        }
+        $isAgreement = false;
+        if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
+            != 0) {
+            $isAgreement = true;
         }
         $offerArray = [
             'offer_id' => $offer->id,
@@ -267,36 +275,44 @@ class OfferController extends Controller
         ];
 //        dd($offer->toArray());
         $this->_forgetPropertyOffer();
-        $this->_setPropertyOffer($offerArray,$offer->property_id);
+        $this->_setPropertyOffer($offerArray, $offer->property_id);
 
         return view('frontend.offer.sent_offer_view',
-            ['offer' => $offer, 'owner' => $owner]);
+            ['offer' => $offer, 'owner' => $owner,'isAgreement'=>$isAgreement]);
     }
 
     public function recievedViewOffer(Request $request)
     {
-        $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
+        $isAgreement = false;
+        $owner           = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
+                    'rentAgreement',
                     'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
+            if (isset($offer->rentAgreement) && $offer->rentAgreement->tenant_contract_tool_status != 0) {
+                $isAgreement = true;
+            }
         } elseif ($request->type == config('constant.property_type.2')) {
             $offer = SaleOffer::where('id', $request->offer_id)
-                    ->with(['property', 'sale_counter_offers' => function($query) {
+                    ->with(['property', 'saleAgreement', 'sale_counter_offers' => function($query) {
                             $query->latest();
                         }])->first();
+            if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
+                != 0) {
+                $isAgreement = true;
+            }
         }
-
         $offerArray = [
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
         ];
         $this->_forgetPropertyOffer();                              //destroy session
-        $this->_setPropertyOffer($offerArray,$offer->property_id);  //set session
+        $this->_setPropertyOffer($offerArray, $offer->property_id);  //set session
 
         return view('frontend.offer.recieved_offer_view',
-            ['offer' => $offer, 'owner' => $owner]);
+            ['offer' => $offer, 'owner' => $owner, 'isAgreement' => $isAgreement]);
     }
 
     public function viewOffers(Request $request)
@@ -348,7 +364,7 @@ class OfferController extends Controller
                     Auth::id());
             })
             ->whereHas('property')
-            ->with('property','buyer','seller')
+            ->with('property', 'buyer', 'seller')
             ->first();
         return $saleOffer;
     }

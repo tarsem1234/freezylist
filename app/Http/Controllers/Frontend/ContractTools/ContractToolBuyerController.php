@@ -40,7 +40,6 @@ class ContractToolBuyerController extends Controller
 
     public function storeQuestionSetForBuyer(BuyerQuestionnaireRequest $request)
     {
-//        dd($request->all());
         $offerArray = Session::get('OFFER');
 
         $data               = $request->all();

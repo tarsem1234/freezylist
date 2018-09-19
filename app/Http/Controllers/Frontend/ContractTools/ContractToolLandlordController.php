@@ -34,7 +34,7 @@ class ContractToolLandlordController extends Controller
 
     public function questionsToLandlord()
     {
-        $signers      = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
+        $signers      = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
         $offerSession = Session::get('OFFER');
 
         $landlordQuestionnaire = LandlordQuestionnaire::where('user_id',

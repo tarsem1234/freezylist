@@ -163,7 +163,7 @@ class ContractToolSellerController extends Controller
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
-                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                        }, 'sellerQuestionnaire','buyerQuestionnaire', 'seller' => function($sellerQuery) {
                             $sellerQuery->with('user_profile',
                                 'business_profile');
                         }, 'buyer' => function($buyerQuery) {
@@ -171,10 +171,10 @@ class ContractToolSellerController extends Controller
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
                         }, 'saleAgreement'])->first();
+//        dump($offer->toArray());
             return view('frontend.contract_tools.update_sale_agreement_byseller_contract',
                 compact('offer'));
         }
-//        dump($offer->toArray());
         return redirect()->back();
     }
 
