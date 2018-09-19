@@ -265,7 +265,7 @@ class OfferController extends Controller
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
         ];
-        dd($offer->toArray());
+//        dd($offer->toArray());
         $this->_forgetPropertyOffer();
         $this->_setPropertyOffer($offerArray,$offer->property_id);
 
