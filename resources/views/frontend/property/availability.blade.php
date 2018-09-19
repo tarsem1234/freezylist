@@ -20,7 +20,7 @@
                                 {{Form::open(['route'=>'frontend.property.add_availability', "method"=>"Post"])}}
                                 {{Form::hidden('property_id', $property->id)}}
                                 {{Form::hidden('date', null)}}
-                                <div id="calendar"></div>
+                                <div class="table-responsive"><div id="calendar"></div></div> 
                                 <div class="row mar-top"> 
                                     <div class="form-group col-md-6">
                                         <label class="form-label">Start Time</label>
@@ -48,10 +48,10 @@
                                             <button class="btn button btn-blue mar-top" type="submit">Add </button>
                                         </div>
                                         <div class="availability-div"> 
-                                            <div class="row">
+                                            <div class="">
                                                 <h4>Manage Availability</h4>
                                             </div>                          
-                                            <div class="">
+                                            <div class="row"> 
                                                 <div class="form-group col-md-6"> 
                                                     <label>Year</label>
                                                     <select class="form-control" v-model="search.selectedYear" @change="refreshItems()">
@@ -68,6 +68,7 @@
                                                 <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
 
                                                 <div class="col-md-12">
+                                                    <div class="table-responsive">  
                                                     <table class="table table-bordered avalability_table">
                                                         <thead>
                                                             <tr>
@@ -104,8 +105,9 @@
                                                             </tr>
                                                         </tbody>
                                                     </table>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            </div> 
                                         </div>
                                         {{Form::close()}}
                                     </div>
@@ -165,7 +167,7 @@ var vueEl = new Vue({
                 times.push({time: time.format(), display: time.format('h:mm a')});
                 time.add(30, 'm');
             }
-            return times;
+            return times; 
         },
         setEndTimes() {
             this.avl.end_time = '';

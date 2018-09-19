@@ -3,8 +3,8 @@
 body {  
     background-color: #f6f6f6 !important;  
 }
-.dashboard-page{
-    .mar-top {
+.dashboard-page{ 
+    .mar-top { 
         margin-top: 30px;
     }  
     .right-dashboard-div {
@@ -38,7 +38,9 @@ body {
         font-size: 14px;
         line-height: 24px;
         color:#727272;
-    }
+        text-align: left;
+       font-weight: 400;  
+    } 
     td , th {
         padding: 13px 0px;
         border-top: 1px solid #e4e7ed; 
@@ -52,6 +54,7 @@ body {
         padding-left: 30px;
         text-align: left;
         padding-left: 30px;
+        background:#fff;
         i {
             margin-right: 8px;
             font-size: 14px;
@@ -1022,35 +1025,29 @@ td.active {
 .mar-left{ 
     margin-left: 20px; 
 } 
-#calendar{
+/*************************** #calendar-page-css ****************************/  
+#calendar{ 
+    min-width: 390px;
     h2 {
-        font-size: 18px;
-        text-transform: uppercase;
-        padding-top: 5px;
+        font-size: 16px;
+        text-transform: uppercase; 
+        padding-top: 8px;
         color:#25BBE2 ;
-    }
+    } 
     .fc .fc-toolbar > * > * { 
     background: #fff;
-
 }
-th {
+/*th {
     font-weight: 600;
     background: #25bbe2;
     color: #fff;  
-}
+}*/
 span {
-    font-size: 16px;
-}
-.availability-div {
-    background: #f0f0f0;
-    display: inline-block;
-    width: 100%;
-     padding: 20px
-         h4{
-         text-align:center; 
-     }
-}
+    font-size: 14px;
 } 
+label { 
+    width: 100%;
+}
 .fc-state-default.fc-corner-left, .fc-state-default.fc-corner-right { 
     background: #fff;
     border: none;
@@ -1063,12 +1060,17 @@ span {
 td, tr{
     border-color: #f6f6f6;
 }
-.availability-div {
-    background: #f6f6f6;  
+.table-bordered > thead > tr > th{color:#fff;} 
+}
+.availability-div {  
+    background: #fff  !important;    
     display: inline-block;
     width: 100%;
-    padding: 20px;
-    margin-top:30px;     
+    padding: 0px  !important;  
+    margin-top:30px;  
+    label{
+        width:100%; 
+    }    
     h4{
         text-align:center;
         margin: 20px 0px !important; 
@@ -1078,7 +1080,10 @@ td, tr{
         margin-top: 30px !important;
         font-weight: 600; 
     }
-} 
+    .table-bordered > thead > tr > th{
+    color: #fff !important; 
+   } 
+}  
 
 /*************************** responsive-css ****************************/  
 @media screen and (max-width: 767px) {
@@ -1178,5 +1183,32 @@ td, tr{
         }
     }
 
+}
+.choose-role{
+    .button {
+        padding: 15px 27px  !important;
+        margin-right: 10px  !important;
+        margin-bottom: 20px  !important;   
+    }  
+    .cr_hr{
+        height: 0px !important; 
+        margin: 20px 0 !important;
+    }
+    p { 
+        margin-bottom: 20px;
+    }
+    @media screen and (max-width: 480px) { 
+        .all-buttons {
+            text-align: center;
+        }
+        p {
+            text-align: center  !important;  
+        }
+        .btn.btn-blue .button {
+            width: 100%  !important;  
+            max-width: 200px  !important;   
+            margin: 0px auto;
+        }
+    }
 }
 

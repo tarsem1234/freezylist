@@ -103,13 +103,9 @@
         </div>   
     </div>    
 </div>
-
-<div class="wrapper listing">  
+<!--<div class="wrapper listing">  
     <div class="container"> 
         <div class="col-lg-12">
-            <!--          <div class="hoverWrapper">Show Div 1
-             <div id="hoverShow1">1) this is shown only on hover</div>
-            </div>-->
             <div class="img-home-icon">
                 @include('frontend.common-home-icon.common_home_icon')
             </div>
@@ -127,7 +123,7 @@
                     </a>   
                 </ul>
 
-<!--    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-FtY-30m6u_Q/Un4kSRZKaQI/AAAAAAAABqQ/N0d-dwo9bBg/s1600/House-+HD-Wallpapers1391124.jpg_.jpg" style="width:100%">
+    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-FtY-30m6u_Q/Un4kSRZKaQI/AAAAAAAABqQ/N0d-dwo9bBg/s1600/House-+HD-Wallpapers1391124.jpg_.jpg" style="width:100%">
 <img src="https://benishop.co/imgcdn/800/http/1.bp.blogspot.com/--_CVZTFHub4/Un4kUxcXEbI/AAAAAAAABqo/cBm5ASbF9sk/s1600/House-+HD-Wallpapers139119.jpg_.jpg" style="width:100%">
 <img src="http://freezylist.lusites.xyz/storage/2018-09-14-08-14-55/k2cilwB2k3azL0OKB48bhFqohrj2Gr8H7zUwha5i.jpeg" style="width:100%"></div>
 <div class="column">
@@ -143,12 +139,12 @@
 <img src="https://benishop.co/imgcdn/1024/http/3.bp.blogspot.com/-xf8ul8It6n8/Un4kOeErKZI/AAAAAAAABpQ/K_2yI8yhzW8/s1600/House-+HD-Wallpapers1391116.jpg_.jpg" style="width:100%">
 <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" style="width:100%">
 <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-FtY-30m6u_Q/Un4kSRZKaQI/AAAAAAAABqQ/N0d-dwo9bBg/s1600/House-+HD-Wallpapers1391124.jpg_.jpg" style="width:100%">
-</div> -->
+</div> 
                 <div id="myTabContent" class="tab-content">
                     <div role="tabpanel" class="tab-pane fade in active" id="home" aria-labelledby="home-tab">
                         <div class="row">
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="#">  
+                                <a href="#">   
                                     <div class="listing-image-div">
                                         <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
@@ -344,8 +340,8 @@
             </div> 
         </div>
     </div>
-</div>
-<!--<div class="row btn-main-support-div"> 
+</div>-->
+<div class="row btn-main-support-div"> 
    <div class="container btn-main-support-row">
       <div class="filter-button-group">
          <a data-filter="main" class="btn btn-sm btn-main">Main</a>
@@ -354,33 +350,33 @@
       <div class="col-sm-12 images-row"> 
          <div class="row grid">
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="main">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div> 
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="support">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="main">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="support">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="main">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="support">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="main">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive">
             </div>
             <div class="col-sm-3 col-xs-6 image-div main-support-img" data-filter="support">
-               <img src="../../img/frontend/image2.png" class="img-responsive"> 
+               <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive"> 
             </div>
          </div>
       </div>
    </div>
-</div>-->
+</div>
 
 <div class="row need-some-assistance"> 
     <div class="container">

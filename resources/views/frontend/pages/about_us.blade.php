@@ -1,10 +1,8 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('About Us'))
 @section('after-styles')
-{{ Html::style(mix('css/contact.css')) }}
 {{ Html::style(mix('css/about-us.css')) }}
 @endsection 
-
 @section('content') 
 <div class="contact-page about-style"> 
     <div class="content-wrapper">
@@ -43,7 +41,7 @@
         </div>
     </div>
     <div class="our-vision-div">
-        <div class="container col-sm-12 col-xs-12 our-vision-bg-img">
+        <div class="col-sm-12 col-xs-12 our-vision-bg-img">
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
                 <div class="col-sm-12 col-xs-12">
                     <img src="../../img/frontend/home_icon.png" class="img-responsive">
@@ -93,11 +91,11 @@
             </div> 
         </div>
     </div> 
-    <div class="signup-join-div signup-join-banner">
-        <div class="container">             
+    <div class="signup-join-div signup-join-banner text-center">
+        <div class="container">              
             <div class="col-md-12"> 
-                <div class="col-md-12 col-sm-12 col-xs-12 join-movement-text">
-                    <div class="innerdiv">
+                <div class="col-md-12 col-sm-12 col-xs-12"> 
+                    <div class="">
                         <h2>Our services allow you to be the expert and we invite you to join the <span>movement!</span></h2>
                         <div class="btn-sign-up">
                             <a href="{{route('frontend.userCreate')}}" class="btn btn-user">Signup For User </a>

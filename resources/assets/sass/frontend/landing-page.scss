@@ -3,21 +3,8 @@
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #fff; 
-    margin: 0 0;
+    margin: 0 0; 
 } 
-@media screen and (max-width: 520px) { 
-    .listing{
-        .container {
-            a {
-                padding: 8px 24px;
-                margin: 2px;
-            }
-            .image-div{
-                width: 100%;
-            }
-        }
-    } 
-}
 .img-home-icon {
     padding-top: 20px;
     padding-bottom: 5px;
@@ -312,7 +299,34 @@ body {
 }
 .btn-main-support-div {
     padding: 45px 0;
-
+    .btn-main-support-row { 
+        text-align: center;
+        text-transform:uppercase; 
+        a {
+            border-radius: 3px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 400;
+            padding: 4px 47px;
+        }
+        .btn-main {
+            background-color: #92c800;
+        }
+        .btn-main:hover {
+            background-color: #fff;
+            color: #92c800;
+            border-color: #92c800;
+        }
+        .btn-support {
+            background-color:  #25bbe2;
+            margin-left: 15px;
+        }
+        .btn-support:hover {
+            background-color:  #fff;
+            border-color: #25bbe2;
+            color: #25bbe2; 
+        }
+    }
     .images-row { 
         padding-top: 45px;
         .main-support-img {
@@ -365,7 +379,7 @@ body {
                 padding: 1vw 7vw;
             }
         }
-    } 
+    }
 } 
 .need-some-assistance {
     text-align: center;
@@ -506,7 +520,7 @@ body {
         }
     }
 }   
-@media screen and (max-width: 767px) { 
+/*@media screen and (max-width: 767px) { 
     .listing {
         padding: 0px 0px 20px; 
         .container{ 
@@ -549,4 +563,4 @@ body {
             }
         }
     }  
-}     
+}     */

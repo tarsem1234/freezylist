@@ -117,17 +117,17 @@
             .margin-left, .styled-checkbox{ 
                 margin-right: 20px;     
             } 
-            .margin-right{
+            .margin-right{ 
                 margin-left: 20px; 
             }   
             .table input[type="radio"] {
                 margin: 0px auto;
-                width: 100%;   
+                width: 100%;    
             }
-/*            table { page-break-inside:auto; }
+            table { page-break-inside:auto; }
             tr { page-break-inside:avoid; page-break-after:auto }
             thead { display:table-header-group }
-            tfoot { display:table-footer-group }*/
+            tfoot { display:table-footer-group } 
         </style>     
     </head> 
     <body> 

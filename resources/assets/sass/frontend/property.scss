@@ -15,10 +15,11 @@ body {
     info-box-rent{
         margin-top: 10px;
     }
-    .checkbox{
+    .checkbox{ 
         .styled-checkbox + label {
             font-weight: 700;
-            color: #8c8c83; 
+            color: #8c8c83;
+            font-size: 14px  ! important; 
         }
     }
     [type="radio"] + label{
