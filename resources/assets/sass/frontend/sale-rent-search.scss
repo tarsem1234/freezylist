@@ -5,6 +5,7 @@ body {
     font-family: 'Poppins', sans-serif;
     background-color: #f7f7f6;
 }
+
 /*common-css-all-pages*/
 .margin-top {
     margin-top:65px !important;
@@ -19,6 +20,7 @@ body {
     }
 } 
 /*end*/
+
 .no-padding {
     padding: 0 !important  ; 
 }
@@ -49,9 +51,25 @@ body {
     position: fixed;
     right: 2.5%;
     top: 11%;
-    z-index: 9999;
+    z-index: 99;
 }
 /** ends here **/
+
+/****** modal *****/
+.modal {
+    .modal-body {
+        .list-seller-form {
+            textarea.message-seller {
+                width: 300px;
+                height: 150px;
+                resize: none;
+                font-size: 14px;
+                padding: 8px 10px;
+            }
+        }
+    }
+}
+/****** modal ends *****/
 
 .search-property-row { 
     .nested-div {

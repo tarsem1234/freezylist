@@ -40,7 +40,7 @@
                     @foreach($users as $index=>$user)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $user->user_profile->full_name??"NA" }}</td>
+                        <td>{{ getFullName($user) }}</td>
                         <td>{{ $user->email??"NA" }}</td>
                         <td>{{ ($user->confirmed==1)?"Yes":"No" }}</td>
                         <td>{{ $user->city??"NA" }}</td>

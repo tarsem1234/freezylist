@@ -7,20 +7,17 @@ use Illuminate\Http\Request;
 use App\Models\State;
 use App\Models\DocumentListing;
 
-class DocumentListingController extends Controller
-{
+class DocumentListingController extends Controller {
 
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
+    public function index() {
         $documents = DocumentListing::with('state')->latest()->get();
 
-        return view('backend.document-listing.index',
-            ['documents' => $documents]);
+        return view('backend.document-listing.index', ['documents' => $documents]);
     }
 
     /**
@@ -28,8 +25,7 @@ class DocumentListingController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
-    {
+    public function create() {
         $states = State::get();
 
         return view('backend.document-listing.create', ['states' => $states]);
@@ -41,10 +37,8 @@ class DocumentListingController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
-        $this->validate($request,
-            [
+    public function store(Request $request) {
+        $this->validate($request, [
             'state' => 'required',
             'document' => 'required|mimes:pdf',
         ]);
@@ -53,21 +47,18 @@ class DocumentListingController extends Controller
         if ($checkState) {
 //        dd($request->all());
 //        dd($request->document->getClientOriginalName());
-            $state           = new DocumentListing();
-            $document        = document_store($request->document);
+            $state = new DocumentListing();
+            $document = document_store($request->document);
             $state->state_id = $request->state;
             $state->document = $document;
             if ($state->save()) {
-                return redirect()->route('admin.document-listing.index')->with('flash_success',
-                        'Document saved successfully.');
+                return redirect()->route('admin.document-listing.index')->with('flash_success', 'Document saved successfully.');
             }
 
-            return redirect()->route('backend.industries.create')->with('flash_danger',
-                    'Document not saved.');
+            return redirect()->route('backend.industries.create')->with('flash_danger', 'Document not saved.');
         }
 
-        return redirect()->back()->with('flash_warning',
-                'Please enter valid state.');
+        return redirect()->back()->with('flash_warning', 'Please enter valid state.');
     }
 
     /**
@@ -76,8 +67,7 @@ class DocumentListingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
-    {
+    public function show($id) {
         //
     }
 
@@ -87,14 +77,12 @@ class DocumentListingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
+    public function edit($id) {
         if ($id) {
-            $states   = State::get();
+            $states = State::get();
             $document = DocumentListing::where('id', $id)->with('state')->first();
 
-            return view('backend.document-listing.create',
-                ['document' => $document, 'states' => $states]);
+            return view('backend.document-listing.create', ['document' => $document, 'states' => $states]);
         }
     }
 
@@ -105,32 +93,31 @@ class DocumentListingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
-//        $this->validate($request,
-//            [
-//            'state' => 'required',
-//            'document' => 'required|mimes:pdf',
-//        ]);
+    public function update(Request $request, $id) {
+        $this->validate($request, [
+            'state' => 'required',
+        ]);
+        if ($request->document) {
+            $this->validate($request, [
+                'document' => 'required|mimes:pdf',
+            ]);
+        }
         $checkState = State::where('id', $request->state)->first();
 
         if ($checkState) {
             if ($request->document) {
-                $document          = document_store($request->document);
+                $document = document_store($request->document);
                 $input['document'] = $document;
             }
 //        dd($request->all());
             $input['state_id'] = $request->state;
             if (DocumentListing::where('id', $id)->update($input)) {
 
-                return redirect()->route('admin.document-listing.index')->with('flash_success',
-                        'Document listing updated successfully.');
+                return redirect()->route('admin.document-listing.index')->with('flash_success', 'Document listing updated successfully.');
             }
-            return redirect()->back()->with('flash_warning',
-                    'Document listing updation failed.');
+            return redirect()->back()->with('flash_warning', 'Document listing updation failed.');
         }
-        return redirect()->back()->with('flash_warning',
-                'Please enter valid state.');
+        return redirect()->back()->with('flash_warning', 'Please enter valid state.');
     }
 
     /**
@@ -139,16 +126,14 @@ class DocumentListingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
+    public function destroy($id) {
         if (DocumentListing::where('id', $id)->delete()) {
 
-            return response()->json(['success' => true, 'message' => 'Document listing deleted successfully'],
-                    200);
+            return response()->json(['success' => true, 'message' => 'Document listing deleted successfully'], 200);
         }
 
-        return response()->json(['success' => true, 'message' => 'Document listing deletion failed'],
-                500);
+        return response()->json(['success' => true, 'message' => 'Document listing deletion failed'], 500);
 //        return response(['success'=>false],500)->with('flash_danger', 'Document listing Deletion Failed.');
     }
+
 }

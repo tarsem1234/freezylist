@@ -48,7 +48,7 @@
 </div>
 
 <div class="box box-info  create-edit-cancel-btn">
-   {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }} 
+   {{ Form::submit('Update', ['class' => 'btn btn-primary edit-create-btn']) }} 
    <a href="{{route("admin.pages.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
 </div>
 {{ Form::close() }}    
