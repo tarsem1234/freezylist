@@ -4,7 +4,16 @@
 {{ Html::style(mix('css/dashboard.css')) }}
 <style>
     .child_spacing {
-            padding-left: 50px !important;
+        padding-left: 28px !important;
+    }
+    td.na_prop p span {
+        background-color: #b0c7ce;
+    }
+    td.na_prop p {
+        color: #b0c7ce;
+    }
+    tr.parent_last_child {
+        margin-bottom: 20px;
     }
 </style>
 @endsection 
@@ -34,28 +43,28 @@
                             <td><p><strong>Any Closing Cost Assistance Requested? :</strong> <span> @if( $offer->closing_cost_requested) {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested) }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr>
-                            <td class="child_spacing"><p><strong>-Percentage of Price :</strong> <span> @if( $offer->percentage_of_price) {{  $offer->percentage_of_price }} @else NA @endif </span></p></td>
+                            <td class="child_spacing {{ (isset($offer->percentage_of_price) && $offer->percentage_of_price) ? '' : 'na_prop' }}"><p><strong>Percentage of Price :</strong> <span> {{$offer->percentage_of_price??"NA" }}</span></p></td>
                         </tr>
-                        <tr>
-                            <td class="child_spacing"><p><strong>-Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
+                        <tr class="parent_last_child">
+                            <td class="child_spacing {{ (isset($offer->fixed_amount) && $offer->fixed_amount) ? '' : 'na_prop' }}"><p><strong>Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Any Contingencies :</strong> <span> @if( $offer->any_contingencies) {{ config('constant.any_contingencies.'. $offer->any_contingencies) }} @else NA @endif</span> </p></td>
                         </tr>
-                        <tr class=" child_spacing">
-                            <td colspan="2"><p><strong>-Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
+                        <tr class="parent_last_child ">
+                            <td class="child_spacing {{ (isset($offer->contingencies_explain) && $offer->contingencies_explain) ? '' : 'na_prop' }}" colspan="2"><p><strong>Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td colspan="2"><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
                         </tr>
-                        <tr>
-                            <td colspan="2"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
+                        <tr class="parent_last_child">
+                            <td colspan="2" class="child_spacing {{ (isset($offer->source_of_cash) && $offer->source_of_cash) ? '' : 'na_prop' }}"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr>
                             <td colspan="2"><p><strong>Optional Message to Seller/Buyer :</strong> <span> @if( $offer->optional_message) {{  $offer->optional_message }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr>
-                            <td> <p><strong>Status :</strong>  <span> @if( $offer->status == config('constant.offer_status.pending'))  Pending @else Approved @endif</span> </p></td>
+                            <td><p><strong>Status :</strong>  <span> @if( $offer->status == config('constant.offer_status.pending'))  Pending @else Approved @endif</span> </p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
@@ -74,7 +83,7 @@
                     </tbody>
                 </table>
                 @else
-                 <table class="summary">
+                <table class="summary">
                     <tbody>
                         <tr>
                             <td><p><strong>Tentative Rent/Month Price Offer : </strong> <span> {{  $offer->rent_price??"NA" }} </span></p></td>
@@ -95,16 +104,16 @@
                             <td>&nbsp;</td> 
                         </tr>
                         <tr>
-                        <td><p><strong>Email :</strong><span class="mail-text"> {{  $owner->email??"NA" }}</span> </p></td>
+                            <td><p><strong>Email :</strong><span class="mail-text"> {{ $owner->email??"NA" }}</span> </p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Phone :</strong> {{  $owner->phone_no??"NA" }}</p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Lease Term:</strong>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</p></td>
+                            <td><p><strong>Lease Term: </strong>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</p></td>
                         </tr>
                         <tr>
-                            <td style="vertical-align:top"> <b>Information on the Rental Process and Tenant Screening:</b><a href="#" target="_blank" style="color:#2261a0;">Rental Process Guidance</a></td>
+                            <td style="vertical-align:top"> <b>Information on the Rental Process and Tenant Screening: </b><a href="#" target="_blank" style="color:#2261a0;">Rental Process Guidance</a></td>
                         </tr>
                         <tr>
                             <td><p><strong>Desired Date of Occupancy:</strong> {{  $offer->date_of_occupancy??"NA" }}</p></td>
@@ -116,10 +125,10 @@
                             <td><p><strong>Have Pet(s)? :</strong> {{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</p></td>
                         </tr>
                         <tr>
-                            <td colspan="2"><p><strong>Pet Type(s) :</strong> {{  $offer->pets_type??"NA" }}</p></td>
+                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong> {{  $offer->pets_type??"NA" }}</p></td>
                         </tr>
-                        <tr>
-                            <td colspan="2"><p><strong>Other Details :</strong> {{  $offer->pet_other_explanation??"NA" }}</p></td>
+                        <tr class="parent_last_child">
+                            <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> {{  $offer->pet_other_explanation??"NA" }}</p></td>
                         </tr>
                         <tr>
                             <td> <p><strong>Status :</strong> {{  config('constant.offer_status.'. $offer->status)??"NA" }}</p></td>
@@ -141,11 +150,11 @@
                     @endif
                     @endif
                     <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
-                    @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                        @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
                         <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
-                    @else
+                        @else
                         <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
-                    @endif
+                        @endif
                     <?php } ?>
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>
@@ -160,14 +169,13 @@
                                 <!--<div class=""> <h4>SENT BY YOU</h4></div>-->
                                 <?php
                                 if (isset($offer->sale_counter_offers) && $offer->sale_counter_offers->count()) {
-                                    foreach ($offer->sale_counter_offers as $key=>$off) {
+                                    foreach ($offer->sale_counter_offers as $key => $off) {
                                         ?>
                                         <tr>
                                             <td>
                                                 <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
                                                     <span class="date"><?php
-                                                        echo date('H:i:s',
-                                                            strtotime($off->created_at));
+                                                        echo date('H:i:s', strtotime($off->created_at));
                                                         ?> / {{date("d F Y", strtotime($off->created_at))}}
                                                     </span>
                                                     @if($off->user_id == Auth::id())
@@ -176,27 +184,22 @@
                                                     </span>
                                                     @endif
                                                     <?php
-                                                        if ($key == 0) {
-                                                            if ($offer->status == config('constant.inverse_offer_status.accepted')) {
-                                                                ?>
-                                                                <span class="alert-success">Accepted</span>
-                                                                <?php
-                                                            }
-                                                            if ($offer->status == config('constant.inverse_offer_status.rejected')) {
-                                                                ?>
-                                                                <span>Rejected</span>
-                                                                <?php
-                                                            }
+                                                    if ($key == 0) {
+                                                        if ($offer->status == config('constant.inverse_offer_status.accepted')) {
+                                                            ?>
+                                                            <span class="alert-success">Accepted</span>
+                                                            <?php
                                                         }
-                                                        ?>
+                                                        if ($offer->status == config('constant.inverse_offer_status.rejected')) {
+                                                            ?>
+                                                            <span>Rejected</span>
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>
                                                 </p>
                                                 <?php
-                                                if (((isset($offer->sale_counter_offers)
-                                                    && $offer->sale_counter_offers[0]->user_id
-                                                    != Auth::id()) || (!isset($offer->sale_counter_offers)
-                                                    && Auth::id() == $offer->owner_id))
-                                                    && (config('constant.inverse_offer_status.pending')
-                                                    == $offer->status)) {
+                                                if (((isset($offer->sale_counter_offers) && $offer->sale_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->sale_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
                                                     ?>
                                                     @if($key == 0)
                                                     <div  class="bottom_btns" style="text-align: right;">
@@ -226,7 +229,7 @@
                                                         </form>
                                                     </div>
                                                     @endif
-                                        <?php } ?>
+                                                <?php } ?>
                                             </td>
                                         </tr>
                                         <?php
@@ -241,8 +244,7 @@
                                             <td>
                                                 <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
                                                     <span class="date"><?php
-                                                        echo date('H:i:s',
-                                                            strtotime($off->created_at));
+                                                        echo date('H:i:s', strtotime($off->created_at));
                                                         ?> / {{date("d F Y", strtotime($off->created_at))}}
                                                     </span>
                                                     @if($off->user_id == Auth::id())
@@ -251,27 +253,22 @@
                                                     </span>
                                                     @endif
                                                     <?php
-                                                        if ($key == 0) {
-                                                            if ($offer->status == config('constant.inverse_offer_status.accepted')) {
-                                                                ?>
-                                                                <span class="alert-success">Accepted</span>
-                                                                <?php
-                                                            }
-                                                            if ($offer->status == config('constant.inverse_offer_status.rejected')) {
-                                                                ?>
-                                                                <span>Rejected</span>
-                                                                <?php
-                                                            }
+                                                    if ($key == 0) {
+                                                        if ($offer->status == config('constant.inverse_offer_status.accepted')) {
+                                                            ?>
+                                                            <span class="alert-success">Accepted</span>
+                                                            <?php
                                                         }
-                                                        ?>
+                                                        if ($offer->status == config('constant.inverse_offer_status.rejected')) {
+                                                            ?>
+                                                            <span>Rejected</span>
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>
                                                 </p>
                                                 <?php
-                                                if (((isset($offer->rent_counter_offers)
-                                                    && $offer->rent_counter_offers[0]->user_id
-                                                    != Auth::id()) || (!isset($offer->rent_counter_offers)
-                                                    && Auth::id() == $offer->owner_id))
-                                                    && (config('constant.inverse_offer_status.pending')
-                                                    == $offer->status)) {
+                                                if (((isset($offer->rent_counter_offers) && $offer->rent_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->rent_counter_offers) && Auth::id() == $offer->owner_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
                                                     ?>
                                                     @if($key == 0)
                                                     <div  class="bottom_btns" style="text-align: right;">
@@ -301,7 +298,7 @@
                                                         </form>
                                                     </div>
                                                     @endif
-                                        <?php } ?>
+                                                <?php } ?>
                                             </td>
                                         </tr>
                                         <?php

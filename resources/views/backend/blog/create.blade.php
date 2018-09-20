@@ -33,7 +33,7 @@
             <div class="col-sm-2">
                {{ Form::label('blog_title', 'Title:') }}
             </div> 
-            <div class="col-sm-5">
+            <div class="col-sm-8">
                {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Title','required'=>'required']) }}
                @if(count($errors->get('blog_title')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_title') }}</span>
@@ -44,7 +44,7 @@
             <div class="col-sm-2">
                {{ Form::label('blog_description', 'Description:') }}
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-8">
                {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Description']) }}
                @if(count($errors->get('blog_description')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_description') }}</span>
@@ -55,7 +55,7 @@
             <div class="col-sm-2">
                {{ Form::label('blog_content', 'Content:') }}
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-8">
                {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control ', 'id' => 'ckeditor' , 'required' => 'required']) }}
                @if(count($errors->get('blog_content')) > 0)
                <span class="backend-errors alert-danger">{{ $errors->first('blog_content') }}</span>

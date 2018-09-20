@@ -56,15 +56,15 @@
                                                                     echo "NA";
                                                                 }
                                                                 ?>
-                                                                <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
+                                                                <td>{{ $offer->rent_price??"NA"}}</td>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                                <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
+                                                                <td>{{ (isset($offer->property) && $offer->property) ? config('constant.property_type.'.$offer->property->property_type) :"NA" }}</td>
                                                                 <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                     <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                                    <input type="hidden" name="type" value="{{ config('constant.property_type.'.$offer->property->property_type) }}">
-                                                                    <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
+                                                                    <input type="hidden" name="type" value="{{ (isset($offer->property) && $offer->property) ? config('constant.property_type.'.$offer->property->property_type) :"" }}">
+                                                                    <input type="hidden" name="property_id" value="{{ $offer->property->id??"" }}">
                                                                     <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
                                                                     <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
                                                                     {{ Form::close() }}

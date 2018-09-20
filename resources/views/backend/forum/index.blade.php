@@ -1,16 +1,20 @@
 @extends ('backend.layouts.app')
-
 @section ('title', ('Forum'))
-
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 @endsection
-
 @section('page-header')
 <h1>Forum Management</h1>
 @endsection
-
 @section('content')
+<style>
+    #forum-table td.detail-max {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+</style>
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-header with-border"> 
@@ -39,7 +43,7 @@
                     <tr>
                         <td>{{ $index+1 }}</td>
                         <td>{{ $forum->topic }}</td>
-                        <td>{{ $forum->detail }}</td> 
+                        <td class="detail-max">{{ $forum->detail }}</td> 
                         <td>{{ $forum->user->first_name }} / {{ $forum->user->email }}</td>
                         <td>{{ $forum->views }}</td>
                         <td><?php

@@ -63,7 +63,7 @@
 
 <div class="box box-info  create-edit-cancel-btn">
    @if( isset($category) )
-   {{ Form::submit('Edit', ['class' => 'btn btn-primary edit-create-btn']) }}
+   {{ Form::submit('Update', ['class' => 'btn btn-primary edit-create-btn']) }}
    @else
    {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
    @endif

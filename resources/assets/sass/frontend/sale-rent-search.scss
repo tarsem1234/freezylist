@@ -18,7 +18,7 @@ body {
     @media screen and (max-width:1200px) {
         margin-bottom:40px !important;
     }
-} 
+}
 /*end*/
 
 .no-padding {
@@ -61,10 +61,17 @@ body {
         .list-seller-form {
             textarea.message-seller {
                 width: 300px;
-                height: 150px;
+                height: 110px;
                 resize: none;
                 font-size: 14px;
                 padding: 8px 10px;
+            }
+            textarea.message-seller:focus {
+                outline: none;
+            }
+            button.btn-primary {
+                margin: 7px 0 0 5px;
+                padding: 6px 30px;
             }
         }
     }

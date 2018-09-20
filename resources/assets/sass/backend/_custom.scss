@@ -198,3 +198,14 @@ label.error {
     font-weight: 400 !important;
     padding-top: 10px;
 }
+#forum-table td.detail-max {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/*ck editor textarea height*/
+#cke_ckeditor textarea.cke_source {
+    height: inherit !important;
+}

@@ -119,7 +119,7 @@
                 @if(Auth::id() == $vacation->user_id)
                 <a href="#" class="btn btn-your-own-property">Your Own Property</a>
                 @else
-                <a href="#" class="btn btn-contact-seller">Contact Seller</a>
+                <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
                 @endif
             </div>
         </div>
@@ -249,6 +249,35 @@
     <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
 
+<!--contact seller modal popup-->
+<div class="modal fade" role="dialog" id="contact_seller_modal">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="col-sm-12">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Contact Seller</h4>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-horizontal list-seller-form">
+                    <div class="row form-group">
+                        <div class="col-sm-12">
+                            <div class="col-sm-3"><label for="seller-message">Message</label></div>
+                            <div class="col-sm-9">
+                                <textarea name="seller-message" class="message-seller"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-sm-offset-3 col-sm-9 btns-green-blue">
+                            <button type="submit" name="submit" class="btn btn-primary btn-blue">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" role="dialog" id="availablity_modal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -309,6 +338,9 @@
         }
         $('#view_availabilites').click(function () {
             $('#availablity_modal').modal('show');
+        });
+        $("#view_seller_modal").click(function () {
+            $("#contact_seller_modal").modal('show');
         });
     });
 </script>

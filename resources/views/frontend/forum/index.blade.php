@@ -103,7 +103,7 @@
                                             if ($forum->replies->count()) {
                                                 echo count($forum->replies);
                                             } else {
-                                                echo "NA";
+                                                echo "0";
                                             }
                                             ?></td>
                                         <td>{{date("d F Y", strtotime($forum->created_at))}}</td>

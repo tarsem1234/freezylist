@@ -1,5 +1,5 @@
 @import "forum.scss";
-@import "login.scss";
+@import "login.scss"; 
 body {  
     background-color: #f6f6f6 !important;  
 }
@@ -17,6 +17,9 @@ body {
         padding: 30px;
         display: inline-block;
         margin: 0;
+        span.answer-help {
+            display: inline-block;
+        }
     }
     .right-dashboard-div-table {
         width: 100%; 
@@ -39,7 +42,7 @@ body {
         line-height: 24px;
         color:#727272;
         text-align: left;
-       font-weight: 400;  
+        font-weight: 400;  
     } 
     td , th {
         padding: 13px 0px;
@@ -691,7 +694,7 @@ td.active {
         }
         a.btn {
             border-color: transparent;
-             margin: 0px 2px 10px;
+            margin: 0px 2px 10px;
         }
         a.btn:hover {
             border-color: #25bbe2;
@@ -950,6 +953,7 @@ td.active {
             text-align:center;
             h4 {
                 font-size: 15px !important;
+                text-align: center;
             }
         }
     }
@@ -1035,33 +1039,44 @@ td.active {
         color:#25BBE2 ;
     } 
     .fc .fc-toolbar > * > * { 
-    background: #fff;
+        background: #fff;
+
+    }
+    label{
+        width:100%; 
+    } 
+    th {
+        font-weight: 600;
+        background: #25bbe2;
+        color: #fff;  
+    }
+    span {
+        font-size: 14px;
+    } 
+.availability-div {
+    background: #f0f0f0;
+    display: inline-block;
+        width: 100%;
+     padding: 20px
+         h4{
+         text-align:center; 
+    }
 }
-/*th {
-    font-weight: 600;
-    background: #25bbe2;
-    color: #fff;  
-}*/
-span {
-    font-size: 14px;
 } 
-label { 
-    width: 100%;
-}
-.fc-state-default.fc-corner-left, .fc-state-default.fc-corner-right { 
-    background: #fff;
-    border: none;
-    box-shadow: none; 
-    color: #25BBE2 ;
-}
-.fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right.fc-state-disabled, .fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right {
-    display: none;
-}
-td, tr{
-    border-color: #f6f6f6;
-}
-.table-bordered > thead > tr > th{color:#fff;} 
-}
+    .fc-state-default.fc-corner-left, .fc-state-default.fc-corner-right { 
+        background: #fff;
+        border: none;
+        box-shadow: none; 
+        color: #25BBE2 ;
+    }
+    .fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right.fc-state-disabled, .fc-today-button.fc-button.fc-state-default.fc-corner-left.fc-corner-right {
+        display: none;
+    }
+    td, tr{
+        border-color: #f6f6f6;
+    }
+    .table-bordered > thead > tr > th{color:#fff;} 
+
 .availability-div {  
     background: #fff  !important;    
     display: inline-block;
@@ -1081,8 +1096,10 @@ td, tr{
         font-weight: 600; 
     }
     .table-bordered > thead > tr > th{
-    color: #fff !important; 
-   } 
+        color: #fff !important; 
+        background-color: #27bbe3; 
+        font-weight: 600;
+    } 
 }  
 
 /*************************** responsive-css ****************************/  
@@ -1198,7 +1215,7 @@ td, tr{
         margin-bottom: 20px;
     }
     @media screen and (max-width: 480px) { 
-        .all-buttons {
+        .all-buttons { 
             text-align: center;
         }
         p {

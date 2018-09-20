@@ -13,7 +13,7 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.async=true;
+        js.async = true;
         js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
@@ -509,12 +509,15 @@
     <a href="{{ URL::previous() }}" class="btn">Back</a>
 </div>
 
+<!--contact seller modal popup-->
 <div class="modal fade" role="dialog" id="contact_seller_modal">
     <div class="modal-dialog modal-md">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Contact Seller</h4>
+                <div class="col-sm-12">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Contact Seller</h4>
+                </div>
             </div>
             <div class="modal-body">
                 <form action="#" class="form-horizontal list-seller-form">
@@ -525,8 +528,8 @@
                                 <textarea name="seller-message" class="message-seller"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-offset-3 col-sm-9">
-                            <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                        <div class="col-sm-offset-3 col-sm-9 btns-green-blue">
+                            <button type="submit" name="submit" class="btn btn-primary btn-blue">Submit</button>
                         </div>
                     </div>
                 </form>
@@ -656,7 +659,7 @@
         $('#view_availabilites').click(function () {
             $('#availablity_modal').modal('show');
         });
-        $("#view_seller_modal").click(function(){
+        $("#view_seller_modal").click(function () {
             $("#contact_seller_modal").modal('show');
         });
         $('#calendar').fullCalendar({

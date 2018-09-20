@@ -179,7 +179,7 @@
                                                    }
                                                }
                                                ?> id="timeshare-yes" name="point_based_timeshare">
-                                        <label for="timeshare-yes">yes</label>
+                                        <label for="timeshare-yes">Yes</label>
                                         <input type="radio" value="{{ config('constant.point_based_timeshare.0') }}" <?php
                                         if (isset($property)) {
                                             if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
@@ -187,7 +187,7 @@
                                                    }
                                                }
                                                ?>  id="timeshare-no" name="point_based_timeshare">
-                                        <label for="timeshare-no">no</label>
+                                        <label for="timeshare-no">No</label>
                                     </div>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@
                                                        }
                                                    }
                                                    ?> name="lock_out_unit">
-                                            <label for="lockout-yes">yes</label>
+                                            <label for="lockout-yes">Yes</label>
                                             <input type="radio" value="No" id="lockout-no" <?php
                                             if (isset($property)) {
                                                 if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
@@ -211,7 +211,7 @@
                                                        }
                                                    }
                                                    ?> name="lock_out_unit">
-                                            <label for="lockout-no">no</label>
+                                            <label for="lockout-no">No</label>
                                         </div>
                                     </div>
                                 </div>
@@ -236,7 +236,7 @@
                                                    }
                                                }
                                                ?> value="Yes" id="variable-yes" name="variable">
-                                        <label for="variable-yes">yes</label>
+                                        <label for="variable-yes">Yes</label>
                                         <input type="radio" <?php
                                         if (isset($property)) {
                                             if (config('constant.inverse_variable.No') == $property->variable) {
@@ -244,7 +244,7 @@
                                                    }
                                                }
                                                ?> value="No" id="variable-no" name="variable">
-                                        <label for="variable-no">no</label>
+                                        <label for="variable-no">No</label>
                                     </div>
                                 </div>
                             </div>
@@ -280,7 +280,7 @@
                                 <div class="select formField form-group">
                                     <h4 for="checkin_day">Check-In Day : </h4>
                                     <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
-                                        <option value="">Choose an item</option>
+                                        <option value="">Choose a day</option>
                                         @foreach(config('constant.available_weeks') as $key=>$week)
                                         <option  <?php
                                         if (isset($property) && !empty($property->availableWeeks)) {
@@ -309,7 +309,7 @@
                                                }
                                            }
                                            ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
-                                    <label for="exchange_timeshare-yes">yes</label>
+                                    <label for="exchange_timeshare-yes">Yes</label>
                                     <input type="radio" value="No" <?php
                                     if (isset($property)) {
                                         if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
@@ -317,7 +317,7 @@
                                                }
                                            }
                                            ?> id="exchange_timeshare-no" name="exchange_timeshare">
-                                    <label for="exchange_timeshare-no">no</label>
+                                    <label for="exchange_timeshare-no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -452,7 +452,7 @@
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-yes" name="rental_price_negotiable">
-                                            <label for="rental_price_negotiable-yes">yes</label>
+                                            <label for="rental_price_negotiable-yes">Yes</label>
                                             <input type="radio" value="No" <?php
                                             if (isset($property)) {
                                                 if (config('constant.inverse_rental_price_negotiable.No') == $property->rental_price_negotiable) {
@@ -460,7 +460,7 @@
                                                        }
                                                    }
                                                    ?>  id="rental_price_negotiable-no" name="rental_price_negotiable">
-                                            <label for="rental_price_negotiable-no">no</label>
+                                            <label for="rental_price_negotiable-no">No</label>
                                         </div>
                                     </div>
 
@@ -487,7 +487,7 @@
                                                        }
                                                    }
                                                    ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
-                                            <label for="is_available_for_sale-yes">yes</label>
+                                            <label for="is_available_for_sale-yes">Yes</label>
                                             <input type="radio" value="No" <?php
                                             if (isset($property)) {
                                                 if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
@@ -495,7 +495,7 @@
                                                        }
                                                    }
                                                    ?>  id="is_available_for_sale-no" name="is_available_for_sale">
-                                            <label for="is_available_for_sale-no">no</label>
+                                            <label for="is_available_for_sale-no">No</label>
                                         </div>
                                     </div>
                                 </div>

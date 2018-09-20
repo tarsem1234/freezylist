@@ -105,9 +105,9 @@
                             <div class="col-md-12 rent-radio">
                                 <h4 class="heading">Are Pets Welcome?</h4>
                                 <input type="radio" value="{{ config('constant.pets_welcome.1') }}" <?php if (isset($property)) { ?> checked="{{ $property->pets == 1 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.1') }}"  name="pets_welcome">
-                                <label for="pets-{{ config('constant.pets_welcome.1') }}">yes</label>
+                                <label for="pets-{{ config('constant.pets_welcome.1') }}">Yes</label>
                                 <input type="radio" value="{{ config('constant.pets_welcome.0') }}" <?php if (isset($property)) { ?>  checked="{{ $property->pets == 0 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.0') }}"  name="pets_welcome" checked>
-                                <label for="pets-{{ config('constant.pets_welcome.0') }}">no</label>
+                                <label for="pets-{{ config('constant.pets_welcome.0') }}">No</label>
                             </div><!--col-md-12-->
 
                             <div class="form-group">

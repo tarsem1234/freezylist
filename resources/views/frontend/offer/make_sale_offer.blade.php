@@ -221,15 +221,6 @@ $(document).ready(function () {
             qualification_documents: {
                 required: true
             },
-            userfile: {
-                required: function(element){
-                    if(($('#filesYes').is(':checked')) || ($('#Pre-Approved').is(':checked'))) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-            },
             source_of_cash: {
                 required: function(element){
                     if($('#cashYes').is(':checked')) {
