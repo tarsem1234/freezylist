@@ -904,9 +904,9 @@
                             </div>
                             <?php
                             if (isset($property->disclosure)) {
-                                if ($property->disclosure->water_heater_type) {
+                                if ($property->disclosure->central_heating_type) {
                                     $waterHeaterTypes = explode(',',
-                                        $property->disclosure->water_heater_type);
+                                        $property->disclosure->central_heating_type);
                                 }
                             }
                             ?>

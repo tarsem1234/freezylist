@@ -358,7 +358,7 @@
                   <div class="form-group">
                      <div class="col-md-12">
                         <h5>(y)  OFFER EXPIRATION DATE & TIME:  </h5><p> <span class="text-readonly">
-                              <input type="text" class="readonly" id="text-form-input" name="offer_expiration" value="" readonly="readonly"></span>
+                              <input type="text" class="readonly" id="text-form-input" name="offer_expiration" value="{{(isset($offer->buyerQuestionnaire->date_of_expiry) && $offer->buyerQuestionnaire->date_of_expiry) ? $offer->buyerQuestionnaire->date_of_expiry : date('Y-m-d', strtotime('+3 days', strtotime($offer->created_at)))}}" readonly="readonly"></span>
                            . If not Accepted by this date & time (or if blank, at 5:00pm, three (3) calendar days past the offer submission), this Offer will expire. However, at any time before the other party’s communication of Acceptance, the party making the Offer may <b> withdraw </b> the Offer by communicating the withdrawal to the other party, and confirm the withdrawal by the prompt delivery of a written Notice of <b>Withdrawal.</b></p>
                      </div><!--col-md-12-->
                   </div>

@@ -154,8 +154,17 @@ Route::group(['middleware' => 'auth'],
 
     Route::get('accept-rent-offer/{id}', 'OfferController@acceptOffer')->name('acceptRent.offer');
 
+
+
     Route::group(['namespace' => 'ContractTools'],
         function () {
+    // sign documents for partners or co-signers
+    Route::get('partners-sign-documents', 'SignDocumentsController@partnersSignDocuments')->name('partnersSignDocuments');
+    Route::get('sign-documents-buyer', 'SignDocumentsController@signDocumentsBuyer')->name('signDocumentsBuyer');
+    Route::get('sign-documents-seller', 'SignDocumentsController@signDocumentsSeller')->name('signDocumentsSeller');
+    Route::get('sign-documents-landlord', 'SignDocumentsController@signDocumentsLandlord')->name('signDocumentsLandlord');
+    Route::get('sign-documents-tenant', 'SignDocumentsController@signDocumentsTenant')->name('signDocumentsTenant');
+    
     // independent from contract tools
     Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
     Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
