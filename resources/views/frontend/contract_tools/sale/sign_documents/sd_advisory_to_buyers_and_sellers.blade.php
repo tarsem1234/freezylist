@@ -20,7 +20,7 @@
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h5>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address}}" readonly="readonly">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address??""}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                           
                                         <input id="city" class="form-control" placeholder="City" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">

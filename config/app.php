@@ -203,7 +203,7 @@ return [
         Stevebauman\Location\LocationServiceProvider::class,
         Barryvdh\Snappy\ServiceProvider::class,
 
-        Barryvdh\DomPDF\ServiceProvider::class,
+//        Barryvdh\DomPDF\ServiceProvider::class,
 
     ],
 

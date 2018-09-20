@@ -23,8 +23,7 @@
             }
 
             /** Define the footer rules **/
-            footer {
-                display: none;
+            div.footer {
                 position: fixed; 
                 bottom: 0cm; 
                 left: 0cm; 
@@ -228,9 +227,5 @@
         </div>
     </main>
     <div style="clear:both;"></div>
-    <!-- footer  -->
-    <footer>
-        <a>http://freezylist.lusites.xyz</a>
-    </footer>
 </body>
 </html>

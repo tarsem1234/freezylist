@@ -21,14 +21,14 @@ class PdfController extends Controller
      */
     public function leadBasedPaintHazardsPdf($id = null)
     {
-
-        if ($id) {
+        if ($id) { 
             $property = Property::where('id', $id)
                     ->select('lead_based', 'lead_based_report')->first();
         }
-        $pdf = PDF::loadView('pdf.lead_based_paint_hazards', compact('property'));
-        $pdf->setPaper('A4', 'landscape');
-
+        $pdf = PDF::loadView('pdf.lead_based_paint_hazards', compact('property'))
+            ->setPaper('A4', 'landscape')
+            ->setOption('footer-html', '<div class="footer"><a>http://freezylist.lusites.xyz</a></div>');
+        
         return $pdf->stream('lead_based_paint_hazards.pdf');
     }
 

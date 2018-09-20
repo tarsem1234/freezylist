@@ -221,13 +221,17 @@
                             ?>
                             <div class="select-box-div show-yes-radio-btn">
                                 <select name="select-email[]" id="select-email" multiple="multiple" required>
-                                    @if( isset($signers) )
+                                    @if( isset($signers))
                                     @foreach($signers as $signer)
-                                    <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                                    <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
+                                        foreach($selectedEmails as $email) {
+                                            if($email == $signer->invited_users->id){ ?>
+                                            selected="selected"
+                                    <?php }}} ?> >{{ $signer->invited_users->email }}</option>
                                     @endforeach
                                     @elseif( isset($selectedEmails) )
                                     @foreach($selectedEmails as $selectedEmail)
-                                    <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                                    <option value="{{ $selectedEmail }}" selected="selected"><?php echo findSigner($selectedEmail); ?></option>
                                     @endforeach
                                     @endif
                                 </select>
@@ -388,8 +392,6 @@ $(document).ready(function () {
                 swal("Oops", "We couldn't connect to the server!", "error");
             }
         });
-
-
     });
 
     /*errorvalidations*/
@@ -397,16 +399,12 @@ $(document).ready(function () {
     $("#btn-next").click(function () {
         $(".error-validations").show();
     });
-    /*end*/
-//    $('#datepicker1').datepicker( "option", "dateFormat", "yy-mm-dd" );
-//    $('#datepicker2').datepicker( "option", "dateFormat", "yy-mm-dd" );
-    $('#datepicker1').datepicker({
-//    dateFormat: "yy-mm-dd"
+    $("#datepicker1").datepicker({
+        format: "yyyy-mm-dd"
     });
     $('#datepicker2').datepicker({
-//    dateFormat: "yy-mm-dd"
+        format: "yyyy-mm-dd"
     });
-
 });
 </script>
 @endsection

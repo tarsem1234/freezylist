@@ -461,6 +461,14 @@ return[
         true => 1,
         false => 2,
     ],
+    'lead_opportunity' => [
+        1 => '10-day opportunity',
+        2 => 'Waived the opportunity',
+    ],
+    'inverse_lead_opportunity' => [
+        '10-day opportunity' => 1,
+        'Waived the opportunity' => 2,
+    ],
     'lead_based_report' => [
         1 => true,
         2 => false,
@@ -469,14 +477,14 @@ return[
         true => 1,
         false => 2,
     ],
-    'lead_opportunity' => [
-        1 => true,
-        2 => false,
-    ],
-    'inverse_opportunity' => [
-        true => 1,
-        false => 2,
-    ],
+//    'lead_opportunity' => [
+//        1 => true,
+//        2 => false,
+//    ],
+//    'inverse_lead_opportunity' => [
+//        true => 1,
+//        false => 2,
+//    ],
     'epa' => [
         1 => 'readepa',
         2 => 'receivedcopies',

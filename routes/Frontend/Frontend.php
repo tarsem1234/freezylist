@@ -177,7 +177,6 @@ Route::group(['middleware' => 'auth'],
         Route::get('thank-you-to-seller-for-answer', 'ContractToolSellerController@thankYouToSellerForAnswer')->name('thankYouToSellerForAnswer');
 
     //Review Offer from Buyer Side
-        Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
         Route::get('disclosure-by-buyer-update', 'ContractToolBuyerController@disclosureByBuyerUpdate')->name('disclosureByBuyerUpdate');
         });
         //check Offer session through (middleware)
@@ -210,6 +209,7 @@ Route::group(['middleware' => 'auth'],
         Route::get('post-closing-thankyou-by-buyer', 'ContractToolBuyerController@postClosingThankyouByBuyer')->name('postClosingThankyouByBuyer');
         Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@advisoryToBuyersAndSellersThank_you_buyer')->name('advisoryToBuyersAndSellersThankYouBuyer');
         Route::get('advisory-to-buyers-and-sellers', 'ContractToolBuyerController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
+        Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
 
         Route::post('store-question-set-for-buyer/{id?}', 'ContractToolBuyerController@storeQuestionSetForBuyer')->name('storeQuestionSetForBuyer');
     //sign documents buyer

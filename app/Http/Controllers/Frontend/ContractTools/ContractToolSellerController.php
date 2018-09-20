@@ -19,6 +19,7 @@ use App\Models\QuestionSellerPostClosing;
 use Session;
 use Auth;
 use Carbon\Carbon;
+use Illuminate\Validation\Rule;
 
 class ContractToolSellerController extends Controller
 {
@@ -163,7 +164,7 @@ class ContractToolSellerController extends Controller
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
-                        }, 'sellerQuestionnaire','buyerQuestionnaire', 'seller' => function($sellerQuery) {
+                        }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
                             $sellerQuery->with('user_profile',
                                 'business_profile');
                         }, 'buyer' => function($buyerQuery) {
@@ -662,28 +663,48 @@ class ContractToolSellerController extends Controller
 
     public function leadBasedPaintHazards($id = null)
     {
+        $offerData = Session::get('OFFER');
         if ($id) {
-            $property = Property::where('id', $id)
+            $offer = Property::where('id', $id)
                     ->where('user_id', Auth::id())
-                    ->select('lead_based', 'lead_based_report')->first();
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        }])->first();
+        } elseif (Session::get('PROPERTY')) {
+            $offer = SaleOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        }])->first();
         }
-        if (Session::get('PROPERTY')) {
-            $property = Property::where('id', Session::get('PROPERTY'))
-                    ->where('user_id', Auth::id())
-                    ->select('lead_based', 'lead_based_report')->first();
-        }
-//            dd($property);
+//            dd($offer);
         return view('frontend.contract_tools.lead_based_paint_hazards',
-            compact('property'));
+            compact('offer'));
     }
 
     public function saveLeadBasedPaintHazards(Request $request)
     {
-        $this->validate($request,
-            [
-            'lead_based' => 'required',
-            'lead_based_report' => 'required',
-        ]);
+        $epa       = [1, 2];
+        $epa       = false;
+        $leadBased = false;
+        if ($request->lead_based || $request->lead_based_report) {
+            $leadBased = true;
+            $this->validate($request,
+                [
+                'lead_based' => 'required',
+                'lead_based_report' => 'required',
+            ]);
+        } elseif ($request->opportunity || $request->epa) {
+            $epa = true;
+            $this->validate($request,
+                [
+                'opportunity' => [
+                    'required',
+                    Rule::in($epa),
+                ],
+            ]);
+        }
 
         $data = $request->all();
         if (isset($data['property_id']) && $data['property_id']) {
@@ -691,17 +712,30 @@ class ContractToolSellerController extends Controller
         } else {
             $propertyId = Session::get('PROPERTY');
         }
+        if ($leadBased) {
+            $input['lead_based']        = $data['lead_based'];
+            $input['lead_based_report'] = $data['lead_based_report'];
 
-        $input['lead_based']        = $data['lead_based'];
-        $input['lead_based_report'] = $data['lead_based_report'];
+            if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
+                if ($request->id) {
 
-        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
-            if ($request->id) {
+                    return redirect()->back();
+                }
 
-                return redirect()->back();
+                return redirect()->route('frontend.sellerPropertyConditionDisclosure');
             }
+        } elseif ($epa) {
+            if(isset($data['epa']) && $data['epa']){
+                $input['epa']         = implode(',', $data['epa']);
+            } else{
+                $input['epa']         = null;
+            }
+            $input['opportunity'] = $data['opportunity'];
+            if (SaleOffer::where('id', Session::get('OFFER.offer_id'))->where('sender_id',
+                    Auth::id())->update($input)) {
 
-            return redirect()->route('frontend.sellerPropertyConditionDisclosure');
+                return redirect()->route('frontend.thankyouPdBuyer');
+            }
         }
         return redirect()->back();
     }

@@ -231,18 +231,20 @@ class OfferController extends Controller
     public function recievedOffers()
     {
         $saleOffers            = SaleOffer::where('owner_id', Auth::id())
+                ->whereHas('property')
                 ->with(['property', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'property_sender_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
                     }])->latest()->get();
         $rentOffers       = RentOffer::where('owner_id', Auth::id())
+                ->whereHas('property')
                 ->with(['property', 'rent_counter_offers' => function($query) {
                         $query->latest();
                     }, 'sent_offer_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
                     }])->latest()->get();
-
+//        dd($saleOffers->toArray());
         return view('frontend.offer.offer_recieved_details',
             ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
@@ -278,20 +280,21 @@ class OfferController extends Controller
         $this->_setPropertyOffer($offerArray, $offer->property_id);
 
         return view('frontend.offer.sent_offer_view',
-            ['offer' => $offer, 'owner' => $owner,'isAgreement'=>$isAgreement]);
+            ['offer' => $offer, 'owner' => $owner, 'isAgreement' => $isAgreement]);
     }
 
     public function recievedViewOffer(Request $request)
     {
         $isAgreement = false;
-        $owner           = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
+        $owner       = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
                     'rentAgreement',
                     'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
-            if (isset($offer->rentAgreement) && $offer->rentAgreement->tenant_contract_tool_status != 0) {
+            if (isset($offer->rentAgreement) && $offer->rentAgreement->tenant_contract_tool_status
+                != 0) {
                 $isAgreement = true;
             }
         } elseif ($request->type == config('constant.property_type.2')) {

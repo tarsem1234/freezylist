@@ -21,27 +21,27 @@
                                 <div class="col-md-12">
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="" readonly="readonly">                                          
+                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="{{$offer->property->street_address??""}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">                                          
+                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
                                     </div>
 
                                     <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">                                           
+                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" readonly="readonly">                                        
+                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{ findZipCode($offer->property->zip_code_id) }}" name="zip_code" type="number" readonly="readonly">
                                     </div>            
-                                    <input type="text" class="form-control" id="" name="bname" value="" readonly="readonly" placeholder="freezylist buyer name">  
-                                    <input type="text" class="form-control" id="" name="sname" value="" readonly="readonly" placeholder="freezylist buyer name"> 
+                                    <input type="text" class="form-control" id="" name="bname" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
+                                    <input type="text" class="form-control" id="" name="sname" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
                                     <h5>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</h5>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4> AMENDATORY CLAUSE:</h4> <p> "An amendatory clause must be included in the sales contract when the borrower has not been informed of the appraised value… The amendatory clause must contain the following language:" "It is expressly agreed that notwithstanding any other provisions of this contract, the purchaser shall not be obligated to complete the purchase of the property described herein or to incur any penalty by forfeiture of earnest money deposits or otherwise unless the purchaser has been given in accordance with HUD/FHA or VA requirements a written statement by the Federal Housing Commissioner, Department of Veterans Affairs, or a Direct Endorsement lender setting forth the appraised value of the property of not less than $  
-                                        <input type="text" class="readonly" id="text-form-input" name="appraised_value" value="55" readonly="readonly">
+                                        <input type="text" class="readonly" id="text-form-input" name="appraised_value" value="{{$offer->tentative_offer_price}}" readonly="readonly">
                                         [sales price as stated in the contract]. The purchaser shall have the privilege and option of proceeding with consummation of the contract without regard to the amount of the appraised valuation. The appraised valuation is arrived at to determine the maximum mortgage the Department of Housing and Urban Development will insure. HUD does not warrant the value or the condition of the property. The purchaser should satisfy himself/herself that the price and condition of the property are acceptable." (HUD Handbook 4155.1 Chapter 3-4)</p>
                                 </div><!--col-md-12-->
                             </div>
