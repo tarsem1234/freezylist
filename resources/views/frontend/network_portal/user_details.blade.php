@@ -38,7 +38,7 @@
                                 @else
                                 <img src="{{ asset('img/frontend/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
-                            </div> 
+                            </div>                                                       
                             @if(isset($user->business_profile))
                             <div class="user_rating text-center row" id="user_rating" v-cloak>
                                 <div id="overall-rating mr-top"></div>
@@ -60,6 +60,39 @@
                                 </div> 
                             </div>
                             @endif
+                            
+                            <div class="row"> 
+                                <div class="rating-div">
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"> 
+                                        <div class="average-rating text-center">
+<!--                                            <span id="rating"></span> -->
+                                            <i aria-hidden="true" class="fa fa-star"></i>
+                                            <i aria-hidden="true" class="fa fa-star"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                            <i aria-hidden="true" class="fa fa-star-o"></i>
+                                            <i aria-hidden="true" class="fa fa-star-o"></i>
+                                            <p>Your Rating</p> 
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12  text-center recommendations">  
+                                        <button type="submit" class="btn btn-like"><i class="fa fa-thumbs-up fa-lg"></i> Recommend </button>
+                                        <p> 0 Recommendations</p>
+                                    </div>
+
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"> 
+                                        <div class="average-rating text-center"> 
+                                            <i aria-hidden="true" class="fa fa-star"></i>
+                                            <i aria-hidden="true" class="fa fa-star"></i>                                            
+                                            <i aria-hidden="true" class="fa fa-star"></i>
+                                            <i aria-hidden="true" class="fa fa-star"></i>
+                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                            <p>Overall Rating</p>
+                                        </div>
+                                    </div>                  
+                                </div>                                
+                            </div>
+                            
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>

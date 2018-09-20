@@ -3446,10 +3446,10 @@
             </div>  
             
             
-        </main> 
-        <!-- footer  -->
-        <footer>
+        <div style="clear:both;"></div>
+    <!-- footer  -->
+    <div style="bottom:0;">
             <a href="http://freezylist.lusites.xyz">freezylist.lusites.xyz</a>
-        </footer>
+        </div>
     </body>
-</html>     
+</html>      

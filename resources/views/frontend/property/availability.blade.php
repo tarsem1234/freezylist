@@ -45,7 +45,7 @@
                                     </div>
                                     <div class="col-lg-12">
                                         <div class="col-md-12 text-center btns-green-blue">
-                                            <button class="btn button btn-blue mar-top" type="submit">Add </button>
+                                            <button class="btn button btn-green mar-top" type="submit">Add </button> 
                                         </div>
                                         <div class="availability-div"> 
                                             <div class="">
