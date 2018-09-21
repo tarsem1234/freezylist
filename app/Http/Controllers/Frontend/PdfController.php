@@ -21,14 +21,15 @@ class PdfController extends Controller
      */
     public function leadBasedPaintHazardsPdf($id = null)
     {
-        if ($id) { 
+        if ($id) {
             $property = Property::where('id', $id)
                     ->select('lead_based', 'lead_based_report')->first();
         }
         $pdf = PDF::loadView('pdf.lead_based_paint_hazards', compact('property'))
             ->setPaper('A4', 'landscape')
-            ->setOption('footer-html', '<div class="footer"><a>http://freezylist.lusites.xyz</a></div>');
-        
+            ->setOption('footer-html',
+            '<div class="footer"><a>http://freezylist.lusites.xyz</a></div>');
+
         return $pdf->stream('lead_based_paint_hazards.pdf');
     }
 
@@ -36,17 +37,30 @@ class PdfController extends Controller
     {
         if ($id) {
             $property = Property::where('id', $id)
-                    ->with('architechture', 'disclosure')->first();
+                    ->with('architechture', 'disclosure','images')->first();
         }
-        $diffInYears = null;
-        if (isset($property) && $property) {
-            $now         = Carbon::now()->year;
-            $from        = $property->architechture->year_built;
-            $diffInYears = $now - $from;
-        }
-        $pdf = PDF::loadView('pdf.property_disclosure', compact('property'));
-        $pdf->setPaper('A4');
-        
+//        $header = View::make('pdf.abc')->render();
+//        $pdf    = PDF::loadView('pdf.property_disclosure', compact('property'))
+//            ->setPaper('A4', 'landscape')
+//            ->setOption('header-html', $header)
+//            ->setOption('header-right', '[page]/[toPage]')
+//            ->setOption('header-left', '[date]');
+//        $pdf->setOption('footer-html',
+//            "<div class='footer'><a>http://freezylist.lusites.xyz</a></div>");
+//        
+//dd($property);
+
+
+        $headerHtml = view()->make('pdf.abc',compact('property'))->render();
+        $footerHtml = view()->make('pdf.footer')->render();
+
+        $pdf = PDF::loadView('pdf.property_disclosure', compact('property'))
+            ->setOption('margin-top', '40mm')
+            ->setOption('margin-bottom', '30mm')
+            ->setOption('header-html', $headerHtml)
+            ->setOption('footer-html', $footerHtml);
         return $pdf->stream('property_disclosure.pdf');
+
+//        return $pdf->stream('property_disclosure.pdf');
     }
 }

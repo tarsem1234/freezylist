@@ -1,4 +1,4 @@
-<html>
+<!DOCTYPE html>
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -12,7 +12,7 @@
                 margin: 2cm;
             } 
             /** Define the header rules **/
-            header {
+            .header {
                 position: fixed;
                 top: 0cm;
                 left: 0cm;
@@ -23,7 +23,7 @@
             }
 
             /** Define the footer rules **/
-            footer {
+            .footer {
                 position: fixed; 
                 bottom: 0cm; 
                 left: 0cm; 
@@ -132,13 +132,13 @@
     </head> 
     <body> 
         <!-- header  -->
-        <header>
+<!--        <header>
             <div class="navbar-header"> 
                 <a href="#">
                     <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
                 </a> 
             </div> 
-        </header>       
+        </header>       -->
         <!--  content pdf-->
         <main>
          <div class="heading-text">
@@ -3448,8 +3448,8 @@
             
         <div style="clear:both;"></div>
     <!-- footer  -->
-    <div style="bottom:0;">
+<!--    <div style="bottom:0;">
             <a href="http://freezylist.lusites.xyz">freezylist.lusites.xyz</a>
-        </div>
+        </div>-->
     </body>
 </html>      
