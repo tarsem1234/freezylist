@@ -401,7 +401,6 @@
                                 @endif
                                 @endforeach
                                 @endif
-
                             </div>
                             <!--------------------------------->
                             <style>
@@ -564,29 +563,41 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             }
         });
 
+        //find and get stored districts.
+        var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.schoolDistrict') }}",
+            data: {
+                state: $('#state').val(),
+                districtId: districtId,
+            },
+            success: function (response) {
+                $('#school_district').children('option').remove();
+                $('#school_district').append(response.schoolDistrict);
+            }
+        });
+
         var schools = "{{isset($property)?$property->architechture->school_id:''}}";
         var schoolsIds = schools.split(',');
-        var isSelected = $('#school_district option').filter(':selected').val();
-        if (isSelected) {
-//            var school_ids = $("#school-select").attr('data-district_id');
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.schoolSearch') }}",
-                data: {
-                    district_id: parseInt(isSelected),
-                    school_id: schoolsIds,
-                },
-                success: function (response) {
-                    $('#school-select').children('option').remove();
-                    $('#school-select').append(response.schools);
-                },
-                error: function (error) {
-                }
-            });
-        }
+
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.schoolSearch') }}",
+            data: {
+                district_id: districtId,
+                school_id: schoolsIds,
+            },
+            success: function (response) {
+                $('#school-select').children('option').remove();
+                $('#school-select').append(response.schools);
+            },
+            error: function (error) {
+            }
+        });
+        
         $("#school_district").change(function (e) {
             e.preventDefault();
-
             var $this = $(this);
             $.ajax({
                 type: "get",
@@ -602,7 +613,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 error: function (error) {
                 }
             });
-            
         });
     });
 </script>

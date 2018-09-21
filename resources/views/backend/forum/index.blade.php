@@ -7,14 +7,6 @@
 <h1>Forum Management</h1>
 @endsection
 @section('content')
-<style>
-    #forum-table td.detail-max {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-}
-</style>
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-header with-border"> 
@@ -45,7 +37,7 @@
                         <td>{{ $forum->topic }}</td>
                         <td class="detail-max">{{ $forum->detail }}</td> 
                         <td>{{ $forum->user->first_name }} / {{ $forum->user->email }}</td>
-                        <td>{{ $forum->views }}</td>
+                        <td>{{ $forum->totalViews[0]->total??0 }}</td>
                         <td><?php
                             if (!empty($forum->replies)) {
                                 echo $forum->replies->count();

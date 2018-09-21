@@ -173,6 +173,9 @@
                                     <div  class="contents"></div>
                                     <div class="height10"></div>
                                 </div>
+                                @if(count($errors->get('images')) > 0)
+                                <span class="backend-errors alert-danger">{{ $errors->first('images') }}</span>
+                                @endif
                             </div>
                         </div>
 
@@ -189,7 +192,7 @@
 
                         <div class="">
                             <div class="col-sm-12 col-xs-12">
-                            <h4 class="heading">Home Facts</h4>
+                                <h4 class="heading">Home Facts</h4>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
@@ -314,14 +317,14 @@
                                     <input type="number" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="lotsizeacre">Lot Size (Acres) :  </label>
                                     <input type="number" value="0" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="hoadues">HOA dues/mo ($) :  </label>
@@ -428,7 +431,7 @@
                                     <select class="select form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
                                         <option value="">Select School District</option>
                                     </select>
-                                    
+
                                     @if(count($errors->get('school_district')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('school_district'))}}</span>
                                     @endif
@@ -443,7 +446,7 @@
                                             <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
-                                            
+
                                             <div class="overSelect"></div>
                                             @if(count($errors->get('school[]')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('school[]'))}}</span>
@@ -555,29 +558,40 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             }
         });
-        
+
+        //find and get stored districts.
+        var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.schoolDistrict') }}",
+            data: {
+                state: $('#state').val(),
+                districtId: districtId,
+            },
+            success: function (response) {
+                $('#school_district').children('option').remove();
+                $('#school_district').append(response.schoolDistrict);
+            }
+        });
         var schools = "{{isset($property)?$property->architechture->school_id:''}}";
         var schoolsIds = schools.split(',');
 
-        var isSelected = $('#school_district option').filter(':selected').val();
-        if (isSelected) {
-            var school_id = $("#school-select").attr('data-district_id');
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.schoolSearch') }}",
-                data: {
-                    district_id: parseInt(isSelected),
-                    school_id: schoolsIds,
-                },
-                success: function (response) {
-                    console.log(response);
-                    $('#school-select').children('option').remove();
-                    $('#school-select').append(response.schools);
-                },
-                error: function (error) {
-                }
-            });
-        }
+//        var isSelected = $('#school_district option').filter(':selected').val();
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.schoolSearch') }}",
+            data: {
+                district_id: districtId,
+                school_id: schoolsIds,
+            },
+            success: function (response) {
+                console.log(response);
+                $('#school-select').children('option').remove();
+                $('#school-select').append(response.schools);
+            },
+            error: function (error) {
+            }
+        });
         $("#school_district").change(function (e) {
             e.preventDefault();
 

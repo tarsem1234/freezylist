@@ -182,13 +182,6 @@ $margin-padding: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50;
 a.btn-info.button-approved {
     background-color: #337ab7;
 }
-#rent-list-table td {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    width: 300px;
-    max-width: 270px;
-}
 #advertise-image-table td img.img-responsive {
     width: 250px;
 }
@@ -198,14 +191,21 @@ label.error {
     font-weight: 400 !important;
     padding-top: 10px;
 }
-#forum-table td.detail-max {
+
+/*short description*/
+table td.detail-max {
     overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 350px;
+    max-width: 350px;
 }
 
 /*ck editor textarea height*/
 #cke_ckeditor textarea.cke_source {
     height: inherit !important;
+}
+
+.panel p {
+    word-break: break-word;
 }

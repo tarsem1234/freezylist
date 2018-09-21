@@ -217,13 +217,13 @@ class PropertyController extends Controller
     public function schoolDistrict(Request $request)
     {
         if ($request->state) {
-            $district_id = isset($request->district_id) ? $request->district_id : null;
+            $districtId = isset($request->districtId) ? $request->districtId : null;
             $state       = State::where('state', $request->state)->first();
             if ($state) {
                 $schoolDistricts = SchoolDistrict::where('state_id', $state->id)->get();
                 if (count($schoolDistricts) > 0) {
                     $schoolDistrict = view('properties.append_schoolDistrict',
-                        compact('schoolDistricts', 'district_id'))->render();
+                        compact('schoolDistricts', 'districtId'))->render();
                     return response(['schoolDistrict' => $schoolDistrict, 'success' => true],
                         200);
                 }

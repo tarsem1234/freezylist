@@ -37,7 +37,7 @@
                     <tr>
                         <td>{{ $index+1 }}</td>
                         <td>{{ $rent->property_name??"NA" }}</td>
-                        <td>{{ $rent->architechture->describe_your_home??"NA" }}</td>
+                        <td class="detail-max">{{ $rent->architechture->describe_your_home??"NA" }}</td>
                         <td>{{ $rent->street_address??"" }}</td>
                         <!--Get city-->
                         <?php $city = city($rent->city_id); ?> 

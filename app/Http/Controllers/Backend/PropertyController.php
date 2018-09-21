@@ -30,9 +30,6 @@ class PropertyController extends Controller
     {
         $rents = Property::where('property_type',
                     config('constant.inverse_property_type.Rent'))
-                ->whereHas('architechture')
-                ->whereHas('images')
-                ->whereHas('additional_information')
                 ->with(['architechture', 'images', 'additional_information'])->latest()->get();
 
         return view('backend.rent.index', ['rents' => $rents]);
@@ -42,11 +39,7 @@ class PropertyController extends Controller
     {
         $sales = Property::where('property_type',
                     config('constant.inverse_property_type.Sale'))
-                ->whereHas('architechture')
-                ->whereHas('images')
-                ->whereHas('additional_information')
                 ->with(['architechture', 'images', 'additional_information'])->latest()->get();
-
 //        $city    = City::where('id', $sales->city_id)->first();
 
         return view('backend.sale.index', ['sales' => $sales]);
@@ -54,8 +47,7 @@ class PropertyController extends Controller
 
     public function vacationIndex()
     {
-        $vacations = VacationProperty::whereHas('images')->whereHas('availableWeeks')
-                ->with('images', 'availableWeeks')->latest()->get();
+        $vacations = VacationProperty::with('images', 'availableWeeks')->latest()->get();
 
         return view('backend.vacation.index', ['vacations' => $vacations]);
     }

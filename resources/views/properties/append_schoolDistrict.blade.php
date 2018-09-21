@@ -1,8 +1,8 @@
 <option value="">Select District</option>
 @foreach($schoolDistricts as $key=>$district)
 <option <?php
-if (isset($district_id) && $district_id) {
-    if ($district->id == $district_id) {
+if (isset($districtId) && $districtId) {
+    if ($district->id == $districtId) {
         ?>
             selected="selected"
             <?php
