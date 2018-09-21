@@ -19,7 +19,6 @@ use App\Models\QuestionSellerPostClosing;
 use Session;
 use Auth;
 use Carbon\Carbon;
-use Illuminate\Validation\Rule;
 
 class ContractToolSellerController extends Controller
 {
@@ -685,26 +684,11 @@ class ContractToolSellerController extends Controller
 
     public function saveLeadBasedPaintHazards(Request $request)
     {
-        $epa       = [1, 2];
-        $epa       = false;
-        $leadBased = false;
-        if ($request->lead_based || $request->lead_based_report) {
-            $leadBased = true;
-            $this->validate($request,
-                [
-                'lead_based' => 'required',
-                'lead_based_report' => 'required',
-            ]);
-        } elseif ($request->opportunity || $request->epa) {
-            $epa = true;
-            $this->validate($request,
-                [
-                'opportunity' => [
-                    'required',
-                    Rule::in($epa),
-                ],
-            ]);
-        }
+        $this->validate($request,
+            [
+            'lead_based' => 'required',
+            'lead_based_report' => 'required',
+        ]);
 
         $data = $request->all();
         if (isset($data['property_id']) && $data['property_id']) {
@@ -712,38 +696,30 @@ class ContractToolSellerController extends Controller
         } else {
             $propertyId = Session::get('PROPERTY');
         }
-        if ($leadBased) {
-            $input['lead_based']        = $data['lead_based'];
-            $input['lead_based_report'] = $data['lead_based_report'];
+        $input['lead_based']        = $data['lead_based'];
+        $input['lead_based_report'] = $data['lead_based_report'];
 
-            if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
-                if ($request->id) {
+        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
+            if ($request->id) {
 
-                    return redirect()->back();
-                }
-
-                return redirect()->route('frontend.sellerPropertyConditionDisclosure');
+                return redirect()->back();
             }
-        } elseif ($epa) {
-            if(isset($data['epa']) && $data['epa']){
-                $input['epa']         = implode(',', $data['epa']);
-            } else{
-                $input['epa']         = null;
-            }
-            $input['opportunity'] = $data['opportunity'];
-            if (SaleOffer::where('id', Session::get('OFFER.offer_id'))->where('sender_id',
-                    Auth::id())->update($input)) {
 
-                return redirect()->route('frontend.thankyouPdBuyer');
-            }
+            return redirect()->route('frontend.sellerPropertyConditionDisclosure');
         }
+
         return redirect()->back();
     }
 
     public function saveUpdateSaleAgreementBysellerContract(Request $request)
     {
-        $data                                = $request->all();
-        $offerData                           = Session::get('OFFER');
+        $data      = $request->all();
+        $offerData = Session::get('OFFER');
+
+        if (UpdateSaleAgreementBysellerContract::where('offer_id',
+                $offerData['offer_id'])->exists()) {
+            return $this->_updateSaleAgreement($data, $offerData);
+        }
         $updateSaleAgreementBysellerContract = new UpdateSaleAgreementBysellerContract();
 
         $updateSaleAgreementBysellerContract->offer_id = $offerData['offer_id'];
@@ -751,14 +727,34 @@ class ContractToolSellerController extends Controller
             $updateSaleAgreementBysellerContract->addenda = implode(',',
                 $data['addenda']);
         }
-        $updateSaleAgreementBysellerContract->not_included_insale = $data['not_included_insale'];
-        $updateSaleAgreementBysellerContract->leased_items        = $data['leased_items'];
-        $updateSaleAgreementBysellerContract->other               = $data['other'];
-        $updateSaleAgreementBysellerContract->offer_expiration    = $data['offer_expiration'];
+        $updateSaleAgreementBysellerContract->not_included_insale         = $data['not_included_insale'];
+        $updateSaleAgreementBysellerContract->leased_items                = $data['leased_items'];
+        $updateSaleAgreementBysellerContract->other                       = $data['other'];
+        $updateSaleAgreementBysellerContract->offer_expiration            = $data['offer_expiration'];
+        $updateSaleAgreementBysellerContract->seller_contract_tool_status = 1;
         if ($updateSaleAgreementBysellerContract->save()) {
 
             return redirect()->route('frontend.thankyouPurchaseAgreement');
         }
+        return redirect()->back();
+    }
+
+    private function _updateSaleAgreement($data, $offerData)
+    {
+
+        if (isset($data['addenda'])) {
+            $updateSaleAgreementBysellerContract['addenda'] = implode(',',
+                $data['addenda']);
+        }
+        $updateSaleAgreementBysellerContract['not_included_insale'] = $data['not_included_insale'];
+        $updateSaleAgreementBysellerContract['leased_items']        = $data['leased_items'];
+        $updateSaleAgreementBysellerContract['other']               = $data['other'];
+        $updateSaleAgreementBysellerContract['offer_expiration']    = $data['offer_expiration'];
+        if (UpdateSaleAgreementBysellerContract::where('offer_id',
+                $offerData['offer_id'])->update($updateSaleAgreementBysellerContract)) {
+            return redirect()->route('frontend.thankyouPurchaseAgreement');
+        }
+        return redirect()->back();
     }
 
     public function sdSummaryKeyTermsForSeller()

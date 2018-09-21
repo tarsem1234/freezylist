@@ -169,6 +169,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
     Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
     Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
+    Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
 
     // Contract Tools Sale    //Seller
         //check Property session through (middleware)

@@ -20,6 +20,7 @@ use App\Models\Signature;
 use Session;
 use Auth;
 use Carbon\Carbon;
+use Illuminate\Validation\Rule;
 
 class ContractToolBuyerController extends Controller
 {
@@ -167,8 +168,8 @@ class ContractToolBuyerController extends Controller
 
     public function vaThankYouForBuyer()
     {
-        if (SaleOffer::where('id', Session::get('OFFER.offer_id'))->where('sender_id',
-                Auth::id())->exists()) {
+        if (Session::get('leadBased') == true) {
+
             return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
         }
         $propertyId = Session::get('PROPERTY');
@@ -177,6 +178,35 @@ class ContractToolBuyerController extends Controller
             return redirect()->route('frontend.thankYouLeadBased');
         }
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+    }
+
+    public function saveLeadBasedPaintHazardsBuyer(Request $request)
+    {
+        $epa = [1, 2];
+        $this->validate($request,
+            [
+            'opportunity' => [
+                'required',
+                Rule::in($epa),
+            ],
+        ]);
+
+        $data       = $request->all();
+        $propertyId = Session::get('PROPERTY');
+        if (isset($data['epa']) && $data['epa']) {
+            $input['epa'] = implode(',', $data['epa']);
+        } else {
+            $input['epa'] = null;
+        }
+        $input['opportunity'] = $data['opportunity'];
+        if (SaleOffer::where('id', Session::get('OFFER.offer_id'))->where('sender_id',
+                Auth::id())->update($input)) {
+            Session::put('leadBased', true);
+
+            return redirect()->route('frontend.thankyouPdBuyer');
+        }
+
+        return redirect()->back();
     }
 
     public function postClosingOccupancyAgreementByBuyer()
@@ -191,6 +221,7 @@ class ContractToolBuyerController extends Controller
 
     public function updateSaleAgreementBybuyer()
     {
+        Session::forget('leadBased');
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
@@ -217,7 +248,8 @@ class ContractToolBuyerController extends Controller
     public function thankyouPurchaseAgreementByBuyer()
     {
         $input['buyer_contract_tool_status'] = 1;
-        UpdateSaleAgreementBysellerContract::where('offer_id',Session::get('OFFER.offer_id'))->update($input);
+        UpdateSaleAgreementBysellerContract::where('offer_id',
+            Session::get('OFFER.offer_id'))->update($input);
 
         return view('frontend.contract_tools.sale.buyer.thankyou_purchase_agreement_by_buyer');
     }

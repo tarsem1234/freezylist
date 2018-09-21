@@ -12,7 +12,7 @@ class ForumController extends Controller
 
     public function index()
     {
-        $forums = Forum::latest()->with('replies','user')->get();
+        $forums = Forum::latest()->with('totalViews','replies','user')->get();
 //        dd($forums->toArray());
         return view('backend.forum.index', compact('forums'));
     }

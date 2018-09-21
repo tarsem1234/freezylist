@@ -45,7 +45,7 @@
                                         @endif   </span></p></td>
                             </tr>
                             <tr>
-                            <td><p><strong>Property Information  :</strong><span> {{$offer->property->architechture->describe_your_home??"NA"}} </span></p></td>
+                            <td><p><strong>Property Information  :</strong> {{$offer->property->architechture->describe_your_home??"NA"}} </p></td>
                             </tr> 
                             <tr>
                             <td><p><strong>Street Address :</strong><span> {{$offer->property->street_address??"NA"}}</span></p></td>

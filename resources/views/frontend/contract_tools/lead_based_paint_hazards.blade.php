@@ -31,20 +31,20 @@
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
                         <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
                                checked="checked"
-                               <?php } ?> <?php (isset($offer) && $offer->owner_id == Auth::id()) ? '' : "disabled" ?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}">
                         <label for="lead_based">Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                         <input type="radio" name="lead_based" id="lead_based-no" <?php if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.No')) { ?>
                                   checked="checked"
-                               <?php } ?> <?php (isset($offer) && $offer->owner_id == Auth::id()) ? '' : "disabled" ?> value="{{config('constant.inverse_common_yes_no.No')}}">
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
                         <h5>b. Records and reports available to the seller below:</h5>
                         <input type="radio" name="lead_based_report" id="lead_based_report" <?php if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) { ?>
                                   checked="checked"
-                               <?php } ?>  <?php (isset($offer) && $offer->owner_id == Auth::id()) ? '' : "disabled" ?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                               <?php } ?>  <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}">
                         <label for="lead_based_report">Seller has provided the purchaser with all available records and reports pertaining to lead-based paint and/or lead-based paint hazards in the housing (list documents below).Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                         <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.No')) { ?>
                                   checked="checked"
-                               <?php } ?> <?php (isset($offer) && $offer->owner_id == Auth::id()) ? '' : "disabled" ?> value="{{config('constant.inverse_common_yes_no.No')}}">
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
                      </div>
                   </div><!--col-md-12-->
@@ -52,7 +52,7 @@
             {{Form::close()}}
             @endif
              @if(isset($offer) && $offer->sender_id == Auth::id())
-            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazards','role' => 'form', 'method' => 'post']) }}
+            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsBuyer','role' => 'form', 'method' => 'post']) }}
             @endif
                   <div class="form-group">
                      <div class="col-md-12">

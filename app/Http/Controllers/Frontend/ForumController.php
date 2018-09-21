@@ -6,14 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\Forum;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\ForumView;
+use Carbon\Carbon;
+use DB;
 
 class ForumController extends Controller
 {
 
     public function index()
     {
-        $forums = Forum::with('replies')->latest()->paginate(config('constant.pagination_count'));
-//        dump($forums->toArray());
+        $forums = Forum::with(['totalViews','replies'])->latest()->paginate(config('constant.pagination_count'));
 
         return view('frontend.forum.index', compact('forums'));
     }
@@ -95,23 +97,42 @@ class ForumController extends Controller
 
     public function forumRepliesShow($id)
     {
-
         if ($id) {
-            $forum = Forum::where('id', $id)->with(['replies' => function($query1) {
+            $ip       = \Request::ip();
+            $forum    = Forum::where('id', $id)->with(['forumViews' => function($query) use($ip) {
+                        $query->where('ip', $ip);
+                    }, 'replies' => function($query1) {
                         $query1->latest()->with(['user' => function($que) {
                                 $que->with('user_profile', 'business_profile');
                             }]);
                     }, 'user' => function($query2) {
                         $query2->with('user_profile', 'business_profile');
                     }])->first();
-//        $forum = Forum::where('id',$id)->with(['replies.user'=>function($query1){
-//            $query1->with('user_profile','business_profile');
-//        },'user'=>function($query2){
-//            $query2->with('user_profile','business_profile');
-//        }])->first();
-//        dd($forum->toArray());
+            if ($forum && count($forum->forumViews) > 0) {
+
+                $diff = date_diff(date_create($forum->forumViews[0]->updated_at),
+                    Carbon::now());
+
+                if ($diff->days > 0) {
+                    DB::table('forum_views')->where('id',
+                        $forum->forumViews[0]->id)->increment('views');
+                } else {
+                    $forumData           = new ForumView();
+                    $forumData->forum_id = $forum->id;
+                    $forumData->views    = 1;
+                    $forumData->ip       = $ip;
+                    $forumData->save();
+                }
+            } elseif ($forum && count($forum->forumViews) <= 0) {
+                $forumData           = new ForumView();
+                $forumData->forum_id = $forum->id;
+                $forumData->views    = 1;
+                $forumData->ip       = $ip;
+                $forumData->save();
+            }
 
             return view('frontend.forum.forum_replies', ['forum' => $forum]);
         }
+        return redirect()->back();
     }
 }

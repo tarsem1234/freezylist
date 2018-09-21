@@ -98,7 +98,7 @@
                                         <td class="blue-text">
                                             <a href="{{route('frontend.forumReplies.show',$forum->id)}}">{{ $forum->topic }}</a>
                                         </td>
-                                        <td>{{$forum->views}}</td>
+                                        <td>{{isset($forum->totalViews[0]) ? $forum->totalViews[0]->total:0}}</td>
                                         <td><?php
                                             if ($forum->replies->count()) {
                                                 echo count($forum->replies);
