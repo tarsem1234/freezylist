@@ -1,2 +1,4 @@
 <!DOCTYPE html>
-<img src="http://freezylist.lusites.xyz/img/frontend/logo.png"  style="position:absolute;width:90px; height:115px;">
+<div style="color: blue; text-align:center; margin: 20px auto;">  
+   <img src="http://freezylist.lusites.xyz/img/frontend/logo.png"  style="width:177px; height:83px; margin-bottom: 30px;">     
+</div>  

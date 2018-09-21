@@ -118,14 +118,7 @@
         </style>
     </head>
     <body>
-        <!-- header  -->
-    <header>
-        <div class="navbar-header"> 
-            <a href="#">
-                <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
-            </a> 
-        </div> 
-    </header> 
+
     <!--  content pdf-->
     <main>
         <div class="nested-div">

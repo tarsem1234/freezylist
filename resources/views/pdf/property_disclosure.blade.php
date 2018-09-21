@@ -3,9 +3,9 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>Disclosure</title>
-        <style> 
+        <meta name="csrf-token" content="{{ csrf_token() }}">   
+        <title>Disclosure</title> 
+        <style>  
             body {
                 font-family: 'Poppins', sans-serif;
                 color: #222222;
@@ -84,7 +84,7 @@
                 margin: 0px;    
             }
             .table-bordered th{
-                padding: 10px;  
+                padding: 10px;   
             } 
             .form-control {
                 border: 1px solid #f0f0f0;
@@ -93,10 +93,10 @@
                 box-shadow: none; 
                 font-weight: 700;
                 font-size: 12px;
-                padding: 15px 20px;
-                color: #000; 
-                width: 100%; 
-                height: 15px;  
+                padding: 15px 1%;
+                color: #000;  
+                width: 98%;  
+                height: 15px; 
             } 
             .readonly {
                 border-radius: 5px;
@@ -110,9 +110,15 @@
             }  
             input[type="radio"]{
                 margin: 3px 5px 10px 0px;
+                border: 1px solid #ddd;
+                width: 18px;
+                height: 18px;
             }  
             input[type="checkbox"] {
-                margin: 6px 10px 15px 0px;        
+                margin: 6px 10px 15px 0px;
+                border: 1px solid #ddd; 
+                width: 18px;
+            height: 18px;
             }
             .margin-left, .styled-checkbox{ 
                 margin-right: 20px;     
@@ -122,42 +128,38 @@
             }   
             .table input[type="radio"] {
                 margin: 0px auto;
-                width: 100%;    
+                width: 100% ! important;    
+            } 
+            .text-height{
+                min-height: 120px important;
             }
             table { page-break-inside:auto; }
             tr { page-break-inside:avoid; page-break-after:auto }
-            thead { display:table-header-group }
-            tfoot { display:table-footer-group } 
+            thead { display:table-header-group } 
+            tfoot { display:table-footer-group }
+            [type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label{
+        }    
         </style>     
     </head> 
     <body> 
-        <!-- header  -->
-<!--        <header>
-            <div class="navbar-header"> 
-                <a href="#">
-                    <img src="img/frontend/logo.png" class="img-responsive" alt="logo-img"> 
-                </a> 
-            </div> 
-        </header>       -->
         <!--  content pdf-->
         <main>
          <div class="heading-text">
                 <h2> Property Condition Disclaimer</h2>
             </div>
             <div class="form-group"> 
-                <h5 class="col-sm-12"> 1. Property age: </h5>
-                <div class="col-sm-12">
+                <h5 class=""> 1. Property age: </h5>
+                <div class="">
                     <input type="text" class="form-control" disabled="disabled" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}">
                 </div>
             </div>
 
             <div class="form-group">                                    
-                <div class="col-sm-12">
+                <div class="">
                     <h5>2. Date seller acquired the property: </h5>
                     <input type="text" class="form-control"   value="{{$property->disclosure->date_added??''}}" disabled="disabled">
                 </div>
             </div>
-
             <div class="form-group">
                 <div class="col-md-12">
                     <h5>3. Does seller currently occupy the property?Any Contingencies?</h5> 
@@ -186,7 +188,7 @@
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-sm-12">
+                <div class="">
                     <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
                     <input type="text" class="form-control" disabled="disabled" value="{{$property->disclosure->how_long??""}}">
                 </div>
@@ -223,7 +225,7 @@
                 <div class="col-md-12">
                     <h5>6. Roof type</h5>
                     <input type="text" class="form-control" value="{{$property->disclosure->roof_type??""}}" disabled="disabled" >
-                    <input type="number" class="form-control mr-top"  min="0" value="{{$property->disclosure->roof_age??""}}" disabled="disabled" >
+                    <input type="text" class="form-control mr-top"  min="0" value="{{$property->disclosure->roof_age??""}}" disabled="disabled" >
                 </div>
             </div>
             <div class="form-group">
@@ -265,21 +267,21 @@
                 </div>
 
                 <div class="form-group">
-                    <div class="col-md-6">
+                    <div class="col-md-12">  
                         <p>Monthly Dues:</p>
-                        <input type="number" class="form-control" disabled="disabled" min="0" value="{{$property->disclosure->monthly_dues??""}}">
-                    </div>
+                        <input type="text" class="form-control" disabled="disabled" min="0" value="{{$property->disclosure->monthly_dues??""}}">
+                    </div> 
                 </div>
 
-                <div class="form-group">
-                    <div class="col-md-6">
+                <div class="form-group"> 
+                    <div class="col-md-12">
                         <p>Transfer Fees:</p>
-                        <input type="number" class="form-control" disabled="disabled" min="0" value="{{$property->disclosure->transfer_fees??""}}">
+                        <input type="text" class="form-control" disabled="disabled" min="0" value="{{$property->disclosure->transfer_fees??""}}">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <div class="col-sm-12">
+                    <div class="">
                         <p>Special Assessments:</p>
                         <input type="text" class="form-control" disabled="disabled" value="{{$property->disclosure->special_assessments??""}}">
                     </div>
@@ -291,13 +293,13 @@
             }
             ?>
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <h5>A. The property includes the items checked below: </h5>
                 </div><!--col-md-12-->
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox"  disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -316,7 +318,7 @@
             </div> 
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -335,7 +337,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -354,7 +356,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -373,7 +375,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -392,7 +394,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"<?php
                         if (isset($property->disclosure)) {
@@ -411,7 +413,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -430,7 +432,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="Sauna" <?php
                         if (isset($property->disclosure)) {
@@ -450,7 +452,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -469,7 +471,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -488,7 +490,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -507,7 +509,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -526,7 +528,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -544,7 +546,7 @@
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -558,13 +560,13 @@
                                }
                                ?> id="Fireplace">
                         <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display:block">
-                                (How many? <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many??""}}">
+                                (How many? <input type="text" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many??""}}">
                                 )</span></label>
                     </div>
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"   <?php
                         if (isset($property->disclosure)) {
@@ -582,7 +584,7 @@
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -601,7 +603,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -620,7 +622,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -639,7 +641,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -659,7 +661,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -678,7 +680,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -697,7 +699,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -717,7 +719,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -738,7 +740,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -757,7 +759,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -776,7 +778,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -795,7 +797,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -813,7 +815,7 @@
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -831,7 +833,7 @@
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -846,7 +848,7 @@
                                ?>  id="Pool" >
                         <label for="Pool">Pool  </label>
                     </div>
-                    <div id="Pool-option" style="display: block" class="col-md-12 col-sm-12 col-xs-12">
+                    <div id="Pool-option" style="display: block" class="col-md-12  col-xs-12">
                         <input type="radio"  disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.In-ground')) {
@@ -872,7 +874,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-6 col-sm-12 col-xs-12">
+                <div class="col-md-6  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -887,7 +889,7 @@
                                ?> id="Garage">
                         <label for="Garage">Garage</label>
                     </div>
-                    <div id="Garage-option" style="display: block" class="col-md-12 col-sm-12 col-xs-12">
+                    <div id="Garage-option" style="display: block" class="col-md-12  col-xs-12">
                         <input type="radio"  disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
                             if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Attached')) {
@@ -914,7 +916,7 @@
             </div><!--col-md-12-->
 
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -928,13 +930,13 @@
                                }
                                ?>  id="Opener">
                         <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: block">
-                                (How many remotes?<input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many_remotes??""}}">
+                                (How many remotes?<input type="text" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->how_many_remotes??""}}">
                                 )</span></label>
                     </div>
                 </div><!--col-md-12-->
             </div>
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                         if (isset($property->disclosure)) {
@@ -953,7 +955,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -973,7 +975,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -992,7 +994,7 @@
             </div>
 
             <div class="form-group">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($property->disclosure)) {
@@ -1006,7 +1008,7 @@
                                }
                                ?>  id="Heat-Pump">
                         <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: block"> (Approx. age:
-                                <input type="number" class="readonly" disabled="disabled" min="0"  value="{{$property->disclosure->heat_pump_age??""}}">)</span></label>
+                                <input type="text" class="readonly" disabled="disabled"  value="{{$property->disclosure->heat_pump_age??""}}">)</span></label>
                     </div>
                 </div><!--col-md-12-->
             </div>
@@ -1019,7 +1021,7 @@
             ?>
             <div class="col-lg-12">
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                             if (isset($propertyIncludes)) {
@@ -1033,7 +1035,7 @@
                                    }
                                    ?> id="CH">
                             <label for="CH">Central Heating <span id='CH-many' style="display: block">(Age:
-                                    <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->central_heating_age??""}}">)
+                                    <input type="text" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->central_heating_age??""}}">)
                                     <span class="pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                         if (isset($waterHeaterTypes)) {
@@ -1093,7 +1095,7 @@
             ?>
             <div class="col-lg-12">                              
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <<?php
                             if (isset($propertyIncludes)) {
@@ -1107,7 +1109,7 @@
                                    }
                                    ?> id="CA">
                                    <label for="CA">Central Air Conditioning <span id='CA-many' style="display: block">(Age:
-                                    <input type="number" class="readonly" disabled="disabled" min="0" id="text-form-input"  value="{{$property->disclosure->heat_pump_age??""}}">)
+                                    <input type="text" class="readonly" disabled="disabled" id="text-form-input"  value="{{$property->disclosure->heat_pump_age??""}}">)
                                     <span class="pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" id="AirElectric" <?php
                                         if (isset($centralAirConditioningTypes)) {
@@ -1167,7 +1169,7 @@
             ?>
             <div class="col-lg-12">                       
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" disabled="disabled" <?php
                             if (isset($propertyIncludes)) {
@@ -1181,7 +1183,7 @@
                                    }
                                    ?> id="WH" >
                             <label for="WH"> Water Heater<span id='WH-many' style="display: block">  (Age:
-                                    <input type="number" min="0" class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->water_heater_age??""}}">)
+                                    <input type="text"  class="readonly" disabled="disabled" id="text-form-input" value="{{$property->disclosure->water_heater_age??""}}">)
 
                                     <span class="pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHElectric" <?php
@@ -1241,7 +1243,7 @@
             ?>
             <div class="col-lg-12">
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"  <?php
                             if (isset($propertyIncludes)) {
@@ -1319,7 +1321,7 @@
             ?>
             <div class="col-lg-12">
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" <?php
                             if (isset($propertyIncludes)) {
@@ -1401,7 +1403,7 @@
             ?>
             <div class="col-lg-12">
                 <div class="form-group row">
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12  col-xs-12">
                         <div class="checkbox">
                             <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"  <?php
                             if (isset($propertyIncludes)) {
@@ -1460,8 +1462,8 @@
                 </div>
             </div>
             <div class="form-group">
-                <h5 class="col-sm-12">Other items included:</h5>
-                <div class="col-sm-12">
+                <h5 class="">Other items included:</h5>
+                <div class="">
                     <textarea type="text" rows="2" id="optional_message" disabled="disabled" class="form-control text-height" id="text-form-input">{{$property->disclosure->other_items_included??""}}</textarea>
                 </div>
             </div>
@@ -1494,9 +1496,9 @@
             </div>
             <div id="seller" style="display: block">
                 <div class="form-group">
-                    <h5 class="col-sm-12">If Yes, Please Explain:</h5>
-                    <div class="col-sm-12">
-                        <textarea type="text" rows="2" class="form-control text-height" disabled="disabled">{{$property->disclosure->best_knowledge_explain??""}}</textarea>
+                    <h5 class="">If Yes, Please Explain:</h5>  
+                    <div>
+                        <textarea type="text"  class="form-control text-height" style="height:120px; margin-bottom:20px;" disabled="disabled">{{$property->disclosure->best_knowledge_explain??""}} </textarea>
                     </div>
                 </div>
             </div>
@@ -1508,7 +1510,7 @@
             </div>    
 
             <div class="form-group">
-                <div class="col-sm-12">
+                <div class="">
                     <div class="table-responsive">
                         <table class="table table-bordered" id="Seller-checkbox-table">
                             <thead>
@@ -2309,23 +2311,23 @@
             </div>  
 
             <div class="form-group">
-                <h5 class="col-sm-12">If any of the above in Part B are marked YES, please explain:</h5>
-                <div class="col-sm-12">
+                <h5 class="">If any of the above in Part B are marked YES, please explain:</h5>
+                <div class="">
                     <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->partb_details??""}}</textarea>
                 </div>
             </div>
             <div class="form-group">
-                <h5 for="" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</h5>
-                <div class="col-sm-12">
+                <h5 for="" class=" control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary):</h5>
+                <div class="">
                     <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->any_repairs??""}}</textarea>
                 </div>
             </div>
             <div class="form-group">
-                <h5 for="" class="col-sm-12 control-label">C. Is Seller AWARE of any of the following:</h5>
+                <h5 for="" class=" control-label">C. Is Seller AWARE of any of the following:</h5>
             </div>   
   
             <div class="form-group">
-                <div class="col-sm-12">
+                <div class="">
                     <div class="table-responsive">
                         <table class="table table-bordered" id="Seller-checkbox-table2">
                             <thead>
@@ -3300,8 +3302,8 @@
                                 <td>24. Any septic tank or other private disposal system that does not have adequate capacity and approved design
                                     to comply with present stateand local requirements for the actual land area and number of bedrooms?
                                     If residence is on a septic system, the septic system is legally permitted for
-                                    <input type="number" class="readonly" id="text-form-input" min="0"  value="{{$property->disclosure->septic_tank_for_bedrooms??""}}">
-                                    number of bedrooms.</td>
+                                    <input type="text" class="readonly" id="text-form-input"  value="{{$property->disclosure->septic_tank_for_bedrooms??""}}">
+                                    number of bedrooms.</td> 
                                 <td>
                                     <input type="radio"  disabled="disabled" id="any_septic_tankyes" <?php
                                     if (isset($property->disclosure)) {
@@ -3432,24 +3434,18 @@
             </div>
 
             <div class="form-group">
-                <h5 class="col-sm-12 control-label">If any of the above in Part C are marked YES, please explain:</h5>
-                <div class="col-sm-12">
+                <h5 class=" control-label">If any of the above in Part C are marked YES, please explain:</h5>
+                <div class="">
                     <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled"  >{{$property->disclosure->partc_details??""}}</textarea>
                 </div>
             </div> 
 
             <div class="form-group">
-                <div class="col-sm-12">
+                <div class="">
                     <p class="offer-text">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</p>
                     <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
                 </div>
             </div>  
-            
-            
-        <div style="clear:both;"></div>
-    <!-- footer  -->
-<!--    <div style="bottom:0;">
-            <a href="http://freezylist.lusites.xyz">freezylist.lusites.xyz</a>
-        </div>-->
+        </main>
     </body>
-</html>      
+</html>        
