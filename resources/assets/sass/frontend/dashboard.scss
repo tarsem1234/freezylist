@@ -937,17 +937,21 @@ td.active {
             }
             .all-buttons,.btns-green-blue {
                 a {
-                    padding: 10px 15px !important;
+                    padding: 25px 0 !important;
                     font-size: 15px !important;
-                    white-space: normal;
-                    height: 66px;
+                    height: auto;
                     text-align: center;
                     border-radius: 0px;
                     line-height: 20px !important;
-                    display: flex;
                     text-transform: none !important;
+                    max-width: 252px;
+                    min-width: 252px;
+                    margin-right: 18px;
+                    float: left;
+                    margin-bottom: 20px;
+                    text-align: center; 
                 }
-            }
+            }  
         }
         .description-btns {
             text-align:center;

@@ -26,7 +26,7 @@
                         <p><b>*FREEZYLIST is not responsible for inadequate disclosures. State disclosure requirements are not standardized and may vary; please consult your attorney to ensure compliance with all required and recommended disclosure requirements.* </b></p>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Nextwqqe</a>    
+                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Next</a>      
                     </div><!--</btns-green-blue>--> 
                 </div>
             </div> 

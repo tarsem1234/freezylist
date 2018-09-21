@@ -28,7 +28,7 @@ body {
         text-align: center; 
         padding:80px 0px;      
         .carousel {
-            width: 1170px;
+            width: 1140px; 
             .nextButton,.prevButton {
                 top: 175px;
                 opacity: 0.8;
@@ -61,31 +61,30 @@ body {
             } 
         }
     } 
-}
+} 
 @media screen and (max-width: 1200px) {
     .bg-img { 
-        padding:100px 0px 50px;  
+        padding:50px 0px 50px;   
         .jquery-carousel {
             .carousel {
-                .nextButton,.prevButton {
-                    dispaly:none; 
+                .nextButton,.prevButton { 
                 }
                 .slides {
                     transform: scale(0.9);
                 }
-                .nextButton { 
-                    dispaly:none; 
+                .nextButton {
+                    right: 4%;
                 }
                 .prevButton{
-                    dispaly:none;  
+                    left:  4%; 
                 }
             }
 
         }
     } 
 }
-@media screen and (max-width: 991px) { 
-    .bg-img { 
+@media screen and (max-width: 1080px) { 
+    .bg-img {  
         .jquery-carousel {
             top: 47%;
             .carousel {
@@ -93,17 +92,35 @@ body {
                     transform: scale(0.8);
                 }
                 .nextButton {
-                    right: 6%;
-                    dispaly:none; 
+                    right: 9%;  
                 }
                 .prevButton{
-                    left:  6%;
-                    dispaly:none; 
+                    left: 9%; 
                 }
             }
         }
     } 
 }
+
+@media screen and (max-width: 980px) { 
+    .bg-img {  
+        .jquery-carousel {
+            top: 47%;
+            .carousel {
+                height: 300px; 
+                .slides {
+                    transform: scale(0.7);
+                }
+                .nextButton { 
+                    right: 13%;  
+                }
+                .prevButton{
+                    left: 13%;  
+                }
+            }
+        }
+    }
+}  
 @media screen and (max-width: 820px) {
     .bg-img {  
         .jquery-carousel {
@@ -111,7 +128,7 @@ body {
                 .buttonNav {
                     .bullet 
                     {
-                        margin-top: -8px;
+                        margin-top: 0px;
                     }
                 }
                 .nextButton,.prevButton {
@@ -134,14 +151,34 @@ body {
         }
     }
 }
+@media screen and (max-width: 800px) { 
+    .bg-img {  
+        .jquery-carousel {
+            top: 47%;
+            .carousel {
+                height: 300px;  
+                .slides {
+                    transform: scale(0.6);
+                    margin-bottom: -48px; 
+                }
+                .nextButton { 
+                    right: 18%;  
+                }
+                .prevButton{ 
+                    left: 18%;  
+                }
+            }
+        }
+    }
+}
 @media screen and (max-width: 767px) {
     padding:80px 0px 10px; 
     .bg-img {  
         .jquery-carousel {
             .carousel {
                 .slides {
-                    transform: scale(0.6 );
-                    margin-bottom: -48px;
+                    transform: scale(0.5); 
+                    margin-bottom: -68px;
                 }
                 .nextButton,.prevButton {
                     width: 25px;
@@ -151,34 +188,74 @@ body {
                         top:58%;
                     }
                 }
+                .nextButton { 
+                        right: 22%;  
+                    }
+                    .prevButton{ 
+                        left: 22%;  
+                    } 
                 .buttonNav {
                     .bullet {
-                        margin-bottom: 67px;
+                        margin-bottom: 0px;
                     }
                 }
             }
         }
     }
 }
-@media screen and (max-width: 590px) {
+@media screen and (max-width: 767px) {
     .bg-img { 
         .jquery-carousel {
             top: 37%;
             .carousel {
                 .slides {
-                    transform: scale(0.4);
-                    margin-bottom: -79px;
+                    transform: scale(0.6);
+                    margin-bottom: -90px;  
                 } 
             }
         }
     }
 }
-@media screen and (max-width: 444px) { 
-    .bg-img {  
+
+@media screen and (max-width: 767px) {
+    .bg-img { 
         .jquery-carousel {
+            top: 37%;
             .carousel {
                 .slides {
-                    transform: scale(0.33);
+                    transform: scale(0.5);
+                    margin-bottom: -90px;   
+                } 
+            }
+        }
+    }
+}
+@media screen and (max-width: 590px) {
+    .bg-img { 
+        .jquery-carousel { 
+            top: 30%;
+            .carousel {
+                .slides {
+                    transform: scale(0.4);
+                    margin-bottom: -40px;
+                }                
+            }
+            .nextButton { 
+                        right: 28%;  
+                    }
+                    .prevButton{ 
+                        left: 28%;  
+                    }
+        }
+    }
+}
+@media screen and (max-width: 444px) { 
+    .bg-img {  
+        .jquery-carousel { 
+            top: 27%;
+            .carousel {
+                .slides {
+                    transform: scale(0.3);
                     margin-bottom: -111px;
                     top:-15px;
                 }
@@ -392,7 +469,7 @@ body {
         font-weight: 400;
         line-height: 10px;
         margin-bottom: 0;
-    }
+    } 
     .btn-contact-us {
         border-radius: 20px;
         background-color: #25bbe2;
@@ -563,4 +640,4 @@ body {
             }
         }
     }  
-}     */
+}     */   

@@ -46,18 +46,17 @@
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                             <div class="row"> 
                                 <div class="right-dashboard-div-text">
-                                    <h4 class="m-bottom">Learning Topics</h4>
-                                    <hr class="lc_hr" />
-                                    <div class="l-topic-btns">
+                                    <h4 class="m-bottom">Learning Topics sdfds</h4>
+                                    <hr class="lc_hr" /> 
+                                    <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp
-                                        <div class="row">
+                                        
                                             @foreach ($categories as $category) 
                                             @if ($x != 0 && $x % 4 == 0)  
-                                        </div> 
-                                        <br> 
-                                        <div class='row'>
+                                        
+                                        
                                             @endif
-                                            <div class="col-sm-3 btns-green-blue all-buttons"> 
+                                            <div class="btns-green-blue all-buttons">   
                                                 <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
                                                     {{ $category->category }}
                                                 </a>
@@ -65,7 +64,7 @@
                                             @php ++$x @endphp
                                             @endforeach
                                         </div>
-
+ 
                                     </div>
                                     <div class="description-btns">
                                         <h4 class="m-top"><i>*Click on any of the above links to go customize your learning experience*</i></h4>

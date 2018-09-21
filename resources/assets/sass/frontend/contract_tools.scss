@@ -166,14 +166,15 @@
             }
         }
     }
-}
+} 
 /*end*/
 
 /*common-some-pages*/
 .dis-que{  
     .checkbox .styled-checkbox + label { 
         margin-right: 10px !important;
-        margin-bottom: 10px;
+        margin-bottom: 0px;
+        min-height: 26px;  
     }
     .lowercase {
         h4 {
@@ -271,7 +272,7 @@ th{
 /*end*/
 
 .dis-que .table-bordered{ 
-    min-width: 530px;  
+    min-width: 530px;     
 }
 .register-page{
     .panel {
@@ -299,7 +300,7 @@ th{
         .checkbox {
             .styled-checkbox + label {
                 margin-bottom: 0px  ! important;
-                margin-top: 0px  ! important;
+                margin-top: 0px  ! important; 
             }
         }
         .text-height { 

@@ -438,8 +438,8 @@
         /*jquery-carousel-plugin*/
 
         $('#jquery-carousel').carousel({
-            carouselWidth: 1170,
-            carouselHeight: 383,
+            carouselWidth: 1140,
+            carouselHeight: 383, 
             directionNav: true,
             buttonNav: 'bullets',
             frontWidth: 500, 
