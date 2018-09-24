@@ -725,9 +725,6 @@ td.active {
     .main-listing-div{
         margin-top: 20px;
     }
-    .listing-div-img {
-        padding: 5px 0px 5px 15px;
-    }
     .green,.black {
         color: #fff;
         background-color: #91c815;
@@ -768,6 +765,12 @@ td.active {
     }
     .listing-div-img {
         margin-bottom: 20px;
+        padding: 5px 0px 5px 15px;
+        height: 243px;
+        img {
+            height: 100%;
+            width: 100%;
+        }
     }
     .icon-listing-div {
         background-color: #91c815;

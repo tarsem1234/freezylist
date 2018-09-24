@@ -547,6 +547,14 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                             return false;
                         }
                     }
+                },
+                "images[]": {
+                    filesize: 5
+                }
+            },
+            messages: {
+                "images[]": {
+                    filesize: "Please select image less than 1MB"
                 }
             },
             errorPlacement: function (error, element) {
@@ -562,6 +570,10 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             }
         });
+        
+        jQuery.validator.addMethod('filesize', function (value, element, param) {
+            return this.optional(element) || (element.files[0].size <= param)
+        }, jQuery.validator.format('File size must be less than {0}'));
 
         //find and get stored districts.
         var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";
@@ -595,7 +607,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             error: function (error) {
             }
         });
-        
+
         $("#school_district").change(function (e) {
             e.preventDefault();
             var $this = $(this);
@@ -614,6 +626,14 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
+
+//        $("#upload_photo").bind('change', function(){
+//            var photo_size = (this.files[0].size);
+//            if(photo_size > 1000000){
+//                alert('large');
+//            }
+//        });
+
     });
 </script>
 @if (config('access.captcha.registration'))

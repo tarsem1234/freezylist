@@ -3,6 +3,12 @@
 @section('after-styles') 
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
+<style>
+    .hidden_item {
+        display: none;
+    }
+</style>
+
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -165,6 +171,16 @@
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="">
                             <input type="hidden" name="longitude" id="longitude" value="">
+                            <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4 hidden_item" id="vacation-list-zip">
+                                <div class="formField form-group">
+                                    <h4 for="owner_zip">Zip : </h4>
+                                    <input type="text" class="form-control" name="owner_zip" id="owner_zip">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 hidden_item" id="vacation-list-address">
+                                <h4 for="owner_zip">Address : </h4>
+                                <textarea class="form-control" type="text" id="owner_address" name="owner_address"></textarea>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
@@ -216,8 +232,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                <div class="formField form-group pnts stnp" style="display:none;">
+                            <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item" id="points_yes">
+                                <div class="formField form-group">
                                     <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
                                     <input type="text" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
                                 </div>
@@ -520,7 +536,7 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="deed_price">
                                         <div class="formField form-group">
                                             <h4 for="sale_price">For Sale Price: $ </h4>
                                             <input type="number" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" required="true" data-msg-required="Please enter sale price">
@@ -531,13 +547,13 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="lease_price">
                                         <div class="formField form-group">
                                             <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) </h4>
                                             <input type="number" value="{{$property->lease_expire_year??""}}" class="form-control" id="lease_expire_year" name="lease_expire_year">
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="points_price">
                                         <div class="formField form-group">
                                             <h4 for="how_many_points">If Points, How many points  (ex: 1025) : </h4>
                                             <input type="number" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
@@ -930,6 +946,42 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 error: function (error) {
                 }
             });
+        });
+
+        //  owner property zip and address show code
+        $("#owner-vacation_property_type").click(function () {
+            $("#vacation-list-zip, #vacation-list-address").show();
+        });
+        $("#timeshare-vacation_property_type").click(function () {
+            $("#vacation-list-zip, #vacation-list-address").hide();
+            $("#owner_zip, #owner_address").val('');
+        });
+
+        //  lockout unit
+        $("#lockout-yes").click(function () {
+            $("#points_yes").show();
+        });
+        $("#lockout-no").click(function () {
+            $("#points_yes").hide();
+            $("#points").val('');
+        });
+
+        // ownership type
+        $("#ownership_type").change(function () {
+            var own_type_val = $(this).val();
+            if(own_type_val == 1){
+                $('.ownership_child').hide();
+                $('.ownership_child input').val('');
+                $("#deed_price").show();
+            } else if(own_type_val == 2) {
+                $('.ownership_child').hide();
+                $('.ownership_child input').val('');
+                $("#lease_price").show();
+            } else if(own_type_val == 3) {
+                $('.ownership_child').hide();
+                $('.ownership_child input').val('');
+                $("#points_price").show();
+            }
         });
 
     });
