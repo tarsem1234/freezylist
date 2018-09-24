@@ -46,7 +46,7 @@
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                             <div class="row"> 
                                 <div class="right-dashboard-div-text">
-                                    <h4 class="m-bottom">Learning Topics sdfds</h4>
+                                    <h4 class="m-bottom">Learning Topics</h4> 
                                     <hr class="lc_hr" /> 
                                     <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp

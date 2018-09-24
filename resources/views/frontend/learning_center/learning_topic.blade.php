@@ -28,27 +28,28 @@
 
                     <div class="learning-topics">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
-                            <div class="row"> 
+                            <div class=""> 
                                 <div class="right-dashboard-div-text">
                                     <h4 class="m-bottom">Learning Topics</h4>
                                     <hr class="lc_hr" />
 
                                     <div class="l-topic-btns">
-                                        @php $x=0 @endphp
-                                        <div class="row">
+                                        @php $x=0 @endphp 
+                                        <div class="">  
                                             @foreach ($categories as $cat) 
                                             @if ($x != 0 && $x % 4 == 0)  
                                         </div> 
                                         <br> 
-                                        <div class='row'>
+                                        <div class=''>
                                             @endif
-                                            <div class="col-sm-3 btns-green-blue all-buttons"> 
+                                            <div class="btns-green-blue all-buttons">  
                                                 <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
                                                     {{ $cat->category }}
                                                 </a>
-                                            </div>
-                                            @php ++$x @endphp
+                                           
+                                            @php ++$x @endphp 
                                             @endforeach
+                                             </div>
                                         </div>
                                     </div>
                                 </div>

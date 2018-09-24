@@ -4,41 +4,131 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>Lead Based Paint Hazards</title>
-        <style>
+        <title>Lead Based Paint Hazards</title>    
+        <style>  
             body {
-                font-family: 'Poppins', sans-serif !important;
+                font-family: 'Poppins', sans-serif;
                 color: #222222;
                 margin: 2cm;
             } 
-            /** Define the header rules **/
-            header {
-                position: fixed;
-                top: 0cm;
-                left: 0cm;
-                right: 0cm;
-                height: 2cm;
-                text-align: center;
-                line-height: 1.5cm;
+            input[type=number]::-webkit-inner-spin-button, 
+            input[type=number]::-webkit-outer-spin-button { 
+                -webkit-appearance: none  ! important; 
+                -moz-appearance: none  ! important; 
+                appearance: none  ! important; 
+            } 
+            .pull-right-div > input[type=checkbox] + label{
+                display: inline-block; 
             }
 
-            /** Define the footer rules **/
-            div.footer {
-                position: fixed; 
-                bottom: 0cm; 
-                left: 0cm; 
-                right: 0cm;
-                height: 1cm;
-                text-align: center;
-                line-height: 1.5cm;
+            /** Define the radio rules **/ 
+            [type="radio"]:checked,
+            [type="radio"]:not(:checked) {
+                position: absolute;  
+                left: -9999px;
             }
-            .navbar-header{ 
+            [type="radio"]:checked + label,
+            [type="radio"]:not(:checked) + label
+            {
+                position: relative;
+                padding-left: 28px;
+                cursor: pointer;
+                line-height: 20px;
+                display: inline-block;
+                color: #666;
+                margin-bottom: 12px; 
+            }
+            [type="radio"]:checked + label:before,
+            [type="radio"]:not(:checked) + label:before { 
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 18px;
+                height: 18px;
+                border: 1px solid #ddd;
+                border-radius: 100%;
+                background: #fff;
+            }
+            [type="radio"]:checked + label:after,
+            [type="radio"]:not(:checked) + label:after {
+                content: '';
+                width: 12px;
+                height: 12px;
+                background: #25bbe2;
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                border-radius: 100%;
+                -webkit-transition: all 0.2s ease;
+                transition: all 0.2s ease;
+            }
+            [type="radio"]:not(:checked) + label:after {
+                opacity: 0;
+                -webkit-transform: scale(0);
+                transform: scale(0);
+            }
+            [type="radio"]:checked + label:after {
+                opacity: 1;
+                -webkit-transform: scale(1);
+                transform: scale(1);
+            }
+
+            input[type=checkbox] + label {
                 display: block;
-                text-align: center;
-                margin-top: 0; 
+                margin: 0.2em;
+                cursor: pointer;
+                padding: 0.2em;
+            }
+            /** Define the checkbox rules **/ 
+            .checkbox{
+                margin-bottom: 10px; 
+            }
+            input[type=checkbox] {
+                display: none;
+            }
+
+            input[type=checkbox] + label:before {
+                content: "\2714";
+                border: 0.1em solid #000;
+                border-radius: 0.2em;
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                padding-left: 0.2em;
+                padding-bottom: 0.3em;
+                vertical-align: bottom;
+                color: transparent;
+                transition: .2s;
+                margin-right: 10px;
+                margin-top: 0px; 
+            }
+
+            input[type=checkbox] + label:active:before {
+                transform: scale(0);
+            }
+
+            input[type=checkbox]:checked + label:before {
+                background-color: #25bbe2;
+                border-color: #25bbe2;
+                color: #fff;
+            }
+
+            input[type=checkbox]:disabled + label:before {
+                transform: scale(1);
+                border-color: #aaa;
+            }
+
+            input[type=checkbox]:checked:disabled + label:before {
+                transform: scale(1);
+                background-color: #bfb;
+                border-color: #bfb;
+            }
+            input[type=checkbox]:checked + label:before {
+                background: #25bbe2 ! important; 
             }
             .heading-text {                               
-                margin-top: 30px;    
+                margin-top: 30px;       
                 text-transform: uppercase;
                 border-bottom: 1px solid #dcdcd4;
             }
@@ -48,79 +138,91 @@
                 line-height: 28px; 
                 margin-top: 20px; 
             } 
-            p, h5, h4, a, label{ 
-                line-height: 29px  !important;  
-                font-size: 15px  !important;
+            p, h5, h4, a, label{
+                line-height: 25px;  
+                font-size: 15px;
                 font-weight: 400;
+                color: #424242; 
             }
             a{
-                color:#25bbe2; 
+                color:#25bbe2;
+                text-decoration: none;
             }
             h5,h4 { 
                 font-weight: 600;
-                margin-bottom: 10px !important;
+                margin-bottom: 10px;
                 color:#222222;
-                text-align: left!important;
-                margin-bottom: 10px; 
-            }  
-            table {
-                border-collapse: collapse  !important;                 
+                text-align: left;
+            }
+            tr {
+                clear: both; 
+            }
+            table{   
+                border-collapse: collapse;  
+                margin: 0px;
+                padding: 0px;  
             }
             .table-bordered {
-                border: 1px solid #f6f6f6 !important;
-                width: 100%  !important;
+                border: 1px solid #f6f6f6;
+                width: 100%;
             }
             .table-bordered td { 
-                border: 1px solid #f6f6f6 !important;
-                text-align: left !important;
+                border: 1px solid #f6f6f6;
+                text-align: left;
                 font-size: 15px;
                 color: #222222;  
                 font-weight: 400;
-                padding: 12px !important; 
-            } 
-            .table-bordered th{
-                padding: 10px;  
+                padding: 12px; 
+                margin: 0px;
+                background: #fff;
+                z-index: 9999;
             }
+            .table-bordered th{
+                padding: 10px;
+                z-index: -99;
+                margin:0; 
+            } 
             .form-control {
                 border: 1px solid #f0f0f0;
-                border-radius: 20px  ! important; 
+                border-radius: 20px; 
                 text-transform: uppercase;
-                box-shadow: none;
+                box-shadow: none; 
                 font-weight: 700;
                 font-size: 12px;
-                padding: 15px 20px  ! important;
-                color: #000 ! important; 
-                width: 100% ! important;
-                height: 15px ! important;  
+                padding: 15px 1%;
+                color: #000;  
+                width: 98%;  
+                height: 15px; 
             } 
             .readonly {
                 border-radius: 5px;
-                border: 1px solid #f0f0f0;
+                border: 1px solid #999;
                 margin: 0 10px;
                 max-width: 90px;
                 max-height: 22px;
-            }  
-            .text-height {
-                min-height: 120px !important;
-            }
+            }   
             .mr-top{
                 margin-top: 20px; 
-            }
-            input[type="radio"]{
-                margin: 3px 3px 0px 5px;
+            }   
+            .margin-left, .styled-checkbox{ 
+                margin-right: 20px;     
             } 
-            input[type="checkbox"] {
-                margin: 3px 3px 3px 0px;
-            }
-            .margin-left{
-                margin-right: 20px;  
+            .margin-right{ 
+                margin-left: 20px; 
+            }   
+            .table input[type="radio"] {
+                margin: 0px auto; 
+                width: 100% ! important; 
+                margin-bottom: 10px; 
             } 
-        </style>
+            .text-height{ 
+                min-height: 120px ! important;
+            }  
+        </style>     
+
     </head>
     <body>
-
-    <!--  content pdf-->
-    <main>
+    <main> 
         <div class="nested-div">
             <div class="heading-text">
                 <h2>Lead-Based Paint Hazards</h2>
@@ -154,59 +256,49 @@
                         <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label><br>
 
                         <h5>b. Records and reports available to the seller below:</h5>
-                        <span class="margin-left margin-bottom">
-                            <input type="radio" name="lead_based_report" id="lead_based_report" <?php
-                            if (isset($property->lead_based_report) && ($property->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) {
-                                ?>
-                                       checked="checked"
-                                   <?php } ?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
-                        </span>
+                        <input type="radio" name="lead_based_report" id="lead_based_report" <?php
+                        if (isset($property->lead_based_report) && ($property->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) {
+                            ?>
+                                   checked="checked"
+                               <?php } ?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
                         <label for="lead_based_report">Seller has provided the purchaser with all available records and reports pertaining to lead-based paint and/or lead-based paint hazards in the housing (list documents below).Known lead-based paint and/or lead-based paint hazards are present in the housing.</label><br>
-                        <span class="margin-left margin-bottom1">
-                            <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php
-                            if (isset($property->lead_based_report) && ($property->lead_based_report) == config('constant.inverse_common_yes_no.No')) {
-                                ?>
-                                       checked="checked"
-                                   <?php } ?> value="{{config('constant.inverse_common_yes_no.No')}}">
-                        </span>
-                        <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label><br>
+                        <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php
+                        if (isset($property->lead_based_report) && ($property->lead_based_report) == config('constant.inverse_common_yes_no.No')) {
+                            ?>
+                                   checked="checked"
+                               <?php } ?> value="{{config('constant.inverse_common_yes_no.No')}}">
+                        <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
                     </div>
                 </div><!--col-md-12-->
                 <div class="form-group">
                     <div class="col-md-12">
                         <h4>3.Purchaser's/Lessee's Acknowledgment (initial) </h4>
-                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href=""> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
-                        <p> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
+                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here: <a href=""> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
+                        <p> Adobe Reader may be required to view this form- you may download a free version here: <a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                     </div><!--col-md-12-->
-                    <div class="col-md-12 clearfix">
-                        <div class="checkbox">
-                            <span class="">  
-                                <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure" disabled="disabled">
-                            </span>
-                            <label for="addenda">I have read the EPA's "Lead Based Paint Disclosure Pamphlet" </label><br> 
-                        </div>
-                    </div><!--col-md-12-->
-                    <div class="col-md-12">
-                        <div class="checkbox clearfix">
-                            <span class="margin-left">
-                                <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure"  disabled="disabled"> 
-                            </span>
+
+                    <div class="form-group"> 
+                        <div class="col-md-6  col-xs-12">
+                            <div class="checkbox">
+                                <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure" disabled="disabled">                      
+                                <label for="Range">I have read the EPA's "Lead Based Paint Disclosure Pamphlet" </label> 
+                            </div>
+                        </div><!--col-md-12-->
+                    </div> 
+
+                    <div class="form-group"> 
+                        <div class="checkbox clearfix">  
+                            <input type="checkbox" class="styled-checkbox"  value="Lead-Based Paint Disclosure"  disabled="disabled"> 
                             <label for="addenda">Purchaser has received copies of all information from the seller/lessor listed above. </label>
                         </div>
                     </div><!--col-md-12-->
                 </div>
-
-
                 <div class="form-group clearfix">
                     <div class="col-md-12">
-                        <h5 class="first-child">d. Purchaser has check below:</h5>
-                        <span class="margin-left">
-                            <input type="radio"  id="opportunityDay" value="10-day opportunity" disabled="disabled">
-                        </span>
-                        <label for="opportunityDay">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or</label><br>
-                        <span class="margin-left">
-                            <input type="radio" id="opportunityWaived" value="Waived the opportunity" disabled="disabled">
-                        </span>
+                        <h5 class="first-child">d. Purchaser has check below:</h5> 
+                        <input type="radio"  id="opportunityDay" value="10-day opportunity" disabled="disabled">
+                        <label for="opportunityDay" style="width:100%;">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or </label>
+                        <input type="radio" id="opportunityWaived" value="Waived the opportunity" disabled="disabled">
                         <label for="opportunityWaived">Waived the opportunity to conduct a risk assessment or inspection for the presence of lead-based paint and/or lead-based paint hazards.</label>
                     </div><!--col-md-12-->
                 </div>
@@ -219,6 +311,5 @@
             </div>
         </div>
     </main>
-    <div style="clear:both;"></div>
 </body>
-</html>
+</html>    
