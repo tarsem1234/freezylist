@@ -21,13 +21,13 @@
                <div class="para-text row">
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h4 class="first-child">1. Lead Warning Statement</h4><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
+                        <h4 class="first-child">1. Lead Warning Statement</h5><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
                            <i><b>Please note seller's disclosure obligations under 42 U.S.C. 4852d.</b></i></p>
                      </div><!--col-md-12-->
                   </div>
-                  <div class="form-group para-text">
+                  <div class="form-group para-text"> 
                      <div class="col-md-12">
-                        <h4>2.Seller's/Lessor's Disclosure </h4>
+                        <h5>2.Seller's/Lessor's Disclosure </h5>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
                         <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
                                checked="checked"
@@ -56,10 +56,10 @@
             @endif
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h4>3.Purchaser's/Lessee's Acknowledgment (initial) </h4>
+                        <h5>3.Purchaser's/Lessee's Acknowledgment (initial) </h5>
                         <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href=""> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
-                        <p> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
-                     </div><!--col-md-12-->
+                        <p class="mar-zero"> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
+                     </div><!--col-md-12--> 
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                             <?php if(isset($offer->epa) && $offer->epa) { $epas = explode(',',$offer->epa); } ?>
@@ -110,7 +110,7 @@
 
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h4>4. Certification of Accuracy</h4><p>The following parties have reviewed the information above and certify, to the best of their knowledge, that the information they have provided is true and accurate.</p>
+                        <h5>4. Certification of Accuracy</h5><p>The following parties have reviewed the information above and certify, to the best of their knowledge, that the information they have provided is true and accurate.</p>
                      </div><!--col-md-12-->
                   </div>
                   <div class="btns-green-blue col-lg-12">

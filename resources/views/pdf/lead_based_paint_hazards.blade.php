@@ -153,53 +153,6 @@
                 margin-bottom: 10px;
                 color:#222222;
                 text-align: left;
-            }
-            tr {
-                clear: both; 
-            }
-            table{   
-                border-collapse: collapse;  
-                margin: 0px;
-                padding: 0px;  
-            }
-            .table-bordered {
-                border: 1px solid #f6f6f6;
-                width: 100%;
-            }
-            .table-bordered td { 
-                border: 1px solid #f6f6f6;
-                text-align: left;
-                font-size: 15px;
-                color: #222222;  
-                font-weight: 400;
-                padding: 12px; 
-                margin: 0px;
-                background: #fff;
-                z-index: 9999;
-            }
-            .table-bordered th{
-                padding: 10px;
-                z-index: -99;
-                margin:0; 
-            } 
-            .form-control {
-                border: 1px solid #f0f0f0;
-                border-radius: 20px; 
-                text-transform: uppercase;
-                box-shadow: none; 
-                font-weight: 700;
-                font-size: 12px;
-                padding: 15px 1%;
-                color: #000;  
-                width: 98%;  
-                height: 15px; 
-            } 
-            .readonly {
-                border-radius: 5px;
-                border: 1px solid #999;
-                margin: 0 10px;
-                max-width: 90px;
-                max-height: 22px;
             }   
             .mr-top{
                 margin-top: 20px; 
@@ -218,6 +171,14 @@
             .text-height{ 
                 min-height: 120px ! important;
             }  
+            table { page-break-inside:auto; }
+            label { page-break-inside:avoid; page-break-after:auto }
+            thead { display:table-header-group }  SZ
+            tfoot { display:table-footer-group }
+            label{
+                width: 100%;
+                color:#424242; 
+            } 
         </style>     
 
     </head>
@@ -234,26 +195,22 @@
                             <i><b>Please note seller's disclosure obligations under 42 U.S.C. 4852d.</b></i></p>
                     </div><!--col-md-12-->
                 </div>
-                <div class="form-group para-text">
+                <div class="form-group para-text"> 
                     <div class="col-md-12">
                         <h4>2.Seller's/Lessor's Disclosure </h4>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
-                        <span class="margin-left">
                             <input type="radio" name="lead_based" id="lead_based" <?php
                             if (isset($property->lead_based) && ($property->lead_based) == config('constant.inverse_common_yes_no.Yes')) {
                                 ?>
                                        checked="checked"
                                    <?php } ?> value="{{config('constant.inverse_common_yes_no.Yes')}}">
-                        </span>
-                        <label for="lead_based">Known lead-based paint and/or lead-based paint hazards are present in the housing.</label><br>
-                        <span class="margin-left">
+                        <label for="lead_based">Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                             <input type="radio" name="lead_based" id="lead_based-no" <?php
                             if (isset($property->lead_based) && ($property->lead_based) == config('constant.inverse_common_yes_no.No')) {
                                 ?>
                                        checked="checked"
                                    <?php } ?>value="{{config('constant.inverse_common_yes_no.No')}}">
-                        </span>
-                        <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label><br>
+                        <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
 
                         <h5>b. Records and reports available to the seller below:</h5>
                         <input type="radio" name="lead_based_report" id="lead_based_report" <?php
@@ -297,7 +254,7 @@
                     <div class="col-md-12">
                         <h5 class="first-child">d. Purchaser has check below:</h5> 
                         <input type="radio"  id="opportunityDay" value="10-day opportunity" disabled="disabled">
-                        <label for="opportunityDay" style="width:100%;">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or </label>
+                        <label for="opportunityDay">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or </label>
                         <input type="radio" id="opportunityWaived" value="Waived the opportunity" disabled="disabled">
                         <label for="opportunityWaived">Waived the opportunity to conduct a risk assessment or inspection for the presence of lead-based paint and/or lead-based paint hazards.</label>
                     </div><!--col-md-12-->

@@ -145,7 +145,7 @@ input[type=number]::-webkit-outer-spin-button {
                 }
                 p
                 {
-                    font-size: 15px;
+                    font-size: 15px; 
                     line-height: 29px;
                 }
             }
@@ -373,3 +373,6 @@ input[type=number]::-webkit-outer-spin-button {
         margin-bottom: 15px; 
     }
 } 
+.mar-zero{
+    margin: 0;
+}

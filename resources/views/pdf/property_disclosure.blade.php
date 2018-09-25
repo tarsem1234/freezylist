@@ -72,61 +72,60 @@
             opacity: 1;
             -webkit-transform: scale(1);
             transform: scale(1);
-        }
-        
+        } 
         input[type=checkbox] + label {
-  display: block;
-  margin: 0.2em;
-  cursor: pointer;
-  padding: 0.2em;
-}
- /** Define the checkbox rules **/ 
- .checkbox{
-     margin-bottom: 10px; 
- }
-input[type=checkbox] {
-  display: none;
-}
+           display: block;
+           margin: 0.2em;
+           cursor: pointer;
+           padding: 0.2em;
+         }
+          /** Define the checkbox rules **/ 
+          .checkbox{
+              margin-bottom: 10px; 
+          }
+         input[type=checkbox] {
+           display: none;
+         }
 
-input[type=checkbox] + label:before {
-  content: "\2714";
-  border: 0.1em solid #000;
-  border-radius: 0.2em;
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  padding-left: 0.2em;
-  padding-bottom: 0.3em;
-  vertical-align: bottom;
-  color: transparent;
-  transition: .2s;
-  margin-right: 10px;
-  margin-top: 0px; 
-}
+         input[type=checkbox] + label:before {
+           content: "\2714";
+           border: 0.1em solid #000;
+           border-radius: 0.2em;
+           display: inline-block;
+           width: 1em;
+           height: 1em;
+           padding-left: 0.2em;
+           padding-bottom: 0.3em;
+           vertical-align: bottom;
+           color: transparent;
+           transition: .2s;
+           margin-right: 10px;
+           margin-top: 0px; 
+         }
 
-input[type=checkbox] + label:active:before {
-  transform: scale(0);
-}
+         input[type=checkbox] + label:active:before {
+           transform: scale(0);
+         }
 
-input[type=checkbox]:checked + label:before {
-  background-color: #25bbe2;
-  border-color: #25bbe2;
-  color: #fff;
-}
+         input[type=checkbox]:checked + label:before {
+           background-color: #25bbe2;
+           border-color: #25bbe2;
+           color: #fff;
+         }
 
-input[type=checkbox]:disabled + label:before {
-  transform: scale(1);
-  border-color: #aaa;
-}
+         input[type=checkbox]:disabled + label:before {
+           transform: scale(1);
+           border-color: #aaa;
+         }
 
-input[type=checkbox]:checked:disabled + label:before {
-  transform: scale(1);
-  background-color: #bfb;
-  border-color: #bfb;
-}
-input[type=checkbox]:checked + label:before {
-    background: #25bbe2 ! important; 
-}
+         input[type=checkbox]:checked:disabled + label:before {
+           transform: scale(1);
+           background-color: #bfb;
+           border-color: #bfb;
+         }
+         input[type=checkbox]:checked + label:before {
+             background: #25bbe2 ! important; 
+         }
         .heading-text {                               
             margin-top: 30px;       
             text-transform: uppercase;
@@ -201,19 +200,7 @@ input[type=checkbox]:checked + label:before {
         }   
         .mr-top{
             margin-top: 20px; 
-        }   
-/*        input[type="radio"]{
-            margin: 3px 5px 10px 0px;
-            border: 1px solid #ddd;
-            width: 18px;
-            height: 18px;
-        }  
-        input[type="checkbox"] {
-            margin: 6px 10px 15px 0px;
-            border: 1px solid #ddd; 
-            width: 18px;
-            height: 18px;
-        }*/
+        }    
         .margin-left, .styled-checkbox{ 
             margin-right: 20px;     
         } 
@@ -225,9 +212,13 @@ input[type=checkbox]:checked + label:before {
             width: 100% ! important; 
             margin-bottom: 10px; 
         } 
-        .text-height{ 
-            min-height: 120px ! important;
-        }  
+        .text-height{   
+            min-height: 80px ! important;
+        }   
+          table { page-break-inside:auto; } 
+            tr, th, td{ page-break-inside:avoid; page-break-after:auto } 
+            thead { display:table-header-group } 
+            tfoot { display:table-footer-group }  
     </style>     
 </head> 
 <body> 
@@ -250,9 +241,9 @@ input[type=checkbox]:checked + label:before {
             </div>
         </div>
         <div class="form-group">
-            <div class="col-md-12">
+            <div class="col-md-12" style="width:100%;"> 
                 <h5>3. Does seller currently occupy the property?Any Contingencies?</h5> 
-                <span class="margin-left">
+                <span class="margin-left" style="width:200px; float: left;">
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure->occupy)) {
                         if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller occupies property')) {
@@ -262,8 +253,9 @@ input[type=checkbox]:checked + label:before {
                                }
                            }
                            ?> id="occupies">
-                    Seller occupies property</span>
-
+                    <label>Seller occupies property</label> 
+                    </span>
+               <span class="margin-left" style="width:900px; float: right;">  
                 <input type="radio"  disabled="disabled" <?php
                 if (isset($property->disclosure->occupy)) {
                     if ($property->disclosure->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
@@ -273,20 +265,22 @@ input[type=checkbox]:checked + label:before {
                            }
                        }
                        ?> id="notoccupies">
-                <span class="margin-left">Seller does not occupies property</span>
+                <label style="width:700px;">Seller does not occupies property</label>
+                </span>
             </div><!--col-md-12-->
         </div>
+        <div style="clear:both;"></div>   
         <div class="form-group">
             <div class="">
                 <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
                 <input type="text" class="form-control" disabled="disabled" value="{{$property->disclosure->how_long??""}}">
             </div>
         </div>
-
-        <div class="form-group">
+ <div style="clear:both;"></div>  
+        <div class="form-group"  style="width:100%;">
             <div class="col-md-12">
                 <h5>5. The property is a</h5>
-                <span class="margin-left"> 
+                <span class="margin-left"  style="width:200px; float: left;"> 
                     <input type="radio"  disabled="disabled" <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Site-built Home')) {
@@ -296,7 +290,9 @@ input[type=checkbox]:checked + label:before {
                                }
                            } 
                            ?>  id="site-built">
-                    site-built home</span>
+                    <label style="width:170px;">site-built home</label>
+                    </span>
+                <span class="margin-left" style="width:900px; float: right;">
                 <input type="radio"  disabled="disabled" <?php
                 if (isset($property->disclosure->property_is)) {
                     if ($property->disclosure->property_is == config('constant.inverse_property_disclaimer_propertyis.Non-site-built Home')) {
@@ -306,10 +302,11 @@ input[type=checkbox]:checked + label:before {
                            }
                        }
                        ?>   id="non-site-built">
-
-                <span class="margin-left">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></span>
+                <label  style="width:700px;">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile)</label>
+                 </span> 
             </div><!--col-md-12-->
         </div>
+  <div style="clear:both;"></div>   
         <div class="form-group">
             <div class="col-md-12">
                 <h5>6. Roof type</h5>
@@ -1423,8 +1420,7 @@ input[type=checkbox]:checked + label:before {
                                    }
                                }
                                ?>  id="Sewer-Disposal">
-                        <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option'>
-                                <span>
+                        <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option'>  
                                     <div class="margin-left pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Sewer" <?php
                                         if (isset($sewageDisposalTypes)) {
@@ -1474,10 +1470,8 @@ input[type=checkbox]:checked + label:before {
                                                }
                                                ?> >
                                         <label for="SDOther">Other</label>
-                                    </div>
-                                </span>
+                                    </div>   
                             </span>
-
                         </label>
                     </div>
                 </div>

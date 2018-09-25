@@ -30,7 +30,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
     text-transform: initial;
     text-align: left;
     color: #424242;
-    font-size: 15px;
+    font-size: 14px;
 }
 .m-right{
     margin: 0px;  
@@ -60,7 +60,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         background-color: #92c800; 
         border: 1px solid #92c800 !important;  
         margin: 0;
-        margin-right: 15px !important;
+        margin-right: 15px !important; 
         border-style: solid;
     } 
     .btn-green:hover, .btn-green:active, .btn-green:focus {
@@ -170,7 +170,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         } 
         .para-text,.modal-body {
             p,ul li,ol li { 
-                font-size: 15px;
+                font-size: 14px;
                 font-weight: 400; 
                 margin-bottom: 20px;
             }  
@@ -186,7 +186,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
                 margin-bottom: 10px !important;
             }
             h5 {
-                font-size: 15px  !important;          
+                font-size: 14px  !important;           
             }
             p,ul li,ol li,h4,h5 {
                 font-family: 'Poppins', sans-serif;
@@ -207,7 +207,8 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             text-align:right;
         }
         .checkbox {
-            margin-bottom: 15px; 
+                margin-bottom: 15px;
+                margin-top: 0;   
         }
         .lease-agreement-inner-box{
             background: #fff;
@@ -427,7 +428,7 @@ form.contact-page {
             position: relative;
             cursor: pointer;
             padding: 0;      
-            font-size: 15px;
+            font-size: 14px;
             text-transform: inherit; 
             font-weight: 400; 
             color: #222222;
@@ -505,7 +506,7 @@ form.contact-page {
 [type="radio"]:not(:checked) {
     position: absolute;
     left: -9999px;
-    font-size: 15px; 
+    font-size: 14px; 
 }
 [type="radio"]:checked + label,
 [type="radio"]:not(:checked) + label
@@ -536,12 +537,12 @@ form.contact-page {
 [type="radio"]:checked + label:after,
 [type="radio"]:not(:checked) + label:after {
     content: '';
-    width: 12px;
-    height: 12px;
+    width: 11px; 
+    height: 11px;
     background: #276993;
     position: absolute;
-    top: 3px;
-    left: 3px;
+    top: 4px; 
+    left: 4px;
     border-radius: 100%;
     -webkit-transition: all 0.2s ease;
     transition: all 0.2s ease;
