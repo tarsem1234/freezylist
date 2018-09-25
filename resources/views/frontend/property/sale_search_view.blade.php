@@ -213,14 +213,11 @@
     <div class="col-sm-7 house-images-row">
         <div class="col-sm-12 properties-for-sale-heading">
             <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
-            <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                 <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
-            <?php } else { ?>
-                <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
-            <?php } ?>
             <h4>Search your House</h4>
         </div>
         <div class="col-sm-12 nested-divs first-img-row">
+        <?php if(count($search)>0) { ?>
             @foreach($search as $srch)
             <div class="col-lg-6 col-md-12 col-sm-12 images">  
                 <!--<div class="image">-->
@@ -266,11 +263,14 @@
             </div>
             <!--</div>-->
             @endforeach
+        <?php }  else { ?>
+        Property not found.
+        <?php } ?>
         </div>
     </div>
 </div>
 @endif
-@if( isset($search) )
+<?php if( isset($search)) { ?>
 <div class="list-view" style="display:none">
     <div class="row properties-for-rent-row">
         <div class="container">
@@ -278,14 +278,11 @@
                 <div class="col-sm-12  properties-for-rent-div">
                     <div class="col-sm-12 properties-for-rent-text">
                         <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
-                        <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                             <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
-                        <?php } else { ?>
-                            <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
-                        <?php } ?>
                         <h4>Search your House</h4>
                     </div>
                     <div class="col-sm-9 col-xs-12 left-div">
+                        <?php if( count($search)>0) { ?>
                         @foreach($search as $srch)
                         <div class="col-sm-12 col-xs-12 left-div-row">
                             <div class="col-sm-7 col-xs-12 image-div">
@@ -339,6 +336,9 @@
                             </div>
                         </div> 
                         @endforeach
+                        <?php } else { ?>
+                        Property not found.
+                        <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">
                         <div class="col-sm-12 col-xs-12 nested-div">
@@ -396,7 +396,7 @@
         </div>
     </div>
 </div>
-@endif
+<?php } ?>
 @endsection
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
