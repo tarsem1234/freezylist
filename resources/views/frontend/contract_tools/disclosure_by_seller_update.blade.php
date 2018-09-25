@@ -4,18 +4,6 @@
 {{ Html::style(mix('css/contract_tools.css')) }}
 @endsection
 @section('content')
-<style>
-    .prop_chkbox_error.error {
-        float: left;
-        width: 100%;
-        padding-left: 15px;
-        font-size: 12.5px;
-        font-weight: 400;
-        color: #ff0000;
-        margin-bottom: 20px;
-        display: none;
-    }
-</style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common dis-que">
     <div class="row">
         <div class="col-sm-12">

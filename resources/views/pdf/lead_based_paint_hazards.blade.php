@@ -169,12 +169,12 @@
                 margin-bottom: 10px; 
             } 
             .text-height{ 
-                min-height: 120px ! important;
+                min-height: 120px ! important; 
             }  
             table { page-break-inside:auto; }
             label { page-break-inside:avoid; page-break-after:auto }
-            thead { display:table-header-group }  SZ
-            tfoot { display:table-footer-group }
+            thead { display:table-header-group } 
+            tfoot { display:table-footer-group } 
             label{
                 width: 100%;
                 color:#424242; 

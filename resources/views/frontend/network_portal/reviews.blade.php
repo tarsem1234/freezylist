@@ -40,7 +40,7 @@
                                     </td>
                                     <td><!--{{$rating->review}}-->
                                         <!-- Trigger the modal with a button -->
-                                        <a type="button" class="" data-toggle="modal" data-target="#myModal"><i class="fa fa-folder-open"></i></a> 
+                                        <a type="button" class="" data-toggle="modal" data-target="#myModal"><i class="fa fa-eye" aria-hidden="true"></i></a>  
 
                                         <!-- Modal -->
                                         <div id="myModal" class="modal fade" role="dialog">

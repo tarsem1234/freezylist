@@ -310,8 +310,17 @@
         <div class="form-group">
             <div class="col-md-12">
                 <h5>6. Roof type</h5>
-                <input type="text" class="form-control" value="{{$property->disclosure->roof_type??""}}" disabled="disabled" >
+                <label>types of Roof (e.g. - composition asphalt shingle, wood, metal, tile)</label>
+                <div style="height:10px;"></div> 
+                <input type="text" class="form-control" value="{{$property->disclosure->roof_type??""}}" disabled="disabled" >  
+                <div style="height:10px;"></div>
+            </div>
+        </div>  
+  <div class="form-group">
+            <div class="col-md-12">
+                <label>Approx. age of roof:</label>
                 <input type="text" class="form-control mr-top"  min="0" value="{{$property->disclosure->roof_age??""}}" disabled="disabled" >
+                
             </div>
         </div>
         <div class="form-group">
@@ -918,9 +927,9 @@
                 </div>
             </div><!--col-md-12-->
         </div>
-        <div class="form-group">
-            <div class="col-md-6  col-xs-12">
-                <div class="checkbox">
+        <div class="form-group"  style="width:100%;">
+            <div  style="width:100px; float: left;">
+                <span class="checkbox">
                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         foreach ($propertyIncludes as $propertyInclude) {
@@ -933,8 +942,8 @@
                            }
                            ?>  id="Pool" >
                     <label for="Pool">Pool  </label>
-                </div>
-                <div id="Pool-option"> 
+                </span>
+                <div id="Pool-option"  style="width:700px; float: left;"> 
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.In-ground')) {
@@ -955,13 +964,13 @@
                            }
                            ?> id="Above-ground">
                     <label for="Above-ground">Above-ground </label>
-                </div>
+                </div> 
             </div><!--col-md-12-->
         </div>
-
-        <div class="form-group">
-            <div class="col-md-6  col-xs-12">
-                <div class="checkbox">
+<div style="clear:both"></div> 
+        <div class="form-group"  style="width:100%;">
+            <div>
+                <span class="checkbox"  style="width:100px; float: left;">
                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         foreach ($propertyIncludes as $propertyInclude) {
@@ -974,8 +983,8 @@
                            }
                            ?> id="Garage">
                     <label for="Garage">Garage</label>
-                </div>
-                <span id="Garage-option">
+                </span>  
+                <span id="Garage-option"  style="width:900px; float: left;">
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Attached')) {
@@ -1000,7 +1009,7 @@
                 </span> 
             </div>
         </div><!--col-md-12-->
-
+<div style="clear:both"></div> 
         <div class="form-group">
             <div class="col-md-12  col-xs-12">
                 <div class="checkbox">
@@ -1021,6 +1030,7 @@
                 </div>
             </div><!--col-md-12-->
         </div>
+        <div style="clear:both"></div> 
         <div class="form-group">
             <div class="col-md-12  col-xs-12">
                 <div class="checkbox">
@@ -1039,7 +1049,7 @@
                 </div>
             </div><!--col-md-12-->
         </div>
-
+<div style="clear:both"></div> 
         <div class="form-group">
             <div class="col-md-12  col-xs-12">
                 <div class="checkbox">
@@ -1058,12 +1068,12 @@
                 </div>
             </div><!--col-md-12-->
         </div>
-
+<div style="clear:both"></div> 
 
         <div class="form-group">
-            <div class="col-md-12  col-xs-12">
+            <div class="">
                 <div class="checkbox">
-                    <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
+                    <input type="checkbox" disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                     if (isset($property->disclosure)) {
                         foreach ($propertyIncludes as $propertyInclude) {
                             if ($propertyInclude == "Central Vacuum System and attachments") {
@@ -1074,11 +1084,12 @@
                                }
                            }
                            ?>  id="Vacuum">
+                    
                     <label for="Vacuum"> Central Vacuum System and attachments </label>
                 </div>
             </div><!--col-md-12-->
         </div>
-
+<div style="clear:both"></div> 
         <div class="form-group">
             <div class="col-md-12  col-xs-12">
                 <div class="checkbox">
@@ -1098,6 +1109,7 @@
                 </div>
             </div><!--col-md-12-->
         </div>
+     <div style="clear:both"></div>    
         <?php
         if (isset($property->disclosure)) {
             if ($property->disclosure->water_heater_type) {
@@ -1105,6 +1117,7 @@
             }
         }
         ?>
+        <div style="clear:both"></div> 
         <div class="col-lg-12">
             <div class="form-group row">
                 <div class="col-md-12  col-xs-12">
@@ -1179,6 +1192,7 @@
             }
         }
         ?>
+        <div style="clear:both"></div>   
         <div class="col-lg-12">                              
             <div class="form-group row">
                 <div class="col-md-12  col-xs-12">
@@ -1246,6 +1260,7 @@
                 </div>
             </div>
         </div>
+        <div style="clear:both"></div> 
         <?php
         if (isset($property->disclosure)) {
             if ($property->disclosure->water_heater_type) {
@@ -1343,7 +1358,7 @@
                                }
                                ?> id="WSupply" >
                         <label for="WSupply">Water Supply<span id='WSupply-many'>
-                                <div class="margin-left pull-right-div">
+                                <span class="margin-left pull-right-div">
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="City-Water" <?php
                                     if (isset($waterSupplyTypes)) {
                                         foreach ($waterSupplyTypes as $waterSupplyType) {
@@ -1392,8 +1407,8 @@
                                            }
                                            ?> >
                                     <label for="oWater">Other:  </label>
-                                </div>
-                            </span> </label>
+                                </span>
+                            </span> </label> 
                     </div>
                 </div>
             </div>
@@ -1421,7 +1436,7 @@
                                }
                                ?>  id="Sewer-Disposal">
                         <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option'>  
-                                    <div class="margin-left pull-right-div">
+                                    <span class="margin-left pull-right-div">
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Sewer" <?php
                                         if (isset($sewageDisposalTypes)) {
                                             foreach ($sewageDisposalTypes as $sewageDisposalType) {
@@ -1470,7 +1485,7 @@
                                                }
                                                ?> >
                                         <label for="SDOther">Other</label>
-                                    </div>   
+                                    </span>     
                             </span>
                         </label>
                     </div>
@@ -1500,7 +1515,7 @@
                                }
                                ?> id="Gas-Supply">
                         <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many'>
-                                <div class="margin-left pull-right-div">
+                                <span class="margin-left pull-right-div">
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Utility" <?php
                                     if (isset($gasSupplyTypes)) {
                                         foreach ($gasSupplyTypes as $gasSupplyType) {
@@ -1533,11 +1548,11 @@
                                                        checked="checked"
                                                        <?php
                                                    }
-                                               }
+                                               } 
                                            }
                                            ?> >
                                     <label for="GSOther">Other:</label>
-                                </div>
+                                </span>
                             </span>
                         </label>
                     </div>
@@ -2464,7 +2479,6 @@
                                     </label>
                                 </td>
                             </tr>
-
                             <tr>
                                 <td>2. Features shared in common with adjoining land owners with joint rights and obligations for use and maintenance
                                     (e.g. - driveways, private roads, walls, fences, wells, septic systems, etc)? </td>
@@ -3130,6 +3144,7 @@
                                     </label>
                                 </td>
                             </tr>
+                            <div style="clear:both"></div> 
                             <tr>
                                 <td>18. Any "common area" (pools, tennis courts, walkways, etc), co-owned in undivided interest with others?</td>
                                 <td>
@@ -3171,6 +3186,7 @@
                                     </label>
                                 </td>
                             </tr>
+                            <div style="clear:both"></div> 
                             <tr>
                                 <td>19. Any notices of abatement or citations against the property?</td>
                                 <td>
@@ -3212,6 +3228,7 @@
                                     </label>
                                 </td>
                             </tr>
+                            <div style="clear:both"></div> 
                             <tr>
                                 <td>20. Any lawsuit(s) or proposed lawsuit(s) by or against the seller which affects or will affect the property?</td>
                                 <td>
@@ -3253,6 +3270,7 @@
                                     </label>
                                 </td>
                             </tr>
+                            <div style="clear:both"></div>                             
                             <tr>
                                 <td>21. Any system, equipment or part of the property that is being leased? (e.g. security system, water softener,
                                     satellite dish, etc.) Lease payoffs or assumptions should be addressed in the purchase contract.</td>
