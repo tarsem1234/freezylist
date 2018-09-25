@@ -215,14 +215,21 @@ Route::group(['middleware' => 'auth'],
         Route::post('store-question-set-for-buyer/{id?}', 'ContractToolBuyerController@storeQuestionSetForBuyer')->name('storeQuestionSetForBuyer');
     //sign documents buyer
         Route::get('sd-advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellersThankYouBuyer')->name('sdAdvisoryToBuyersAndSellersThankYouBuyer');
-        Route::post('disclaimer-signature', 'ContractToolBuyerController@disclaimerSignature')->name('disclaimerSignature');
         Route::get('sd-summary-key-terms-for-buyer', 'ContractToolBuyerController@sdSummaryKeyTermsForBuyer')->name('sdSummaryKeyTermsForBuyer');
         Route::get('sd-update-sale-agreement-by-buyer', 'ContractToolBuyerController@sdUpdateSaleAgreementByBuyer')->name('sdUpdateSaleAgreementByBuyer');
         Route::get('sd-thank-you-buyer-for-pd', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
         Route::get('sd-advisory-to-buyers-and-sellers', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellers')->name('sdAdvisoryToBuyersAndSellers');
         Route::get('sd-thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@sdThankyouPurchaseAgreementByBuyer')->name('sdThankyouPurchaseAgreementByBuyer');
+        Route::get('sd-lead-based-paint-hazards-update-by-buyer', 'ContractToolBuyerController@sdLeadBasedPaintHazardsUpdateByBuyer')->name('sdLeadBasedPaintHazardsUpdateByBuyer');
+        Route::get('sd-VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@sdVaFhaloanAddendumByBuyer')->name('sdVaFhaloanAddendumByBuyer');
+        Route::get('sd-thank-you-buyer-necessary-forms', 'ContractToolBuyerController@sdThankYouBuyerNecessaryForms')->name('sdThankYouBuyerNecessaryForms');
+        Route::get('sd-sale-agreement-review-by-buyer', 'ContractToolBuyerController@sdSaleAgreementReviewByBuyer')->name('sdSaleAgreementReviewByBuyer');
 
+        Route::post('advisory-signature', 'ContractToolBuyerController@advisorySignature')->name('advisorySignature');
+        Route::post('disclaimer-signature', 'ContractToolBuyerController@disclaimerSignature')->name('disclaimerSignature');
         Route::post('sale-agreement-signature', 'ContractToolBuyerController@saleAgreementSignature')->name('saleAgreementSignature');
+        Route::post('lead-based-signature', 'ContractToolBuyerController@leadBasedSignature')->name('leadBasedSignature');
+        Route::post('va-fha-addendum-signature', 'ContractToolBuyerController@vaFhaSignature')->name('vaFhaSignature');
     });
 
     Route::post('save-seller-questionnaire/{id?}', 'ContractToolSellerController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
@@ -231,7 +238,6 @@ Route::group(['middleware' => 'auth'],
     //sign documents buyer (use both offer and property_id)
     Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
 
-    Route::post('advisory-signature', 'ContractToolBuyerController@advisorySignature')->name('advisorySignature');
 
     //sign documents seller
     Route::get('sd-summary-key-terms-for-seller', 'ContractToolSellerController@sdSummaryKeyTermsForSeller')->name('sdSummaryKeyTermsForSeller');

@@ -168,6 +168,13 @@ class PropertyController extends Controller
                 return response(['cities' => $cities, 'nonUsCities' => $nonUsCities,
                     'success' => true], 200);
             }
+        } elseif($request->state_id && State::where('id', $request->state_id)->exists()){
+            $usCities = true;
+            $cities   = City::where('state_id', $request->state_id)->get();
+            $cities   = view('properties.append_cities',
+                    compact('cities','usCities'))->render();
+
+            return response(['cities' => $cities, 'success' => true], 200);
         } else {
 
             return response(['message' => 'Something went wrong.', 'success' => false],
@@ -925,25 +932,32 @@ class PropertyController extends Controller
 //        dd($request->all());
 //        $idDistrict = SchoolDistrict::where('id', $request->schoolDistrict)->first();
 //        dd($idDistrict['district']);
+        $ip = \Request::ip();
+        $latLong = \Location::get($ip);
 
         $loggedInLatitude  = 40.727504;
         $loggedInLongitude = -73.980065;
-        $radius            = 1000;
+//        $loggedInLatitude  = $latLong->latitude;
+//        $loggedInLongitude = $latLong->longitude;
+        $radius = 0;
+        if($request->radius){
+            $radius = $request->radius;
+        }
 
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
         if ($request->type == config('constant.property_type.1')) {
             $search = Property::where('property_type',
-                    config('constant.inverse_property_type.Rent'));
+                    config('constant.inverse_property_type.Rent'))->whereHas('user');
         } else {
             $search = Property::where('property_type',
-                    config('constant.inverse_property_type.Sale'));
+                    config('constant.inverse_property_type.Sale'))->whereHas('user');
         }
-//        if ($request->zip && $request->radius) {
+        if ($request->radius) {
         $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
-//        }
+        }
         if ($request->pricefrom && $request->priceto) {
             $search = $search->whereBetween('price',
                 [$request->pricefrom, $request->priceto]);

@@ -11,7 +11,21 @@
                 @include('frontend.includes.sidebar')
             </div>
             <div class="col-sm-9">
-                <div class="nested-div"> 
+                <div class="nested-div">
+
+                    <?php if($property->architechture['year_built'] < config('constant.year_built')) { ?>
+                    <div class="heading-text">
+                        <h2>Signatures Step 3 of 6: Lead-Based Paint Disclosure</h2>
+                    </div>
+                    <div class="para-text">
+                        <p class="first-child">You are well on your way!  </p>
+                        <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
+                            <li>  Please review and complete the form to the best of your knowledge.</li>
+                    </div>
+                    <div class="btns-green-blue">
+                         <a href="{{route('frontend.sdLeadBasedPaintHazardsUpdateByBuyer')}}" class="btn btn-blue">Next</a>
+                    </div><!--</btns-green-blue>-->
+                    <?php } else { ?>
                     <div class="heading-text">
                         <h2>Signatures Step 6 of 6: Purchase and Sale Agreement</h2>
                     </div>
@@ -32,6 +46,7 @@
                     <div class="btns-green-blue">
                          <a href="{{route('frontend.sdUpdateSaleAgreementByBuyer')}}" class="btn btn-blue">Next</a> 
                     </div><!--</btns-green-blue>-->
+                    <?php } ?>
                 </div>
             </div>
         </div><!--</col>-->

@@ -499,12 +499,14 @@ return[
         2 => 'property disclaimer',
         3 => 'advisory to buyers and sellers',
         4 => 'sale agreement',
+        5 => 'VA FHA loan addendum',
     ],
     'inverse_signature_type' => [
         'lead based' => 1,
         'property disclaimer' => 2,
         'advisory to buyers and sellers' => 3,
         'sale agreement' => 4,
+        'VA FHA loan addendum' => 5,
     ],
     'seller_questionnaire' => [
         1 => 'Yes',

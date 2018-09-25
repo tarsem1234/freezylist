@@ -286,10 +286,11 @@ class OfferController extends Controller
     public function recievedViewOffer(Request $request)
     {
         $isAgreement = false;
+        $isPartnerSigned = false;
         $owner       = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
-                    'rentAgreement',
+                    'rentAgreement','buyerQuestionnarie',
                     'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
@@ -299,13 +300,18 @@ class OfferController extends Controller
             }
         } elseif ($request->type == config('constant.property_type.2')) {
             $offer = SaleOffer::where('id', $request->offer_id)
-                    ->with(['property', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                    ->with(['property', 'buyerQuestionnaire' , 'saleAgreement', 'sale_counter_offers' => function($query) {
                             $query->latest();
                         }])->first();
             if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
                 != 0) {
                 $isAgreement = true;
             }
+//            if(isset($offer->buyerQuestionnaire) && $offer->buyerQuestionnaire->partners){
+//
+//                $partners = User::whereIn('id',$offer->buyerQuestionnaire->partners)->get();
+//                        dd($offer->buyerQuestionnaire->partners);
+//            }
         }
         $offerArray = [
             'offer_id' => $offer->id,
