@@ -135,7 +135,7 @@ body {
                         padding-left: 0;
                         padding-bottom:18px;
                         ul {
-                            margin-bottom: 3px !important;
+                            margin-bottom: 0 !important;
                         }
                         .formField,.form-content {
                             select,input {
@@ -143,7 +143,7 @@ body {
                                 border: 1px solid #dedede;
                                 box-sizing: border-box; 
                                 background-color: rgba(26, 192, 236, 0);
-                                height: 41px; 
+                                height: 44px; 
                                 color: #8c8c83;
                                 font-size: 14px; 
                                 font-weight: 600; 

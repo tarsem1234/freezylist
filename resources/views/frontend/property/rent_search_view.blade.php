@@ -48,7 +48,20 @@
                                     <?php } ?>
                                 </select>
                             </div> 
-                        </div> 
+                        </div>
+                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                            <div class="formField">
+                                <select class="form-control" name="city" id="city">
+                                    <option value="" selected ="selected">Select City</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
+                            <div class="formField input_container">
+                                <input type="text" class="form-control" name="zip" placeholder="Zip Code" value="" id="country_id">
+                                <ul id="country_list_id"></ul>
+                            </div>
+                        </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
@@ -202,12 +215,6 @@
                                     <option value="6 to 12 Months"> 6-12 Month</option>
                                     <option value="More than 1 Year"> &gt; 1 Year  </option>
                                 </select>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 formItem"> 
-                            <div class="formField input_container">
-                                <input type="text" class="form-control" name="zip" placeholder="Address & Zip Code" value="" id="country_id">
-                                <ul id="country_list_id"></ul>
                             </div>
                         </div>
                     </div>
@@ -420,101 +427,117 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script>
-                                    $(document).ready(function () {
+$(document).ready(function () {
 
-                                        $('select').select2();
-                                        $('form').validate();
+    $('select').select2();
+    $('form').validate();
 
-                                        $('.btn-search button').click(function () {
-                                            $('#searchAction').submit();
-                                        });
+    $('.btn-search button').click(function () {
+        $('#searchAction').submit();
+    });
 
-                                        $("#limit").change(function () {
-                                            var limVal = $("#limit").val();
-                                            console.log(limVal);
-                                        });
+    $("#limit").change(function () {
+        var limVal = $("#limit").val();
+        console.log(limVal);
+    });
 
-                                        $('.btn-clear-filters').click(function () {
-                                            $('.form-search-property input').val('');
-                                            $(".form-search-property select").prop('selectedIndex', 0);
-                                            $('select').select2();
-                                        });
+    $('.btn-clear-filters').click(function () {
+        $('.form-search-property input').val('');
+        $(".form-search-property select").prop('selectedIndex', 0);
+        $('select').select2();
+    });
 
-                                        function initMap(searchArray) {
-                                            var latLongArr = [];
-                                            $.each(searchArray, function (i, val) {
-                                                latLongArr.push({
-                                                    lat: val.latitude,
-                                                    lng: val.longitude
-                                                });
-                                            });
+    function initMap(searchArray) {
+        var latLongArr = [];
+        $.each(searchArray, function (i, val) {
+            latLongArr.push({
+                lat: val.latitude,
+                lng: val.longitude
+            });
+        });
 
-                                            var map = new google.maps.Map(document.getElementById("map"), {
-                                                center: new google.maps.LatLng(42.73, -70.34),
-                                                zoom: 6,
-                                                mapTypeId: google.maps.MapTypeId.ROADMAP
-                                            });
+        var map = new google.maps.Map(document.getElementById("map"), {
+            center: new google.maps.LatLng(42.73, -70.34),
+            zoom: 6,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        });
 
-                                            for (var i = 0, length = latLongArr.length; i < length; i++) {
-                                                var data = latLongArr[i],
-                                                        latLng = new google.maps.LatLng(data.lat, data.lng);
-                                                var marker = new google.maps.Marker({
-                                                    position: latLng,
-                                                    map: map
-                                                });
-                                            }
-                                        }
-                                        var searchArray = <?php
-                                if (isset($search)) {
-                                    echo json_encode($search);
-                                } else {
-                                    echo "null";
-                                }
-                                ?>;
-                                        if (searchArray != null) {
-                                            initMap(searchArray);
-                                        }
+        for (var i = 0, length = latLongArr.length; i < length; i++) {
+            var data = latLongArr[i],
+                    latLng = new google.maps.LatLng(data.lat, data.lng);
+            var marker = new google.maps.Marker({
+                position: latLng,
+                map: map
+            });
+        }
+    }
+    var searchArray = <?php
+    if (isset($search)) {
+        echo json_encode($search);
+    } else {
+        echo "null";
+    }
+    ?>;
+    if (searchArray != null) {
+        initMap(searchArray);
+    }
 
+    //    google.maps.event.addDomListener(window, 'load', initMap);
 
-                                        //    google.maps.event.addDomListener(window, 'load', initMap);
+    $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
+        var $this = $(this);
+        $('.' + $this.attr('data-show')).hide().siblings().show();
+    });
 
-                                        $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
-                                            var $this = $(this);
-                                            $('.' + $this.attr('data-show')).hide().siblings().show();
-                                        });
+    $(".btn-less-filters").click(function () {
+        $(".less-filter").hide();
+    });
+    $(".btn-more-filters").click(function () {
+        $(".less-filter").show();
+    });
 
-                                        $(".btn-less-filters").click(function () {
-                                            $(".less-filter").hide();
-                                        });
-                                        $(".btn-more-filters").click(function () {
-                                            $(".less-filter").show();
-                                        });
+    $(document).on('click', '.btn-list-view', function () {
+        $(".list-view").show();
+        $(".map-view").hide();
+    });
+    $(document).on('click', '.btn-map-view', function () {
+        $(".map-view").show();
+        $(".list-view").hide();
+    });
 
-                                        $(document).on('click', '.btn-list-view', function () {
-                                            $(".list-view").show();
-                                            $(".map-view").hide();
-                                        });
-                                        $(document).on('click', '.btn-map-view', function () {
-                                            $(".map-view").show();
-                                            $(".list-view").hide();
-                                        });
+    <?php if (isset($search)) { ?>
+        $(".map-view,list-view").show();
+        $(".btn-search").click(function (e) {
+            //                                                e.preventDefault();
+            $(".map-view,list-view").show();
+        });
+        $('.filter-image').show();
+        $('.filter-image').click(function () {
+            $('.form-search-property,.btn-clear-less-more-filetrs').toggle();
+            $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
+            $(".map-view,.list-view").addClass("margin-top");
 
-<?php if (isset($search)) { ?>
-                                            $(".map-view,list-view").show();
-                                            $(".btn-search").click(function (e) {
-                                                //                                                e.preventDefault();
-                                                $(".map-view,list-view").show();
-                                            });
-                                            $('.filter-image').show();
-                                            $('.filter-image').click(function () {
-                                                $('.form-search-property,.btn-clear-less-more-filetrs').toggle();
-                                                $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
-                                                $(".map-view,.list-view").addClass("margin-top");
+        });
+    <?php } ?>
+        
+    $("#state").change(function(e){
+        e.preventDefault();
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.citySearch') }}",
+            data: {
+                state_id: parseInt($('#state option').filter(':selected').val())
+            },
+            success: function(response){
+                $('#city').children('option').remove();
+                $('#city').append(response.cities);
+            },
+            error: function (error) {
+            }
+        });
+    });
 
-                                            });
-<?php } ?>
-
-                                    });
+});
 </script>
 
 @endsection

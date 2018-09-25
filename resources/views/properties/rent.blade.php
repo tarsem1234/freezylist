@@ -3,6 +3,11 @@
 @section('after-styles')
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
+<style>
+    .file_error {
+        padding-bottom: 5px;
+    }
+</style>
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
         <div class="row">
@@ -174,11 +179,13 @@
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
                                                     <div class="new-img-area">
                                                         <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                        <span class="file_error error">File size is greater than 1MB</span>
                                                     </div>
                                                     @else
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
                                                     <div class="new-img-area">
                                                         <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                        <span class="file_error error">File size is greater than 1MB</span>
                                                     </div>
                                                     @endif
                                                 </div>
@@ -526,8 +533,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
     <div class="new-img-area">
-        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+        <input class="files form-control more-option" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="riksha">
         <span class="delete-image">&#10005</span>
+        <span class="file_error error">File size is greater than 1MB</span>
     </div>
 </script>
 <script>
@@ -547,14 +555,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                             return false;
                         }
                     }
-                },
-                "images[]": {
-                    filesize: 5
-                }
-            },
-            messages: {
-                "images[]": {
-                    filesize: "Please select image less than 1MB"
                 }
             },
             errorPlacement: function (error, element) {
@@ -570,10 +570,25 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             }
         });
-        
-        jQuery.validator.addMethod('filesize', function (value, element, param) {
-            return this.optional(element) || (element.files[0].size <= param)
-        }, jQuery.validator.format('File size must be less than {0}'));
+
+        // validate image size on form submit
+        $("form").submit(function (e) {
+            var file_size = $('.files')[0].files[0].size;
+            if (file_size > 1000000) {
+                $(".file_error").show();
+                return false;
+            }
+            return true;
+        });
+
+        // validate image size on change
+        $(".files").change(function () {
+            var file_size = $(this)[0].files[0].size;
+            if (file_size > 1000000) {
+                $(this).siblings(".file_error").show();
+            }
+            $(this).siblings(".file_error").hide();
+        });
 
         //find and get stored districts.
         var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";
@@ -626,13 +641,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
-
-//        $("#upload_photo").bind('change', function(){
-//            var photo_size = (this.files[0].size);
-//            if(photo_size > 1000000){
-//                alert('large');
-//            }
-//        });
 
     });
 </script>

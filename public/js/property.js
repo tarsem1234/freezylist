@@ -36,6 +36,14 @@ $(document).on('click', '.more-button', function (e) {
         $('.delete-image').on('click', function (event) {
             $(this).parent('.new-img-area').remove();
         });
+        
+        $(".files").change(function () {
+            var file_size = $(this)[0].files[0].size;
+            if (file_size > 1000000) {
+                $(this).siblings(".file_error").show();
+            }
+            $(this).siblings(".file_error").hide();
+        });
     }
 });
 
