@@ -1090,8 +1090,9 @@ class PropertyController extends Controller
 
     public function propertyDetails($id, $type = "")
     {
-        if (Property::find($id)) {
+        if (Property::where('id',$id)->whereHas('user')->exists()) {
             $property                = Property::where('id', $id)
+                    ->whereHas('user')
                     ->with(['user', 'favorites', 'architechture',
                         'images',
                         'availability' => function($q) {

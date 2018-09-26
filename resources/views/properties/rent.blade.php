@@ -178,13 +178,13 @@
                                                     @if(isset($property) && !empty($property->images))
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
                                                     <div class="new-img-area">
-                                                        <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                         <span class="file_error error">File size is greater than 1MB</span>
                                                     </div>
                                                     @else
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
                                                     <div class="new-img-area">
-                                                        <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                         <span class="file_error error">File size is greater than 1MB</span>
                                                     </div>
                                                     @endif
@@ -533,7 +533,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
     <div class="new-img-area">
-        <input class="files form-control more-option" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="riksha">
+        <input class="files form-control more-option" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" id="upload_photo<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="riksha">
         <span class="delete-image">&#10005</span>
         <span class="file_error error">File size is greater than 1MB</span>
     </div>
@@ -573,16 +573,19 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
-            var file_size = $('.files')[0].files[0].size;
-            if (file_size > 1000000) {
-                $(".file_error").show();
-                return false;
+            var length = $('.tmpImage').length;
+            for (var i = 0; i < length; i++) {
+                var file_size = $('#upload_photo'+i)[0].files[0].size;
+                if (file_size > 1000000) {
+                    $('#upload_photo'+i).siblings(".file_error").show();
+                    return false;
+                }
             }
             return true;
         });
 
         // validate image size on change
-        $(".files").change(function () {
+        $('.files').change(function () {
             var file_size = $(this)[0].files[0].size;
             if (file_size > 1000000) {
                 $(this).siblings(".file_error").show();

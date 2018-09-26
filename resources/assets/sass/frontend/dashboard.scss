@@ -1028,7 +1028,8 @@ td.active {
         } 
     }
 }   
-.error {  
+span.error,
+label.error {  
     display: none;
     font-size: 12.5px; 
     color: #ff0000;

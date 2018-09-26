@@ -14,7 +14,7 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.async=true;
+        js.async = true;
         js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
@@ -105,8 +105,8 @@
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
                 <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
             </div>
-            <div class="fb-share-button" data-href="https://www.facebook.com/" data-layout="button_count" data-size="large" data-mobile-iframe="true">
-                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.facebook.com%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
+            <div class="fb-share-button" data-href="http://freezylist.lusites.xyz" data-layout="button_count" data-size="small" data-mobile-iframe="true">
+                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Ffreezylist.lusites.xyz%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
             </div>
         </div>
     </div>

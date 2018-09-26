@@ -10,13 +10,11 @@ use Auth;
 class FavoriteController extends Controller {
 
     public function index() {
-        if (Auth::check()) {
-            $favorites = Favorite::where('user_id', Auth::id())->whereHas('property')->with(['property' => function($query) {
-                            $query->with('images', 'architechture');
-                        }, 'user'])->get();
+        $favorites = Favorite::where('user_id', Auth::id())->whereHas('property')->whereHas('property.user')->with(['property' => function($query) {
+                        $query->with('images', 'architechture');
+                    }, 'user'])->get();
 
-            return view('frontend.favorite.index', compact('favorites'));
-        }
+        return view('frontend.favorite.index', compact('favorites'));
     }
 
     public function favoriteStore($id) {

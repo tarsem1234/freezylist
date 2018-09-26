@@ -43,7 +43,7 @@
                                                     <?php
                                                     if (isset($favorite->property) && $favorite->property->images->count()) {
                                                             ?>
-                                                            <img src="{{asset("uploads/".$favorite->property->images[0]->image)}}"  class="img-responsive" alt="profile photo">
+                                                            <img src="{{asset("storage/".$favorite->property->images[0]->image)}}"  class="img-responsive" alt="profile photo">
                                                             <?php
                                                     } else {
                                                         ?>
@@ -80,7 +80,7 @@
                                                                 List Price : {{$favorite->property->price??"NA"}}
                                                             </td>
                                                             <td class="black">
-                                                                <a href="">more info</a>
+                                                                <a href="{{ route('frontend.propertyDetails',$favorite->property->id)  }}">more info</a>
                                                             </td>
                                                         </tr>
                                                     </tbody>
