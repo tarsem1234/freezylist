@@ -12,7 +12,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="row">  
+                        <div class="row">
                             <div class="col-md-12">
                                 <h4 class="pull-left">Sign Documents</h4>                          
                             </div>
@@ -21,18 +21,23 @@
                                 <table class="table table-striped ">
                                     <thead>
                                         <tr>
-                                        <th>Primary Buyer</th>
-                                        <th>Offer To</th>
-                                        <th>Listing Type</th>
-                                        <th>Action</th>
+                                            <th>Primary Buyer</th>
+                                            <th>Offer To</th>
+                                            <th>Listing Type</th>
+                                            <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody><tr data-id="171">
-                                        <td>Buyer One</td>
-                                        <td>Seller One</td>
-                                        <td>Sale</td>
-                                        <td class="blue-text"><a href="#">View &amp; Sign Documents</a></td>
+                                    <tbody>
+                                        <?php if(isset($buyers) && count($buyers)>0) {
+                                            foreach($buyers as $buyer) {
+                                            ?>
+                                        <tr>
+                                            <td>{{getFirstLastName($buyer->saleOffer->buyer)}}</td>
+                                            <td>{{getFirstLastName($buyer->saleOffer->seller)}}</td>
+                                            <td>Sale</td>
+                                            <td class="blue-text"><a href="{{route('frontend.signOffersSaleReplyBuyer',$buyer->id)}}">View &amp; Sign Documents</a></td>
                                         </tr>
+                                        <?php } } ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

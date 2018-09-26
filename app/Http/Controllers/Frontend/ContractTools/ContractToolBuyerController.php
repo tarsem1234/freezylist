@@ -16,6 +16,7 @@ use App\Models\RentOffer;
 use App\Models\UpdateSaleAgreementBysellerContract;
 use App\Models\BuyerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
+use App\Models\Access\User\User;
 use App\Models\Signature;
 use Session;
 use Auth;
@@ -496,17 +497,59 @@ class ContractToolBuyerController extends Controller
             compact('offer'));
     }
 
+    public function signOffersSaleReplyBuyer($id)
+    {
+        $buyer = BuyerQuestionnaire::where('id',$id)->whereHas('saleOffer')->first();
+        if($buyer){
+            $owner = User::where('id', $buyer->saleOffer->owner_id)->with(['business_profile','user_profile'])->first();
+                $offer = SaleOffer::where('id', $buyer->saleOffer->id)->with(['property',
+                        'saleAgreement',
+                        'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }])->first();
+//            dd($offer);
+            $isAgreement = false;
+            if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
+                != 0) {
+                $isAgreement = true;
+            }
+            $offerArray = [
+                'offer_id' => $offer->id,
+                'type' => $offer->property->property_type
+            ];
+    //        dd($offer->toArray());
+            $this->_forgetPropertyOffer();
+            $this->_setPropertyOffer($offerArray, $offer->property_id);
+
+            return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_reply_buyer',
+            compact('offer','owner'));
+        }
+        return redirect()->back();
+    }
+
+    private function _forgetPropertyOffer()
+    {
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+    }
+
+    private function _setPropertyOffer($offerArray, $propertyId = null)
+    {
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $propertyId);
+    }
+
     private function _savesignature($request, $offerArray, $ip, $signature,
                                     $type)
     {
-        $signature                 = new Signature;
-        $signature->offer_id       = $offerArray['offer_id'];
-        $signature->user_id        = Auth::id();
-        $signature->signature_type = $type;
-        $signature->ip             = $ip;
-        $signature->signature      = $request->signature;
+        $signatureNew                 = new Signature;
+        $signatureNew->offer_id       = $offerArray['offer_id'];
+        $signatureNew->user_id        = Auth::id();
+        $signatureNew->signature_type = $type;
+        $signatureNew->ip             = $ip;
+        $signatureNew->signature      = $signature->user_profile->electronic_signature;
 
-        if ($signature->save()) {
+        if ($signatureNew->save()) {
 
             return response(['success' => true, 'signature' => $signature], 200);
         }
@@ -528,6 +571,7 @@ class ContractToolBuyerController extends Controller
             return response(['success' => true, 'signature' => $signature], 200);
         }
         $type = config('constant.inverse_signature_type.advisory to buyers and sellers');
+        $signature = User::where('id',Auth::id())->first();
 
         return $this->_savesignature($request, $offerArray, $ip, $signature,
                 $type);

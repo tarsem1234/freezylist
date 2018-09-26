@@ -50,16 +50,11 @@
                                         <div class="buyer-details-div">
                                             <div class="form-group">
                                                 <label>BUYER NAME:</label>
-                                                <input id="city" class="form-control" id="" value="<?php
-                                                if (isset($offer->buyer->user_profile)) {
-                                                    $firstName  = $offer->buyer->user_profile->first_name;
-                                                    $middleName = $offer->buyer->user_profile->middle_name;
-                                                    $lastName   = $offer->buyer->user_profile->last_name;
-                                                    if ($middleName) {
-                                                        echo $firstName." ".$middleName." ".$lastName;
-                                                    } else {
-                                                        echo $firstName." ".$lastName;
-                                                    }
+                                                <input id="main-buyer-name" class="form-control" id="" value="<?php
+                                                if (isset($offer->buyer->user_profile) && $offer->buyer->user_profile) {
+                                                    echo $offer->buyer->user_profile->electronic_signature;
+                                                } else{
+                                                    echo getFullName($offer->buyer);
                                                 }
                                                 ?>" readonly="readonly">
                                                 <label>BUYER SIGNATURE:</label>
@@ -96,18 +91,11 @@
                                                 foreach($allPartners as $partner){
                                                     $partnerProfile = getPartnerProfile($partner);
                                                 ?>
-                                            <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
+                                            <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                                                     <label>BUYER NAME:</label>
                                                     <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
                                                     if (isset($partnerProfile->user_profile) && $partnerProfile->user_profile) {
-                                                        $firstName  = $partnerProfile->user_profile->first_name;
-                                                        $middleName = $partnerProfile->user_profile->middle_name;
-                                                        $lastName   = $partnerProfile->user_profile->last_name;
-                                                        if ($middleName) {
-                                                            echo $firstName." ".$middleName." ".$lastName;
-                                                        } else {
-                                                            echo $firstName." ".$lastName;
-                                                        }
+                                                        echo $partnerProfile->user_profile->electronic_signature;
                                                     } else {
                                                         echo getFullName($partnerProfile);
                                                     }
@@ -115,7 +103,7 @@
                                                     <label>BUYER SIGNATURE:</label>
                                                     <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($partnerProfile->signature) && $partnerProfile->signatures) ? $partnerProfile->signatures->signature:"" }}">
                                                     <!-- signature-modal -->
-                                                    @if(Auth::id() == $partner && count($offer->signature) == 0)
+                                                    @if(Auth::id() == $partner && $offer->signature->user_id != Auth::id())
                                                     <div class="signature">
                                                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $partnerProfile->id + 7; ?>">Affix Signature</button>
                                                         <!-- Modal -->
@@ -126,7 +114,7 @@
                                                                     <h4 class="modal-title">freezylist.lusites.xyz says</h4>
                                                                     <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>
                                                                     <div class="btns-green-blue text-center small-buttons">
-                                                                        <button type="button" class="button btn btn-green" id="sd-buyer-signature-ok-<?= $partnerProfile->id + 7; ?>" data-dismiss="modal">Ok</button>
+                                                                        <button type="button" class="button btn btn-green" id="sd-buyer-signature-ok-<?= $partnerProfile->id + 7; ?>" onclick="addSignature({{$partnerProfile->id}})" data-dismiss="modal">Ok</button>
                                                                         <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                                     </div>
                                                                 </div>
@@ -155,14 +143,9 @@
                                                 <label>SELLER NAME:</label>
                                                 <input id="city" class="form-control" id="" value="<?php
                                                 if (isset($offer->seller->user_profile)) {
-                                                    $firstName  = $offer->seller->user_profile->first_name;
-                                                    $middleName = $offer->seller->user_profile->middle_name;
-                                                    $lastName   = $offer->seller->user_profile->last_name;
-                                                    if ($middleName) {
-                                                        echo $firstName." ".$middleName." ".$lastName;
-                                                    } else {
-                                                        echo $firstName." ".$lastName;
-                                                    }
+                                                        echo $offer->seller->user_profile->electronic_signature;
+                                                } else {
+                                                    echo getFullName($offer->seller);
                                                 }
                                                 ?>" readonly="readonly">
                                                 <label>SELLER SIGNATURE:</label>
@@ -186,14 +169,7 @@
                                         <label>SELLER NAME:</label>
                                         <input id="sd-buyer-name" class="form-control" value="<?php
                                         if (isset($sellerPartnerProfile->user_profile) && $sellerPartnerProfile->user_profile) {
-                                            $firstName  = $sellerPartnerProfile->user_profile->first_name;
-                                            $middleName = $sellerPartnerProfile->user_profile->middle_name;
-                                            $lastName   = $sellerPartnerProfile->user_profile->last_name;
-                                            if ($middleName) {
-                                                echo $firstName." ".$middleName." ".$lastName;
-                                            } else {
-                                                echo $firstName." ".$lastName;
-                                            }
+                                                echo $partnerProfile->user_profile->electronic_signature;
                                         } else {
                                             echo getFullName($sellerPartnerProfile);
                                         }
@@ -243,32 +219,27 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
-    $(document).ready(function () {
-
-        $('#sd-buyer-signature-ok').on('click', function (e) {
-            e.preventDefault();
-            var signature = "{{$offer->seller->user_profile->electronic_signature}}";
+        function addSignature(id){
             $.ajax({
                 type: "post",
                 url: "{{ route('frontend.advisorySignature') }}",
                 data: {
-                    signature: signature,
+                    id: id,
                 },
                 success: function (response) {
                     if (response.signature) {
                         var date = moment(response.signature.created_at).format('YYYY-MM-DD');
                         var time = moment(response.signature.created_at).format('hh:mm a');
-                        $('#sd-buyer-ip').val(response.signature.ip);
-                        $('#sd-buyer-time').val(time);
-                        $('#sd-buyer-date').val(date);
+                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip+18181);
+                        $('#sd-buyer-time-'+(id+7)).val(time);
+                        $('#sd-buyer-date-'+(id+7)).val(date);
                     }
-                    $('#sd-buyer-signature').val(signature).css('color', '#ff0000');
+                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
                     $('.signature-button').remove();
                 },
                 error: function (error) {
                 }
             });
-        });
-    });
+        }
 </script>
 @endsection

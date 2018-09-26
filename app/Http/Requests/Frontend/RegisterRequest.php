@@ -25,7 +25,6 @@ class RegisterRequest extends Request
     public function rules()
     {
         $rules = [
-            'email' => 'required|email|unique:users',
             'password' => 'required|min:6|confirmed',
             'state' => 'required',
             'county' => 'required',
@@ -33,6 +32,15 @@ class RegisterRequest extends Request
             'zip_code' => 'required',
             'phone_no' => 'required',
         ];
+        if ($this->savedTime && $this->code) {
+            $rules += [
+                'email' => 'required|email'
+            ];
+        } else {
+            $rules += [
+                'email' => 'required|email|unique:users'
+            ];
+        }
         if ($this->user_type == config('constant.user_type.3')) {
             $rules += [
                 'name' => 'required',

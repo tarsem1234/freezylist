@@ -326,13 +326,11 @@ class OfferController extends Controller
 
     public function viewOffers(Request $request)
     {
-        if (Auth::check()) {
-            $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
-            $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
+        $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
+        $offer = SaleOffer::where('id', $request->offer_id)->with('sale_counter_offers')->first();
 
-            return view('frontend.offer.offer_view',
-                ['offer' => $offer, 'owner' => $owner]);
-        }
+        return view('frontend.offer.offer_view',
+            ['offer' => $offer, 'owner' => $owner]);
     }
 
     public function acceptOffer($id)

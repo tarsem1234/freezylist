@@ -2,14 +2,12 @@
 @section ('title', ('Sales'))
 @section('content')
 <div class="col-md-9 col-sm-9">
-    @if($owner->business_profile)
+    @if(isset($owner->business_profile) && $owner->business_profile)
     <h4>Offer To : {{ $owner->business_profile->company_name }}</h4>
-    @endif
-    @if($owner->user_profile)
+    @else(isset($owner->user_profile) && $owner->user_profile)
     <h4>Offer To : {{ $owner->user_profile->full_name }}</h4>
     @endif
     <div class="jumbotron" id="mymessagesviewreply-box">
-        {{-- dd($offer->toArray()) --}}
         <table>
             <tbody>
                 <tr>

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Frontend\ContractTools;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\BuyerQuestionnaire;
+use Auth;
 
 class SignDocumentsController extends Controller
 {
@@ -15,7 +17,13 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsBuyer()
     {
-        return view('frontend.partners_sign_documents.sign_documents_buyer');
+        $buyers = BuyerQuestionnaire::where('partners', Auth::id())
+                ->whereHas('saleOffer')->whereHas('user')->with(['saleOffer' => function($query) {
+                    $query->where('closed', 0);
+                },'user'])->get();
+//                dd($buyers);
+        return view('frontend.partners_sign_documents.sign_documents_buyer',
+            compact('buyers'));
     }
 
     public function signDocumentsSeller()

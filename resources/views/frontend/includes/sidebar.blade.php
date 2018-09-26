@@ -103,6 +103,11 @@
                             </a>
                         </li>
                         <li>
+                            <a id="sign-documents"  href="{{ route('frontend.partnersSignDocuments') }}">
+                                <span class="icons-dashboard"><i class="fa fa-pencil" aria-hidden="true"></i></span>Sign Documents
+                            </a>
+                        </li>
+                        <li>
                             <a id="logout" href="{{ route('frontend.auth.logout') }}" >
                                 <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout
                             </a>

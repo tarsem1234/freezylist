@@ -317,6 +317,18 @@ function getFullName($user = null)
             ?? $user->full_name;
     return ucfirst($name);
 }
+function getFirstLastName($user = null)
+{
+    $user = $user ?? Auth::User();
+    if(isset($user->user_profile)){
+        $name = $user->user_profile->first_name . ' ' . $user->user_profile->last_name;
+    } elseif($user->business_profile){
+        $name = $user->business_profile->company_name;
+    } else {
+        $name = $user->full_name;
+    }
+    return ucfirst($name);
+}
 //function sendMail($request, $subject)
 //{
 //    $to       = $request->email;
