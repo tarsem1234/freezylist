@@ -51,13 +51,19 @@
             <li class="{{ active_class(Active::checkUriPattern('admin/services*')) }} ">
                <a href="{{ route('admin.services.index') }}">
                   <i class="fa fa-server" aria-hidden="true"></i>
-                  <span>Service</span>
+                  <span>Service</span> 
                </a>
             </li>
             <li class="{{ active_class(Active::checkUriPattern('admin/pages*')) }} ">
                <a href="{{ route('admin.pages.index') }}">
                   <i class="fa fa-file-text" aria-hidden="true"></i>
-                  <span>CMS</span>
+                  <span>CMS</span> 
+               </a>
+            </li>
+            <li class="{{ active_class(Active::checkUriPattern('admin/auto-email-logs')) }} ">  
+               <a href="{{ route('admin.autoEmailLogs') }}"> 
+                  <i class="fa fa-envelope"></i> 
+                  <span>Auto-Email Logs</span>  
                </a>
             </li>
             <li class="{{ active_class(Active::checkUriPattern('admin/document-listing*')) }} ">

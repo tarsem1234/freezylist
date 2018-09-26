@@ -3,30 +3,73 @@ body{
 }
 input#profile_image:focus {
     outline: none;
+}
+.register-page .browser {
+    min-width: 264px;
+    float: left;
+    width: 100%;
 } 
-.selector, x:-moz-any-link, x:default { 
-    .rent-page .files::after {
-        opacity: 1;
+
+/*****************************************
+  upload button styles
+******************************************/
+.file-upload {
+	position: relative;
+	display: inline-block;
+}
+
+.file-upload__label {
+  display: block;
+  padding: 1em 2em;
+  color: #fff;
+  background: #25bbe2; 
+  border-radius: .4em;
+  transition: background .3s;
+  
+  &:hover {
+     cursor: pointer;
+     background: #000;
+  }
+}
+    
+.file-upload__input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 1;
+    width:0;
+    height: 100%;
+    opacity: 0;
+    text-align: center;
+}
+
+
+
+
+    .browser::after {   
+        opacity: 0;  
         content: "Browser";
         display: inline-block;
         position: absolute;
         height: auto;
         left: 0;
-        border-radius: 20px;
+        border-radius: 8px;
         background-color: #27bbe3;
         z-index: 11111;
         color: #fff;
-        padding: 11px 28px !important; 
+        padding: 12px 27px !important;  
         font-size: 14px;
-        font-weight: 800; 
+        font-weight: 800;  
         top: 0px;
-    }
+        min-width: 100px;
+    } 
     @media screen and (max-width: 420px) {
         .listing .green::before {
             display: none;
         } 
-    }
-}  
+    }  
 p{
     word-wrap: break-word;
 }
@@ -247,7 +290,7 @@ input[type=number]::-webkit-outer-spin-button {
 -webkit-margin-after: 0;
 -webkit-margin-start: 0;
 -webkit-margin-end: 0;
--webkit-padding-start: 0;
+-webkit-padding-start: 0; 
 }
 /*checkbox*/
 

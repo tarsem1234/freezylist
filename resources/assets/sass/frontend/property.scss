@@ -2,9 +2,12 @@
 @import "dashboard.scss";
 body {
     background-color: #fff !important;
-}
+} 
+.hidden_item {
+        display: none;
+    }
 .rent-page{
-    padding-bottom: 30px;
+    padding-bottom: 30px; 
     .panel {
         border: none !important;
         -webkit-box-shadow:none !important;
@@ -78,27 +81,6 @@ body {
         label { 
             margin-bottom: 0;
         }
-    }
-    .files{
-        opacity:1;  
-        position: relative;
-        z-index: 1;
-    }
-    .files::after{ 
-        opacity: 1;
-        content: "Browser";
-        display: inline-block;
-        position: absolute;
-        height: auto;
-        left: 0;
-        border-radius: 20px;
-        background-color: #27bbe3;
-        z-index: 11111;
-        color: #fff;
-        padding: 11px 26px;
-        font-size: 14px;
-        font-weight: 800;
-        top: 0px;
     }
     input[type="file"]:focus, input[type="radio"]:focus, input[type="checkbox"]:focus {
         outline: 0px auto -webkit-focus-ring-color;

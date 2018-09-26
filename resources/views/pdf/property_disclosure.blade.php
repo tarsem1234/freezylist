@@ -80,13 +80,17 @@
            padding: 0.2em;
          }
           /** Define the checkbox rules **/ 
-          .checkbox{
-              margin-bottom: 10px; 
+          .checkbox{ 
+              margin-bottom: 20px; 
+              clear: both; 
           }
+          .checkbox label{ 
+              padding-top: 5px;
+          }
+          
          input[type=checkbox] {
-           display: none;
-         }
-
+           display: none;  
+         } 
          input[type=checkbox] + label:before {
            content: "\2714";
            border: 0.1em solid #000;
@@ -99,8 +103,8 @@
            vertical-align: bottom;
            color: transparent;
            transition: .2s;
-           margin-right: 10px;
-           margin-top: 0px; 
+           margin-right:10px;   
+           margin-top: 0px;  
          }
 
          input[type=checkbox] + label:active:before {
@@ -195,7 +199,7 @@
             border-radius: 5px;
             border: 1px solid #999;
             margin: 0 10px;
-            max-width: 90px;
+            min-width: 120px; 
             max-height: 22px;
         }   
         .mr-top{
@@ -928,8 +932,8 @@
             </div><!--col-md-12-->
         </div>
         <div class="form-group"  style="width:100%;">
-            <div  style="width:100px; float: left;">
-                <span class="checkbox">
+            <div>
+                <span class="checkbox" style="width:100px; float: left;"> 
                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         foreach ($propertyIncludes as $propertyInclude) {
@@ -943,7 +947,7 @@
                            ?>  id="Pool" >
                     <label for="Pool">Pool  </label>
                 </span>
-                <div id="Pool-option"  style="width:700px; float: left;"> 
+                <div id="Pool-option"  style="width:700px; float: left; margin-top:10px;">   
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.In-ground')) {
@@ -953,7 +957,8 @@
                                }
                            }
                            ?> id="In-ground" >
-                    <label for="In-ground">In-ground </label>
+                    <label for="In-ground"  style="color:#6d6a69;">In-ground </label>
+                    <span style="margin-left: 15px;"> 
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.Above-ground')) {
@@ -963,14 +968,15 @@
                                }
                            }
                            ?> id="Above-ground">
-                    <label for="Above-ground">Above-ground </label>
+                    <label for="Above-ground"  tyle="color:#6d6a69;">Above-ground </label>
+                    </span> 
                 </div> 
             </div><!--col-md-12-->
         </div>
 <div style="clear:both"></div> 
-        <div class="form-group"  style="width:100%;">
+        <div class="form-group"  style="width:100%;"> 
             <div>
-                <span class="checkbox"  style="width:100px; float: left;">
+                <span class="checkbox"  style="width:150px; float: left;">
                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         foreach ($propertyIncludes as $propertyInclude) {
@@ -982,9 +988,9 @@
                                }
                            }
                            ?> id="Garage">
-                    <label for="Garage">Garage</label>
+                    <label for="Garage">Garage</label>  
                 </span>  
-                <span id="Garage-option"  style="width:900px; float: left;">
+                <span id="Garage-option"  style="width:900px; float: left;  margin-top: 10px;">   
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Attached')) {
@@ -994,8 +1000,8 @@
                                }
                            }
                            ?> id="Attached">
-                    <label for="Attached">Attached </label>
-
+                    <label for="Attached"style="color:#6d6a69;">Attached </label>
+                   <span style="margin-left: 15px;"> 
                     <input type="radio"  disabled="disabled"  <?php
                     if (isset($property->disclosure)) {
                         if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Not Attached')) {
@@ -1005,7 +1011,8 @@
                                }
                            }
                            ?>  id="Not-Attached">
-                    <label for="Not-Attached"> Not Attached</label>
+                    <label for="Not-Attached" style="color:#6d6a69;"> Not Attached</label> 
+                   </span>
                 </span> 
             </div>
         </div><!--col-md-12-->
@@ -1122,7 +1129,7 @@
             <div class="form-group row">
                 <div class="col-md-12  col-xs-12">
                     <div class="checkbox">
-                        <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
+                        <input type="checkbox" disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                         if (isset($propertyIncludes)) {
                             foreach ($propertyIncludes as $propertyInclude) {
                                 if ($propertyInclude == "Central Heating") {
@@ -1149,7 +1156,7 @@
                                                }
                                            }
                                            ?>  id="Electric">
-                                    <label for="Electric">Electric</label>
+                                    <label for="Electric" style="color:#6d6a69;">Electric</label> 
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                     if (isset($waterHeaterTypes)) {
                                         if (isset($waterHeaterTypes)) {
@@ -1163,7 +1170,7 @@
                                                }
                                            }
                                            ?> id="Gas" >
-                                    <label for="Gas">Gas</label>
+                                    <label for="Gas"  style="color:#6d6a69;">Gas</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" <?php
                                     if (isset($waterHeaterTypes)) {
                                         if (isset($waterHeaterTypes)) {
@@ -1175,9 +1182,9 @@
                                                        }
                                                    }
                                                }
-                                           }
+                                           } 
                                            ?> id="Other">
-                                    <label for="Other">Other:</label>
+                                    <label for="Other"  style="color:#6d6a69;">Other:</label>
                                 </span>
                             </span>
                         </label>
@@ -1224,7 +1231,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="AirElectric">Electric</label>
+                                    <label for="AirElectric"  style="color:#6d6a69;">Electric</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="AirGas" <?php
                                     if (isset($centralAirConditioningTypes)) {
                                         if (isset($centralAirConditioningTypes)) {
@@ -1238,7 +1245,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="AirGas">Gas</label>
+                                    <label for="AirGas"  style="color:#6d6a69;">Gas</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="AirOther" <?php
                                     if (isset($centralAirConditioningTypes)) {
                                         if (isset($centralAirConditioningTypes)) {
@@ -1252,7 +1259,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="AirOther">Other:</label>
+                                    <label for="AirOther"  style="color:#6d6a69;">Other:</label>
                                 </span>
                             </span>
                         </label>
@@ -1300,7 +1307,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="WHElectric">Electric</label>
+                                    <label for="WHElectric"  style="color:#6d6a69;">Electric</label>
                                     <input type="checkbox" disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHGas" <?php
                                     if (isset($waterHeaterTypes)) {
                                         if (isset($waterHeaterTypes)) {
@@ -1314,7 +1321,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="WHGas">Gas</label>
+                                    <label for="WHGas"  style="color:#6d6a69;">Gas</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left"   disabled="disabled" id="WHOther" <?php
                                     if (isset($waterHeaterTypes)) {
                                         if (isset($waterHeaterTypes)) {
@@ -1328,7 +1335,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="WHOther">Other:(solar, tankless, etc): </label>
+                                    <label for="WHOther"  style="color:#6d6a69;">Other:(solar, tankless, etc): </label>
                                 </span>
                             </span></label>
                     </div>
@@ -1370,7 +1377,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="City-Water">City Water </label>
+                                    <label for="City-Water"  style="color:#6d6a69;">City Water </label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Privatew"<?php
                                     if (isset($waterSupplyTypes)) {
                                         foreach ($waterSupplyTypes as $waterSupplyType) {
@@ -1382,7 +1389,7 @@
                                                }
                                            }
                                            ?>  >
-                                    <label for="Privatew"> Private Well</label>
+                                    <label for="Privatew"  style="color:#6d6a69;"> Private Well</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Shared"<?php
                                     if (isset($waterSupplyTypes)) {
                                         foreach ($waterSupplyTypes as $waterSupplyType) {
@@ -1394,7 +1401,7 @@
                                                }
                                            }
                                            ?>  >
-                                    <label for="Shared">Shared Well</label>
+                                    <label for="Shared"  style="color:#6d6a69;">Shared Well</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="oWater" <?php
                                     if (isset($waterSupplyTypes)) {
                                         foreach ($waterSupplyTypes as $waterSupplyType) {
@@ -1406,7 +1413,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="oWater">Other:  </label>
+                                    <label for="oWater"  style="color:#6d6a69;">Other:  </label>
                                 </span>
                             </span> </label> 
                     </div>
@@ -1448,7 +1455,7 @@
                                                    }
                                                }
                                                ?> >
-                                        <label for="Sewer">CitySewer</label>  
+                                        <label for="Sewer"  style="color:#6d6a69;">CitySewer</label>  
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Septic" <?php
                                         if (isset($sewageDisposalTypes)) {
                                             foreach ($sewageDisposalTypes as $sewageDisposalType) {
@@ -1460,7 +1467,7 @@
                                                    }
                                                }
                                                ?> >
-                                        <label for="Septic">Septic Tank</label>
+                                        <label for="Septic"  style="color:#6d6a69;">Septic Tank</label>
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="STEP" <?php
                                         if (isset($sewageDisposalTypes)) {
                                             foreach ($sewageDisposalTypes as $sewageDisposalType) {
@@ -1472,19 +1479,19 @@
                                                    }
                                                }
                                                ?> >
-                                        <label for="STEP">STEP System  </label>
+                                        <label for="STEP"  style="color:#6d6a69;">STEP System  </label>
                                         <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="SDOther" <?php
                                         if (isset($sewageDisposalTypes)) {
                                             foreach ($sewageDisposalTypes as $sewageDisposalType) {
                                                 if ($sewageDisposalType == "SDOther") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
+                                                           <?php 
                                                        }
                                                    }
                                                }
                                                ?> >
-                                        <label for="SDOther">Other</label>
+                                        <label for="SDOther" style="color:#6d6a69;">Other</label>
                                     </span>     
                             </span>
                         </label>
@@ -1514,7 +1521,7 @@
                                    }
                                }
                                ?> id="Gas-Supply">
-                        <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many'>
+                        <label for="Gas-Supply"  style="margin-top:5px; margin-right: 20px;">Gas Supply<span id='Gas-Supply-many'>  
                                 <span class="margin-left pull-right-div">
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Utility" <?php
                                     if (isset($gasSupplyTypes)) {
@@ -1527,7 +1534,7 @@
                                                }
                                            }
                                            ?> >
-                                    <label for="Utility">Utility</label>
+                                    <label for="Utility" style="color:#6d6a69;">Utility</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="Propane-Tank" <?php
                                     if (isset($gasSupplyTypes)) {
                                         foreach ($gasSupplyTypes as $gasSupplyType) {
@@ -1539,7 +1546,7 @@
                                                }
                                            }
                                            ?>>
-                                    <label for="Propane-Tank"> Propane Tank</label>
+                                    <label for="Propane-Tank" style="color:#6d6a69;"> Propane Tank</label>
                                     <input type="checkbox" class="margin-left" class="margin-left"disabled="disabled"  class="styled-checkbox margin-left" id="GSOther" <?php
                                     if (isset($gasSupplyTypes)) {
                                         foreach ($gasSupplyTypes as $gasSupplyType) {
@@ -1551,7 +1558,7 @@
                                                } 
                                            }
                                            ?> >
-                                    <label for="GSOther">Other:</label>
+                                    <label for="GSOther" style="color:#6d6a69;">Other:</label>
                                 </span>
                             </span>
                         </label>

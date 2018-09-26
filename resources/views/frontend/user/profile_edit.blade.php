@@ -34,8 +34,8 @@
                                 <div id="target" style="display:none;" class="row mr-top">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                                         <div class="form-group">
-                                            <div class="">
-                                                <input type="file" name="profile_image" id="profile_image" class="files form-control more-option">
+                                            <div class="files">  
+                                                <input type="file" name="profile_image" id="profile_image" class="form-control more-option">
                                             </div>
                                         </div>
                                     </form>

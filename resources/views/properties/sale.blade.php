@@ -19,7 +19,6 @@
         <div class="row">
             <div class="">
                 <div class="panel panel-default">
-                    <!--<div class="panel-heading"></div>-->
                     <div class="panel-body">
                         @if(isset($property))
                         {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
@@ -136,13 +135,13 @@
                                             <div class="formField form-group upload-img-area">
                                                 @if(isset($property) && !empty($property->images))
                                                 <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                <div class="new-img-area">
-                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                <div class="new-img-area">  
+                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
                                                 </div>
                                                 @else
                                                 <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                <div class="new-img-area">
-                                                    <input class="files form-control more-option" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                <div class="new-img-area">  
+                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                 </div>
                                                 @endif
                                             </div>
@@ -155,20 +154,6 @@
                                     </div>
                                     @endif
                                     <!--------------------------------->
-
-
-                                    <!--                                    <div class="upload_photo_property pull-left">
-
-                                                                        </div>
-                                                                        <div class="choose-button">
-                                                                            <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                                        </div>-->
-
-                                    <!--<div class="choose-button">
-                                    <label><span                style="color: Red;"></span></label>
-                                    <input class="files" name="images[]" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" ari                a-required="true">
-                                     </div>-->
-
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add" id="saleAdd">Add More</a></label></div>
                                     <div  class="contents"></div>
                                     <div class="height10"></div>
