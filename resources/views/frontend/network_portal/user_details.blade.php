@@ -41,13 +41,12 @@
                             </div>                                                       
                             @if(isset($user->business_profile))
                             <div class="user_rating text-center row" id="user_rating" v-cloak>
-                                <div id="overall-rating mr-top"></div>
                                 <div class="col-md-12">                                     
                                     <div class="btns-green-blue mr-top">
-                                        <button class="btn button btn-green" @click="showRatingBox=true" v-if="allowedToRate=='true'">Rate business</button>
+                                        <button class="btn button btn-green" @click="showRatingBox=true">{{$userRating ? "Edit Review" : "Rate business"}}</button>
                                         <a class="btn button btn-blue" href="{{route("frontend.userReviews", $user->id)}}">Reviews</a>
                                     </div>
-                                    <div class="rating-box" v-show="showRatingBox" v-if="allowedToRate=='true'">
+                                    <div class="rating-box" v-show="showRatingBox">
                                         <h5 class="profile-usertitle-name"><b>Your Rating</b></h5>   
                                         <div id="rating"></div> 
                                         <div class="btns-green-blue mr-top">
@@ -59,50 +58,45 @@
                                     </div> 
                                 </div> 
                             </div>
-                            @endif
-                            
+
+
                             <div class="row"> 
                                 <div class="rating-div">
                                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"> 
                                         <div class="average-rating text-center">
-<!--                                            <span id="rating"></span> -->
-                                            <i aria-hidden="true" class="fa fa-star"></i>
-                                            <i aria-hidden="true" class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
-                                            <i aria-hidden="true" class="fa fa-star-o"></i>
-                                            <i aria-hidden="true" class="fa fa-star-o"></i>
+                                            <div id="your-rating"></div>
                                             <p>Your Rating</p> 
                                         </div>
                                     </div>
-                                    
+
                                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12  text-center recommendations">  
-                                        <button type="submit" class="btn btn-like"><i class="fa fa-thumbs-up fa-lg"></i> Recommend </button>
-                                        <p> 0 Recommendations</p>
+                                        @if(!$recommended)
+                                        <a class="btn btn-like" href="{{route('frontend.recommendBusiness', $user->id)}}"><i class="fa fa-thumbs-up fa-lg"></i> Recommend </a>
+                                        <p> {{$recommendations}} Recommendations</p>
+                                        @else
+                                        You and {{$recommendations-1}} other recommended this
+                                        @endif
                                     </div>
 
                                     <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12"> 
                                         <div class="average-rating text-center"> 
-                                            <i aria-hidden="true" class="fa fa-star"></i>
-                                            <i aria-hidden="true" class="fa fa-star"></i>                                            
-                                            <i aria-hidden="true" class="fa fa-star"></i>
-                                            <i aria-hidden="true" class="fa fa-star"></i>
-                                            <i class="fa fa-star-half-o" aria-hidden="true"></i>
+                                            <div id="overall-rating"></div>
                                             <p>Overall Rating</p>
                                         </div>
                                     </div>                  
                                 </div>                                
                             </div>
-                            
+                            @endif
                             <div class="profile-usermenu">
                                 <ul class="nav">
                                     <li>
                                         <p><span class="heading-head">Name: </span>
-                                    @if($user->user_profile)
-                                    {{$user->user_profile->full_name}}
-                                    @elseif($user->business_profile)
-                                    {{$user->business_profile->company_name}}
-                                    @endif
-                                    </p>
+                                            @if($user->user_profile)
+                                            {{$user->user_profile->full_name}}
+                                            @elseif($user->business_profile)
+                                            {{$user->business_profile->company_name}}
+                                            @endif
+                                        </p>
                                     </li>
 
                                     <?php if (isset($user->business_profile)) { ?>
@@ -137,14 +131,14 @@
                                     @if($user->user_profile)
                                     <li>
                                         <p> <span class="heading-head">Interests:</span>
-                                    <?php if ($user->user_profile->user_interests->count()) { ?>
-                                        @foreach($user->user_profile->user_interests as $interest)
-                                        <span class="alert alert-info interest-buttons">{{ config('constant.interests.'.$interest->interest_type) }}</span>
-                                        @endforeach
-                                    <?php } else { ?>
-                                        NA
-                                    <?php } ?> 
-                                    </p>
+                                            <?php if ($user->user_profile->user_interests->count()) { ?>
+                                                @foreach($user->user_profile->user_interests as $interest)
+                                                <span class="alert alert-info interest-buttons">{{ config('constant.interests.'.$interest->interest_type) }}</span>
+                                                @endforeach
+                                            <?php } else { ?>
+                                                NA
+                                            <?php } ?> 
+                                        </p>
                                     </li>
                                     <li>
                                         <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
@@ -202,15 +196,14 @@
         el: "#user_rating",
         data: {
             showRatingBox: false,
-            rating: {review: '', rating: 0},
+            rating: {review: '{{$userRating->review ?? ""}}', rating: '{{$userRating->rating ?? 0}}'},
             overAllRating: "{{$user->rating}}",
             reviewTextInvalid: false,
-            allowedToRate: "{{$allowedToRate}}"
+            userRating: <?= json_encode($userRating ?? [], JSON_FORCE_OBJECT) ?>,
         },
         methods: {
             resetToDefault() {
                 this.showRatingBox = false;
-                this.rating = {review: '', rating: 0};
             },
             submitReview() {
                 if (this.rating.review == '') {
@@ -222,27 +215,25 @@
                     axios.post("{{route('frontend.rateUser')}}", this.rating).then(function (response) {
                         vr.overAllRating = response.data.rating;
                         vr.renderOverAllRating();
-                        vr.allowedToRate = false;
                         window.location.reload();
                     });
                 }
             },
             renderOverAllRating() {
                 var r = this.overAllRating;
-                $('#overall-rating').starrr({
-                    rating: r,
-                    readOnly: true
-                });
+                $('#overall-rating').starrr({rating: r, readOnly: true});
             }
         },
         mounted() {
             this.renderOverAllRating();
             var vr = this;
             $('#rating').starrr({
+                rating: vr.rating.rating,
                 change(e, v) {
                     vr.rating.rating = v;
                 }
             });
+            $('#your-rating').starrr({rating: vr.rating.rating, readOnly: true});
         }
     });
 </script>

@@ -1209,7 +1209,7 @@ class PropertyController extends Controller
     function getAvailability(Request $request)
     {
         return $this->searchAvailability($request->get('id'),
-                $request->get('search'));
+                $request->get('search'))->availability->load('user');
     }
 
     function destroyAvailability($id)

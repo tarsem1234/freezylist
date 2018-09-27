@@ -54,57 +54,58 @@
                                             <div class="row"> 
                                                 <div class="form-group col-md-6"> 
                                                     <label>Year</label>
-                                                    <select class="form-control" v-model="search.selectedYear" @change="refreshItems()">
+                                                    <select class="form-control year-filter" name="selected-year" v-model="search.selectedYear" @change="refreshItems()">
                                                         <option v-for="year in years" v-bind:value="year">@{{year}}</option>
                                                     </select>
                                                 </div>
                                                 <div class="form-group col-md-6">
                                                     <label>Month</label>
-                                                    <select class="form-control" v-model="search.selectedMonth" @change="refreshItems()">
+                                                    <select class="form-control year-filter" name="selected-month" v-model="search.selectedMonth" @change="refreshItems()">
                                                         <option v-for="month in months" v-bind:value="month.key">@{{month.value}}</option>
                                                     </select>
 
                                                 </div> <br>
-                                                <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
-
+                                                <div class="text-center">
+                                                    <i class="fa fa-spin fa-spinner fa-2x" v-if="loadingItems"></i>
+                                                </div>
                                                 <div class="col-md-12">
                                                     <div class="table-responsive">  
-                                                    <table class="table table-bordered avalability_table">
-                                                        <thead>
-                                                            <tr>
-                                                            <th>#</th>
-                                                            <th>Date</th>
-                                                            <th>Start Time</th>
-                                                            <th>End Time</th>
-                                                            <th>Action</th>
-                                                            <th>Accepted By</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody v-if="items.length > 0">
-                                                            <tr v-for="(item, i) in items">
-                                                            <td>@{{i+1}}</td>
-                                                            <td>@{{item.date}}</td>
-                                                            <td>@{{formatTime(item.start_time)}}</td>
-                                                            <td>@{{formatTime(item.end_time)}}</td>
-                                                            <td>
-                                                                <a
-                                                                    class="btn btn-danger btn-sm delete_avl" 
-                                                                    v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
-                                                                    <i class="fa fa-times"></i> Remove
-                                                                </a>
-                                                            </td>
-                                                            <td>
-                                                            <span v-if="!item.user_id">NA</span>
-                                                            <span v-else>@{{item.user.full_name}} (@{{item.user.email}})</span>
-                                                            </td>
-                                                            </tr>
-                                                        </tbody>
-                                                        <tbody v-else>
-                                                            <tr>
-                                                            <td colspan="6" class="no-data">No Records Found</td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                        <table class="table table-bordered avalability_table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>#</th>
+                                                                    <th>Date</th>
+                                                                    <th>Start Time</th>
+                                                                    <th>End Time</th>
+                                                                    <th>Action</th>
+                                                                    <th>Accepted By</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody v-if="items.length > 0">
+                                                                <tr v-for="(item, i) in items">
+                                                                    <td>@{{i+1}}</td>
+                                                                    <td>@{{item.date}}</td>
+                                                                    <td>@{{formatTime(item.start_time)}}</td>
+                                                                    <td>@{{formatTime(item.end_time)}}</td>
+                                                                    <td>
+                                                                        <a
+                                                                            class="btn btn-danger btn-sm delete_avl" 
+                                                                            v-bind:href="'{{url('property/delete_availability/')}}/'+item.id">
+                                                                            <i class="fa fa-times"></i> Remove
+                                                                        </a>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span v-if="!item.user_id">NA</span>
+                                                                        <span v-else>@{{item.user.full_name}} (@{{item.user.email}})</span>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                            <tbody v-else>
+                                                                <tr>
+                                                                    <td colspan="6" class="no-data">No Records Found</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div> 
@@ -118,19 +119,17 @@
                 </div><!--col-9-->
             </div><!--row--> 
         </div><!--container-->
-      </div><!--row--> 
-   </div><!--container--> 
-        @endsection
-        @section('after-scripts')
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
-        <script>
-$(document).ready(function () {
-    $('select').select2();
-});
+    </div><!--row--> 
+</div><!--container--> 
+@endsection
+@section('after-scripts')
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+<script>
 var items = <?= json_encode($property->availability->load('user')) ?>;
 $(function () {
+    $('select').select2();
     $('#calendar').fullCalendar({
         header: {
             left: 'title',
@@ -167,18 +166,19 @@ var vueEl = new Vue({
                 times.push({time: time.format(), display: time.format('h:mm a')});
                 time.add(30, 'm');
             }
-            return times; 
+            return times;
         },
         setEndTimes() {
             this.avl.end_time = '';
             this.end_times = this.times();
+            $('[name=end_time]').select2();
         },
         refreshItems() {
             this.loadingItems = true;
             var ref = this;
             axios.post("{{route('frontend.property.getAvailabilities')}}", {id: "{{$property->id}}", search: this.search}).then(function (res) {
                 ref.loadingItems = false;
-                ref.items = res.data.availability;
+                ref.items = res.data;
             });
         },
         formatTime(time) {
@@ -196,7 +196,19 @@ var vueEl = new Vue({
         }
     }
 });
-        </script>
-        @endsection
+$('[name=start_time]').on('select2:select', function (e) {
+    $('[name=end_time]').select2('close');
+    vueEl.avl.start_time = $(this).val();
+    vueEl.setEndTimes();
+});
+$('.year-filter').on('select2:select', function (e) {
+    if ($(this).attr('name') == 'selected-year')
+        $('[name=selected-month]').val('01').trigger('change');
+    vueEl.search.selectedYear = $('[name=selected-year]').val();
+    vueEl.search.selectedMonth = $('[name=selected-month]').val();
+    vueEl.refreshItems();
+});
+</script>
+@endsection
 
 

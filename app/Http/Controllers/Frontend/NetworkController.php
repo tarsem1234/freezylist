@@ -8,6 +8,7 @@ use App\Models\State;
 use App\Models\Network;
 use App\Models\Access\User\User;
 use Auth;
+use App\Models\Recommendation;
 
 class NetworkController extends Controller {
 
@@ -134,9 +135,10 @@ class NetworkController extends Controller {
             $network = Network::where('from_user_id', Auth::id())
                             ->where('to_user_id', $id)->first();
 
-            $ratings = $user->ratings()->where('from_user_id', Auth::id())->count();
-            $allowedToRate = $ratings > 0 ? "false" : "true";
-            return view('frontend.network_portal.user_details', compact('user', 'network', 'allowedToRate'));
+            $userRating = $user->ratings()->where('from_user_id', Auth::id())->first();
+            $recommended = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
+            $recommendations = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->get()->count();
+            return view('frontend.network_portal.user_details', compact('user', 'network', 'allowedToRate', 'userRating', 'recommended', 'recommendations'));
         }
         return redirect()->back();
     }
@@ -243,6 +245,20 @@ class NetworkController extends Controller {
             }
             return response(['success' => false, 'messege' => 'Rating failed.'], 500);
         }
+    }
+
+    public function recommendBusiness($userId) {
+        $user = User::find($userId);
+        if (!$user && !isset($user->business_profile))
+            return redirect()->back()->withFlashDanger('User not found');
+        $recommended = Recommendation::where(['user_id' => $userId, 'from_user_id' => Auth::id()])->first();
+        if ($recommended)
+            return redirect()->back()->withFlashDanger('You already recommended this');
+        $recommend = new Recommendation;
+        $recommend->user_id = $userId;
+        $recommend->from_user_id = Auth::id();
+        if ($recommend->save())
+            return redirect()->back()->withFlashSuccess('Recommended Successfully!!');
     }
 
 }

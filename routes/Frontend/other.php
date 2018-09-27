@@ -30,6 +30,8 @@ Route::middleware('auth')->group(function() {
     /* Rating */
     Route::post('business/rate_user', 'MessageController@rateUser')->name('rateUser');
     Route::get('business/reviews/{id}', 'MessageController@userReviews')->name('userReviews');
+    /* Recommendation */
+    Route::get('business/recommend/{id}', 'NetworkController@recommendBusiness')->name('recommendBusiness');
 });
 
 Route::match(['get', 'post'], 'xmlfeed', "XmlFeedController@index")->name('xmlfeed');

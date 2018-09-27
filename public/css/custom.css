@@ -263,7 +263,7 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
 [v-cloak] > * { display:none }
 [v-cloak]::before { content: "loading…"; text-align: center }
 .user_rating a.fa, .table-user-rating a.fa {
-    color: #f2b01e  !important;
+    color: #FDC91B !important;
     margin:10px 5px  !important;
     background-color: transparent;
     font-size: 25px;

@@ -51,7 +51,7 @@ class MessageController extends Controller {
     }
 
     public function rateUser(Request $request) {
-        $rating = new ProfileRating;
+        $rating = ProfileRating::where(['from_user_id' => Auth::id(), 'user_id' => $request->get('user_id')])->first() ?? new ProfileRating;
         $rating->review = $request->get('review', Null);
         $rating->user_id = $request->get('user_id', 0);
         $rating->rating = $request->get('rating', 0);
