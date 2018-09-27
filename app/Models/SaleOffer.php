@@ -51,8 +51,12 @@ class SaleOffer extends Model
     {
         return $this->hasOne('App\Models\UpdateSaleAgreementBysellerContract','offer_id');
     }
-    public function signature()
+//    public function signature()
+//    {
+//        return $this->hasOne('App\Models\Signature','offer_id');
+//    }
+    public function signatures()
     {
-        return $this->hasOne('App\Models\Signature','offer_id');
+        return $this->hasMany('App\Models\Signature','offer_id');
     }
 }

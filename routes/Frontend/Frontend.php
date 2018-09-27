@@ -127,6 +127,12 @@ Route::group(['middleware' => 'auth'],
 //    ajax for storing property image
     Route::get('property-image', 'PropertyController@propertyImageStore')->name('propertyImageStore');
 
+    Route::get('received-documents', 'MyDocumentsController@receivedDocuments')->name('receivedDocuments');
+    Route::get('sent-documents', 'MyDocumentsController@sentDocuments')->name('sentDocuments');
+    Route::get('received-document-details', 'MyDocumentsController@receivedDocumentDetails')->name('receivedDocumentDetails');
+    Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
+    Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocument');
+
     //Favorites
     Route::get('favorites', 'FavoriteController@index')->name('favorites');
     Route::get('favorite/store/{id}', 'FavoriteController@favoriteStore')->name('favorite.store');
@@ -179,6 +185,8 @@ Route::group(['middleware' => 'auth'],
 
     //Review Offer from Buyer Side
         Route::get('disclosure-by-buyer-update', 'ContractToolBuyerController@disclosureByBuyerUpdate')->name('disclosureByBuyerUpdate');
+        //sign document
+        Route::get('sd-thank-you-seller-for-pd', 'ContractToolSellerController@sdThankYouSellerForPd')->name('sdThankYouSellerForPd');
         });
         //check Offer session through (middleware)
     Route::group(['middleware' => 'checkOfferValues'],
@@ -216,7 +224,6 @@ Route::group(['middleware' => 'auth'],
     //sign documents buyer
         Route::get('sd-advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellersThankYouBuyer')->name('sdAdvisoryToBuyersAndSellersThankYouBuyer');
         Route::get('sd-summary-key-terms-for-buyer', 'ContractToolBuyerController@sdSummaryKeyTermsForBuyer')->name('sdSummaryKeyTermsForBuyer');
-        Route::get('sd-update-sale-agreement-by-buyer', 'ContractToolBuyerController@sdUpdateSaleAgreementByBuyer')->name('sdUpdateSaleAgreementByBuyer');
         Route::get('sd-thank-you-buyer-for-pd', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
         Route::get('sd-advisory-to-buyers-and-sellers', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellers')->name('sdAdvisoryToBuyersAndSellers');
         Route::get('sd-thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@sdThankyouPurchaseAgreementByBuyer')->name('sdThankyouPurchaseAgreementByBuyer');
@@ -224,6 +231,7 @@ Route::group(['middleware' => 'auth'],
         Route::get('sd-VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@sdVaFhaloanAddendumByBuyer')->name('sdVaFhaloanAddendumByBuyer');
         Route::get('sd-thank-you-buyer-necessary-forms', 'ContractToolBuyerController@sdThankYouBuyerNecessaryForms')->name('sdThankYouBuyerNecessaryForms');
         Route::get('sd-sale-agreement-review-by-buyer', 'ContractToolBuyerController@sdSaleAgreementReviewByBuyer')->name('sdSaleAgreementReviewByBuyer');
+        Route::get('sd-update-sale-agreement', 'ContractToolBuyerController@sdUpdateSaleAgreement')->name('sdUpdateSaleAgreement');
 
 
         Route::post('advisory-signature', 'ContractToolBuyerController@advisorySignature')->name('advisorySignature');
@@ -231,6 +239,16 @@ Route::group(['middleware' => 'auth'],
         Route::post('sale-agreement-signature', 'ContractToolBuyerController@saleAgreementSignature')->name('saleAgreementSignature');
         Route::post('lead-based-signature', 'ContractToolBuyerController@leadBasedSignature')->name('leadBasedSignature');
         Route::post('va-fha-addendum-signature', 'ContractToolBuyerController@vaFhaSignature')->name('vaFhaSignature');
+
+        //sign documents seller
+        Route::get('sd-summary-key-terms-for-seller', 'ContractToolSellerController@sdSummaryKeyTermsForSeller')->name('sdSummaryKeyTermsForSeller');
+        Route::get('sd-advisory-to-buyers-and-sellers-sellers', 'ContractToolSellerController@sdAdvisoryToBuyersAndSellersSellers')->name('sdAdvisoryToBuyersAndSellersSellers');
+        Route::get('sd-advisory-to-buyers-and-sellers-thank-you', 'ContractToolSellerController@sdAdvisoryToBuyersAndSellersThankYou')->name('sdAdvisoryToBuyersAndSellersThankYou');
+        Route::get('sd-disclosure-by-seller-update', 'ContractToolSellerController@sdDisclosureBySellerUpdate')->name('sdDisclosureBySellerUpdate');
+        Route::get('sd-lead-based-paint-hazards-update-by-seller', 'ContractToolSellerController@sdLeadBasedPaintHazardsUpdateBySeller')->name('sdLeadBasedPaintHazardsUpdateBySeller');
+        Route::get('sd-thank-you-seller-necessary-forms', 'ContractToolSellerController@sdThankYouSellerNecessaryForms')->name('sdThankYouSellerNecessaryForms');
+        Route::get('sd-VA-FHA-loan-addendum-by-seller', 'ContractToolSellerController@sdVaFhaloanAddendumBySeller')->name('sdVaFhaloanAddendumBySeller');
+        Route::get('sd-sale-agreement-review-by-seller', 'ContractToolSellerController@sdSaleAgreementReviewBySeller')->name('sdSaleAgreementReviewBySeller');
     });
         Route::get('sign-offers-sale-reply-buyer/{id}', 'ContractToolBuyerController@signOffersSaleReplyBuyer')->name('signOffersSaleReplyBuyer');
 
@@ -241,12 +259,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
 
 
-    //sign documents seller
-    Route::get('sd-summary-key-terms-for-seller', 'ContractToolSellerController@sdSummaryKeyTermsForSeller')->name('sdSummaryKeyTermsForSeller');
-    Route::get('sd-advisory-to-buyers-and-sellers-sellers', 'ContractToolSellerController@sdAdvisoryToBuyersAndSellersSellers')->name('sdAdvisoryToBuyersAndSellersSellers');
-    Route::get('sd-advisory-to-buyers-and-sellers-thank-you', 'ContractToolSellerController@sdAdvisoryToBuyersAndSellersThankYou')->name('sdAdvisoryToBuyersAndSellersThankYou');
-    Route::get('sd-disclosure-by-seller-update', 'ContractToolSellerController@sdDisclosureBySellerUpdate')->name('sdDisclosureBySellerUpdate');
-    Route::get('sd-thank-you-seller-for-pd', 'ContractToolSellerController@sdThankYouSellerForPd')->name('sdThankYouSellerForPd');
+        //sign documents seller
     Route::get('sd-update-sale-agreement', 'ContractToolSellerController@sdUpdateSaleAgreement')->name('sdUpdateSaleAgreement');
     Route::get('sd-thankyou-purchase-agreement', 'ContractToolSellerController@sdThankyouPurchaseAgreement')->name('sdThankyouPurchaseAgreement');
 

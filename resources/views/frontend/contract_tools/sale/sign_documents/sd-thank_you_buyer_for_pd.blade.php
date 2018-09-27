@@ -20,7 +20,9 @@
                     <div class="para-text">
                         <p class="first-child">You are well on your way!  </p>
                         <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
+                        <ul>
                             <li>  Please review and complete the form to the best of your knowledge.</li>
+                        </ul>
                     </div>
                     <div class="btns-green-blue">
                          <a href="{{route('frontend.sdLeadBasedPaintHazardsUpdateByBuyer')}}" class="btn btn-blue">Next</a>

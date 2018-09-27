@@ -137,9 +137,13 @@
                         <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) {
                             ?>
                             @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                            <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
+                                <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                             @else
-                            <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
+                                @if(Auth::id() == $offer->owner_id)
+                                <a href="{{route('frontend.sdSummaryKeyTermsForSeller')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
+                                @else
+                                <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
+                                @endif
                             @endif
                         <?php } ?>
                         <a href="{{URL::previous()}}" type="button" class="btn btn-default mar-left">Back</a>
