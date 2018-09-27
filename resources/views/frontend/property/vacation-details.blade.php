@@ -105,8 +105,8 @@
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
                 <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
             </div>
-            <div class="fb-share-button" data-href="http://freezylist.lusites.xyz" data-layout="button_count" data-size="small" data-mobile-iframe="true">
-                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Ffreezylist.lusites.xyz%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
+            <div class="fb-share-button" data-href="{{route('frontend.vacationDetails', $vacation->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
+                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.vacationDetails', $vacation->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
             </div>
         </div>
     </div>

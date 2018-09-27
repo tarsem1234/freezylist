@@ -117,17 +117,16 @@
         <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
             <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
         </div>
-        <div class="fb-share-button" data-href="http://freezylist.lusites.xyz" data-layout="button_count" data-size="small" data-mobile-iframe="true">
-            <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Ffreezylist.lusites.xyz%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
-        </div>
+        <div class="fb-share-button" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
+            <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.propertyDetails',$property->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
+        </div> 
     </div>
 </div>
 <div class="row map-view sale-rent-detail">
     <div class="col-sm-12 img-map">
         <!--<div id="map"></div>-->
         <iframe width="100%" height="100%" frameborder="0" style="border:0"
-                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs
-                &q={{$property->street_address}}" allowfullscreen>
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&q={{$property->street_address}}" allowfullscreen>
         </iframe>
     </div>
 </div>

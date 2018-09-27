@@ -4,10 +4,10 @@
             <div class="container">
                 <div class=" left-side">
                     <ul>
-                        <li><a href="https://www.facebook.com/freezylist"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                        <li><a href="https://twitter.com/freezylist"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCdkFbK7DqO7JjwwpLU8oWQ"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
-                        <li><a href="#"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.facebook.com/freezylist" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                        <li><a href="https://twitter.com/freezylist" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.youtube.com/channel/UCCdkFbK7DqO7JjwwpLU8oWQ" target="_blank"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
+                        <li><a href="#" target="_blank"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
                         <li class="info-freezylist-com">
                             <a href="#">
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>

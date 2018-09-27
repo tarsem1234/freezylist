@@ -10,7 +10,7 @@
          <div class="small-box bg-aqua">
             <div class="inner">
                <h3>{{ $users??"0" }}</h3>
-               <p>Total User</p>
+               <p>Active User</p>
             </div>
             <div class="icon">
                <i class="fa fa-users"></i>
@@ -23,7 +23,7 @@
          <div class="small-box bg-green">
             <div class="inner">
                <h3>{{ $businessUsers??"0" }}</h3>
-               <p>Total Business User</p>
+               <p>Active Business User</p>
             </div>
             <div class="icon">
                <i class="fa fa-users"></i>
@@ -36,7 +36,7 @@
          <div class="small-box bg-purple">
             <div class="inner">
                <h3>{{ $adminUsers??"0" }}</h3>
-               <p>Total Admin User</p>
+               <p>Active Admin User</p>
             </div>
             <div class="icon">
                <i class="fa fa-users"></i>

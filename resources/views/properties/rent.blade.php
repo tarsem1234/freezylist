@@ -180,12 +180,14 @@
                                                     <div class="new-img-area">
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                         <span class="file_error error">File size is greater than 1MB</span>
+                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
                                                     </div>
                                                     @else
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
                                                     <div class="new-img-area">
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                         <span class="file_error error">File size is greater than 1MB</span>
+                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
                                                     </div>
                                                     @endif
                                                 </div>
@@ -536,6 +538,7 @@
         <input class="files form-control more-option" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" id="upload_photo<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="riksha">
         <span class="delete-image">&#10005</span>
         <span class="file_error error">File size is greater than 1MB</span>
+        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
     </div>
 </script>
 <script>
@@ -574,24 +577,47 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         // validate image size on form submit
         $("form").submit(function (e) {
             var length = $('.tmpImage').length;
+            var imageErrors = 0;
             for (var i = 0; i < length; i++) {
-                var file_size = $('#upload_photo'+i)[0].files[0].size;
+                var file_size = $('#upload_photo' + i)[0].files[0].size;
+
                 if (file_size > 1000000) {
-                    $('#upload_photo'+i).siblings(".file_error").show();
-                    return false;
+                    imageErrors++;
+                    $('#upload_photo' + i).siblings(".file_error").show();
+                } else {
+                    $('#upload_photo' + i).siblings(".file_error").hide();
+                }
+
+                var fileUpload = $('#upload_photo' + i)[0];
+                var reader = new FileReader();
+                reader.readAsDataURL(fileUpload.files[0]);
+                reader.onload = function (e) {
+                    var image = new Image();
+                    image.src = e.target.result;
+                    image.onload = function () {
+                        var height = this.height;
+                        var width = this.width;
+                        if (height > 1024 || width > 1024) {
+                            $(fileUpload).siblings('.dimension_error').show();
+                            imageErrors++;
+                        }
+                        $(fileUpload).siblings('.dimension_error').hide();
+                    }
                 }
             }
-            return true;
+            if (imageErrors > 0)
+                return false;
         });
 
         // validate image size on change
-        $('.files').change(function () {
-            var file_size = $(this)[0].files[0].size;
-            if (file_size > 1000000) {
-                $(this).siblings(".file_error").show();
-            }
-            $(this).siblings(".file_error").hide();
-        });
+//        $('.files').change(function () {
+//            var file_size = $(this)[0].files[0].size;
+//            if (file_size > 1000000) {
+//                $(this).siblings(".file_error").show();
+//            }
+//            $(this).siblings(".file_error").hide();
+//        });
+
 
         //find and get stored districts.
         var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";
