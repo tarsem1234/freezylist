@@ -11,10 +11,7 @@
             <div class="pull-left info">
                <p>{{ access()->user()->full_name }}</p>
                <!-- Status -->
-            </div><!--pull-left-->
-            <div class="pull-right">
-               <a href="#"><i class="fa fa-circle text-success"></i> {{ trans('strings.backend.general.status.online') }}</a>
-            </div>
+            </div><!--pull-left-->  
          </div><!--user-panel-->
 
          <!-- Sidebar Menu -->

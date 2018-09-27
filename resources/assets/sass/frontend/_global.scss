@@ -44,10 +44,6 @@ input#profile_image:focus {
     opacity: 0;
     text-align: center;
 }
-
-
-
-
     .browser::after {   
         opacity: 0;  
         content: "Browser";
@@ -425,7 +421,18 @@ input[type=number]::-webkit-outer-spin-button {
         width: 100%;
         margin-bottom: 15px; 
     }
-} 
+}  
 .mar-zero{
     margin: 0;
 }
+.pull-right-div{ 
+    label{
+        color:#6d6a69;
+    } 
+}
+.left-content-table{
+    .table > tbody > tr > td, .table > tbody > tr > th, .forum-page .table > thead:first-child th, .text-left {
+        text-align: left ! important;  
+    }   
+}
+ 

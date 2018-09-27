@@ -39,7 +39,7 @@
                                     <span class="text text-danger">{{implode('<br>', $errors->get('resort_name'))}}</span>
                                     @endif
                                 </div>
-                            </div>
+                            </div> 
                             <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
 
                                 <div class="row">
@@ -368,15 +368,13 @@
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
                                                 <div class="new-img-area">   
-                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
+                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true" />
                                                 </div>  
-                                            </div>  
-                                            
-<!--                                            <div class="file-upload new-img-area">  
+                                            </div>                                            
+<!--                                          <div class="file-upload new-img-area upload-img-area">  
                                                 <label for="upload_photo" class="file-upload__label"  name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true"> file upload button</label>
                                                 <input id="upload_photo" class="file-upload__input" type="file" name="file-upload"  name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
-                                            </div>-->
-                                             
+                                            </div>-->                                              
                                         </div>                                                                              
                                     </div>
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add" id="addMore">Add More</a></label></div>

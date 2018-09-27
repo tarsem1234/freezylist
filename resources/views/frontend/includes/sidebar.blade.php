@@ -73,18 +73,17 @@
                             <a id="myfavorites" href="{{ route('frontend.favorites') }}">
                                 <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                             </a>
-                        </li>
+                        </li> 
                         <li class="dropdown">
-                            <a href="javascript:void(0);" data-target="#submenu-Documents">
+                            <a id="submenu-Documents" href="javascript:void(0);" data-target="#submenu-Documents">
                                 <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-<!--                                    <span class="div-document">4</span>-->
                             </a>
-                            <ul id="submenu-Documents" class="collapse">
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Received</a></li>
-                                <li><a href="#"><i class="fa fa-angle-double-right"></i> Send</a></li>
-                            </ul>
-                        </li>
+                            <ul  class="collapse">
+                                <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
+                                <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
+                            </ul> 
+                        </li>     
                         <?php $offers = offerCount(); ?>
                         <li class="dropdown">
                             <a id="Offer" href="javascript:void(0);" data-target="#submenu-Offer">

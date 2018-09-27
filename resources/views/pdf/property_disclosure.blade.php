@@ -81,7 +81,7 @@
          }
           /** Define the checkbox rules **/ 
           .checkbox{ 
-              margin-bottom: 20px; 
+              margin-top: 10px;  
               clear: both; 
           }
           .checkbox label{ 

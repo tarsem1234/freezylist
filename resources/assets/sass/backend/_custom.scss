@@ -205,7 +205,32 @@ table td.detail-max {
 #cke_ckeditor textarea.cke_source {
     height: inherit !important;
 }
-
+.top{
+    margin-top:20px;
+} 
 .panel p {
     word-break: break-word;
+}
+.download_bttns{
+    text-align: center;
+    margin-top:30px;
+    margin-bottom:30px    
+}
+.form-group { 
+    margin: 15px 0px;
+    display: inline-block;
+    width: 100%;
+}
+.skin-blue .sidebar-menu > li.header {
+    color: #ccc;
+    font-size: 14px;
+}
+.user-panel > .info > p {
+    margin-top: 9px;
+}
+.user-panel > .pull-right {
+    margin-top: 9px;
+}
+.user-panel > .info {
+    padding: 5px;
 }
