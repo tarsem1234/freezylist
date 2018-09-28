@@ -351,7 +351,7 @@ class PropertyController extends Controller
 
     public function vacationCreate(Request $request)
     {
-        if(VacationProperty::where('id',$request->id)->where('user_id',Auth::id())->exists()){
+        if(!isset($request->id) || (isset($request->id) && VacationProperty::where('id',$request->id)->where('user_id',Auth::id())->exists())){
             $states     = State::get();
     //        $cities     = City::get();
             $cities     = [];

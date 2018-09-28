@@ -313,7 +313,9 @@ $(document).ready(function () {
 //   $('.ownership-interest-additional-required-signers-text').hide
     /*questions_set_for_seller*/
 
-    $('#datepicker').datepicker();
+    $('#datepicker').datepicker({
+        format: "yyyy-mm-dd"
+    });
     $('form').validate({
         messages: {
             earnest_money: "Please select anyone option",
@@ -413,6 +415,11 @@ $(document).ready(function () {
             $('.add-signers-form').hide();
         }
     });
+    if($("#no-radio-btn").is(":checked")) {
+        $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
+    }
     $("#no-radio-btn").click(function () {
         $('#select-email').val('');
         $('#name').val('');

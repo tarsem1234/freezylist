@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class SellerQuestionnaireRequest extends Request
 {
@@ -24,8 +25,25 @@ class SellerQuestionnaireRequest extends Request
      */
     public function rules()
     {
+        $yesNoCount = [1, 2];
         $rules = [
             'household_items' => 'required',
+            'houseowners_associations' => [
+                'required',
+                Rule::in($yesNoCount),
+            ],
+            'real_estate_agent' => [
+                'required',
+                Rule::in($yesNoCount),
+            ],
+            'add_signer' => [
+                'required',
+                Rule::in($yesNoCount),
+            ],
+            'earnest_money' => [
+                'required',
+                Rule::in($yesNoCount),
+            ],
         ];
 
             if ($this->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {

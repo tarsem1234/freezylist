@@ -40,7 +40,6 @@ class ContractToolLandlordController extends Controller
         $landlordQuestionnaire = LandlordQuestionnaire::where('user_id',
                     Auth::id())
                 ->where('offer_id', $offerSession['offer_id'])->first();
-
         return view('frontend.contract_tools.rent.questions_to_landlord',
             compact('signers', 'landlordQuestionnaire'));
     }
@@ -52,6 +51,16 @@ class ContractToolLandlordController extends Controller
 
     public function thankYouToLandlordForAnswer()
     {
+        $propertyData            = Session::get('PROPERTY');
+         $property                = Property::where('id', $propertyData)
+            ->where('user_id', Auth::id())
+            ->first();
+         $lead                    = false;
+        if ($property->architechture->year_built < config('constant.year_built')) {
+            $lead = true;
+            return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer',compact('lead'));
+        }
+
         return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer');
     }
 
@@ -138,16 +147,27 @@ class ContractToolLandlordController extends Controller
 
     public function saveQuestionsToLandlord(LandlordQuestionnaireRequest $request)
     {
+        $data                  = $request->all();
         $offerArray = Session::get('OFFER');
-
-        if (LandlordQuestionnaire::where('user_id', Auth::id())->where('offer_id',
+        if ($request->id && LandlordQuestionnaire::where('id',$request->id)->where('user_id', Auth::id())->where('offer_id',
                 $offerArray['offer_id'])->exists()) {
-            return redirect()->route('frontend.thankYouToLandlordForAnswer');
+            $landlordQuestionnaire = LandlordQuestionnaire::find($request->id);
+            if($this->_prepareLandlordQuestionarieData($landlordQuestionnaire, $data,$offerArray)){
+                return redirect()->route('frontend.thankYouToLandlordForAnswer');
+            }
+                return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
         }
 
-        $data                  = $request->all();
         $landlordQuestionnaire = new LandlordQuestionnaire;
+        if($this->_prepareLandlordQuestionarieData($landlordQuestionnaire, $data,$offerArray)){
+            return redirect()->route('frontend.thankYouToLandlordForAnswer');
+        }
+        return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
+    }
 
+    private function _prepareLandlordQuestionarieData($landlordQuestionnaire, $data,
+                                                    $offerArray)
+    {
         $landlordQuestionnaire->user_id              = Auth::id();
         $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
         $landlordQuestionnaire->security_deposit     = $data['security_deposit'];
@@ -160,12 +180,69 @@ class ContractToolLandlordController extends Controller
         if (isset($data['non_refundable_pet_deposit'])) {
             $landlordQuestionnaire->non_refundable_pet_deposit = $data['non_refundable_pet_deposit'];
         }
-        if (isset($data['select_email'])) {
-            $landlordQuestionnaire->partner = implode(',', $data['select_email']);
+        if (isset($data['select-email']) && count($data['select-email'])>0) {
+            $landlordQuestionnaire->partners = implode(',', $data['select-email']);
+        } else{
+            $landlordQuestionnaire->partners = null;
         }
         if ($landlordQuestionnaire->save()) {
-            return redirect()->route('frontend.thankYouToLandlordForAnswer');
+            return true;
         }
+        return false;
+    }
+
+    public function leadBasedPaintHazardsRent($id = null)
+    {
+        $offerData = Session::get('OFFER');
+        if ($id && Property::where('id', $id)->where('user_id',Auth::id())->where('property_type',1)) {
+            $property = true;
+            $offer = Property::where('id', $id)
+                    ->select('id', 'lead_based','lead_based_report', 'user_id')
+                    ->first();
+            return view('frontend.contract_tools.rent.lead_based_paint_hazards_rent',
+                compact('offer','property'));
+        } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
+            ->where('user_id',Auth::id())
+            ->where('property_type',1)) {
+            $offer = RentOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        }])->first();
+            return view('frontend.contract_tools.rent.lead_based_paint_hazards_rent',
+                compact('offer'));
+        }
+        return redirect()->back()->with(['flash_danger' => 'Something went wrong']);
+    }
+
+    public function saveLeadBasedPaintHazardsLandlord(Request $request)
+    {
+        $this->validate($request,
+            [
+            'lead_based' => 'required',
+            'lead_based_report' => 'required',
+        ]);
+
+        $data = $request->all();
+        if (isset($request->id) && $request->id) {
+            $propertyId = $request->id;
+        } else {
+            $propertyId = Session::get('PROPERTY');
+        }
+//        dump($propertyId);
+//        dd($data);
+        $input['lead_based']        = $data['lead_based'];
+        $input['lead_based_report'] = $data['lead_based_report'];
+
+        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
+            if ($request->id) {
+
+                return redirect()->route('frontend.property.rentsList');
+            }
+
+            return redirect()->route('frontend.disclosuresRentContractTool');
+        }
+
         return redirect()->back();
     }
 

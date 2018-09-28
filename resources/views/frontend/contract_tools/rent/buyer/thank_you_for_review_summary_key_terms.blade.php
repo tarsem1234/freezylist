@@ -12,6 +12,21 @@
          </div>
          <div class="col-md-9 col-sm-8">
             <div class="nested-div">
+                @if(isset($lead) && $lead)
+               <div class="heading-text">
+                  <h2>Step 1 of 3: Lead-Based Paint Disclosure</h2>
+               </div>
+               <div class="para-text">
+                  <p class="first-child">Welcome to the document review process!</p>
+                  <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
+                  <ul>
+                     <li>Please review and complete the form to the best of your knowledge.</li>
+                  </ul>
+               </div>
+                  <div class="btns-green-blue">
+                  <a href="{{route('frontend.leadBasedPaintHazardsRent')}}" class="btn btn-blue">Next</a>
+                </div>
+                @else
                <div class="heading-text">
                   <h2>Thank you for review the summary</h2>
                </div>
@@ -27,6 +42,7 @@
                <div class="btns-green-blue">
                   <a href="{{route('frontend.disclosuresRentContractToolReviewTenant')}}" class="btn btn-blue">Next</a>
                </div><!--</btns-green-blue>-->
+                @endif
             </div>
          </div>
       </div><!--</col>-->

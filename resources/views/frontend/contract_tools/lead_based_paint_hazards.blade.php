@@ -11,8 +11,12 @@
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-md-9 col-sm-8">
-             @if(isset($offer) && $offer->owner_id == Auth::id())
+             @if(isset($offer) && ($offer->owner_id == Auth::id() || (isset($property) && $property)))
+             @if(isset($property) && $property)
+            {{ Form::open(['route' => ['frontend.saveLeadBasedPaintHazards',$offer->id],'role' => 'form', 'method' => 'post']) }}
+            @else
             {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazards','role' => 'form', 'method' => 'post']) }}
+            @endif
             @endif
             <div class="nested-div register-page">
                <div class="heading-text">
@@ -25,7 +29,30 @@
                            <i><b>Please note seller's disclosure obligations under 42 U.S.C. 4852d.</b></i></p>
                      </div><!--col-md-12-->
                   </div>
-                  <div class="form-group para-text"> 
+                  <div class="form-group para-text">
+                      @if(isset($property) && $property)
+                     <div class="col-md-12">
+                        <h5>2.Seller's/Lessor's Disclosure </h5>
+                        <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
+                        <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->lead_based) && ($offer->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
+                               checked="checked"
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                        <label for="lead_based">Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
+                        <input type="radio" name="lead_based" id="lead_based-no" <?php if (isset($offer->lead_based) && ($offer->lead_based) == config('constant.inverse_common_yes_no.No')) { ?>
+                                  checked="checked"
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
+                        <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
+                        <h5>b. Records and reports available to the seller below:</h5>
+                        <input type="radio" name="lead_based_report" id="lead_based_report" <?php if (isset($offer->lead_based_report) && ($offer->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) { ?>
+                                  checked="checked"
+                               <?php } ?>  <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                        <label for="lead_based_report">Seller has provided the purchaser with all available records and reports pertaining to lead-based paint and/or lead-based paint hazards in the housing (list documents below).Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
+                        <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php if (isset($offer->lead_based_report) && ($offer->lead_based_report) == config('constant.inverse_common_yes_no.No')) { ?>
+                                  checked="checked"
+                               <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
+                        <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
+                     </div>
+                      @else
                      <div class="col-md-12">
                         <h5>2.Seller's/Lessor's Disclosure </h5>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
@@ -47,8 +74,9 @@
                                <?php } ?> <?php if(isset($offer) && $offer->sender_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
                      </div>
+                      @endif
                   </div><!--col-md-12-->
-            @if(isset($offer) && $offer->sender_id == Auth::id())
+            @if(isset($offer) && ($offer->owner_id == Auth::id() || $offer->user_id == Auth::id()))
             {{Form::close()}}
             @endif
              @if(isset($offer) && $offer->sender_id == Auth::id())

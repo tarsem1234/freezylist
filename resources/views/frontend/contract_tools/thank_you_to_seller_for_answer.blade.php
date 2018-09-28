@@ -17,7 +17,7 @@
                <div class="heading-text">
                   <h2>Questionnaire Results</h2>
                </div>
-               @if(isset($lead))
+               @if(isset($houseownersAssociations) && $houseownersAssociations)
                <div class="para-text">
                   <p class="first-child">Thank you for completing your questionnaire!</p>
 
@@ -27,13 +27,19 @@
                   </p>
                   <p>In the next few steps, you will need to complete three forms:</p>
                   <ul>
+                    @if(isset($lead) && $lead)
                      <li>Lead-Based Paint Disclosure.</li>
+                     @endif
                      <li>Property Condition Disclosure.</li>
                      <li>Purchase and Sale Agreement.</li>
                   </ul>
 
                   <div class="btns-green-blue">
+                    @if(isset($lead) && $lead)
                      <a href="{{route('frontend.thankYouLeadBased')}}" class="btn btn-green">Next</a>
+                     @else
+                     <a href="{{route('frontend.sellerPropertyConditionDisclosure')}}" class="btn btn-green">Next</a>
+                     @endif
                   </div>
                </div>
                @else

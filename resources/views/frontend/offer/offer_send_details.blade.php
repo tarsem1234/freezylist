@@ -45,7 +45,7 @@
                                                         @foreach($rentOffers as $offer)
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
-                                                            <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
+                                                            <td>{{$offer->tentative_offer_price??$offer->rent_price??""}}</td>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>

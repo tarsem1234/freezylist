@@ -39,6 +39,9 @@ class Property extends Model {
     public function offers() {
         return $this->hasMany('App\Models\Offer');
     }
+    public function rentOffer() {
+        return $this->hasOne('App\Models\RentOffer');
+    }
 
     public function favorites() {
         return $this->hasMany('App\Models\Favorite');

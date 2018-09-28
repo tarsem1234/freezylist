@@ -64,7 +64,7 @@
                                 <td><p><strong>Lease Term:</strong><span>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</span></p></td>
                             </tr>
                             <tr>
-                                <td> <b>Information on the Rental Process and Tenant Screening: </b><a href="#" target="_blank">Rental Process Guidance</a></td>
+                                <td> <b>Information on the Rental Process and Tenant Screening: </b></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Desired Date of Occupancy:</strong><span> {{  $offer->date_of_occupancy??"NA" }}</span></p></td>
@@ -140,7 +140,7 @@
                                 <a href="{{route('frontend.questionsToLandlord')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                             @else
                                 @if(Auth::id() == $offer->owner_id)
-                                <a href="{{route('frontend.sdSummaryKeyTermsForSeller')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
+                                <a href="{{route('frontend.questionsSetForSeller')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                                 @else
                                 <a href="{{route('frontend.contractTools')}}" type="button" class="btn btn-default related_listing mar-left">Contract Tools</a>
                                 @endif

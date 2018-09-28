@@ -95,10 +95,10 @@
                         <tr>
                             <td>
                                 @if($owner->business_profile)
-                                <p><strong>Company Name :</strong> {{  $owner->business_profile->company_name??"NA" }}</p>
+                                <p><strong>Company Name :</strong> <span>{{  $owner->business_profile->company_name??"NA" }}</span></p>
                                 @endif
                                 @if($owner->user_profile)
-                                <p><strong>Name :</strong> {{  $owner->user_profile->full_name??"NA" }}</p>
+                                <p><strong>Name :</strong> <span>{{  $owner->user_profile->full_name??"NA" }}</span></p>
                                 @endif
                             </td>
                             <td>&nbsp;</td> 
@@ -107,34 +107,34 @@
                             <td><p><strong>Email :</strong><span class="mail-text"> {{ $owner->email??"NA" }}</span> </p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Phone :</strong> {{  $owner->phone_no??"NA" }}</p></td>
+                            <td><p><strong>Phone :</strong> <span>{{  $owner->phone_no??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Lease Term: </strong>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</p></td>
+                            <td><p><strong>Lease Term: </strong><span>{{  config('constant.property_type.'. $offer->lease_term)??"NA" }}</span></p></td>
                         </tr>
-                        <tr>
+<!--                        <tr>
                             <td style="vertical-align:top"> <b>Information on the Rental Process and Tenant Screening: </b><a href="#" target="_blank" style="color:#2261a0;">Rental Process Guidance</a></td>
+                        </tr>-->
+                        <tr>
+                            <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Desired Date of Occupancy:</strong> {{  $offer->date_of_occupancy??"NA" }}</p></td>
+                            <td><p><strong>Total months to lease the property :</strong> <span>{{  $offer->month_count??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Total months to lease the property :</strong> {{  $offer->month_count??"NA" }}</p></td>
+                            <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Have Pet(s)? :</strong> {{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</p></td>
-                        </tr>
-                        <tr>
-                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong> {{  $offer->pets_type??"NA" }}</p></td>
+                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong> <span>{{  $offer->pets_type??"NA" }}</span></p></td>
                         </tr>
                         <tr class="parent_last_child">
-                            <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> {{  $offer->pet_other_explanation??"NA" }}</p></td>
+                            <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> <span>{{  $offer->pet_other_explanation??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td> <p><strong>Status :</strong> {{  config('constant.offer_status.'. $offer->status)??"NA" }}</p></td>
+                            <td> <p><strong>Status :</strong> <span>{{  config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Offer Date :</strong> {{date("d F Y", strtotime($offer->created_at))}}</p></td>
+                            <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
                         </tr>
                     </tbody>
                 </table>
@@ -142,20 +142,22 @@
                 @endif
 
                 <div class="bottom_btns pull-right">
-                    @if($isAgreement)
+                    @if($isAgreement && !$isSellerSigned)
                     @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @else
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
                     @endif
-                    <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
+                    @if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted') && !$isAgreement)
+                    <?php // if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
                         @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
                         <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                         @else
                         <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                         @endif
-                    <?php } ?>
+                    <?php // } ?>
+                    @endif
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>
                 </div>

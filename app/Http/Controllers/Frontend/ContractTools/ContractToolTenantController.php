@@ -14,9 +14,16 @@ use App\Models\TenantQuestionnaire;
 use Session;
 use Auth;
 use Carbon\Carbon;
+use Illuminate\Validation\Rule;
 
 class ContractToolTenantController extends Controller
 {
+
+    private function _forgetPropertyOffer()
+    {
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+    }
 
     public function thankyouForRentOffer()
     {
@@ -115,6 +122,12 @@ class ContractToolTenantController extends Controller
         $this->validate($request, [
             'agree' => 'required',
         ]);
+        $lead = false;
+        $property= Property::where('id',Session::get('PROPERTY'))->with('architechture')->first();
+        if($property->architechture->year_built < config('constant.year_built')){
+            $lead=true;
+            return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms',compact('lead'));
+        }
         return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms');
     }
 
@@ -151,6 +164,39 @@ class ContractToolTenantController extends Controller
     {
         return view('frontend.contract_tools.rent.buyer.thankyou_discloser_tool_tenant');
     }
+    public function thankYouLeadBasedDisclosureForRentTenant()
+    {
+        return view('frontend.contract_tools.rent.tenant.thank-you-lead-based-disclosure-for-rent-tenant');
+    }
+
+    public function saveLeadBasedPaintHazardsTenant(Request $request)
+    {
+        $epa = [1, 2];
+        $this->validate($request,
+            [
+            'opportunity' => [
+                'required',
+                Rule::in($epa),
+            ],
+        ]);
+//        dump($propertyId);
+//        dd($data);
+        $data       = $request->all();
+        if (isset($data['epa']) && $data['epa']) {
+            $input['epa'] = implode(',', $data['epa']);
+        } else {
+            $input['epa'] = null;
+        }
+        $input['opportunity'] = $data['opportunity'];
+        if (RentOffer::where('id', Session::get('OFFER.offer_id'))->where('buyer_id',
+                Auth::id())->update($input)) {
+            Session::put('leadBased', true);
+
+            return redirect()->route('frontend.thankYouLeadBasedDisclosureForRentTenant');
+        }
+
+        return redirect()->back();
+    }
 
     public function leaseAgreementReviewTenant()
     {
@@ -179,7 +225,7 @@ class ContractToolTenantController extends Controller
 
     public function thankyouLeaseAgreementTenant()
     {
-        forgetPropertyOffer();
+        $this->_forgetPropertyOffer();
         return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
     }
 

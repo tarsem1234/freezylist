@@ -131,7 +131,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('sent-documents', 'MyDocumentsController@sentDocuments')->name('sentDocuments');
     Route::get('received-document-details', 'MyDocumentsController@receivedDocumentDetails')->name('receivedDocumentDetails');
     Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
-    Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocument');
+    Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocuments');
 
     //Favorites
     Route::get('favorites', 'FavoriteController@index')->name('favorites');
@@ -176,6 +176,10 @@ Route::group(['middleware' => 'auth'],
     Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
     Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
     Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
+
+    Route::get('lead-based-paint-hazards-rent/{id?}', 'ContractToolLandlordController@leadBasedPaintHazardsRent')->name('leadBasedPaintHazardsRent');
+    Route::post('save-lead-based-paint-hazards-landlord/{id?}', 'ContractToolLandlordController@saveLeadBasedPaintHazardsLandlord')->name('saveLeadBasedPaintHazardsLandlord');
+    Route::post('save-lead-based-paint-hazards-tenant/{id?}', 'ContractToolTenantController@saveLeadBasedPaintHazardsTenant')->name('saveLeadBasedPaintHazardsTenant');
 
     // Contract Tools Sale    //Seller
         //check Property session through (middleware)
@@ -274,7 +278,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('lease-agreement', 'ContractToolLandlordController@leaseAgreement')->name('leaseAgreement');
     Route::get('thankyou-lease-agreement-landlord', 'ContractToolLandlordController@thankyouLeaseAgreementLandlord')->name('thankyouLeaseAgreementLandlord');
 
-    Route::post('save-questions-to-landlord', 'ContractToolLandlordController@saveQuestionsToLandlord')->name('saveQuestionsToLandlord');
+    Route::post('save-questions-to-landlord/{id?}', 'ContractToolLandlordController@saveQuestionsToLandlord')->name('saveQuestionsToLandlord');
     Route::post('save-landlord-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveLandlordPropertyConditionDisclosure');
     Route::post('save-lease-agreement', 'ContractToolLandlordController@saveLeaseAgreement')->name('saveLeaseAgreement');
 
@@ -290,6 +294,7 @@ Route::group(['middleware' => 'auth'],
     Route::get('thankyou-discloser-tool-tenant', 'ContractToolTenantController@thankyouDiscloserToolTenant')->name('thankyouDiscloserToolTenant');
     Route::get('lease-agreement-review-tenant', 'ContractToolTenantController@leaseAgreementReviewTenant')->name('leaseAgreementReviewTenant');
     Route::get('thankyou-lease-agreement-tenant', 'ContractToolTenantController@thankyouLeaseAgreementTenant')->name('thankyouLeaseAgreementTenant');
+    Route::get('thank-you-lead-based-disclosure-for-rent-tenant', 'ContractToolTenantController@thankYouLeadBasedDisclosureForRentTenant')->name('thankYouLeadBasedDisclosureForRentTenant');
 
     Route::post('save-add-signers-contract-rent-tenant/{id?}', 'ContractToolTenantController@saveAddSignersContractRentTenant')->name('saveAddSignersContractRentTenant');
 

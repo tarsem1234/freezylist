@@ -193,7 +193,6 @@ class ContractToolBuyerController extends Controller
         ]);
 
         $data       = $request->all();
-        $propertyId = Session::get('PROPERTY');
         if (isset($data['epa']) && $data['epa']) {
             $input['epa'] = implode(',', $data['epa']);
         } else {

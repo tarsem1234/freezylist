@@ -42,16 +42,27 @@ class ContractToolSellerController extends Controller
 
     public function thankYouToSellerForAnswer()
     {
-        $propertyData = Session::get('PROPERTY');
-        $property     = Property::where('id', $propertyData)
+        $propertyData            = Session::get('PROPERTY');
+        $offerData               = Session::get('OFFER');
+        $offer                   = SaleOffer::where('id', $offerData['offer_id'])
+            ->with(['sellerQuestionnaire'])
+            ->first();
+        $property                = Property::where('id', $propertyData)
             ->where('user_id', Auth::id())
             ->with('architechture')
             ->first();
+        $houseownersAssociations = false;
+        $lead                    = false;
         if ($property->architechture->year_built < config('constant.year_built')) {
-
-            return view('frontend.contract_tools.thank_you_to_seller_for_answer',
-                ['lead' => 'lead']);
+            $lead = true;
         }
+//        dd($offer->toArray());
+        if ($offer->sellerQuestionnaire->houseowners_associations == 2) {
+            $houseownersAssociations = true;
+            return view('frontend.contract_tools.thank_you_to_seller_for_answer',
+                compact('houseownersAssociations', 'property', 'lead'));
+        }
+
 
         return view('frontend.contract_tools.thank_you_to_seller_for_answer');
     }
@@ -188,16 +199,17 @@ class ContractToolSellerController extends Controller
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request,
                                             $id = null)
     {
-        $data               = $request->all();
-        $offerArray         = Session::get('OFFER');
-//        dd($offerArray);
-        $propertyVacantDate = date("Y-m-d",
-            strtotime($data['property_vacant_date']));
+        $data       = $request->all();
+        $offerArray = Session::get('OFFER');
+//        dd($data);
+//        $propertyVacantDate = date("Y-m-d",
+//            strtotime($data['property_vacant_date']));
 
-        if ($id) {
+        if ($id && SellerQuestionnaire::where('id', $id)->where('user_id',
+                Auth::id())->exists()) {
             $sellerQuestionnaire = SellerQuestionnaire::find($id);
             if ($this->_prepareSellerQuestionarieData($sellerQuestionnaire,
-                    $request->all(), $offerArray, $propertyVacantDate)) {
+                    $data, $offerArray)) {
 
                 return redirect()->route('frontend.thankYouToSellerForAnswer');
             }
@@ -208,7 +220,7 @@ class ContractToolSellerController extends Controller
 
         $sellerQuestionnaire->user_id = Auth::id();
         if ($this->_prepareSellerQuestionarieData($sellerQuestionnaire, $data,
-                $offerArray, $propertyVacantDate)) {
+                $offerArray)) {
 
             return redirect()->route('frontend.thankYouToSellerForAnswer');
         }
@@ -217,11 +229,8 @@ class ContractToolSellerController extends Controller
     }
 
     private function _prepareSellerQuestionarieData($sellerQuestionnaire, $data,
-                                                    $offerArray,
-                                                    $propertyVacantDate)
+                                                    $offerArray)
     {
-
-
         $sellerQuestionnaire->offer_id                 = $offerArray['offer_id'];
         $sellerQuestionnaire->household_items          = $data['household_items'];
         $sellerQuestionnaire->amount_for_earnest_money = $data['amount_for_earnest_money'];
@@ -231,7 +240,7 @@ class ContractToolSellerController extends Controller
         $sellerQuestionnaire->commission               = $data['commission'];
         $sellerQuestionnaire->agent_name               = $data['name'];
         $sellerQuestionnaire->agent_phone              = $data['phone'];
-        $sellerQuestionnaire->property_vacant_date     = $propertyVacantDate;
+        $sellerQuestionnaire->property_vacant_date     = $data['property_vacant_date'];
 
         if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
             if (isset($data['select-email']) && count($data['select-email']) > 1) {
@@ -241,20 +250,15 @@ class ContractToolSellerController extends Controller
             } else {
                 $sellerQuestionnaire->partners = $data['select-email'][0];
             }
+        } else {
+            $sellerQuestionnaire->partners = null;
         }
 
-        if ($data['earnest_money'] == config('constant.inverse_seller_questionnaire.Yes')) {
-            $sellerQuestionnaire->earnest_money = $data['earnest_money'];
-        }
-        if ($data['real_estate_agent'] == config('constant.inverse_seller_questionnaire.Yes')) {
-            $sellerQuestionnaire->real_estate_agent = $data['real_estate_agent'];
-        }
-        if ($data['houseowners_associations'] == config('constant.inverse_seller_questionnaire.Yes')) {
-            $sellerQuestionnaire->houseowners_associations = $data['houseowners_associations'];
-        }
-        if ($data['add_signer'] == config('constant.inverse_seller_questionnaire.Yes')) {
-            $sellerQuestionnaire->joint_cowners = $data['add_signer'];
-        }
+        $sellerQuestionnaire->earnest_money            = $data['earnest_money'];
+        $sellerQuestionnaire->real_estate_agent        = $data['real_estate_agent'];
+//        dump($data);
+        $sellerQuestionnaire->houseowners_associations = $data['houseowners_associations'];
+        $sellerQuestionnaire->joint_cowners            = $data['add_signer'];
 //        dd($sellerQuestionnaire);
         if ($sellerQuestionnaire->save()) {
 
@@ -663,23 +667,27 @@ class ContractToolSellerController extends Controller
     public function leadBasedPaintHazards($id = null)
     {
         $offerData = Session::get('OFFER');
-        if ($id) {
-            $offer = Property::where('id', $id)
-                    ->where('user_id', Auth::id())
-                    ->with(['property' => function($query) {
-                            $query->select('id', 'lead_based',
-                                'lead_based_report', 'user_id');
-                        }])->first();
-        } elseif (Session::get('PROPERTY')) {
+        if ($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type',
+                1)) {
+            $property = true;
+            $offer    = Property::where('id', $id)
+                ->select('id', 'lead_based', 'lead_based_report', 'user_id')
+                ->first();
+            return view('frontend.contract_tools.lead_based_paint_hazards',
+                compact('offer', 'property'));
+        } elseif (Session::get('PROPERTY') && Property::where('id',
+                    Session::get('PROPERTY'))
+                ->where('user_id', Auth::id())
+                ->where('property_type', 2)) {
             $offer = SaleOffer::where('id', $offerData['offer_id'])
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
                         }])->first();
+            return view('frontend.contract_tools.lead_based_paint_hazards',
+                compact('offer'));
         }
-//            dd($offer);
-        return view('frontend.contract_tools.lead_based_paint_hazards',
-            compact('offer'));
+        return redirect()->back()->with(['flash_danger' => 'Something went wrong']);
     }
 
     public function saveLeadBasedPaintHazards(Request $request)
@@ -691,18 +699,20 @@ class ContractToolSellerController extends Controller
         ]);
 
         $data = $request->all();
-        if (isset($data['property_id']) && $data['property_id']) {
-            $propertyId = $data['property_id'];
+        if (isset($request->id) && $request->id) {
+            $propertyId = $request->id;
         } else {
             $propertyId = Session::get('PROPERTY');
         }
+//        dump($propertyId);
+//        dd($data);
         $input['lead_based']        = $data['lead_based'];
         $input['lead_based_report'] = $data['lead_based_report'];
 
         if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
             if ($request->id) {
 
-                return redirect()->back();
+                return redirect()->route('frontend.property.salesList');
             }
 
             return redirect()->route('frontend.sellerPropertyConditionDisclosure');
@@ -783,13 +793,13 @@ class ContractToolSellerController extends Controller
     public function sdAdvisoryToBuyersAndSellersSellers()
     {
         $offerArray = Session::get('OFFER');
-        $offer = null;
+        $offer      = null;
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                     ->with(['buyer.user_profile', 'buyer.signature', 'buyer.business_profile',
                         'seller.user_profile', 'seller.signature',
-                        'seller.business_profile', 'property', 'signatures'=> function($query) use($offerArray){
-                            $query->where('offer_id',$offerArray['offer_id'])->where('signature_type',
+                        'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type',
                                 config('constant.inverse_signature_type.advisory to buyers and sellers'));
                         }])->first();
         }
@@ -828,10 +838,11 @@ class ContractToolSellerController extends Controller
             if (!empty($offerArray)) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                         ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                            'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray){
-                            $query->where('offer_id',$offerArray['offer_id'])->where('signature_type',
-                                config('constant.inverse_signature_type.property disclaimer'));
-                        }])->first();
+                            'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+                                $query->where('offer_id',
+                                    $offerArray['offer_id'])->where('signature_type',
+                                    config('constant.inverse_signature_type.property disclaimer'));
+                            }])->first();
             }
             return view('frontend.contract_tools.sale.seller.sd_disclosure_by_seller_update',
                 compact('diffInYears', 'property', 'offer'));
@@ -841,51 +852,58 @@ class ContractToolSellerController extends Controller
 
     public function sdThankYouSellerForPd()
     {
-         $property   = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
 
-        return view('frontend.contract_tools.sale.seller.sd_thank_you_seller_for_pd',compact('property'));
+        return view('frontend.contract_tools.sale.seller.sd_thank_you_seller_for_pd',
+            compact('property'));
     }
+
     public function sdLeadBasedPaintHazardsUpdateBySeller()
     {
-        $offerData = Session::get('OFFER');
-        $offer = SaleOffer::where('id', $offerData['offer_id'])
-                    ->with(['property' => function($query) {
-                            $query->select('id', 'lead_based',
-                                'lead_based_report', 'user_id');
-                        },'signatures' => function($query) use($offerData){
-                            $query->where('offer_id',$offerData['offer_id'])
-                                ->where('signature_type',
-                                config('constant.inverse_signature_type.lead based'));
-                        }])->first();
-                        
-        return view('frontend.contract_tools.sale.sign_documents.sd_lead_based_paint_hazards_update_by_seller',compact('offer'));
+        $offerData   = Session::get('OFFER');
+        $offer       = SaleOffer::where('id', $offerData['offer_id'])
+                ->with(['property' => function($query) {
+                        $query->select('id', 'lead_based', 'lead_based_report',
+                            'user_id');
+                    }, 'signatures' => function($query) use($offerData) {
+                        $query->where('offer_id', $offerData['offer_id'])
+                        ->where('signature_type',
+                            config('constant.inverse_signature_type.lead based'));
+                    }])->first();
+
+        return view('frontend.contract_tools.sale.sign_documents.sd_lead_based_paint_hazards_update_by_seller',
+            compact('offer'));
     }
+
     public function sdThankYouSellerNecessaryForms()
     {
         return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_seller_necessary_forms');
     }
+
     public function sdVaFhaloanAddendumBySeller()
     {
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer', 'seller', 'sellerQuestionnaire','buyerQuestionnaire',
-                        'property', 'signatures' => function($query) use($offerArray){
-                            $query->where('offer_id',$offerArray['offer_id'])->where('signature_type',
+                    ->with(['buyer', 'seller', 'sellerQuestionnaire', 'buyerQuestionnaire',
+                        'property', 'signatures' => function($query) use($offerArray) {
+                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type',
                                 config('constant.inverse_signature_type.VA FHA loan addendum'));
                         }])->first();
         }
-        if($offer->buyerQuestionnaire->using_VA_or_FHA == 1){
+        if ($offer->buyerQuestionnaire->using_VA_or_FHA == 1) {
             return view('frontend.contract_tools.sale.sign_documents.sd_VA_FHA_loan_addendum_by_seller',
                 compact('offer'));
         }
         dd('sdVaFhaloanAddendumBySeller');
     }
+
     public function sdSaleAgreementReviewBySeller()
     {
         return view('frontend.contract_tools.sale.sign_documents.sd_sale_agreement_review');
     }
+
     public function sdUpdateSaleAgreement()
     {
         $offerArray = Session::get('OFFER');
@@ -903,8 +921,8 @@ class ContractToolSellerController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'saleAgreement', 'signatures' => function($query) use($offerArray){
-                            $query->where('offer_id',$offerArray['offer_id'])->where('signature_type',
+                        }, 'saleAgreement', 'signatures' => function($query) use($offerArray) {
+                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type',
                                 config('constant.inverse_signature_type.sale agreement'));
                         }])->first();
         }

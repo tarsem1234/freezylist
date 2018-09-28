@@ -213,7 +213,7 @@
                             </div>
                             <?php
                             if (isset($buyerQuestionnaire)) {
-                                if ($buyerQuestionnaire->partners) {
+                                if (count($buyerQuestionnaire->partners)>0) {
                                     $selectedEmails = explode(',',
                                         $buyerQuestionnaire->partners);
                                 }
@@ -355,6 +355,11 @@ $(document).ready(function () {
             $('.add-signers-form').hide();
         }
     });
+    if($("#no-radio-btn").is(':checked')) {
+        $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
+    }
     $("#no-radio-btn").click(function () {
         $('#select-email').val('');
         $('#name').val('');

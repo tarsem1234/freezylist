@@ -13,7 +13,11 @@
             </div>
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
+                    @if(isset($landlordQuestionnaire) && $landlordQuestionnaire)
+                    {{ Form::open(['url' => route('frontend.saveQuestionsToLandlord',$landlordQuestionnaire->id),'id'=>'question-signer-landlord-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
+                    @else
                     {{ Form::open(['route'=>'frontend.saveQuestionsToLandlord','id'=>'question-signer-landlord-action','class'=>'', 'role' => 'form', 'method' => 'post']) }}
+                    @endif
                     <div id="question-seller-step1">
                         <div class="form-group para-text">
                             <div class="heading-text">
@@ -24,7 +28,7 @@
                                 <input type="number" id="security_deposit" name="security_deposit" class="form-control" value="{{$landlordQuestionnaire->security_deposit??""}}" placeholder="Enter the security deposit" required>
                                 <p>(Typically less than two month's rent). </p>
                                 <h5>Please Note: Some US States have set limits on the amounts of security deposit collected by landlords</h5>
-                                <p><a>Please refer to the Information page for more details.</a></p>
+                                <!--<p><a>Please refer to the Information page for more details.</a></p>-->
                             </div>
                             <div>
                                 <h5>2. Are Pets Welcome?</h5>
@@ -56,7 +60,7 @@
                             </div>
                             <div>
                                 <h5>3.When will the lease be effective (Start Date)? </h5>
-                                <input type="date" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="property_vacant_date" required>
+                                <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="property_vacant_date" required>
                             </div>
                             <div>
                                 <h5>4. What furnishings are included in the lease? </h5>
@@ -114,21 +118,24 @@
                                 </div>
                             </div>
                             <?php
-                            if (isset($landlordQuestionnaire) && !empty($sellerQuestionnaire->partners)) {
+                            if (isset($landlordQuestionnaire) && $landlordQuestionnaire->partners) {
                                 $selectedEmails = explode(',',
-                                    $sellerQuestionnaire->partners);
+                                    $landlordQuestionnaire->partners);
                             }
-//
                             ?>
                             <div class="select-box-div show-yes-radio-btn">
-                                <select name="select_email[]" id="select-email" multiple="multiple" required>
-                                    @if( isset($signers) )
+                                <select name="select-email[]" id="select-email" multiple="multiple" required>
+                                    @if( isset($signers))
                                     @foreach($signers as $signer)
-                                    <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                                    <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
+                                        foreach($selectedEmails as $email) {
+                                            if($email == $signer->invited_users->id){ ?>
+                                            selected="selected"
+                                    <?php }}} ?> >{{ $signer->invited_users->email }}</option>
                                     @endforeach
                                     @elseif( isset($selectedEmails) )
                                     @foreach($selectedEmails as $selectedEmail)
-                                    <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                                    <option value="{{ $selectedEmail }}" selected="selected"><?php echo findSigner($selectedEmail); ?></option>
                                     @endforeach
                                     @endif
                                 </select>
@@ -197,7 +204,10 @@ $(document).ready(function () {
         $("#pets_welcome").show();
     }
     if ($('#joint_cowners_no').is(":checked")) {
-            $(".show-yes-radio-btn").hide();
+        $(".show-yes-radio-btn").hide();
+        $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
     }
 
     $("input[name='pets_welcome']").click(function () {

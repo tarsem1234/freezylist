@@ -20,22 +20,21 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                    @if($offer && $offer->buyer->user_profile)
+                                    @if(isset($offer) && $offer->buyer->user_profile)
                                     <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
-                                    @elseif($offer && $offer->buyer->business_profile)
+                                    @elseif(isset($offer) && $offer->buyer->business_profile)
                                     <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    @if($offer && $offer->seller->user_profile)
+                                    @if(isset($offer) && $offer->seller->user_profile)
                                     <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
-                                    @elseif($offer && $offer->buyer->business_profile)
+                                    @elseif(isset($offer) && $offer->buyer->business_profile)
                                     <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
                                     @endif
-
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{((isset($offer) && $offer->property->townhouse_apt)? $offer->property->townhouse_apt.', ' :"") . (isset($offer)&&$offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                         
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
@@ -48,7 +47,7 @@
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text',['offer'=>$offer])
                             </div>
-                            @include('frontend.contract_tools.include_files.signature_common')
+                            @include('frontend.contract_tools.include_files.signature_common',['offer'=>$offer])
                             <div class="btns-green-blue col-lg-12">
                                 <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->

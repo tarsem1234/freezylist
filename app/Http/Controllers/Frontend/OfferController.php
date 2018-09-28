@@ -253,19 +253,53 @@ class OfferController extends Controller
     {
         $owner = User::where('id', $request->owner_id)->with('user_profile')->with('business_profile')->first();
 
+            $isSellerSigned = null;
+            $isBuyerSigned = null;
+            $isLandlordSigned = null;
+            $isTenantSigned = null;
         if ($request->type == config('constant.inverse_property_type.Rent')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
-                    'rentAgreement',
-                    'rent_counter_offers' => function($query) {
+                    'rentAgreement','signatures'=>function($signQuery) use($request){
+                    $signQuery->where('offer_id',$request->offer_id)
+                        ->where('signature_type',config('constant.inverse_signature_type.sale agreement'));
+                    },'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
+            if(isset($offer->signatures) && count($offer->signatures)>0){
+                foreach($offer->signatures as $sign){
+                    if($sign->user_id == $offer->owner_id){
+                        $isLandlordSigned=true;
+                    }
+                }
+                foreach($offer->signatures as $sign){
+                    if($sign->user_id == $offer->buyer_id){
+                        $isTenantSigned = true;
+                    }
+                }
+            }
         } elseif ($request->type == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $request->offer_id)->with(['property',
-                    'saleAgreement',
+                    'saleAgreement','signatures'=>function($signQuery) use($request){
+                    $signQuery->where('offer_id',$request->offer_id)
+                        ->where('signature_type',config('constant.inverse_signature_type.sale agreement'));
+                    },
                     'sale_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
+            if(isset($offer->signatures) && count($offer->signatures)>0){
+                foreach($offer->signatures as $sign){
+                    if($sign->user_id == $offer->owner_id){
+                        $isSellerSigned=true;
+                    }
+                }
+                foreach($offer->signatures as $sign){
+                    if($sign->user_id == $offer->sender_id){
+                        $isBuyerSigned = true;
+                    }
+                }
+            }
         }
+//        dd($offer->toArray());
         $isAgreement = false;
         if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
             != 0) {
@@ -280,7 +314,8 @@ class OfferController extends Controller
         $this->_setPropertyOffer($offerArray, $offer->property_id);
 
         return view('frontend.offer.sent_offer_view',
-            ['offer' => $offer, 'owner' => $owner, 'isAgreement' => $isAgreement]);
+            ['offer' => $offer, 'owner' => $owner,'isSellerSigned'=>$isSellerSigned,'isTenantSigned'=>$isTenantSigned,
+                'isBuyerSigned'=>$isBuyerSigned, 'isAgreement' => $isAgreement,'isLandlordSigned'=>$isLandlordSigned]);
     }
 
     public function recievedViewOffer(Request $request)
@@ -290,7 +325,7 @@ class OfferController extends Controller
         $owner       = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
         if ($request->type == config('constant.property_type.1')) {
             $offer = RentOffer::where('id', $request->offer_id)->with(['property',
-                    'rentAgreement','buyerQuestionnarie',
+                    'rentAgreement','tenantQuestionnaire','landlordQuestionnaire',
                     'rent_counter_offers' => function($query) {
                         $query->latest();
                     }])->first();
