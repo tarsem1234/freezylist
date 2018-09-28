@@ -45,10 +45,10 @@ body {
         font-weight: 400;  
     } 
     td , th {
-        padding: 13px 0px;
+        padding: 13px 15px;
         border-top: 1px solid #e4e7ed; 
         padding-right: 30px;
-        text-align: right;
+        text-align: right; 
     }
 
     th {
@@ -897,6 +897,30 @@ td.active {
     }
 }
 /*learning-ceneter*/
+
+/*single learning topic*/
+.learning-center.learning_topic_single {
+    .learning-topics {
+        .l-topic-btns {
+            .all-buttons {
+                a {
+                    max-width: 248px;
+                    min-width: 248px;
+                }
+            }
+            .btns-green-blue {
+                a {
+                    max-width: 248px;
+                    min-width: 248px;
+                }
+                a:nth-of-type(3n) {
+                    margin-right: 0;
+                }
+            }
+        }
+    }
+}
+
 .learning-center {
     .lc_hr {
         height: 0px !important;
@@ -1221,6 +1245,7 @@ label.error {
     }
     p { 
         margin-bottom: 20px;
+        text-align: left;
     }
     @media screen and (max-width: 480px) { 
         .all-buttons { 

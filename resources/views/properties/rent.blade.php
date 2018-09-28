@@ -177,15 +177,18 @@
                                                 <div class="formField form-group upload-img-area">
                                                     @if(isset($property) && !empty($property->images))
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                    <div class="new-img-area">
-                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                    <div class="new-img-area file-upload">
+                                                        <input class="files form-control more-option file-upload__input" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                        <div class="file-upload__input">Browse</div>
                                                         <span class="file_error error">File size is greater than 1MB</span>
                                                         <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
                                                     </div>
                                                     @else
+
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                    <div class="new-img-area">
+                                                    <div class="new-img-area file-upload">
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                        <div class="file-upload__input">Browse</div>  
                                                         <span class="file_error error">File size is greater than 1MB</span>
                                                         <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
                                                     </div>
@@ -534,8 +537,9 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&libraries=places" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
-    <div class="new-img-area">
-        <input class="files form-control more-option" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" id="upload_photo<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="riksha">
+    <div class="new-img-area file-upload">
+        <input class="files form-control more-option" id="upload_photo<%=copynum%>" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="upload_photo">
+        <div class="file-upload__input">Browse</div>
         <span class="delete-image">&#10005</span>
         <span class="file_error error">File size is greater than 1MB</span>
         <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
@@ -545,6 +549,11 @@
 var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
 {{ Html::script('js/property.js') }}
+<style>
+    img.testtmp {
+        display: none;
+    }
+</style>
 <script>
     $(document).ready(function () {
 
@@ -576,47 +585,42 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
+            return validateImages();
+        });
+        function validateImages() {
+            console.log('hi');
             var length = $('.tmpImage').length;
+
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;
-
                 if (file_size > 1000000) {
                     imageErrors++;
                     $('#upload_photo' + i).siblings(".file_error").show();
                 } else {
                     $('#upload_photo' + i).siblings(".file_error").hide();
                 }
-
-                var fileUpload = $('#upload_photo' + i)[0];
-                var reader = new FileReader();
-                reader.readAsDataURL(fileUpload.files[0]);
-                reader.onload = function (e) {
-                    var image = new Image();
-                    image.src = e.target.result;
-                    image.onload = function () {
-                        var height = this.height;
-                        var width = this.width;
-                        if (height > 1024 || width > 1024) {
-                            $(fileUpload).siblings('.dimension_error').show();
-                            imageErrors++;
-                        }
-                        $(fileUpload).siblings('.dimension_error').hide();
-                    }
+            }
+            var _URL = window.URL || window.webkitURL;
+            for (var j = 0; j < length; j++) {
+                var tmpImg = $('#upload_photo' + j).siblings(".testtmp");
+                if (tmpImg.height() > 1024 || tmpImg.width() > 1024) {
+                    $('#upload_photo' + j).siblings(".dimension_error").show();
+                    imageErrors++;
+                } else {
+                    $('#upload_photo' + j).siblings(".dimension_error").hide();
                 }
             }
             if (imageErrors > 0)
                 return false;
-        });
+            else
+                return true;
+        }
 
         // validate image size on change
-//        $('.files').change(function () {
-//            var file_size = $(this)[0].files[0].size;
-//            if (file_size > 1000000) {
-//                $(this).siblings(".file_error").show();
-//            }
-//            $(this).siblings(".file_error").hide();
-//        });
+        $('.files').change(function () {
+            validateImages();
+        });
 
 
         //find and get stored districts.

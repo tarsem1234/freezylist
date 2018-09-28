@@ -6,7 +6,7 @@
 <style>#learning_center{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-<div class="forum-page signer-page dashboard-page associates profile-view learning-center">    
+<div class="forum-page signer-page dashboard-page associates profile-view learning-center learning_topic_single">    
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -26,23 +26,23 @@
 
                     </div>
 
-                    <div class="learning-topics">
+                    <div class="learning-topics clearfix">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                             <div class=""> 
                                 <div class="right-dashboard-div-text">
                                     <h4 class="m-bottom">Learning Topics</h4>
                                     <hr class="lc_hr" />
 
-                                    <div class="l-topic-btns">
+                                    <div class="l-topic-btns clearfix">
                                         @php $x=0 @endphp 
-                                        <div class="">  
+                                        <div class="btns-green-blue all-buttons clearfix">  
                                             @foreach ($categories as $cat) 
                                             @if ($x != 0 && $x % 4 == 0)  
                                         </div> 
                                         <br> 
-                                        <div class=''>
+                                        <div class='clearfix'>
+                                            <div class="btns-green-blue all-buttons clearfix">  
                                             @endif
-                                            <div class="btns-green-blue all-buttons">  
                                                 <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
                                                     {{ $cat->category }}
                                                 </a>
@@ -76,7 +76,7 @@
                                                         <td class="list-heading">{{ $session->name }}</td>
                                                         <td class="list-heading">
                                                             <a href="{{ route('frontend.learning.session',$session->id) }}" class="">
-                                                                {{ strip_tags(substr($session->description,0,25)) }}..
+                                                                {{ strip_tags(substr($session->description,0,25)) }}
                                                             </a>
                                                         </td>
                                                         @if(auth()->user()->lerning_points()->where('category_session_id', $session->id)->get()->count() == 0)

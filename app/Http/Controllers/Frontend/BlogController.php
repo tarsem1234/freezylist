@@ -11,7 +11,7 @@ class BlogController extends Controller
 
     public function index()
     {
-        $blogs = Blog::latest()->paginate(2);
+        $blogs = Blog::latest()->paginate(4);
 
         return view('frontend.blog.index', compact('blogs'));
     }

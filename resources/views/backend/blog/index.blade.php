@@ -27,9 +27,9 @@
                     <tr>
                         <th>#</th>
                         <th>Image</th>
-                        <th width="15%">Title</th>
-                        <th width="50%">Description</th>
-                        <th width="9%" class="actions">Actions</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th width="10%" class="actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,7 +38,7 @@
                         <td>{{ $index+1 }}</td>
                         <td><img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive"></td>
                         <td>{{ $blog->title }}</td>
-                        <td>{{ $blog->description }}</td>
+                        <td class="detail-max">{{ $blog->description }}</td>
                         <td>
                             <a href="{{route('admin.blogs.edit',$blog->id) }}" class="btn btn-xs btn-info edit-icon-btn">
                                 <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>

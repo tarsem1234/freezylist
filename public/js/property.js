@@ -8,8 +8,10 @@ function readURL(input) {
         reader.onload = function (e) {
             var imgObject = $(input);
             imgObject.parent().find('.tmpImage').remove();
+            imgObject.parent().find('.testtmp').remove();
             if (hasExtension(imgObject.val())) {
                 imgObject.parent().append('<img class="tmpImage" src="' + e.target.result + '" />');
+                imgObject.parent().append('<img class="testtmp" src="' + e.target.result + '" />');
             } else {
                 imgObject.parent().append('<span class="tmpImage text text-danger">Image file is not valid</span>');
             }
@@ -19,6 +21,9 @@ function readURL(input) {
 }
 $(document).on('change', '.files', function () {
     readURL(this);
+});
+$(document).on('click', '.file-upload__input', function () {
+    $(this).prev('#upload_photo').trigger('click');
 });
 $(document).on('click', '.more-button', function (e) {
     $(this).next('.warningText').remove();
@@ -36,14 +41,6 @@ $(document).on('click', '.more-button', function (e) {
         $('.delete-image').on('click', function (event) {
             $(this).parent('.new-img-area').remove();
         });
-        
-//        $(".files").change(function () {
-//            var file_size = $(this)[0].files[0].size;
-//            if (file_size > 1000000) {
-//                $(this).siblings(".file_error").show();
-//            }
-//            $(this).siblings(".file_error").hide();
-//        });
     }
 });
 

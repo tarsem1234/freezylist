@@ -200,6 +200,10 @@ table td.detail-max {
     width: 350px;
     max-width: 350px;
 }
+#blog-index td.detail-max {
+    max-width: 500px;
+    width: 500px;
+}
 
 /*ck editor textarea height*/
 #cke_ckeditor textarea.cke_source {
