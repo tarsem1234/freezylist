@@ -9,63 +9,55 @@ input#profile_image:focus {
     float: left;
     width: 100%;
 } 
-
 /*****************************************
   upload button styles
 ******************************************/
 .file-upload {
-	position: relative;
-	display: inline-block;
+    position: relative;
+    display: inline-block;
 }
-
+input[type="file"] {
+    display: block;
+    width: 100%;
+    background: #fff;
+} 
 .file-upload__label {
-  display: block;
-  padding: 1em 2em;
-  color: #fff;
-  background: #25bbe2; 
-  border-radius: .4em;
-  transition: background .3s;
-  
-  &:hover {
-     cursor: pointer;
-     background: #000;
-  }
+    display: block;
+    padding: 1em 2em;
+    color: #fff;
+    background: #25bbe2; 
+    border-radius: .4em;
+    transition: background .3s;
+
+    &:hover {
+        cursor: pointer;
+        background: #000;
+    }
 }
-    
+img.testtmp{display:none}    
 .file-upload__input {
+    content: "";
+    display: inline-block;
     position: absolute;
+    height: auto; 
     left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    font-size: 1;
-    width:0;
-    height: 100%;
-    opacity: 0;
-    text-align: center;
+    border-radius: 5px; 
+    background-color: #27bbe3;
+    z-index: 11111;
+    color: #fff;
+    padding: 11px 27px;
+    font-size: 14px;
+    font-weight: 800;
+    top: 0px;
+    width: 112px; 
+    height: 45px;
+    cursor: pointer;
 }
-    .browser::after {   
-        opacity: 0;  
-        content: "Browser";
-        display: inline-block;
-        position: absolute;
-        height: auto;
-        left: 0;
-        border-radius: 8px;
-        background-color: #27bbe3;
-        z-index: 11111;
-        color: #fff;
-        padding: 12px 27px !important;  
-        font-size: 14px;
-        font-weight: 800;  
-        top: 0px;
-        min-width: 100px;
+@media screen and (max-width: 420px) {
+    .listing .green::before {
+        display: none;
     } 
-    @media screen and (max-width: 420px) {
-        .listing .green::before {
-            display: none;
-        } 
-    }  
+}  
 p{
     word-wrap: break-word;
 }
@@ -75,18 +67,18 @@ p{
     padding-left: 15px;
     margin-top: 15px;
 } 
-    .prop_chkbox_error.error {
-        float: left;
-        width: 100%;
-        padding-left: 15px;
-        font-size: 12.5px;
-        font-weight: 400;
-        color: #ff0000;
-        margin-bottom: 20px;
-        display: none;
-    }
+.prop_chkbox_error.error {
+    float: left;
+    width: 100%;
+    padding-left: 15px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #ff0000;
+    margin-bottom: 20px;
+    display: none;
+}
 .container { 
-    padding-left: 0;
+    padding-left: 0; 
     padding-right: 0;
     width: 1200px; 
     max-width: 100%; 
@@ -273,7 +265,7 @@ input[type=number]::-webkit-outer-spin-button {
         float: left   ! important;
         margin-top: 10px   ! important; 
         display: block;
-       width: 100%;
+        width: 100%;
     }
 } 
 .listing .green::before {
@@ -282,11 +274,11 @@ input[type=number]::-webkit-outer-spin-button {
     position: inherit; 
 }
 @media screen and (-webkit-min-device-pixel-ratio:0) {
--webkit-margin-before: 0; 
--webkit-margin-after: 0;
--webkit-margin-start: 0;
--webkit-margin-end: 0;
--webkit-padding-start: 0; 
+    -webkit-margin-before: 0; 
+    -webkit-margin-after: 0;
+    -webkit-margin-start: 0;
+    -webkit-margin-end: 0;
+    -webkit-padding-start: 0; 
 }
 /*checkbox*/
 
@@ -312,8 +304,8 @@ input[type=number]::-webkit-outer-spin-button {
             margin-right: 5px;
             display: inline-block;
             vertical-align: text-top;
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 19px;
             background: white;
             border:1px solid #ddd;
             margin-bottom: 20px;
@@ -340,7 +332,7 @@ input[type=number]::-webkit-outer-spin-button {
             content: '';
             position: absolute;
             left: 4px;
-            top: 7px;
+            top: 8px; 
             background: white;
             width: 3px;
             height: 3px;
@@ -430,9 +422,37 @@ input[type=number]::-webkit-outer-spin-button {
         color:#6d6a69;
     } 
 }
+.upload-img-area input.files {
+    margin: 0;
+    padding: 0;
+    padding-left: 34px;
+
+}
 .left-content-table{
     .table > tbody > tr > td, .table > tbody > tr > th, .forum-page .table > thead:first-child th, .text-left {
         text-align: left ! important;  
     }   
 }
- 
+.left-content-table{
+    width: 100%; 
+}
+.left-content-table td{ 
+    text-align: left ! important; 
+}
+.table{
+    width: 100%;
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+    .upload-img-area input.files {
+        padding-left: 20px;
+        padding-top: 10px; 
+
+    }
+}
+.upload-img-area input.files {
+    margin: 0;
+    padding: 0;
+    padding-left: 34px;
+
+}
+

@@ -223,28 +223,6 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             font-weight: 600;
 
         }
-        /*         .heading-text-buyer, .heading-text-seller {
-                    margin-bottom: 20px;
-                    text-align: center;
-                    color: #222222; 
-                    font-weight: 600;
-                    display: table; 
-                    white-space: nowrap;
-                    h3
-                    {       
-                        margin-top: 0;
-                    }
-                    &:before, &:after {
-                        border-top: 1px solid green;
-                        content: '';
-                        display: table-cell;
-                        position: relative;
-                        top: 0.5em;
-                        width: 45%;
-                    }
-                    &:before { right: 1.5%; }
-                    &:after { left: 1.5%; }
-                }*/
         .buyer-details{
             .buyer-details-div {
                 padding-bottom: 20px;
@@ -417,72 +395,6 @@ form.contact-page {
     margin-top: 45px;
 }
 /*checkbox*/
-
-.checkbox{
-    width: 100%;
-    display: inline-block;
-    .styled-checkbox {
-        position: absolute;
-        opacity: 0;
-        & + label {
-            position: relative;
-            cursor: pointer;
-            padding: 0;      
-            font-size: 14px;
-            text-transform: inherit; 
-            font-weight: 400; 
-            color: #222222;
-            max-height: inherit;
-            margin-right: 0px ! important;
-        }
-        & + label:before {
-            content: '';
-            margin-right: 5px;
-            display: inline-block;
-            vertical-align: text-top;
-            width: 18px;
-            height: 18px;
-            background: white;
-            border:1px solid #ddd;
-            margin-bottom: 20px;
-            float: left;
-        }
-        &:hover + label:before {
-            background: #276993;
-        }
-        &:focus + label:before {
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
-        }
-        &:checked + label:before {
-            background: #276993;
-        }
-        &:disabled + label {
-            color: #222222 ! important;
-            cursor: auto;
-        }
-        &:disabled + label:before {
-            box-shadow: none;
-            background: #ddd;
-        }
-        &:checked + label:after {
-            content: '';
-            position: absolute;
-            left: 4px;
-            top: 7px;
-            background: white;
-            width: 3px;
-            height: 3px;
-            box-shadow: 
-                2px 0 0 white,
-                4px 0 0 white,
-                4px -2px 0 white,
-                4px -4px 0 white,
-                4px -6px 0 white,
-                4px -8px 0 white;
-            transform: rotate(45deg);
-        }
-    }
-}
 .form-group input[disabled], .form-control[disabled] {
     background-color: #fcfafa !important
 }
@@ -521,51 +433,6 @@ form.contact-page {
     font-size: 14px;
     font-weight: 600  ! important;
     margin-right: 20px;
-}
-[type="radio"]:checked + label:before,
-[type="radio"]:not(:checked) + label:before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0px;
-    width: 18px;
-    height: 18px;
-    border: 1px solid #ddd;
-    border-radius: 100%;
-    background: #fff;
-}
-[type="radio"]:checked + label:after,
-[type="radio"]:not(:checked) + label:after {
-    content: '';
-    width: 11px; 
-    height: 11px;
-    background: #276993;
-    position: absolute;
-    top: 4px; 
-    left: 4px;
-    border-radius: 100%;
-    -webkit-transition: all 0.2s ease;
-    transition: all 0.2s ease;
-}
-[type="radio"]:not(:checked) + label:after {
-    opacity: 0;
-    -webkit-transform: scale(0);
-    transform: scale(0);
-}
-[type="radio"]:checked + label:after {
-    opacity: 1;
-    -webkit-transform: scale(1);
-    transform: scale(1);
-}
-@media screen and (max-width: 480px) {
-    [type="radio"] + label {
-        width: 100% !important;
-        margin-bottom: 15px;
-    }
-    [type="radio"] + label {
-        width: 100%;
-        margin-bottom: 15px; 
-    }
 }
 .table-bordered {
     border: 1px solid #f6f6f6 !important;

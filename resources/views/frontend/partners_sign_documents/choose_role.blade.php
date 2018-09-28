@@ -1,37 +1,9 @@
-   @section('content')
+@section('content')
 @extends ('frontend.layouts.app')
 @section ('title', ('Sign Choose Role')) 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }} 
-<style> .button {
-        padding: 15px 27px  !important;
-        margin-right: 10px  !important;
-        margin-bottom: 20px  !important;   
-    }  
-    .cr_hr{ 
-        height: 0px !important; 
-        margin: 20px 0 !important;
-    }
-    p {
-    font-weight: 400;
-    text-align: left !important;  
-    margin-bottom: 20px;
-  }
-  @media screen and (max-width: 480px) { 
-  .all-buttons {
-    text-align: center;
-}
-  p {
-    text-align: center  !important;  
-  }
-.btn.btn-blue .button {
-    width: 100%  !important;  
-    max-width: 200px  !important;   
-    margin: 0px auto;
-}
-  }
-
-</style> 
+<style>#sign-documents{ font-weight: bold;color: #000;}</style> 
 @endsection 
 @section('content')
 <div class="forum-page signer-page dashboard-page associates profile-view choose-role">       
@@ -53,19 +25,6 @@
                                  <a class="btn btn-blue button" href="{{ route('frontend.signDocumentsTenant') }}">Tenant</a>
                                  <a class="btn btn-blue button" href="{{ route('frontend.signDocumentsLandlord') }}">Landlord</a>  
                             </div>    
-                            
-<!--                            <div class="col-sm-3 col-xs-6  btns-green-blue all-buttons"> 
-                                <a class="btn btn-blue button" href="#">Buyer</a>
-                            </div> 
-                            <div class="col-sm-3 col-xs-6  btns-green-blue all-buttons"> 
-                                <a class="btn btn-blue button" href="#">Seller</a>
-                            </div>
-                            <div class="col-sm-3 col-xs-6  btns-green-blue all-buttons"> 
-                                <a class="btn btn-blue button" href="#">Tenant</a> 
-                            </div> 
-                            <div class="col-sm-3 col-xs-6  btns-green-blue all-buttons"> 
-                                <a class="btn btn-blue button" href="#">Landlord</a>
-                            </div> -->
                         </div>                        
                     </div><!-- right-dashboard-div-text -->
                 </div><!-- right-dashboard-div -->
@@ -75,10 +34,3 @@
 </div><!-- dashboard-page -->
 @endsection
 @section('after-scripts')
-<script>
-    $(document).ready(function () {
-
-    });
-
-</script>
-@endsection   

@@ -285,7 +285,6 @@
                                     @endif
                                 </div>
                             </div>
-
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
                                     <h4 for="checkin_day">Check-In Day : </h4>
@@ -340,8 +339,6 @@
                             </div>
                         </div>
                         <div class="row">
-
-
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 m-t-md">
                                 <div class="form-group">
                                     <h4 class="heading">Photos &amp; Media :</h4>
@@ -358,23 +355,19 @@
                                             <i class="fa fa-times" aria-hidden="true"></i>
                                         </button>
                                     </div>
-
                                     @endforeach
                                     <input type="hidden" name="image_ids" class="property-hidden">
                                     @endif
-
+ 
                                     <div class="row">
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
                                                 <h6>Upload Photo :It's always a good idea to upload photos </h6>
-                                                <div class="new-img-area">   
+                                                <div class="new-img-area file-upload">
                                                     <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true" />
+                                                    <div class="file-upload__input">Browse</div>  
                                                 </div>  
-                                            </div>                                            
-<!--                                          <div class="file-upload new-img-area upload-img-area">  
-                                                <label for="upload_photo" class="file-upload__label"  name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true"> file upload button</label>
-                                                <input id="upload_photo" class="file-upload__input" type="file" name="file-upload"  name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true">
-                                            </div>-->                                              
+                                            </div>      
                                         </div>                                                                              
                                     </div>
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add" id="addMore">Add More</a></label></div>
@@ -594,8 +587,9 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
-    <div class="new-img-area">
-        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+    <div class="new-img-area file-upload">
+        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="upload_photo">
+        <div class="file-upload__input">Browse</div>
         <span class="delete-image">&#10005</span>
     </div>
 </script>
@@ -967,15 +961,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         // ownership type
         $("#ownership_type").change(function () {
             var own_type_val = $(this).val();
-            if(own_type_val == 1){
+            if (own_type_val == 1) {
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
                 $("#deed_price").show();
-            } else if(own_type_val == 2) {
+            } else if (own_type_val == 2) {
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
                 $("#lease_price").show();
-            } else if(own_type_val == 3) {
+            } else if (own_type_val == 3) {
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
                 $("#points_price").show();

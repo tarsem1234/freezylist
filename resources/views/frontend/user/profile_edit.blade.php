@@ -33,9 +33,10 @@
                                 </div>
                                 <div id="target" style="display:none;" class="row mr-top">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
-                                        <div class="form-group">
-                                            <div class="files">  
-                                                <input type="file" name="profile_image" id="profile_image" class="form-control more-option">
+                                        <div class="form-group  file-upload">
+                                            <div class="files upload-img-area">   
+                                                <input type="file" name="profile_image" id="profile_image" class="form-control more-option files">
+                                                <div class="file-upload__input">Browser</div>
                                             </div>
                                         </div>
                                     </form>
@@ -155,15 +156,15 @@
                                 <div class="" id="businesssignup-checkbox">
                                     <div id="afererror">
                                         <div class="selectBox">
-                                            <select">
+                                            <select class="form-control">
                                                 <option disabled="disabled" selected="" hidden="">Select Service</option>
                                             </select>
                                             <div class="overSelect"></div>
                                         </div>
-                                        <div id="services-checkboxes">
+                                        <div id="services-checkboxes" class="">
                                             @foreach($industry->services as $service)
-                                            <div class="service-checkbox"style="display: block;">
-                                                <input type="checkbox" name="services[]" value="{{ $service->id }}"> {{ $service->service }}
+                                            <div class="service-checkbox" style="display: block;">
+                                                <input class="styled-checkbox" type="checkbox" name="services[]" value="{{ $service->id }}"> {{ $service->service }}
                                             </div>
                                             @endforeach
                                         </div>
@@ -173,7 +174,7 @@
                             <div class="form-group">
                                 <label class=" col-xs-12 control-label">Area of service:</label>
                                 <div class="">
-                                    <select id="barea" name="area_of_service" class="form-control valid">
+                                    <select class="form-control" id="barea" name="area_of_service" class="form-control valid">
                                         <option value="{{ $user->business_profile->area_of_service }}" selected="selected">{{ config('constant.area_of_service.'.$user->business_profile->area_of_service) }}</option>
                                         @foreach(config('constant.area_of_service') as $area)
                                         <option value="{{ $area }}">{{ $area }}</option>
@@ -276,7 +277,8 @@
 @endsection
 @section('after-scripts')
 <script>
-
+$(function () {
+    $('select').select2();
 $(document).ready(function () {
     $('.update-form').validate();
     $('#previewButton').on('click', function () {

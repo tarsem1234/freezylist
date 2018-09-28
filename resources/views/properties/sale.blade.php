@@ -135,14 +135,16 @@
                                             <div class="formField form-group upload-img-area">
                                                 @if(isset($property) && !empty($property->images))
                                                 <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                <div class="new-img-area">  
-                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" aria-required="true">
-                                                </div>
+                                                <div class="new-img-area file-upload">
+                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true" />
+                                                    <div class="file-upload__input">Browse</div>  
+                                                </div> 
                                                 @else
                                                 <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                <div class="new-img-area">  
-                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                </div>
+                                                <div class="new-img-area file-upload">
+                                                    <input class="form-control more-option files" id="upload_photo" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true" />
+                                                    <div class="file-upload__input">Browse</div>  
+                                                </div> 
                                                 @endif
                                             </div>
                                         </div>
@@ -492,9 +494,10 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&libraries=places" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
-    <div class="new-img-area">
-        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-        <span class="delete-image">&#10005;</span>
+    <div class="new-img-area file-upload">
+        <input class="files form-control more-option"  name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="upload_photo">
+        <div class="file-upload__input">Browse</div>
+        <span class="delete-image">&#10005</span>
     </div>
 </script>
 <script>

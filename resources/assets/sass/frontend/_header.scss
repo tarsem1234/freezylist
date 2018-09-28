@@ -20,8 +20,9 @@ header {
             color: #fff;
             text-transform: uppercase;
             font-size: 13px;
-            padding: 5px 27px;
-            border-radius: 18px; 
+            padding: 10px 27px;  
+            border-radius: 20px; 
+            line-height: 13px;
         }
         .btn-sign-up:hover {
             background-color: #fff;
@@ -73,10 +74,11 @@ header {
             float:right;
             .btn-sign-up,.btn-login {
                 color: #fff !important;
-                text-transform: uppercase;
+                text-transform: uppercase; 
                 font-size: 13px;
-                padding: 5px 27px;
-                border-radius: 18px; 
+                padding: 10px 27px; 
+                border-radius: 20px; 
+                line-height: 13px; 
             }
             .btn-sign-up {
                 background-color: #25bbe2;
@@ -89,7 +91,7 @@ header {
             }
             .btn-login {
                 background-color: #92c800;
-                margin-left: 25px !important;
+                margin-left: 20px !important;
                 border-color:#92c800;
             }
             .btn-login:hover {
@@ -292,7 +294,7 @@ header {
                         padding-left: 0;
                     }
                 }
-            }
+            } 
             .right-side {
                 padding-left: 0;
                 .btn-sign-up{
@@ -303,7 +305,7 @@ header {
                 }
                 .btn-sign-up,.btn-login {
                     font-size: 12px;
-                    padding: 5px 15px;
+                    padding: 8px 20px;
                 } 
             }
         }
@@ -330,10 +332,10 @@ header {
                 padding-top:0 !important;
                 padding-right:0;
                 .btn-sign-up,.btn-login {
-                    padding: 5px 20px;
+                    padding: 8px 20px;
                 } 
                 .btn-login {
-                    margin-left: 25px !important;
+                    margin-left: 20px !important;
                 }
                 .dropdown {
                     float: none !important;

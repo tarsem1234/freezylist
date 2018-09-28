@@ -17,42 +17,45 @@
                                 <h4 class="pull-left">My Sent Documents</h4>                          
                             </div>
                         </div>
-                        <div class="table-responsive">
-                            <table class="table table-striped ">
-                                <thead>
-                                    <tr>
-                                    <th class="text-left">Title</th>
-                                    <th class="text-left">Action</th>
-                                    </tr>
-                                </thead> 
-                                <tbody>
-                                    <tr>
-                                    <td>Sale Agreement :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>
-                                    <tr>
-                                    <td>Property Condition Disclaimer :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>
-                                    <tr>
-                                    <td>VA/FHA Loan Addendum :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>
-                                    <tr>
-                                    <td>Advisory to Buyers and Sellers :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>
-                                    <tr>
-                                    <td>Lead-Based Paint Disclosure :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>
-                                    <tr>
-                                    <td>Post Closing Occupancy Agreement :</td>
-                                    <td> <a href="#"> Download / Print</a></td>                                                                  
-                                    </tr>                                                                                                        
-                                </tbody>
-                            </table><!--table-->
-                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                <th class="text-left">Title</th>
+                                <th class="text-left">Action</th>
+                                </tr>
+                            </thead>  
+                            <tbody>
+                                <tr>
+                                <td>Sale Agreement :</td>
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>
+                                <tr>
+                                <td>Property Condition Disclaimer :</td>
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>
+                                <tr>
+                                <td>VA/FHA Loan Addendum :</td>
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>
+                                <tr>
+                                <td>Advisory to Buyers and Sellers :</td>
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>
+                                <tr>
+                                <td>Lead-Based Paint Disclosure :</td>
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>
+                                <tr>
+                                <td>Post Closing Occupancy Agreement :</td>  
+                                <td> <a href="#"> Download / Print</a></td>                                                                  
+                                </tr>                                                                                                        
+                            </tbody>
+                        </table><!--table-->
+                        <div class="btns-green-blue btns-text-align-right text-right mr-top">
+                            <div class="col-sm-12">
+                                <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
+                            </div>
+                        </div>                        
                     </div>
                 </div>
             </div>

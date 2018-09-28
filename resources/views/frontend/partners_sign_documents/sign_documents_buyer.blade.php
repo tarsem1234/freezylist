@@ -3,6 +3,7 @@
 @section ('title', ('Sign Documents Buyer')) 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
+<style>#sign-documents{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
 <div class="forum-page signer-page dashboard-page associates profile-view">    
