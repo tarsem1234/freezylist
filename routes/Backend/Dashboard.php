@@ -18,6 +18,7 @@ Route::resource('services', 'ServiceController');
 Route::resource('pages', 'PageController');
 
 Route::get('auto-email-logs', 'AutoEmailLogController@autoEmailLogs')->name('autoEmailLogs');
+Route::match(['get', 'post'], 'export/{type?}', 'AutoEmailLogController@export')->name('exportAutoLogs');
 
 Route::resource('learning-center/categories', 'CategoryController');
 Route::get('learning-center/category/activation/{id}', 'CategoryController@deactivate')->name('category.deactivate');

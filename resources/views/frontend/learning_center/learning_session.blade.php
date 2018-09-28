@@ -59,7 +59,11 @@
                                     <section v-else>
                                         <div class="btns-green-blue">
                                             <div class="alert alert-success"><strong>Success:</strong> Session completed</div>
+                                            @if($isBonusSession)
+                                            <a href="{{route('frontend.learning.center')}}" class="btn btn-blue pull-right">Go Back</a>
+                                            @else
                                             <a href="{{route('frontend.learning.topic', $session->category_id)}}" class="btn btn-blue pull-right">Go Back</a>
+                                            @endif
                                         </div>
                                     </section>
                                 </div>
@@ -134,13 +138,14 @@
                     }
                     this.isCorrect = false;
                     if (this.selectedAnswer.length == correctAnwers.length) {
-                        this.isCorrect = false;
+                        var errorsLength, correctLength = 0;
                         for (var j = 0; j < this.selectedAnswer.length; j++) {
-                            if (correctAnwers.indexOf(this.selectedAnswer[j]) != -1)
-                                this.isCorrect = true;
+                            if (correctAnwers.indexOf(this.selectedAnswer[j]) >= 0)
+                                correctLength++;
                             else
-                                this.isCorrect = false;
+                                errorsLength++;
                         }
+                        this.isCorrect = this.selectedAnswer.length == correctLength ? true : false;
                     }
                     for (var k = 0; k < this.selectedAnswer.length; k++) {
                         selectedOpt = options[this.selectedAnswer[k]];

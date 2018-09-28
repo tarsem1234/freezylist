@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Auth;
+use App\Models\Access\User\User;
 
 class Message extends Model {
 
@@ -18,6 +19,24 @@ class Message extends Model {
 
     public function fromUserInbox() {
         return $this->belongsTo('App\Models\Access\User\User', 'user_id');
+    }
+
+    public static function logToDB($toUserId, $messageContent) {
+        $user = User::find($toUserId);
+        if ($user) {
+            if (empty($messageContent))
+                return ['status' => 'failed', 'message' => 'Message content can not be empty'];
+            $message = new Message;
+            $message->user_id = Auth::id();
+            $message->to_user_id = $toUserId;
+            $message->message = $messageContent;
+            if ($message->save())
+                return ['status' => 'success', 'message' => 'Message has been logged'];
+            else
+                return ['status' => 'failed', 'message' => 'Something went wrong!!'];
+        } else {
+            return ['status' => 'failed', 'message' => 'User not found'];
+        }
     }
 
 }

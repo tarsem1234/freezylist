@@ -79,9 +79,9 @@ class LearningCenterController extends Controller {
                     $points->points = $learningPoints == 0 ? $session->points : config('lc_config.next_attempt_points');
                 }
                 Auth::user()->lerning_points()->save($points);
-                $userSession->status = $request->get('save') == 'save' ? 0 : 1;
-                $userSession->save();
             }
+            $userSession->status = $request->get('save') == 'save' ? 0 : 1;
+            $userSession->save();
             return \Response::json(['status' => 'success', 'message' => '']);
         } else {
             return \Response::json(['status' => 'failed', 'message' => 'Session not found. Please try again']);

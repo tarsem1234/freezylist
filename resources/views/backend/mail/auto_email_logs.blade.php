@@ -1,9 +1,5 @@
 @extends ('backend.layouts.app')
 @section ('title', ('Auto Email Logs'))
-@section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}  
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/jquery.datetimepicker.min.css" />
-@endsection
 @section('page-header')
 <h1>Auto Email Logs </h1> 
 @endsection 
@@ -11,39 +7,52 @@
 <div id="del-success-msg" class="alert alert-success"></div>
 <div class="box box-success">
     <div class="box-body" class="top"> 
+        {{Form::open(['route'=>'admin.exportAutoLogs', 'method'=>'POST'])}}
         <div class="form-group">
             <div class="col-sm-4">
-                <h5> From: </h5> 
-                <input type="text" class="form-control" id="datetimepicker" class="form-control" placeholder="Pick Date"> 
+                <h5> Date Range: </h5> 
+                <input type="text" class="form-control" id="datetimepicker" name="start_date" class="form-control" placeholder="Pick Date" required=""> 
             </div> 
             <div class="col-sm-4">
                 <h5> To: </h5>
-                <input type="text" class="form-control" id="todate" class="form-control" placeholder="Pick Date">                               
+                <input type="text" class="form-control" id="todate" name="end_date" class="form-control" placeholder="Pick Date"  required="">                               
             </div>
             <div class="col-sm-4">  
                 <h5> Download: </h5> 
-                <a href="#" class="btn btn-success" id="range_download">Download By Range</a>
+                <button class="btn btn-success" id="range_download" type="submit">Download By Range</button>
             </div>
         </div>        
-            <div class="col-sm-12">                        
-                <div class="button"> 
-                    <a href="#" target="_blank" class="btn btn-info download_bttns">Download All Logs</a>
-                </div>                                 
-            </div>     
+        {{Form::close()}}
+        <div class="col-sm-12">                        
+            <div class="button"> 
+                <a href="{{route('admin.exportAutoLogs', 'all')}}" target="_blank" class="btn btn-info download_bttns">Download All Logs</a>
+            </div>                                 
+        </div>     
     </div> 
 </div>
 @endsection
-{{ Html::script("https://code.jquery.com/jquery-2.2.4.min.js") }}    
+
 @section('after-scripts') 
-{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js") }} 
-{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.4/build/jquery.datetimepicker.full.min.js") }}
-{{ Html::script("http://cdn.craig.is/js/rainbow-custom.min.js") }} 
-{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js") }}
+{{ Html::style("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css") }}  
+{{ Html::script("https://cdn.jsdelivr.net/momentjs/latest/moment.min.js") }}
+{{ Html::script("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.min.js") }}
 <script type="text/javascript">
-    $(document).ready(function() {
-        $('#datetimepicker').datetimepicker(); 
-       $('#todate').datetimepicker(); 
-    }); 
+    $(document).ready(function () {
+        $('#datetimepicker').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+        }).on('changeDate', function (selected) {
+            var minDate = new Date(selected.date.valueOf());
+            $('#todate').datepicker('setStartDate', minDate);
+        });
+        $("#todate").datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+        }).on('changeDate', function (selected) {
+            var maxDate = new Date(selected.date.valueOf());
+            $('#datetimepicker').datepicker('setEndDate', maxDate);
+        });
+    });
 </script> 
 @endsection
 
