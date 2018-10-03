@@ -42,12 +42,13 @@ class AutoEmailLogController extends Controller {
             $sheet->setCellValue("F$i", date('H:i:s', strtotime($item->created_at)));
             $sheet->setCellValue("G$i", $item->email_subject);
             $sheet->setCellValue("H$i", $item->source_script);
-            $sheet->setCellValue("I$i", "{$item->message}");
+            $sheet->setCellValue("I$i", $item->message);
             $i++;
         }
         $writer = new Xlsx($spreadsheet);
+        $fileName = "auto_email_logs_".date('Y-m-d').".xls";
         header('Content-type: application/vnd.ms-excel');
-        header('Content-Disposition: attachment; filename="file.xls"');
+        header('Content-Disposition: attachment; filename="'.$fileName.'"');
         $writer->save("php://output");
         die;
     }

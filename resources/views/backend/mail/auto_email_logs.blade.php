@@ -25,7 +25,7 @@
         {{Form::close()}}
         <div class="col-sm-12">                        
             <div class="button"> 
-                <a href="{{route('admin.exportAutoLogs', 'all')}}" target="_blank" class="btn btn-info download_bttns">Download All Logs</a>
+                <a href="{{route('admin.exportAutoLogs', 'all')}}" class="btn btn-info download_bttns">Download All Logs</a>
             </div>                                 
         </div>     
     </div> 
