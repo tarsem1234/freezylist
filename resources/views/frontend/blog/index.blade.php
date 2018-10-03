@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/blog.css')) }}
 @endsection 
 @section('content')
-<div class="contact-page blog-page blog-bg">
+<div class="contact-page blog-page blog-bg blog-main">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">

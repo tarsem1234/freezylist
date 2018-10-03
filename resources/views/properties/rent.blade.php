@@ -178,7 +178,7 @@
                                                     @if(isset($property) && !empty($property->images))
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
                                                     <div class="new-img-area file-upload">
-                                                        <input class="files form-control more-option file-upload__input" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                         <div class="file-upload__input">Browse</div>
                                                         <span class="file_error error">File size is greater than 1MB</span>
                                                         <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
@@ -585,10 +585,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
-            return validateImages();
-        });
-        function validateImages() {
-            console.log('hi');
             var length = $('.tmpImage').length;
 
             var imageErrors = 0;
@@ -615,11 +611,31 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 return false;
             else
                 return true;
-        }
+        });
 
         // validate image size on change
-        $('.files').change(function () {
-            validateImages();
+        var _URL = window.URL || window.webkitURL;
+        $(document).on('change', '.files', function(){
+            var changeSelector = $(this);
+            var checkSize = $(this)[0].files[0].size;
+            if(checkSize < 1000000) {
+                changeSelector.siblings('.file_error').hide();
+            } else if(checkSize > 1000000) {
+                changeSelector.siblings('.file_error').show();
+            }
+            
+            var file, img;
+            if(file = this.files[0]) {
+                img = new Image();
+                img.onload = function(){
+                    if(this.width < 1024 && this.height < 1024) {
+                        changeSelector.siblings('.dimension_error').hide();
+                    } else if(this.width > 1024 || this.height > 1024) {
+                        changeSelector.siblings('.dimension_error').show();
+                    }
+                };
+                img.src = _URL.createObjectURL(file);
+            }
         });
 
 

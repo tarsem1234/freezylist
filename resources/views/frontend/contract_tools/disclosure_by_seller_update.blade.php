@@ -3638,7 +3638,7 @@ $(document).ready(function () {
             $("#seller").hide();
         }
     });
-    $.datetimepicker.setLocale('pt-BR');
+//    $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker();
 
 

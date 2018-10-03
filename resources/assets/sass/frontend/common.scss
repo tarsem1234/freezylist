@@ -455,13 +455,29 @@ form.contact-page {
 .margin-bottom{
     margin-bottom: 10px;   
 }
-/*end-radio-button*/ 
-.blog-text p {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+/*end-radio-button*/
+
+/*blog main page css*/
+.blog-main {
+    .blog-text {
+        p{
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+    }
 }
+/*blog main page css ends*/
+
+.login-page {
+    form {
+        input.website-url::placeholder {
+            text-transform: initial;
+        }
+    }
+}
+
 .m-left{
     margin-left: 15px ! important;
 }
@@ -472,5 +488,23 @@ form.contact-page {
         height: 150px;
         border-radius: 100%;  
         margin: 0px auto;
+    }
+}
+
+/*for short description*/
+table td.detail-max {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 350px;
+    max-width: 350px;
+}
+.learning_topic_single {
+    table {
+        td.detail-max {
+            width: 250px;
+            max-width: 250px;
+            color: #3097D1;
+        }
     }
 }

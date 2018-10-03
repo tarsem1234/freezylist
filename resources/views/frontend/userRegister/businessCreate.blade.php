@@ -105,7 +105,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('company_website', null, ['class' => 'form-control', 'placeholder' => 'Company Website', 'required'=>true ]) }}
+                            {{ Form::text('company_website', null, ['class' => 'form-control website-url', 'placeholder' => 'COMPANY WEBSITE e.g: http://xyz.com', 'required'=>true ]) }}
                             @if(count($errors->get('company_website')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
                             @endif
@@ -195,8 +195,14 @@ $(document).ready(function () {
         });
     });
 
-    $('select').select2({
-        placeholder: "Select any option"
+    $('select').select2();
+    
+    $('.industry-select').select2({
+       placeholder: "Select Industry" 
+    });
+    
+    $('.miles-select').select2({
+       placeholder: "Area of Service" 
     });
  
     // jquery validation
@@ -240,7 +246,7 @@ $(document).ready(function () {
             },
             company_website: {
                 required: "Please enter company website",
-                url: "Please enter valid address"
+                url: "Please enter valid address e.g: http://xyz.com"
             },
             industry: "Please select industry",
             area_of_service: "Please select miles"

@@ -23,7 +23,7 @@ $(document).on('change', '.files', function () {
     readURL(this);
 });
 $(document).on('click', '.file-upload__input', function () {
-    $(this).prev('#upload_photo').trigger('click');
+    $(this).prev('.files').trigger('click');
 });
 $(document).on('click', '.more-button', function (e) {
     $(this).next('.warningText').remove();
