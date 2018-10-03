@@ -40,7 +40,10 @@ class Property extends Model {
         return $this->hasMany('App\Models\Offer');
     }
     public function rentOffer() {
-        return $this->hasOne('App\Models\RentOffer');
+        return $this->hasMany('App\Models\RentOffer');
+    }
+    public function saleOffer() {
+        return $this->hasMany('App\Models\SaleOffer');
     }
 
     public function favorites() {

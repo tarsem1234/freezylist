@@ -56,7 +56,7 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
+{{ Html::script("https://cdn.ckeditor.com/4.9.2/full/ckeditor.js") }}
 
 <script>
    $(function () {

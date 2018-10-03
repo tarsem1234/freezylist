@@ -5,6 +5,7 @@
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
 @endsection
 @section('content')
+{{dump($errors)}}
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">   
     <div class="container">
         <div class="content">
@@ -112,15 +113,15 @@
                                 <div class="col-sm-12">
                                     <div class="row">
                                         <div class="col-md-4 checkbox">                                               
-                                            <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="dog" value="Dogs">
+                                            <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="dog" value="{{config('constant.inverse_pets_type.Dogs')}}">
                                             <label for="dog">Dog(s)</label>                                                                     
                                         </div>
                                         <div class="col-md-4 checkbox">                                               
-                                            <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="Cat" value="Cats">
+                                            <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="Cat" value="{{config('constant.inverse_pets_type.Cats')}}">
                                             <label for="Cat">Cat(s)</label>
                                         </div>
                                         <div class="col-md-4 checkbox">
-                                            <input type="checkbox"  class="styled-checkbox"  id="OtherYes" class="makeofferradio" value="Other" name="pets_type">
+                                            <input type="checkbox"  class="styled-checkbox"  id="OtherYes" class="makeofferradio" value="{{config('constant.inverse_pets_type.Other')}}" name="pets_type[]">
                                             <label for="OtherYes">Other</label>
                                         </div><!--col-md-12-->
                                         <div id="other" style="display: none;" class="form-group">
@@ -182,15 +183,11 @@ $(function () {
         }
     });
 
-    $("input[name='pets_type']").click(function () {
-        if ($("#OtherYes").is(":checked")) {
-            $("#other").show();
-        } else {
-            $("#other").hide();
-        }
+    $("#OtherYes").on('click',function() {
+        $("#other").toggle();
     });
 
-    $.datetimepicker.setLocale('pt-BR');
+//    $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker();
 });
 

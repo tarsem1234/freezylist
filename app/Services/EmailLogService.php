@@ -20,8 +20,8 @@ class EmailLogService
         $autoEmailLog->to_user_id   = $toUserId;
         $autoEmailLog->from_user_id = $fromUserId;
 
-        $autoEmailLog->message       = $subject;
-        $autoEmailLog->email_subject = $body;
+        $autoEmailLog->message       = $body;
+        $autoEmailLog->email_subject = $subject;
         $autoEmailLog->flag          = $flag;
         $autoEmailLog->source_script = $source;
         $autoEmailLog->save();

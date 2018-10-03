@@ -68,25 +68,24 @@ class OfferController extends Controller
             $existigProperty = Property::where('id', $data['property_id'])->first();
 
 // Check property owner
-            if ($notOwnProperty) {
-                if ($notOwnProperty->id == $data['property_id']) {
-                    return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
-                }
+            if ($notOwnProperty && $notOwnProperty->id == $data['property_id']) {
+                return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
             }
 
             if ($data['type'] == config('constant.property_type.2') && Auth::id()
                 != $existigProperty->user_id) {
+//                if(SaleOffer::where('property_id',$existigProperty->id)->where('owner_id',Auth::id())->exists()){
+//                    return redirect()->back()->with(['flash_danger' => 'Offer not sent.']);
+//                }
                 $this->_saveSaleOffer($data, $existigProperty);                     // Save Sale Offer.
-
                 return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id()
                 != $existigProperty->user_id) {
                 $pets_type = null;
                 if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
-
-                    $pets_type = implode(", ", $data['pets_type']);
+                    $pets_type = implode(",", $data['pets_type']);
                 }
-
+//                dd($data);
                 $offer = $this->_saveRentOffer($data, $existigProperty,
                     $pets_type);                     // Save Rent Offer.
 
@@ -98,12 +97,12 @@ class OfferController extends Controller
                 if (isset($senderData->user_profile)) {
                     $sender = $senderData->user_profile->full_name;
                 } else if (isset($senderData->business_profile)) {
-                    $sender = $senderData->user_profile->company_name;
+                    $sender = $senderData->business_profile->company_name;
                 }
                 if (isset($ownerData->user_profile)) {
                     $ownerName = $ownerData->user_profile->full_name;
                 } else if (isset($ownerData->business_profile)) {
-                    $ownerName = $ownerData->user_profile->company_name;
+                    $ownerName = $ownerData->business_profile->company_name;
                 }
                 $owner_id      = $existigProperty->user_id;
 //                    $sender        = Auth::id();
@@ -116,8 +115,7 @@ class OfferController extends Controller
                 $propertyLink  = route('frontend.propertyDetails',
                     $existigProperty->id);
 
-                $emailBody    = "You have recieved rent offer from".$sender."on your".$propertyLink." property. Please take appropriate action.
-                        To view offer click here.".$viewOfferLink;
+                $emailBody    = "You have recieved rent offer from".$sender."on your".$propertyLink." property. Please take appropriate action. To view offer click here.".$viewOfferLink;
                 $emailSubject = "Freezylist : Offer Email For Your Property";
                 try {
                     Mail::send('frontend.offer.rent_offer_mail',
@@ -376,16 +374,14 @@ class OfferController extends Controller
 
             if (isset($rentOffer) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
                 if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
-                    if ('frontend.acceptRent.offer' == \Request::route()->getName()) {
+                    $rentOffer->seller->notify(new OfferShowsAcceptance($rentOffer->buyer));
 
-//                        $rentOffer->seller->notify(new OfferShowsAcceptance($saleOffer->buyer));
-
-                        return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer has been accepted.');
-                    }
-                    return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
+                    return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer has been accepted.');
                 }
-            }
-            if (isset($saleOffer) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
+                return redirect()->back()->withFlashMessage('Offer not accepted.');
+//                }
+            } elseif (isset($saleOffer) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
+                dd('$id');
                 if (SaleOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
 
                     $saleOffer->buyer->notify(new OfferShowsAcceptance($saleOffer->buyer));
@@ -395,7 +391,7 @@ class OfferController extends Controller
             }
             return redirect()->back()->withFlashMessage('Offer not accepted.');
         }
-        return redirect()->back()->withFlashMessage('Something wentwrong.');
+        return redirect()->back()->withFlashMessage('Something went wrong.');
     }
 
     private function _getSaleOffer($id)
@@ -419,7 +415,7 @@ class OfferController extends Controller
                     Auth::id());
             })
             ->whereHas('property')
-            ->with('property')
+            ->with('property', 'buyer', 'seller')
             ->first();
         return $rentOffer;
     }

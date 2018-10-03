@@ -102,17 +102,25 @@
             <a id="view_availabilites" class="btn">Schedule a Viewing</a>
             @endif
         </div>
-        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
             @if(!Auth::check())
+        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
             <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
+        </div>
             @else
             <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+            @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
+        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
                 <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
+        </div>
+            @endif
             <?php } else { ?>
+            @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
+        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
                 <a href="{{route('frontend.sale.offer',$property->id)}}" class="btn">Make an Offer</a>
+        </div>
+            @endif
             <?php } ?>
             @endif
-        </div>
         @endif
         <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
             <a class="btn">Phone: {{$property->user->phone_no??""}}</a>

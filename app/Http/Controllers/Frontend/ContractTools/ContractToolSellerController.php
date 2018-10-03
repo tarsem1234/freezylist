@@ -403,7 +403,7 @@ class ContractToolSellerController extends Controller
                     $waterSupplyType, $sewageDisposalType, $gasSupplyType);
         }
 
-        if ($data['property_id']) {
+        if (isset($data['property_id']) && $data['property_id']) {
             $propertyId = $data['property_id'];
         } else {
             $propertyId = Session::get('PROPERTY');
@@ -525,7 +525,7 @@ class ContractToolSellerController extends Controller
             return redirect()->back();
         }
 
-        return redirect()->back();
+        return redirect()->back()->with(['flash_danger'=>'Property Condition Disclosure did not saved']);
     }
 
     private function _updateSellerPropertyConditionDisclosure($request, $data,

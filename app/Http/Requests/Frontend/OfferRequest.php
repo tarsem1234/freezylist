@@ -26,6 +26,7 @@ class OfferRequest extends Request
     public function rules()
     {
         $documentArr=['Pre Qualified','Pre Approved','Not Approved','Cash Buyer'];
+        $petsArr=[1,2,3];
         $rules = [
             'property_id' => 'required',
             'type' => 'required',
@@ -45,14 +46,15 @@ class OfferRequest extends Request
             ];
             if ($this->pets_welcome == "Yes") {
                 $rules += [
-                    'pets_type.*' => 'required',
+                    'pets_type.*' => [
+                    'required',
+                        Rule::in($petsArr),
+                    ],
                 ];
-                if (isset($this->pets_type['Other'])) {
-                    if ($this->pets_type['Other'] == "Other") {
-                        $rules += [
-                            'pet_other_explanation' => 'required',
-                        ];
-                    }
+                if (isset($this->pets_type['Other']) && $this->pets_type['Other']) {
+                    $rules += [
+                        'pet_other_explanation' => 'required',
+                    ];
                 }
             }
         } elseif ($this->type == config('constant.property_type.2')) {      //sale

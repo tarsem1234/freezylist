@@ -125,7 +125,12 @@
                             <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong> <span>{{  $offer->pets_type??"NA" }}</span></p></td>
+                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong><?php if(isset($offer) && $offer->pets_type){
+                                $pets = explode(',',$offer->pets_type);
+                                foreach($pets as $pet){ ?>
+                                    <span>{{config('constant.pets_type.'.$pet)}}</span>
+                                <?php }
+                            }else{ echo "<span>NA</span>"; } ?></p></td>
                         </tr>
                         <tr class="parent_last_child">
                             <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> <span>{{  $offer->pet_other_explanation??"NA" }}</span></p></td>
@@ -138,7 +143,6 @@
                         </tr>
                     </tbody>
                 </table>
-
                 @endif
 
                 <div class="bottom_btns pull-right">

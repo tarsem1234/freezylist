@@ -19,6 +19,8 @@ use App\Models\BuyerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
 use App\Models\Signature;
 use App\Models\LandlordQuestionnaire;
+use App\Services\AgreementAddressService;
+use App\Models\Access\User\User;
 use Session;
 use Auth;
 use Carbon\Carbon;
@@ -51,14 +53,15 @@ class ContractToolLandlordController extends Controller
 
     public function thankYouToLandlordForAnswer()
     {
-        $propertyData            = Session::get('PROPERTY');
-         $property                = Property::where('id', $propertyData)
+        $propertyData = Session::get('PROPERTY');
+        $property     = Property::where('id', $propertyData)
             ->where('user_id', Auth::id())
             ->first();
-         $lead                    = false;
+        $lead         = false;
         if ($property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
-            return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer',compact('lead'));
+            return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer',
+                compact('lead'));
         }
 
         return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer');
@@ -125,16 +128,41 @@ class ContractToolLandlordController extends Controller
 
     public function saveLeaseAgreement()
     {
-        if (!Session::get('OFFER')) {
-            return redirect()->route('frontend.recieved.offers');
-        }
         $offerArray = Session::get('OFFER');
         if (RentAgreement::where('rent_offer_id', $offerArray['offer_id'])) {
-            $rentAgreement                = new RentAgreement;
-            $rentAgreement->rent_offer_id = $offerArray['offer_id'];
-            if ($rentAgreement->save()) {
-                return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
-            }
+            return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
+        }
+        $rentAgreement                = new RentAgreement;
+        $rentAgreement->rent_offer_id = $offerArray['offer_id'];
+
+        if ($rentAgreement->save()) {
+            $agreementAddress = new AgreementAddressService;
+            $rentAgreement    = $rentAgreement->where('rent_offer_id',
+                    $rentAgreement->rent_offer_id)->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+
+            $agreementAddress->saveAgreementAddress($rentAgreement);
+
+//            if(isset($rentAgreement->offer->landlordQuestionnaire->partners) && $rentAgreement->offer->landlordQuestionnaire->partners){
+//                 $partners = explode(',',$rentAgreement->offer->landlordQuestionnaire->partners);
+//                 $emailPartners = User::whereIn('id',$partners)->select('email');
+//            }
+//            dd($emailPartners);
+//            $owner_id      = $rentAgreement->offer->landlord->email;
+//                    $sender        = Auth::id();
+
+//            $to = $rentAgreement->offer->landlord->email;
+//            $viewOfferLink = route('frontend.recieved.view.offer',
+//                ['offer_id' => $offer->id,
+//                'type' => config('constant.property_type.'.$existigProperty->property_type),
+//                'property_id' => $existigProperty->id,
+//                'owner_id' => $owner_id]);
+//            $propertyLink  = route('frontend.propertyDetails',
+//                $existigProperty->id);
+//
+//            $emailBody    = "You have recieved rent offer from".$sender."on your".$propertyLink." property. Please take appropriate action. To view offer click here.".$viewOfferLink;
+//            $emailSubject = "Freezylist : Offer Email For Your Property";
+
+
             return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
         }
         return redirect()->back();
@@ -147,26 +175,28 @@ class ContractToolLandlordController extends Controller
 
     public function saveQuestionsToLandlord(LandlordQuestionnaireRequest $request)
     {
-        $data                  = $request->all();
+        $data       = $request->all();
         $offerArray = Session::get('OFFER');
-        if ($request->id && LandlordQuestionnaire::where('id',$request->id)->where('user_id', Auth::id())->where('offer_id',
-                $offerArray['offer_id'])->exists()) {
+        if ($request->id && LandlordQuestionnaire::where('id', $request->id)->where('user_id',
+                Auth::id())->where('offer_id', $offerArray['offer_id'])->exists()) {
             $landlordQuestionnaire = LandlordQuestionnaire::find($request->id);
-            if($this->_prepareLandlordQuestionarieData($landlordQuestionnaire, $data,$offerArray)){
+            if ($this->_prepareLandlordQuestionarieData($landlordQuestionnaire,
+                    $data, $offerArray)) {
                 return redirect()->route('frontend.thankYouToLandlordForAnswer');
             }
-                return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
+            return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
         }
 
         $landlordQuestionnaire = new LandlordQuestionnaire;
-        if($this->_prepareLandlordQuestionarieData($landlordQuestionnaire, $data,$offerArray)){
+        if ($this->_prepareLandlordQuestionarieData($landlordQuestionnaire,
+                $data, $offerArray)) {
             return redirect()->route('frontend.thankYouToLandlordForAnswer');
         }
         return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
     }
 
-    private function _prepareLandlordQuestionarieData($landlordQuestionnaire, $data,
-                                                    $offerArray)
+    private function _prepareLandlordQuestionarieData($landlordQuestionnaire,
+                                                      $data, $offerArray)
     {
         $landlordQuestionnaire->user_id              = Auth::id();
         $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
@@ -180,9 +210,10 @@ class ContractToolLandlordController extends Controller
         if (isset($data['non_refundable_pet_deposit'])) {
             $landlordQuestionnaire->non_refundable_pet_deposit = $data['non_refundable_pet_deposit'];
         }
-        if (isset($data['select-email']) && count($data['select-email'])>0) {
-            $landlordQuestionnaire->partners = implode(',', $data['select-email']);
-        } else{
+        if (isset($data['select-email']) && count($data['select-email']) > 0) {
+            $landlordQuestionnaire->partners = implode(',',
+                $data['select-email']);
+        } else {
             $landlordQuestionnaire->partners = null;
         }
         if ($landlordQuestionnaire->save()) {
@@ -194,16 +225,18 @@ class ContractToolLandlordController extends Controller
     public function leadBasedPaintHazardsRent($id = null)
     {
         $offerData = Session::get('OFFER');
-        if ($id && Property::where('id', $id)->where('user_id',Auth::id())->where('property_type',1)) {
+        if ($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type',
+                1)) {
             $property = true;
-            $offer = Property::where('id', $id)
-                    ->select('id', 'lead_based','lead_based_report', 'user_id')
-                    ->first();
+            $offer    = Property::where('id', $id)
+                ->select('id', 'lead_based', 'lead_based_report', 'user_id')
+                ->first();
             return view('frontend.contract_tools.rent.lead_based_paint_hazards_rent',
-                compact('offer','property'));
-        } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
-            ->where('user_id',Auth::id())
-            ->where('property_type',1)) {
+                compact('offer', 'property'));
+        } elseif (Session::get('PROPERTY') && Property::where('id',
+                    Session::get('PROPERTY'))
+                ->where('user_id', Auth::id())
+                ->where('property_type', 1)) {
             $offer = RentOffer::where('id', $offerData['offer_id'])
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based',
@@ -254,9 +287,9 @@ class ContractToolLandlordController extends Controller
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thank_you_for_review_summary_key_terms_Landlord');
     }
 
-    public function sdDisclosuresRentLandlord($id=null)
+    public function sdDisclosuresRentLandlord($id = null)
     {
-        if(empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))){
+        if (empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))) {
             return redirect()->route('frontend.sent.offers');
         }
 
@@ -283,7 +316,8 @@ class ContractToolLandlordController extends Controller
             $offer = null;
             if (!empty($offerArray)) {
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-                        ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                        ->with(['tenant.user_profile', 'tenant.business_profile',
+                            'landlord.user_profile',
                             'landlord.business_profile', 'property', 'signatures' => function($query) {
                                 $query->where('user_id', Auth::id())
                                 ->where('signature_type',
@@ -319,7 +353,7 @@ class ContractToolLandlordController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement','signatures'])->first();
+                        }, 'rentAgreement', 'signatures'])->first();
             return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord',
                 compact('offer'));
         }

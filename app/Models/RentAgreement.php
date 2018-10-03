@@ -11,4 +11,7 @@ class RentAgreement extends Model
     use SoftDeletes;
     protected $table = "rent_agreement";
 
+    public function offer(){
+        return $this->belongsTo('App\Models\RentOffer','rent_offer_id');
+    }
 }

@@ -1104,7 +1104,7 @@ class PropertyController extends Controller
         if (Property::where('id',$id)->whereHas('user')->exists()) {
             $property                = Property::where('id', $id)
                     ->whereHas('user')
-                    ->with(['user', 'favorites', 'architechture',
+                    ->with(['user', 'saleOffer' , 'rentOffer' ,'favorites', 'architechture',
                         'images',
                         'availability' => function($q) {
                             $q->where('user_id', null);
@@ -1122,7 +1122,7 @@ class PropertyController extends Controller
             $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
             $schools = School::where('id', $property->architechture->school_id??0)->with('district')->get();
             $additional_information = $property->additional_information->groupBy('parent_name');
-
+//            dd($property->toArray());
             return view("frontend.property.details",
                 ['property' => $property, 'schools' => $schools, 'state' => $state,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
