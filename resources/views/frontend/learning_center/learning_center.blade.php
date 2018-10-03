@@ -52,11 +52,9 @@
                                         @php $x = 0 @endphp
                                         
                                             @foreach ($categories as $category) 
-                                            @if ($x != 0 && $x % 4 == 0)  
-                                        
-                                        
+                                            @if ($x != 0 && $x % 4 == 0)                                                                                  
                                             @endif
-                                            <div class="btns-green-blue all-buttons">   
+                                            <div class="btns-green-blue all-buttons learning-buttons-padding">   
                                                 <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
                                                     {{ $category->category }}
                                                 </a>

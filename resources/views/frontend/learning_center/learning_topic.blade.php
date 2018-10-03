@@ -1,5 +1,4 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Learning Center')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}  
@@ -19,17 +18,15 @@
                             </div>
                         </div>
                         <hr class="lc_hr" />
-
                         <div class="description">
                             <div class="l-descr">{!! $category->description !!}</div>
                         </div>
-
                     </div>
 
                     <div class="learning-topics clearfix">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
-                            <div class=""> 
-                                <div class="right-dashboard-div-text">
+                            <div class="row"> 
+                                <div class="right-dashboard-div-text  padding-right">
                                     <h4 class="m-bottom">Learning Topics</h4>
                                     <hr class="lc_hr" />
 
@@ -37,20 +34,14 @@
                                         @php $x=0 @endphp 
                                         <div class="btns-green-blue all-buttons clearfix">  
                                             @foreach ($categories as $cat) 
-                                            @if ($x != 0 && $x % 4 == 0)  
-                                        </div> 
-                                        <br> 
-                                        <div class='clearfix'>
-                                            <div class="btns-green-blue all-buttons clearfix">  
+                                            @if ($x != 0 && $x % 4 == 0)                                  
                                             @endif
-                                                <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
-                                                    {{ $cat->category }}
-                                                </a>
-                                           
+                                            <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
+                                                {{ $cat->category }}
+                                            </a>                                          
                                             @php ++$x @endphp 
                                             @endforeach
-                                             </div>
-                                        </div>
+                                        </div>                                   
                                     </div>
                                 </div>
                             </div>
@@ -65,25 +56,25 @@
                                             <table class="table m-zero">
                                                 <thead>
                                                     <tr>
-                                                        <th>Session</th>
-                                                        <th>Description</th>
-                                                        <th>Points/Status</th>
+                                                    <th>Session</th>
+                                                    <th>Description</th>
+                                                    <th>Points/Status</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @forelse($sessions as $session)
                                                     <tr>
-                                                        <td class="list-heading">{{ $session->name }}</td>
-                                                        <td class="list-heading">
-                                                            <a href="{{ route('frontend.learning.session',$session->id) }}" class="">
-                                                                {{ strip_tags(substr($session->description,0,25)) }}
-                                                            </a>
-                                                        </td>
-                                                        @if(auth()->user()->lerning_points()->where('category_session_id', $session->id)->get()->count() == 0)
-                                                        <td class="list-heading">+{{ $session->points }}/New</td>
-                                                        @else 
-                                                        <td class="list-heading">+{{ config('lc_config.next_attempt_points') }}/Completed</td>
-                                                        @endif
+                                                    <td class="list-heading">{{ $session->name }}</td>
+                                                    <td class="list-heading detail-max"> 
+                                                        <a href="{{ route('frontend.learning.session',$session->id) }}" class="">
+                                                            {{ strip_tags(substr($session->description,0,35)) }}
+                                                        </a>
+                                                    </td>
+                                                    @if(auth()->user()->lerning_points()->where('category_session_id', $session->id)->get()->count() == 0)
+                                                    <td class="list-heading">+{{ $session->points }}/New</td>
+                                                    @else 
+                                                    <td class="list-heading">+{{ config('lc_config.next_attempt_points') }}/Completed</td>
+                                                    @endif
                                                     </tr>
                                                     @empty
                                                     <tr><td colspan="3">No Sessions Available</td></tr>
@@ -100,18 +91,19 @@
             </div>
         </div>
     </div>
-    @endsection
+</div>
+@endsection
 
-    @section('after-scripts')
-    @if (config('access.captcha.registration'))
-    {!! Captcha::script() !!}
-    @endif
-    <script>
-        $(document).ready(function () {
-            var url = window.location.pathname;
-            var result = url.split('/');
-            $('.right-dashboard-div-text').find('[data-value="' + result[3] + '"]').addClass('active-btns');
-        });
-    </script>
-    @endsection
+@section('after-scripts')
+@if (config('access.captcha.registration'))
+{!! Captcha::script() !!}
+@endif
+<script>
+    $(document).ready(function () {
+        var url = window.location.pathname;
+        var result = url.split('/');
+        $('.right-dashboard-div-text').find('[data-value="' + result[3] + '"]').addClass('active-btns');
+    });
+</script>
+@endsection
 

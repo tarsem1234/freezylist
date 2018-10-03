@@ -38,12 +38,12 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> 
     </div>
     <div class="our-vision-div">
         <div class="col-sm-12 col-xs-12 our-vision-bg-img">
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
-                <div class="col-sm-12 col-xs-12">
+                <div class="col-sm-12 col-xs-12 padding">
                     <img src="../../img/frontend/home_icon.png" class="img-responsive">
                     <h2>Our vision </h2>
                     <h4>Create an economic shift in how real property is exchanged.</h4>

@@ -601,7 +601,7 @@ body {
                                     color:  #222222 !important;
                                     font-weight: 700 !important;
                                     margin-top: 0px;
-                                    margin-bottom: 15px;
+                                    margin-bottom: 20px;
                                 }
                             }
                             .state-plot-home {
@@ -609,13 +609,13 @@ body {
                                     color:  #727272;
                                     font-size: 13.99px;
                                     font-weight: 500;
-                                    line-height: 22px;
+                                    line-height: 29px;
                                     text-align: left;
                                     margin-bottom:0;
                                 }
                             }
                             .beds-baths-row {
-                                padding: 48px 0;
+                                padding: 28px 0;
                                 table {
                                     width: 100%;
                                     tr {
@@ -1059,6 +1059,9 @@ body {
         }
     }
 }
+.more-info:hover {
+    color:#ece7e7; 
+}
 .more-info {
     top: 50%;
     left: 50%;
@@ -1072,7 +1075,7 @@ body {
             font-size: 19px;
         }
         i:hover {
-            color:#fff;
+            color:#ece7e7; 
         }
     }
     a:hover {

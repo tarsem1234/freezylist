@@ -72,6 +72,7 @@ body {
         }
     }
 }
+
 .our-vision-div {
     .our-vision-bg-img { 
         background-image: url("/img/frontend/about_banner.png");   
@@ -82,7 +83,11 @@ body {
         .our-vision-text {
             float: right;
             right: 0;
-            padding: 71.5px 52px; 
+            padding: 71.5px 52px;
+            .padding {
+            padding-left: 0px;
+            padding-right: 0px;
+        }
             h2,h4 {
                 line-height: 23px;
             }
@@ -117,7 +122,7 @@ body {
     .our-vision-div { 
         .our-vision-bg-img {
             background-image: none;
-            background-color: #ccc;
+            background-color: #f6f6f6;
             .our-vision-text {
                 padding: 30px 0px;
                 background: #f6f6f6;
@@ -129,6 +134,15 @@ body {
     }
 }
 @media screen and (max-width: 768px) {
+    .about-freezylist-div {
+    .container {     
+        .about-freezylist-para-div {
+            .subdiv-freezylist-para {
+                padding: 0 0 30px;
+                }
+            }
+        }
+    }
     .our-vision-div {
         .our-vision-bg-img { 
             .our-vision-text {

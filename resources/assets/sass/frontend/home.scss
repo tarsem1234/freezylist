@@ -335,7 +335,7 @@ body {
    .recent-listings { 
       .images-row {
          .recent-listings-img {
-            padding: 25px 15px;
+            padding: 15px 15px 0px;
          }
          .p-bottom-0 {
             padding-bottom: 0; 
@@ -461,6 +461,11 @@ body {
 }
 
 @media screen and (max-width: 767px) { 
+    .explore-our-listings {
+    padding-bottom: 30px;
+    padding-top: 0;
+
+}
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
          .heading {
@@ -530,6 +535,8 @@ body {
             margin-top:0;
             p {
                font-size: 3.5vw;
+               text-align: left;
+               margin-left: 15px;
                a {
                   font-size: 2.6vw;  
                   padding: 1.3vw 3.5vw;
@@ -567,9 +574,10 @@ body {
    }
 }
 @media screen and (max-width: 400px) {
-   .realtors-contractors-bg-img { 
-      background-size: cover;
-      height: 30vh;
+   .realtors-contractors-bg-img {
+        background-size: cover;
+        height: auto;
+        padding: 40px 0px; 
       .realtors-contractors-text {
          padding:10px 0;
          .heading {

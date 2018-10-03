@@ -1,11 +1,8 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Rent Search Map-List View'))
-
 @section('after-styles')
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
-
 @section('content') 
 <div class="rent-listings">
     <div class="content-wrapper register-page contact-page">
@@ -136,8 +133,6 @@
                         </div>
                         <input type="hidden" name="latitude" id="latitude" value="">
                         <input type="hidden" name="longitude" id="longitude" value="">
-                        <!--</div>-->
-                        <!--<div class="col-sm-12 col-xs-12 nested-div">-->
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="limit" id="limit">
@@ -184,7 +179,7 @@
                             <div class="form-content formField">
                                 <input type="text" class="form-control" name="builtYear" value="" placeholder="Built Year from">
                             </div>
-                        </div>
+                        </div> 
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="form-content formField">
                                 <input type="text" class="form-control" name="builtmax" value="" placeholder="Built Year to">
@@ -334,7 +329,7 @@
                                     <p>Lot Size :&nbsp;<span>4 acres</span></p>
                                     <p>Home Type :&nbsp;<span>{{ isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type) :"NA" }}</span></p>
                                 </div>
-                                <div class="beds-baths-row">
+                                <div class="beds-baths-row"> 
                                     <table>
                                         <tbody>
                                             <tr>
