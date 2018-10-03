@@ -18,7 +18,7 @@
         </div><!--box-tools pull-right-->
     </div><!-- /.box-header -->
     <div class="box-body">
-        
+
         <div class="form-group">
             {{ Form::label('name', 'Name', ['class' => 'col-lg-2 control-label']) }}
             <div class="col-lg-10">
@@ -81,7 +81,6 @@
                 @if($role->id != config('constant.inverse_user_type.User'))
                 <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
 
-
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
                     (
                     <span class="show-text">{{ trans('labels.general.show') }}</span>
@@ -107,7 +106,6 @@
                 @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
                 @if($role->id != config('constant.inverse_user_type.Business'))
                 <input type="checkbox" value="{{$role->id}}" name="assignees_roles[{{ $role->id }}]" {{ is_array(old('assignees_roles')) ? (in_array($role->id, old('assignees_roles')) ? 'checked' : '') : (in_array($role->id, $user_roles) ? 'checked' : '') }} id="role-{{$role->id}}" /> <label for="role-{{$role->id}}">{{ $role->name }}</label>
-
 
                 <a href="#" data-role="role_{{$role->id}}" class="show-permissions small">
                     (

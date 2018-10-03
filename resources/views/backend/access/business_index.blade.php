@@ -7,7 +7,7 @@
 @endsection
 @section('page-header')
 <h1>
-    Business Management 
+    Business Management  
 </h1>
 @endsection
 
