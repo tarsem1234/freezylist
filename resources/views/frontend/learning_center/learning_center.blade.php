@@ -1,12 +1,23 @@
 @extends('frontend.layouts.app')
-
 @section('title', app_name() . ' | Learning Center') 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}  
-<style>#learning_center{ font-weight: bold;color: #000;}</style>
+<style>#learning_center{ font-weight: bold;color: #000;}
+.learning-center{
+    .l-topic-btns{   
+                a {
+                    max-width: 258px;
+                    min-width: 258px;
+                }
+                a:nth-of-type(3n) {
+                    margin-right: 0  ! important; 
+                }
+            }
+}
+</style> 
 @endsection 
 @section('content')
-<div class="forum-page signer-page dashboard-page associates profile-view learning-center">    
+<div class="forum-page signer-page dashboard-page associates profile-view learning-center">     
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -50,19 +61,17 @@
                                     <hr class="lc_hr" /> 
                                     <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp
-                                        
+                                        <div class="l-topic-btns btns-green-blue all-buttons clearfix">  
                                             @foreach ($categories as $category) 
                                             @if ($x != 0 && $x % 4 == 0)                                                                                  
-                                            @endif
-                                            <div class="btns-green-blue all-buttons learning-buttons-padding">   
+                                            @endif                                            
                                                 <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
                                                     {{ $category->category }}
-                                                </a>
-                                            </div>
+                                                </a>                                          
                                             @php ++$x @endphp
                                             @endforeach
                                         </div>
- 
+                                    </div> 
                                     </div>
                                     <div class="description-btns">
                                         <h4 class="m-top"><i>*Click on any of the above links to go customize your learning experience*</i></h4>
@@ -81,7 +90,6 @@
             </div>
         </div>
     </div>
-</div>
 @endsection
 
 @section('after-scripts')

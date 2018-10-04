@@ -2,17 +2,6 @@
 @section ('title', ('Update Sale Agreement By Buyer Contract'))
 @section('after-styles')
 {{ Html::style(mix('css/contract-tools-buyer.css')) }}
-<style>
-    .span_with_values {
-        border: 1px solid #f0f0f0;
-        background: #fcfafa !important;
-        padding: 0 5px 0 5px;
-        margin: 5px 0 0 5px;
-    }
-    p {
-        text-align: justify;
-    }
-</style>
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
@@ -34,16 +23,18 @@
                                     <input type="text" class="form-control" value="{{ getFullName($offer->buyer) }} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
                                     <input type="text" class="form-control" value="{{ getFullName($offer->seller) }} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
-
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                        <label>Address & City: </label>
+                                        <input type="text" class="form-control" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
                                     </div>
-                                    <div class="form-group">                                         
+                                    <div class="form-group">
+                                        <label>state: </label>
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
                                     </div>
-                                    <div class="form-group">               
+                                    <div class="form-group"> 
+                                        <label>Zip code: </label>
                                         <input id="postal_code" class="form-control" min="0" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" type="number" readonly="readonly">
                                     </div>
                                 </div><!--col-md-12-->

@@ -69,12 +69,14 @@
                ?>   id="non-site-built">
         <label for="non-site-built">non-site-built home<span class="offer-text">(e.g. - modular, manufactured, mobile) </span></label>
     </div><!--col-md-12-->
-</div>
+</div>  
 
-<div class="form-group">
+<div class="form-group"> 
     <div class="col-md-12">
-        <h5>6. Roof type</h5>
+        <h5>6. Roof type</h5> 
+        <label>Type of roofs: (e.g. - composition asphalt shingle, wood, metal, tile)</label>
         <input type="text" class="form-control"   disabled="disabled"  value="{{$property->disclosure->roof_type??""}}">
+        <label>Approx. age of roof:</label>
         <input type="number" class="form-control"   disabled="disabled" min="0" value="{{$property->disclosure->roof_age??""}}">
     </div>
 </div>

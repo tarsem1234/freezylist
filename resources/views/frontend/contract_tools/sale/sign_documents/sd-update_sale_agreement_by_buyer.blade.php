@@ -27,13 +27,15 @@
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                        <label>Address & City: </label>
+                                        <input type="text" class="form-control" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
                                     </div>
-
-                                    <div class="form-group">                                         
+                                    <div class="form-group">
+                                        <label>state: </label>
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly">
                                     </div>
-                                    <div class="form-group">               
+                                    <div class="form-group"> 
+                                        <label>Zip code: </label> 
                                         <input id="postal_code" class="form-control" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" readonly="readonly">
                                     </div>
                                 </div><!--col-md-12-->

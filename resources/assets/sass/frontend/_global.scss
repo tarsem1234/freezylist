@@ -9,8 +9,8 @@ input#profile_image:focus {
     float: left;
     width: 100%;
 }
-.file_error {
-        padding-bottom: 5px;
+.file_error { 
+    padding-bottom: 5px;
 } 
 /*****************************************
   upload button styles
@@ -458,11 +458,38 @@ input[type=number]::-webkit-outer-spin-button {
         padding-left: 21px;
     }
     .login-page .panel {
-    margin: 60px 15px;
-    padding: 15px; 
-    display: inline-block;
-    width: inherit;
-    max-width: inherit;
+        margin: 60px 15px;
+        padding: 15px; 
+        display: inline-block;
+        width: inherit;
+        max-width: inherit;
+    }
+} 
+.span_with_values {
+    border: 1px solid #f0f0f0;
+    background: #fcfafa !important;
+    padding: 0 5px 0 5px;
+    margin: 5px 0 0 5px;
 }
+.addenda_attach_error.error {
+    float: left;
+    width: 100%;
+    display: none;
+    font-size: 12.5px;
+    color: #ff0000;
+    font-weight: 400;
+    margin-bottom: 20px;
+    padding-left: 15px;
 }
-
+.child_spacing {
+    padding-left: 28px !important;
+}
+td.na_prop p span {
+    background-color: #b0c7ce;
+}
+td.na_prop p {
+    color: #b0c7ce;
+}
+tr.parent_last_child {
+    margin-bottom: 20px;
+}

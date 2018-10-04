@@ -21,20 +21,21 @@
                         <p class="first-child"><b>Please Note: </b>This form should be used only for short-term residential occupancy for a term less than 30 days. A residential lease shall be used for a term longer than 30 days.</p>
                      </div><!--col-md-12-->
                   </div>
-                  <div class="form-group">
+                  <div class="form-group"> 
                      <div class="col-md-12">
                         <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
-                        <p>Seller(s):  </p>
+                        <label>Seller(s):  </label>
                         <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->seller)}} {{ (isset($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
-                        <p>Buyer(s):  </p>
+                        <label>Buyer(s):  </label>
                         <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->buyer)}} {{ (isset($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                         <p>Related to the occupancy of the following property located at:</p>
                         <div class="form-group">
+                            <label>Address: </label>
                            @if(isset($sellerQuestionnaire->saleOffer->property))
-                           <input id="formatted_address" class="form-control" placeholder="Address" value="{{$sellerQuestionnaire->saleOffer->property->street_address}}" readonly="readonly">
+                           <input id="formatted_address" class="form-control" value="{{$sellerQuestionnaire->saleOffer->property->street_address}}" readonly="readonly">
                            @else
-                           <input id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">
+                           <input id="formatted_address" class="form-control" readonly="readonly">
                            @endif
                         </div>
                         <?php
@@ -42,15 +43,18 @@
                            $city = city($sellerQuestionnaire->saleOffer->property->city_id);
                         }
                         ?>
-                        <div class="form-group">                                           
-                           <input id="city" class="form-control" placeholder="City" type="text" value="{{isset($city)?$city->city:""}}" readonly="readonly">
+                        <div class="form-group"> 
+                            <label>City: </label>
+                           <input id="city" class="form-control" type="text" value="{{isset($city)?$city->city:""}}" readonly="readonly">
                         </div>
 
-                        <div class="form-group">                                         
-                           <input id="state" class="form-control" placeholder="State"type="text" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->city_id) ? findState($sellerQuestionnaire->saleOffer->property->state_id):"" }}">
+                        <div class="form-group">
+                            <label>State: </label>
+                           <input id="state" class="form-control" type="text" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->city_id) ? findState($sellerQuestionnaire->saleOffer->property->state_id):"" }}">
                         </div>
-                        <div class="form-group">               
-                           <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" type="number" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->zip_code_id) ? findZipCode($sellerQuestionnaire->saleOffer->property->zip_code_id):"" }}">
+                        <div class="form-group">
+                            <label>Zip Code: </label>
+                           <input id="postal_code" class="form-control" min="0"  type="number" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->zip_code_id) ? findZipCode($sellerQuestionnaire->saleOffer->property->zip_code_id):"" }}">
                         </div>
 
                      </div><!--col-md-12-->
@@ -228,8 +232,8 @@
                   {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
                   <div class="form-group">
                      <div class="col-md-12">
-                        <p><b>14.</b> ADDITIONAL PROVISIONS:</p>  
-                        <textarea rows="12" type="text" class="form-control text-height" id="" required="true" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??""}}</textarea>
+                        <p><b>14.</label> ADDITIONAL PROVISIONS:</label>   
+                        <textarea rows="2" type="text" class="form-control text-height" id="" required="true" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??""}}</textarea>
                         @if(count($errors->get('additional_provisions')) > 0)
                         <span class="text text-danger">{{implode('<br>', $errors->get('additional_provisions'))}}</span>
                         @endif

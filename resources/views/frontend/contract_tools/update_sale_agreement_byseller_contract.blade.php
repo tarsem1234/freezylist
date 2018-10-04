@@ -4,27 +4,6 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
-<style>
-   .addenda_attach_error.error {
-      float: left;
-      width: 100%;
-      display: none;
-      font-size: 12.5px;
-      color: #ff0000;
-      font-weight: 400;
-      margin-bottom: 20px;
-      padding-left: 15px;
-   }
-   .span_with_values {
-       border: 1px solid #f0f0f0;
-    background: #fcfafa !important;
-    padding: 0 5px 0 5px;
-    margin: 5px 0 0 5px;
-   }
-   p {
-       text-align: justify;
-   }
-</style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
    <div class="row">
       <div class="col-sm-12">
@@ -48,16 +27,19 @@
                         <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                         <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                         <div class="form-group">
-                           <input type="text" class="form-control" id="inputPassword3" placeholder="Address" value="{{($offer->property->street_address??""). ", ".($offer->property->townhouse_apt??"") }}" readonly="readonly">
+                            <label>Address: </label>
+                           <input type="text" class="form-control" placeholder="Address" value="{{($offer->property->street_address??""). ", ".($offer->property->townhouse_apt??"") }}" readonly="readonly">
                         </div>
                         <div class="form-group">
-                           <input id="city" class="form-control" placeholder="City" value="<?php echo getCityName($offer->property->city_id); ?>" type="text" readonly="readonly">
-                        </div>
-
-                        <div class="form-group">
-                           <input id="state" class="form-control" placeholder="State" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
+                            <label>City: </label>
+                           <input id="city" class="form-control" value="<?php echo getCityName($offer->property->city_id); ?>" type="text" readonly="readonly">
                         </div>
                         <div class="form-group">
+                            <label>State: </label>
+                           <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
+                        </div>
+                        <div class="form-group">
+                            <label>Zip code: </label>
                            <input id="postal_code" class="form-control" min="0" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" placeholder="Zip Code" type="number" readonly="readonly">
                         </div>
 
@@ -100,10 +82,10 @@
                      <div class="col-md-12">
                         <h5> (g) ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>
                         <textarea type="text" id="optional_message" class="form-control text-height" required="" readonly="readonly">{{$offer->sellerQuestionnaire->household_items??""}}</textarea>
-
-                        <input class="form-control" placeholder="Items that are not included in the sale:" name="not_included_insale" type="text" value="{{$offer->saleAgreement->not_included_insale??""}}">
-                        
-                        <input class="form-control" placeholder="Leased items:" name="leased_items" type="text" value="{{$offer->saleAgreement->leased_items??""}}">
+                        <label>Items that are not included in the sale</label>
+                        <input class="form-control" name="not_included_insale" type="text" readonly="readonly" value="{{$offer->saleAgreement->not_included_insale??""}}">
+                        <label>Leased items</label>
+                        <input class="form-control" name="leased_items" type="text" readonly="readonly" value="{{$offer->saleAgreement->leased_items??""}}">
                         
                      </div><!--col-md-12-->
                   </div>

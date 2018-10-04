@@ -107,12 +107,14 @@
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
-                            <div class="col-md-12">
+                            <div class="col-md-12"> 
                                 <h5>6. Roof type</h5>
+                                <label>Type of roofs: (e.g. - composition asphalt shingle, wood, metal, tile)</label>
                                 <input type="text" class="form-control"  name="rooftype" placeholder="composition asphalt shingle, wood, metal, tile" value="{{$property->disclosure->roof_type??""}}" required="true" data-msg-required="Please enter the type of roof">
                                 @if(count($errors->get('rooftype')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('rooftype'))}}</span>
                                 @endif
+                                <label>Approx. age of roof:</label>
                                 <input type="number" class="form-control" min="0" name="roofage" placeholder="Approx. age of roof" value="{{$property->disclosure->roof_age??""}}" required="true" data-msg-required="Please enter the approx age of roof">
                                 @if(count($errors->get('roofage')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('roofage'))}}</span>

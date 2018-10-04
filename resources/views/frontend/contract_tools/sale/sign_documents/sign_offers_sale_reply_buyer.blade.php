@@ -1,21 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Sent Offers'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
-<style>
-    .child_spacing {
-        padding-left: 28px !important;
-    }
-    td.na_prop p span {
-        background-color: #b0c7ce;
-    }
-    td.na_prop p {
-        color: #b0c7ce;
-    }
-    tr.parent_last_child {
-        margin-bottom: 20px;
-    }
-</style>
+{{ Html::style(mix('css/dashboard.css')) }} 
 @endsection
 @section('content')
 <div class="container">
@@ -81,7 +67,6 @@
                         </tr>
                     </tbody>
                 </table>
-
                 <div class="bottom_btns pull-right">
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>

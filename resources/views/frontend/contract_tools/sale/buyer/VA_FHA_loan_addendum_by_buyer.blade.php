@@ -21,17 +21,21 @@
                                 <div class="col-md-12">
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" placeholder="Address" name="street_address" value="{{$offer->property->street_address??""}}" readonly="readonly">
+                                        <label>Address: </label>
+                                        <input type="text" class="form-control" name="street_address" value="{{$offer->property->street_address??""}}" readonly="readonly">
                                     </div>
-                                    <div class="form-group">                                           
-                                        <input id="city" class="form-control" placeholder="City" name="city" type="text" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
+                                    <div class="form-group">
+                                        <label>City: </label>
+                                        <input id="city" class="form-control" name="city" type="text" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
                                     </div>
 
-                                    <div class="form-group">                                         
-                                        <input id="state" class="form-control" placeholder="State" name="state" type="text" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
+                                    <div class="form-group">
+                                        <label>State: </label>
+                                        <input id="state" class="form-control" name="state" type="text" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
                                     </div>
-                                    <div class="form-group">               
-                                        <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{ findZipCode($offer->property->zip_code_id) }}" name="zip_code" type="number" readonly="readonly">
+                                    <div class="form-group">
+                                        <label>Zip Code: </label>
+                                        <input id="postal_code" class="form-control" min="0"  value="{{ findZipCode($offer->property->zip_code_id) }}" name="zip_code" type="number" readonly="readonly">
                                     </div>            
                                     <input type="text" class="form-control" id="" name="bname" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
                                     <input type="text" class="form-control" id="" name="sname" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">

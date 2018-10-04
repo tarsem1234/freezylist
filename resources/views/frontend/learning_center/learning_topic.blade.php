@@ -93,7 +93,6 @@
     </div>
 </div>
 @endsection
-
 @section('after-scripts')
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}

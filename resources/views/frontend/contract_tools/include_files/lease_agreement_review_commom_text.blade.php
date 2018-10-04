@@ -11,15 +11,19 @@
             </div>
             <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
+                <label>Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"")}}</textarea>
             </div>
             <div class="form-group">
+                <label>City:</label>
                 <input id="city" class="form-control" value="<?php echo getCityName($offer->property->city_id); ?>" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>State:</label>
                 <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Zip Code:</label>
                 <input id="postal_code" class="form-control" min="0"  type="number" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" autocomplete="off" readonly="readonly">
             </div>
         </div>
@@ -29,22 +33,28 @@
             <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
             <h5>LANDLORD</h5>
             <div class="form-group">
+                <label>Name(s):</label>
                 <input type="text" class="form-control" id="inputPassword3" value="{{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Street Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" placeholder="Address" readonly="readonly">{{$offer->landlord->user_profile->address??$offer->landlord->business_profile->company_address??""}}</textarea>
             </div>
             <div class="form-group">
+                <label>City:</label>
                 <input id="city" class="form-control" type="text" value="{{ $offer->landlord->city??"" }}" readonly="readonly">
             </div>
 
             <div class="form-group">
+                <label>State:</label>
                 <input id="state" class="form-control" value="<?php echo findState($offer->landlord->state_id); ?>" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Zip Code:</label>
                 <input id="postal_code" class="form-control" min="0" type="number" value="{{ $offer->landlord->zip_code??"" }}" readonly="readonly">
             </div>
             <div class="form-group">
+                 <label>Telephone:</label>
                 <input type="text" class="form-control" id="inputEmail3" value="{{$offer->landlord->phone_no??''}}" readonly="readonly">
             </div>
             <p>(Collectively and individually the 'Landlord')</p>
@@ -52,21 +62,27 @@
         <div class="col-md-12">
             <h5>TENANT</h5>
             <div class="form-group">
+                <label>Name(s):</label>
                 <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="{{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Street Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" placeholder="Address" readonly="readonly">{{$offer->tenant->user_profile->address ?? $offer->tenant->business_profile->company_address ?? ""}}</textarea>
             </div>
             <div class="form-group">
+                <label>City:</label>
                 <input id="city" class="form-control" placeholder="City" value="{{$offer->tenant->city??''}}" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>State:</label>
                 <input id="state" class="form-control" placeholder="State" value="<?php echo findState($offer->tenant->state_id); ?>" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Zip Code:</label>
                 <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{$offer->tenant->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
             </div>
             <div class="form-group">
+                 <label>Telephone:</label>
                 <input type="text" class="form-control" value="{{$offer->tenant->phone_no??''}}" readonly="readonly">
             </div>
             <p>(Collectively and individually the 'Tenant')</p>
@@ -75,22 +91,28 @@
         <div class="col-md-12">
             <h5>CO-SIGNER</h5>
             <div class="form-group">
+                <label>Name(s):</label>
                 <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="CO-SIGNER NAME" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Street Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" placeholder="Address" name="address" readonly="readonly"></textarea>
             </div>
             <div class="form-group">
+                <label>City:</label>
                 <input id="city" class="form-control" placeholder="City" name="city" type="text" readonly="readonly">
             </div>
 
             <div class="form-group">
+                <label>State:</label>
                 <input id="state" class="form-control" placeholder="State" name="state" type="text" readonly="readonly">
             </div>
             <div class="form-group">
+                <label>Zip Code:</label>
                 <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" name="zip_code" type="number" value="" autocomplete="off" readonly="readonly">
             </div>
             <div class="form-group">
+                 <label>Telephone:</label>
                 <input type="text" class="form-control"  name="landlord_phone[]" value="8496515151" readonly="readonly">
             </div>
             <p>(Collectively and individually the 'Co-Signer')</p>
@@ -194,6 +216,7 @@
         <div class="col-md-12">
             <h4> Co-Signer (Guarantor)</h4>
             <p>The ('Co-Signer') serves as a guarantor of the 'lease'. In the event of default by the tenant, the Co-Signer promises to either 1) assume the tenant's liability under this lease AND/OR 2) fulfill the tenant's contractual obligations as described in the 'lease'.</p>
+            <label>Our Contingency:</label>
             <textarea rows="2" type="text" class="form-control text-height" id="" readonly="readonly"></textarea>
         </div>
     </div>
@@ -223,7 +246,7 @@
         <div class="col-md-12">
             <h4> Utilities</h4>
             <p><b>[Unless indicated otherwise in 'the lease']</b> Electricity, fuel, cable, Water/Sewage, telephone services, rubbish removal, and charges for snow/ice removal are NOT part of this Agreement and shall be paid by Tenant. Tenant agrees to initiate transfer of all utilities into their names one week prior to move in date.</p>
-            <p>The Landlord will provide the following utilities to the tenant at the landlord's expense:</p>
+            <label>The Landlord will provide the following utilities to the tenant at the landlord's expense:</label>
             <textarea rows="2" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense">{{$offer->landlordQuestionnaire->utilities??""}}</textarea>
         </div>
     </div>
