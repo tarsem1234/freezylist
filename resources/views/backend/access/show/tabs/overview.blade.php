@@ -1,9 +1,10 @@
+{{ dump($user->user_profile ) }}
 <table class="table table-striped table-hover">
     <tr>
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.avatar') }}</th>
         <td><img src="{{ $user->picture }}" class="user-profile-image image-respinsive" style="max-width: 200px;" /></td>
     </tr>
-    <tr> 
+    <tr>  
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.name') }}</th>
         <td>{{ getFullName($user) }}</td>
     </tr>
@@ -32,59 +33,66 @@
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.last_updated') }}</th>
         <td>{{ $user->updated_at }} ({{ $user->updated_at->diffForHumans() }})</td>
     </tr>
-    
+
     <tr>
         <th>Phone No</th>
-        <td>1234567890</td>
+        <td>{{ $user->phone_no??"NA" }}</td>
     </tr>
-    
+
     <tr>
         <th>Address</th>
-        <td>seller a partner address</td>
+        <td>{{ $user->user_profile->address??"NA" }}</td>
     </tr>
-    
+
     <tr>
         <th>City</th>
-        <td>Alpine</td>
+        <td>{{ $user->city }}</td>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>County</th>
-        <td>NA</td>
+        <td>{{ $user->county }}</td>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>State</th>
-        <td>Arizona</td>
+        <td>{{ findState($user->state_id)}}</td>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>Zip Code</th>
-        <td>85920</td>
+        <td>{{ $user->zip_code }}</td>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>Interests</th>
-        <td>buying,selling,renting,leasing,timesharerentals</td>
+        <td>
+            <?php
+            if (!empty($user->user_profile->user_interests)) {
+                foreach ($user->user_profile->user_interests as $interest) {
+                    echo config('constant.interests.' . $interest->interest_type) . " ";
+                }
+            }
+            ?>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>Share Profile:</th>
-        <td>Yes</td>
+        <td>{{ (isset($user->user_profile->share_profile) &&  $user->user_profile->share_profile) ? config('constant.share_profile.' . $user->user_profile->share_profile) : "NA" }}</td>
     </tr>
-    
-     <tr>
+
+    <tr>
         <th>Loan Status</th>
-        <td>Not Approved</td>
+        <td>{{ isset($user->user_profile->loan_status) && $user->user_profile->loan_status ? config('constant.loan_status.' . $user->user_profile->loan_status) : "NA" }}</td>
     </tr>
     <tr>
         <th>Full Name</th>
-        <td>Seller A partner <span style="color:#999;">(to be used in official documents/contracts)</span></td>  
+        <td>{{ ($user->user_profile->first_name ??"") . ($user->user_profile->middle_name??"") . ($user->user_profile->last_name??"") }}<span style="color:#999;"> (to be used in official documents/contracts)</span></td>  
     </tr>
     @if ($user->trashed())
-        <tr>
-            <th>{{ trans('labels.backend.access.users.tabs.content.overview.deleted_at') }}</th>
-            <td>{{ $user->deleted_at }} ({{ $user->deleted_at->diffForHumans() }})</td>
-        </tr>
+    <tr>
+        <th>{{ trans('labels.backend.access.users.tabs.content.overview.deleted_at') }}</th>
+        <td>{{ $user->deleted_at }} ({{ $user->deleted_at->diffForHumans() }})</td>
+    </tr>
     @endif
 </table>
