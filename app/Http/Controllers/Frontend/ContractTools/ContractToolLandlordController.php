@@ -23,14 +23,21 @@ use App\Services\AgreementAddressService;
 use App\Models\Access\User\User;
 use Session;
 use Auth;
+use Mail;
+use App\Mail\Frontend\SaleAgreementLandlordMailing;
 use Carbon\Carbon;
+use App\Services\EmailLogService;
 
 class ContractToolLandlordController extends Controller
 {
+    private function _forgetPropertyOffer()
+    {
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+    }
 
     public function contractToolsRent()
     {
-
         return view('frontend.contract_tools.rent.contract_tools_rent');
     }
 
@@ -129,7 +136,24 @@ class ContractToolLandlordController extends Controller
     public function saveLeaseAgreement()
     {
         $offerArray = Session::get('OFFER');
-        if (RentAgreement::where('rent_offer_id', $offerArray['offer_id'])) {
+        $sender        = Auth::user()->email;
+        $emailBody    = "Hello".$sender.",Property owner submitted the rent agreement for the property which you have offered. Thank You";
+
+        $existedRentAgreement = RentAgreement::where('rent_offer_id', $offerArray['offer_id'])
+            ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+        if ($existedRentAgreement) {
+            $emailSubject = "Freezylist : Landlord Updated the Rent Agreement";
+            $emailLinks = $this->_generateEmailLink($sender,$existedRentAgreement);
+            $userName = getFullName($existedRentAgreement->offer->tenant);
+            Mail::send(new SaleAgreementLandlordMailing($existedRentAgreement->offer->tenant->email, $userName,$sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink']));
+
+            $saveLog = new EmailLogService();
+
+            $saveLog->saveLog($existedRentAgreement->offer->property->id,$existedRentAgreement->offer->buyer_id, $existedRentAgreement->offer->owner_id,
+                $emailSubject, $emailBody,
+                config('constant.property_type.'.$existedRentAgreement->offer->property->property_type),
+                url()->previous());
+
             return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
         }
         $rentAgreement                = new RentAgreement;
@@ -137,39 +161,45 @@ class ContractToolLandlordController extends Controller
 
         if ($rentAgreement->save()) {
             $agreementAddress = new AgreementAddressService;
-            $rentAgreement    = $rentAgreement->where('rent_offer_id',
-                    $rentAgreement->rent_offer_id)->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+            $rentAgreement    = $rentAgreement->where('rent_offer_id',$rentAgreement->rent_offer_id)
+                ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
 
             $agreementAddress->saveAgreementAddress($rentAgreement);
 
-//            if(isset($rentAgreement->offer->landlordQuestionnaire->partners) && $rentAgreement->offer->landlordQuestionnaire->partners){
-//                 $partners = explode(',',$rentAgreement->offer->landlordQuestionnaire->partners);
-//                 $emailPartners = User::whereIn('id',$partners)->select('email');
-//            }
-//            dd($emailPartners);
-//            $owner_id      = $rentAgreement->offer->landlord->email;
-//                    $sender        = Auth::id();
+            $to = $rentAgreement->offer->tenant->email;
+            $emailSubject = "Freezylist : Landlord Submitted the Rent Agreement";
+            $userName = getFullName($rentAgreement->offer->tenant);
 
-//            $to = $rentAgreement->offer->landlord->email;
-//            $viewOfferLink = route('frontend.recieved.view.offer',
-//                ['offer_id' => $offer->id,
-//                'type' => config('constant.property_type.'.$existigProperty->property_type),
-//                'property_id' => $existigProperty->id,
-//                'owner_id' => $owner_id]);
-//            $propertyLink  = route('frontend.propertyDetails',
-//                $existigProperty->id);
-//
-//            $emailBody    = "You have recieved rent offer from".$sender."on your".$propertyLink." property. Please take appropriate action. To view offer click here.".$viewOfferLink;
-//            $emailSubject = "Freezylist : Offer Email For Your Property";
+            $emailLinks = $this->_generateEmailLink($sender,$rentAgreement);
 
+            Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailLinks->viewOfferLink,$emailLinks->propertyLink));
+
+            $saveLog = new EmailLogService();
+            $saveLog->saveLog($rentAgreement->offer->property->id,$rentAgreement->offer->buyer_id, $rentAgreement->offer->owner_id,
+                $emailSubject, $emailBody,
+                config('constant.property_type.'.$rentAgreement->offer->property->property_type),
+                url()->previous());                                                             //Save auto email logs.
 
             return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
         }
         return redirect()->back();
     }
 
+    private function _generateEmailLink($sender,$rentAgreement)
+    {
+        $viewOfferLink = route('frontend.sent.view.offer',
+                ['offer_id' => $rentAgreement->rent_offer_id,
+                'type' => $rentAgreement->offer->property->property_type,
+                'property_id' => $rentAgreement->offer->property->id,
+                'owner_id' => $rentAgreement->offer->owner_id]);
+            $propertyLink  = route('frontend.propertyDetails',
+                $rentAgreement->offer->property->id);
+            return ['propertyLink'=>$propertyLink,'viewOfferLink'=>$viewOfferLink];
+    }
     public function thankyouLeaseAgreementLandlord()
     {
+        $this->_forgetPropertyOffer();
+        
         return view('frontend.contract_tools.rent.thankyou_lease_agreement_landlord');
     }
 

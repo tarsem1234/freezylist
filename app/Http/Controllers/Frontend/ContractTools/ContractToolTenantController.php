@@ -49,12 +49,9 @@ class ContractToolTenantController extends Controller
 
     public function saveAddSignersContractRentTenant(TenantQuestionnaireRequest $request)
     {
-        if (empty(Session::get('OFFER'))) {
-            return redirect()->route('frontend.sent.offers');
-        }
         $offerSession = Session::get('OFFER');
         $data         = $request->all();
-        if ($request->id) {
+        if ($request->id && TenantQuestionnaire::where('id',$request->id)->where('user_id',Auth::id())) {
             return $this->_updateTenantQue($data, $offerSession);
         }
         $tenantQuestionnaire                = new TenantQuestionnaire;

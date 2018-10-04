@@ -25,7 +25,7 @@
                                 <h4>FOR THE PROPERTY:</h4>
                                 <div class="form-group">
                                     <label>Address:</label>
-                                    <textarea id="formatted_address" class="form-control" name="address" readonly="readonly">{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"")}}</textarea>
+                                    <textarea id="formatted_address" class="form-control" name="address" readonly="readonly">{{((isset($offer->property->townhouse_apt)&&$offer->property->townhouse_apt) ? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"")}}</textarea>
                                 </div>
                                 <div class="form-group">
                                     <label>City:</label>
@@ -82,7 +82,7 @@
                                         <h5>LANDLORD</h5>
                                         <div class="form-group">
                                             <label>Name(s):</label>
-                                            <input type="text" class="form-control" readonly="readonly">
+                                            <input type="text" class="form-control" value="{{getSinglePartnerName($landlordPartner)??""}}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Street Address:</label>
@@ -140,16 +140,16 @@
                                 <p>(Collectively and individually the 'Tenant')</p>
                             </div><!--col-md-12-->
                             <?php
-                            if (isset($offer) && $offer->landlordQuestionnaire->partners) {
-                                $landlordPartners = explode(',',
-                                    $offer->landlordQuestionnaire->partners);
-                                foreach ($landlordPartners as $landlordPartner) {
+                            if (isset($offer) && $offer->tenantQuestionnaire->partners) {
+                                $tenantPartners = explode(',',
+                                    $offer->tenantQuestionnaire->partners);
+                                foreach ($tenantPartners as $tenantPartner) {
                                     ?>
                                     <div class="col-md-12">
                                         <h5>CO-SIGNER</h5>
                                         <div class="form-group">
                                             <label>Name(s):</label>
-                                            <input type="text" class="form-control" readonly="readonly">
+                                            <input type="text" class="form-control" value="{{getSinglePartnerName($tenantPartner)??""}}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Street Address:</label>

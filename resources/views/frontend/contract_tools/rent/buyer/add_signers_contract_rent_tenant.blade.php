@@ -24,9 +24,23 @@
                   <div class="form-group">
                      <h4 class="first-child">Tenant Signers:</h4>
                      <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
-                     <input type="radio" name="joint_cowners" id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.Yes')}}" aria-required="true" class="valid">
+                     <input type="radio" name="joint_cowners" <?php
+                        if (isset($tenantQuestionnaire) && $tenantQuestionnaire) {
+                            if ($tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                ?>
+                                       checked="checked" <?php
+                                   }
+                               }
+                        ?> id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.Yes')}}" aria-required="true" class="valid">
                      <label for="joint_cownersyes">Yes</label>
-                     <input type="radio" name="joint_cowners" id="joint_cownersno" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.No')}}" checked="" aria-required="true" class="valid">
+                     <input type="radio" name="joint_cowners" id="joint_cownersno" <?php
+                            if (isset($tenantQuestionnaire) && $tenantQuestionnaire) {
+                                if ($tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
+                                    ?>
+                                        checked="checked" <?php
+                                    }
+                                }
+                            ?>data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.No')}}" aria-required="true" class="valid">
                      <label for="joint_cownersno">No</label>
                   </div>
                   <div id="joint_cowners" style="display: none">
@@ -36,22 +50,34 @@
                         <li> Enter the co-signer's Name. </li>
                         <li> Enter the co-signer's Email (Please verify the email is correct!)   </li>
                         <li>Co-Signer check their email for an activation link! </li>
-                     </ul> 
+                     </ul>
+                     <?php
+                        if (isset($tenantQuestionnaire)) {
+                            if (count($tenantQuestionnaire->partners)>0) {
+                                $selectedEmails = explode(',',
+                                    $tenantQuestionnaire->partners);
+                            }
+                        }
+                    ?>
                      <div id="add-signer-step2"  class="ownership-interest-additional-required-signers">
                         <div class="nested-div">
                            <h4>Hold ctrl key to select multiple options:</h4>
                            <div class="select-box-div show-yes-radio-btn">
-                              <select name="select-email[]" id="select-email" multiple="multiple" required>
-                                 @if( isset($signers) )
+                            <select name="select-email[]" id="select-email" multiple="multiple" required>
+                                @if( isset($signers))
                                 @foreach($signers as $signer)
-                                <option value="{{ $signer->invited_users->id }}">{{ $signer->invited_users->email }}</option>
+                                <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
+                                    foreach($selectedEmails as $email) {
+                                        if($email == $signer->invited_users->id){ ?>
+                                        selected="selected"
+                                <?php }}} ?> >{{ $signer->invited_users->email }}</option>
                                 @endforeach
                                 @elseif( isset($selectedEmails) )
                                 @foreach($selectedEmails as $selectedEmail)
-                                <option value="{{ $selectedEmail }}"><?php echo findSigner($selectedEmail); ?></option>
+                                <option value="{{ $selectedEmail }}" selected="selected"><?php echo findSigner($selectedEmail); ?></option>
                                 @endforeach
                                 @endif
-                              </select>
+                            </select>
                            </div>
                         </div>
                         <div class="form-group btns-green-blue pull-left first-child">
@@ -125,9 +151,9 @@
    });
    $("#newSigner").click(function (e) {
         e.preventDefault();
+        $("#newSigner").attr('disabled','disabled');
         var name = $('#signer_name').val(),
                 email = $('#email').val();
-        console.log(name);
         $.ajax({
             type: 'POST',
             dataType: 'json',
@@ -137,6 +163,7 @@
             },
             url: "{{route('frontend.contractToolSigner')}}",
             success: function (data) {
+            $("#newSigner").removeAttr('disabled');
                 var option = '';
                 $.each(data.signers, function (i, invited) {
                     option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
@@ -145,6 +172,7 @@
                 $('#addSigner')[0].reset();
             },
             error: function (data) {
+                $("#newSigner").removeAttr('disabled');
                 swal("Oops", "We couldn't connect to the server!", "error");
             }
         });
