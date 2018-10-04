@@ -7,7 +7,7 @@
 @endsection
 
 @section('content')
-<div class="contact-page"> 
+<div class="contact-page corporate-pg"> 
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">

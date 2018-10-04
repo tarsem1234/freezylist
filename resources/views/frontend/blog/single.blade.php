@@ -35,7 +35,7 @@
                             <div class="time-div">
                                 <time class="comment_time">{{date("d F Y", strtotime($blog->created_at))}}</time>
                             </div>
-                            <p><?php echo strip_tags($blog->content); ?></p>
+                            <p><?php echo $blog->content; ?></p>
 
                             <p>After going through the underwater issue ourselves, and using Owners.com with no success (and a mountain of paperwork...), we built a platform that addresses ALL the needs of real people, with common sense solutions.</p>
                             <div class="blog-button-div">                                  

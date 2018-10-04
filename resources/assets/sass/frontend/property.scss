@@ -4,8 +4,8 @@ body {
     background-color: #fff !important;
 } 
 .hidden_item {
-        display: none;
-    }
+    display: none;
+}
 .rent-page{
     padding-bottom: 30px; 
     .panel {
@@ -121,11 +121,24 @@ body {
             margin-top: -13px;
         }
     }
-    .new-img-area { 
-        float: left;
-        width: 23%;
-        position: relative;
-        margin: 0;
+    .upload-img-area {
+        .new-img-area {
+            float: left;
+            width: 23%;
+            position: relative;
+            margin: 0 1.5% 1.5% 0;
+            .file-upload__input {
+                text-align: center;
+            }
+        }
+        .clear {
+            clear: both;
+        }
+        .new-img-area:nth-child(4n+1) {clear: left;}
+        .image-holder-col :nth-child(4n+0).new-img-area {
+            margin-right: 0;
+            clear: right;
+        }
     }
     span.delete-image {
         position: absolute;

@@ -118,7 +118,7 @@
             if(grecaptcha.getResponse() == "") {
                 e.preventDefault();
 //                console.log("hi");
-                $('#captchaError').html('<label class="error">You have to check this</label>');
+                $('#captchaError').html('<label class="error">Please prove you are not a Robot</label>');
             } else {
                 $('#captchaError').hide();
             }

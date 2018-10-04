@@ -177,20 +177,24 @@
                                                 <div class="formField form-group upload-img-area">
                                                     @if(isset($property) && !empty($property->images))
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                    <div class="new-img-area file-upload">
-                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
-                                                        <div class="file-upload__input">Browse</div>
-                                                        <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                    <div class="image-holder-col">
+                                                        <div class="new-img-area file-upload">
+                                                            <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                            <div class="file-upload__input">Browse</div>
+                                                            <span class="file_error error">File size is greater than 1MB</span>
+                                                            <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                        </div>
                                                     </div>
                                                     @else
 
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                    <div class="new-img-area file-upload">
-                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                        <div class="file-upload__input">Browse</div>  
-                                                        <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                    <div class="image-holder-col">
+                                                        <div class="new-img-area file-upload">
+                                                            <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                            <div class="file-upload__input">Browse</div>  
+                                                            <span class="file_error error">File size is greater than 1MB</span>
+                                                            <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                        </div>
                                                     </div>
                                                     @endif
                                                 </div>
@@ -621,7 +625,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if(checkSize < 1000000) {
                 changeSelector.siblings('.file_error').hide();
             } else if(checkSize > 1000000) {
-                changeSelector.siblings('.file_error').show();
+                setTimeout(function(){
+                    changeSelector.siblings('.file_error').show();
+                }, 1000);
             }
             
             var file, img;
@@ -631,13 +637,14 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     if(this.width < 1024 && this.height < 1024) {
                         changeSelector.siblings('.dimension_error').hide();
                     } else if(this.width > 1024 || this.height > 1024) {
-                        changeSelector.siblings('.dimension_error').show();
+                        setTimeout(function(){
+                            changeSelector.siblings('.dimension_error').show();
+                        }, 1000);
                     }
                 };
                 img.src = _URL.createObjectURL(file);
             }
         });
-
 
         //find and get stored districts.
         var districtId = "{{isset($property)?$property->architechture->school_district_id:''}}";

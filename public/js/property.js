@@ -35,7 +35,7 @@ $(document).on('click', '.more-button', function (e) {
         var copynumber = value + 1;
         var duplic_div = $('#more_image').html();
         html1 = _.template(duplic_div);
-        $('.upload-img-area').append(html1({copynum: copynumber}));
+        $('.image-holder-col').append(html1({copynum: copynumber}));
         copynumber++;
 
         $('.delete-image').on('click', function (event) {

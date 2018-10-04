@@ -29,12 +29,12 @@ class PropertyRequest extends Request
             'property_type' => 'required',
             'city' => 'required',
             'limit' => 'required|integer|between:1,10',
-                'state' => 'required',
                 'price' => 'required',
         ];
         if ($this->property_type == config('constant.property_type.1') || $this->property_type
             == config('constant.property_type.2')) {
             $rules += [
+                'state' => 'required',
                 'zip' => 'required',
                 'county' => 'required',
                 'street_address' => 'required',
@@ -65,7 +65,6 @@ class PropertyRequest extends Request
                 'bedrooms' => 'required',
                 'sleeps' => 'required',
                 'ownership_type' => 'required',
-                'sale_price' => 'required',
                 'annual_maintenance_fees' => 'required',
                 'property_description' => 'required',
             ];

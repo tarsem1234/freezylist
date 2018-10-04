@@ -147,9 +147,6 @@
                                             <?php }
                                             ?>
                                     </select>
-                                    @if(count($errors->get('state')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
-                                    @endif
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
@@ -364,20 +361,24 @@
                                             <div class="formField form-group upload-img-area">
                                                 @if(isset($property) && !empty($property->images))
                                                 <h6>Upload Photo :It's always a good idea to upload photos</h6>
-                                                <div class="new-img-area file-upload">
-                                                    <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
-                                                    <div class="file-upload__input">Browse</div>
-                                                    <span class="file_error error">File size is greater than 1MB</span>
-                                                    <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                <div class="image-holder-col">
+                                                    <div class="new-img-area file-upload">
+                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
+                                                        <div class="file-upload__input">Browse</div>
+                                                        <span class="file_error error">File size is greater than 1MB</span>
+                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                    </div>
                                                 </div>
                                                 @else
 
                                                 <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
-                                                <div class="new-img-area file-upload">
-                                                    <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
-                                                    <div class="file-upload__input">Browse</div>  
-                                                    <span class="file_error error">File size is greater than 1MB</span>
-                                                    <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                <div class="image-holder-col">
+                                                    <div class="new-img-area file-upload">
+                                                        <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
+                                                        <div class="file-upload__input">Browse</div>  
+                                                        <span class="file_error error">File size is greater than 1MB</span>
+                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                    </div>
                                                 </div>
                                                 @endif
                                             </div>
@@ -500,7 +501,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                                         <h4>Available for sale?</h4>
                                         <div class="formField form-group rent-radio">
                                             <input type="radio" value="Yes" <?php
@@ -519,6 +520,14 @@
                                                    }
                                                    ?>  id="is_available_for_sale-no" name="is_available_for_sale">
                                             <label for="is_available_for_sale-no">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row hidden_item" id="avail_sale-yes">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                        <div class="formField form-group">
+                                            <h4 for="sale_price">For Sale Price: $ </h4>
+                                            <input type="number" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" data-msg-required="Please enter sale price">
                                         </div>
                                     </div>
                                 </div>
@@ -543,15 +552,6 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="deed_price">
-                                        <div class="formField form-group">
-                                            <h4 for="sale_price">For Sale Price: $ </h4>
-                                            <input type="number" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" required="true" data-msg-required="Please enter sale price">
-                                            @if(count($errors->get('sale_price')) > 0)
-                                            <span class="text text-danger">{{implode('<br>', $errors->get('sale_price'))}}</span>
-                                            @endif
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="lease_price">
@@ -566,9 +566,7 @@
                                             <input type="number" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group"> 
                                             <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ </h4>
                                             <input type="number" value="{{$property->annual_maintenance_fees??""}}" class="form-control" id="annual_maintenance_fees" name="annual_maintenance_fees" required="true" data-msg-required="Please enter annual maintenance fees">
@@ -642,6 +640,24 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 is_available_for_sale: {
                     required: true
                 },
+                owner_zip: {
+                    required: function(element) {
+                        if($("#owner-vacation_property_type").is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                },
+                owner_address: {
+                    required: function(element) {
+                        if($("#owner-vacation_property_type").is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                },
                 locations: {
                     required: function (element) {
                         if ($('#exchange_timeshare-yes').is(":checked")) {
@@ -699,6 +715,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 lease_expire_year: {
                     required: "Please enter the year lease will expire",
                     maxlength: "Please enter not more than 4 numbers"
+                },
+                locations: {
+                    required: "Please enter the locations you want to go to"
+                },
+                owner_zip: {
+                    required: "Please enter zip code"
+                },
+                owner_address: {
+                    required: "Please enter your address"
                 }
             },
             errorPlacement: function (error, element) {
@@ -756,7 +781,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if(checkSize < 1000000) {
                 changeSelector.siblings('.file_error').hide();
             } else if(checkSize > 1000000) {
-                changeSelector.siblings('.file_error').show();
+                setTimeout(function(){
+                    changeSelector.siblings('.file_error').show();
+                }, 1000);
             }
             
             var file, img;
@@ -766,7 +793,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     if(this.width < 1024 && this.height < 1024) {
                         changeSelector.siblings('.dimension_error').hide();
                     } else if(this.width > 1024 || this.height > 1024) {
-                        changeSelector.siblings('.dimension_error').show();
+                        setTimeout(function(){
+                            changeSelector.siblings('.dimension_error').show();
+                        }, 1000);
                     }
                 };
                 img.src = _URL.createObjectURL(file);
@@ -1015,6 +1044,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
+        
+        // available for sale option
+        $('#is_available_for_sale-yes').click(function(){
+            $("#avail_sale-yes").show();
+        });
+        $("#is_available_for_sale-no").click(function(){
+            $("#avail_sale-yes").hide();
+            $("#avail_sale-yes input").val('');
+        })
 
         //  owner property zip and address show code
         $("#owner-vacation_property_type").click(function () {
@@ -1040,7 +1078,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if (own_type_val == 1) {
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
-                $("#deed_price").show();
             } else if (own_type_val == 2) {
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');

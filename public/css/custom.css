@@ -103,17 +103,11 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
 .upload-img-area input.files {
     margin-bottom: 5px;
     cursor: pointer;
+    padding-right: 18px;
 }
 .more-button {
     margin: 10px 0px;
     float: left !important;
-}
-.upload-img-area .new-img-area {
-    float: left;
-    width: 23%;
-    position: relative;
-    margin-right: 1%;
-    text-align: center;
 }
 .warningText {    
     margin-top: 15px;

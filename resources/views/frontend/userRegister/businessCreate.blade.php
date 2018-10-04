@@ -273,7 +273,7 @@ $(document).ready(function () {
     $('form').on('submit', function (e) {
         if (grecaptcha.getResponse() == "") {
             e.preventDefault();
-            $('#captchaError').html('<label class="error">You have to check this</label>');
+            $('#captchaError').html('<label class="error">Please prove you are not a Robot</label>');
         } else {
             $('#captchaError').hide();
         }
