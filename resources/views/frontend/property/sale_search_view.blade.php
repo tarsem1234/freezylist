@@ -413,10 +413,10 @@ $(document).ready(function () {
     $('select').select2();
     $('form').validate();
 
-    $('.btn-search button').click(function () {
+    $('.btn-search button').click(function () { 
         $('#searchAction').submit();
-
     });
+    
     function initMap(searchArray) {
         var latLongArr = [];
         $.each(searchArray, function (i, val) {
@@ -431,16 +431,89 @@ $(document).ready(function () {
             zoom: 6,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
+        
+        var markerArray = [];
+        
+//        var contentString = '<div class="customWindow">'+
+//                '</div>';
+//
+//        var infowindow = new google.maps.InfoWindow({
+//            content: contentString
+//        });
+//        
+//        window.items_callback = function (results) {
+//            for (var i = 0, length = latLongArr.length; i < length; i++) {
+//                (function(index){
+//                    var data = latLongArr[i],
+//                    latLng = new google.maps.LatLng(data.lat, data.lng);
+//                    var latLng = new google.maps.LatLng(coords[0], coords[1]);
+//                    marker = new google.maps.Marker({
+//                        position: latLng,
+//                        map: map,
+//                        title: results.features[index].name
+//                    });
+//
+//                    var contentString = '<h3>' + results.features[index].name + '</h3>';
+//
+//                    var infowindow = new google.maps.InfoWindow({
+//                        content: contentString
+//                    });
+//
+//                    itemMarker.addListener('click', function () {
+//                        infowindow.open(map, itemMarker);
+//                    });
+//
+//                })(i);
+//            }
+//        }
 
         for (var i = 0, length = latLongArr.length; i < length; i++) {
             var data = latLongArr[i],
-                    latLng = new google.maps.LatLng(data.lat, data.lng);
-            var marker = new google.maps.Marker({
+            latLng = new google.maps.LatLng(data.lat, data.lng);
+            marker = new google.maps.Marker({
                 position: latLng,
-                map: map
+                map: map,
+                icon: normalIcon()
             });
+//            marker.addListener('click', function() {
+//                infowindow.open(map, marker);
+//            });
+            markerArray.push(marker);
         }
+        
+        $('.images').hover(
+            function () {
+                var index = $('.images').index(this);
+                markerArray[index].setIcon(highlightedIcon());
+                var newLat = markerArray[index].getPosition().lat();
+                var newLng = markerArray[index].getPosition().lng();
+                markerArray[index].setZIndex(9999);
+                var newCenter = new google.maps.LatLng(newLat, newLng);
+                map.panTo(newCenter);
+                map.setZoom(12);
+            },
+            function () {
+                var index = $('.images').index(this);
+                markerArray[index].setIcon(normalIcon());
+                markerArray[index].setZIndex(8);
+//                var oldCenter = new google.maps.LatLng(42.73, -70.34);
+//                map.panTo(oldCenter);
+//                map.setZoom(6);
+            }
+        );
     }
+    
+    function normalIcon() {
+        return {
+            url: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png'
+        };
+    }
+    function highlightedIcon() {
+        return {
+            url: 'http://1.bp.blogspot.com/_GZzKwf6g1o8/S6xwK6CSghI/AAAAAAAAA98/_iA3r4Ehclk/s1600/marker-green.png'
+        };
+    }
+    
     var searchArray = <?php
         if (isset($search)) {
             echo json_encode($search);
