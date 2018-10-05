@@ -195,6 +195,8 @@ Route::group(['middleware' => 'auth'],
         Route::post('save-seller-questionnaire/{id?}', 'ContractToolSellerController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
         Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
 
+        Route::get('disclosures-rent-contract-tool-review-tenant', 'ContractToolTenantController@disclosuresRentContractToolReviewTenant')->name('disclosuresRentContractToolReviewTenant');
+        Route::post('thank-you-for-review-summary-key-terms', 'ContractToolTenantController@thankYouForReviewSummaryKeyTerms')->name('thankYouForReviewSummaryKeyTerms');
         });
         //check Offer session through (middleware)
     Route::group(['middleware' => 'checkOfferValues'],
@@ -259,7 +261,6 @@ Route::group(['middleware' => 'auth'],
         Route::get('sd-sale-agreement-review-by-seller', 'ContractToolSellerController@sdSaleAgreementReviewBySeller')->name('sdSaleAgreementReviewBySeller');
     });
         Route::get('sign-offers-sale-reply-buyer/{id}', 'ContractToolBuyerController@signOffersSaleReplyBuyer')->name('signOffersSaleReplyBuyer');
-
     
     //sign documents buyer (use both offer and property_id)
     Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
@@ -272,21 +273,6 @@ Route::group(['middleware' => 'auth'],
     Route::get('sd-thankyou-purchase-agreement', 'ContractToolSellerController@sdThankyouPurchaseAgreement')->name('sdThankyouPurchaseAgreement');
 
     Route::post('save-landlord-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveLandlordPropertyConditionDisclosure');
-
-    Route::get('thankyou-for-rent-offer', 'ContractToolTenantController@thankyouForRentOffer')->name('thankyouForRentOffer');
-
-
-    Route::get('add-signers-contract-rent-tenant', 'ContractToolTenantController@addSignersContractRentTenant')->name('addSignersContractRentTenant');
-    Route::get('summary-key-terms-for-tenant', 'ContractToolTenantController@summaryKeyTermsForTenant')->name('summaryKeyTermsForTenant');
-    Route::post('thank-you-for-review-summary-key-terms', 'ContractToolTenantController@thankYouForReviewSummaryKeyTerms')->name('thankYouForReviewSummaryKeyTerms');
-    Route::get('disclosures-rent-contract-tool-review-tenant', 'ContractToolTenantController@disclosuresRentContractToolReviewTenant')->name('disclosuresRentContractToolReviewTenant');
-    Route::get('thankyou-discloser-tool-tenant', 'ContractToolTenantController@thankyouDiscloserToolTenant')->name('thankyouDiscloserToolTenant');
-    Route::get('lease-agreement-review-tenant', 'ContractToolTenantController@leaseAgreementReviewTenant')->name('leaseAgreementReviewTenant');
-    Route::get('thankyou-lease-agreement-tenant', 'ContractToolTenantController@thankyouLeaseAgreementTenant')->name('thankyouLeaseAgreementTenant');
-    Route::get('thank-you-lead-based-disclosure-for-rent-tenant', 'ContractToolTenantController@thankYouLeadBasedDisclosureForRentTenant')->name('thankYouLeadBasedDisclosureForRentTenant');
-
-
-
 
     Route::group(['middleware' => 'checkOfferValues'],
         function () {
@@ -308,13 +294,25 @@ Route::group(['middleware' => 'auth'],
 
         Route::get('question-set-for-tenant', 'ContractToolTenantController@questionSetForTenant')->name('questionSetForTenant');
         Route::post('save-add-signers-contract-rent-tenant/{id?}', 'ContractToolTenantController@saveAddSignersContractRentTenant')->name('saveAddSignersContractRentTenant');
+
+        Route::get('thankyou-for-rent-offer', 'ContractToolTenantController@thankyouForRentOffer')->name('thankyouForRentOffer');
+        Route::get('lease-agreement-review-tenant', 'ContractToolTenantController@leaseAgreementReviewTenant')->name('leaseAgreementReviewTenant');
+        Route::get('thank-you-lead-based-disclosure-for-rent-tenant', 'ContractToolTenantController@thankYouLeadBasedDisclosureForRentTenant')->name('thankYouLeadBasedDisclosureForRentTenant');
+        Route::get('thankyou-discloser-tool-tenant', 'ContractToolTenantController@thankyouDiscloserToolTenant')->name('thankyouDiscloserToolTenant');
+        Route::get('summary-key-terms-for-tenant', 'ContractToolTenantController@summaryKeyTermsForTenant')->name('summaryKeyTermsForTenant');
+        Route::get('add-signers-contract-rent-tenant', 'ContractToolTenantController@addSignersContractRentTenant')->name('addSignersContractRentTenant');
+        Route::get('thankyou-lease-agreement-tenant', 'ContractToolTenantController@thankyouLeaseAgreementTenant')->name('thankyouLeaseAgreementTenant');
         //Sign documents tenant
-        Route::get('sd-summary-key-terms-for-tenant', 'ContractToolTenantController@summaryKeyTermsForTenant')->name('sdSummaryKeyTermsForTenant');
+        Route::get('sd-summary-key-terms-for-tenant', 'ContractToolTenantController@sdSummaryKeyTermsForTenant')->name('sdSummaryKeyTermsForTenant');
         Route::get('sd-thank-you-for-review-summary-key-terms-tenant', 'ContractToolTenantController@sdThankyouForReviewSummaryKeyTermsTenant')->name('sdThankyouForReviewSummaryKeyTermsTenant');
         Route::get('sd-thank-you-tenant-for-pd', 'ContractToolTenantController@sdThankYouTenantForPd')->name('sdThankYouTenantForPd');
         Route::get('sd-lease-agreement-by-tenant', 'ContractToolTenantController@sdLeaseAgreementByTenant')->name('sdLeaseAgreementByTenant');
         Route::get('sd-thankyou-lease-agreement-tenant', 'ContractToolTenantController@sdThankyouLeaseAgreementTenant')->name('sdThankyouLeaseAgreementTenant');
 
+        //rent signature
+        Route::post('disclaimer-signature-rent', 'ContractToolTenantController@disclaimerSignatureRent')->name('disclaimerSignatureRent');
+        Route::post('sale-agreement-signature-rent', 'ContractToolTenantController@saleAgreementSignatureRent')->name('saleAgreementSignatureRent');
+        Route::post('lead-based-signature-rent', 'ContractToolTenantController@leadBasedSignatureRent')->name('leadBasedSignatureRent');
 
         });
     Route::get('sd-disclosures-rent-tenant', 'ContractToolTenantController@sdDisclosuresRentTenant')->name('sdDisclosuresRentTenant');

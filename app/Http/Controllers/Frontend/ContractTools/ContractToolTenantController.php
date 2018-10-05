@@ -8,11 +8,17 @@ use App\Models\Signer;
 use App\Models\Property;
 use App\Models\PropertyConditionDisclaimer;
 use App\Models\RentOffer;
+use App\Services\AgreementAddressService;
+use App\Models\RentAgreement;
 use App\Http\Requests\Frontend\TenantQuestionnaireRequest;
-use App\Models\Signature;
+use App\Models\RentSignature;
+use App\Models\Access\User\User;
 use App\Models\TenantQuestionnaire;
+use App\Services\EmailLogService;
 use Session;
+use App\Mail\Frontend\SaleAgreementLandlordMailing;
 use Auth;
+use Mail;
 use Carbon\Carbon;
 use Illuminate\Validation\Rule;
 
@@ -92,9 +98,6 @@ class ContractToolTenantController extends Controller
 
     public function summaryKeyTermsForTenant()
     {
-        if (empty(Session::get('OFFER'))) {
-            return redirect()->route('frontend.sent.offers');
-        }
         $offerSession = Session::get('OFFER');
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
                 ->where('buyer_id', Auth::id())
@@ -222,14 +225,76 @@ class ContractToolTenantController extends Controller
 
     public function thankyouLeaseAgreementTenant()
     {
-        $this->_forgetPropertyOffer();
+        $offerArray = Session::get('OFFER');
+        $sender        = Auth::user()->email;
+        $existedRentAgreement = RentAgreement::where('rent_offer_id', $offerArray['offer_id'])
+            ->with(['propertyContractUserAddresses'=>function($query){
+                $query->where('user_id',Auth::id());
+            },'offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+
+        if(count($existedRentAgreement->propertyContractUserAddresses)>0){
+//            $this->_forgetPropertyOffer();
+            return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
+        }
+
+        $agreementAddress = new AgreementAddressService;
+
+        $agreementAddress->saveAgreementAddress($existedRentAgreement,$type="tenant");
+
+        $to = $existedRentAgreement->offer->landlord->email;
+        $emailSubject = "Freezylist : Tenant Reviewd the Rent Agreement";
+        $userName = getFullName($existedRentAgreement->offer->landlord);
+        $emailBody    = "Hello".$userName.", Tenant has reviewed property rent agreement. Thank You";
+        $view = "frontend.offer.tenant_rent_agreement_mail";
+        $emailLinks = $this->_generateEmailLink($existedRentAgreement);
+
+        Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
+
+        $saveLog = new EmailLogService();
+        $saveLog->saveLog($existedRentAgreement->offer->property->id,$existedRentAgreement->offer->buyer_id, $existedRentAgreement->offer->owner_id,
+            $emailSubject, $emailBody,
+            config('constant.property_type.'.$existedRentAgreement->offer->property->property_type),
+            url()->previous());                                                             //Save auto email logs.
+
+//        $this->_forgetPropertyOffer();
         return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
     }
-
+    private function _generateEmailLink($rentAgreement)
+    {
+        $viewOfferLink = route('frontend.sent.view.offer',
+                ['offer_id' => $rentAgreement->rent_offer_id,
+                'type' => $rentAgreement->offer->property->property_type,
+                'property_id' => $rentAgreement->offer->property->id,
+                'owner_id' => $rentAgreement->offer->owner_id]);
+            $propertyLink  = route('frontend.propertyDetails',
+                $rentAgreement->offer->property->id);
+            return ['propertyLink'=>$propertyLink,'viewOfferLink'=>$viewOfferLink];
+    }
     //sign documents
     public function sdThankyouForReviewSummaryKeyTermsTenant()
     {
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant');
+    }
+
+    public function sdSummaryKeyTermsForTenant()
+    {
+        $offerSession = Session::get('OFFER');
+        $offer        = RentOffer::where('id', $offerSession['offer_id'])
+                ->where('buyer_id', Auth::id())
+                ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                        $propertyCondDis->select('property_id',
+                            'best_knowledge_explain', 'partb_details',
+                            'partc_details');
+                    }, 'tenantQuestionnaire', 'landlordQuestionnaire',
+                    'landlord' => function($sellerQuery) {
+                        $sellerQuery->with('user_profile', 'business_profile');
+                    }, 'tenant' => function($buyerQuery) {
+                        $buyerQuery->with('user_profile', 'business_profile');
+                    }, 'rent_counter_offers' => function($query) {
+                        $query->latest();
+                    }, 'rentAgreement'])->first();
+        return view('frontend.contract_tools.rent.tenant.sd_summary_key_terms_for_tenant',
+            compact('offer'));
     }
 
     public function sdDisclosuresRentTenant($id = null)
@@ -262,10 +327,10 @@ class ContractToolTenantController extends Controller
             if (!empty($offerArray)) {
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
                         ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
-                            'landlord.business_profile', 'property', 'signatures' => function($query) {
+                            'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
                                 $query->where('user_id', Auth::id())
                                 ->where('signature_type',
-                                    config('constant.inverse_signature_type.property disclaimer'));
+                                    config('constant.inverse_signature_type_rent.property disclaimer'));
                             }])->first();
             }
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant',
@@ -294,7 +359,12 @@ class ContractToolTenantController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement','signatures'])->first();
+                        }, 'rentAgreement','rentSignatures'=> function($query) use($offerArray) {
+                            $query->where('offer_id',$offerArray['offer_id'])
+                            ->where('signature_type',
+                                config('constant.inverse_signature_type_rent.sale agreement'));
+                        }])->first();
+//                        dd($offer->toArray());
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
                 compact('offer'));
         }
@@ -302,6 +372,82 @@ class ContractToolTenantController extends Controller
     }
     public function sdThankyouLeaseAgreementTenant()
     {
+        //sent mail to partner if any or to landlord.
+//        $this->_forgetPropertyOffer();
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thankyou_lease_agreement_tenant');
+    }
+
+    private function _savesignature($request, $offerArray, $ip, $signature,
+                                    $type)
+    {
+        $signatureNew                 = new RentSignature;
+        $signatureNew->offer_id       = $offerArray['offer_id'];
+        $signatureNew->user_id        = Auth::id();
+        $signatureNew->signature_type = $type;
+        $signatureNew->ip             = $ip;
+        $signatureNew->signature      = $signature->user_profile->electronic_signature;
+
+        if ($signatureNew->save()) {
+
+            return response(['success' => true, 'signature' => $signatureNew], 200);
+        }
+
+        return response(['success' => false], 500);
+    }
+
+    public function disclaimerSignatureRent(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = RentSignature::where('user_id', Auth::id())
+            ->where('offer_id', $offerArray['offer_id'])
+            ->where('signature_type',
+                config('constant.inverse_signature_type_rent.property disclaimer'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type_rent.property disclaimer');
+        $signature = User::where('id',Auth::id())->first();
+
+        return $this->_savesignature($request, $offerArray, $ip, $signature,
+                $type);
+    }
+
+    public function saleAgreementSignatureRent(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = RentSignature::where('user_id', Auth::id())
+            ->where('offer_id', $offerArray['offer_id'])
+            ->where('signature_type',
+                config('constant.inverse_signature_type_rent.sale agreement'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type_rent.sale agreement');
+        $signature = User::where('id',Auth::id())->first();
+
+        return $this->_savesignature($request, $offerArray, $ip, $signature,
+                $type);
+    }
+    public function leadBasedSignatureRent(Request $request)
+    {
+        $offerArray = Session::get('OFFER');
+        $ip         = \Request::ip();
+        $signature  = RentSignature::where('user_id', Auth::id())
+            ->where('offer_id', $offerArray['offer_id'])
+            ->where('signature_type',
+                config('constant.inverse_signature_type_rent.lead based'))
+            ->first();
+        if ($signature) {
+            return response(['success' => true, 'signature' => $signature], 200);
+        }
+        $type = config('constant.inverse_signature_type_rent.lead based');
+        $signature = User::where('id',Auth::id())->first();
+
+        return $this->_savesignature($request, $offerArray, $ip, $signature,
+                $type);
     }
 }

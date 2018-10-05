@@ -137,15 +137,16 @@ class ContractToolLandlordController extends Controller
     {
         $offerArray = Session::get('OFFER');
         $sender        = Auth::user()->email;
-        $emailBody    = "Hello".$sender.",Property owner submitted the rent agreement for the property which you have offered. Thank You";
 
         $existedRentAgreement = RentAgreement::where('rent_offer_id', $offerArray['offer_id'])
             ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
         if ($existedRentAgreement) {
-            $emailSubject = "Freezylist : Landlord Updated the Rent Agreement";
-            $emailLinks = $this->_generateEmailLink($sender,$existedRentAgreement);
             $userName = getFullName($existedRentAgreement->offer->tenant);
-            Mail::send(new SaleAgreementLandlordMailing($existedRentAgreement->offer->tenant->email, $userName,$sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink']));
+            $emailBody    = "Hello ".$userName.", Property owner updated the rent agreement for the property which you have offered. Thank You";
+            $emailSubject = "Freezylist : Landlord Updated the Rent Agreement";
+            $emailLinks = $this->_generateEmailLink($existedRentAgreement);
+            $view = "frontend.offer.landlord_rent_agreement_mail";
+            Mail::send(new SaleAgreementLandlordMailing($existedRentAgreement->offer->tenant->email, $userName,$sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
 
             $saveLog = new EmailLogService();
 
@@ -164,15 +165,16 @@ class ContractToolLandlordController extends Controller
             $rentAgreement    = $rentAgreement->where('rent_offer_id',$rentAgreement->rent_offer_id)
                 ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
 
-            $agreementAddress->saveAgreementAddress($rentAgreement);
+            $agreementAddress->saveAgreementAddress($rentAgreement,$type="landlord");
 
             $to = $rentAgreement->offer->tenant->email;
-            $emailSubject = "Freezylist : Landlord Submitted the Rent Agreement";
             $userName = getFullName($rentAgreement->offer->tenant);
+            $emailBody    = "Hello ".$userName.", Property owner submitted the rent agreement for the property which you have offered. Thank You";
+            $emailSubject = "Freezylist : Landlord Submitted the Rent Agreement";
+            $view = "frontend.offer.landlord_rent_agreement_mail";
+            $emailLinks = $this->_generateEmailLink($rentAgreement);
 
-            $emailLinks = $this->_generateEmailLink($sender,$rentAgreement);
-
-            Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailLinks->viewOfferLink,$emailLinks->propertyLink));
+            Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
 
             $saveLog = new EmailLogService();
             $saveLog->saveLog($rentAgreement->offer->property->id,$rentAgreement->offer->buyer_id, $rentAgreement->offer->owner_id,
@@ -185,7 +187,7 @@ class ContractToolLandlordController extends Controller
         return redirect()->back();
     }
 
-    private function _generateEmailLink($sender,$rentAgreement)
+    private function _generateEmailLink($rentAgreement)
     {
         $viewOfferLink = route('frontend.sent.view.offer',
                 ['offer_id' => $rentAgreement->rent_offer_id,
@@ -236,6 +238,7 @@ class ContractToolLandlordController extends Controller
         $landlordQuestionnaire->furnishings          = $data['furnishings'];
         $landlordQuestionnaire->utilities            = $data['utilities'];
         $landlordQuestionnaire->joint_cowners        = $data['joint_cowners'];
+        $landlordQuestionnaire->require_cosigner     = $data['require_cosigner'];
 
         if (isset($data['non_refundable_pet_deposit'])) {
             $landlordQuestionnaire->non_refundable_pet_deposit = $data['non_refundable_pet_deposit'];

@@ -25,6 +25,7 @@ class SaleAgreementLandlordMailing extends Mailable
     public $viewOfferLink;
     public $propertyLink;
     public $userName;
+    public $view;
 
     /**
      * SendContact constructor.
@@ -33,7 +34,7 @@ class SaleAgreementLandlordMailing extends Mailable
      */
     public function __construct($to, $userName, $sender, $emailSubject,
                                 $emailBody = null, $viewOfferLink = null,
-                                $propertyLink = null)
+                                $propertyLink = null,$view=null)
     {
         $this->sender        = $sender;
         $this->emailSubject  = $emailSubject;
@@ -42,6 +43,7 @@ class SaleAgreementLandlordMailing extends Mailable
         $this->propertyLink  = $propertyLink;
         $this->viewOfferLink = $viewOfferLink;
         $this->userName      = $userName;
+        $this->view          = $view;
     }
 
     /**
@@ -54,7 +56,7 @@ class SaleAgreementLandlordMailing extends Mailable
         return $this->from(env('MAIL_FROM_ADDRESS'), 'Freezylist')
                 ->to($this->email)
                 ->subject($this->emailSubject)
-                ->view('frontend.offer.landlord_rent_agreement_mail',
+                ->view($this->view,
                     ['updated' => $this->emailBody,
                     'propertyLink' => $this->propertyLink,
                     'viewOfferLink' => $this->viewOfferLink]);

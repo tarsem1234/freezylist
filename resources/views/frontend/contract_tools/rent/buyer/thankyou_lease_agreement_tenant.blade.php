@@ -19,7 +19,7 @@
                   <p class="first-child"><b>Excellent, you have completed your review!</b></p>
                   <p>The next step is to electronically sign your documents - Are you Ready?</p>
                   <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!In this form, it is critical that you confirm [& Update, if needed]:</p>  
-                  <p> <a href="{{route('frontend.summaryKeyTermsForTenant')}}">Ready? Sign Here!</a></p>
+                  <p> <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}">Ready? Sign Here!</a></p>
                   <p>Keep in mind that timing is important & keep your seller up to date with good communication.</p>
                   <p><a href="{{route('frontend.sent.offers')}}">Not Ready? Continue Reviews Here!</a></p>
                </div>

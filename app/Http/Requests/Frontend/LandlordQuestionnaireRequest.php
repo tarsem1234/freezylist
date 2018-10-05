@@ -34,6 +34,10 @@ class LandlordQuestionnaireRequest extends Request
             ],
             'property_vacant_date' => 'required|date',
             'utilities' => 'required',
+            'require_cosigner' => [
+                'required',
+                Rule::in($sellerAware),
+            ],
             'joint_cowners' => [
                 'required',
                 Rule::in($sellerAware),

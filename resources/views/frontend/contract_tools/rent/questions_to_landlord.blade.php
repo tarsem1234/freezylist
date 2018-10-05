@@ -70,6 +70,30 @@
                                 <h5>5. What Utilities/Services are covered in the lease agreement (If any)? </h5>
                                 <textarea id="optional_message_services" class="form-control text-height" name="utilities" placeholder="Example:Landlord will pay upto $75/month in gas/electric.OR Landlord will provide TV and Internet services monthly.(Please explain your policy) " required>{{$landlordQuestionnaire->utilities??""}}</textarea>
                             </div>
+                            <div>
+                                <h5>6. Will you require a Co-Signer on the Lease?</h5>
+                                <div class="radio-btns">
+                                    <input type="radio" name='require_cosigner' <?php
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner
+                                        == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
+                                               checked="checked" <?php
+                                           }
+                                           ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" id ='require_cosigner_yes' required>
+                                    <label for="require_cosigner_yes" class='label-yes'>Yes</label>
+                                    <input type="radio" name='require_cosigner' <?php
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner
+                                        == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
+                                               checked="checked" <?php
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.No')}}" id='require_cosigner_no' required>
+                                    <label for="require_cosigner_no" class='label-yes'>No</label>
+                                    <div class="error-validations form-group">
+                                        <label class="error" id="require_cosigner-error" for="require_cosigner"></label>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="btns-green-blue btns-text-align-right">
                                 <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
                                 <button type="reset" class="btn btn-blue button">Reset</button>

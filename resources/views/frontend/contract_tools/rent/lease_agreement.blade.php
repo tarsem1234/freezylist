@@ -182,7 +182,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>2. Leased Premises  </h4>
+                                <h4>Leased Premises  </h4>
                                 <p> The Landlord agrees to rent to the Tenant domicile in the Home municipally described as (the 'Premises') for use as residential premises only. Neither the Premises nor any part of the Premises will be used at any time during the term of this Lease by Tenant for the purpose of carrying on any business, profession, or trade of any kind, or for the purpose other than as a private single-family residence. </p>
                                 <p> Subject to the provisions of this Lease, apart from the Tenant(s), no other persons will live in the Premises without the prior written permission of the Landlord. If LANDLORD, with written consent, allows for additional persons to occupy the premises, the rent shall be increased by $100 for each such person. Any person staying 14 days cumulative or longer, without the LANDLORD'S written consent, shall be considered as occupying the premises in violation of this agreement.</p>
                                 <p> No guests of the Tenants may occupy the Premises for longer than one week without the prior written consent of the Landlord.</p>
@@ -194,7 +194,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>3. Terms  </h4>
+                                <h4>Terms  </h4>
                                 <p>The term of the Lease commences at 12:00 noon on
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
                                     and ends at 12:00 noon
@@ -211,7 +211,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>4.Rent </h4>
+                                <h4>Rent </h4>
                                 <p> Subject to the provisions of this Lease, the rent for the Premises is $
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="${{$offer->rent_price??""}}" readonly="readonly"></span>
                                     per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
@@ -219,7 +219,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>5.Security/Damage Deposit</h4>
+                                <h4>Security/Damage Deposit</h4>
                                 <p>
                                     The Security Deposit of $
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
@@ -231,13 +231,13 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>6. Pets</h4>
+                                <h4> Pets</h4>
                                 <textarea rows="12" type="text" class="form-control text-height" readonly="readonly">{{__('strings.frontend.property.rent.pets')}}</textarea>
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>7. Noise and Disruptive Activities</h4>
+                                <h4> Noise and Disruptive Activities</h4>
                                 <p>TENANT or his/her guests and invitees shall not disturb, annoy, endanger or inconvenience other tenants of the building, neighbors, the LANDLORD or his agents, or workmen nor violate any law, nor commit or permit waste or nuisance in or about the premises.  </p>
                                 <p> The Landlord covenants that on paying the Rent and performing the covenants contained in this Lease, the Tenant will peacefully and quietly have, hold, and enjoy the Premises for the agreed term. </p>
                                 <p>  TENANT shall not do or keep anything in or about the premises that will obstruct the public spaces available to other residents. Lounging or unnecessary loitering on the front steps, public balconies or the common hallways that interferes with the convenience of other residents is prohibited.</p>
@@ -245,13 +245,13 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>8. Inspections</h4>
+                                <h4> Inspections</h4>
                                 <p>TENANT or his/her guests and invitees shall not disturb, annoy, endanger or inconvenience other tenants of the building, neighbors, the LANDLORD or his agents, or workmen nor violate any law, nor commit or permit waste or nuisance in or about the premises.</p>
                             </div><!--col-md-12-->
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>9. Governing Law</h4>
+                                <h4> Governing Law</h4>
                                 <p>It is the intention of the parties to this Lease that the tenancy created by this Lease and the performance under this Lease, and all suits and special proceedings under this Lease, be construed in accordance with and governed, to the exclusion of the law of any other forum, by the laws of the State/District of
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
                                     , without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
@@ -259,7 +259,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>10. Severability</h4>
+                                <h4> Severability</h4>
                                 <p>If there is a conflict between any provision of this Lease and the applicable legislation of the State/District (the 'Act'), the Act will prevail and such provisions of the Lease will be amended or deleted as necessary in order to comply with the Act. Further, any provisions that are required by the Act are incorporated into this Lease. </p>
                                 <p>If there is a conflict between any provision of this Lease and any form of lease prescribed by the Act, that prescribed form will prevail and such provisions of the lease will be amended or deleted as necessary in order to comply with that prescribed form. Further, any provisions that are required by that prescribed form are incorporated into this Lease.</p>
                                 <p>In the event that any of the provisions of this Lease will be held to be invalid or unenforceable in whole or in part, those provisions to the extent enforceable and all other provisions will nevertheless continue to be valid and enforceable as though the invalid or unenforceable parts had not been included in this Lease and the remaining provisions had been executed by both parties subsequent to the expungement of the invalid provision.</p>
@@ -268,32 +268,33 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>11. Amendment of Lease</h4>
+                                <h4> Amendment of Lease</h4>
                                 <p>Any amendment or modification of this Lease or additional obligation assumed by either party in connection with this Lease will only be binding if evidenced in writing signed by each party or an authorized representative of each party.</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>12. Co-Signer (Guarantor)</h4>
+                                <h4> Co-Signer (Guarantor)</h4>
                                 <p>The ('Co-Signer') serves as a guarantor of the 'lease'. In the event of default by the tenant, the Co-Signer promises to either 1) assume the tenant's liability under this lease AND/OR 2) fulfill the tenant's contractual obligations as described in the 'lease'.</p>
-                                <textarea rows="12" type="text" class="form-control text-height" id="" readonly="readonly"></textarea>
+                                <label>Our Contingency:</label>
+                                <textarea rows="2" type="text" class="form-control text-height" id="" readonly="readonly">{{(isset($offer->landlordQuestionnaire->require_cosigner) && $offer->landlordQuestionnaire->require_cosigner == config('constant.inverse_common_yes_no.Yes')) ? "A Co-signer is required on the lease, and is not effective until a Co-Signer is secured to the Lease Agreement" : ""}}</textarea>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>13. Assignment and Subletting</h4>
+                                <h4> Assignment and Subletting</h4>
                                 <p>An assignment, subletting, concession, or license or an assignment or subletting by operation of law, will be void and will, at Landlord's option, terminate this Lease.</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>14. Damage to Premises </h4>
+                                <h4> Damage to Premises </h4>
                                 <p>If the Premises, or any part of the Premises, will be partially damaged by fire or other casualty not due to the Tenant's negligence or willful act or that of the Tenant's employee, family, agent, or visitor, the Premises will be promptly repaired by the Landlord and there will be an abatement of rent corresponding with the time during which, and the extent to which, the Premises may have been unlivable. However, if the Premises should be damaged other than by the Tenant's negligence or willful act or that of the Tenant's employee, family, agent, or visitor and the Landlord decides not to rebuild or repair the Premises, the Landlord may end this Lease by giving appropriate notice.</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>15. Maintenance</h4>
+                                <h4> Maintenance</h4>
                                 <p>The Tenant will, at its sole expense, keep and maintain the Premises and appurtenances in good and sanitary condition and repair during the term of this Lease and any renewal of this Lease.</p>
                                 <p> In particular, the Tenant will keep the fixtures in the Premises in good order and repair. The Tenant will, at Tenant's sole expense, make all required repairs to the plumbing, range, heating apparatus, and electric and gas fixtures whenever damage to such items will have resulted from the Tenant's misuse, waste, or neglect or that of the Tenant's employee, family, agent, or visitor. </p>
                                 <p>Major maintenance and repair of the Premises involving anticipated or actual costs in excess of $100.00 per incident not due to the Tenant's misuse, waste, or neglect or that of the Tenant's employee, family, agent, or visitor, will be the responsibility of the Landlord or the Landlord's assigns. </p>
@@ -303,7 +304,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>16. Utilities</h4>
+                                <h4> Utilities</h4>
                                 <p><b>[Unless indicated otherwise in 'the lease']</b> Electricity, fuel, cable, Water/Sewage, telephone services, rubbish removal, and charges for snow/ice removal are NOT part of this Agreement and shall be paid by Tenant. Tenant agrees to initiate transfer of all utilities into their names one week prior to move in date.</p>
                                 <p>The Landlord will provide the following utilities to the tenant at the landlord's expense:</p>
                                 <textarea rows="12" type="text" class="form-control text-height" id="" name="expense" readonly="readonly" placeholder="expense">{{$offer->landlordQuestionnaire->utilities??""}}</textarea>
@@ -311,7 +312,7 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>17. Care and Use of Premises</h4>
+                                <h4> Care and Use of Premises</h4>
                                 <p> No SMOKING in the premises unless otherwise agreed upon in writing with the Lessor.</p>
                                 <p>No Alterations: Tenants shall not remodel, paint or make any structural changes to the premise nor remove any furnishings without the prior written consent.</p>
                                 <p>The Tenant will promptly notify the Landlord of any damage, or of any situation that may significantly interfere with the normal use of the Premises or to any furnishings supplied by the Landlord. </p>
@@ -332,25 +333,25 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>18.Hazardous Materials</h4>
+                                <h4>Hazardous Materials</h4>
                                 <p>The Tenant will not keep or have on the Premises any article or thing of a dangerous, flammable, or explosive character that might unreasonably increase the danger of fire on the Premises or that might be considered hazardous by any responsible insurance company.</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>19. Rules and Regulations</h4>
+                                <h4> Rules and Regulations</h4>
                                 <p>The Tenant will obey all rules and regulations posted by the Landlord regarding the use and care of the building, parking lot, laundry room and other common facilities that are provided for the use of the Tenant in and around the building containing the Premises.</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>20.  Lead Warning</h4>
+                                <h4> Lead Warning</h4>
                                 <p> Housing built before 1978 may contain lead based paint. Lead from paint, paint chips, and dust can pose health hazards if not taken care of properly. Lead exposure is especially harmful to young children and pregnant women. Before renting pre-1978 housing, leasers must disclose the presence of known lead-based paint hazards in the dwelling. Lessees must also receive a federally approved pamphlet on lead poisoning prevention</p>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
-                                <h4>21. General Provisions</h4>
+                                <h4>General Provisions</h4>
                                 <ul>
                                     <li>Any waiver by the Landlord of any failure by the Tenant to perform or observe the provisions of this Lease will not operate as a waiver of the Landlord's rights under this Lease in respect of any subsequent defaults, breaches or non-performance and will not defeat or affect in any way the Landlord's rights in respect of any subsequent default or breach. </li>
                                     <li>This Lease will extend to and be binding upon and inure to the benefit of the respective heirs, executors, administrators, successors and assigns, as the case may be, of each party to this Lease. All covenants are to be construed as conditions of this Lease. </li>

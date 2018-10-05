@@ -3324,10 +3324,11 @@ if (isset($property->disclosure)) {
         <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled"  >{{$property->disclosure->partc_details??""}}</textarea>
     </div>
 </div>
-
 <div class="form-group">
     <div class="col-sm-12">
         <p class="offer-text">Seller certifies that this information is true and correct to the best of seller's knowledge as of the date signed.</p>
-        <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
+        @if($property->property_type == config('constant.inverse_property_type.Sale'))
+            <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
+        @endif
     </div>
 </div>

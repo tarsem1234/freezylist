@@ -210,7 +210,8 @@ class OfferController extends Controller
 
     public function sentOffers()
     {
-
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
         $saleOffers = SaleOffer::where('sender_id', Auth::id())
                 ->with(['property', 'sale_counter_offers', 'property_sender_user' => function($query) {
                         $query->with('user_profile')->with('business_profile');
@@ -228,6 +229,8 @@ class OfferController extends Controller
 
     public function recievedOffers()
     {
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
         $saleOffers            = SaleOffer::where('owner_id', Auth::id())
                 ->whereHas('property')
                 ->with(['property', 'sale_counter_offers' => function($query) {

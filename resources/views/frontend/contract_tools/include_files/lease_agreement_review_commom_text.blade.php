@@ -264,7 +264,7 @@
             <h4> Co-Signer (Guarantor)</h4>
             <p>The ('Co-Signer') serves as a guarantor of the 'lease'. In the event of default by the tenant, the Co-Signer promises to either 1) assume the tenant's liability under this lease AND/OR 2) fulfill the tenant's contractual obligations as described in the 'lease'.</p>
             <label>Our Contingency:</label>
-            <textarea rows="2" type="text" class="form-control text-height" id="" readonly="readonly"></textarea>
+            <textarea rows="2" type="text" class="form-control text-height" id="" readonly="readonly">{{(isset($offer->landlordQuestionnaire->require_cosigner) && $offer->landlordQuestionnaire->require_cosigner == config('constant.inverse_common_yes_no.Yes')) ? "A Co-signer is required on the lease, and is not effective until a Co-Signer is secured to the Lease Agreement" : ""}}</textarea>
         </div>
     </div>
     <div class="form-group">

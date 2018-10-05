@@ -65,4 +65,8 @@ class RentOffer extends Model
     {
         return $this->hasMany('App\Models\Signature','offer_id');
     }
+    public function rentSignatures()
+    {
+        return $this->hasMany('App\Models\RentSignature','offer_id');
+    }
 }

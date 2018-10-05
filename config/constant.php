@@ -508,6 +508,16 @@ return[
         'sale agreement' => 4,
         'VA FHA loan addendum' => 5,
     ],
+    'signature_type_rent' => [
+        1 => 'lead based',
+        2 => 'property disclaimer',
+        3 => 'sale agreement',
+    ],
+    'inverse_signature_type_rent' => [
+        'lead based' => 1,
+        'property disclaimer' => 2,
+        'sale agreement' => 3,
+    ],
     'seller_questionnaire' => [
         1 => 'Yes',
         2 => 'No',
