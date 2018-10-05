@@ -2,7 +2,7 @@
 @section('title', app_name() . ' | Favorites')
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>#myfavorites{ font-weight: bold;color: #000;}</style>
+<style>#myfavorites{ font-weight: bold;color: #000;}</style> 
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view listing">    
@@ -20,10 +20,8 @@
                                 <?php if ($favorites->count()) { ?>
                                     @foreach($favorites as $favorite)
                                     <div class="col-md-12 col-sm-12 main-listing-div">
-                                        <div class=" listing-box">
-                                        <div class="row">
-                                            
-                                                <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$favorite->id}}"><i class="fa fa-times-circle"></i></span></div>
+                                        <div class="listing-box"> 
+                                            <div class=""> 
                                                 <!-- Modal -->
                                                 <div class="modal fade" id="myModal-{{$favorite->id}}" role="dialog">
                                                     <div class="modal-dialog">
@@ -40,7 +38,7 @@
                                                     </div> 
                                                 </div>
                                                 <!-- SIDEBAR USERPIC -->
-                                                <div class="col-md-6 col-sm-12">
+                                                <div class="col-md-6 col-sm-12 no-padding">
                                                     <div class="listing-div-img">
                                                         <?php
                                                         if (isset($favorite->property) && $favorite->property->images->count()) {
@@ -54,6 +52,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6 col-sm-12">
+                                                    <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$favorite->id}}"><i class="fa fa-times-circle"></i></span></div>
                                                     <div class="listing-div">
                                                         <h4>{{$favorite->property->street_address??"NA"}}</h4>
                                                         <p>State : {{ isset($favorite->property) ? findState($favorite->property->state_id) :"NA" }}</p>

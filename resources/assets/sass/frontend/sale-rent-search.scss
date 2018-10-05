@@ -219,7 +219,7 @@ body {
                 color:#fff;
                 margin-left: 10px;
                 border-radius: 0;
-                padding: 3.5px 7px;
+                padding: 4px 9px; 
                 font-size: 11px;
                 font-weight: 500;
                 line-height: 23px;
@@ -361,7 +361,7 @@ body {
                     width: 100%;
                 }
                 .adress-home-type {
-                    bottom:22%;
+                    bottom:20%;
                     text-decoration: none;
                     position: absolute;
                     color: #fff;
@@ -371,10 +371,16 @@ body {
                     ul {
                         list-style: none;
                         display: inline;
-                        margin-bottom:0; 
+                        margin-bottom:0;                       
                         .left-text {
                             float: left;
                             width: 50%;
+                            li{
+                            white-space: nowrap;
+                            width: 182px;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        } 
                         }
                         .right-text { 
                             padding-right:15px;
@@ -1042,20 +1048,20 @@ body {
 /*end*/
 
 /*common-map-list-view*/
-.price,.available-weeks {
-    top:15%;
-    padding-left: 15px;
+.price,.available-weeks { 
+    top:0;
+    left: 15px; 
     cursor: inherit;
     transform: none;
     p {
-        background: rgba(255,255,255,0.85);
+        background: rgba(0,0,0,0.4);
         margin-bottom: 0;
         padding: 0 10px;
         font-size:15px;
-        color:  #222;
+        color:  #fff;
         i {
             font-size: 15px;
-            color: #222;
+            color: #fff; 
         }
     }
 }
@@ -1063,7 +1069,7 @@ body {
     color:#ece7e7; 
 }
 .more-info {
-    top: 50%;
+    top: 45%; 
     left: 50%;
     transform: translate(-50%,-50%);
     cursor:pointer;
@@ -1095,6 +1101,10 @@ body {
             padding-right: 8px;
         }
     }
+}
+.house-images-row {
+    max-height: 600px;
+    overflow-y: scroll;
 }
 
 /*end*/
@@ -1208,6 +1218,8 @@ body {
         }
         .left-div {
             padding-right: 6px;
+                max-height: 838px;
+    overflow-y: scroll;
         } 
         .right-div {
             padding-left: 6px;
@@ -1504,7 +1516,7 @@ body {
             .all-headings-values {
                 h2 {
                     color: #222222;
-                    font-size: 20px;
+                    font-size: 18px; 
                     font-weight: 600;
                     line-height: 23px;
                     margin-top: 18px;
@@ -1732,7 +1744,7 @@ body {
     }
 }
 .btn-back { 
-    padding: 35px 15px;
+    padding: 10px 15px 60px;  
     a { 
         color: #fff;
         border: 1px solid #25bbe2;

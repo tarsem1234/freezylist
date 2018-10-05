@@ -31,12 +31,13 @@
                 <p>NA</p>
             <?php } ?>    
         </div>
-    </div>
+    </div> 
     <div class="col-sm-8 col-xs-12 right-div-data"> 
         <div class="col-sm-12 additional-features-row">
-            <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
+<!--            <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>-->
+            <p><b>Property ID : 2222222</b></p>
             <h3>Days on Market :<span> <?php echo $property->created_at->diffInDays(\Carbon\Carbon::now()); ?> days</span> </h3>
-        </div>
+        </div> 
         <div class="col-md-6 col-sm-12 left-div table-responsive">
             <table class="table">
                 <tbody>
@@ -48,7 +49,7 @@
                         <th class="table-heading">Year Built</th>
                         <td>@if($property->architechture->year_built){{ $property->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
                     </tr>
-                    <tr class="bg-grey">
+                    <tr class="bg-grey"> 
                         <th class="table-heading">City</th>
                         <td>@if($city){{ $city->city }} @else {{ $notAvailable }} @endif</td>
                     </tr>
@@ -59,9 +60,9 @@
                     <tr class="bg-grey">
                         <th class="table-heading">Beds</th>
                         <td>@if($property->architechture->beds){{ $property->architechture->beds }} @else {{ $notAvailable }} @endif</td>
-                    </tr>
+                    </tr> 
                 </tbody>
-            </table>
+            </table> 
         </div>
         <div class="col-md-6 col-sm-12 right-div table-responsive"> 
             <table class="table">
@@ -82,12 +83,18 @@
                         <th class="table-heading">Townhouse/APT#</th>
                         <td class="get_house">@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
                     </tr>
+                    <tr>
+                        <th class="table-heading">Street Address</th>
+                        <td class="get_zip">201 Longest Rd, Oxford, MS 38655 </td>
+                    </tr>
                 </tbody>
-            </table>
-        </div>
+            </table>                      
+        </div> 
     </div>
     <div class="col-sm-12 col-xs-12 all-buttons">
-
+<!--        <div class="col-xs-12 text-left">
+            <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>
+        </div>-->
         <div class="col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn">
             <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
         </div>
@@ -103,13 +110,13 @@
             @endif
         </div>
             @if(!Auth::check())
-        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
+        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn"> 
             <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
         </div>
-            @else
+            @else 
             <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
             @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
-        <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
+        <div class="col-md-2 col-sm-4 col-xs-6 first-div get-directions particular-btn">
                 <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
         </div>
             @endif
@@ -139,9 +146,9 @@
     </div>
 </div>
 <div class="row all-details-div bg-white-border">
-    <div class="price-property-info-tabs">
-        <div class="col-sm-12 price-heading">
-            <h4 class="bld">Price :<span>&nbsp;$@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
+    <div class="price-property-info-tabs">   
+        <div class="col-sm-12 price-heading"> 
+            <h4 class="bld">Price : $&nbsp;<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
             <div class="btns-price-row">
                 @if(Auth::id() == $property->user->id)
                 <a href="#" class="btn btn-your-own-property">Your Own Property</a>
@@ -281,6 +288,11 @@
                                         <td>{{ $notAvailable }}</td>
                                         @endif
                                     </tr> 
+<!-- only for rent-->                                     
+                                    <tr>
+                                        <th class="table-heading">Are Pets Welcome? </th>
+                                        <td> NA </td> 
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -383,6 +395,11 @@
                                         <?php } else { ?>
                                             <td>{{ $notAvailable }}</td>
                                         <?php } ?>
+                                    </tr>
+<!-- only for rent-->
+                                    <tr>
+                                        <th class="table-heading">Lease Terms Available </th>
+                                        <td> NA </td> 
                                     </tr>
                                 </tbody>
                             </table>

@@ -21,7 +21,6 @@
 </script>
 <?php $notAvailable = "NA" ?>
 <div class="row img-slider-row bg-white-border">
-
     <div class="col-sm-4 col-xs-12 left-div-img">
         <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
             <?php if ($vacation->images) { ?>
@@ -35,7 +34,7 @@
     </div>
     <div class="col-sm-8 col-xs-12 right-div-data"> 
         @if( isset($vacation) )
-        <div class="col-sm-12 additional-features-row">
+        <div class="col-sm-12 additional-features-row"> 
             <div class="prop-name-price">
                 <h3>{{$vacation->property_name}}</h3><br>
                 <h3>Rental Price :<span>$&nbsp;{{$vacation->price}}</span> </h3>
@@ -45,8 +44,6 @@
             </div>
         </div>
         @endif
-
-
         <div class="col-md-6 col-sm-12 left-div table-responsive">
             <table class="table">
                 <tbody>
@@ -66,7 +63,6 @@
                         <th class="table-heading">Address</th>
                         <td>@if($vacation->address){{$vacation->address}} @else {{ $notAvailable }} @endif</td>
                     </tr>
-
                 </tbody>
             </table>
         </div>
@@ -114,7 +110,7 @@
 <div class="row all-details-div bg-white-border">
     <div class="price-property-info-tabs">
         <div class="col-sm-12 price-heading">
-            <h4 class="bld">Price :<span>$&nbsp;@if($vacation->price){{ $vacation->price }} @else {{ $notAvailable }} @endif </span></h4>
+            <h4 class="bld">Price : $&nbsp;<span>@if($vacation->price){{ $vacation->price }} @else {{ $notAvailable }} @endif </span></h4>
             <div class="btns-price-row">
                 @if(Auth::id() == $vacation->user_id)
                 <a href="#" class="btn btn-your-own-property">Your Own Property</a>
