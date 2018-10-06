@@ -7,6 +7,14 @@
 @endsection
 
 @section('content')
+<style>
+    .propImg img {
+        width: 100%;
+        height: 120px;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+    }
+</style>
 <div class="sale-listings">
     <div class="content-wrapper register-page contact-page">
         <div class="row">
@@ -407,6 +415,7 @@
 @endsection
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
 <script>
 $(document).ready(function () {
     $('properties-for-rent-row').hide();
@@ -418,6 +427,7 @@ $(document).ready(function () {
     });
     
     function initMap(searchArray) {
+        
         var latLongArr = [];
         $.each(searchArray, function (i, val) {
             latLongArr.push({
@@ -426,47 +436,63 @@ $(document).ready(function () {
             });
         });
 
+        var infobox = new InfoBox({
+            disableAutoPan: false,
+            maxWidth: 202,
+            pixelOffset: new google.maps.Size(-101, -285),
+            zIndex: null,
+            boxStyle: {
+                background: "url('../img/frontend/infobox-bg.png') no-repeat",
+                opacity: 1,
+                width: "202px",
+                height: "245px"
+            },
+            closeBoxMargin: "28px 26px 0px 0px",
+            closeBoxURL: "",
+            infoBoxClearance: new google.maps.Size(1, 1),
+            pane: "floatPane",
+            enableEventPropagation: false
+        });
+
         var map = new google.maps.Map(document.getElementById("map"), {
             center: new google.maps.LatLng(42.73, -70.34),
             zoom: 6,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
-        
         var markerArray = [];
-        
-//        var contentString = '<div class="customWindow">'+
-//                '</div>';
-//
-//        var infowindow = new google.maps.InfoWindow({
-//            content: contentString
-//        });
-//        
-//        window.items_callback = function (results) {
-//            for (var i = 0, length = latLongArr.length; i < length; i++) {
-//                (function(index){
-//                    var data = latLongArr[i],
-//                    latLng = new google.maps.LatLng(data.lat, data.lng);
-//                    var latLng = new google.maps.LatLng(coords[0], coords[1]);
-//                    marker = new google.maps.Marker({
-//                        position: latLng,
-//                        map: map,
-//                        title: results.features[index].name
-//                    });
-//
-//                    var contentString = '<h3>' + results.features[index].name + '</h3>';
-//
-//                    var infowindow = new google.maps.InfoWindow({
-//                        content: contentString
-//                    });
-//
-//                    itemMarker.addListener('click', function () {
-//                        infowindow.open(map, itemMarker);
-//                    });
-//
-//                })(i);
-//            }
-//        }
+        var infoBoxes = [];
+        <?php foreach($search as $srch): ?>
+        var infoboxContent = '<div class="infoW" id="infobox-{{$srch->id}}">' +
+                        '<div class="propImg">' +
+                        <?php if ($srch->images->count()) { ?>
+                            '<img src="{{ asset("storage".'/'.$srch->images[0]->image) }}">' +
+                        <?php } else { ?>
+                            '<img src="{{ asset("img/frontend/no_image_available.jpg") }}">' +
+                        <?php } ?>
+                        '<div class="propBg">' +
+                        '<div class="propPrice"> $ ' + {{ $srch->price??"" }} + '</div>' +
 
+                        '</div>' +
+                        '</div>' +
+                        '<div class="paWrapper">' +
+                        '<div class="propTitle">{{$srch->street_address??"NA"}}</div>' +
+                        '<div class="propAddress">{{$srch->townhouse_apt??"NA"}}</div>' +
+                        '</div>' +
+                        '<div class="propRating">' +
+                        '</div>' +
+                        '<ul class="propFeat">' +
+                        '<li><span class="fa fa-moon-o"></span><small> {{$srch->architechture->beds??"NA"}} </small></li>' +
+                        '<li><span class="icon-drop"></span><small> {{$srch->architechture->baths??"NA"}} </small></li>' +
+                        '<li><span class="icon-frame"></span><small> {{$srch->architechture->plot_size??"NA"}} Sqft</small></li>' +
+                        '</ul>' +
+                        '<div class="clearfix"></div>' +
+                        '<div class="infoButtons">' +
+                        '<a class="btn btn-sm btn-round btn-gray btn-o closeInfo" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
+                        '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-round btn-green viewInfo">View</a>' +
+                        '</div>' +
+                        '</div>';
+                infoBoxes.push(infoboxContent); 
+        <?php endforeach; ?>
         for (var i = 0, length = latLongArr.length; i < length; i++) {
             var data = latLongArr[i],
             latLng = new google.maps.LatLng(data.lat, data.lng);
@@ -475,9 +501,14 @@ $(document).ready(function () {
                 map: map,
                 icon: normalIcon()
             });
-//            marker.addListener('click', function() {
-//                infowindow.open(map, marker);
-//            });
+            google.maps.event.addListener(marker,'click', (function(marker,infoboxContent,infoBoxes, i){
+                return function() {
+                    infobox.setContent(infoBoxes[i]);
+                    infobox.open(map, marker);
+                }
+            })(marker,infoboxContent,infoBoxes, i));
+//                        infobox.close();
+            
             markerArray.push(marker);
         }
         
@@ -588,9 +619,10 @@ $(document).ready(function () {
             }
         });
     });
-
 });
-
+function hideInfoBox(id){
+    $('#infobox-'+id).parent().hide();
+}
 
 </script>
 
