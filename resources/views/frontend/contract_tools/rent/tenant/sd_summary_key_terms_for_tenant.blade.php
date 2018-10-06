@@ -20,15 +20,15 @@
                                 @endif
                             </tr>
                             @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
-                            <?php $signers = findsigners($offer->tenantQuestionnaire->partners) ?>
+                            <?php $landlordSigners = findsigners($offer->landlordQuestionnaire->partners) ?>
                             @endif
                             <tr>
                                 <td>
                                     <p>
                                         <strong>Landlord Full Name(s) :</strong><span class=""> 1. {{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
 
-                                            @if(isset($signers))
-                                            @foreach($signers as $key=>$sign)
+                                            @if(isset($landlordSigners))
+                                            @foreach($landlordSigners as $key=>$sign)
                                             <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
                                             @endforeach
                                             @endif
@@ -36,13 +36,16 @@
                                     </p>
                                 </td>
                             </tr>
+                            @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
+                            <?php $tenantSigners = findsigners($offer->tenantQuestionnaire->partners) ?>
+                            @endif
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Landlord Full Name(s) :</strong><span class=""> 1. {{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
+                                        <strong>Tenant Full Name(s) :</strong><span class=""> 1. {{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
 
-                                            @if(isset($signers))
-                                            @foreach($signers as $key=>$sign)
+                                            @if(isset($tenantSigners))
+                                            @foreach($tenantSigners as $key=>$sign)
                                             <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
                                             @endforeach
                                             @endif
@@ -93,22 +96,18 @@
 
                         </tbody>
                     </table>
-                    @if(\Session::get('OFFER')['type'] == config('constant.inverse_property_type.Rent'))
-                    {{ Form::open(['route'=>'frontend.thankYouForReviewSummaryKeyTerms','class'=>'', 'role' => 'form']) }}
-                    @else
-                    {{ Form::open(['route'=>'frontend.thankYouForReviewSummaryKeyTerms','class'=>'', 'role' => 'form']) }}
-                    @endif
+                    {{ Form::open(['route'=>'frontend.sdThankyouForReviewSummaryKeyTermsTenant','class'=>'', 'role' => 'form']) }}
                     <div class="form-group">
                         <div class="checkbox">
                             <p class="align-left"><strong>I have reviewed the above (summary) terms and agree this information is correct to the best of my knowledge. Further, I understand that Freezyist.com is not providing legal guidance and recommends I consult with an attorney regarding these and other relevant legal matters.</strong>
                             </p>
-                            <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="Y" aria-required="true">
+                            <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="agree" aria-required="true">
                             <label for="agree"><b>I Understand and Agree</b></label>
                         </div>
                     </div>
                     <div class="lager-content-button">
                         <div class="bottom_btns pull-right btns-green-blue">
-                            <a href="{{route('frontend.sdThankyouForReviewSummaryKeyTermsTenant')}}"  class="button btn btn-blue">Proceed To Review Documents</button>
+                            <button type="submit" class="button btn btn-blue">Proceed To Review Documents</button>
                         </div>
                     </div>
                     {{Form::close()}}

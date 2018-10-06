@@ -92,11 +92,11 @@
                         <label>Telephone:</label>
                         <input class="form-control" readonly="readonly">
                     </div>
-                    <p>(Collectively and individually the 'Landlord')</p>
                 </div>
                 <?php
-            }
-        }
+            }?>
+                    <p>(Collectively and individually the 'Landlord')</p>
+        <?php }
         ?>
         <div class="col-md-12">
             <h5>TENANT</h5>
@@ -159,12 +159,12 @@
                         <label>Telephone:</label>
                         <input class="form-control" readonly="readonly">
                     </div>
-                    <p>(Collectively and individually the 'Co-Signer')</p>
-                    <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
                 </div>
                 <?php
-            }
-        }
+            } ?>
+                    <p>(Collectively and individually the 'Co-Signer')</p>
+                    <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
+        <?php }
         ?>
     </div>
     <div class="form-group">

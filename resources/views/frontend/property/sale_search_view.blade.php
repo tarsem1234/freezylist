@@ -461,7 +461,7 @@ $(document).ready(function () {
         });
         var markerArray = [];
         var infoBoxes = [];
-        <?php foreach($search as $srch): ?>
+        <?php if(isset($search)){ foreach($search as $srch): ?>
         var infoboxContent = '<div class="infoW" id="infobox-{{$srch->id}}">' +
                         '<div class="propImg">' +
                         <?php if ($srch->images->count()) { ?>
@@ -492,7 +492,7 @@ $(document).ready(function () {
                         '</div>' +
                         '</div>';
                 infoBoxes.push(infoboxContent); 
-        <?php endforeach; ?>
+        <?php endforeach; }?>
         for (var i = 0, length = latLongArr.length; i < length; i++) {
             var data = latLongArr[i],
             latLng = new google.maps.LatLng(data.lat, data.lng);

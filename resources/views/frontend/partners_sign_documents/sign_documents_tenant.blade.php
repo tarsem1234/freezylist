@@ -28,12 +28,20 @@
                                         <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody><tr data-id="171">
-                                        <td>Tenant One</td>
-                                        <td>Seller One</td>
-                                        <td>Sale</td>
-                                        <td class="blue-text"><a href="#">View &amp; Sign Documents</a></td>
-                                        </tr>
+                                    <tbody>
+                                        <?php if(isset($tenants) && count($tenants)>0){
+                                           foreach($tenants as $tenant){
+                                            $exploded = explode(',',$tenant->partners);
+                                            foreach($exploded as $explode){
+                                            if($explode == Auth::id()){ ?>
+                                            <tr>
+                                                <td>{{getFullName($tenant->rentOffer->tenant)}}</td>
+                                                <td>{{getFullName($tenant->rentOffer->landlord)}}</td>
+                                                <td>{{config('constant.property_type.'.$tenant->rentOffer->property->property_type)}}</td>
+                                                <td class="blue-text"><a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}">View &amp; Sign Documents</a></td>
+                                            </tr>
+                                        <?php } }
+                                        } } ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

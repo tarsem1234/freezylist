@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend\ContractTools;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\BuyerQuestionnaire;
+use App\Models\TenantQuestionnaire;
 use Auth;
 
 class SignDocumentsController extends Controller
@@ -20,7 +21,7 @@ class SignDocumentsController extends Controller
         $buyers = BuyerQuestionnaire::where('partners', Auth::id())
                 ->whereHas('saleOffer')->whereHas('user')->with(['saleOffer' => function($query) {
                     $query->where('closed', 0);
-                },'user'])->get();
+                }, 'user'])->get();
 //                dd($buyers);
         return view('frontend.partners_sign_documents.sign_documents_buyer',
             compact('buyers'));
@@ -38,6 +39,19 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsTenant()
     {
-        return view('frontend.partners_sign_documents.sign_documents_tenant');
+        $questions = TenantQuestionnaire::whereHas('rentOffer',
+                function($query) {
+                $query->where('closed', 0);
+            })->whereHas('user')->with('rentOffer')->get();
+        $authId           = Auth::id();
+        $tenants = [];
+        foreach ($questions as $question) {
+            $exploded = explode(',', $question->partners);
+            if (in_array($authId, $exploded)) {
+                $tenants[] = $question;
+            }
+        }
+        return view('frontend.partners_sign_documents.sign_documents_tenant',
+            compact('tenants'));
     }
 }

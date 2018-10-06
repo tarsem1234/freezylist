@@ -305,6 +305,9 @@ class OfferController extends Controller
         if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status
             != 0) {
             $isAgreement = true;
+        } elseif(isset($offer->rentAgreement) && $offer->rentAgreement->tenant_contract_tool_status
+            != 0){
+            $isAgreement = true;
         }
         $offerArray = [
             'offer_id' => $offer->id,

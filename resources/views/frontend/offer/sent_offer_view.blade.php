@@ -146,7 +146,7 @@
                 @endif
 
                 <div class="bottom_btns pull-right">
-                    @if($isAgreement && !$isSellerSigned)
+                    @if($isAgreement && (!$isSellerSigned || $isTenantSigned))
                     @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @else

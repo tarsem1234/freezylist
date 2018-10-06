@@ -12,6 +12,14 @@
             </div>
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
+                    @if(isset($lead) && $lead)
+                    <div class="heading-text">
+                        <h2>Signatures Step 2 of 3: Property Condition Disclaimer</h2>
+                    </div>
+                    <div class="btns-green-blue">
+                        <a href="{{route('frontend.sdDisclosuresRentTenant')}}" class="btn btn-blue">Next</a>
+                    </div><!--</btns-green-blue>-->
+                    @else
                     <div class="heading-text">
                         <h2>Signatures Step 2 of 3: Property Condition Disclaimer</h2>
                     </div>
@@ -28,6 +36,7 @@
                     <div class="btns-green-blue">
                         <a href="{{route('frontend.sdDisclosuresRentTenant')}}" class="btn btn-blue">Next</a> 
                     </div><!--</btns-green-blue>-->
+                    @endif
                 </div>
             </div>
         </div><!--</col>-->
