@@ -37,10 +37,6 @@
                      <li>NARWHAL REALTY, INC</li>
                      <li>Resident Agents Inc 8 The</li>
                      <li> Green, STE R Dover, DE 19901</li>
-<!--                    <li>NARWHAL REALTY, INC
-                        Resident Agents Inc 
-                        8 The Green, STE R
-                        Dover, DE 19901</li>-->
                     <li>Email : <a>info@freezylist.com</a></li>
                     <li class="contact-us"><a href="{{route('frontend.contact')}}">Contact Us</a></li>
                 </ul>

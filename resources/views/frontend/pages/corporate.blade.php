@@ -1,11 +1,8 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Corporate'))
-
 @section('after-styles')
 {{ Html::style(mix('css/contact.css')) }}
 @endsection
-
 @section('content')
 <div class="contact-page corporate-pg"> 
     <div class="content-wrapper">
@@ -20,22 +17,10 @@
         </div> 
     </div>
     @include('frontend.common-home-icon.common_home_icon')
-
     <div class="container margin-bottom">
         <div class="col-lg-12">
             <?php echo $page->content; ?>
       </div><!--  container   -->
     </div><!--  col-lg-12   -->
 </div>
-@endsection
-
-@section('after-scripts')
-
-<script>
-    $(function () {
-
-    });
-
-
-</script>
 @endsection

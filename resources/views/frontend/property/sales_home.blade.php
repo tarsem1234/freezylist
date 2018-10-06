@@ -1,7 +1,5 @@
 @extends ('frontend.layouts.app')
-
 @section ('title', ('Sales'))
-
 @section('after-styles')
 {{ Html::style(mix('css/home.css')) }}
 @endsection 
@@ -61,21 +59,21 @@
             <img src="../../img/frontend/icon1.png" class="img-responsive img-tools"> 
             <p>Access to free premium home<br>tools</p>
             <div class="col-sm-12 col-xs-12 btn-read-more">
-               <a href="#" class="btn">Read More</a>
+               <a href="{{route('frontend.help')}}" class="btn">Read More</a>
             </div>
          </div>
          <div class="col-sm-4 col-xs-12 img-div">
             <img src="../../img/frontend/icon2.png" class="img-responsive">
             <p>Professional home buying & renting<br>guidance.</p>
             <div class="col-sm-12 col-xs-12 btn-read-more">
-               <a href="#" class="btn">Read More</a>
+               <a href="{{ route('frontend.learning.center') }}" class="btn">Read More</a>
             </div>
          </div>
          <div class="col-sm-4 col-xs-12 img-div marketplace-div">
             <img src="../../img/frontend/icon3.png" class="img-responsive">
             <p>Marketplace of trusted service<br>providers.</p>
             <div class="col-sm-12 col-xs-12 btn-read-more">
-               <a href="#" class="btn">Read More</a>
+               <a href="{{route('frontend.network.support')}}" class="btn">Read More</a>  
             </div>
          </div>
       </div>

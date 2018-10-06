@@ -1196,12 +1196,34 @@ td, tr{
             }
         }
     }
-} 
-@media screen and (max-width: 1200px) {
-.learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n){
+    .add-property{
+        .upload-img-area{
+            .new-img-area { 
+                width: 31%;
+            } 
+        } 
+    }
+    .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n){ 
     margin-right: 18px;
 }
 } 
+@media screen and (max-width: 850px) {
+        .add-property{
+        .upload-img-area{
+            .new-img-area {
+                width: 31%;
+            } 
+        } 
+    }
+
+} 
+@media screen and (max-width: 767px) {
+.tmpImage {
+    width: 100%;
+    height: auto;
+}
+}
+
 @media screen and (max-width: 992px) {
     .offers-page {
         margin-top: 30px;
@@ -1276,8 +1298,15 @@ td, tr{
         text-align: left;
     }
     @media screen and (max-width: 480px) { 
-        .all-buttons { 
+        .all-buttons{
             text-align: center;
+        }
+        .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning-center .learning-topics .l-topic-btns .btns-green-blue a {
+            float: none;
+            text-align: center; 
+        }
+        .all-buttons { 
+            text-align: center; 
         }
         p {
             text-align: center  !important;  
@@ -1286,7 +1315,7 @@ td, tr{
             width: 100%  !important;  
             max-width: 200px  !important;   
             margin: 0px auto;
-        }
+        } 
     }
 }
 

@@ -2,7 +2,7 @@
 @section ('title', ('Blog'))
 @section('after-styles')
 {{ Html::style(mix('css/blog.css')) }}
-@endsection 
+@endsection  
 @section('content')
 <div class="contact-page blog-page blog-bg blog-main">
     <div class="content-wrapper">
