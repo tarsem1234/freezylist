@@ -112,14 +112,9 @@
                             <div class="form-content">
                                 <select name="proptype" class="form-control">
                                     <option value selected ="selected">Property Type</option>
-                                    <option value="Single Family Home">Single Family Home</option>
-                                    <option value="Condominium">Condominium</option>
-                                    <option value="Modular">Modular</option>
-                                    <option value="Townhouse">Townhouse</option>
-                                    <option value="Multi-Family">Multi-Family</option>
-                                    <option value="Coop Unit">Coop Unit</option>
-                                    <option value="Vacant Land">Vacant Land</option>
-                                    <option value="Other">Other</option>
+                                    @foreach(config('constant.home_type') as $key=>$home)
+                                    <option value="{{$key}}">{{$home}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -127,13 +122,9 @@
                             <div class="form-content">
                                 <select id="plotsize" name="plotsize" class="form-control">
                                     <option value selected ="selected">Plot Size &gt;</option>
-                                    <option value="250">250-500</option>
-                                    <option value="500">500-750</option>
-                                    <option value="750">750-1000</option>
-                                    <option value="1000">1000-1250</option>
-                                    <option value="1250">1250-1500</option>
-                                    <option value="1500">1500-1750</option>
-                                    <option value="1750">1750-2000</option>
+                                    @foreach(config('constant.plot_size') as $key=>$plot)
+                                    <option value="{{$key}}">{{$plot}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>

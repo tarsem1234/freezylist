@@ -22,7 +22,7 @@
                         </div>
                     </div>
                 </div>
-            </div> 
+            </div>
         </div><!--</col>-->
     </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->

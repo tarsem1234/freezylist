@@ -64,6 +64,7 @@
             $landlordPartners = explode(',',
                 $offer->landlordQuestionnaire->partners);
             foreach ($landlordPartners as $landlordPartner) {
+                $landlordProfile = getPartnerProfile($landlordPartner);
                 ?>
                 <div class="col-md-12">
                     <h5>LANDLORD</h5>
@@ -73,24 +74,24 @@
                     </div>
                     <div class="form-group">
                         <label>Street Address:</label>
-                        <textarea class="form-control" readonly="readonly"></textarea>
+                        <textarea class="form-control" readonly="readonly">{{$landlordProfile->user_profile->address??$landlordProfile->landlord->business_profile->company_address??""}}</textarea>
                     </div>
                     <div class="form-group">
                         <label>City:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{ $landlordProfile->city??"" }}"  readonly="readonly">
                     </div>
 
                     <div class="form-group">
                         <label>State:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="<?php echo findState($landlordProfile->state_id); ?>" readonly="readonly">
                     </div>
                     <div class="form-group">
                         <label>Zip Code:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{ $landlordProfile->zip_code??"" }}" readonly="readonly">
                     </div>
                     <div class="form-group">
                         <label>Telephone:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{$landlordProfile->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
                 <?php
@@ -118,7 +119,7 @@
             </div>
             <div class="form-group">
                 <label>Zip Code:</label>
-                <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{$offer->tenant->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
+                <input id="postal_code" class="form-control" value="{{$offer->tenant->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
             </div>
             <div class="form-group">
                 <label>Telephone:</label>
@@ -131,6 +132,7 @@
             $tenantPartners = explode(',',
                 $offer->tenantQuestionnaire->partners);
             foreach ($tenantPartners as $tenantPartner) {
+                $landlordProfile = getPartnerProfile($tenantPartner);
                 ?>
                 <div class="col-md-12">
                     <h5>CO-SIGNER</h5>
@@ -140,24 +142,24 @@
                     </div>
                     <div class="form-group">
                         <label>Street Address:</label>
-                        <textarea class="form-control" readonly="readonly"></textarea>
+                        <textarea class="form-control" readonly="readonly">{{$landlordProfile->user_profile->address ?? $landlordProfile->tenant->business_profile->company_address ?? ""}}</textarea>
                     </div>
                     <div class="form-group">
                         <label>City:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{$landlordProfile->city??''}}" readonly="readonly">
                     </div>
 
                     <div class="form-group">
                         <label>State:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="<?php echo findState($landlordProfile->state_id); ?>" readonly="readonly">
                     </div>
                     <div class="form-group">
                         <label>Zip Code:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{$landlordProfile->zip_code??''}}" readonly="readonly">
                     </div>
                     <div class="form-group">
                         <label>Telephone:</label>
-                        <input class="form-control" readonly="readonly">
+                        <input class="form-control" value="{{$landlordProfile->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
                 <?php

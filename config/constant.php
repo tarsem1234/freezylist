@@ -511,12 +511,12 @@ return[
     'signature_type_rent' => [
         1 => 'lead based',
         2 => 'property disclaimer',
-        3 => 'sale agreement',
+        3 => 'rent agreement',
     ],
     'inverse_signature_type_rent' => [
         'lead based' => 1,
         'property disclaimer' => 2,
-        'sale agreement' => 3,
+        'rent agreement' => 3,
     ],
     'seller_questionnaire' => [
         1 => 'Yes',

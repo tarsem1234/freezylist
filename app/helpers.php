@@ -177,7 +177,7 @@ if (!function_exists('homeRoute')) {
     {
         if ($id) {
             $state = App\Models\State::where('id', $id)->first();
-            return $state->state;
+            return $state['state'];
         }
     }
 

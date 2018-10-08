@@ -57,7 +57,8 @@ class ContractToolTenantController extends Controller
     {
         $offerSession = Session::get('OFFER');
         $data         = $request->all();
-        if ($request->id && TenantQuestionnaire::where('id',$request->id)->where('user_id',Auth::id())) {
+        if ($request->id && TenantQuestionnaire::where('id', $request->id)->where('user_id',
+                Auth::id())) {
             return $this->_updateTenantQue($data, $offerSession);
         }
         $tenantQuestionnaire                = new TenantQuestionnaire;
@@ -122,18 +123,19 @@ class ContractToolTenantController extends Controller
         $this->validate($request, [
             'agree' => 'required',
         ]);
-        $lead = false;
-        $property= Property::where('id',Session::get('PROPERTY'))->with('architechture')->first();
-        if($property->architechture->year_built < config('constant.year_built')){
-            $lead=true;
-            return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms',compact('lead'));
+        $lead     = false;
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        if ($property->architechture->year_built < config('constant.year_built')) {
+            $lead = true;
+            return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms',
+                compact('lead'));
         }
         return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms');
     }
 
     public function disclosuresRentContractToolReviewTenant($id = null)
     {
-        if(empty(Session::get('PROPERTY'))){
+        if (empty(Session::get('PROPERTY'))) {
             return redirect()->route('frontend.sent.offers');
         }
         $propertyData = Session::get('PROPERTY');
@@ -164,6 +166,7 @@ class ContractToolTenantController extends Controller
     {
         return view('frontend.contract_tools.rent.buyer.thankyou_discloser_tool_tenant');
     }
+
     public function thankYouLeadBasedDisclosureForRentTenant()
     {
         return view('frontend.contract_tools.rent.tenant.thank-you-lead-based-disclosure-for-rent-tenant');
@@ -171,7 +174,7 @@ class ContractToolTenantController extends Controller
 
     public function saveLeadBasedPaintHazardsTenant(Request $request)
     {
-        $epa = [1, 2];
+        $epa  = [1, 2];
         $this->validate($request,
             [
             'opportunity' => [
@@ -181,7 +184,7 @@ class ContractToolTenantController extends Controller
         ]);
 //        dump($propertyId);
 //        dd($data);
-        $data       = $request->all();
+        $data = $request->all();
         if (isset($data['epa']) && $data['epa']) {
             $input['epa'] = implode(',', $data['epa']);
         } else {
@@ -225,77 +228,83 @@ class ContractToolTenantController extends Controller
 
     public function thankyouLeaseAgreementTenant()
     {
-        $offerArray = Session::get('OFFER');
-        $sender        = Auth::user()->email;
-        $existedRentAgreement = RentAgreement::where('rent_offer_id', $offerArray['offer_id'])
-            ->with(['propertyContractUserAddresses'=>function($query){
-                $query->where('user_id',Auth::id());
-            },'offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+        $offerArray           = Session::get('OFFER');
+        $sender               = getFullName(Auth::user());
+        $existedRentAgreement = RentAgreement::where('rent_offer_id',
+                    $offerArray['offer_id'])
+                ->with(['propertyContractUserAddresses' => function($query) {
+                        $query->where('user_id', Auth::id());
+                    }, 'offer.landlord', 'offer.tenant', 'offer.landlordQuestionnaire'])->first();
 
-        if(count($existedRentAgreement->propertyContractUserAddresses)>0){
+        if (count($existedRentAgreement->propertyContractUserAddresses) > 0) {
 //            $this->_forgetPropertyOffer();
             return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
         }
 
-        $agreement = new RentAgreement;
-        $agreement->offer_id = $offerArray['offer_id'];
-        $agreement->user_id = Auth::id();
+        $agreement                              = new RentAgreement;
+        $agreement->offer_id                    = $offerArray['offer_id'];
+        $agreement->user_id                     = Auth::id();
         $agreement->tenant_contract_tool_status = 1;
         $agreement->save();
 
         $agreementAddress = new AgreementAddressService;
-        $agreementAddress->saveAgreementAddress($existedRentAgreement,$type="tenant");
+        $agreementAddress->saveAgreementAddress($existedRentAgreement,
+            $type             = "tenant");
 
-        $to = $existedRentAgreement->offer->landlord->email;
+        $to           = $existedRentAgreement->offer->landlord->email;
         $emailSubject = "Freezylist : Tenant Reviewd the Rent Agreement";
-        $userName = getFullName($existedRentAgreement->offer->landlord);
+        $userName     = getFullName($existedRentAgreement->offer->landlord);
         $emailBody    = "Hello".$userName.", Tenant has reviewed property rent agreement. Thank You";
-        $view = "frontend.offer.tenant_rent_agreement_mail";
-        $emailLinks = $this->_generateEmailLink($existedRentAgreement);
+        $view         = "frontend.offer.tenant_rent_agreement_mail";
+        $emailLinks   = $this->_generateEmailLink($existedRentAgreement);
 
-        Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
+        Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender,
+            $emailSubject, $emailBody, $emailLinks['viewOfferLink'],
+            $emailLinks['propertyLink'], $view));
 
         $saveLog = new EmailLogService();
-        $saveLog->saveLog($existedRentAgreement->offer->property->id,$existedRentAgreement->offer->buyer_id, $existedRentAgreement->offer->owner_id,
-            $emailSubject, $emailBody,
+        $saveLog->saveLog($existedRentAgreement->offer->property->id,
+            $existedRentAgreement->offer->buyer_id,
+            $existedRentAgreement->offer->owner_id, $emailSubject, $emailBody,
             config('constant.property_type.'.$existedRentAgreement->offer->property->property_type),
             url()->previous());                                                             //Save auto email logs.
-
 //        $this->_forgetPropertyOffer();
         return view('frontend.contract_tools.rent.buyer.thankyou_lease_agreement_tenant');
     }
+
     private function _generateEmailLink($rentAgreement)
     {
         $viewOfferLink = route('frontend.sent.view.offer',
-                ['offer_id' => $rentAgreement->rent_offer_id,
-                'type' => $rentAgreement->offer->property->property_type,
-                'property_id' => $rentAgreement->offer->property->id,
-                'owner_id' => $rentAgreement->offer->owner_id]);
-            $propertyLink  = route('frontend.propertyDetails',
-                $rentAgreement->offer->property->id);
-            return ['propertyLink'=>$propertyLink,'viewOfferLink'=>$viewOfferLink];
+            ['offer_id' => $rentAgreement->rent_offer_id,
+            'type' => $rentAgreement->offer->property->property_type,
+            'property_id' => $rentAgreement->offer->property->id,
+            'owner_id' => $rentAgreement->offer->owner_id]);
+        $propertyLink  = route('frontend.propertyDetails',
+            $rentAgreement->offer->property->id);
+        return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
+
     //sign documents
     public function sdThankyouForReviewSummaryKeyTermsTenant(Request $request)
     {
         $this->validate($request, [
             'agree' => 'required',
         ]);
-        $lead = false;
-        $property= Property::where('id',Session::get('PROPERTY'))->with('architechture')->first();
-        if($property->architechture->year_built < config('constant.year_built')){
-            $lead=true;
-            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant',compact('lead'));
+        $lead     = false;
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        if ($property->architechture->year_built < config('constant.year_built')) {
+            $lead = true;
+            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant',
+                compact('lead'));
         }
 
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant');
     }
 
-    public function sdSummaryKeyTermsForTenant()
+    public function sdSummaryKeyTermsForTenant(Request $request)
     {
         $offerSession = Session::get('OFFER');
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
-                ->where('buyer_id', Auth::id())
                 ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
@@ -308,13 +317,20 @@ class ContractToolTenantController extends Controller
                     }, 'rent_counter_offers' => function($query) {
                         $query->latest();
                     }, 'rentAgreement'])->first();
+
         return view('frontend.contract_tools.rent.tenant.sd_summary_key_terms_for_tenant',
             compact('offer'));
     }
 
+    private function _setPropertyOffer($offerArray, $propertyId = null)
+    {
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $propertyId);
+    }
+
     public function sdDisclosuresRentTenant($id = null)
     {
-        if(empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))){
+        if (empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))) {
             return redirect()->route('frontend.sent.offers');
         }
 
@@ -325,12 +341,6 @@ class ContractToolTenantController extends Controller
             $property = Property::where('id', $propertyData)
                     ->with('architechture', 'disclosure')->first();
         }
-
-        if ($id) {
-            $property = Property::where('id', $id)
-                    ->where('user_id', Auth::id())
-                    ->with('architechture', 'disclosure')->first();
-        }
         $diffInYears = null;
 //        dump($property->toArray());
         if (isset($property)) {
@@ -338,25 +348,23 @@ class ContractToolTenantController extends Controller
             $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
-            $offer = null;
-            if (!empty($offerArray)) {
-                $offer = RentOffer::where('id', $offerArray['offer_id'])
-                        ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
-                            'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
-                                $query->where('user_id', Auth::id())
-                                ->where('signature_type',
-                                    config('constant.inverse_signature_type_rent.property disclaimer'));
-                            }])->first();
-            }
+            $offer = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                        'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
+                            $query->where('signature_type',
+                                config('constant.inverse_signature_type_rent.property disclaimer'));
+                        }])->first();
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant',
                 compact('diffInYears', 'property', 'offer'));
         }
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant');
     }
+
     public function sdThankYouTenantForPd()
     {
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_tenant_for_pd');
     }
+
     public function sdLeaseAgreementByTenant()
     {
         $offerArray = Session::get('OFFER');
@@ -374,63 +382,132 @@ class ContractToolTenantController extends Controller
                             $buyerQuery->with('user_profile', 'business_profile');
                         }, 'rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement','rentSignatures'=> function($query) use($offerArray) {
-                            $query->where('offer_id',$offerArray['offer_id'])
-                            ->where('signature_type',
-                                config('constant.inverse_signature_type_rent.sale agreement'));
+                        }, 'rentAgreement', 'rentSignatures' => function($query) {
+                            $query->where('signature_type',
+                                config('constant.inverse_signature_type_rent.rent agreement'));
                         }])->first();
-//                        dd($offer->toArray());
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
                 compact('offer'));
         }
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant');
     }
+
     public function sdThankyouLeaseAgreementTenant()
     {
-        //sent mail to partner if any or to landlord.
-
         $offerData = Session::get('OFFER');
 
-        $offer = RentOffer::where('id',$offerData['offer_id'])->with(['property','tenantQuestionnaire','landlord'])->first();
+        $offer = RentOffer::where('id', $offerData['offer_id'])->with(['property',
+                'tenantQuestionnaire', 'landlord', 'rentSignatures'])->first();
+        $sender = getFullName(Auth::user());
+        if (!empty($offer->tenantQuestionnaire->partners)) {
+            $completed   = $incompleted = 0;
+            $partners    = explode(',', $offer->tenantQuestionnaire->partners);
 
-        $sender        = Auth::user()->email;
-        if(!empty($offer->tenantQuestionnaire->partners)){
-            $partners = explode(',',$offer->tenantQuestionnaire->partners);
-            foreach($partners as $partner){
+            $count = 0;
+            foreach ($partners as $partner) {
 
                 $partnerProfile = getPartnerProfile($partner);
-                if($partnerProfile->user_profile || $partnerProfile->business_profile){
-                    dd('in');
-                    $to = $partnerProfile->email;
-                    $userName = getFullName($partnerProfile);
-                    $emailSubject = "Freezylist : Tenant completed the sign document process";
-                    $emailBody    = "Hello " . $userName .', ' . $sender . " has signed property rent agreement. Please view and sign the documents. Thank You";
-                    $view = "frontend.offer.partner_contract_tool_rent_agreement_mail";
-                    $emailLinks = $this->_generatePartnersEmailLink($offer);
-
-                    Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
-
-                } else{
-                    if ($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
-                        $signupLink = route('frontend.userCreate').'?code='. $partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
-                    } else {
-                        $signupLink = route('frontend.businessCreate').'?code='. $partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                $incomplete     = false;
+                $signed         = false;
+                foreach ($offer->rentSignatures as $signature) {
+                    if ($signature->user_id == $partner &&
+                        $signature->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
+                        $count++;
+                        $signed = true;
                     }
-                    $to = $partnerProfile->email;
-                    $userName = getFullName($partnerProfile);
-                    $emailSubject = "Freezylist : Tenant completed the sign document process";
-                    $emailBody    = "Hello " . $userName .', ' . $sender . " has signed property rent agreement. Please complete your signup process and proceed with sign document process. Thank You";
-                    $view = "frontend.offer.partner_contract_tool_rent_agreement_mail";
-                    $emailLinks = $this->_generatePartnersEmailLink($offer);
+                }
 
-                    Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view,$signupLink));
+                if (($partnerProfile->user_profile || $partnerProfile->business_profile)
+                    && !$signed) {
+                    $to           = $partnerProfile->email;
+                    $userName     = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Tenant completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '.$sender." has signed property rent agreement. Please view and sign the documents. Thank You";
+                    $view         = "frontend.offer.partner_contract_tool_rent_agreement_mail";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view));
+                } else {
+                    if ($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
+                        $signupLink = route('frontend.userCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                    } else {
+                        $signupLink = route('frontend.businessCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                    }
+                    $to           = $partnerProfile->email;
+                    $userName     = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Tenant completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '.$sender." has signed property rent agreement. Please complete your signup process and proceed with sign document process. Thank You";
+                    $view         = "frontend.offer.partner_contract_tool_rent_agreement_mail";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view, $signupLink));
                 }
 
                 $saveLog = new EmailLogService();
-                $saveLog->saveLog($offer->property->id,$offer->buyer_id, $offer->owner_id,
-                    $emailSubject, $emailBody,config('constant.property_type.'.$offer->property->property_type),
+                $saveLog->saveLog($offer->property->id, $offer->buyer_id,
+                    $offer->owner_id, $emailSubject, $emailBody,
+                    config('constant.property_type.'.$offer->property->property_type),
                     url()->previous());
-             }
+                
+                if ($count == count($partners)) {
+                    //mail send to landlord.
+                    $to           = $offer->landlord->email;
+                    $userName     = getFullName($offer->landlord);
+                    $emailSubject = "Freezylist : Tenant completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '. $sender . "and their partners signed property rent agreement. Please view and sign the documents. Thank You";
+                    $view         = "frontend.offer.tenant_completed_rent_agreement";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+
+                    $viewOfferLink = route('frontend.recieved.view.offer',
+                    ['offer_id' => $offer->id,
+                    'type' => config('constant.property_type.'.$offer->property->property_type),
+                    'property_id' => $offer->property->id,
+                    'owner_id' => $offer->owner_id]);
+                    $emailLinks['viewOfferLink'] = $viewOfferLink;
+
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view));
+
+                    $saveLog = new EmailLogService();
+                    $saveLog->saveLog($offer->property->id, $offer->buyer_id,
+                        $offer->owner_id, $emailSubject, $emailBody,
+                        config('constant.property_type.'.$offer->property->property_type),
+                        url()->previous());
+                }
+            }
+            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thankyou_lease_agreement_tenant');
+        } else {
+
+            $to           = $offer->landlord->email;
+            $userName     = getFullName($offer->landlord);
+            $emailSubject = "Freezylist : Tenant completed the sign document process";
+            $emailBody    = "Hello ".$userName.', '. $sender . "has signed property rent agreement. Thank You";
+            $view         = "frontend.offer.tenant_completed_rent_agreement";
+            $emailLinks   = $this->_generatePartnersEmailLink($offer);
+
+            $viewOfferLink = route('frontend.recieved.view.offer',
+            ['offer_id' => $offer->id,
+            'type' => config('constant.property_type.'.$offer->property->property_type),
+            'property_id' => $offer->property->id,
+            'owner_id' => $offer->owner_id]);
+            $emailLinks['viewOfferLink'] = $viewOfferLink;
+
+            Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                $sender, $emailSubject, $emailBody,
+                $emailLinks['viewOfferLink'],
+                $emailLinks['propertyLink'], $view));
+
+            $saveLog = new EmailLogService();
+            $saveLog->saveLog($offer->property->id, $offer->buyer_id,
+                $offer->owner_id, $emailSubject, $emailBody,
+                config('constant.property_type.'.$offer->property->property_type),
+                url()->previous());
         }
 //        $this->_forgetPropertyOffer();
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thankyou_lease_agreement_tenant');
@@ -439,13 +516,12 @@ class ContractToolTenantController extends Controller
     private function _generatePartnersEmailLink($offer)
     {
         $viewOfferLink = route('frontend.sent.view.offer',
-                ['offer_id' => $offer->id,
-                'type' => $offer->property->property_type,
-                'property_id' => $offer->property->id,
-                'owner_id' => $offer->owner_id]);
-            $propertyLink  = route('frontend.propertyDetails',
-                $offer->property->id);
-            return ['propertyLink'=>$propertyLink,'viewOfferLink'=>$viewOfferLink];
+            ['offer_id' => $offer->id,
+            'type' => $offer->property->property_type,
+            'property_id' => $offer->property->id,
+            'owner_id' => $offer->owner_id]);
+        $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+        return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
     private function _savesignature($request, $offerArray, $ip, $signature,
@@ -460,7 +536,8 @@ class ContractToolTenantController extends Controller
 
         if ($signatureNew->save()) {
 
-            return response(['success' => true, 'signature' => $signatureNew], 200);
+            return response(['success' => true, 'signature' => $signatureNew],
+                200);
         }
 
         return response(['success' => false], 500);
@@ -478,8 +555,8 @@ class ContractToolTenantController extends Controller
         if ($signature) {
             return response(['success' => true, 'signature' => $signature], 200);
         }
-        $type = config('constant.inverse_signature_type_rent.property disclaimer');
-        $signature = User::where('id',Auth::id())->first();
+        $type      = config('constant.inverse_signature_type_rent.property disclaimer');
+        $signature = User::where('id', Auth::id())->first();
 
         return $this->_savesignature($request, $offerArray, $ip, $signature,
                 $type);
@@ -492,17 +569,18 @@ class ContractToolTenantController extends Controller
         $signature  = RentSignature::where('user_id', Auth::id())
             ->where('offer_id', $offerArray['offer_id'])
             ->where('signature_type',
-                config('constant.inverse_signature_type_rent.sale agreement'))
+                config('constant.inverse_signature_type_rent.rent agreement'))
             ->first();
         if ($signature) {
             return response(['success' => true, 'signature' => $signature], 200);
         }
-        $type = config('constant.inverse_signature_type_rent.sale agreement');
-        $signature = User::where('id',Auth::id())->first();
+        $type      = config('constant.inverse_signature_type_rent.rent agreement');
+        $signature = User::where('id', Auth::id())->first();
 
         return $this->_savesignature($request, $offerArray, $ip, $signature,
                 $type);
     }
+
     public function leadBasedSignatureRent(Request $request)
     {
         $offerArray = Session::get('OFFER');
@@ -515,8 +593,8 @@ class ContractToolTenantController extends Controller
         if ($signature) {
             return response(['success' => true, 'signature' => $signature], 200);
         }
-        $type = config('constant.inverse_signature_type_rent.lead based');
-        $signature = User::where('id',Auth::id())->first();
+        $type      = config('constant.inverse_signature_type_rent.lead based');
+        $signature = User::where('id', Auth::id())->first();
 
         return $this->_savesignature($request, $offerArray, $ip, $signature,
                 $type);

@@ -118,6 +118,9 @@
             </div>
         </div>
     </div>
+    @if(isset($disclosureExtraData))
+        <p>Tenant understands that this Disclosure is not intended as a substitute for any inspection, and that tenant has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure.</p>
+    @endif
     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
         <div class="heading-text-landlord">
             <h3>LANDLORD DETAILS:</h3>
@@ -156,7 +159,7 @@
                                     <h4 class="modal-title">freezylist.lusites.xyz says</h4>
                                     <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>
                                     <div class="btns-green-blue text-center small-buttons">
-                                        <button type="button" id="sd-tenant-signature-ok-{{$offer->owner_id+7}}" class="button btn btn-green" data-dismiss="modal" onclick="addSignature({{$offer->owner_id}})">Ok</button>
+                                        <button type="button" id="sd-tenant-signature-ok-<?= $offer->owner_id + 7 ?>" class="button btn btn-green" data-dismiss="modal" onclick="addSignature({{$offer->owner_id}})">Ok</button>
                                         <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                     </div>
                                 </div>
@@ -179,43 +182,45 @@
         foreach($allPartners as $partner){
             $landlordPartnerProfile = getPartnerProfile($partner);
         ?>
-    <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
-            <label>LANDLORD NAME:</label>
-            <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
-            if (isset($landlordPartnerProfile->user_profile) && $landlordPartnerProfile->user_profile) {
-                    echo $partnerProfile->user_profile->electronic_signature;
-            } else {
-                echo getFullName($landlordPartnerProfile);
-            }
-            ?> " readonly="readonly">
-            <label>LANDLORD SIGNATURE:</label>
-            <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
-            <!-- signature-modal -->
-            @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
-            <div class="signature">
-                <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $landlordPartnerProfile->id + 7; ?>">Affix Signature</button>
-                <!-- Modal -->
-                <div id="myModal-<?= $landlordPartnerProfile->id + 7; ?>" class="modal fade dashboard-page" role="dialog">
-                    <div class="modal-dialog">
-                        <!-- Modal content-->
-                        <div class="modal-content signature-model">
-                            <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                            <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>
-                            <div class="btns-green-blue text-center small-buttons">
-                                <button type="button" class="button btn btn-green" id="sd-tenant-signature-ok-<?= $landlordPartnerProfile->id + 7; ?>" data-dismiss="modal">Ok</button>
-                                <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+    <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+        <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
+                <label>LANDLORD NAME:</label>
+                <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
+                if (isset($landlordPartnerProfile->user_profile) && $landlordPartnerProfile->user_profile) {
+                        echo $partnerProfile->user_profile->electronic_signature;
+                } else {
+                    echo getFullName($landlordPartnerProfile);
+                }
+                ?> " readonly="readonly">
+                <label>LANDLORD SIGNATURE:</label>
+                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
+                <!-- signature-modal -->
+                @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
+                <div class="signature">
+                    <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $landlordPartnerProfile->id + 7; ?>">Affix Signature</button>
+                    <!-- Modal -->
+                    <div id="myModal-<?= $landlordPartnerProfile->id + 7; ?>" class="modal fade dashboard-page" role="dialog">
+                        <div class="modal-dialog">
+                            <!-- Modal content-->
+                            <div class="modal-content signature-model">
+                                <h4 class="modal-title">freezylist.lusites.xyz says</h4>
+                                <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>
+                                <div class="btns-green-blue text-center small-buttons">
+                                    <button type="button" class="button btn btn-green" id="sd-tenant-signature-ok-<?= $landlordPartnerProfile->id + 7; ?>" data-dismiss="modal" onclick="addSignature({{$offer->owner_id}})">Ok</button>
+                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                </div>
                             </div>
-                        </div>
-                    </div><!-- modal-dialog -->
-                </div><!-- myModal -->
+                        </div><!-- modal-dialog -->
+                    </div><!-- myModal -->
+                </div>
+                @endif
+                <label>Date:</label>
+                <input class="form-control" id="sd-tenant-date-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
+                <label>Time:</label>
+                <input class="form-control" id="sd-tenant-time-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'H:i a'):"" }}">
+                <label>IP ADDRESS:</label>
+                <input class="form-control" id="sd-tenant-ip-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->ip:"" }}">
             </div>
-            @endif
-            <label>Date:</label>
-            <input class="form-control" id="-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
-            <label>Time:</label>
-            <input class="form-control" id="-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'H:i a'):"" }}">
-            <label>IP ADDRESS:</label>
-            <input class="form-control" id="-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->ip:"" }}">
         </div>
     <?php } } ?>
 </div>
