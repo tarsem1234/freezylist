@@ -8,12 +8,7 @@
 
 @section('content')
 <style>
-    .propImg img {
-        width: 100%;
-        height: 120px;
-        border-top-left-radius: 3px;
-        border-top-right-radius: 3px;
-    }
+    
 </style>
 <div class="sale-listings">
     <div class="content-wrapper register-page contact-page">
@@ -442,7 +437,6 @@ $(document).ready(function () {
             pixelOffset: new google.maps.Size(-101, -285),
             zIndex: null,
             boxStyle: {
-                background: "url('../img/frontend/infobox-bg.png') no-repeat",
                 opacity: 1,
                 width: "202px",
                 height: "245px"
@@ -471,7 +465,7 @@ $(document).ready(function () {
                         <?php } ?>
                         '<div class="propBg">' +
                         '<div class="propPrice"> $ ' + {{ $srch->price??"" }} + '</div>' +
-
+                        '<div class="propType">{{isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA"}}</div>'+
                         '</div>' +
                         '</div>' +
                         '<div class="paWrapper">' +
@@ -486,9 +480,9 @@ $(document).ready(function () {
                         '<li><span class="icon-frame"></span><small> {{$srch->architechture->plot_size??"NA"}} Sqft</small></li>' +
                         '</ul>' +
                         '<div class="clearfix"></div>' +
-                        '<div class="infoButtons">' +
-                        '<a class="btn btn-sm btn-round btn-gray btn-o closeInfo" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
-                        '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-round btn-green viewInfo">View</a>' +
+                        '<div class="infoButtons btns-green-blue">' +
+                        '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
+                        '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-green viewInfo">View</a>' +
                         '</div>' +
                         '</div>';
                 infoBoxes.push(infoboxContent); 
@@ -621,9 +615,8 @@ $(document).ready(function () {
     });
 });
 function hideInfoBox(id){
-    $('#infobox-'+id).parent().hide();
+    $('#infobox-'+id).hide();
 }
-
 </script>
 
 @endsection
