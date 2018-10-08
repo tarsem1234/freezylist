@@ -103,7 +103,7 @@
         </div>   
     </div>    
 </div>
-<div class="wrapper listing">  
+<div class="wrapper listing main-support">    
     <div class="container"> 
         <div class="col-lg-12">
             <div class="img-home-icon">
@@ -125,7 +125,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.saleSearch')}}" target="_blank">    
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/rent-list.jpg" class="img-responsive image" alt="property_image"/> 
+                                        <img src="../img/frontend/sale-list.jpg" class="img-responsive image" alt="property_image"/>  
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">For Sale</button>
@@ -137,7 +137,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.rentSearch')}}"  target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/rent-list.jpg" class="img-responsive image" alt="property_image"/>
+                                        <img src="../img/frontend/rent-list.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">For Rent</button> 
@@ -164,13 +164,12 @@
                                         <img src="../img/frontend/blog.jpg" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Pending</button>
+                                                <button class="text-button">Comiong Soon</button>
                                             </div>
                                         </div>
                                     </div>                             
                                 </a>
                             </div> 
-
                         </div>
                     </div>
                     <div role="tabpanel" class="tab-pane fade" id="profile" aria-labelledby="profile-tab">
@@ -178,7 +177,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ route('frontend.learning.center') }}" target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/learning-center.jpg" class="img-responsive image" alt="property_image"/>
+                                        <img src="../img/frontend/learning-center.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">Learning Center</button>
@@ -190,19 +189,19 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ url('/forums') }}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/forum.jpg" class="img-responsive image" alt="property_image"/>
+                                        <img src="../img/frontend/forum.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">forum</button>
+                                                <button class="text-button">Forum</button> 
                                             </div>
                                         </div>
-                                    </div>                             
+                                    </div>                              
                                 </a>
                             </div> 
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ route('frontend.blogs') }}"  target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/blog.jpg" class="img-responsive image" alt="property_image"/>
+                                        <img src="../img/frontend/blog.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">Blog</button>
@@ -214,10 +213,23 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="../img/frontend/support-network.jpg" class="img-responsive image" alt="property_image"/>
+                                        <img src="../img/frontend/support.jpg" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay"> 
                                             <div class="text-overlay-div">
                                                 <button class="text-button">Support network</button>
+                                            </div>
+                                        </div>
+                                    </div>                             
+                                </a>
+                            </div> 
+                            
+                            <div class="col-sm-3 col-xs-6 image-div">
+                                <a href="{{route('frontend.network.support')}}"  target="_blank">   
+                                    <div class="listing-image-div">
+                                        <img src="../img/frontend/social.jpg" class="img-responsive image" alt="property_image"/>
+                                        <div class="overlay"> 
+                                            <div class="text-overlay-div">
+                                                <button class="text-button">Social network</button>
                                             </div>
                                         </div>
                                     </div>                             

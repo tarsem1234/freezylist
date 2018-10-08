@@ -631,15 +631,21 @@ body {
         }
     }
 }
-*/@media screen and (max-width: 580px) {   
-    .listing{       
+*/
+@media screen and (max-width: 580px) {    
+    .main-support{       
         .container {
-            .col-sm-3.col-xs-6.image-div { 
-    width: 100%;
-}
+            .col-xs-6{  
+                width: 100%; 
+            }
         } 
     } 
-}  /*
+        .image-div-box{       
+                width: 100%; 
+    }
+}  
+
+/*
 
 @media screen and (max-width: 480px) {   
     .listing{

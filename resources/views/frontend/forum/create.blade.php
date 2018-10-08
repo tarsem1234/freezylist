@@ -26,7 +26,7 @@
                         </div>
                         <div class="form-group">
                                 <div class="col-md-12">
-                                    <div class="form-group btns-green-blue text-center">
+                                    <div class="form-group btns-green-blue text-center margin-bottom">
                                         <button type="submit" class="btn-green button" data-dismiss="modal">submit</button>
                                         <button type="button" id="topic-reset" class="btn-blue button" data-dismiss="modal">Reset</button>
                                     </div>
