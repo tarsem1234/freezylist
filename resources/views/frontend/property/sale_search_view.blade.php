@@ -513,7 +513,7 @@ $(document).ready(function () {
                 markerArray[index].setZIndex(9999);
                 var newCenter = new google.maps.LatLng(newLat, newLng);
                 map.panTo(newCenter);
-//                map.setZoom(12);
+                map.setZoom(6);
             },
             function () {
                 var index = $('.images').index(this);
