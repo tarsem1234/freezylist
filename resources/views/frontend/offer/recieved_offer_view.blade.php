@@ -32,10 +32,18 @@
                     <table class="summary">
                         <tbody>
                             <tr>
-                                @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_price??"NA" }}</span></p></td>
+                                @if(isset($offer->sale_counter_offers) && $offer->sale_counter_offers->first()->counter_offer_price)
+                                    @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                                    <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
+                                    @else
+                                    <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }} </span></p></td>
+                                    @endif
                                 @else
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                                    @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                                    <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_price??"NA" }}</span></p></td>
+                                    @else
+                                    <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                                    @endif
                                 @endif
                             </tr>
                             <tr>
@@ -136,9 +144,9 @@
                         </tbody>
                     </table>
                     <div  class="bottom_btns pull-right mr-top">
-                            <a href="{{route('frontend.sdSummaryKeyTermsForLandlord')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
                         @if($isAgreement)
                             @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                            <a href="{{route('frontend.sdSummaryKeyTermsForLandlord')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
                             @else
                             <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing">Sign Documents</button></a>
                             @endif

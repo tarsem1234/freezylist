@@ -38,7 +38,11 @@
                                             <td>Sale</td>
                                             <td class="blue-text"><a href="{{route('frontend.signOffersSaleReplyBuyer',$buyer->id)}}">View &amp; Sign Documents</a></td>
                                         </tr>
-                                        <?php } } ?>
+                                        <?php } } else { ?>
+                                        <tr>
+                                            <td>No Document Found.</td>
+                                        </tr>
+                                        <?php }  ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

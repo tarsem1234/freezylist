@@ -33,7 +33,11 @@
                 <table class="summary">
                     <tbody>
                         <tr>
-                            <td><p><strong>Offer Price :</strong> <span>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </span></p></td>
+                            @if(isset($offer->sale_counter_offers) && $offer->sale_counter_offers->first()->counter_offer_price)
+                            <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
+                            @else
+                            <td><p><strong>Offer Price :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                            @endif
                         </tr>
                         <tr>
                             <td><p><strong>Listing Type :</strong> <span> {{ config('constant.property_type.'. $offer->property->property_type)??"NA" }} </span> </p>

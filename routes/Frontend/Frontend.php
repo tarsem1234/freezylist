@@ -294,6 +294,7 @@ Route::group(['middleware' => 'auth'],
         Route::get('sd-lease-agreement-by-landlord', 'ContractToolLandlordController@sdLeaseAgreementByLandlord')->name('sdLeaseAgreementByLandlord');
         Route::get('sd-thankyou-lease-agreement-landlord', 'ContractToolLandlordController@sdThankyouLeaseAgreementLandlord')->name('sdThankyouLeaseAgreementLandlord');
         Route::get('sd-lead-based-paint-hazards-disclosure-for-rent-by-landlord', 'ContractToolLandlordController@sdLeadBasedPaintHazardsDisclosureForRentByLandlord')->name('sdLeadBasedPaintHazardsDisclosureForRentByLandlord');
+        Route::get('sd-thank-you-landlord-necessary-forms', 'ContractToolLandlordController@sdThankYouLandlordNecessaryForms')->name('sdThankYouLandlordNecessaryForms');
 
         Route::get('question-set-for-tenant', 'ContractToolTenantController@questionSetForTenant')->name('questionSetForTenant');
         Route::post('save-add-signers-contract-rent-tenant/{id?}', 'ContractToolTenantController@saveAddSignersContractRentTenant')->name('saveAddSignersContractRentTenant');

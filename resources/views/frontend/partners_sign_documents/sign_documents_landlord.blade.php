@@ -28,12 +28,33 @@
                                         <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody><tr data-id="171">
-                                        <td>Landlord One</td>
-                                        <td>Seller One</td>
-                                        <td>Sale</td>
-                                        <td class="blue-text"><a href="#">View &amp; Sign Documents</a></td>
+                                    <tbody>
+                                        <?php if(isset($tenants) && count($tenants)>0){
+                                           foreach($tenants as $tenant){
+                                            $exploded = explode(',',$tenant->partners);
+                                            foreach($exploded as $explode){
+                                            if($explode == Auth::id()){ ?>
+                                            <tr>
+                                                <td>{{getFullName($tenant->rentOffer->tenant)}}</td>
+                                                <td>{{getFullName($tenant->rentOffer->landlord)}}</td>
+                                                <td>{{config('constant.property_type.'.$tenant->rentOffer->property->property_type)}}</td>
+
+                                                <td blue-text>
+                                                    {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                                                    <input type="hidden" name="offer_id" value="{{ $tenant->rentOffer->id }}">
+                                                    <input type="hidden" name="type" value="{{ $tenant->rentOffer->property->property_type }}">
+                                                    <input type="hidden" name="property_id" value="{{ $tenant->rentOffer->property->id }}">
+                                                    <input type="hidden" name="owner_id" value="{{ $tenant->rentOffer->property->user_id }}">
+                                                    <button class="single-btn-offer view" type="submit">View &amp; Sign Documents</button>
+                                                    {{ Form::close() }}
+                                                </td>
+                                            </tr>
+                                        <?php } }
+                                        } }  else { ?>
+                                        <tr>
+                                            <td>No Document Found.</td>
                                         </tr>
+                                        <?php } ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

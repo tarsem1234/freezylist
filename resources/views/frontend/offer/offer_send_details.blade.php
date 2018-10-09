@@ -45,7 +45,11 @@
                                                         @foreach($rentOffers as $offer)
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
+                                                             @if(isset($offer->sale_counter_offers) && $offer->sale_counter_offers->first()->counter_offer_price)
+                                                            <td>{{$offer->sale_counter_offers->first()->counter_offer_price}}</td>
+                                                             @else
                                                             <td>{{$offer->tentative_offer_price??$offer->rent_price??""}}</td>
+                                                             @endif
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
@@ -70,7 +74,6 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="Sale">
-                                    <div class="">
                                         <?php if ($saleOffers->count()) { ?>
                                             <div class="table-responsive">
                                                 <table class="table table-striped ">
@@ -87,14 +90,13 @@
                                                     <tbody>
                                                         @foreach($saleOffers as $offer)
                                                         <tr>
-                                                            <?php if ($offer->property_owner_user->user_profile) { ?>
+                                                            <td>{{ getFullName($offer->property_owner_user) }}</td>
 
-                                                                <td>{{ $offer->property_owner_user->user_profile->full_name }}</td>
+                                                            <?php if(count($offer->sale_counter_offers) > 0) { ?>
+                                                            <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php } else {?>
+                                                            <td>{{ $offer->tentative_offer_price??"NA" }}</td>
                                                             <?php } ?>
-                                                            <?php if ($offer->property_owner_user->business_profile) { ?>
-                                                                <td>{{ $offer->property_owner_user->business_profile->company_name }}</td>
-                                                            <?php } ?>
-                                                            <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>

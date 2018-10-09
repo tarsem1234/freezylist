@@ -66,7 +66,10 @@ class OfferController extends Controller
             $notOwnProperty  = Property::where('id', $data['property_id'])->where('user_id',
                     Auth::id())->first();
             $existigProperty = Property::where('id', $data['property_id'])->first();
-
+            $senderData = User::where('id', Auth::id())->with(['user_profile',
+                        'business_profile'])->first();                                      //find property sender data
+            $ownerData  = User::where('id', $existigProperty->user_id)->with([
+                    'user_profile', 'business_profile'])->first();                       //find property owner data
 // Check property owner
             if ($notOwnProperty && $notOwnProperty->id == $data['property_id']) {
                 return redirect()->back()->with(['flash_warning' => 'Something went wrong, please try again.']);
@@ -74,10 +77,10 @@ class OfferController extends Controller
 
             if ($data['type'] == config('constant.property_type.2') && Auth::id()
                 != $existigProperty->user_id) {
-//                if(SaleOffer::where('property_id',$existigProperty->id)->where('owner_id',Auth::id())->exists()){
-//                    return redirect()->back()->with(['flash_danger' => 'Offer not sent.']);
-//                }
-                $this->_saveSaleOffer($data, $existigProperty);                     // Save Sale Offer.
+                if(SaleOffer::where('property_id',$existigProperty->id)->where('owner_id',Auth::id())->exists()){
+                    return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
+                }
+                $this->_saveSaleOffer($data, $existigProperty,$senderData);                     // Save Sale Offer.
                 return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id()
                 != $existigProperty->user_id) {
@@ -89,24 +92,13 @@ class OfferController extends Controller
                 $offer = $this->_saveRentOffer($data, $existigProperty,
                     $pets_type);                     // Save Rent Offer.
 
-                $senderData = User::where('id', Auth::id())->with(['user_profile',
-                        'business_profile'])->first();                                      //find property sender data
-                $ownerData  = User::where('id', $existigProperty->user_id)->with([
-                        'user_profile', 'business_profile'])->first();                       //find property owner data
-
-                if (isset($senderData->user_profile)) {
-                    $sender = $senderData->user_profile->full_name;
-                } else if (isset($senderData->business_profile)) {
-                    $sender = $senderData->business_profile->company_name;
-                }
-                if (isset($ownerData->user_profile)) {
-                    $ownerName = $ownerData->user_profile->full_name;
-                } else if (isset($ownerData->business_profile)) {
-                    $ownerName = $ownerData->business_profile->company_name;
-                }
+                $sender = getFullName($senderData);
+                $ownerName = getFullName($ownerData);
                 $owner_id      = $existigProperty->user_id;
 //                    $sender        = Auth::id();
-                $to            = $data['email'];
+//                $to            = $data['email'];
+                $profile            = getPartnerProfile($existigProperty->userid);
+                $to  = $profile->email;
                 $viewOfferLink = route('frontend.recieved.view.offer',
                     ['offer_id' => $offer->id,
                     'type' => config('constant.property_type.'.$existigProperty->property_type),
@@ -145,7 +137,7 @@ class OfferController extends Controller
         return redirect()->back()->with(['flash_danger' => 'Offer not sent.']);
     }
 
-    private function _saveSaleOffer($data, $existigProperty)
+    private function _saveSaleOffer($data, $existigProperty,$senderData)
     {
         $offer = new SaleOffer();
 
@@ -178,9 +170,46 @@ class OfferController extends Controller
                 $offer->doc_path = $docPath;
             }
         }
-        $offer->save();
+        if($offer->save()){
 
-        return true;
+            $sender    = getFullName($senderData);
+            $ownerName = getFullName($senderData);
+            $owner_id  = $existigProperty->user_id;
+            $profile        = getPartnerProfile($existigProperty->user_id);
+            $to        = $profile->email;
+            $viewOfferLink = route('frontend.recieved.view.offer',
+                ['offer_id' => $offer->id,
+                'type' => config('constant.property_type.'.$existigProperty->property_type),
+                'property_id' => $existigProperty->id,
+                'owner_id' => $owner_id]);
+            $propertyLink  = route('frontend.propertyDetails',
+                $existigProperty->id);
+
+            $emailBody    = "Congratulations " . $ownerName. "!You have recieved an offer on your sale property from".$sender."on your".$propertyLink." property. Time to take the next steps -> View your Offer Details and Negotiate. To view offer click here.".$viewOfferLink;
+            $emailSubject = "Freezylist : Email Offer For Your Property";
+            try {
+                Mail::send('frontend.offer.sale_offer_mail',
+                    ['viewOfferLink' => $viewOfferLink,
+                    'propertyLink' => $propertyLink,
+                    'ownerName' => $ownerName,
+                    'sender' => $sender],
+                    function($mg) use($to, $emailSubject) {
+                    $mg->to($to)
+                        ->subject($emailSubject);
+                });
+            } catch (Exception $e) {
+                Log::error('failed yto send email on offer id having error message'.$e->getMessage());
+            }
+            $saveLog = new EmailLogService();
+
+            $saveLog->saveLog($existigProperty->id, $owner_id, Auth::id(),
+                $emailSubject, $emailBody,
+                config('constant.property_type.'.$existigProperty->property_type),
+                url()->previous());
+
+            return true;
+        }
+        return false;
     }
 
     private function _saveRentOffer($data, $existigProperty, $pets_type)
@@ -518,7 +547,47 @@ class OfferController extends Controller
                         $saleOffer->sale_counter_offers[0]->id)
                     ->update(['status' => config('constant.inverse_counter_offer_status.accepted')]);
 
-                return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
+                $sender    = getFullName(Auth::user());
+                if($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id){
+                    $profile        = getPartnerProfile($saleOffer->owner_id);
+                    $to        = $profile->email;
+                } else{
+                    $profile        = getPartnerProfile($saleOffer->sender_id);
+                    $to        = $profile->email;
+                }
+                $ownerName = getFullName($profile);
+                $viewOfferLink = route('frontend.recieved.view.offer',
+                    ['offer_id' => $saleOffer->id,
+                    'type' => config('constant.property_type.'.$saleOffer->property->property_type),
+                    'property_id' => $saleOffer->id,
+                    'owner_id' => $saleOffer->owner_id]);
+                $propertyLink  = route('frontend.propertyDetails',$saleOffer->id);
+
+                $emailBody    = "Hello " . $ownerName. "! Your Counter offer has accepted on sale property from".$sender."on your".$propertyLink. " To view offer click here.".$viewOfferLink;
+                $emailSubject = "Freezylist : Counter Offer Acceptance.";
+                try {
+                    Mail::send('frontend.offer.counter_offer_acceptance_mail',
+                        ['viewOfferLink' => $viewOfferLink,
+                        'propertyLink' => $propertyLink,
+                        'ownerName' => $ownerName,
+                        'sender' => $sender],
+                        function($mg) use($to, $emailSubject) {
+                        $mg->to($to)
+                            ->subject($emailSubject);
+                    });
+                } catch (Exception $e) {
+                    Log::error('failed yto send email on offer id having error message'.$e->getMessage());
+                }
+                $saveLog = new EmailLogService();
+
+                $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(),
+                    $emailSubject, $emailBody,
+                    config('constant.property_type.'.$saleOffer->property->property_type),
+                    url()->previous());
+                if($saleOffer->owner_id == Auth::id()){
+                    return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
+                }
+                return redirect()->route('frontend.sent.offers')->withFlashMessage('Offer has been accepted.');
             }
             return redirect()->back()->withFlashMessage('Offer not accepted.');
         }
@@ -560,7 +629,9 @@ class OfferController extends Controller
         $rentOffer = RentOffer::where('id', $id)
             ->whereHas('property')
             ->with('property')
-            ->with('rent_counter_offers')
+            ->with(['rent_counter_offers'=>function($query){
+                $query->latest();
+            }])
             ->first();
 
         return $rentOffer;
@@ -571,7 +642,9 @@ class OfferController extends Controller
         $saleOffer = SaleOffer::where('id', $id)
             ->whereHas('property')
             ->with('property')
-            ->with('sale_counter_offers')
+            ->with(['sale_counter_offers'=>function($query){
+                $query->latest();
+            }])
             ->first();
 
         return $saleOffer;

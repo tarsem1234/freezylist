@@ -135,8 +135,8 @@
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="limit" id="limit">
-                                    <option value selected ="selected">Results per page</option>
-                                    <option value="10">10</option>
+                                    <option value>Results per page</option>
+                                    <option value="10" selected ="selected">10</option>
                                     <option value="25">25</option>
                                     <option value="50">50</option>
                                     <option value="100">100</option>
@@ -264,6 +264,7 @@
             </div>
             <!--</div>-->
             @endforeach
+                {{-- $search->links() --}}
         <?php }  else { ?>
         Property not found.
         <?php } ?>

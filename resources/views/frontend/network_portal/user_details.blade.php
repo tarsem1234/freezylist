@@ -69,9 +69,9 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12  text-center recommendations">  
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12  text-center recommendations">
                                         @if(!$recommended)
-                                        <a class="btn btn-like" href="{{route('frontend.recommendBusiness', $user->id)}}"><i class="fa fa-thumbs-up fa-lg"></i> Recommend </a>
+                                        <a class="btn btn-like" data-recommendation_route="{{route('frontend.recommendBusiness', $user->id)}}"><i class="fa fa-thumbs-up fa-lg"></i> Recommend </a>
                                         <p> {{$recommendations}} Recommendations</p>
                                         @else
                                         You and {{$recommendations-1}} other recommended this
@@ -115,7 +115,8 @@
                                         foreach ($industry->services as $service) {
                                             $arrServices[] = $service->service;
                                         }
-                                        $exploadedServices = implode(', ', $arrServices);
+                                        $exploadedServices = implode(', ',
+                                            $arrServices);
                                         ?>
                                         <li>
                                             <p> <span class="heading-head">Industry: </span>@if($user->business_profile->industry_id) {{ $industry->industry }} @else NA @endif</p>
@@ -137,7 +138,7 @@
                                                 @endforeach
                                             <?php } else { ?>
                                                 NA
-                                            <?php } ?> 
+                                            <?php } ?>
                                         </p>
                                     </li>
                                     <li>
@@ -236,6 +237,27 @@
             $('#your-rating').starrr({rating: vr.rating.rating, readOnly: true});
         }
     });
+
+    $(".btn-like").click(function (e) {
+        e.preventDefault();
+        $('.btn-like').prop('disabled', true);
+        url = $(this).attr('data-recommendation_route');
+        $.ajax({
+            type: 'get',
+            dataType: 'json',
+            url: url,
+            success: function (data) {
+                $('.btn-like').remove();
+                var totalRe = data.recommendations - 1;
+                $('.recommendations').html('You and ' + totalRe + ' other recommended this');
+            },
+            error: function (data) {
+                $('.btn-like').prop('disabled', false);
+            }
+        });
+
+    });
+
 </script>
 @endif
 @endsection

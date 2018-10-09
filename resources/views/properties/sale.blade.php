@@ -269,14 +269,14 @@
                                 <div class="select formField form-group">
                                     <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
-                                        @foreach(config('constant.plot_size') as $key=>$plotSize)
+                                        @foreach(config('constant.plot_size') as $key=>$homeSize)
                                         <option <?php
                                         if (isset($property)) {
-                                            if ($key == $property->architechture->plot_size) {
+                                            if ($key == $property->architechture->home_size) {
                                                 ?> selected="selected" <?php
                                                 }
                                             }
-                                            ?> value="{{$key}}">{{$plotSize}}</option>
+                                            ?> value="{{$key}}">{{$homeSize}}</option>
                                         @endforeach
                                     </select>
                                     @if(count($errors->get('plotsize')) > 0)
@@ -286,7 +286,6 @@
                             </div>
                         </div>
                         <!--------------------------------->
-
                         <div class="">
                             <div class="formField form-group col-lg-12 col-md-12">
                                 <label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
@@ -319,7 +318,7 @@
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="lotsizeacre">Lot Size (Acres) :  </label>
-                                    <input type="number" value="0" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
+                                    <input type="number" value="{{$property->architechture->plot_size??""}}" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                 </div>
                             </div>
 

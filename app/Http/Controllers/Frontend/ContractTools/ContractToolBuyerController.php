@@ -51,8 +51,8 @@ class ContractToolBuyerController extends Controller
         } elseif ($id) {
             return redirect()->back();
         }
-        dump($id);
-        dd($data);
+//        dump($id);
+//        dd($data);
         $buyerQuestionnaire = new BuyerQuestionnaire();
 
         $buyerQuestionnaire->offer_id          = $offerArray['offer_id'];

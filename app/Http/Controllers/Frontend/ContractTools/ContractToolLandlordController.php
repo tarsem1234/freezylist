@@ -404,6 +404,11 @@ class ContractToolLandlordController extends Controller
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lead_based_paint_hazards_update_by_landlord',compact('offer'));
     }
 
+    public function sdThankYouLandlordNecessaryForms()
+    {
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thank_you_landlord_for_necessary_forms');
+    }
+
     public function sdDisclosuresRentLandlord($id = null)
     {
         if (empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))) {

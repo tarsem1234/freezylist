@@ -34,8 +34,7 @@
     </div> 
     <div class="col-sm-8 col-xs-12 right-div-data"> 
         <div class="col-sm-12 additional-features-row">
-<!--            <p>@if($property->architechture->additional_features){{ $property->architechture->additional_features }} @endif</p>-->
-            <p><b>Property ID : 2222222</b></p>
+            <p><b>Property ID : {{$property->property_name??"NA"}}</b></p>
             <h3>Days on Market :<span> <?php echo $property->created_at->diffInDays(\Carbon\Carbon::now()); ?> days</span> </h3>
         </div> 
         <div class="col-md-6 col-sm-12 left-div table-responsive">
@@ -43,11 +42,11 @@
                 <tbody>
                     <tr class="bg-grey">
                         <th class="table-heading">Baths</th>
-                        <td>@if($property->architechture->baths){{ $property->architechture->baths }} @else {{ $notAvailable }} @endif</td>
+                        <td>{{ $property->architechture->baths??"NA" }} </td>
                     </tr>
                     <tr>
                         <th class="table-heading">Year Built</th>
-                        <td>@if($property->architechture->year_built){{ $property->architechture->year_built }} @else {{ $notAvailable }} @endif</td>
+                        <td>{{ $property->architechture->year_built??"NA" }}</td>
                     </tr>
                     <tr class="bg-grey"> 
                         <th class="table-heading">City</th>

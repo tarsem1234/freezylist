@@ -50,7 +50,11 @@
                                                 </td>
                                             </tr>
                                         <?php } }
-                                        } } ?>
+                                        } }  else { ?>
+                                        <tr>
+                                            <td>No Document Found.</td>
+                                        </tr>
+                                        <?php } ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

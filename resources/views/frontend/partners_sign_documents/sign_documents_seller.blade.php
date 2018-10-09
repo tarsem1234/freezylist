@@ -28,12 +28,21 @@
                                         <th>Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody><tr data-id="171">
-                                        <td>Seller One</td>
-                                        <td>Buyer One</td>
-                                        <td>Sale</td>
-                                        <td class="blue-text"><a href="#">View &amp; Sign Documents</a></td>
+                                    <tbody>
+                                        <?php if(isset($sellers) && count($sellers)>0) {
+                                            foreach($sellers as $seller) {
+                                            ?>
+                                        <tr>
+                                            <td>{{getFirstLastName($seller->saleOffer->buyer)}}</td>
+                                            <td>{{getFirstLastName($seller->saleOffer->seller)}}</td>
+                                            <td>Sale</td>
+                                            <td class="blue-text"><a href="{{route('frontend.signOffersSaleReplyBuyer',$seller->id)}}">View &amp; Sign Documents</a></td>
                                         </tr>
+                                        <?php } } else { ?>
+                                        <tr>
+                                            <td>No Document Found.</td>
+                                        </tr>
+                                        <?php }  ?>
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->

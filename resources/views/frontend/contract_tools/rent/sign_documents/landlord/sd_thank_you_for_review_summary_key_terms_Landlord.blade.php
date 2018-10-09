@@ -24,7 +24,7 @@
                         </ul>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Next</a>      
+                        <a href="{{route('frontend.sdLeadBasedPaintHazardsDisclosureForRentByLandlord')}}" class="btn btn-blue">Next</a>
                     </div><!--</btns-green-blue>-->
                     @else
                     <div class="heading-text">
