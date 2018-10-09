@@ -492,10 +492,13 @@ $(document).ready(function () {
                     infobox.open(map, marker);
                 }
             })(marker,infoboxContent,infoBoxes, i));
-//                        infobox.close();
             
             markerArray.push(marker);
+            
         }
+        
+        var markerCluster = new MarkerClusterer(map, markerArray,
+            {imagePath: 'https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m'});
         
         $('.images').hover(
             function () {
@@ -609,5 +612,5 @@ function hideInfoBox(id){
     $('#infobox-'+id).hide();
 }
 </script>
-
+<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
 @endsection
