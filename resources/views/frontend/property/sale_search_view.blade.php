@@ -514,6 +514,7 @@ $(document).ready(function () {
                 var newCenter = new google.maps.LatLng(newLat, newLng);
                 map.panTo(newCenter);
                 map.setZoom(6);
+                
             },
             function () {
                 var index = $('.images').index(this);
