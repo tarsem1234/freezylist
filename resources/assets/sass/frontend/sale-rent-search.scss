@@ -449,7 +449,9 @@ body {
             padding-top:13px;
             .images {
                 padding-right: 0px;
-                padding-bottom:30px; 
+                padding-bottom:30px;
+                position: relative;
+                transition: all 0.3s ease-in-out;
                 img {
                     position: relative;
                     height: 256px;
@@ -463,6 +465,7 @@ body {
                     padding-right: 15px;
                     padding-left: 15px; 
                     padding-bottom: 7px;
+                    z-index: 8;
                     ul {
                         list-style: none;
                         display: inline;
@@ -489,6 +492,7 @@ body {
                 }
                 .img-bottom-div {
                     padding: 0 0;
+                    z-index: 8;
                     table {
                         width:100%;
                         .nested-all-divs {
@@ -1163,11 +1167,30 @@ body {
 .more-info:hover {
     color:#ece7e7; 
 }
+
+.images:hover {
+    .more-info {
+        display: block;
+        transition: all 0.3s ease-in-out;
+    }
+}
+.images:hover:after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    bottom: 30px;
+    background-color: rgba(0,0,0,0.3);
+    transition: all 0.3s ease-in-out;
+    right: 0;
+    top: 0;
+}
 .more-info {
     top: 45%; 
     left: 50%;
     transform: translate(-50%,-50%);
     cursor:pointer;
+    display: none;
+    transition: all 0.3s ease-in-out;
     a {
         color:  #ffffff;
         font-size: 17px;
@@ -1186,6 +1209,7 @@ body {
 .more-info,.price,.available-weeks {
     position:absolute;
     text-decoration:none;
+    z-index: 8;
     a,p {
         font-weight: 500;
         line-height: 22px;

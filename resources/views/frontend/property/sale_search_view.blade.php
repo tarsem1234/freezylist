@@ -446,8 +446,10 @@ $(document).ready(function () {
             zoom: 6,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
+        
         var markerArray = [];
         var infoBoxes = [];
+        
         <?php if(isset($search)){ foreach($search as $srch): ?>
         var infoboxContent = '<div class="infoW" id="infobox-{{$srch->id}}">' +
                         '<div class="propImg">' +
@@ -480,6 +482,7 @@ $(document).ready(function () {
                         '</div>';
                 infoBoxes.push(infoboxContent); 
         <?php endforeach; }?>
+            
         for (var i = 0, length = latLongArr.length; i < length; i++) {
             var data = latLongArr[i],
             latLng = new google.maps.LatLng(data.lat, data.lng);
@@ -494,9 +497,7 @@ $(document).ready(function () {
                     infobox.open(map, marker);
                 }
             })(marker,infoboxContent,infoBoxes, i));
-            
             markerArray.push(marker);
-            
         }
 
         markerClusterer = new MarkerClusterer(map, markerArray, {
