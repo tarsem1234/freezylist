@@ -402,6 +402,8 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
 <script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
+<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
+<script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
     $('properties-for-rent-row').hide();
@@ -496,9 +498,11 @@ $(document).ready(function () {
             markerArray.push(marker);
             
         }
-        
-        var markerCluster = new MarkerClusterer(map, markerArray,
-            {imagePath: 'https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m'});
+
+        markerClusterer = new MarkerClusterer(map, markerArray, {
+            maxZoom: 12,
+            imagePath: 'https://googlemaps.github.io/js-marker-clusterer/images/m'
+        });
         
         $('.images').hover(
             function () {
@@ -509,7 +513,7 @@ $(document).ready(function () {
                 markerArray[index].setZIndex(9999);
                 var newCenter = new google.maps.LatLng(newLat, newLng);
                 map.panTo(newCenter);
-                map.setZoom(12);
+//                map.setZoom(12);
             },
             function () {
                 var index = $('.images').index(this);
@@ -612,5 +616,4 @@ function hideInfoBox(id){
     $('#infobox-'+id).hide();
 }
 </script>
-<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
 @endsection
