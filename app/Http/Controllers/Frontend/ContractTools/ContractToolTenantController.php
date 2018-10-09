@@ -242,7 +242,7 @@ class ContractToolTenantController extends Controller
         }
 
         $agreement                              = new RentAgreement;
-        $agreement->offer_id                    = $offerArray['offer_id'];
+        $agreement->rent_offer_id               = $offerArray['offer_id'];
         $agreement->user_id                     = Auth::id();
         $agreement->tenant_contract_tool_status = 1;
         $agreement->save();
@@ -326,6 +326,24 @@ class ContractToolTenantController extends Controller
     {
         Session::put('OFFER', $offerArray);
         Session::put('PROPERTY', $propertyId);
+    }
+
+    public function sdLeadBasedPaintHazardsDisclosureForRentByTenant()
+    {
+        $offerData = Session::get('OFFER');
+        $offer = RentOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        },'rentSignatures' => function($query) {
+                            $query->where('signature_type',
+                                config('constant.inverse_signature_type_rent.lead based'));
+                        }])->first();
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lead_based_paint_hazards_update_by_tenant',compact('offer'));
+    }
+    public function sdThankYouTenantNecessaryForms()
+    {
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_tenant_for_necessary_forms');
     }
 
     public function sdDisclosuresRentTenant($id = null)

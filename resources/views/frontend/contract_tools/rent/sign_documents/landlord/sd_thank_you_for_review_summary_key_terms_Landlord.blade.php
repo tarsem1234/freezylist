@@ -12,6 +12,21 @@
             </div>
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
+                    @if(isset($lead) && $lead)
+                    <div class="heading-text">
+                        <h2>Signatures Step 1 of 3: Lead-Based Paint Disclosure</h2>
+                    </div>
+                    <div class="para-text">
+                        <p class="first-child">You are well on your way! </p>
+                        <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
+                        <ul>
+                            <li>Please review and complete the form to the best of your knowledge.</li>
+                        </ul>
+                    </div>
+                    <div class="btns-green-blue">
+                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Next</a>      
+                    </div><!--</btns-green-blue>-->
+                    @else
                     <div class="heading-text">
                         <h2>Signatures Step 2 of 3: Property Condition Disclaimer</h2>
                     </div>
@@ -26,8 +41,9 @@
                         <p><b>*FREEZYLIST is not responsible for inadequate disclosures. State disclosure requirements are not standardized and may vary; please consult your attorney to ensure compliance with all required and recommended disclosure requirements.* </b></p>
                     </div>
                     <div class="btns-green-blue">
-                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Next</a>      
-                    </div><!--</btns-green-blue>--> 
+                        <a href="{{route('frontend.sdDisclosuresRentLandlord')}}" class="btn btn-blue">Next</a>
+                    </div><!--</btns-green-blue>-->
+                    @endif
                 </div>
             </div> 
         </div><!--</col>-->

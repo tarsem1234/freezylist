@@ -59,6 +59,7 @@ Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name(
 Route::get('property/vacation/search', 'PropertyController@vacationSearch')->name('vacationSearch');
 Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
 Route::get('property/vacaion/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
+Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
@@ -106,7 +107,6 @@ Route::group(['middleware' => 'auth'],
     Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
     Route::get('property/zip/search', 'PropertyController@zipSearch')->name('zipSearch');
     Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
-    Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
     Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
     Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 
@@ -293,6 +293,7 @@ Route::group(['middleware' => 'auth'],
         Route::get('sd-thank-you-landlord-for-pd', 'ContractToolLandlordController@sdThankYouLandlordForPd')->name('sdThankYouLandlordForPd');
         Route::get('sd-lease-agreement-by-landlord', 'ContractToolLandlordController@sdLeaseAgreementByLandlord')->name('sdLeaseAgreementByLandlord');
         Route::get('sd-thankyou-lease-agreement-landlord', 'ContractToolLandlordController@sdThankyouLeaseAgreementLandlord')->name('sdThankyouLeaseAgreementLandlord');
+        Route::get('sd-lead-based-paint-hazards-disclosure-for-rent-by-landlord', 'ContractToolLandlordController@sdLeadBasedPaintHazardsDisclosureForRentByLandlord')->name('sdLeadBasedPaintHazardsDisclosureForRentByLandlord');
 
         Route::get('question-set-for-tenant', 'ContractToolTenantController@questionSetForTenant')->name('questionSetForTenant');
         Route::post('save-add-signers-contract-rent-tenant/{id?}', 'ContractToolTenantController@saveAddSignersContractRentTenant')->name('saveAddSignersContractRentTenant');
@@ -308,6 +309,8 @@ Route::group(['middleware' => 'auth'],
         Route::get('sd-thank-you-tenant-for-pd', 'ContractToolTenantController@sdThankYouTenantForPd')->name('sdThankYouTenantForPd');
         Route::get('sd-lease-agreement-by-tenant', 'ContractToolTenantController@sdLeaseAgreementByTenant')->name('sdLeaseAgreementByTenant');
         Route::get('sd-thankyou-lease-agreement-tenant', 'ContractToolTenantController@sdThankyouLeaseAgreementTenant')->name('sdThankyouLeaseAgreementTenant');
+        Route::get('sd-lead-based-paint-hazards-disclosure-for-rent-by-tenant', 'ContractToolTenantController@sdLeadBasedPaintHazardsDisclosureForRentByTenant')->name('sdLeadBasedPaintHazardsDisclosureForRentByTenant');
+        Route::get('sd-thank-you-tenant-necessary-forms', 'ContractToolTenantController@sdThankYouTenantNecessaryForms')->name('sdThankYouTenantNecessaryForms');
 
         //rent signature
         Route::post('disclaimer-signature-rent', 'ContractToolTenantController@disclaimerSignatureRent')->name('disclaimerSignatureRent');
