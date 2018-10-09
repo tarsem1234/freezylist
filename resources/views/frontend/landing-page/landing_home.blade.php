@@ -123,7 +123,7 @@
                     <div role="tabpanel" class="tab-pane fade in active" id="home" aria-labelledby="home-tab">
                         <div class="row">
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{route('frontend.saleSearch')}}" target="_blank">    
+                                <a href="{{route('frontend.sales-home')}}" target="_blank">    
                                     <div class="listing-image-div">
                                         <img src="../img/frontend/sale-list.jpg" class="img-responsive image" alt="property_image"/>  
                                         <div class="overlay">
@@ -135,7 +135,7 @@
                                 </a>
                             </div> 
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{route('frontend.rentSearch')}}"  target="_blank">  
+                                <a href="{{route('frontend.rents-home')}}"  target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="../img/frontend/rent-list.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
@@ -147,7 +147,7 @@
                                 </a>
                             </div> 
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{route('frontend.saleSearch')}}" target="_blank">  
+                                <a href="{{route('frontend.vacations-home')}}" target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="../img/frontend/vacation.jpg" class="img-responsive image" alt="property_image"/> 
                                         <div class="overlay">
@@ -164,7 +164,7 @@
                                         <img src="../img/frontend/blog.jpg" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Comiong Soon</button>
+                                                <button class="text-button">Coming Soon</button>
                                             </div>
                                         </div>
                                     </div>                             
