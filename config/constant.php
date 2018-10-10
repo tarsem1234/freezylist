@@ -1,6 +1,7 @@
 <?php
+
 return[
-    'image_count'=>10,
+    'image_count' => 10,
     'year_built' => 1978,
     'property_image_path' => '/uploads/',
     'document_path' => '/documents/',
@@ -601,6 +602,10 @@ return[
         'Addendum' => 5,
         'Other' => 6,
         'Tennessee Residential Property Condition Disclosure' => 7,
+    ],
+    'blog_comment' => [
+        'unapproved' => 0,
+        'approved' => 1
     ],
 ];
 

@@ -9,10 +9,6 @@ use App\Http\Requests\Backend\Blog\StoreBlogPost;
 use Carbon\Carbon;
 use Storage;
 
-//use Illuminate\Support\Facades\Storage;
-
-
-
 class BlogController extends Controller
 {
 
@@ -36,35 +32,31 @@ class BlogController extends Controller
         }
 
         $slug = strtolower($input['blog_title']);
-        $slug = str_replace(' ', '-', $slug);
+        $slug =  trim(str_replace(' ', '-', $slug));
         $slug = preg_replace('/[^A-Za-z0-9\-]/', '', $slug);
 
         if ($slug == '') {
             return back()->withFlashDanger(trans('alerts.blog.createFailed'));
         } else {
-
+            $timestamp = str_replace([' ', ':'], '-', Carbon::now()->toDateTimeString());
+            
             if (Blog::where('slug', $slug)->exists()) {
-                $slug = $slug.'-'.rand('999', '9999');
+                $slug = $slug . $timestamp;
             }
-
-            $timestamp         = str_replace([' ', ':'], '-',
-                Carbon::now()->toDateTimeString());
-            $document          = Storage::disk('public')->put($timestamp,
-                $input['blog_image']);
-            $blog              = new Blog;
-            $blog->title       = $input['blog_title'];
-            $blog->slug        = $slug;
+            
+            $document = Storage::disk('public')->put($timestamp, $input['blog_image']);
+            $blog = new Blog;
+            $blog->title = $input['blog_title'];
+            $blog->slug = $slug;
             $blog->description = $input['blog_description'];
-            $blog->content     = $input['blog_content'];
-            $blog->image       = $document;
+            $blog->content = $input['blog_content'];
+            $blog->image = $document;
             if ($blog->save()) {
 
-                return redirect()->route('admin.blogs.index')->with('flash_success',
-                        'Blog saved successfully.');
+                return redirect()->route('admin.blogs.index')->with('flash_success', 'Blog saved successfully.');
             }
 
-            return redirect()->route('backend.blogs.create')->with('flash_danger',
-                    'Blog not saved.');
+            return redirect()->route('backend.blogs.create')->with('flash_danger', 'Blog not saved.');
         }
     }
 
@@ -80,26 +72,22 @@ class BlogController extends Controller
 
     public function update(Request $request, Blog $blog)
     {
-        $this->validate($request,
-            [
+        $this->validate($request, [
             'blog_title' => 'required',
             'blog_description' => 'required',
             'blog_content' => 'required',
         ]);
-        $input['title']       = $request->blog_title;
+        $input['title'] = $request->blog_title;
         $input['description'] = $request->blog_description;
-        $input['content']     = $request->blog_content;
+        $input['content'] = $request->blog_content;
         if (isset($request->blog_image)) {
-            $timestamp      = str_replace([' ', ':'], '-',
-                Carbon::now()->toDateTimeString());
-            $document       = Storage::disk('public')->put($timestamp,
-                $request['blog_image']);
+            $timestamp = str_replace([' ', ':'], '-', Carbon::now()->toDateTimeString());
+            $document = Storage::disk('public')->put($timestamp, $request['blog_image']);
             $input['image'] = $document;
         }
         if (Blog::where('id', $blog->id)->update($input)) {
 
-            return redirect()->route('admin.blogs.index')->with('flash_success',
-                    'Blog updated successfully.');
+            return redirect()->route('admin.blogs.index')->with('flash_success', 'Blog updated successfully.');
         }
         return redirect()->back()->with('flash_success', 'Blog Updation Failed.');
     }
@@ -108,8 +96,8 @@ class BlogController extends Controller
     {
         if (Blog::where('id', $id)->delete()) {
             return response()->json(['success' => true,
-                    'message' => 'Blog deleted successfully.'
-                    ], 200);
+                        'message' => 'Blog deleted successfully.'
+                            ], 200);
         }
         return response()->json(['success' => false], 500);
     }
@@ -118,9 +106,8 @@ class BlogController extends Controller
     {
         if ($id) {
             $blog = Blog::where('id', $id)->with('comments')->latest()->first();
-//            dd($blogs->toArray());
-
             return view('backend.blog.comment', compact('blog'));
         }
     }
+
 }

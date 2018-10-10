@@ -21,13 +21,12 @@
             <div class="row" id="blog-data-append">
                 <div class="col-lg-12">
                     <?php
-                    // dump($blogs);
                     if ($blogs) {
                         ?>
                         @foreach($blogs as $blog)
                         <div class="col-md-6 col-sm-6">
                             <div class="blog-box">
-                                <a href="{{ route('frontend.signle.blog',$blog->id) }}">
+                                <a href="{{ route('frontend.blogs.show',$blog->slug) }}">
                                     <div class="blog-pic">
                                         <div class="blog-pic-1"><img src="{{asset('storage'.'/'. $blog->image )}}" style="height: 309px;" alt="blog-pic"/></div>
                                     </div><!--blog-pic-->
@@ -57,26 +56,4 @@
 @endsection
 
 @section('after-scripts')
-<!--<script>
-    $(document).ready(function () {
-        $('#blog-data-append').on('click','#blog-pagination ul li a', function (e) {
-            e.preventDefault();
-                    url = "{{route('frontend.loadMoreBlogs')}}?page="+$(this).text();
-            $.ajax({
-                type: 'GET',
-//                dataType: 'json',
-                url: url,
-                success: function (data) {
-                    console.log(data);
-                    $('#blog-data-append').html(data);
-//                    $('#blog-next').attr('data-count', page);
-//                    $('#blog-previous').attr('data-count', page--);
-//                    $("#blog-data-append").html(data.blogs);
-                },
-                error: function (data) {
-                }
-            });
-        });
-    });
-</script>-->
 @endsection

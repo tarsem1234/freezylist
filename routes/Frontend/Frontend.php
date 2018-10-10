@@ -11,11 +11,9 @@ Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
 
 Route::get('blogs', 'BlogController@index')->name('blogs');
-Route::get('blogs/single/{id}', 'BlogController@signleBlog')->name('signle.blog');
-Route::get('blogs/loadMore/', 'BlogController@loadMoreBlogs')->name('loadMoreBlogs');
+Route::get('blogs/{slug}', 'BlogController@show')->name('blogs.show');
 
 Route::get('page/{slug}', 'PageController@getPage')->name('page.show');
-Route::get('blogs/{slug}', 'BlogController@show')->name('blog.show');
 
 Route::get('sales/home', 'PropertyController@salesHome')->name('sales-home');
 Route::get('rents/home', 'PropertyController@rentsHome')->name('rents-home');
