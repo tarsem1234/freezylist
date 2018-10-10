@@ -492,8 +492,10 @@ $(document).ready(function () {
                 map: map,
                 icon: normalIcon()
             });
+            
             google.maps.event.addListener(marker,'click', (function(marker,infoboxContent,infoBoxes, i){
                 return function() {
+                    $('.infoBox').show();
                     infobox.setContent(infoBoxes[i]);
                     infobox.open(map, marker);
                 }
@@ -616,6 +618,7 @@ $(document).ready(function () {
 });
 function hideInfoBox(id){
     $('#infobox-'+id).hide();
+    $('#infobox-'+id).parent('.infoBox').hide();
 }
 </script>
 @endsection

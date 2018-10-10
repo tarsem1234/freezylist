@@ -421,6 +421,9 @@
 @endsection
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
+<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
+<script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
 
@@ -450,22 +453,120 @@ $(document).ready(function () {
                 lng: val.longitude
             });
         });
+        
+        var infobox = new InfoBox({
+            disableAutoPan: false,
+            maxWidth: 202,
+            pixelOffset: new google.maps.Size(-101, -285),
+            zIndex: null,
+            boxStyle: {
+                opacity: 1,
+                width: "202px",
+                height: "245px"
+            },
+            closeBoxMargin: "28px 26px 0px 0px",
+            closeBoxURL: "",
+            infoBoxClearance: new google.maps.Size(1, 1),
+            pane: "floatPane",
+            enableEventPropagation: false
+        });
 
         var map = new google.maps.Map(document.getElementById("map"), {
             center: new google.maps.LatLng(42.73, -70.34),
             zoom: 6,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
+        
+        var markerArray = [];
+        var infoBoxes = [];
+        
+        <?php if(isset($search)){ foreach($search as $srch): ?>
+        var infoboxContent = '<div class="infoW" id="infobox-{{$srch->id}}">' +
+                        '<div class="propImg">' +
+                        <?php if ($srch->images->count()) { ?>
+                            '<img src="{{ asset("storage".'/'.$srch->images[0]->image) }}">' +
+                        <?php } else { ?>
+                            '<img src="{{ asset("img/frontend/no_image_available.jpg") }}">' +
+                        <?php } ?>
+                        '<div class="propBg">' +
+                        '<div class="propPrice"> $ ' + {{ $srch->price??"" }} + '</div>' +
+                        '<div class="propType">{{isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA"}}</div>'+
+                        '</div>' +
+                        '</div>' +
+                        '<div class="paWrapper">' +
+                        '<div class="propTitle">{{$srch->street_address??"NA"}}</div>' +
+                        '<div class="propAddress">{{$srch->townhouse_apt??"NA"}}</div>' +
+                        '</div>' +
+                        '<div class="propRating">' +
+                        '</div>' +
+                        '<ul class="propFeat">' +
+                        '<li><span class="fa fa-moon-o"></span><small> {{$srch->architechture->beds??"NA"}} </small></li>' +
+                        '<li><span class="icon-drop"></span><small> {{$srch->architechture->baths??"NA"}} </small></li>' +
+                        '<li><span class="icon-frame"></span><small> {{$srch->architechture->plot_size??"NA"}} Sqft</small></li>' +
+                        '</ul>' +
+                        '<div class="clearfix"></div>' +
+                        '<div class="infoButtons btns-green-blue">' +
+                        '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
+                        '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-green viewInfo">View</a>' +
+                        '</div>' +
+                        '</div>';
+                infoBoxes.push(infoboxContent);
+            <?php endforeach; } ?>
 
         for (var i = 0, length = latLongArr.length; i < length; i++) {
             var data = latLongArr[i],
-                    latLng = new google.maps.LatLng(data.lat, data.lng);
-            var marker = new google.maps.Marker({
+            latLng = new google.maps.LatLng(data.lat, data.lng);
+            marker = new google.maps.Marker({
                 position: latLng,
-                map: map
+                map: map,
+                icon: normalIcon()
             });
+            
+            google.maps.event.addListener(marker, 'click', (function(marker,infoboxContent,infoboxes,i){
+                return function(){
+                    $('.infoBox').show();
+                    infobox.setContent(infoBoxes[i]);
+                    infobox.open(map, marker);
+                }
+            })(marker,infoboxContent,infoBoxes, i));
+            markerArray.push(marker);
         }
+        
+        markerClusterer = new MarkerClusterer(map, markerArray, {
+            maxZoom: 12,
+            imagePath: 'https://googlemaps.github.io/js-marker-clusterer/images/m'
+        });
+        
+        $('.images').hover(
+            function(){
+                var index = $('.images').index(this);
+                markerArray[index].setIcon(highlightedIcon());
+                var newLat = markerArray[index].getPosition().lat();
+                var newLng = markerArray[index].getPosition().lng();
+                markerArray[index].setZIndex(9999);
+                var newCenter = new google.maps.LatLng(newLat, newLng);
+                map.panTo(newCenter);
+            },
+            function(){
+                var index = $('.images').index(this);
+                markerArray[index].setIcon(normalIcon());
+                markerArray[index].setZIndex(8);
+            }
+        );
     }
+    
+    function normalIcon(){
+        return {
+            url: 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png'
+        };
+    }
+    
+    function highlightedIcon(){
+        return {
+            url: 'http://1.bp.blogspot.com/_GZzKwf6g1o8/S6xwK6CSghI/AAAAAAAAA98/_iA3r4Ehclk/s1600/marker-green.png'
+        };
+    }
+    
     var searchArray = <?php
     if (isset($search)) {
         echo json_encode($search);
@@ -531,8 +632,11 @@ $(document).ready(function () {
             }
         });
     });
-
 });
+function hideInfoBox(id){
+    $('#infobox-'+id).hide();
+    $('#infobox-'+id).parent('.infoBox').hide();
+}
 </script>
 
 @endsection

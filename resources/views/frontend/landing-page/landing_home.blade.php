@@ -84,13 +84,27 @@
         </div>
         <div class="col-sm-12 welcome-freezylist">
             <div class="col-sm-12  col-xs-12 heading-para">
-                <h3>Welcome to Freezylist</h3>
-                <p>Save Money & Stress by Hiring a Broker & Listing "By Owner" Simultaneously With Freezylist</p>
+                <h3>Real Estate Solutions For a New Generation</h3>
+                <p>A FREE &vert; ‘BY OWNER’ FOCUSED &vert; TECHNOLOGY PLATFORM FEATURING EXPANSIVE REAL ESTATE SOLUTONS</p>
                 <div class="container bottom-para">
                     <p>
-                        We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and 
-                        renters the negotiation power they need to get the best deal on their future home. Because when a homeowner saves on commission, so do 
-                        potential prospects..it’s a win-win!
+                        We get it, at this point you are thinking… “Every real estate platform says it’s new and innovative, yet they all do the same thing...” right?
+                        Sadly, yes. Most simply list your property for a fee and/or reduced commission. However, we are not typical of the real estate industry.
+                    </p>
+                    <p>
+                        We focus on real ‘By Owner’ Solutions and help navigate our users directly to the services which best suit their needs:
+                        <span class="para-blue">Buying/Selling &vert; Renting/Leasing &vert; Vacation Rentals/Timeshares &vert; Support Networks & Consumer Reviews &vert; Local Networking &vert; Education &vert; Contract
+                            Automation &vert; Electronic Signatures &vert; Availability and Scheduling Tools &vert; Messaging &vert; Integrated Search &vert; Free Contract Templates</span>
+                    </p>
+                    <p>
+                        The results... see for yourself! Sign-up below or simply navigate via the links below to the service we can assist you with.
+                    </p>
+                    <div class="bottom-para-btns btns-green-blue">
+                        <a href="" class="btn-blue">Consumer Sign-Up</a>
+                        <a href="" class="btn-green">Business Sign-Up</a>
+                    </div>
+                    <p>
+                        <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? - Why? Well that’s a long story... See our Blog for more details.</span>
                     </p>
                 </div>
                 <?php if (!Auth::check()) { ?>

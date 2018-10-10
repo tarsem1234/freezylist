@@ -270,7 +270,7 @@ body {
 }
 .welcome-freezylist-row {
     background-color: #000;
-    padding-bottom: 60px;      
+    padding-bottom: 15px;      
     .container {  
         width:100%;
         .welcome-freezylist {
@@ -297,6 +297,30 @@ body {
                     margin-bottom: 0;
                     padding-top: 10px;
                     width: 80%;
+                    p {
+                        span {
+                            display: block;
+                        }
+                        span.para-blue {
+                            color: #47b8de;
+                        }
+                        span.para-green {
+                            color: #9cb818;
+                        }
+                    }
+                    .bottom-para-btns {
+                        margin-bottom: 15px;
+                        a {
+                            display: inline-block;
+                            text-transform: initial !important;
+                        }
+                        a.btn-blue {
+                            margin-right: 15px;
+                        }
+                        a.btn-green {
+                            margin-right: 0 !important; 
+                        }
+                    }
                 }
                 .btn-sign-up {
                     a {
