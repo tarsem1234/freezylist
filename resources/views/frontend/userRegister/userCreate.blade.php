@@ -140,7 +140,7 @@
                     </div>
                     <div class="form-group">
                         <div class="col-md-12">
-                            <p style="padding-top: 0px;">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                            <p style="padding-top: 0px;">(Please enter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                         </div>
                     </div>
                     <div class="form-group">

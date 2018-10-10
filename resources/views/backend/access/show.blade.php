@@ -3,35 +3,35 @@
 @section ('title', 'Access Management')
 
 @section('page-header')
-<h1>
-    @if (count($user->roles) > 0)
-    @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
-    {{ trans('labels.backend.access.users.business_management') }}
-    @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
-    {{ trans('labels.backend.access.users.user_management') }}
-    @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
-    {{ trans('labels.backend.access.users.admin_management') }}
-    @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
-    Support Management
-    @endif
-    @endif
-</h1>
+<?php
+$boxTitle = trans('labels.backend.access.users.view');
+$headerLabel = trans('labels.backend.access.users.user_management');
+$overViewtab = 'backend.access.show.tabs.user_overview';
+
+if (count($user->roles) > 0) {
+    if (in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id'))) {
+        $headerLabel = trans('labels.backend.access.users.admin_management');
+        $boxTitle = 'View Admin';
+        $overViewtab = 'backend.access.show.tabs.user_overview';
+    } else if (in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id'))) {
+        $headerLabel = trans('labels.backend.access.users.business_management');
+        $boxTitle = trans('labels.backend.access.users.business_view');
+        $overViewtab = 'backend.access.show.tabs.user_overview';
+    } elseif (in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id'))) {
+        $headerLabel = 'Support Management';
+        $boxTitle = 'View Support';
+        $overViewtab = 'backend.access.show.tabs.user_overview';
+    }
+}
+?>
+
+<h1> {{ $headerLabel }}</h1>
 @endsection
 
 @section('content')
 <div class="box box-success">
     <div class="box-header with-border">
-        @if (count($user->roles) > 0)
-        @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
-        <h3 class="box-title">{{ trans('labels.backend.access.users.business_view') }}</h3>
-        @elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
-        <h3 class="box-title">{{ trans('labels.backend.access.users.view') }}</h3>
-        @elseif(in_array(config('constant.inverse_user_type.Administrator'), array_column($user->roles->toArray(), 'id')))
-        <h3 class="box-title">View Admin</h3>
-        @elseif(in_array(config('constant.inverse_user_type.Support'), array_column($user->roles->toArray(), 'id')))
-        <h3 class="box-title">View Support</h3>
-        @endif
-        @endif
+        <h3 class="box-title">{{ $boxTitle }}</h3>
 
         <div class="box-tools pull-right">
             @include('backend.access.includes.partials.user-header-buttons')
@@ -39,7 +39,7 @@
     </div><!-- /.box-header -->
 
     <div class="box-body">
-        
+
         <div role="tabpanel">
 
             <!-- Nav tabs -->
@@ -56,7 +56,7 @@
             <div class="tab-content">
 
                 <div role="tabpanel" class="tab-pane mt-30 active" id="overview">
-                    @include('backend.access.show.tabs.overview')
+                    @include($overViewtab)
                 </div><!--tab overview profile-->
 
                 <div role="tabpanel" class="tab-pane mt-30" id="history">

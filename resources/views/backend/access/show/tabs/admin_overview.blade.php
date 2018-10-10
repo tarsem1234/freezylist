@@ -1,4 +1,4 @@
-{{ dump($user->user_profile ) }}
+{{ dump($user ) }}
 <table class="table table-striped table-hover">
     <tr>
         <th>{{ trans('labels.backend.access.users.tabs.content.overview.avatar') }}</th>
