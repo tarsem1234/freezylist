@@ -99,20 +99,16 @@
                     <p>
                         The results... see for yourself! Sign-up below or simply navigate via the links below to the service we can assist you with.
                     </p>
-                    <div class="bottom-para-btns btns-green-blue">
-                        <a href="" class="btn-blue">Consumer Sign-Up</a>
-                        <a href="" class="btn-green">Business Sign-Up</a>
-                    </div>
+                    <?php if (!Auth::check()) { ?>
+                        <div class="col-sm-12 col-xs-12 btn-sign-up">
+                            <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Consumer Sign-Up</a>
+                            <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Business Sign-Up</a>
+                        </div>
+                    <?php } ?>
                     <p>
                         <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? - Why? Well that’s a long story... See our Blog for more details.</span>
                     </p>
                 </div>
-                <?php if (!Auth::check()) { ?>
-                    <div class="col-sm-12 col-xs-12 btn-sign-up">
-                        <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Signup For User </a>
-                        <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Signup For Business</a>
-                    </div>
-                <?php } ?>
             </div>
         </div>   
     </div>    
