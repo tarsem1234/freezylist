@@ -637,6 +637,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
+    
+//    $('.fb-share-button').onclick = function() {
+//        FB.ui({
+//            method: 'share',
+//            display: 'popup',
+//            href: 'https://developers.facebook.com/docs/',
+//        }, function(response){});
+//    }
     var events = <?= $property->availability ?>;
     var eventGroups = <?= $property->availability->groupBy('date') ?>;
     var selectedEvent = [];

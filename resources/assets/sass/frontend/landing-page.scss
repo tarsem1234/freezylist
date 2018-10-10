@@ -270,7 +270,7 @@ body {
 }
 .welcome-freezylist-row {
     background-color: #000;
-    padding-bottom: 60px;      
+    padding-bottom: 15px;      
     .container {  
         width:100%;
         .welcome-freezylist {
@@ -297,6 +297,19 @@ body {
                     margin-bottom: 0;
                     padding-top: 10px;
                     width: 80%;
+                    p {
+                        float: left;
+                        width: 100%;
+                        span {
+                            display: block;
+                        }
+                        span.para-blue {
+                            color: #47b8de;
+                        }
+                        span.para-green {
+                            color: #9cb818;
+                        }
+                    }
                 }
                 .btn-sign-up {
                     a {
@@ -304,7 +317,7 @@ body {
                         font-weight: 400;
                         border-radius: 22px;
                         padding: 10px 30px;
-                        margin-top: 20px;
+                        margin-bottom: 20px;
                     }
                     .btn-user {
                         background-color: rgb(39, 187, 227);
