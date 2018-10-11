@@ -83,9 +83,9 @@
                         <h5> (g) ITEMS INCLUDED OR EXCLUDED:: </h5><p>Included, if present, as part of the property sale: all real estate, buildings, improvements, appurtenances (rights and privileges), and <b>fixtures</b>. Fixtures include all things which are attached to the structure(s) by nails, screws, or other permanent fasteners, including, but not limited to all of the following, if present: attached light fixtures and bulbs, ceiling fans, attached mirrors; heating and cooling equipment and thermostats; plumbing fixtures and equipment; all doors and storm doors; all windows, screens, and storm windows; all window treatments (draperies, curtains, blinds, shades, etc.) and hardware; all wall-to-wall carpet; all built-in kitchen appliances and stove; all bathroom fixtures; gas logs, fireplace doors and attached screens; all security system components and controls; garage door openers and all remote controls; swimming pool and its equipment; awnings; permanently installed outdoor cooking grills; all fencing, landscaping and outdoor lighting; and mail boxes. Other items included in the sale:</p>
                         <textarea type="text" id="optional_message" class="form-control text-height" required="" readonly="readonly">{{$offer->sellerQuestionnaire->household_items??""}}</textarea>
                         <label>Items that are not included in the sale</label>
-                        <input class="form-control" name="not_included_insale" type="text" readonly="readonly" value="{{$offer->saleAgreement->not_included_insale??""}}">
+                        <input class="form-control" name="not_included_insale" type="text" value="{{$offer->saleAgreement->not_included_insale??""}}">
                         <label>Leased items</label>
-                        <input class="form-control" name="leased_items" type="text" readonly="readonly" value="{{$offer->saleAgreement->leased_items??""}}">
+                        <input class="form-control" name="leased_items" type="text" value="{{$offer->saleAgreement->leased_items??""}}">
                         
                      </div><!--col-md-12-->
                   </div>

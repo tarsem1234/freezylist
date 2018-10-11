@@ -24,31 +24,41 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p><b>1. </b> This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
-                                    <label>Seller(s): </label>
-                                    <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
+                                    <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
+                                    <label>Seller(s):  </label>
+                                    <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->seller)}} {{ (isset($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     <label>Buyer(s):  </label>
-                                    <input type="text" class="form-control" id="" name="seller[]" value="" readonly="readonly"> 
+                                    <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->buyer)}} {{ (isset($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                                     <p>Related to the occupancy of the following property located at:</p>
                                     <div class="form-group">
                                         <label>Address: </label>
-                                        <input id="formatted_address" class="form-control"  name="address" readonly="readonly">   
+                                       @if(isset($sellerQuestionnaire->saleOffer->property))
+                                       <input id="formatted_address" class="form-control" value="{{$sellerQuestionnaire->saleOffer->property->street_address}}" readonly="readonly">
+                                       @else
+                                       <input id="formatted_address" class="form-control" readonly="readonly">
+                                       @endif
                                     </div>
-                                    <div class="form-group"> 
-                                        <label>city: </label>
-                                        <input id="city" class="form-control"  name="city" type="text" readonly="readonly">                                          
+                                    <?php
+                                    if (isset($sellerQuestionnaire->saleOffer->property->city_id)) {
+                                       $city = city($sellerQuestionnaire->saleOffer->property->city_id);
+                                    }
+                                    ?>
+                                    <div class="form-group">
+                                        <label>City: </label>
+                                       <input id="city" class="form-control" type="text" value="{{isset($city)?$city->city:""}}" readonly="readonly">
                                     </div>
-                                    <div class="form-group"> 
+
+                                    <div class="form-group">
                                         <label>State: </label>
-                                        <input id="state" class="form-control"  name="state" type="text" readonly="readonly">                                           
+                                       <input id="state" class="form-control" type="text" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->city_id) ? findState($sellerQuestionnaire->saleOffer->property->state_id):"" }}">
                                     </div>
                                     <div class="form-group">
                                         <label>Zip Code: </label>
-                                        <input id="postal_code" class="form-control" min="0" name="zip_code" type="number" readonly="readonly">                                          
+                                       <input id="postal_code" class="form-control" min="0"  type="number" readonly="readonly" value="{{ isset($sellerQuestionnaire->saleOffer->property->zip_code_id) ? findZipCode($sellerQuestionnaire->saleOffer->property->zip_code_id):"" }}">
                                     </div>
 
-                                </div><!--col-md-12-->
+                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
@@ -58,7 +68,7 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
+                                    <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{round($days)??""}}" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
@@ -78,58 +88,119 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p> <b>7.</b> Rent shall be at the rate of $ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="perday" value="" readonly="readonly"></span>
+                                    <p> <b>7.</b> Rent shall be at the rate of $ <span class="text-readonly">
+                                        <input type="text" class="readonly" id="text-form-input" value="<?php
+                                            if (isset($currentMortgage)) {
+                                               echo $currentMortgage;
+                                            }
+                                      ?>" name="perday" readonly="readonly"></span>
                                     per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:<br>
-                                    <input type="radio" id="will" value="Yes" name="" disabled="disabled">
-                                    <label for="will">Yes</label>
-                                    <input type="radio" id="will-not" value="" name="" checked="checked">
-                                    <label for="will-not">No</label>
+                                    <input type="radio" id="will" value="" name=""<?php
+                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.Yes')) {
+                                           ?>
+                                     checked="checked" <?php } ?>  disabled="disabled">
+                                    <label for="will">Will</label>
+                                    <input type="radio" id="will-not" value="" name="" <?php
+                           if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No')) {
+                              ?>
+                                     checked="checked" <?php } ?> >
+                                    <label for="will-not">Will not be</label>
                                     Will Not  be refunded to Seller.</p>
                                 </div>
                             </div> 
                             <div class="form-group">
-                                <div class="col-md-12">                     
+                                <div class="col-md-12">
+                                    <?php
+                                    if (isset($currentMortgage) && $currentMortgage) {
+                                       if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->additional_charge == config('constant.inverse_common_yes_no.Yes')) {
+                                          $additional_charge = $currentMortgage * 125 / 100;
+                                       } else {
+                                          $additional_charge = $currentMortgage;
+                                       }
+                                    }
+                                    ?>
                                     <p><b>8.</b> Should Seller not timely surrender possession  of the Property to Buyer, Seller shall be subject to eviction and shall be additionally liable to Buyer for payment of $  
-                                    <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="perday" value="" readonly="readonly"></span>
+                                    <span class="text-readonly">
+                                        <input type="text" class="readonly" id="text-form-input" value="{{isset($additional_charge)?round($additional_charge):""}}" readonly="readonly">
+                                    </span>
                                     per day from and after the Term, until possession is delivered to Buyer.</p>
                                 </div><!--col-md-12-->
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <p><b>9.</b> Water and sewer charges incurred during Seller's occupancy shall be paid by:<br>
-                                    <input type="radio" id="incurred yes" name="incurred electricpaidby"  value="incurred Buyer" disabled="disabled">
+                                    <input type="radio" id="incurred yes" <?php
+                           if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
+                              ?>
+                                     checked="checked" <?php } ?> disabled="disabled">
                                     <label for="incurred yes">Buyer</label>
-                                    <input type="radio" id="incurred no" name="incurred electricpaidby"  value="incurred Seller" checked="checked">
+                                    <input type="radio" id="incurred no" <?php
+                           if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
+                              ?>
+                                     checked="checked" <?php } ?> disabled="disabled">
                                     <label for="incurred no">Seller  </label></p>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <p><b>10.</b> Electric and gas service incurred during Seller's occupancy shall be paid by:</br>
-                                        <input type="radio" id="electricpaidbyyes" name="electricpaidby"  value="Buyer" disabled="disabled">
+                                        <input type="radio" id="electricpaidbyyes" <?php
+                           if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.Yes')) {
+                              ?>
+                                     checked="checked" <?php } ?> disabled="disabled">
                                     <label for="electricpaidbyyes">Buyer</label>
-                                    <input type="radio" id="electricpaidbyno" name="electricpaidby"  value="Seller" checked="checked">
+                                    <input type="radio" id="electricpaidbyno" <?php
+                           if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
+                              ?>
+                                     checked="checked" <?php } ?> disabled="disabled">
                                     <label for="electricpaidbyno">Seller  </label>
                                     Arrangements for the final reading and payments for said utilities and services shall be made by both parties.<p>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p><b>11.</b> <input type="radio" id="payBuyer" name="waterpaidby"  value="Buyer" disabled="disabled">
-                                    <label for="payBuyer">Will</label>
-                                    <input type="radio" id="paySeller" name="waterpaidby"  value="Seller" checked="checked">
-                                    <label for="paySeller">Will Not</label>
-                                    Will Not  maintain and pay the cost of (1) a Seller's "Renters Policy" covering Seller's personal property on the Property and (2)
-                                    <input type="radio" id="costBuyer" name="waterpaidbyr"  value="Buyer" disabled="disabled">
-                                    <label for="costBuyer">Will</label>
-                                    <input type="radio" id="costSeller" name="waterpaidbyr"  value="Seller" checked="checked">
-                                    <label for="costSeller">Will Not</label>
-                                    maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).</p>
+                                    <p><b>11. </b>
+                                        <input type="radio" id="payBuyer" name=""<?php
+                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.Yes')) {
+                                           ?>
+                                                  checked="checked" <?php } ?> disabled="disabled">
+                                        <label for="payBuyer">Will</label>
+                                        <input type="radio" id="paySeller" name="waterpaidby"
+                                        <?php
+                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.No')) {
+                                           ?>
+                                                  checked="checked" <?php } ?> disabled="disabled">
+                                        <label for="paySeller">Will Not</label>
+                                        Will Not  maintain and pay the cost of (1) a Seller's "Renters Policy" covering Seller's personal property on the Property and (2)
+                                        <input type="radio" id="costBuyer" name=""  <?php
+                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.Yes')) {
+                                           ?>
+                                                  checked="checked" <?php } ?> value="Buyer" disabled="disabled">
+                                        <label for="costBuyer">Will</label>
+                                        <input type="radio" id="costSeller" name="waterpaidbyr" <?php
+                                        if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.No')) {
+                                           ?>
+                                                  checked="checked" <?php } ?>  disabled="disabled">
+                                        <label for="costSeller">Will Not</label>
+                                        maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).
+                                     </p>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <p><b>12.</b> Seller agrees that a security deposit in the amount of  $  <span class="text-readonly"><input type="text" class="readonly" id="" name="security_deposit" value="" readonly="readonly"></span>                                            
+                                    <p><b>12.</b> Seller agrees that a security deposit in the amount of  $  
+                                        <span class="text-readonly">
+                                            <?php
+                                            if (isset($savedQuestionSellerPostClosing)) {
+                                               if ($savedQuestionSellerPostClosing->refundable_security == config('constant.inverse_common_yes_no.Yes')) {
+                                                  $deposit_security = $savedQuestionSellerPostClosing->current_mortgage * 1.5;
+                                               } else {
+                                                  $deposit_security = $savedQuestionSellerPostClosing->current_mortgage;
+                                               }
+                                            }
+                                            ?>
+                                            <input type="text" class="readonly" value="{{$deposit_security??0}}" readonly="readonly">
+                                        </span>
                                     will be held by the Buyer from Closing until Seller vacates the Property. The security deposit shall be held and disbursed pursuant to the laws of the state. Generally, within one month after the Term of this Agreement.</p>
                                 </div>
                             </div>
@@ -141,16 +212,15 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <p> <b>14. <label>ADDITIONAL PROVISIONS:</label> </p>  
-                                    <textarea rows="2" type="text" class="form-control text-height" id="" name="additional_provisions"></textarea>
+                                    <textarea rows="2" type="text" class="form-control text-height" disabled="disabled">{{$savedQuestionSellerPostClosing->additional_provisions??""}}</textarea>
                                 </div>
                             </div>
-                                <div class="col-sm-12">
-                                    <div class="btns-green-blue">
-                                        <a href="#" class="button btn btn-blue">Next</a>
-                                    </div>
+                            <div class="col-sm-12">
+                                <div class="btns-green-blue">
+                                    <a href="{{route('frontend.purchaseAgreementByBuyer')}}" class="button btn btn-blue">Next</a>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>

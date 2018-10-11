@@ -20,19 +20,25 @@
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
+                                <label>Address</label>
                                     <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->property->street_address??""}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
+                                <label>City</label>
                                     <input id="city" class="form-control" placeholder="City" name="city" type="text" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
                                 </div>
 
                                 <div class="form-group">
+                                    <label>State</label>
                                     <input id="state" class="form-control" placeholder="State" name="state" type="text" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
+                                    <label>Zip Code</label>
                                     <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{ findZipCode($offer->property->zip_code_id) }}" name="zip_code" type="number" readonly="readonly">
                                 </div>
+                                <label>Buyer Name</label>
                                 <input type="text" class="form-control" id="" name="bname" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
+                                <label>Seller Name</label>
                                 <input type="text" class="form-control" id="" name="sname" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
                                 <h5>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</h5>
                             </div><!--col-md-12-->

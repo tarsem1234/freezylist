@@ -30,7 +30,7 @@
                             ?>
                             <tr>
                             <td><p><strong>Seller Full Name(s) :</strong><span class=""> 1.  {{getFullName($offer->seller)}}
-                                        @if(isset($sellerPartners))
+                                        @if(isset($sellerPartners) && !empty($sellerPartners))
                                         @foreach($sellerPartners as $key=>$partner)
                                         <span class="">  {{$key+2}}.  {{getSinglePartnerName($sellerPartners)}}</span>
                                         @endforeach
@@ -38,7 +38,7 @@
                             </tr>
                             <tr>
                             <td><p><strong>Buyer Full Name(s) :</strong> <span class="">1.  {{getFullName($offer->buyer)}}
-                                        @if(isset($buyerPartners))
+                                        @if(isset($buyerPartners)  && !empty($sellerPartners))
                                         @foreach($buyerPartners as $key=>$partner)
                                         <span class="">  {{$key+2}}.  {{getSinglePartnerName($buyerPartners)}}</span>
                                         @endforeach

@@ -45,18 +45,12 @@
                                                         <tbody>
                                                             @foreach($rentOffers as $offer)
                                                             <tr>
-                                                                <?php if ($offer->sent_offer_user->user_profile) { ?>
-
-                                                                    <td>{{ $offer->sent_offer_user->user_profile->full_name }}</td>
-                                                                <?php } else if ($offer->sent_offer_user->business_profile) { ?>
-                                                                    <td>{{ $offer->sent_offer_user->business_profile->company_name }}</td>
-                                                                <?php } elseif ($offer->sent_offer_user) { ?>
-                                                                    <?php
-                                                                } else {
-                                                                    echo "NA";
-                                                                }
-                                                                ?>
-                                                                <td>{{ $offer->rent_price??"NA"}}</td>
+                                                                <td>{{ getFullName($offer->sent_offer_user) }}</td>
+                                                                <?php if(count($offer->rent_counter_offers) > 0) { ?>
+                                                                <td><?php echo $offer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                                <?php } else {?>
+                                                                <td>{{ $offer->rent_price??"NA" }}</td>
+                                                                <?php } ?>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                                 <td>{{ (isset($offer->property) && $offer->property) ? config('constant.property_type.'.$offer->property->property_type) :"NA" }}</td>
                                                                 <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
@@ -99,19 +93,13 @@
                                                         <tbody>
                                                             @foreach($saleOffers as $offer)
                                                             <tr>
-                                                                <?php if ($offer->property_sender_user->user_profile) { ?>
+                                                                <td>{{ getFullName($offer->property_sender_user) }}</td>
+                                                                <?php if(count($offer->sale_counter_offers) > 0) { ?>
+                                                                <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                                <?php } else { ?>
+                                                                <td>{{ $offer->tentative_offer_price??"NA" }}</td>
+                                                                <?php } ?>
 
-                                                                    <td>{{ $offer->property_sender_user->user_profile->full_name }}</td>
-                                                                <?php } else if ($offer->property_sender_user->business_profile) { ?>
-                                                                    <td>{{ $offer->property_sender_user->business_profile->company_name }}</td>
-                                                                <?php } elseif ($offer->property_sender_user) { ?>
-                                                                    {{$offer->property_sender_user}}
-                                                                    <?php
-                                                                } else {
-                                                                    echo "NA";
-                                                                }
-                                                                ?>
-                                                                <td>@if($offer->tentative_offer_price){{ $offer->tentative_offer_price }} @else NA @endif</td>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                                 <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                                 <td>{{ config('constant.offer_status.'.$offer->status)}}</td>

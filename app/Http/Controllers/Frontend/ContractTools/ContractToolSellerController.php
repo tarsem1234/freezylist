@@ -16,9 +16,12 @@ use App\Models\RentOffer;
 use App\Models\UpdateSaleAgreementBysellerContract;
 use App\Models\SellerQuestionnaire;
 use App\Models\QuestionSellerPostClosing;
+use App\Mail\Frontend\SaleAgreementLandlordMailing;
+use App\Services\EmailLogService;
 use Session;
 use Auth;
 use Carbon\Carbon;
+use Mail;
 
 class ContractToolSellerController extends Controller
 {
@@ -191,9 +194,45 @@ class ContractToolSellerController extends Controller
 
     public function thankyouPurchaseAgreement()
     {
+        $offerArray = Session::get('OFFER');
+        $offer = SaleOffer::where('id',$offerArray['offer_id'])->first();
+
+        $to           = $offer->buyer->email;
+        $emailSubject = "Freezylist : Submitted the Sale Agreement";
+//        $userName     = getFullName(getPartnerProfile($offer->sender_id));
+        $userName     = getFullName($offer->buyer);
+        $sender       = getFullName($offer->seller);
+        $emailBody    = "Hello".$userName.", " . $sender.  " submitted the sale agreement for the property which you have offered, Kindly review and Submit your details.";
+        $view         = "frontend.offer.seller_sale_agreement_mail";
+        $emailLinks   = $this->_generateEmailLink($offer);
+
+        Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender,
+            $emailSubject, $emailBody, $emailLinks['viewOfferLink'],
+            $emailLinks['propertyLink'], $view));
+
+        $saveLog = new EmailLogService();
+        $saveLog->saveLog($offer->property->id,
+            $offer->sender_id,
+            $offer->owner_id, $emailSubject, $emailBody,
+            config('constant.property_type.'.$offer->property->property_type),
+            url()->previous());
+
+
         Session::forget('OFFER');
+        Session::forget('PROPERTY');
 
         return view('frontend.contract_tools.thankyou_purchase_agreement');
+    }
+    private function _generateEmailLink($offer)
+    {
+        $viewOfferLink = route('frontend.sent.view.offer',
+            ['offer_id' => $offer->id,
+            'type' => $offer->property->property_type,
+            'property_id' => $offer->property->id,
+            'owner_id' => $offer->owner_id]);
+        $propertyLink  = route('frontend.propertyDetails',
+            $offer->property->id);
+        return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request,
@@ -880,6 +919,52 @@ class ContractToolSellerController extends Controller
         return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_seller_necessary_forms');
     }
 
+    public function sdVaFhaThankYouForSeller()
+    {
+        $offerData = Session::get('OFFER');
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id',$offerData['offer_id'])->first();
+        $sellerQues = SellerQuestionnaire::where('offer_id',$offerData['offer_id'])->first();
+
+        if($sellerQues->houseowners_associations == 1 && $postClosingQuestion){
+        return view('frontend.contract_tools.sale.seller.sd_va_fha_thank_you_for_seller');
+        }
+        return view('frontend.contract_tools.sale.seller.sd_post_closing_thankyou_by_seller');
+    }
+
+    public function sdPostClosingOccupancyAgreementBySeller()
+    {
+        $offerData = Session::get('OFFER');
+        $offer = SaleOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        },'signatures' => function($query) use($offerData){
+                            $query->where('offer_id',$offerData['offer_id'])
+                                ->where('signature_type',
+                                config('constant.inverse_signature_type.post closing occupancy agreement'));
+                        }])->first();
+            $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
+                    ->with('saleOffer')->first();
+            $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
+                    ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                        'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                        'saleOffer.property'])->first();
+            $currentDate         = date('Y-m-d');
+            $days = $currentMortgage = null;
+            if ($sellerQuestionnaire) {
+                $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate))
+                    / (60 * 60 * 24);
+                $days = $days - 30;
+            }
+            if ($savedQuestionSellerPostClosing) {
+                $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage
+                    / 30;
+            }
+            return view('frontend.contract_tools.sale.seller.sd_post_closing_occupancy_agreement_by_seller',
+                compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire',
+                    'days', 'currentMortgage','offer'));
+    }
+
     public function sdVaFhaloanAddendumBySeller()
     {
         $offerArray = Session::get('OFFER');
@@ -896,9 +981,13 @@ class ContractToolSellerController extends Controller
             return view('frontend.contract_tools.sale.sign_documents.sd_VA_FHA_loan_addendum_by_seller',
                 compact('offer'));
         }
-        dd('sdVaFhaloanAddendumBySeller');
+            return view('frontend.contract_tools.sale.sign_documents.sd_VA_FHA_loan_addendum_by_seller');
     }
 
+    public function sdPostClosingThankyouBySeller()
+    {
+        return view('frontend.contract_tools.sale.seller.sd_post_closing_thankyou_by_seller');
+    }
     public function sdSaleAgreementReviewBySeller()
     {
         return view('frontend.contract_tools.sale.sign_documents.sd_sale_agreement_review');
@@ -932,6 +1021,125 @@ class ContractToolSellerController extends Controller
 
     public function sdThankyouPurchaseAgreement()
     {
+        $offerData = Session::get('OFFER');
+
+        $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
+                'sellerQuestionnaire','buyerQuestionnaire', 'seller','buyer', 'signatures'])->first();
+        $sender = getFullName(Auth::user());
+        if (!empty($offer->sellerQuestionnaire->partners)) {
+//            $completed   = $incompleted = 0;
+            $partners    = explode(',', $offer->sellerQuestionnaire->partners);
+
+            $count = 0;
+            foreach ($partners as $partner) {
+                $partnerProfile = getPartnerProfile($partner);
+//                $incomplete     = false;
+                $signed         = false;
+                foreach ($offer->signatures as $signature) {
+                    if ($signature->user_id == $partner &&
+                        $signature->signature_type == config('constant.inverse_signature_type.sale agreement')) {
+                        $count++;
+                        $signed = true;
+                    }
+                }
+
+                if (($partnerProfile->user_profile || $partnerProfile->business_profile)
+                    && !$signed) {
+                    $to           = $partnerProfile->email;
+                    $userName     = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Seller completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '.$sender." has signed property sale agreement. Please view and sign the documents. Thank You";
+                    $view         = "frontend.offer.partner_contract_tool_sale_agreement_mail";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view));
+                } else {
+                    if ($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
+                        $signupLink = route('frontend.userCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                    } else {
+                        $signupLink = route('frontend.businessCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                    }
+                    $to           = $partnerProfile->email;
+                    $userName     = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Seller completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '.$sender." has signed property sale agreement. Please complete your signup process and proceed with sign document process. Thank You";
+                    $view         = "frontend.offer.partner_contract_tool_sale_agreement_mail";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view, $signupLink));
+                }
+
+                $saveLog = new EmailLogService();
+                $saveLog->saveLog($offer->property->id, $offer->sender_id,
+                    $offer->owner_id, $emailSubject, $emailBody,
+                    config('constant.property_type.'.$offer->property->property_type),
+                    url()->previous());
+
+                if ($count == count($partners)) {
+                    //mail send to landlord.
+                    $to           = $offer->buyer->email;
+                    $userName     = getFullName($offer->buyer);
+                    $emailSubject = "Freezylist : Seller completed the sign document process";
+                    $emailBody    = "Hello ".$userName.', '. $sender ." and their partner signed property sale agreement. Thank You";
+                    $view         = "frontend.offer.seller_completed_sale_agreement";
+                    $emailLinks   = $this->_generatePartnersEmailLink($offer);
+
+                    $viewOfferLink = route('frontend.recieved.view.offer',
+                    ['offer_id' => $offer->id,
+                    'type' => config('constant.property_type.'.$offer->property->property_type),
+                    'property_id' => $offer->property->id,
+                    'owner_id' => $offer->owner_id]);
+                    $emailLinks['viewOfferLink'] = $viewOfferLink;
+
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                        $sender, $emailSubject, $emailBody,
+                        $emailLinks['viewOfferLink'],
+                        $emailLinks['propertyLink'], $view));
+
+                    $saveLog = new EmailLogService();
+                    $saveLog->saveLog($offer->property->id, $offer->sender_id,
+                        $offer->owner_id, $emailSubject, $emailBody,
+                        config('constant.property_type.'.$offer->property->property_type),
+                        url()->previous());
+                }
+            }
+            return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
+        } else {
+            // mail to tenant for sign
+            $to           = $offer->buyer->email;
+            $userName     = getFullName($offer->buyer);
+            $emailSubject = "Freezylist : Seller completed the sign document process";
+            $emailBody    = "Hello ".$userName.', '. $sender ." has signed property sale agreement. Thank You";
+            $view         = "frontend.offer.seller_completed_sale_agreement";
+            $emailLinks   = $this->_generateEmailLink($offer);
+
+            Mail::send(new SaleAgreementLandlordMailing($to, $userName,
+                $sender, $emailSubject, $emailBody,
+                $emailLinks['viewOfferLink'],
+                $emailLinks['propertyLink'], $view));
+
+            $saveLog = new EmailLogService();
+            $saveLog->saveLog($offer->property->id, $offer->sender_id,
+                $offer->owner_id, $emailSubject, $emailBody,
+                config('constant.property_type.'.$offer->property->property_type),
+                url()->previous());
+        }
+
         return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
+    }
+
+    private function _generatePartnersEmailLink($offer)
+    {
+        $viewOfferLink = route('frontend.sent.view.offer',
+            ['offer_id' => $offer->id,
+            'type' => $offer->property->property_type,
+            'property_id' => $offer->property->id,
+            'owner_id' => $offer->owner_id]);
+        $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+        return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 }

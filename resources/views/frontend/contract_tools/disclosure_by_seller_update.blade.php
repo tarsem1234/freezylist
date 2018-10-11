@@ -2285,7 +2285,7 @@
                         <div class="form-group">
                             <h5 for="" class="col-sm-12 control-label">Please describe any repairs made by you or any previous owners of which you are aware (attach separate sheets if necessary)?</h5>
                             <div class="col-sm-12">
-                                <textarea rows="2" type="text" required="true" data-msg-required="Please enter repairs of which you are aware" class="form-control text-height" id="" name="any_repairs">{{$property->disclosure->any_repairs??""}}</textarea>
+                                <textarea rows="2" type="text" class="form-control text-height" id="" name="any_repairs">{{$property->disclosure->any_repairs??""}}</textarea>
                                 @if(count($errors->get('any_repairs')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('any_repairs'))}}</span>
                                 @endif

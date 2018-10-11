@@ -63,9 +63,10 @@
                     </div>
                      @include('frontend.contract_tools.include_files.signature_common')
                     <div class="btns-green-blue col-lg-12">
-                        <a href="{{route('frontend.sdSaleAgreementReviewBySeller')}}" class="btn btn-blue">Next</a>
+                        <a href="{{route('frontend.sdVaFhaThankYouForSeller')}}" class="btn btn-blue">Next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
+                <!--sdSaleAgreementReviewBySeller-->
             </div>
         </div><!--</col>-->
     </div><!--</row>-->

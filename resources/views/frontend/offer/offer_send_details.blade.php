@@ -45,11 +45,11 @@
                                                         @foreach($rentOffers as $offer)
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
-                                                             @if(isset($offer->sale_counter_offers) && $offer->sale_counter_offers->first()->counter_offer_price)
-                                                            <td>{{$offer->sale_counter_offers->first()->counter_offer_price}}</td>
-                                                             @else
-                                                            <td>{{$offer->tentative_offer_price??$offer->rent_price??""}}</td>
-                                                             @endif
+                                                             <?php if(count($offer->rent_counter_offers) > 0) { ?>
+                                                            <td><?php echo $offer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php } else { ?>
+                                                            <td>{{ $offer->rent_price??"NA" }}</td>
+                                                            <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
@@ -91,10 +91,9 @@
                                                         @foreach($saleOffers as $offer)
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
-
                                                             <?php if(count($offer->sale_counter_offers) > 0) { ?>
                                                             <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
-                                                            <?php } else {?>
+                                                            <?php } else { ?>
                                                             <td>{{ $offer->tentative_offer_price??"NA" }}</td>
                                                             <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>

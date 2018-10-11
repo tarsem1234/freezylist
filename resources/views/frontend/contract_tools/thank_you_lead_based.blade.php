@@ -14,13 +14,14 @@
          <div class="col-md-9 col-sm-8">
             <div class="nested-div">
                <div class="heading-text">
-                  <h2>Step 4 of 6: Lead-Based Paint Disclosure</h2>
+                  <h2>Step 3 of 6: Lead-Based Paint Disclosure</h2>
                </div>
                <div class="para-text">
-                  <p class="first-child">You are well on your way! </p>
-                  <p> You may also have noticed you skipped a few steps... Do not worry, we customize your documents based on the responses you provide in the questionnaire.</p>                
-                  <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978. </p>
-                  <h5> Please review and complete the form to the best of your knowledge.</h5>
+                  <p class="first-child">The Lead-Based Paint disclosure is a required document for homes built prior to 1978.</p>
+                  <p>The EPA provides an informative brochure on the potential effects of Lead-Based Paint exposure- Please read the attached brochure on the following document.</p>
+                  <ul>
+                     <li>Please review the seller's remarks and complete the form to the best of your knowledge.</li>
+                  </ul>
                </div>
                <div class="btns-green-blue">
                   <a href="{{route('frontend.leadBasedPaintHazards')}}" class="btn btn-blue">Next</a>

@@ -68,7 +68,7 @@
                   </div>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="contract" value="{{round($days)??""}}" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
+                        <p><b>3.</b> Seller shall retain possession of the Property from date of Closing to <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{round($days)??""}}" readonly="readonly"></span> days subsequent to Closing as set forth in the Contract (Term).</p>
                      </div><!--col-md-12-->
                   </div>
                   <div class="form-group">
@@ -199,11 +199,10 @@
                               ?>
                                      checked="checked" <?php } ?>  value="Seller">
                            <label for="costSeller">Will Not</label>
-                           maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).</p>
+                           maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).
+                        </p>
                      </div>
                   </div>
-
-                  <?php ?>
 
                   <div class="form-group">
                      <div class="col-md-12">
@@ -243,7 +242,7 @@
                   <div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                           <button type="submit" class="button btn btn-blue">Next</button>
+                            <a href="#" class="button btn btn-blue">Next</a>
                         </div>
                      </div>
                   </div>

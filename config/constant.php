@@ -501,6 +501,7 @@ return[
         3 => 'advisory to buyers and sellers',
         4 => 'sale agreement',
         5 => 'VA FHA loan addendum',
+        6 => 'post closing occupancy agreement',
     ],
     'inverse_signature_type' => [
         'lead based' => 1,
@@ -508,6 +509,7 @@ return[
         'advisory to buyers and sellers' => 3,
         'sale agreement' => 4,
         'VA FHA loan addendum' => 5,
+        'post closing occupancy agreement' => 6,
     ],
     'signature_type_rent' => [
         1 => 'lead based',

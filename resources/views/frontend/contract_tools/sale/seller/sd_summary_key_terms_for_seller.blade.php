@@ -19,8 +19,8 @@
                                 <td><p><strong>Listing Type :</strong> <span> {{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
                             <?php
-                            if (isset($offer->sellerQuestionnaire->joint_cowners)
-                                && !empty($offer->sellerQuestionnaire->joint_cowners)) {
+                            if (isset($offer->sellerQuestionnaire->partners)
+                                && $offer->sellerQuestionnaire->partners) {
                                 $partners = explode(',',
                                     $offer->sellerQuestionnaire->partners);
                             }
@@ -36,10 +36,16 @@
                                         </span>
                                     </p></td>
                             </tr>
+                            <?php
+                            if (isset($offer->buyerQuestionnaire->partners)
+                                && $offer->buyerQuestionnaire->partners) {
+                                $partners = explode(',',$offer->buyerQuestionnaire->partners);
+                            }
+                            ?>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        <span>{{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
+                                        <span>1. {{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
                                         @if(isset($partners))
                                         @foreach($partners as $key=>$partner)
                                         <span class="">  {{$key+2}}.  {{$partner}}</span>
