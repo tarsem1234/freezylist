@@ -1,5 +1,6 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
+<meta property="og:description" content="Challenging word problems for gifted elementary students" />
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 {{ Html::style(mix('css/sale-rent-search.css')) }}
@@ -13,8 +14,7 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.async = true;
-        js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1';
+        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1&appId=251462508896938';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
 </script>
