@@ -4,6 +4,7 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
+{{dump($errors)}}
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">   
     <div class="container">
         <div class="content">

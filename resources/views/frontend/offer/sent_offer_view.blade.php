@@ -33,7 +33,7 @@
                 <table class="summary">
                     <tbody>
                         <tr>
-                            @if(isset($offer->sale_counter_offers) && $offer->sale_counter_offers->first()->counter_offer_price)
+                            @if(isset($offer->sale_counter_offers->first()->counter_offer_price))
                             <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
                             @else
                             <td><p><strong>Offer Price :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>

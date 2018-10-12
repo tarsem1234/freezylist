@@ -84,12 +84,9 @@ class OfferRequest extends Request
                     'contingencies_explain' => 'required',
                 ];
             }
-//            if ($this->qualification_documents == "Pre Qualified" || $this->qualification_documents
-//                == "Pre-Approved") {
-//                $rules += [
-//                    'userfile' => 'required|mimes:pdf',
-//                ];
-//            }
+                $rules += [
+                    'userfile' => 'mimes:pdf,doc,dot,jpg,jpeg,png',
+                ];
             if ($this->qualification_documents == "Cash Buyer") {
                 $rules += [
                     'source_of_cash' => 'required',
