@@ -366,7 +366,7 @@
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                         <div class="file-upload__input">Browse</div>
                                                         <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
                                                     </div>
                                                 </div>
                                                 @else
@@ -377,7 +377,7 @@
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                         <div class="file-upload__input">Browse</div>  
                                                         <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+                                                        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
                                                     </div>
                                                 </div>
                                                 @endif
@@ -606,7 +606,7 @@
         <div class="file-upload__input">Browse</div>
         <span class="delete-image">&#10005</span>
         <span class="file_error error">File size is greater than 1MB</span>
-        <span class="dimension_error error">Height and Width must not exceed 1024px.</span>
+        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
     </div>
 </script>
 <script>
@@ -758,7 +758,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             var _URL = window.URL || window.webkitURL;
             for( var j = 0; j < length; j++ ){
                 var tmpImg = $('#upload_photo' + j).siblings('.testtmp');
-                if(tmpImg.height() > 1024 || tmpImg.width() > 1024) {
+                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
                     $('#upload_photo' + j).siblings('.dimension_error').show();
                     imageErrors++;
                 } else {
@@ -790,9 +790,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if(file = this.files[0]) {
                 img = new Image();
                 img.onload = function(){
-                    if(this.width < 1024 && this.height < 1024) {
+                    if(this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
                         changeSelector.siblings('.dimension_error').hide();
-                    } else if(this.width > 1024 || this.height > 1024) {
+                    } else if(this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
                         setTimeout(function(){
                             changeSelector.siblings('.dimension_error').show();
                         }, 1000);

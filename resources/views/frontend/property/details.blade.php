@@ -1,6 +1,11 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
-<meta property="og:description" content="Challenging word problems for gifted elementary students" />
+<meta property="og:url" content="{{ route('frontend.propertyDetails',$property->id) }}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Freezylist" />
+<meta property="og:description" content="@if($property->architechture->describe_your_home){{ $property->architechture->describe_your_home }} @else {{ $notAvailable }}  @endif" />
+<meta property="og:image" content="<?php if(isset($property->images[0]->image)){ ?> {{ asset('storage' . '/' . $property->images[0]->image) }}" <?php } ?> />
+<meta property="fb:app_id" content="251462508896938" />
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 {{ Html::style(mix('css/sale-rent-search.css')) }}
@@ -131,6 +136,7 @@
         <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
             <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
         </div>
+        
         <div class="fb-share-button" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
             <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.propertyDetails',$property->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
         </div> 

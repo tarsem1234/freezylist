@@ -1,5 +1,11 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
+<meta property="og:url" content="{{ route('frontend.vacationDetails',$vacation->id) }}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Freezylist" />
+<meta property="og:description" content="@if($vacation->property_description){{ $vacation->property_description }} @else {{ $notAvailable }} @endif " />
+<meta property="og:image" content="<?php if(isset($vacation->images[0]->image)){ ?> {{ asset('storage' . '/' . $vacation->images[0]->image) }}" <?php } ?> />
+<meta property="fb:app_id" content="251462508896938" />
 @section('after-styles')
 {{ Html::style(mix('css/vacation-search.css')) }}
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -14,8 +20,7 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.async = true;
-        js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1';
+        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1&appId=251462508896938';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
 </script>
