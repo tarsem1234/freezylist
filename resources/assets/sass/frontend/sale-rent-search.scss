@@ -350,8 +350,32 @@ body {
         }
     }
 }
+
+@media screen and (min-width: 1900px) {
+    .map-view {
+        .img-map {
+            width: 58.33%;
+        }
+        .house-images-row {
+            width: 41.6%;
+        }
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .infoW {
+        .infoButtons {
+            padding: 9px 6px;
+        }
+    }
+}
+
 @media screen and (max-width: 767px) {
-    .search-property-row { 
+    .images:after {
+        left: 0;
+        bottom: 40px;
+    }
+    .search-property-row {
         .nested-div {
             .bg-white {
                 .bg-black {
@@ -819,6 +843,18 @@ body {
                                 .beds-baths-row { 
                                     padding: 32px 0;  
                                 }
+                            }
+                        }
+                        .infoW {
+                            height: 98%;
+                            .infoButtons {
+                                padding: 9px 6px;
+                                margin-top: 2px;
+                            }
+                        }
+                        .house-images-row {
+                            .images:after {
+                                left: 0 !important;
                             }
                         }
                     }

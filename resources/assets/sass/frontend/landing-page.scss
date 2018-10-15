@@ -280,10 +280,22 @@ body {
                 color: #ffffff;
                 h3 {
                     font-size: 31.97px;
-                    font-weight: 700;
-                    line-height: 23px;
+                    line-height: 34px;
                     text-align: center;
-                    margin-bottom: 6px;
+                    margin-bottom: 3px;
+                    span {
+                        position: relative;
+                        padding-right: 69px;
+                    }
+                    span:after {
+                        content: "";
+                        position: absolute;
+                        right: 0;
+                        bottom: 6px;
+                        width: 63px;
+                        height: 2px;
+                        background-color: #fff;
+                    }
                 }
                 p {
                     font-size: 13.99px;
@@ -300,14 +312,39 @@ body {
                     p {
                         float: left;
                         width: 100%;
-                        span {
-                            display: block;
-                        }
-                        span.para-blue {
-                            color: #47b8de;
-                        }
                         span.para-green {
                             color: #9cb818;
+                        }
+                    }
+                    .para-blue {
+                        color: #47b8de;
+                    }
+                    ul {
+                        padding: 35px 0;
+                        margin: 0;
+                        clear: both;
+                        li {
+                            display: inline-block;
+                            position: relative;
+                            padding-right: 14px;
+                            font-size: 13.99px;
+                            line-height: 23px;
+                            font-weight: 400;
+                        }
+                        li:after {
+                            content: "";
+                            position: absolute;
+                            right: 6px;
+                            width: 1px;
+                            top: 5px;
+                            bottom: 5px;
+                            background-color: #fff;
+                        }
+                        li:last-of-type {
+                            padding-right: 0;
+                        }
+                        li:last-of-type:after {
+                            display: none;
                         }
                     }
                 }

@@ -84,29 +84,34 @@
         </div>
         <div class="col-sm-12 welcome-freezylist">
             <div class="col-sm-12  col-xs-12 heading-para">
-                <h3>Real Estate Solutions For a New Generation</h3>
-                <p>A FREE &vert; ‘BY OWNER’ FOCUSED &vert; TECHNOLOGY PLATFORM FEATURING EXPANSIVE REAL ESTATE SOLUTONS</p>
+                <h3><span>For</span> By Owner Marketplace & integrated software suite</h3>
+                <p>A FREE &vert; 'BY OWNER' FOCUSED &vert; TECHNOLOGY PLATFORM FEATURING EXPANSIVE REAL ESTATE SOLUTONS</p>
                 <div class="container bottom-para">
                     <p>
-                        We get it, at this point you are thinking… “Every real estate platform says it’s new and innovative, yet they all do the same thing...” right?
-                        Sadly, yes. Most simply list your property for a fee and/or reduced commission. However, we are not typical of the real estate industry.
+                        We created a 'By Owner' Suite of cloud services, featuring full listing options to <span class="para-green">Sell, Rent,</span> or <span class="para-green">Exchange</span> Residential & Vacation properties.
                     </p>
-                    <p>
-                        We focus on real ‘By Owner’ Solutions and help navigate our users directly to the services which best suit their needs:
-                        <span class="para-blue">Buying/Selling &vert; Renting/Leasing &vert; Vacation Rentals/Timeshares &vert; Support Networks & Consumer Reviews &vert; Local Networking &vert; Education &vert; Contract
-                            Automation &vert; Electronic Signatures &vert; Availability and Scheduling Tools &vert; Messaging &vert; Integrated Search &vert; Free Contract Templates</span>
-                    </p>
-                    <p>
-                        The results... see for yourself! Sign-up below or simply navigate via the links below to the service we can assist you with.
-                    </p>
+                    <ul class="para-blue">
+                        <li>Selling & Leasing Contract Automation</li>
+                        <li>Electronic Signatures</li>
+                        <li>Service Provider Networks & Consumer Reviews</li>
+                        <li>Education Platform</li>
+                        <li>Calendar of Availability</li>
+                        <li>Scheduling Tools</li>
+                        <li>Direct Messaging </li>
+                        <li>Integrated Search Functions (Google Maps)</li>
+                        <li>Free Contract Templates</li>
+                    </ul>
                     <?php if (!Auth::check()) { ?>
+                        <p>
+                            The results... sign-up and try it yourself
+                        </p>
                         <div class="col-sm-12 col-xs-12 btn-sign-up">
                             <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Consumer Sign-Up</a>
                             <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Business Sign-Up</a>
                         </div>
                     <?php } ?>
                     <p>
-                        <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? - Why? Well that’s a long story... See our Blog for more details.</span>
+                        <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? - Why? ... See our Blog for more details.</span>
                     </p>
                 </div>
             </div>
@@ -119,14 +124,14 @@
             <div class="img-home-icon">
                 @include('frontend.common-home-icon.common_home_icon')
             </div>
-            <h3 class="heading-para">Recent Listings</h3>
+            <h3 class="heading-para">Real Estate Suite Navigation</h3>
             <div class="bs-example bs-example-tabs" role="tabpanel" data-example-id="togglable-tabs">
                 <ul id="myTab" class="nav nav-tabs nav-tabs-responsive text-center" role="tablist">       
                     <a class="btn btn-sm btn-main active" href="#home" role="presentation" id="home-tab" role="tab" data-toggle="tab" aria-controls="home" aria-expanded="true">
-                        <span class="tab-text">Main</span>
+                        <span class="tab-text">Signature Listing Products</span>
                     </a>           
                     <a href="#profile" class="btn btn-sm btn-main btn-support" role="tab" id="profile-tab" data-toggle="tab" aria-controls="profile">
-                        <span class="tab-text">Support</span>
+                        <span class="tab-text">Supporting Services</span>
                     </a>     
                 </ul>
                 <div id="myTabContent" class="tab-content">

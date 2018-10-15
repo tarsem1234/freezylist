@@ -606,9 +606,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if (file = this.files[0]) {
                 img = new Image();
                 img.onload = function () {
-                    if(this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
+                    if(this.width < 1024 && this.height < 1024 && this.width > 600 && this.height > 315) {
                         changeSelector.siblings('.dimension_error').hide();
-                    } else if(this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
+                    } else if(this.width > 1024 || this.height > 1024 || this.width < 600 || this.height < 315) {
                         setTimeout(function(){
                             changeSelector.siblings('.dimension_error').show();
                         }, 1000);
