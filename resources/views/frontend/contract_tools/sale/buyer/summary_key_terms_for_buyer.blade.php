@@ -105,7 +105,8 @@
                     </div>
                     <div class="lager-content-button">
                         <div class="bottom_btns pull-right btns-green-blue">
-                            <a href="{{route('frontend.sdAdvisoryToBuyersAndSellers')}}" id="proceed-review" class="btn btn-blue">Proceed To Review Documents</a>
+                            <!--<a href="{{route('frontend.sdAdvisoryToBuyersAndSellers')}}" id="proceed-review" class="btn btn-blue">Proceed To Review Documents</a>-->
+                            <a href="{{route('frontend.thankYouAcceptOffer')}}" id="proceed-review" class="btn btn-blue">Proceed To Review Documents</a>
                         </div>
                     </div>
                 </div>

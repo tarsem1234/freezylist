@@ -242,7 +242,7 @@
                   <div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                            <a href="#" class="button btn btn-blue">Next</a>
+                            <button type="submit" class="button btn btn-blue">Next</button>
                         </div>
                      </div>
                   </div>

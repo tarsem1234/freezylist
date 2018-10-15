@@ -95,7 +95,7 @@
                                                 <div class="text-center"> 
                                                     <a href="{{route('frontend.rentEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-                                                    <a href="#" class="btn btn-default link-button5">ADD DISCLOSURE</a>
+                                                    <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
                                                     <a href="{{route('frontend.leadBasedPaintHazardsRent',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
                                                 </div>
                                             </div>

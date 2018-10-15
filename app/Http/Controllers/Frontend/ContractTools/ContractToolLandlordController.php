@@ -159,6 +159,8 @@ class ContractToolLandlordController extends Controller
         }
         $rentAgreement                = new RentAgreement;
         $rentAgreement->rent_offer_id = $offerArray['offer_id'];
+        $rentAgreement->user_id       = Auth::id();
+        $rentAgreement->landlord_contract_tool_status       = 1;
 
         if ($rentAgreement->save()) {
             $agreementAddress = new AgreementAddressService;
@@ -173,15 +175,14 @@ class ContractToolLandlordController extends Controller
             $emailSubject = "Freezylist : Landlord Submitted the Rent Agreement";
             $view = "frontend.offer.landlord_rent_agreement_mail";
             $emailLinks = $this->_generateEmailLink($rentAgreement);
-
-            Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view));
+            $signupLink = null;
+            Mail::send(new SaleAgreementLandlordMailing($to,$userName, $sender, $emailSubject,$emailBody,$emailLinks['viewOfferLink'],$emailLinks['propertyLink'],$view,$signupLink));
 
             $saveLog = new EmailLogService();
             $saveLog->saveLog($rentAgreement->offer->property->id,$rentAgreement->offer->buyer_id, $rentAgreement->offer->owner_id,
                 $emailSubject, $emailBody,
                 config('constant.property_type.'.$rentAgreement->offer->property->property_type),
                 url()->previous());                                                             //Save auto email logs.
-
             return redirect()->route('frontend.thankyouLeaseAgreementLandlord');
         }
         return redirect()->back();

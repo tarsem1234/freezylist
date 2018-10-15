@@ -33,11 +33,11 @@
                 <table class="summary">
                     <tbody>
                         <tr>
-                            @if(isset($offer->sale_counter_offers->first()->counter_offer_price))
+                            <?php if(count($offer->sale_counter_offers)>0) { ?>
                             <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
-                            @else
+                            <?php } else { ?>
                             <td><p><strong>Offer Price :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
-                            @endif
+                            <?php } ?>
                         </tr>
                         <tr>
                             <td><p><strong>Listing Type :</strong> <span> {{ config('constant.property_type.'. $offer->property->property_type)??"NA" }} </span> </p>
@@ -77,7 +77,7 @@
                             <td colspan="2">
                                 <p><strong>Attached Qualification Document :</strong>&nbsp;
                                     @if( $offer->doc_path)
-                                    <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" class="download_btn">Download</a>
+                                    <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" target="_blank" class="download_btn">Download</a>
                                     @else
                                     <span>NA</span>
                                     @endif
@@ -90,7 +90,11 @@
                 <table class="summary">
                     <tbody>
                         <tr>
-                            <td><p><strong>Tentative Rent/Month Price Offer : </strong> <span> {{  $offer->rent_price??"NA" }} </span></p></td>
+                            <?php if(count($offer->rent_counter_offers)>0) { ?>
+                                <td><p><strong>Offer Price :</strong> <span>{{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
+                            <?php } else { ?>
+                                <td><p><strong>Tentative Rent/Month Price Offer : </strong> <span> {{  $offer->rent_price??"NA" }} </span></p></td>
+                            <?php } ?>
                         </tr>
                         <tr>
                             <td><p><strong>Listing Type :</strong> <span> {{ config('constant.property_type.'. $offer->property->property_type)??"NA" }} </span> </p>
@@ -148,24 +152,37 @@
                     </tbody>
                 </table>
                 @endif
-
                 <div class="bottom_btns pull-right">
-                    @if($isAgreement && (!$isSellerSigned || $isTenantSigned))
+                    <?php if($offer->property->property_type == config('constant.inverse_property_type.Sale')) { ?>
+
+                    @if($isBothAgreement && !$isSellerSigned && !in_array(config('constant.inverse_signature_type.sale agreement'), array_column($offer->signatures->toArray(), 'signature_type')))
+                        <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
+                    @elseif(!$isSellerSigned && in_array(config('constant.inverse_signature_type.sale agreement'), array_column($offer->signatures->toArray(), 'signature_type')))
+                        <p class="pull-left text-danger offer-wait-msg">Please wait for seller to sign the contract documents.</p>
+                    @endif
+                    <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')
+                        && $isAgreement && count($offer->signatures)==0) { ?>
+                    <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
+                    <?php } elseif(!$isAgreement && count($offer->signatures)==0) { ?>
+                    <p class="pull-left text-danger offer-wait-msg">Please wait for the seller to complete the contract documents.</p>
+                    <?php }
+                    } ?>
+
                     @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+                    @if($isBothAgreement && $isTenantSigned && !in_array(config('constant.inverse_signature_type_rent.rent agreement'), array_column($offer->rentSignatures->toArray(), 'signature_type')))
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
-                    @else
-                    <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
+                    @elseif($isBothAgreement && !$isTenantSigned)
+                    <p class="pull-left text-danger offer-wait-msg">Please wait for landlord to sign the contract documents.</p>
                     @endif
                     @endif
-                    @if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted') && !$isAgreement)
-                    <?php // if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted')) { ?>
-                        @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
+
+                    <?php if($offer->property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+                        <?php if (isset($offer) && $offer->status == config('constant.inverse_offer_status.accepted') && $isAgreement && count($offer->signatures)==0) { ?>
                         <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
-                        @else
-                        <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
-                        @endif
-                    <?php // } ?>
-                    @endif
+                    <?php  }elseif($isAgreement && count($offer->signatures)==0) { ?>
+                        <p class="pull-left text-danger offer-wait-msg">Please wait for the Landlord to complete the contract documents.</p>
+                    <?php } } ?>
+
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>
                 </div>

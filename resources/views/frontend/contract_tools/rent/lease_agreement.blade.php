@@ -140,7 +140,7 @@
                                 <p>(Collectively and individually the 'Tenant')</p>
                             </div><!--col-md-12-->
                             <?php
-                            if (isset($offer) && $offer->tenantQuestionnaire->partners) {
+                            if (isset($offer->tenantQuestionnaire->partners) && $offer->tenantQuestionnaire->partners) {
                                 $tenantPartners = explode(',',
                                     $offer->tenantQuestionnaire->partners);
                                 foreach ($tenantPartners as $tenantPartner) {

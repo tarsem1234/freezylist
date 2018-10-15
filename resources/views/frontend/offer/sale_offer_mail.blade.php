@@ -77,13 +77,13 @@
 
                                             <br>
 
-                                            <p>Congratulations {{ $ownerName }}! <br>
-                                                <p>You have received an offer on your sale property. on your sale <a href="{{ $propertyLink }}"> property</a>.</p>
+                                            <p>Congratulations, you have received an offer on your sale property.</p>
                                                 <p> Time to take the next steps -> View your Offer Details and Negotiate.</p>
                                                 <br>
-                                            <p> To view offer click here.</p>
+                                            <p> To view offer or property click here.</p>
                                             <br>
                                             <p>
+                                                <a href="{{ $propertyLink }}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Property</a>
                                                 <a href="{{$viewOfferLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Offer</a>
                                             </p>
                                             <br>

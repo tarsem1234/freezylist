@@ -214,11 +214,11 @@ class PropertyConditionDisclaimerRequest extends Request
             ],
 //            'in_an_historical_district' => 'required',     part c condition check if yes
         ];
-        if ($this->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
-            $rules += [
-                'howlong' => 'required',
-            ];
-        }
+//        if ($this->occupy == config('constant.inverse_property_disclaimer_occupy.Seller does not occupy property')) {
+//            $rules += [
+//                'howlong' => 'required',
+//            ];
+//        }
         if ($this->houseowners_associations == config('constant.inverse_common_yes_no.Yes')) {
             $rules += [
                 'name_address' => 'required',

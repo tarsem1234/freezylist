@@ -75,7 +75,7 @@
                         <div class="form-group">
                             <div class="col-sm-12">
                                 <h5>4. If not currently seller-occupied, how long has it been since the seller did occupy the property, if ever?</h5>
-                                <input type="text" class="form-control" name="howlong" value="{{$property->disclosure->how_long??""}}" placeholder="eg: 10 months or 2 years etc." required="true" data-msg-required="Please enter months or years">
+                                <input type="text" class="form-control" name="howlong" value="{{$property->disclosure->how_long??""}}" placeholder="eg: 10 months or 2 years etc.">
                                 @if(count($errors->get('howlong')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('howlong'))}}</span>
                                 @endif

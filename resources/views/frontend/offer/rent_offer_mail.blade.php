@@ -77,12 +77,13 @@
 
                                             <br>
 
-                                            <p>You have recieved rent offer from <strong>{{$sender}}</strong> on your <a href="{{ $propertyLink }}"> property</a>.</p>
+                                            <p>You have recieved rent offer from <strong>{{$sender}}</strong> on your property.</p>
                                                 <p> Please take appropriate action.</p>
                                                 <br>
-                                            <p> To view offer click here.</p>
+                                            <p> To view offer or property click here.</p>
                                             <br>
                                             <p>
+                                                <a href="{{$propertyLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Property</a>
                                                 <a href="{{$viewOfferLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Offer</a>
                                             </p>
                                             <br>

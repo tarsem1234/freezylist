@@ -46,7 +46,7 @@ class RentOffer extends Model
 
     public function rent_counter_offers()
     {
-        return $this->hasMany('App\Models\CounterRentOffer');
+        return $this->hasMany('App\Models\CounterRentOffer','rent_offer_id');
     }
 
     public function landlordQuestionnaire()
