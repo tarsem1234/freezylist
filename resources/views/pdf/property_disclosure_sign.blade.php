@@ -164,11 +164,11 @@
             padding: 0px;  
         }
         .table-bordered {
-            border: 1px solid #f6f6f6;
+            border: 1px solid #000;
             width: 100%;
         }
         .table-bordered td { 
-            border: 1px solid #f6f6f6;
+            border: 1px solid #000;
             text-align: left;
             font-size: 15px;
             color: #222222;  
@@ -184,10 +184,14 @@
             margin:0; 
         } 
         .form-control {
-            border: 1px solid #f0f0f0;
+            border: 1px solid #000;
+            border-left: 1px solid #000 !important;
+            border-top: 1px solid #000 !important;
+            border-style: solid !important;
+            outline: none;
             border-radius: 20px; 
             text-transform: uppercase;
-            box-shadow: none; 
+            box-shadow: none !important; 
             font-weight: 700;
             font-size: 12px;
             padding: 15px 1%;
@@ -197,7 +201,9 @@
         } 
         .readonly {
             border-radius: 5px;
-            border: 1px solid #999;
+            border: 1px solid #000;
+            border-left: 1px solid #000 !important;
+            border-top: 1px solid #000 !important;
             margin: 0 10px;
             min-width: 120px; 
             max-height: 22px;
@@ -255,6 +261,27 @@
         .signature-model{
             padding: 25px;
         }
+        .buyer-main {
+            margin-top: 35px;
+        }
+        .buyer-details label, .seller-details label {
+            margin-bottom: 10px;
+        }
+        .buyer-details input, .seller-details input {
+            margin-bottom: 20px;
+        }
+        .heading-text-buyer {
+            margin-top: 50%;
+        }
+        .heading-text-seller {
+            margin-top: 15%;
+        }
+        .part-group-b {
+            margin-top: 100px;
+        }
+        .part-group-c {
+            margin-top: 50px;
+        }
     </style>     
 </head> 
 <body> 
@@ -273,7 +300,7 @@
         <div class="form-group">                                    
             <div class="">
                 <h5>2. Date seller acquired the property: </h5>
-                <input type="text" class="form-control"   value="{{$property->disclosure->date_added??''}}" disabled="disabled">
+                <input type="text" class="form-control" value="{{$property->disclosure->date_added??''}}" disabled="disabled">
             </div>
         </div>
         <div class="form-group">
@@ -2445,7 +2472,7 @@
             </div>
         </div>  
 
-        <div class="form-group">
+        <div class="form-group part-group-b">
             <h5 class="">If any of the above in Part B are marked YES, please explain:</h5>
             <div class="">
                 <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled">{{$property->disclosure->partb_details??""}}</textarea>
@@ -3571,7 +3598,7 @@
             </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group part-group-c">
             <h5 class=" control-label">If any of the above in Part C are marked YES, please explain:</h5>
             <div class="">
                 <textarea rows="2" type="text" class="form-control text-height"  disabled="disabled"  >{{$property->disclosure->partc_details??""}}</textarea>

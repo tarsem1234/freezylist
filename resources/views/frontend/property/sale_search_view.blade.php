@@ -61,7 +61,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="formField input_container">
-                                <input type="text" class="form-control" name="zip" placeholder="Zip Code" value="" id="country_id">
+                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="" id="country_id">
                                 <ul id="country_list_id"></ul>
                             </div>
                         </div>
@@ -255,8 +255,9 @@
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
-                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->architechture->baths??"NA"}}</p>
+                                    <p>{{$srch->architechture->baths??"NA"}}</p>
                                 </td>
+                                
                             </tr>
                         </tbody>
                     </table>

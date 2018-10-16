@@ -247,7 +247,7 @@
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
-                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->bathrooms??"NA"}}</p>
+                                    <p>{{$srch->bathrooms??"NA"}}</p>
                                 </td>
                             </tr>
                         </tbody>

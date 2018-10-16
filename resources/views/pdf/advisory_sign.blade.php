@@ -256,6 +256,21 @@
         .signature-model{
             padding: 25px;
         }
+        .buyer-main {
+            margin-top: 35px;
+        }
+        .buyer-details label, .seller-details label {
+            margin-bottom: 10px;
+        }
+        .buyer-details input, .seller-details input {
+            margin-bottom: 20px;
+        }
+        .heading-text-buyer {
+            margin-top: 50%;
+        }
+        .heading-text-seller {
+            margin-top: 15%;
+        }
     </style>     
 </head> 
 <body>
