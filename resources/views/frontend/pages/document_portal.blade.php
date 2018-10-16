@@ -20,8 +20,9 @@
         <div class="row">
             <div class="document-portal">
                 <div class="col-md-12">
-                    <a href="#"><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4"><div class="center">                               
-                                <h2> Alabama</h2>	
+                    <a href="{{route('frontend.documentsList',config('constant.instructions'))}}">
+                        <div class="col-md-3 col-lg-3 col-xs-6 col-sm-4"><div class="center">
+                                <h2>Instructions</h2>
                                 <div class="btn-search">
                                     <i class="fa fa-download" aria-hidden="true"></i><button type="submit" class="btn downloadbtn"> Instructions</button>
                                 </div>
@@ -32,45 +33,20 @@
 
 
                 <div class="col-md-12">
-                    <a href=""><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4">
+                    @foreach($states as $state)
+                    <a href="{{route('frontend.documentsList',$state->id)}}"><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4">
                             <div class="center">
-                                <h2> Alabama</h2>	
+                                <h2>{{$state->state}}</h2>
                                 <div class="btn-search">
                                     <i class="fa fa-download" aria-hidden="true"></i><button type="submit" class="btn downloadbtn"> Download</button>
                                 </div>
                             </div>
                         </div>
                     </a>
-                    <a href=""><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4">
-                            <div class="center">
-                                <h2> Alabama</h2>	
-                                <div class="btn-search">
-                                    <i class="fa fa-download" aria-hidden="true"></i><button type="submit" class="btn downloadbtn"> California</button>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <a href=""><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4">
-                            <div class="center">
-                                <h2> Alabama</h2>	
-                                <div class="btn-search">
-                                    <i class="fa fa-download" aria-hidden="true"></i><button type="submit" class="btn downloadbtn"> Download</button>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <a href=""><div class="col-md-3 col-lg-3 col-xs-6 col-sm-4">
-                            <div class="center">
-                                <h2> Alabama</h2>	
-                                <div class="btn-search">
-                                    <i class="fa fa-download" aria-hidden="true"></i><button type="submit" class="btn downloadbtn"> California</button>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-               
+                    @endforeach
                 </div>
             </div>
+            {{ $states->links() }}
         </div>
     </div>
 </div>

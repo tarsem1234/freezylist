@@ -8,7 +8,7 @@ class State extends Model
 {
      protected $table = "states";
 
-     public function document() {
+     public function documents() {
         return $this->hasMany('App\Models\DocumentListing');
     }
 }

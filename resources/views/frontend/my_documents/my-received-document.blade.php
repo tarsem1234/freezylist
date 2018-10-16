@@ -1,44 +1,93 @@
-@extends ('frontend.layouts.app') 
-@section ('title', ('My Recevied Document'))
+@extends ('frontend.layouts.app')
+@section ('title', ('Documents For download By Owner'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>#submenu-Documents{ font-weight: bold;color: #000;}</style> 
-@endsection  
+<style>#submenu-Documents{ font-weight: bold;color: #000;}</style>
+@endsection
 @section('content')
-<div class="forum-page signer-page dashboard-page">     
+<div class="forum-page signer-page dashboard-page left-content-table">
     <div class="container">
         <div class="content">
-            @include('frontend.includes.sidebar') 
-            <div class="col-md-9 col-sm-8" style="text-align: left !important;">
+            @include('frontend.includes.sidebar')
+            <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
-                        <div class="row">  
+                        <div class="row">
                             <div class="col-md-12">
-                                <h4 class="pull-left">My Recieved Documents</h4>                          
+                                <h4 class="pull-left">My Recieved Documents</h4>
                             </div>
                         </div>
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                <th>Sr. No.</th>
-                                <th>Type</th>
-                                <th>Offer Price</th>
-                                <th>Documents Sent To</th>
-                                <th>Property ID</th>
-                                <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr> 
-                                <td>Amonia</td>
-                                <td>rent</td>
-                                <td>$2345</td> 
-                                <td>freezylist name</td>
-                                <td>123456</td> 
-                                <td><a href="{{ route('frontend.receivedDocumentDetails') }}">Document Details</a></td>                                                                   
-                                </tr>
-                            </tbody>
-                        </table><!--table-->
+                        <div id="tabs" class="col-md-12">
+                            <ul  class="nav nav-pills">
+                                <li class="active">
+                                    <a  href="#Rent" data-toggle="tab">Rent</a>
+                                </li>
+                                <li><a href="#Sale" data-toggle="tab">Sale</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content clearfix">
+                                <div class="tab-pane active" id="Rent">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped ">
+                                            <thead>
+                                                <tr>
+                                                <th>Sr. No.</th>
+                                                <th>Offer Price</th>
+                                                <th>Documents Sent To</th>
+                                                <th>Property ID</th>
+                                                <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                <td>Amonia</td>
+                                                <td>$2345</td>
+                                                <td>freezylist renter</td>
+                                                <td>654321</td>
+                                                <td><a href="{{ route('frontend.receivedDocumentDetailsRent') }}">Document Details</a></td>
+                                                </tr>
+                                            </tbody>
+                                        </table><!--table-->
+                                    </div>
+
+                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                        <div class="col-sm-12">
+                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="Sale">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped ">
+                                            <thead>
+                                                <tr>
+                                                <th>Sr. No.</th>
+                                                <th>Offer Price</th>
+                                                <th>Documents Sent To</th>
+                                                <th>Property ID</th>
+                                                <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                <td>ainoma</td>
+                                                <td>$6532</td>
+                                                <td>freezylist seller</td>
+                                                <td>123456</td>
+                                                <td><a href="{{ route('frontend.receivedDocumentDetails') }}">Document Details</a></td>
+                                                </tr>
+                                            </tbody>
+                                        </table><!--table-->
+                                    </div>
+
+                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                        <div class="col-sm-12">
+                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

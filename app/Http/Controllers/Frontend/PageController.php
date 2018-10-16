@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Page;
+use App\Models\State;
+use App\Models\DocumentListing;
 
 class PageController extends Controller
 {
@@ -65,7 +67,13 @@ class PageController extends Controller
 
     public function documentPortal()
     {
-        return view('frontend.pages.document_portal');
+        $states = State::with('documents')->paginate(12);
+        return view('frontend.pages.document_portal',compact('states'));
+    }
+    public function documentsList($stateId)
+    {
+        $documents = DocumentListing::where('state_id',$stateId)->paginate(1);
+        return view('frontend.pages.documents_list',compact('documents'));
     }
 
     public function getPage($slug = null)

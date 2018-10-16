@@ -35,6 +35,7 @@
                 </div>
                 <div class="col-sm-5">
                     <select name="state" id="state" class="form-control title-input" required>
+                        <option value="{{ config('constant.instructions') }}">Instructions</option>
                         @if( isset($document) )
                         <option value="{{ $document->state->id }}">{{ $document->state->state }}</option>
 

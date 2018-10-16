@@ -25,6 +25,7 @@
                                 <li><a href="#Sale" data-toggle="tab">Sale</a>
                                 </li>
                             </ul>
+                            <div class="tab-content clearfix">
                                 <div class="tab-pane active" id="Rent">
                                     <div class="table-responsive">
                                         <table class="table table-striped ">
@@ -51,7 +52,7 @@
                                         </table><!--table-->
                                     </div>
 
-                                    <div class="btns-green-blue btns-text-align-right text-right mr-top">
+                                    <div class="btns-green-blue btns-text-align-right text-right">
                                         <div class="col-sm-12">
                                             <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
                                         </div>
@@ -95,13 +96,14 @@
                                         </table><!--table-->
                                     </div>
 
-                                    <div class="btns-green-blue btns-text-align-right text-right mr-top">
+                                    <div class="btns-green-blue btns-text-align-right text-right">
                                         <div class="col-sm-12">
                                             <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
                     </div>
                 </div>
             </div>

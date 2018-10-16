@@ -945,14 +945,22 @@ class PropertyController extends Controller
         $data = $request->all();
         $ip = \Request::ip();
         $latLong = \Location::get($ip);
-
+        $states = State::get();
         $loggedInLatitude  = 40.727504;
         $loggedInLongitude = -73.980065;
 //        $loggedInLatitude  = $latLong->latitude;
 //        $loggedInLongitude = $latLong->longitude;
         $radius = 0;
-        if($data['radius']){
+        if(isset($data['radius']) && $data['radius']){
             $radius = $data['radius'];
+        }
+        $rent = false;
+        $sale = false;
+        
+        if ($data['type'] == config('constant.property_type.1')) {
+            $sale = true;
+        } else {
+            $sale = true;
         }
 
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
@@ -965,35 +973,49 @@ class PropertyController extends Controller
             $search = Property::where('property_type',
                     config('constant.inverse_property_type.Sale'))->whereHas('user');
         }
-        if ($data['radius']) {
+        if (isset($data['radius']) && $data['radius']) {
         $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
             ->whereRaw("{$haversine} < ?", [$radius]);
         }
 
 
         if ($data['state'] && !$data['zip'] && !$data['city']) {
-            dump('s');
             $search = $search->where('state_id',$data['state']);
-            dump($search->count());
         }
         if ($data['state'] && $data['city'] && !$data['zip']) {
-            dump('s+c');
             $search = $search->where('state_id',$data['state'])->where('city_id',$data['city']);
-            dump($search->count());
         }
         if ($data['state'] && $data['city'] && $data['zip']) {
-            dump('s+c+z');
             $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
+            if(!$isZip){
+                if ($rent) {
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
+                }
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
+            }
             $search = $search->where('state_id',$data['state'])
                 ->where('city_id',$data['city'])
                 ->where('zip_code_id',$isZip->id);
-            dump($search->count());
         }
         if ($data['state'] && !$data['city'] && $data['zip']) {
-            dump('s+z');
             $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
+            if(!$isZip){
+                if ($rent) {
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
+                }
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
+            }
             $search = $search->where('state_id',$data['state'])->where('zip_code_id',$isZip->id);
-            dump($search->count());
+        }
+        if ($data['zip']) {
+            $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
+            if(!$isZip){
+                if ($rent) {
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
+                }
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
+            }
+            $search = $search->where('zip_code_id',$isZip->id);
         }
 
         if (isset($data['pets']) && $data['pets']) {
@@ -1071,13 +1093,11 @@ class PropertyController extends Controller
         } else {
             $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
         }
-        if ($data['type'] == config('constant.property_type.1')) {
-            $states = State::get();
-
+        if ($rent) {
             return view('frontend.property.rent_search_view',
                 compact('search', 'states'));
         }
-        $states = State::get();
+        
         return view('frontend.property.sale_search_view',
             compact('search', 'states'));
     }

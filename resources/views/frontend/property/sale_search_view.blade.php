@@ -44,7 +44,7 @@
                     <div class="col-sm-12 col-xs-12 nested-div"> 
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
-                                <select class="form-control" name="state" id="state">
+                                <select class="form-control" name="state" id="state" required="true">
                                     <option value="" selected ="selected">Select State</option>
                                     <?php foreach ($states as $state) { ?>
                                         <option value="{{$state->id}}">{{$state->state}}</option>
@@ -61,7 +61,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="formField input_container">
-                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="" id="country_id">
+                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="" id="zip-code">
                                 <ul id="country_list_id"></ul>
                             </div>
                         </div>
@@ -408,6 +408,15 @@
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
+
+    $('#city').prop('disabled','disabled');
+    $('#zip-code').prop('disabled','ture');
+    $('#radius').prop('disabled','disabled');
+    $('#zip-code').keyup(function(){
+        $('#radius').prop('disabled',false);
+    });
+
+
     $('properties-for-rent-row').hide();
     $('select').select2();
     $('form').validate();
@@ -601,6 +610,8 @@ $(document).ready(function () {
     <?php } ?>
         
     $("#state").change(function (e) {
+        $('#city').prop('disabled',false);
+        $('#zip-code').prop('disabled',false);
         e.preventDefault();
         $.ajax({
             type: "get",

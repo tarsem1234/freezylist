@@ -36,11 +36,8 @@
                     <tr>
                         <td>{{ $index+1 }}</td>
                         <td>{{ $document->document }}</td>
-                        <td>{{ $document->state->state }}</td>
+                        <td>{{ $document->state->state??"Instructions" }}</td>
                         <td>
-                            <a href="{{route('admin.document-listing.edit',$document->id) }}" class="btn btn-xs btn-info edit-icon-btn">
-                                <i class="fa fa-pencil-square-o" data-toggle="tooltip" data-placement="top" data-original-title="Edit"></i>
-                            </a>
                             <a data-id='{{ $document->id }}' class="btn btn-xs btn-danger delete-icon-btn">
                                 <i class="fa fa-trash" data-toggle="tooltip" data-placement="top" data-original-title="Delete"></i>
                             </a>

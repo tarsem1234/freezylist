@@ -44,13 +44,29 @@ class DocumentListingController extends Controller {
         ]);
         $checkState = State::where('id', $request->state)->first();
 
-        if ($checkState) {
-//        dd($request->all());
-//        dd($request->document->getClientOriginalName());
+        if ($checkState || config('constant.instructions')) {
+
             $state = new DocumentListing();
-            $document = document_store($request->document);
+            $document        = $request->document;
+            $name   = $document->getClientOriginalName();
+            $ifExists = DocumentListing::where('state_id',$request->state)->where('document',$name)->first();
+            if($ifExists){
+
+                $without_extension = pathinfo($name, PATHINFO_FILENAME);
+                $ext = pathinfo($name, PATHINFO_EXTENSION);
+                $name   = $without_extension.date('-Y-m-d-h-i-s.').$ext;
+            }else{
+                $name   = $document->getClientOriginalName();
+            }
+            $destinationPath = public_path(config('constant.document_path'));
+
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0777, true);
+            }
+            $document->move($destinationPath, $name);
+
             $state->state_id = $request->state;
-            $state->document = $document;
+            $state->document = $name;
             if ($state->save()) {
                 return redirect()->route('admin.document-listing.index')->with('flash_success', 'Document saved successfully.');
             }
@@ -78,12 +94,12 @@ class DocumentListingController extends Controller {
      * @return \Illuminate\Http\Response
      */
     public function edit($id) {
-        if ($id) {
-            $states = State::get();
-            $document = DocumentListing::where('id', $id)->with('state')->first();
-
-            return view('backend.document-listing.create', ['document' => $document, 'states' => $states]);
-        }
+//        if ($id) {
+//            $states = State::get();
+//            $document = DocumentListing::where('id', $id)->with('state')->first();
+//
+//            return view('backend.document-listing.create', ['document' => $document, 'states' => $states]);
+//        }
     }
 
     /**
@@ -94,30 +110,30 @@ class DocumentListingController extends Controller {
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id) {
-        $this->validate($request, [
-            'state' => 'required',
-        ]);
-        if ($request->document) {
-            $this->validate($request, [
-                'document' => 'required|mimes:pdf',
-            ]);
-        }
-        $checkState = State::where('id', $request->state)->first();
-
-        if ($checkState) {
-            if ($request->document) {
-                $document = document_store($request->document);
-                $input['document'] = $document;
-            }
-//        dd($request->all());
-            $input['state_id'] = $request->state;
-            if (DocumentListing::where('id', $id)->update($input)) {
-
-                return redirect()->route('admin.document-listing.index')->with('flash_success', 'Document listing updated successfully.');
-            }
-            return redirect()->back()->with('flash_warning', 'Document listing updation failed.');
-        }
-        return redirect()->back()->with('flash_warning', 'Please enter valid state.');
+//        $this->validate($request, [
+//            'state' => 'required',
+//        ]);
+//        if ($request->document) {
+//            $this->validate($request, [
+//                'document' => 'required|mimes:pdf',
+//            ]);
+//        }
+//        $checkState = State::where('id', $request->state)->first();
+//
+//        if ($checkState) {
+//            if ($request->document) {
+//                $document = document_store($request->document);
+//                $input['document'] = $document;
+//            }
+////        dd($request->all());
+//            $input['state_id'] = $request->state;
+//            if (DocumentListing::where('id', $id)->update($input)) {
+//
+//                return redirect()->route('admin.document-listing.index')->with('flash_success', 'Document listing updated successfully.');
+//            }
+//            return redirect()->back()->with('flash_warning', 'Document listing updation failed.');
+//        }
+//        return redirect()->back()->with('flash_warning', 'Please enter valid state.');
     }
 
     /**

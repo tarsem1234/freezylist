@@ -23,6 +23,11 @@ class MyDocumentsController extends Controller
         return view('frontend.my_documents.documents-for-review-update');
     }
 
+    public function receivedDocumentDetailsRent()
+    {
+        return view('frontend.my_documents.documents-for-review-update-rent');
+    }
+
     public function sentDocumentDetails()
     {
         return view('frontend.my_documents.documents-for-download-by-owner');

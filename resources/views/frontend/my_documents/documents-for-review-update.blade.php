@@ -26,27 +26,27 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                <td>Sale Agreement :</td>
+                                <td>Sale Agreement</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td>                                                                  
                                 </tr>
                                 <tr>
-                                <td>Property Condition Disclaimer :</td>
+                                <td>Property Condition Disclaimer</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
                                 </tr> 
                                 <tr>
-                                <td>VA/FHA Loan Addendum:</td>
+                                <td>VA/FHA Loan Addendum</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
                                 </tr>
                                 <tr>
-                                <td>Advisory to Buyers and Sellers :</td>
+                                <td>Advisory to Buyers and Sellers</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
                                 </tr>
                                 <tr>
-                                <td>Lead-Based Paint Disclosure :</td>
+                                <td>Lead-Based Paint Disclosure</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
                                 </tr>
                                 <tr>
-                                <td>Post Closing Occupancy Agreement :</td>
+                                <td>Post Closing Occupancy Agreement</td>
                                 <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td>                                                                                                     
                                 </tr>
                             </tbody>
