@@ -523,6 +523,10 @@ return[
         'property disclaimer' => 2,
         'rent agreement' => 3,
     ],
+    'offer_signature' => [
+        'false' => 0,
+        'true' => 1
+    ],
     'seller_questionnaire' => [
         1 => 'Yes',
         2 => 'No',
@@ -611,5 +615,7 @@ return[
         'unapproved' => 0,
         'approved' => 1
     ],
+    'instructions' => 999999
+    
 ];
 
