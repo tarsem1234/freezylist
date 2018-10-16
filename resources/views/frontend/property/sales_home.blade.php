@@ -97,26 +97,13 @@
         <div class=" col-sm-12 col-xs-12  heading-para">
             <h3>Recent Listings</h3>
         </div>
-<!--      <div class="row images-row">
-         <div class="col-sm-12 col-xs-12 nested-div">
-            <div class="col-sm-4 col-xs-12 recent-listings-img">
-               <img src="../../img/frontend/image1.png" class="img-responsive">
-            </div>
-            <div class="col-sm-4 col-xs-12 recent-listings-img" class="img-responsive">
-               <img src="../../img/frontend/image2.png" class="img-responsive">
-            </div>
-            <div class="col-sm-4 col-xs-12 recent-listings-img p-bottom-0" class="img-responsive">
-               <img src="../../img/frontend/image3.png" class="img-responsive">
-            </div>
-         </div>
-      </div>-->
 
         <div class="bs-example bs-example-tabs" role="tabpanel" data-example-id="togglable-tabs">
             <ul id="myTab" class="nav nav-tabs nav-tabs-responsive text-center" role="tablist">       
-                <a class="btn btn-sm btn-main active" href="#rent" role="presentation" id="rent-tab" role="tab" data-toggle="tab" aria-controls="rent" aria-expanded="true">
+                <a class="btn btn-sm btn-main" href="#rent" role="presentation" id="rent-tab" role="tab" data-toggle="tab" aria-controls="rent" aria-expanded="true">
                     <span class="tab-text">Rent</span>
                 </a>           
-                <a href="#sale" class="btn btn-sm btn-main" role="tab" id="sale-tab" data-toggle="tab" aria-controls="sale">
+                <a href="#sale" class="btn btn-sm btn-main active" role="tab" id="sale-tab" data-toggle="tab" aria-controls="sale">
                     <span class="tab-text">Sale</span>
                 </a>    
                 <a href="#vacation" class="btn btn-sm btn-main" role="tab" id="vacation-tab" data-toggle="tab" aria-controls="vacation">
@@ -228,7 +215,7 @@
     </div>
 </div>
 <div class="col-sm-12 col-xs-12 contact-us btns-green-blue">
-    <p>Need some assistance?<a href="#" class="btn btn-lg btn-blue">Contact us</a></p>
+    <p>Need some assistance?<a href="{{ route('frontend.contact') }}" class="btn btn-lg btn-blue">Contact us</a></p>
 </div>
 <div class="row realtors-contractors-bg-img"> 
    <img src="/img/frontend/contact_image2.png" class="img-responsive" />

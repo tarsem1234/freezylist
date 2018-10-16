@@ -277,20 +277,50 @@ body {
    }
 }
 @media screen and (max-width: 767px) {
-   .all-icons-row {
-      padding: 0 0;
-      .home-tools-row  {
-         .img-div {
-            padding-bottom: 30px;
-            p {
-               height: auto;
+    .all-icons-row {
+       padding: 0 0;
+       margin: 0;
+       .home-tools-row  {
+          .img-div {
+             padding-bottom: 30px;
+             p {
+                height: auto;
+             }
+          }
+          .marketplace-div {
+             padding-bottom: 0;
+          }
+       }
+    }
+    .contact-us.btns-green-blue {
+        a.btn {
+            margin: 0 0 0 15px !important;
+            padding: 15px 20px;
+            font-size: 14px;    
+        }
+    }
+    .recent-listings {
+        padding-bottom: 30px;
+        .bs-example.bs-example-tabs {
+            ul.nav-tabs {
+                a.btn-main {
+                    padding: 8px 30px;
+                    font-size: 14px;
+                }
             }
-         }
-         .marketplace-div {
-            padding-bottom: 0;
-         }
-      }
-   }
+            .tab-content {
+                padding: 0 30px;
+                .image-div {
+                    padding-right: 5px;
+                    margin-bottom: 10px;
+                }
+                .image-div:nth-of-type(2n) {
+                    padding-left: 5px;
+                    padding-right: 15px;
+                }
+            }
+        }
+    }
 }
 .recent-home-icon {
    clear: both;
@@ -426,18 +456,21 @@ body {
    }
     .realtors-contractors-text {
         margin: 60px auto;
-        background-color: #272727;
+        /*background-color: #272727;*/
         float: none;
         text-align: center;
+        padding-top: 10px;
+        padding-bottom: 10px;
         h2 {
             margin-top: 0;
             color: #fff;
             text-transform: uppercase;
             font-size: 20px;
-            padding-top: 5px;
+            padding-top: 10px;
             span {
                 display: block;
-                padding-top: 25px;
+                padding-top: 30px;
+                padding-bottom: 8px;
             }
             .para-green {
                 color: #9cb818;
@@ -487,11 +520,6 @@ body {
 }
 
 @media screen and (max-width: 767px) { 
-    .explore-our-listings {
-    padding-bottom: 30px;
-    padding-top: 0;
-
-}
    .realtors-contractors-bg-img { 
       .realtors-contractors-text {
          .heading {
@@ -601,9 +629,6 @@ body {
 }
 @media screen and (max-width: 400px) {
    .realtors-contractors-bg-img {
-        background-size: cover;
-        height: auto;
-        padding: 40px 0px; 
       .realtors-contractors-text {
          padding:10px 0;
          .heading {
@@ -630,6 +655,14 @@ body {
       }
    }
 
+}
+
+@media screen and (max-width: 370px) {
+    .contact-us.btns-green-blue {
+        a.btn {
+            margin-left: 0 !important;
+        }
+    }
 }
 
 
