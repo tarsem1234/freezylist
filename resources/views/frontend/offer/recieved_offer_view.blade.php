@@ -32,19 +32,19 @@
                     <table class="summary">
                         <tbody>
                             <tr>
-                                @if(count($offer->rent_counter_offers)>0)
-                                @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
-                                @else
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }} </span></p></td>
-                                @endif
-                                @else
-                                @if($offer->property->property_type == config('constant.inverse_property_type.Rent'))
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong><span> {{  $offer->rent_price??"NA" }}</span></p></td>
-                                @else
-                                <td> <p><strong>Tentative Rent/Month Price Offer :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
-                                @endif
-                                @endif
+                                <?php if($offer->property->property_type == 2) {
+                                    if(count($offer->sale_counter_offers)>0) { ?>
+                                <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
+                                <?php } else { ?>
+                                <td><p><strong>Offer Price :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                                <?php } } ?>
+
+                                <?php if($offer->property->property_type == 1) {
+                                  if(count($offer->rent_counter_offers)>0) { ?>
+                                <td><p><strong>Offer Price :</strong> <span>{{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
+                                <?php } else { ?>
+                                <td><p><strong>Offer Price :</strong> <span>{{  $offer->rent_price??"NA" }} </span></p></td>
+                                <?php } } ?>
                             </tr>
                             <tr>
                                 <td><p><strong>Listing Type :</strong> <span>{{  config('constant.property_type.'. $offer->property->property_type)??"NA" }}</span></p></td>

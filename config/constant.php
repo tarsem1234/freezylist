@@ -300,12 +300,14 @@ return[
     'offer_status' => [
         0 => 'pending',
         1 => 'accepted',
-        2 => 'rejected',
+        2 => 'rejected_by_seller',
+        3 => 'rejected_by_buyer'
     ],
     'inverse_offer_status' => [
         'pending' => 0,
         'accepted' => 1,
-        'rejected' => 2,
+        'rejected_by_seller' => 2,
+        'rejected_by_buyer' => 3
     ],
     'counter_offer_status' => [
         1 => 'counter',

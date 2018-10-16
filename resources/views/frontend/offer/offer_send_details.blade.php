@@ -54,7 +54,7 @@
                                                             <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                             <td>
-                                                                {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                                                                {{ Form::open(['route' => 'frontend.sent.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">
                                                                 <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
                                                                 <input type="hidden" name="property_id" value="{{ $offer->property->id }}">

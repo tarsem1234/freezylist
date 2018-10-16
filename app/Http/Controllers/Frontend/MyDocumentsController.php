@@ -32,4 +32,8 @@ class MyDocumentsController extends Controller
     {
         return view('frontend.my_documents.documents-for-review-update-by-owner');
     }
+    public function myDocuments()
+    {
+        return view('frontend.my_documents.documents-for-review-update-by-owner');
+    }
 }

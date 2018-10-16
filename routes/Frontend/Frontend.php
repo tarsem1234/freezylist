@@ -149,7 +149,9 @@ Route::group(['middleware' => 'auth'],
     Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
     Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
+    Route::get('sent-view-offer-rent', 'OfferController@sentViewOfferRent')->name('sent.view.offer.rent');
     Route::get('recieved-view-offer', 'OfferController@recievedViewOffer')->name('recieved.view.offer');
+    Route::get('recieved-view-offer-rent', 'OfferController@recievedViewOfferRent')->name('recieved.view.offer.rent');
     Route::get('accept-offer/{id}', 'OfferController@acceptOffer')->name('accept.offer');
     Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
@@ -332,6 +334,13 @@ Route::group(['middleware' => 'auth'],
     Route::get('sd-disclosures-rent-landlord', 'ContractToolLandlordController@sdDisclosuresRentLandlord')->name('sdDisclosuresRentLandlord');
         });
     Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
+
+    Route::get('sale-agreement-signature-Pdf/{id?}', 'PdfController@saleAgreementSignPdf')->name('saleAgreementSignPdf');
+    Route::get('Va-Fha-signature-Pdf/{id?}', 'PdfController@VaFhsSignPdf')->name('VaFhsSignPdf');
+    Route::get('post-closing-signature-Pdf/{id?}', 'PdfController@postClosingSignPdf')->name('postClosingSignPdf');
+    Route::get('advisory-signature-Pdf/{id?}', 'PdfController@advisorySignPdf')->name('advisorySignPdf');
+    Route::get('lead-based-signature-Pdf/{id?}', 'PdfController@leadBasedSignPdf')->name('leadBasedSignPdf');
+    Route::get('property-disclaimer-signature-Pdf/{id?}', 'PdfController@propertyDisclaimerSignPdf')->name('propertyDisclaimerSignPdf');
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
     Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
