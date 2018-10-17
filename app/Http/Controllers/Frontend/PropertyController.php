@@ -915,14 +915,16 @@ class PropertyController extends Controller
 
     public function searchedSale(Request $request)
     {
-        if ($request->type) {
+//        dd($request->all());
+//        if ($request->type) {
             return $this->_searchedProperty($request);
-        }
+//        }
         return view('frontend.property.sale_search_view');
     }
 
     public function searchedRent(Request $request)
     {
+//        dd($request->all());
         if ($request->type) {
             return $this->_searchedProperty($request);
         }
@@ -939,18 +941,17 @@ class PropertyController extends Controller
 
     private function _searchedProperty($request)
     {
-//        dd($request->all());
 //        $idDistrict = SchoolDistrict::where('id', $request->schoolDistrict)->first();
 //        dd($idDistrict['district']);
         $data = $request->all();
-        $ip = \Request::ip();
-        $latLong = \Location::get($ip);
+//        $ip = \Request::ip();
+//        $latLong = \Location::get($ip);
         $states = State::get();
-        $loggedInLatitude  = 40.727504;
-        $loggedInLongitude = -73.980065;
-//        $loggedInLatitude  = $latLong->latitude;
-//        $loggedInLongitude = $latLong->longitude;
-        $radius = 0;
+//        $loggedInLatitude  = 40.727504;
+//        $loggedInLongitude = -73.980065;
+        $loggedInLatitude  = $request->latitude;
+        $loggedInLongitude = $request->longitude;
+        $radius = 10;
         if(isset($data['radius']) && $data['radius']){
             $radius = $data['radius'];
         }
@@ -979,43 +980,37 @@ class PropertyController extends Controller
         }
 
 
-        if ($data['state'] && !$data['zip'] && !$data['city']) {
+        if (isset($data['state']) &&isset($data['zip']) &&isset($data['city']) && $data['state'] && !$data['zip'] && !$data['city']) {
             $search = $search->where('state_id',$data['state']);
         }
-        if ($data['state'] && $data['city'] && !$data['zip']) {
+        if (isset($data['state']) &&isset($data['zip']) &&isset($data['city']) && $data['state'] && $data['city'] && !$data['zip']) {
             $search = $search->where('state_id',$data['state'])->where('city_id',$data['city']);
         }
-        if ($data['state'] && $data['city'] && $data['zip']) {
+        if (isset($data['state']) &&isset($data['zip']) &&isset($data['city']) && $data['state'] && $data['city'] && $data['zip']) {
             $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
             if(!$isZip){
                 if ($rent) {
-                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
                 }
-                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
+            $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+            ->whereRaw("{$haversine} < ?", [$radius]);
             $search = $search->where('state_id',$data['state'])
                 ->where('city_id',$data['city'])
                 ->where('zip_code_id',$isZip->id);
         }
-        if ($data['state'] && !$data['city'] && $data['zip']) {
+        if (isset($data['state']) &&isset($data['zip']) &&isset($data['city']) && $data['state'] && !$data['city'] && $data['zip']) {
             $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
             if(!$isZip){
                 if ($rent) {
-                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
                 }
-                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
+            $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+            ->whereRaw("{$haversine} < ?", [$radius]);
             $search = $search->where('state_id',$data['state'])->where('zip_code_id',$isZip->id);
-        }
-        if ($data['zip']) {
-            $isZip = ZipCode::where('zipcode',$data['zip'])->select('id')->first();
-            if(!$isZip){
-                if ($rent) {
-                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states]);
-                }
-                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states]);
-            }
-            $search = $search->where('zip_code_id',$isZip->id);
         }
 
         if (isset($data['pets']) && $data['pets']) {
@@ -1026,80 +1021,81 @@ class PropertyController extends Controller
             $search = $search->where('lease_term', 'LIKE',
                 '%'.config('constant.inverse_lease_terms_available'.$data['lease']).'%');
         }
-        if ($data['beds']) {
+        if (isset($data['beds']) && $data['beds']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
-                $q->where('beds', 'LIKE', '%'.$data['beds.'%'']);
+                $q->where('beds', 'LIKE', '%'.$data['beds'].'%');
             });
         }
-        if ($data['proptype']) {
+        if (isset($data['proptype']) && $data['proptype']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->where('home_type',$data['proptype']);
             });
         }
-        if ($data['pricefrom']) {
+        if (isset($data['pricefrom']) && $data['pricefrom']) {
             $search = $search->where('price','>=',$data['pricefrom']);
         }
-        if ($data['priceto']) {
+        if (isset($data['priceto']) && $data['priceto']) {
             $search = $search->where('price','<=',$data['priceto']);
         }
-        if ($data['pricefrom'] && $data['priceto']) {
+        if (isset($data['pricefrom']) && isset($data['priceto']) && $data['pricefrom'] && $data['priceto']) {
             $search = $search->whereBetween('price',
                 [$data['pricefrom'], $data['priceto']]);
         }
-        if ($data['schoolDistrict']) {
+        if (isset($data['schoolDistrict']) && $data['schoolDistrict']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->where('school_district_id', 'LIKE',
                     '%'.$data['schoolDistrict'].'%');
             });
         }
-        if ($data['baths']) {
+        if (isset($data['baths']) && $data['baths']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->where('baths', 'LIKE', '%'.$data['baths'].'%');
             });
         }
-        if ($data['plotsize']) {
+        if (isset($data['home_size']) && $data['home_size']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
-                $q->where('plot_size',$data['plotsize']);
+                $q->where('home_size',$data['home_size']);
             });
         }
         
-        if ($data['builtmax'] && $data['builtYear']) {
+        if (isset($data['builtmax']) && isset($data['builtYear']) && $data['builtmax'] && $data['builtYear']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->whereBetween('year_built',
                     [$data['builtYear'], $data['builtmax']]);
             });
         }
-        if ($data['builtYear']) {
+        if (isset($data['builtYear']) && $data['builtYear']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->where('year_built','>=',$data['builtYear']);
             });
         }
-        if ($data['builtmax']) {
+        if (isset($data['builtmax']) && $data['builtmax']) {
             $search = $search->whereHas('architechture',
                 function($q) use($data) {
                 $q->where('year_built','<=',$data['builtmax']);
             });
         }
-        if ($data['limit']) {
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
-//            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(10);
+        if (isset($data['limit']) && $data['limit']) {
+//            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
+            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(2);
         } else {
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
+            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(2);
+//            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
         }
         if ($rent) {
             return view('frontend.property.rent_search_view',
-                compact('search', 'states'));
+                compact('search', 'states','data'));
         }
         
         return view('frontend.property.sale_search_view',
-            compact('search', 'states'));
+            compact('search', 'states','data'));
     }
 
     public function vacationSearch()
@@ -1173,6 +1169,15 @@ class PropertyController extends Controller
 
         return view('frontend.property.vacation_search',
             compact('search', 'regions', 'subRegions'));
+    }
+
+    public function districtAdvanceSearch(Request $request)
+    {
+        $schoolDistricts = SchoolDistrict::where('district', 'LIKE', '%'.$request->term.'%')->select('id','district')->get();
+        $schoolDistricts->transform(function ($item, $key) {
+            return ['id'=>$item->id, 'text'=>$item->district];
+        });
+        return response(['results' => $schoolDistricts], 200);
     }
 
     public function propertyDetails($id, $type = "")

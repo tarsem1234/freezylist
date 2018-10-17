@@ -72,7 +72,7 @@ class PageController extends Controller
     }
     public function documentsList($stateId)
     {
-        $documents = DocumentListing::where('state_id',$stateId)->paginate(1);
+        $documents = DocumentListing::where('state_id',$stateId)->paginate(5);
         return view('frontend.pages.documents_list',compact('documents'));
     }
 

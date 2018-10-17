@@ -61,6 +61,8 @@ Route::get('property/vacation/search', 'PropertyController@vacationSearch')->nam
 Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
 Route::get('property/vacaion/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
 Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
+Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
+Route::get('property/district/search', 'PropertyController@districtAdvanceSearch')->name('districtAdvanceSearch');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'

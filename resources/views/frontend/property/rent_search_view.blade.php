@@ -287,6 +287,7 @@
                 </div>
             </div>
             @endforeach
+            {{ $search->appends($data)->links() }}
         </div>
     </div>
 </div>
@@ -403,6 +404,7 @@
                             </div>
                         </div>
                     </div>
+                {{ $search->appends($data)->links() }}
                 </div>
             </div>
         </div>

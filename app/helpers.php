@@ -207,6 +207,14 @@ if (!function_exists('homeRoute')) {
             return $county->county;
         }
     }
+    function findDistrictName($id)
+    {
+        if ($id) {
+            $district = App\Models\SchoolDistrict::where('id', $id)->first();
+
+            return $district->district;
+        }
+    }
 
     function findRegion($id)
     {

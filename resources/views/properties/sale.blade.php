@@ -268,7 +268,7 @@
                                 <div class="select formField form-group">
                                     <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
-                                        @foreach(config('constant.plot_size') as $key=>$homeSize)
+                                        @foreach(config('constant.home_size') as $key=>$homeSize)
                                         <option <?php
                                         if (isset($property)) {
                                             if ($key == $property->architechture->home_size) {

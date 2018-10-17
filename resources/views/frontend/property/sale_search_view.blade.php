@@ -47,7 +47,9 @@
                                 <select class="form-control" name="state" id="state" required="true">
                                     <option value="" selected ="selected">Select State</option>
                                     <?php foreach ($states as $state) { ?>
-                                        <option value="{{$state->id}}">{{$state->state}}</option>
+                                        <option value="{{$state->id}}" <?php if(isset($data['state']) && $state->id == $data['state']){ echo "selected ='selected'"; }?>>
+                                            {{$state->state}}
+                                        </option>
                                     <?php } ?>
                                 </select>
                             </div> 
@@ -61,8 +63,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="formField input_container">
-                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="" id="zip-code">
-                                <ul id="country_list_id"></ul>
+                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="{{$data['zip']??''}}" id="zip-code">
                             </div>
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
@@ -110,7 +111,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="form-content">
-                                <select name="proptype" class="form-control">
+                                <select name="proptype" id="proptype" class="form-control">
                                     <option value selected ="selected">Property Type</option>
                                     @foreach(config('constant.home_type') as $key=>$home)
                                     <option value="{{$key}}">{{$home}}</option>
@@ -120,9 +121,9 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="form-content">
-                                <select id="plotsize" name="plotsize" class="form-control">
-                                    <option value selected ="selected">Plot Size &gt;</option>
-                                    @foreach(config('constant.plot_size') as $key=>$plot)
+                                <select id="home_size" name="home_size" class="form-control">
+                                    <option value selected ="selected">Size of Home &gt;</option>
+                                    @foreach(config('constant.home_size') as $key=>$plot)
                                     <option value="{{$key}}">{{$plot}}</option>
                                     @endforeach
                                 </select>
@@ -145,7 +146,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="formField">
-                                <select name="pricefrom" class="form-control" id="pricefrom">
+                                <select name="pricefrom" id="pricefrom" class="form-control" id="pricefrom">
                                     <option value selected ="selected">Min Price</option>
                                     <option value="10000">$10000</option>
                                     <option value="20000">$20000</option>
@@ -160,7 +161,7 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="formField">
-                                <select name="priceto" class="form-control">
+                                <select name="priceto" id="priceto" class="form-control">
                                     <option value selected ="selected">Max Price</option>
                                     <option value="10000">$10000</option>
                                     <option value="20000">$20000</option>
@@ -176,17 +177,23 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter built-year-from">
                             <div class="form-content formField">
-                                <input type="text" class="form-control" name="builtYear" value="" placeholder="Built Year from">
+                                <input type="text" class="form-control" name="builtYear" value="{{$data['builtYear']??""}}" placeholder="Built Year from">
                             </div>
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="form-content formField">
-                                <input type="text" class="form-control" name="builtmax" value="" placeholder="Built Year to">
+                                <input type="text" class="form-control" name="builtmax" value="{{$data['builtmax']??""}}" placeholder="Built Year to">
                             </div>
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="form-content formField">
-                                <input type="text" class="form-control" name="schoolDistrict" placeholder="School District" onkeyup="autocomplet_school()" id="school_id">
+                                <select name="schoolDistrict" placeholder="School Districts" id="schoolDistrict" class="form-control">
+                                    <?php if(isset($data['schoolDistrict']) && $data['schoolDistrict']){ ?>
+                                        <option value="{{$data['schoolDistrict']}}" selected ="selected">{{findDistrictName($data['schoolDistrict'])}}</option>
+                                    <?php } else { ?>
+                                    <option value selected ="selected">School Districts</option>
+                                    <?php } ?>
+                                </select>
                                 <ul id="school_list_id">
                                 </ul>
                             </div>
@@ -265,7 +272,7 @@
             </div>
             <!--</div>-->
             @endforeach
-                {{-- $search->links() --}}
+            {{ $search->appends($data)->links() }}
         <?php }  else { ?>
         Property not found.
         <?php } ?>
@@ -339,6 +346,7 @@
                             </div>
                         </div> 
                         @endforeach
+                        {{ $search->appends($data)->links() }}
                         <?php } else { ?>
                         Property not found.
                         <?php } ?>
@@ -402,16 +410,45 @@
 <?php } ?>
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+<!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>-->
+<!--<script src='http://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places&sensor=false&amp;libraries=places&key=xxx'></script>-->
 <script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
 <script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
-
-    $('#city').prop('disabled','disabled');
-    $('#zip-code').prop('disabled','ture');
-    $('#radius').prop('disabled','disabled');
+    $('#radius').val("{{$_GET['radius']??''}}");
+    $('#beds').val("{{$_GET['beds']??''}}");
+    $('#baths').val("{{$_GET['baths']??''}}");
+    $('#proptype').val("{{$_GET['proptype']??''}}");
+    $('#home_size').val("{{$_GET['home_size']??''}}");
+    $('#limit').val("{{$_GET['limit']??''}}");
+    $('#pricefrom').val("{{$_GET['pricefrom']??''}}");
+    $('#priceto').val("{{$_GET['priceto']??''}}");
+    if($('#state').val()){
+        $('#city').prop('disabled',false);
+        $('#zip-code').prop('disabled',false);
+//        $('#radius').prop('disabled',false);
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.citySearch') }}",
+            data: {
+                state_id: parseInt($('#state option').filter(':selected').val())
+            },
+            success: function (response) {
+                $('#city').children('option').remove();
+                $('#city').append(response.cities);
+                $('#city').val("{{$_GET['city']??''}}");
+            },
+            error: function (error) {
+            }
+        });
+    } else{
+        $('#city').prop('disabled','disabled');
+        $('#zip-code').prop('disabled','ture');
+        $('#radius').prop('disabled','disabled');
+    }
     $('#zip-code').keyup(function(){
         $('#radius').prop('disabled',false);
     });
@@ -553,7 +590,7 @@ $(document).ready(function () {
     
     var searchArray = <?php
         if (isset($search)) {
-            echo json_encode($search);
+            echo json_encode($search->items());
         } else {
             echo "null";
         }
@@ -564,12 +601,14 @@ $(document).ready(function () {
 
 
     //    google.maps.event.addDomListener(window, 'load', initMap);
-
     $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
         var $this = $(this);
         $('.' + $this.attr('data-show')).hide().siblings().show();
     });
-
+    <?php if(isset($search)){ ?>
+       $('.btn-more-filters').hide();
+       $('.btn-less-filters, .less-filter').show();
+    <?php } ?>
     $('.btn-clear-filters').click(function () {
         $('.form-search-property input').val('');
         $(".form-search-property select").prop('selectedIndex', 0);
@@ -627,10 +666,46 @@ $(document).ready(function () {
             }
         });
     });
+// find districts
+    <?php
+    $districtId = null;
+    if(isset($data['schoolDistrict']) && $data['schoolDistrict']){
+        $districtId = $data['schoolDistrict'];
+    } ?>
+    $('#schoolDistrict').select2({
+        ajax: {
+            url: '{{ route('frontend.districtAdvanceSearch') }}',
+            dataType: 'json'
+        // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+        }
+    });
 });
 function hideInfoBox(id){
     $('#infobox-'+id).hide();
     $('#infobox-'+id).parent('.infoBox').hide();
 }
+$(document).ready(function () {
+    google.maps.event.addDomListener(window, 'load', function () {
+        var place_loc = document.getElementById('zip-code');
+        console.log(place_loc);
+        var options = {
+            componentRestrictions: {'country': 'us'},
+            types: ['(regions)'] // (cities)
+        };
+        var places = new google.maps.places.Autocomplete(place_loc, options);
+
+        google.maps.event.addListener(places, 'place_changed', function () {
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            var mesg = "Address: " + address;
+            mesg += "\nLatitude: " + latitude;
+            mesg += "\nLongitude: " + longitude;
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            });
+    });
+});
 </script>
 @endsection
