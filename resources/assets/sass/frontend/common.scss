@@ -207,8 +207,8 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
             text-align:right;
         }
         .checkbox {
-                margin-bottom: 15px;
-                margin-top: 0;   
+            margin-bottom: 15px;
+            margin-top: 0;   
         }
         .lease-agreement-inner-box{
             background: #fff;
@@ -511,4 +511,105 @@ table td.detail-max {
 
 .offer-wait-msg {
     font-size: 18px;
+}
+.pagination { 
+    li {
+        a { 
+            position: relative;
+            float: left;
+            padding: 6px 12px;
+            line-height: 1.6;
+            text-decoration: none;
+            color: #b0b0b0;
+            background-color: transparent;
+            border: none;
+            margin-left: -1px;
+            cursor: pointer !important;
+        }
+        span {
+            position: relative;
+            float: left;
+            padding: 6px 12px;
+            line-height: 1.6;
+            text-decoration: none;
+            color: #b0b0b0;
+            background-color: transparent;
+            border: none;
+            margin-left: -1px;
+        }
+    }
+    .active {
+        a {
+            background-color: #25bbe2;
+            border: none;
+            border-radius: 100%;
+            width: 32px;
+            height: 32px;
+            background-color: #25bbe2 !important;
+            color: #fff !important;
+            &:hover {
+                background-color: #25bbe2;
+                border: none;
+                border-radius: 100%;
+                width: 32px;
+                height: 32px;
+                background-color: #25bbe2 !important;
+                color: #fff !important;
+            }
+            &:focus {
+                background-color: #25bbe2;
+                border: none;
+                border-radius: 100%;
+                width: 32px;
+                height: 32px;
+                background-color: #25bbe2 !important;
+                color: #fff !important;
+            }
+        }
+        span {
+            background-color: #25bbe2;
+            border: none;
+            border-radius: 100%;
+            width: 32px;
+            height: 32px;
+            &:hover {
+                background-color: #25bbe2;
+                border: none;
+                border-radius: 100%;
+                width: 32px;
+                height: 32px;
+            }
+            &:focus {
+                background-color: #25bbe2;
+                border: none;
+                border-radius: 100%;
+                width: 32px;
+                height: 32px;
+            }
+        }
+    }
+    .disabled {
+        a:hover, a:focus,  a:active {
+            color: #222222 !important;
+            background-color: transparent !important;
+            border: none !important;
+            cursor: not-allowed;
+            outline: none !important;
+        }
+    } 
+    li { 
+        a:hover, a:focus,  a:active {
+            color: #222222 !important;
+            background-color: transparent !important;
+            border: none !important;
+            cursor: not-allowed;
+            outline: none !important;           
+        }
+    }
+}
+@media screen and (min-width: 768px){
+    .mx-0 {
+        margin-left: 15px !important;
+        margin-right: 15px !important;
+    }
 }

@@ -1,7 +1,7 @@
 <div class="container-fluid">
     <header class="frontpanel-header">
         <div class="row top-of-nav ">
-            <div class="container-fluid">
+            <div class="container">
                 <div class=" left-side">
                     <ul>
                         <li><a href="https://www.facebook.com/freezylist" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
@@ -35,7 +35,7 @@
             </div>
         </div>
         <nav role="navigation" class="row navbar navbar-default">
-            <div class="container-fluid">
+            <div class="container">
                 <div class="navbar-row">
                     <button data-target="#navbar-collapse" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
                         <span class="sr-only">Toggle navigation</span>

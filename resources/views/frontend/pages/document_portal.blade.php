@@ -46,7 +46,10 @@
                     @endforeach
                 </div>
             </div>
-            {{ $states->links() }}
+            <div class="text-center">
+                {{ $states->links() }}
+            </div>
+
         </div>
     </div>
 </div>

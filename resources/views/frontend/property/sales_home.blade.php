@@ -113,7 +113,7 @@
             
             <div id="myTabContent" class="tab-content">
                 <div role="tabpanel" class="tab-pane fade in active" id="rent" aria-labelledby="rent-tab">
-                    <div class="row">
+                    <div class="row  mx-0">
                         <div class="col-sm-3 col-xs-6 image-div">
                             <a href="#">  
                                 <div class="listing-image-div">
@@ -145,7 +145,7 @@
                     </div>
                 </div>
                 <div role="tabpanel" class="tab-pane fade" id="sale" aria-labelledby="sale-tab">
-                    <div class="row">
+                    <div class="row mx-0">
                         <div class="col-sm-3 col-xs-6 image-div">
                             <a href="#">  
                                 <div class="listing-image-div">
@@ -178,7 +178,7 @@
                     </div>
                 </div>
                 <div role="tabpanel" class="tab-pane fade" id="vacation" aria-labelledby="vacation-tab">
-                    <div class="row">
+                    <div class="row  mx-0">
                         <div class="col-sm-3 col-xs-6 image-div">
                             <a href="#">  
                                 <div class="listing-image-div">

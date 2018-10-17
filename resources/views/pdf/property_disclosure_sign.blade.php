@@ -3168,10 +3168,11 @@
                                     </label>
                                 </td>
                             </tr>
-                            <tr>
-                                <td>17. Subdivision and/or deed restrictions or obligations?</td>
+                            <tr style="page-break-before:always">
+                                <td>17. S  ubdivision and/or deed restrictions or obligations?</td>
                                 <td>
-                                    <input type="radio"  disabled="disabled" id="restrictionsyes" <?php
+                                    <input type="radio"  disabled="
+                                           disabled" id="restrictionsyes" <?php
                                     if (isset($property->disclosure)) {
                                         if ($property->disclosure->restrictions == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                             ?>
@@ -3210,7 +3211,7 @@
                                     </label>
                                 </td>
                             </tr>
-                            <div style="clear:both"></div> 
+                            <!--<div style="clear:both"></div>--> 
                             <tr>
                                 <td>18. Any "common area" (pools, tennis courts, walkways, etc), co-owned in undivided interest with others?</td>
                                 <td>

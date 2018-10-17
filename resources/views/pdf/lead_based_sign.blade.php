@@ -239,7 +239,7 @@
         #signature {
             color: #ff0000;
             font-size: 18px;
-            font-family: Segoe Script ! important;
+            font-family: Segoe Script ! important; 
         }
         .signature {
             margin-bottom: 20px;
