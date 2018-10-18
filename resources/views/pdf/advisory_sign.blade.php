@@ -271,6 +271,9 @@
         .heading-text-seller {
             margin-top: 15%;
         }
+        .margin-bottom {
+            margin-bottom:5mm;
+        }
     </style>     
 </head> 
 <body>
@@ -310,8 +313,7 @@
                                 <div class="include-text">
                                     @include('frontend.contract_tools.include_files.advisory_to_buyers_and_sellers_common_text')
                                 </div>                           
-                                @include('frontend.contract_tools.include_files.signature_common')
-                                
+                                @include('pdf.signature_common')
                             </form>
                         </div><!--</para-text>-->
                     </div><!--</nested-div>-->

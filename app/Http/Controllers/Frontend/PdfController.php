@@ -68,6 +68,8 @@ class PdfController extends Controller
         return $pdf->stream('property_disclosure.pdf');
 
     }
+    
+    // Signature Pdf
     public function propertyDisclaimerSignPdf($id = null)
     {
         if ($id && Property::where('id', $id)->exists()) {
@@ -93,7 +95,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.property_disclosure_sign', compact('property','diffInYears','offer'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption("footer-right", "Page [page] of [topage]")
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
@@ -123,7 +125,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.lead_based_sign', compact('property','offer'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")
@@ -150,7 +152,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.advisory_sign', compact('property','offer'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")
@@ -198,7 +200,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.post_closing_sign', compact('property','offer','savedQuestionSellerPostClosing','sellerQuestionnaire','days','currentMortgage'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")
@@ -225,7 +227,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.va_fha_sign', compact('property','offer'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")
@@ -252,7 +254,7 @@ class PdfController extends Controller
         $pdf = PDF::loadView('pdf.sale_agreement_sign', compact('property','offer'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-            ->setPaper('A4', 'landscape')
+            ->setPaper('A4', 'portrait')
             ->setOption('header-html', $headerHtml)
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")

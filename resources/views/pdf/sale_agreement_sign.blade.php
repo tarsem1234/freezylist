@@ -20,8 +20,8 @@
         .pull-right-div > input[type=checkbox] + label{
             display: inline-block; 
         }
-         
- /** Define the radio rules **/ 
+
+        /** Define the radio rules **/ 
         [type="radio"]:checked,
         [type="radio"]:not(:checked) {
             position: absolute;  
@@ -74,62 +74,62 @@
             transform: scale(1);
         } 
         input[type=checkbox] + label {
-           display: block;
-           margin: 0.2em;
-           cursor: pointer;
-           padding: 0.2em;
-         }
-          /** Define the checkbox rules **/ 
-          .checkbox{ 
-              margin-top: 10px;  
-              clear: both; 
-          }
-          .checkbox label{ 
-              padding-top: 5px;
-          }
-          
-         input[type=checkbox] {
-           display: none;  
-         } 
-         input[type=checkbox] + label:before {
-           content: "\2714";
-           border: 0.1em solid #000;
-           border-radius: 0.2em;
-           display: inline-block;
-           width: 1em;
-           height: 1em;
-           padding-left: 0.2em;
-           padding-bottom: 0.3em;
-           vertical-align: bottom;
-           color: transparent;
-           transition: .2s;
-           margin-right:10px;   
-           margin-top: 0px;  
-         }
+            display: block;
+            margin: 0.2em;
+            cursor: pointer;
+            padding: 0.2em;
+        }
+        /** Define the checkbox rules **/ 
+        .checkbox{ 
+            margin-top: 10px;  
+            clear: both; 
+        }
+        .checkbox label{ 
+            padding-top: 5px;
+        }
 
-         input[type=checkbox] + label:active:before {
-           transform: scale(0);
-         }
+        input[type=checkbox] {
+            display: none;  
+        } 
+        input[type=checkbox] + label:before {
+            content: "\2714";
+            border: 0.1em solid #000;
+            border-radius: 0.2em;
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            padding-left: 0.2em;
+            padding-bottom: 0.3em;
+            vertical-align: bottom;
+            color: transparent;
+            transition: .2s;
+            margin-right:10px;   
+            margin-top: 0px;  
+        }
 
-         input[type=checkbox]:checked + label:before {
-           background-color: #25bbe2;
-           border-color: #25bbe2;
-           color: #fff;
-         }
+        input[type=checkbox] + label:active:before {
+            transform: scale(0);
+        }
 
-         input[type=checkbox]:disabled + label:before {
-           transform: scale(1);
-           border-color: #aaa;
-         }
+        input[type=checkbox]:checked + label:before {
+            background-color: #25bbe2;
+            border-color: #25bbe2;
+            color: #fff;
+        }
 
-         input[type=checkbox]:checked:disabled + label:before {
-           transform: scale(1);
-           background-color: #bfb;
-           border-color: #bfb;
-         }
-         input[type=checkbox]:checked + label:before {
-             background: #25bbe2 ! important; 
-         }
+        input[type=checkbox]:disabled + label:before {
+            transform: scale(1);
+            border-color: #aaa;
+        }
+
+        input[type=checkbox]:checked:disabled + label:before {
+            transform: scale(1);
+            background-color: #bfb;
+            border-color: #bfb;
+        }
+        input[type=checkbox]:checked + label:before {
+            background: #25bbe2 ! important; 
+        }
         .heading-text {                               
             margin-top: 30px;       
             text-transform: uppercase;
@@ -219,11 +219,11 @@
         .text-height{   
             min-height: 80px ! important;
         }   
-          table { page-break-inside:auto; } 
-            tr, th, td{ page-break-inside:avoid; page-break-after:auto } 
-            thead { display:table-header-group } 
-            tfoot { display:table-footer-group }  
-            
+        table { page-break-inside:auto; } 
+        tr, th, td{ page-break-inside:avoid; page-break-after:auto } 
+        thead { display:table-header-group } 
+        tfoot { display:table-footer-group }  
+
         .heading-text-buyer, .heading-text-seller {
             margin-bottom: 20px;
             text-align: center;
@@ -271,58 +271,61 @@
         .heading-text-seller {
             margin-top: 15%;
         }
+        .margin-bottom {
+            margin-bottom:5mm;
+        }
     </style>     
 </head> 
-    <body>
-        <div class="container purchase-sale-agreement-review contract-tools-seller-common">
-            <div class="row">
-                <div class="col-sm-12"> 
-                    <div class="sidebar">
-                    </div>
-                    <div class="col-md-9 col-sm-8">
-                        <div class="nested-div register-page"> 
-                            <div class="heading-text">
-                                <h2>PURCHASE AND SALE AGREEMENT</h2>
-                            </div>
-                            <div class="para-text row">  
-                                <form>
-                                    <div class="form-group">
-                                        <div class="col-md-12">
-                                            <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                            @if(isset($offer) && $offer->buyer->user_profile)
-                                            <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
-                                            @elseif(isset($offer) && $offer->buyer->business_profile)
-                                            <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
-                                            @endif
-                                            <h5>(b) SELLER NAME(s):  </h5>
-                                            @if(isset($offer) && $offer->seller->user_profile)
-                                            <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
-                                            @elseif(isset($offer) && $offer->buyer->business_profile)
-                                            <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
-                                            @endif
-                                            <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
-                                            <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
-                                            <div class="form-group">
-                                                <input type="text" class="form-control" id="inputPassword3" value="{{((isset($offer) && $offer->property->townhouse_apt)? $offer->property->townhouse_apt.', ' :"") . (isset($offer)&&$offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
-                                            </div>
-                                            <div class="form-group">                                         
-                                                <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
-                                            </div>
-                                            <div class="form-group">               
-                                                <input id="postal_code" class="form-control" min="0" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" type="number" readonly="readonly">
-                                            </div>
-                                        </div><!--col-md-12-->
-                                    </div>
-                                    <div class="include-text">
-                                        @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text',['offer'=>$offer])
-                                    </div>
-                                    @include('frontend.contract_tools.include_files.signature_common',['offer'=>$offer])
-                                </form>
-                            </div>
+<body>
+    <div class="container purchase-sale-agreement-review contract-tools-seller-common">
+        <div class="row">
+            <div class="col-sm-12"> 
+                <div class="sidebar">
+                </div>
+                <div class="col-md-9 col-sm-8">
+                    <div class="nested-div register-page"> 
+                        <div class="heading-text">
+                            <h2>PURCHASE AND SALE AGREEMENT</h2>
                         </div>
-                    </div> 
-                </div><!--</col>-->
-            </div><!--</row>-->
-        </div><!--</contract-tools-seller-common>-->
-    </body>
+                        <div class="para-text row">  
+                            <form>
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <h5  class="first-child">(a) BUYER NAME(s):  </h5>
+                                        @if(isset($offer) && $offer->buyer->user_profile)
+                                        <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
+                                        @elseif(isset($offer) && $offer->buyer->business_profile)
+                                        <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
+                                        @endif
+                                        <h5>(b) SELLER NAME(s):  </h5>
+                                        @if(isset($offer) && $offer->seller->user_profile)
+                                        <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
+                                        @elseif(isset($offer) && $offer->buyer->business_profile)
+                                        <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
+                                        @endif
+                                        <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
+                                        <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" id="inputPassword3" value="{{((isset($offer) && $offer->property->townhouse_apt)? $offer->property->townhouse_apt.', ' :"") . (isset($offer)&&$offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
+                                        </div>
+                                        <div class="form-group">                                         
+                                            <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
+                                        </div>
+                                        <div class="form-group">               
+                                            <input id="postal_code" class="form-control" min="0" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" type="number" readonly="readonly">
+                                        </div>
+                                    </div><!--col-md-12-->
+                                </div>
+                                <div class="include-text">
+                                    @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text',['offer'=>$offer])
+                                </div>
+                                @include('pdf.signature_common',['offer'=>$offer])
+                            </form>
+                        </div>
+                    </div>
+                </div> 
+            </div><!--</col>-->
+        </div><!--</row>-->
+    </div><!--</contract-tools-seller-common>-->
+</body>
 </html>
