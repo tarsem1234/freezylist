@@ -406,62 +406,84 @@ class OfferController extends Controller
         $isBuyerSigned = null;
         $isAgreement = false;
         $isPartnerSigned = false;
-        $owner = User::where('id', Auth::id())->with(['user_profile', 'business_profile'])->first();
+//        //remove owner
+        $owner = User::where('id', Auth::id())->select('id', 'email')->with(['user_profile', 'business_profile'])->first();
         $isBothAgreement = false;
 
+        $partners = [];
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
-//        \DB::enableQueryLog();
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
                         })->with(['property', 'sellerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
-                        $signQuery->latest();
+                        $signQuery->where('user_id', Auth::id())
+                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                    }, 'seller' => function($sellerQuery) {
+                        $sellerQuery->select('id', 'email')
+                                ->with(['user_profile', 'business_profile']);
                     }])->first();
-//                    dump(\DB::getQueryLog());
-        dump($offer);
-
-
-        if (empty($owner) || empty($offer)) {
+        if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
-        } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
+        } elseif (!empty($offer)) {
+            if (isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners)) {
+                $partners = explode(",", $offer->sellerQuestionnaire->partners);
+                $partners = array_filter($partners);
+            }
+            if (($offer->owner_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->owner_id != Auth::id()) {
+
+                return redirect()->back()->withFlashDanger('Unauthorized.');
+            }
+        }
+
+        if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
             $message = "Offer Rejected by Seller";
         } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_buyer')) {
             $message = "Offer Rejected by Buyer";
         } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
-
+            //if offer is accepted by any of parties
             if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
                 //if both parties have signed the documents show download button 
                 $downloadButton = TRUE;
             } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
                 //if buyer has signed documnets but not all seller parties   
 
-                if ($offer->seller_signature) {
-                    //if main seller has signed the document but not his parties
+                if ($offer->signatures->isNotEmpty()) {
+                    //if logged in seller has signed the document but not his parties
                     $message = "Please wait for your co-singer's to sign the documents.";
                 } else {
-                    //show signature button to main seller if he has not signed all the documnets
-                    $signButton = TRUE;
+//                    if logged in user have not signed
+                    if ($offer->signatures->isEmpty() && $offer->owner_id != Auth::id()) {
+//                        if logged in user have not signed and is a cosigner
+                        $message = 'Please wait until property contract documents are prepared';
+                    } else {
+                        //show signature to seller if he has not signed all the documnets
+                        $signButton = TRUE;
+                    }
                 }
             } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement)) {
                 //if sale agrement exists and all buyers has not signed the documents
 
                 $message = "Please wait for buyer's to review & sign the contract documents.";
-            }else{
-                //agrement does not exist show contrat Tools button to seller
-                $showContractToolsButton = TRUE;
+            } else {
+                if ($offer->owner_id == Auth::id()) {
+                    //agrement does not exist show contrat Tools button to seller
+                    $showContractToolsButton = TRUE;
+                } else {
+                    $message = 'Please wait until property contract documents are prepared';
+                }
             }
         } else {
-            //shoW offer accept reject negotiation
-            $showNegotiationButton = TRUE;
+            if ($offer->owner_id == Auth::id()) {
+                //shoW offer accept reject negotiation
+                $showNegotiationButton = TRUE;
+            }
         }
-
-
 
 
 
