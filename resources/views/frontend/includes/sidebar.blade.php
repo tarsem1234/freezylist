@@ -30,21 +30,23 @@
                                 <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
                             </a>
                         </li>
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="mysigner" href="{{ route('frontend.signer.index') }}">
                                 <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                             </a>
                         </li>
+                        @endif
                         <li class="dropdown">
                             <a id="myassociates" href="javascript:void(0);" data-target="#submenu-network">
                                 <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                                <span class="div-network">7</span>
+                                <span class="div-network">{{totalAssociatesCount() + sentRequestCount() + receivedRequestCount()}}</span>
                             </a>
                             <ul id="submenu-network" class="collapse small-div">
-                                <li><a class="my_network1" id="myassociates1" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates</a></li>
-                                <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests <span class="div-listing pull-right right">4</span></a></li>
-                                <li><a id="sentrequest" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests <span class="div-listing pull-right">3</span></a></li>
+                                <li><a class="my_network1" id="myassociates1" href="{{route('frontend.myNetwork')}}"><i class="fa fa-angle-double-right"></i>My Associates <span class="div-listing pull-right right">{{totalAssociatesCount()}}</span></a></li>
+                                <li><a class="my_network1" id="recieverequest" href="{{route('frontend.received.requests')}}"><i class="fa fa-angle-double-right"></i>Received Requests <span class="div-listing pull-right right">{{receivedRequestCount()}}</span></a></li>
+                                <li><a id="sentrequest" href="{{route('frontend.sent.requests')}}"><i class="fa fa-angle-double-right"></i>Sent Requests <span class="div-listing pull-right">{{sentRequestCount()}}</span></a></li>
                             </ul>
                         </li>
                         <li class="dropdown">
@@ -69,11 +71,12 @@
                                 <li><a href="{{route('frontend.messages.new')}}"><i class="fa fa-angle-double-right"></i> Compose New</a></li>
                             </ul>
                         </li>
+                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
                         <li>
                             <a id="myfavorites" href="{{ route('frontend.favorites') }}">
                                 <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                             </a>
-                        </li> 
+                        </li>
                         <li class="dropdown">
                             <a id="submenu-Documents" href="javascript:void(0);" data-target="#submenu-Documents">
                                 <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
@@ -83,7 +86,8 @@
                                 <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
                                 <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
                             </ul> 
-                        </li>     
+                        </li>
+                        <?php }?>
                         <?php $offers = offerCount(); ?>
                         <li class="dropdown">
                             <a id="Offer" href="javascript:void(0);" data-target="#submenu-Offer">
@@ -96,6 +100,8 @@
                                 <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send <span class="div-listing pull-right">{{$offers['sent']}}</span></a></li>
                             </ul>
                         </li>
+
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="learning_center"  href="{{ route('frontend.learning.center') }}">
                                 <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
@@ -106,6 +112,7 @@
                                 <span class="icons-dashboard"><i class="fa fa-pencil" aria-hidden="true"></i></span>Sign Documents
                             </a>
                         </li>
+                        @endif
                         <li>
                             <a id="logout" href="{{ route('frontend.auth.logout') }}" >
                                 <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout

@@ -34,14 +34,7 @@
                                         <tbody>
                                             @foreach($requests as $request)
                                             <tr>
-                                                @if($request->request_to_user->user_profile)
-                                                <td>{{$request->request_to_user->user_profile->full_name}}</td>
-                                                @elseif($request->request_to_user->business_profile)
-                                                <td>{{$request->request_to_user->business_profile->company_name}}</td>
-                                                @else
-                                                <td>{{$request->request_to_user->full_name}}</td>
-                                                @endif
-
+                                                <td>{{getFullName($request->request_to_user)}}</td>
                                                 <td>{{date("d F Y", strtotime($request->created_at))}}</td>
                                                 <td>@if($request->status==0) Pending @else Approved @endif</td>
                                                 <td>

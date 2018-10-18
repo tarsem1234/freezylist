@@ -128,17 +128,6 @@ Route::group(['middleware' => 'auth'], function () {
 //    ajax for storing property image
     Route::get('property-image', 'PropertyController@propertyImageStore')->name('propertyImageStore');
 
-    Route::get('received-documents', 'MyDocumentsController@receivedDocuments')->name('receivedDocuments');
-    Route::get('sent-documents', 'MyDocumentsController@sentDocuments')->name('sentDocuments');
-    Route::get('received-document-details-rent', 'MyDocumentsController@receivedDocumentDetailsRent')->name('receivedDocumentDetailsRent');
-    Route::get('received-document-details', 'MyDocumentsController@receivedDocumentDetails')->name('receivedDocumentDetails');
-    Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
-    Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocuments');
-
-    //Favorites
-    Route::get('favorites', 'FavoriteController@index')->name('favorites');
-    Route::get('favorite/store/{id}', 'FavoriteController@favoriteStore')->name('favorite.store');
-    Route::get('favorite/delete/{id}', 'FavoriteController@favoriteDelete')->name('favorite.delete');
     //Edit Loggedin Profile
     Route::get('profile/', 'RegisterController@profile')->name('profile.view');
     Route::get('user/profile/edit/{id}', 'RegisterController@profileEdit')->name('profile.edit');
@@ -167,12 +156,6 @@ Route::group(['middleware' => 'auth'], function () {
 
 
     Route::group(['namespace' => 'ContractTools'], function () {
-        // sign documents for partners or co-signers
-        Route::get('partners-sign-documents', 'SignDocumentsController@partnersSignDocuments')->name('partnersSignDocuments');
-        Route::get('sign-documents-buyer', 'SignDocumentsController@signDocumentsBuyer')->name('signDocumentsBuyer');
-        Route::get('sign-documents-seller', 'SignDocumentsController@signDocumentsSeller')->name('signDocumentsSeller');
-        Route::get('sign-documents-landlord', 'SignDocumentsController@signDocumentsLandlord')->name('signDocumentsLandlord');
-        Route::get('sign-documents-tenant', 'SignDocumentsController@signDocumentsTenant')->name('signDocumentsTenant');
 
         // independent from contract tools
         Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
@@ -352,14 +335,36 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('network/delete-connection/{id}', 'NetworkController@deleteConnection')->name('delete.connection');
     Route::get('network/profile-rating', 'NetworkController@profileRating')->name('profile.rating');
 
-    //Signers
-    Route::get('signers', 'SignerController@index')->name('signer.index');
-    Route::get('signer/create', 'SignerController@create')->name('signer.create');
-    Route::post('signer/store', 'SignerController@signStore')->name('signer.store');
-    Route::get('signer/resend-activation/{id}', 'SignerController@resendActivation')->name('resend.activation');
-    Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
-    Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
-    require_once __DIR__ . '/other.php';
+    Route::group(['middleware' => 'OnlyUsers'], function () {
+        //Signers
+        Route::get('signers', 'SignerController@index')->name('signer.index');
+        Route::get('signer/create', 'SignerController@create')->name('signer.create');
+        Route::post('signer/store', 'SignerController@signStore')->name('signer.store');
+        Route::get('signer/resend-activation/{id}', 'SignerController@resendActivation')->name('resend.activation');
+        Route::get('signer/delete/{id}', 'SignerController@deleteSigner')->name('delete.signer');
+        Route::get('signer/view/{id}', 'SignerController@signerView')->name('signer.view');
+
+        //My documents
+        Route::get('received-documents', 'MyDocumentsController@receivedDocuments')->name('receivedDocuments');
+        Route::get('sent-documents', 'MyDocumentsController@sentDocuments')->name('sentDocuments');
+        Route::get('received-document-details-rent', 'MyDocumentsController@receivedDocumentDetailsRent')->name('receivedDocumentDetailsRent');
+        Route::get('received-document-details', 'MyDocumentsController@receivedDocumentDetails')->name('receivedDocumentDetails');
+        Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
+        Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocuments');
+
+        //Favorites
+        Route::get('favorites', 'FavoriteController@index')->name('favorites');
+        Route::get('favorite/store/{id}', 'FavoriteController@favoriteStore')->name('favorite.store');
+        Route::get('favorite/delete/{id}', 'FavoriteController@favoriteDelete')->name('favorite.delete');
+
+        // sign documents for partners or co-signers
+        Route::get('partners-sign-documents', 'ContractTools\SignDocumentsController@partnersSignDocuments')->name('partnersSignDocuments');
+        Route::get('sign-documents-buyer', 'ContractTools\SignDocumentsController@signDocumentsBuyer')->name('signDocumentsBuyer');
+        Route::get('sign-documents-seller', 'ContractTools\SignDocumentsController@signDocumentsSeller')->name('signDocumentsSeller');
+        Route::get('sign-documents-landlord', 'ContractTools\SignDocumentsController@signDocumentsLandlord')->name('signDocumentsLandlord');
+        Route::get('sign-documents-tenant', 'ContractTools\SignDocumentsController@signDocumentsTenant')->name('signDocumentsTenant');
+    });
+        require_once __DIR__ . '/other.php';
 });
 
 Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');

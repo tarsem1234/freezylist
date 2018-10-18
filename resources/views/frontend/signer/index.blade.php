@@ -32,7 +32,6 @@
                                     <tbody>
                                         <?php if ($signers) { ?>
                                             @foreach ($signers as $key => $sign)
-                                            {{$sign->invited_users->id}}
                                                 <tr data-id="{{$sign->invited_users['id']}}">
                                                     <td>{{ getFullName($sign->invited_users) }}</td>
                                                     <td class="blue-text">{{$sign->invited_users->email??"NA"}}</td>

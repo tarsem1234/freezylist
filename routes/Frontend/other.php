@@ -6,14 +6,15 @@
  * and open the template in the editor.
  */
 Route::middleware('auth')->group(function() {
-    /* Learning Center */
-    Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
-    Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
-    Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
-    Route::get('learning-center/session/{id}/bonus', 'LearningCenterController@learningSession')->name('learning.bonus_session');
-    Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
-    Route::get('property/{id}/manage-availablity/', 'PropertyController@manageAvailabilty')->name('manageAvailablity');
-
+    Route::group(['middleware' => 'OnlyUsers'], function () {
+        /* Learning Center */
+        Route::get('learning-center', 'LearningCenterController@index')->name('learning.center');
+        Route::get('learning-center/learning_topic/{id}', 'LearningCenterController@learningTopic')->name('learning.topic');
+        Route::get('learning-center/learning_session/{id}', 'LearningCenterController@learningSession')->name('learning.session');
+        Route::get('learning-center/session/{id}/bonus', 'LearningCenterController@learningSession')->name('learning.bonus_session');
+        Route::post('learning-center/learning_session/submit_answer', 'LearningCenterController@submitAnswer')->name('submit.answer');
+        Route::get('property/{id}/manage-availablity/', 'PropertyController@manageAvailabilty')->name('manageAvailablity');
+    });
     /* Listing Availability */
     Route::post('property/add_availability', 'PropertyController@addAvailability')->name('property.add_availability');
     Route::post('property/get_availability', 'PropertyController@getAvailability')->name('property.getAvailabilities');

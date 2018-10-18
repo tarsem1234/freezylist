@@ -47,7 +47,7 @@
                                 <select class="form-control" name="state" id="state" required="true">
                                     <option value="" selected ="selected">Select State</option>
                                     <?php foreach ($states as $state) { ?>
-                                        <option value="{{$state->id}}" <?php if(isset($data['state']) && $state->id == $data['state']){ echo "selected ='selected'"; }?>>
+                                        <option value="{{$state->id}}" data-state="{{$state->state}}" <?php if(isset($data['state']) && $state->id == $data['state']){ echo "selected ='selected'"; }?>>
                                             {{$state->state}}
                                         </option>
                                     <?php } ?>
@@ -69,8 +69,8 @@
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
-                                    <option value selected ="selected">Miles of zip</option>
-                                    <option value="10">10 Miles</option>
+                                    <option value>Miles of zip</option>
+                                    <option value="10" selected ="selected">10 Miles</option>
                                     <option value="25">25 Miles</option>
                                     <option value="50">50 Miles</option>
                                     <option value="100">100 Miles</option>
@@ -685,14 +685,16 @@ function hideInfoBox(id){
     $('#infobox-'+id).parent('.infoBox').hide();
 }
 $(document).ready(function () {
+    var state = $('#state :selected').text();
+    state = state.split(' ').join('');
     google.maps.event.addDomListener(window, 'load', function () {
+        console.log(state);
         var place_loc = document.getElementById('zip-code');
-        console.log(place_loc);
         var options = {
             componentRestrictions: {'country': 'us'},
             types: ['(regions)'] // (cities)
         };
-        var places = new google.maps.places.Autocomplete(place_loc, options);
+        var places = new google.maps.places.Autocomplete(place_loc, options, state);
 
         google.maps.event.addListener(places, 'place_changed', function () {
             var place = places.getPlace();
@@ -704,6 +706,7 @@ $(document).ready(function () {
             mesg += "\nLongitude: " + longitude;
             $('#latitude').val(latitude);
             $('#longitude').val(longitude);
+            $('#zip-code').val(place.name);
             });
     });
 });

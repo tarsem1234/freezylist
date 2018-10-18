@@ -35,14 +35,7 @@
                                             @foreach($requests as $request)
                                             <tr>
  
-                                                @if($request->request_from_user->user_profile)
-                                                <td>{{$request->request_from_user->user_profile->full_name}}</td>
-                                                @elseif($request->request_from_user->business_profile)
-                                                <td>{{$request->request_from_user->business_profile->company_name}}</td>
-                                                @else
-                                                <td>{{$request->request_from_user->full_name}}</td>
-                                                @endif
-
+                                                <td>{{getFullName($request->request_from_user)}}</td>
                                                 <td>{{date("d F Y", strtotime($request->created_at))}}</td>
                                                 <td>@if($request->status==0) Pending @else Approved @endif</td>
                                                 <td><a href="{{ route('frontend.accept.request',$request->from_user_id) }}" type="button" class="btn btn-info btn-lg icon-btn"  title="Accept Request"><i class="fa fa-check" aria-hidden="true"></i></a>

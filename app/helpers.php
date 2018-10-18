@@ -3,6 +3,7 @@
 use App\Models\Message;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
+use App\Models\Network;
 
 /**
  * Global helpers file with misc functions.
@@ -68,8 +69,7 @@ if (!function_exists('includeRouteFiles')) {
             $it  = new recursiveIteratorIterator($rdi);
 
             while ($it->valid()) {
-                if (!$it->isDot() && $it->isFile() && $it->isReadable() && $it->current()->getExtension()
-                    === 'php') {
+                if (!$it->isDot() && $it->isFile() && $it->isReadable() && $it->current()->getExtension() === 'php') {
                     require $it->key();
                 }
 
@@ -123,8 +123,7 @@ if (!function_exists('homeRoute')) {
 
     function image_store($image)
     {
-        $timestamp = str_replace([' ', ':'], '-',
-            \Carbon\Carbon::now()->toDateTimeString());
+        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
         $document  = Storage::disk('public')->put($timestamp, $image);
 //        $picture         = $image;
 //        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
@@ -140,8 +139,7 @@ if (!function_exists('homeRoute')) {
 
     function document_store($doc)
     {
-        $timestamp = str_replace([' ', ':'], '-',
-            \Carbon\Carbon::now()->toDateTimeString());
+        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
         $document  = Storage::disk('public')->put($timestamp, $doc);
 
 //        $document        = $doc;
@@ -207,6 +205,7 @@ if (!function_exists('homeRoute')) {
             return $county->county;
         }
     }
+
     function findDistrictName($id)
     {
         if ($id) {
@@ -256,8 +255,7 @@ if (!function_exists('homeRoute')) {
     {
         if ($partners) {
             $partners    = explode(',', $partners);
-            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile',
-                    'business_profile')->get();
+            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->get();
             foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
             }
@@ -267,19 +265,18 @@ if (!function_exists('homeRoute')) {
         }
     }
 
-    function getSinglePartnerName($partner=null)
+    function getSinglePartnerName($partner = null)
     {
-        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile',
-                'business_profile')->first();
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile')->first();
 
         $partnerName = getFullName($partner);
 
         return $partnerName;
     }
-    function getPartnerProfile($partner=null)
+
+    function getPartnerProfile($partner = null)
     {
-        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile',
-                'business_profile','signature')->first();
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'signature')->first();
 
         return $partner;
     }
@@ -295,8 +292,7 @@ if (!function_exists('homeRoute')) {
 
     function findsigners($storedSigners)
     {
-        $signers = App\Models\Access\User\User::whereIn('id',
-                    explode(',', $storedSigners))
+        $signers = App\Models\Access\User\User::whereIn('id', explode(',', $storedSigners))
                 ->with(['user_profile', 'business_profile'])->get();
         return $signers;
     }
@@ -307,12 +303,32 @@ function unreadMessagesCount()
     return Message::where('to_user_id', auth()->id())->where('status', 0)->get()->count();
 }
 
+function sentRequestCount()
+{
+    return Network::where('from_user_id', Auth::id())->where('status', 0)->count();
+}
+
+function receivedRequestCount()
+{
+    return Network::where('to_user_id', Auth::id())->where('status',0)->count();
+}
+
+function totalAssociatesCount()
+{
+    return Network::where(function($query) {
+                $query
+                ->where('from_user_id', Auth::id())
+                ->orWhere('to_user_id', Auth::id());
+            })
+            ->where('status',
+                config('constant.inverse_network_request.accepted'))
+            ->count();
+}
+
 function offerCount()
 {
-    $received = SaleOffer::where('owner_id', Auth::id())->count() + RentOffer::where('owner_id',
-            Auth::id())->count();
-    $sent     = SaleOffer::where('sender_id', Auth::id())->count() + RentOffer::where('buyer_id',
-            Auth::id())->count();
+    $received = SaleOffer::where('owner_id', Auth::id())->count() + RentOffer::where('owner_id', Auth::id())->count();
+    $sent     = SaleOffer::where('sender_id', Auth::id())->count() + RentOffer::where('buyer_id', Auth::id())->count();
     $total    = $sent + $received;
 
     return ['sent' => $sent, 'received' => $received, 'total' => $total];
@@ -321,16 +337,16 @@ function offerCount()
 function getFullName($user = null)
 {
     $user = $user ?? Auth::User();
-    $name = $user->user_profile->full_name ?? $user->business_profile->company_name
-            ?? $user->full_name;
+    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name;
     return ucfirst($name);
 }
+
 function getFirstLastName($user = null)
 {
     $user = $user ?? Auth::User();
-    if(isset($user->user_profile)){
-        $name = $user->user_profile->first_name . ' ' . $user->user_profile->last_name;
-    } elseif($user->business_profile){
+    if (isset($user->user_profile)) {
+        $name = $user->user_profile->first_name.' '.$user->user_profile->last_name;
+    } elseif ($user->business_profile) {
         $name = $user->business_profile->company_name;
     } else {
         $name = $user->full_name;

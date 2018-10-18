@@ -562,8 +562,8 @@ return[
         'Seller does not occupy property' => 2,
     ],
     'property_disclaimer_propertyis' => [
-        1 => 'site-built home',
-        2 => 'non-site-built home',
+        1 => 'Site-built home',
+        2 => 'Non-site-built home',
     ],
     'inverse_property_disclaimer_propertyis' => [
         'Site-built Home' => 1,
