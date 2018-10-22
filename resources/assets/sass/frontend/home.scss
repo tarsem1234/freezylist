@@ -377,6 +377,15 @@ body {
                 line-height: 15px;
             }
         }
+        .image-div {
+            .listing-image-div {
+                height: 225px;
+            }
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
     }
 }
 @media screen and (max-width: 1200px) {

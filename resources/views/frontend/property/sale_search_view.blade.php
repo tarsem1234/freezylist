@@ -44,7 +44,7 @@
                     <div class="col-sm-12 col-xs-12 nested-div"> 
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
-                                <select class="form-control" name="state" id="state" required="true">
+                                <select class="form-control" name="state" id="state" required="true" data-msg-required="Please fill state">
                                     <option value="" selected ="selected">Select State</option>
                                     <?php foreach ($states as $state) { ?>
                                         <option value="{{$state->id}}" data-state="{{$state->state}}" <?php if(isset($data['state']) && $state->id == $data['state']){ echo "selected ='selected'"; }?>>
@@ -63,7 +63,10 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="formField input_container">
-                                <input type="number" class="form-control" name="zip" placeholder="Zip Code" value="{{$data['zip']??''}}" id="zip-code">
+                                <!--<input type="number" class="form-control" name="zip" placeholder="Zip Code" value="{{$data['zip']??''}}" id="zip-code">-->
+                                <select class="form-control" name="zip" value="{{$data['zip']??''}}" id="zip-code" >
+                                    <option value="" selected="selected">Select Zip Code</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
@@ -256,7 +259,7 @@
                         <tbody>
                             <tr>
                                 <td class="nested-all-divs bg-green plot-size">
-                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size??"NA"}}&nbsp;SqFt</p>
+                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{config('constant.home_size.'.$srch->architechture->home_size)??"0"}}&nbsp;SqFt</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
@@ -418,7 +421,6 @@
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
-    $('#radius').val("{{$_GET['radius']??''}}");
     $('#beds').val("{{$_GET['beds']??''}}");
     $('#baths').val("{{$_GET['baths']??''}}");
     $('#proptype').val("{{$_GET['proptype']??''}}");
@@ -440,25 +442,63 @@ $(document).ready(function () {
                 $('#city').children('option').remove();
                 $('#city').append(response.cities);
                 $('#city').val("{{$_GET['city']??''}}");
+                $('#zip-code').children('option').remove();
+                $('#zip-code').append(response.zip);
+                $('#zip-code').val("{{$_GET['zip']??''}}");
             },
             error: function (error) {
             }
         });
+        
     } else{
         $('#city').prop('disabled','disabled');
-        $('#zip-code').prop('disabled','ture');
+        $('#zip-code').prop('disabled','true');
         $('#radius').prop('disabled','disabled');
     }
-    $('#zip-code').keyup(function(){
+    $('#zip-code').change(function(){
         $('#radius').prop('disabled',false);
+        $('#radius').val("{{$_GET['radius']??''}}");
     });
 
+    if($("#city").val()){
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.zipSearch') }}",
+            data: {
+                city_id: parseInt($('#city option').filter(':selected').val())
+            },
+            success: function (response) {
+                $("#zip-code").children('option').remove();
+                $("#zip-code").append(response.zipCodes);
+            },
+            error: function (error) {
+            }
+        });
+    }
 
     $('properties-for-rent-row').hide();
     $('select').select2();
-    $('form').validate();
+    $('form').validate({
+        errorPlacement: function(error,element) {
+            if (element.is("select.form-control"))
+            {
+                error.appendTo(element.parents('.formField'));
+            } else
+            {
+                error.insertAfter(element);
+            }
+        }
+    });
+    
+    $("#state").change(function(){
+        if($(this).val() !== "") {
+            $('#state-error').hide();
+        } else {
+            $("#state-error").show();
+        }
+    });
 
-    $('.btn-search button').click(function () { 
+    $('.btn-search button').click(function () {
         $('#searchAction').submit();
     });
     
@@ -589,7 +629,7 @@ $(document).ready(function () {
     }
     
     var searchArray = <?php
-        if (isset($search)) {
+        if (isset($search) && count($search) > 0) {
             echo json_encode($search->items());
         } else {
             echo "null";
@@ -598,7 +638,6 @@ $(document).ready(function () {
     if (searchArray != null) {
         initMap(searchArray);
     }
-
 
     //    google.maps.event.addDomListener(window, 'load', initMap);
     $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
@@ -661,11 +700,32 @@ $(document).ready(function () {
             success: function (response) {
                 $('#city').children('option').remove();
                 $('#city').append(response.cities);
+                $('#zip-code').children('option').remove();
+                $('#zip-code').append(response.zip);
+            },
+            error: function (error) {
+            }
+        });
+        
+    });
+    
+    $("#city").change(function(e) {
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.zipSearch') }}",
+            data: {
+                city_id: parseInt($('#city option').filter(':selected').val())
+            },
+            success: function (response) {
+                $("#zip-code").children('option').remove();
+                $("#zip-code").append(response.zipCodes);
             },
             error: function (error) {
             }
         });
     });
+    
+    
 // find districts
     <?php
     $districtId = null;
@@ -676,7 +736,6 @@ $(document).ready(function () {
         ajax: {
             url: '{{ route('frontend.districtAdvanceSearch') }}',
             dataType: 'json'
-        // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
         }
     });
 });
@@ -707,7 +766,7 @@ $(document).ready(function () {
             $('#latitude').val(latitude);
             $('#longitude').val(longitude);
             $('#zip-code').val(place.name);
-            });
+        });
     });
 });
 </script>
