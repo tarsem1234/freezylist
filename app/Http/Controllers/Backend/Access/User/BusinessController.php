@@ -56,12 +56,6 @@ class BusinessController extends Controller
         return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.created'));
     }
 
-    public function show(User $user, ManageUserRequest $request)
-    {
-        return view('backend.access.show')
-                ->withUser($user);
-    }
-
     public function deactivated(ManageUserRequest $request)
     {
         $business = true;

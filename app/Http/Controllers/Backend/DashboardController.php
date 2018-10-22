@@ -12,43 +12,37 @@ use App\Models\VacationProperty;
  */
 class DashboardController extends Controller
 {
-
-    /**
-     * @return \Illuminate\View\View
-     */
     public function index()
     {
         $usersObject = new User;
         //get business users
-        $businessUsers = $usersObject->whereHas('roles',
-                    function($query) {
+        $businessUsers = $usersObject->where('status',1)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.Business'));
                 })->count();
         //get users
-        $users = $usersObject->whereHas('roles',
-                    function($query) {
+        $users = $usersObject->where('status',1)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.User'));
                 })->count();
-        $adminUsers = $usersObject->whereHas('roles',
-                    function($query) {
+        $adminUsers = $usersObject->where('status',1)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.Administrator'));
                 })->count();
 
         //deactivated users
-        $deactivatedUsers = $usersObject->where('status',0)->count();
-
-        $deactivatedUsers = $usersObject->whereHas('roles',
-                    function($query) {
+        $deactivatedUsers = $usersObject->where('status',0)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.User'));
-                })->where('status',0)->count();
-        $deactivatedAdminUsers = $usersObject->whereHas('roles',
-                    function($query) {
+                })->count();
+        $deactivatedAdminUsers = $usersObject->where('status',0)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.Administrator'));
-                })->where('status',0)->count();
-        $deactivatedBusinessUsers = $usersObject->whereHas('roles',
-                    function($query) {
+                })->count();
+        $deactivatedBusinessUsers = $usersObject->where('status',0)
+            ->whereHas('roles',function($query) {
                     $query->where('role_id', config('constant.inverse_user_type.Business'));
-                })->where('status',0)->count();
+                })->count();
 
         //get rent property
         $rents    = Property::where('property_type',

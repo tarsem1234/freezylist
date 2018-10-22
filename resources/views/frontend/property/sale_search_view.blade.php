@@ -744,8 +744,6 @@ function hideInfoBox(id){
     $('#infobox-'+id).parent('.infoBox').hide();
 }
 $(document).ready(function () {
-    var state = $('#state :selected').text();
-    state = state.split(' ').join('');
     google.maps.event.addDomListener(window, 'load', function () {
         console.log(state);
         var place_loc = document.getElementById('zip-code');
@@ -754,7 +752,6 @@ $(document).ready(function () {
             types: ['(regions)'] // (cities)
         };
         var places = new google.maps.places.Autocomplete(place_loc, options, state);
-
         google.maps.event.addListener(places, 'place_changed', function () {
             var place = places.getPlace();
             var address = place.formatted_address;

@@ -170,12 +170,16 @@ class PropertyController extends Controller
                     'success' => true], 200);
             }
         } elseif($request->state_id && State::where('id', $request->state_id)->exists()){
+            $zipCodes = null;
             $usCities = true;
             $cities   = City::where('state_id', $request->state_id)->get();
+            $zipCodes = ZipCode::whereIn('city_id', $cities->pluck('id'))->get();
+            
             $cities   = view('properties.append_cities',
                     compact('cities','usCities'))->render();
-
-            return response(['cities' => $cities, 'success' => true], 200);
+            $zip   = view('properties.append_zipcodes',
+                    compact('zipCodes'))->render();
+            return response(['cities' => $cities,'zip'=>$zip, 'success' => true], 200);
         } else {
 
             return response(['message' => 'Something went wrong.', 'success' => false],
@@ -982,15 +986,14 @@ class PropertyController extends Controller
 //        $ip = \Request::ip();
 //        $latLong = \Location::get($ip);
         $states = State::get();
-//        $loggedInLatitude  = 40.727504;
-//        $loggedInLongitude = -73.980065;
-        $loggedInLatitude  = $request->latitude;
-        $loggedInLongitude = $request->longitude;
-        $radius = 100;
-//        if($request->radius){
-//            $radius = $request->radius;
-//        }
-//        dd($request->all());
+        $loggedInLatitude  = 40.727504;
+        $loggedInLongitude = -73.980065;
+//        $loggedInLatitude  = $request->latitude;
+//        $loggedInLongitude = $request->longitude;
+        $radius = 10;
+        if($request->radius){
+            $radius = $request->radius;
+        }
         $rent = false;
         $sale = false;
         
@@ -1030,7 +1033,7 @@ class PropertyController extends Controller
                 }
                 return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
-            if($request->radius){
+            if($radius){
                 $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$radius]);
             }
@@ -1121,9 +1124,9 @@ class PropertyController extends Controller
         }
         if ($request->limit) {
 //            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(2);
+            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(4);
         } else {
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(2);
+            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(4);
 //            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
         }
         if ($rent) {

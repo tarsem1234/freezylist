@@ -85,20 +85,6 @@
                 @endif
             </div>
         </div>
-
-        <div class="form-group">
-            {{ Form::label('city', 'City', ['class' => 'col-lg-2 control-label']) }}
-            <!--<label for="city" class="col-lg-2 control-label">City</label>-->
-
-            <div class="col-lg-10">
-                {{ Form::text('city', null, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'City']) }}
-                @if(count($errors->get('city')) > 0)
-                <span class="backend-errors alert-danger">{{ $errors->first('city') }}</span>
-                @endif
-     <!--<input class="form-control" maxlength="191" placeholder="City" name="city" type="text" value="xyz" id="city">-->
-            </div><!--col-lg-10-->
-        </div>
-
         @endif
         <!--Edit Simple User-->
         @if($role->name == config('constant.user_type.1') || $role->name == config('constant.user_type.4'))
@@ -148,18 +134,6 @@
         @endif
 
         @if($role->name == config('constant.user_type.3'))
-        <div class="form-group">
-            {{ Form::label('city', 'City', ['class' => 'col-lg-2 control-label']) }}
-            <!--<label for="city" class="col-lg-2 control-label">City</label>-->
-            <div class="col-lg-10">
-                {{ Form::text('city', null, ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'placeholder' => 'City']) }}
-                <!--<input class="form-control" maxlength="191" placeholder="City" name="city" type="text" value="xyz" id="city">-->
-                @if(count($errors->get('city')) > 0)
-                <span class="backend-errors alert-danger">{{ $errors->first('city') }}</span>
-                @endif
-            </div><!--col-lg-10-->
-        </div>
-
         <div class="form-group">
             {{ Form::label('phone_no', 'Phone Number', ['class' => 'col-lg-2 control-label']) }}
             <!--<label for="phone" class="col-lg-2 control-label">Phone No</label>-->

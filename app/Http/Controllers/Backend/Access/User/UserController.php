@@ -116,6 +116,7 @@ class UserController extends Controller
         if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
             $admin = true;
         }
+        $user = User::where('id',$user->id)->with('user_profile','user_profile.user_interests','business_profile.industry.services')->first();
         return view('backend.access.show', compact('admin', 'support', 'business'))
                         ->withUser($user);
     }
@@ -128,7 +129,6 @@ class UserController extends Controller
      */
     public function edit(User $user, ManageUserRequest $request)
     {
-
         $userFullData = $user->where('id', $user->id)->whereHas('user_profile')->with('user_profile')->first();
         $userWithBusiness = $user->where('id', $user->id)->whereHas('business_profile')->with('business_profile')->first();
 

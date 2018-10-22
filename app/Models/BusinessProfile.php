@@ -20,6 +20,6 @@ class BusinessProfile extends Model
 
     public function industry()
     {
-        return $this->hasOne('App\Models\Industry');
+        return $this->belongsTo('App\Models\Industry','industry_id');
     }
 }

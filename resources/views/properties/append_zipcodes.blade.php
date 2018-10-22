@@ -1,7 +1,7 @@
-<option>Select ZipCode</option>
+<option value>Select ZipCode</option>
 @foreach($zipCodes as $zipCode)
 <option <?php
-if (!empty($zip_id)) {
+if (isset($zip_id) && $zip_id) {
     if ($zipCode->id == $zip_id) {
         ?>
             selected="selected"

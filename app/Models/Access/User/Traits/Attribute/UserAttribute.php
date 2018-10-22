@@ -117,6 +117,13 @@ trait UserAttribute {
      * @return string
      */
     public function getShowButtonAttribute() {
+        if($this->hasRole(2) && !$this->hasRole(3) && !$this->hasRole(4)){
+            return '<a href="' . route('admin.access.business.show', $this) . '" class="btn btn-xs btn-info"><i class="fa fa-search" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.view') . '"></i></a> ';
+        }elseif(!$this->hasRole(2) && !$this->hasRole(3) && $this->hasRole(4)){
+            return '<a href="' . route('admin.access.support.show', $this) . '" class="btn btn-xs btn-info"><i class="fa fa-search" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.view') . '"></i></a> ';
+        }elseif($this->hasRole(2) && $this->hasRole(3)){
+            return '<a href="' . route('admin.access.admin.show', $this) . '" class="btn btn-xs btn-info"><i class="fa fa-search" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.view') . '"></i></a> ';
+        }
         return '<a href="' . route('admin.access.user.show', $this) . '" class="btn btn-xs btn-info"><i class="fa fa-search" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.view') . '"></i></a> ';
     }
 
@@ -124,6 +131,13 @@ trait UserAttribute {
      * @return string
      */
     public function getEditButtonAttribute() {
+        if($this->hasRole(2) && !$this->hasRole(3) && !$this->hasRole(4)){
+            return '<a href="' . route('admin.access.business.edit', $this) . '" class="btn btn-xs btn-primary"><i class="fa fa-pencil" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.edit') . '"></i></a> ';
+        }elseif(!$this->hasRole(2) && !$this->hasRole(3) && $this->hasRole(4)){
+            return '<a href="' . route('admin.access.support.edit', $this) . '" class="btn btn-xs btn-primary"><i class="fa fa-pencil" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.edit') . '"></i></a> ';
+        }elseif($this->hasRole(2) && $this->hasRole(3)){
+            return '<a href="' . route('admin.access.admin.edit', $this) . '" class="btn btn-xs btn-primary"><i class="fa fa-pencil" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.edit') . '"></i></a> ';
+        }
         return '<a href="' . route('admin.access.user.edit', $this) . '" class="btn btn-xs btn-primary"><i class="fa fa-pencil" data-toggle="tooltip" data-placement="top" title="' . trans('buttons.general.crud.edit') . '"></i></a> ';
     }
 
