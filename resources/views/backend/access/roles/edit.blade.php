@@ -73,7 +73,7 @@
                 </div><!--pull-left-->
 
                 <div class="pull-right">
-                    <a href="{{ URL::previous() }}" class="btn btn-success btn-xs">Update</a>
+                    <button type="submit" class="button btn btn-success btn-xs">Update</button>
                 </div><!--pull-right-->
 
                 <div class="clearfix"></div>

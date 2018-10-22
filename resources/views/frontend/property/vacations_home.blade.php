@@ -114,102 +114,47 @@
             </ul>
             
             <div id="myTabContent" class="tab-content">
-                <div role="tabpanel" class="tab-pane fade in active" id="rent" aria-labelledby="rent-tab">
-                    <div class="row">
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
+                <div role="tabpanel" class="tab-pane fade" id="rent" aria-labelledby="rent-tab">
+                    <div class="row  mx-0">
+                        <?php if(isset($rentProperties) && count($rentProperties) > 0){
+                            foreach($rentProperties as $rentProperty){ ?>
+                            <div class="col-sm-3 col-xs-6 image-div">
+                                <a href="{{'frontend.propertyDetails',$rentProperty->id}}">
+                                    <div class="listing-image-div">
+                                        <img src="{{asset("storage/".$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                    </div>
+                                </a>
+                            </div>
+                        <?php } } ?>
                     </div>
                 </div>
                 <div role="tabpanel" class="tab-pane fade" id="sale" aria-labelledby="sale-tab">
-                    <div class="row">
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-
+                    <div class="row mx-0">
+                        <?php if(isset($saleProperties) && count($saleProperties) > 0){
+                            foreach($saleProperties as $saleProperty){ ?>
+                            <div class="col-sm-3 col-xs-6 image-div">
+                                <a href="{{'frontend.propertyDetails',$saleProperty->id}}">
+                                    <div class="listing-image-div">
+                                        <img src="{{asset("storage/".$saleProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                    </div>
+                                </a>
+                            </div>
+                        <?php } } ?>
                     </div>
                 </div>
-                <div role="tabpanel" class="tab-pane fade" id="vacation" aria-labelledby="vacation-tab">
-                    <div class="row">
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div> 
-                        <div class="col-sm-3 col-xs-6 image-div">
-                            <a href="#">  
-                                <div class="listing-image-div">
-                                    <img src="https://benishop.co/imgcdn/800/http/4.bp.blogspot.com/-S0s7DJL5K64/U6vtowvZRxI/AAAAAAAAEvY/3-CPuidtPnk/s1600/Beautiful-House-Wallpapers-HD-With-Pool.jpg_.jpg" class="img-responsive image" alt="property_image"/>
-                                </div>                             
-                            </a>
-                        </div>                           
-                    </div> 
+                <div role="tabpanel" class="tab-pane fade in active" id="vacation" aria-labelledby="vacation-tab">
+                    <div class="row  mx-0">
+                        <?php if(isset($vacationProperties) && count($vacationProperties) > 0){
+                            foreach($vacationProperties as $vacationProperty){ ?>
+                            <div class="col-sm-3 col-xs-6 image-div">
+                                <a href="{{'frontend.propertyDetails',$vacationProperty->id}}">
+                                    <div class="listing-image-div">
+                                        <img src="{{asset("storage/".$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                    </div>
+                                </a>
+                            </div>
+                        <?php } } ?>
+                    </div>
                 </div>
             </div>
         </div>

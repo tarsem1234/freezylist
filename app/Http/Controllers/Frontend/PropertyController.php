@@ -887,17 +887,54 @@ class PropertyController extends Controller
 
     public function salesHome()
     {
-        return view('frontend.property.sales_home');
+        $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
+            ->with('images')
+            ->latest()
+            ->limit(4)
+            ->get();
+        $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
+            ->latest()
+            ->limit(4)
+            ->get();
+        $vacationProperties = VacationProperty::latest()
+            ->limit(4)
+            ->get();
+
+        return view('frontend.property.sales_home',compact('vacationProperties','rentProperties','saleProperties'));
     }
 
     public function rentsHome()
     {
-        return view('frontend.property.rents_home');
+        $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
+            ->with('images')
+            ->latest()
+            ->limit(4)
+            ->get();
+        $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
+            ->latest()
+            ->limit(4)
+            ->get();
+        $vacationProperties = VacationProperty::latest()
+            ->limit(4)
+            ->get();
+        return view('frontend.property.rents_home',compact('vacationProperties','rentProperties','saleProperties'));
     }
 
     public function vacationsHome()
     {
-        return view('frontend.property.vacations_home');
+        $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
+            ->with('images')
+            ->latest()
+            ->limit(4)
+            ->get();
+        $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
+            ->latest()
+            ->limit(4)
+            ->get();
+        $vacationProperties = VacationProperty::latest()
+            ->limit(4)
+            ->get();
+        return view('frontend.property.vacations_home',compact('vacationProperties','rentProperties','saleProperties'));
     }
 
     public function rentSearch()
