@@ -89,7 +89,7 @@
                     </tr>
                     <tr>
                         <th class="table-heading">Street Address</th>
-                        <td class="get_zip">201 Longest Rd, Oxford, MS 38655 </td>
+                        <td class="get_zip">{{ $property->street_address??"" }}</td>
                     </tr>
                 </tbody>
             </table>                      
@@ -293,11 +293,13 @@
                                         <td>{{ $notAvailable }}</td>
                                         @endif
                                     </tr> 
-<!-- only for rent-->                                     
+<!-- only for rent-->
+                                    @if($property->property_type == config('constant.inverse_property_type.Rent'))
                                     <tr>
                                         <th class="table-heading">Are Pets Welcome? </th>
-                                        <td> NA </td> 
+                                        <td> {{(config('constant.inverse_pets_welcome.Yes') == $property->pets) ? "Yes" : "No"}} </td>
                                     </tr>
+                                    @endif
                                 </tbody>
                             </table>
                         </div>
@@ -402,10 +404,12 @@
                                         <?php } ?>
                                     </tr>
 <!-- only for rent-->
+                                    @if($property->property_type == config('constant.inverse_property_type.Rent'))
                                     <tr>
                                         <th class="table-heading">Lease Terms Available </th>
-                                        <td> NA </td> 
+                                        <td> {{config('constant.lease_terms_available.'.$property->lease_term)??"NA"}} </td>
                                     </tr>
+                                    @endif
                                 </tbody>
                             </table>
                         </div>
@@ -417,9 +421,9 @@
                     <h2>Interior Features</h2>
                     <span>
                         <?php
-                        if (isset($additional_information['Interior Features'])) {
+                        if (isset($additional_information['Indoor Features'])) {
                             $interior = [];
-                            foreach ($additional_information['Interior Features'] as $information) {
+                            foreach ($additional_information['Indoor Features'] as $information) {
                                 $interior[] = $information->name;
                             }
                             $interiorFeatures = implode(", ", $interior);
@@ -475,9 +479,9 @@
                     <h2>Parkings</h2>
                     <span>
                         <?php
-                        if (isset($additional_information['Parkings'])) {
+                        if (isset($additional_information['Parking'])) {
                             $parkings = [];
-                            foreach ($additional_information['Parkings'] as $information) {
+                            foreach ($additional_information['Parking'] as $information) {
                                 $parkings[] = $information->name;
                             }
                             $parkingsAvail = implode(", ", $parkings);

@@ -341,9 +341,9 @@
                         <hr>
                         <h3>Interior Features</h3>
                         <?php
-                        if (isset($additional_information['Interior Features'])) {
+                        if (isset($additional_information['Indoor Features'])) {
                             $interior = [];
-                            foreach ($additional_information['Interior Features'] as $information) {
+                            foreach ($additional_information['Indoor Features'] as $information) {
                                 $interior[] = $information->name;
                             }
                             $interiorFeatures = implode(", ",$interior);
@@ -383,9 +383,9 @@
                         <hr>
                         <h3>Parkings</h3>
                         <?php
-                        if (isset($additional_information['Parkings'])) {
+                        if (isset($additional_information['Parking'])) {
                             $parkings = [];
-                            foreach ($additional_information['Parkings'] as $information) {
+                            foreach ($additional_information['Parking'] as $information) {
                                 $parkings[] = $information->name;
                             }
                             $parkingsAvail = implode(", ",$parkings);

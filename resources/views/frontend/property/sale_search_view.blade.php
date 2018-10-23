@@ -63,7 +63,6 @@
                         </div>
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
                             <div class="formField input_container">
-                                <!--<input type="number" class="form-control" name="zip" placeholder="Zip Code" value="{{$data['zip']??''}}" id="zip-code">-->
                                 <select class="form-control" name="zip" value="{{$data['zip']??''}}" id="zip-code" >
                                     <option value="" selected="selected">Select Zip Code</option>
                                 </select>
@@ -413,7 +412,7 @@
 <?php } ?>
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI" type="text/javascript"></script>
 <!--<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>-->
 <!--<script src='http://maps.googleapis.com/maps/api/js?key=AIzaSyC11rgDxrNC5An9e2ez7Exq1v93PMjRSH0&libraries=places&sensor=false&amp;libraries=places&key=xxx'></script>-->
 <script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
@@ -428,10 +427,15 @@ $(document).ready(function () {
     $('#limit').val("{{$_GET['limit']??''}}");
     $('#pricefrom').val("{{$_GET['pricefrom']??''}}");
     $('#priceto').val("{{$_GET['priceto']??''}}");
-    if($('#state').val()){
+    $('#radius').val("{{$_GET['radius']??''}}");
+    $('#radius').prop('disabled',true);
+
+    if("{{$_GET['zip']??''}}"){
+        $('#radius').prop('disabled',false);
+    }
+    if("{{$_GET['state']??''}}"){
         $('#city').prop('disabled',false);
         $('#zip-code').prop('disabled',false);
-//        $('#radius').prop('disabled',false);
         $.ajax({
             type: "get",
             url: "{{ route('frontend.citySearch') }}",
@@ -439,37 +443,59 @@ $(document).ready(function () {
                 state_id: parseInt($('#state option').filter(':selected').val())
             },
             success: function (response) {
+                $('#city').prop('disabled',false);
+                $('#zip-code').prop('disabled',false);
+
                 $('#city').children('option').remove();
-                $('#city').append(response.cities);
+                $('#city').append($('<option value>Select City</option>'));
+                $.each(response.cities, function (i, item) {
+                  $('#city').append($('<option>', {
+                      value: i,
+                      text : item
+                  }));
+                });
                 $('#city').val("{{$_GET['city']??''}}");
                 $('#zip-code').children('option').remove();
-                $('#zip-code').append(response.zip);
+                $('#zip-code').append($('<option value>Select Zip code</option>'));
+                $.each(response.zipCodes, function (i, item) {
+                    $('#zip-code').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
                 $('#zip-code').val("{{$_GET['zip']??''}}");
             },
             error: function (error) {
             }
-        });
-        
+        });        
     } else{
         $('#city').prop('disabled','disabled');
         $('#zip-code').prop('disabled','true');
         $('#radius').prop('disabled','disabled');
     }
-    $('#zip-code').change(function(){
-        $('#radius').prop('disabled',false);
-        $('#radius').val("{{$_GET['radius']??''}}");
-    });
-
-    if($("#city").val()){
+    
+    if("{{$_GET['city']??''}}"){
+        if("{{$_GET['zip']??''}}"){
+            $('#radius').prop('disabled',false);
+        } else {
+            $('#radius').prop('disabled',true);
+        }
         $.ajax({
             type: "get",
             url: "{{ route('frontend.zipSearch') }}",
             data: {
-                city_id: parseInt($('#city option').filter(':selected').val())
+                city_id: "{{$_GET['city']??''}}"
             },
             success: function (response) {
-                $("#zip-code").children('option').remove();
-                $("#zip-code").append(response.zipCodes);
+                $('#zip-code').children('option').remove();
+                $('#zip-code').append($('<option value>Select Zip code</option>'));
+                $.each(response.zipCodes, function (i, item) {
+                    $('#zip-code').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
+                $('#zip-code').val("{{$_GET['zip']??''}}");
             },
             error: function (error) {
             }
@@ -688,8 +714,6 @@ $(document).ready(function () {
     <?php } ?>
         
     $("#state").change(function (e) {
-        $('#city').prop('disabled',false);
-        $('#zip-code').prop('disabled',false);
         e.preventDefault();
         $.ajax({
             type: "get",
@@ -698,17 +722,37 @@ $(document).ready(function () {
                 state_id: parseInt($('#state option').filter(':selected').val())
             },
             success: function (response) {
-                $('#city').children('option').remove();
-                $('#city').append(response.cities);
+                $('#city').prop('disabled',false);
+                $('#zip-code').prop('disabled',false);
+                    $('#city').children('option').remove();
+                    $('#city').append($('<option value>Select City</option>'));
+                  $.each(response.cities, function (i, item) {
+                    $('#city').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
                 $('#zip-code').children('option').remove();
-                $('#zip-code').append(response.zip);
+                    $('#zip-code').append($('<option value>Select Zip code</option>'));
+                $.each(response.zipCodes, function (i, item) {
+                    $('#zip-code').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
             },
             error: function (error) {
             }
-        });
-        
+        }); 
     });
     
+    $("#zip-code").change(function(e) {
+        if($('#zip-code option:selected').val() != ""){
+            $('#radius').prop('disabled',false);
+        } else {
+            $('#radius').prop('disabled','disabled');
+        }
+    });
     $("#city").change(function(e) {
         $.ajax({
             type: "get",
@@ -717,8 +761,14 @@ $(document).ready(function () {
                 city_id: parseInt($('#city option').filter(':selected').val())
             },
             success: function (response) {
-                $("#zip-code").children('option').remove();
-                $("#zip-code").append(response.zipCodes);
+                $('#zip-code').children('option').remove();
+                    $('#zip-code').append($('<option value>Select Zip code</option>'));
+                $.each(response.zipCodes, function (i, item) {
+                    $('#zip-code').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
             },
             error: function (error) {
             }
@@ -739,32 +789,26 @@ $(document).ready(function () {
         }
     });
 });
+function getLatLngByZipcode(zipcode){
+    var geocoder = new google.maps.Geocoder();
+    var address = zipcode;
+    geocoder.geocode({ 'address': address }, function (results, status) {
+        if (status == google.maps.GeocoderStatus.OK) {
+            var latitude = results[0].geometry.location.lat();
+            var longitude = results[0].geometry.location.lng();
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+        } 
+    });
+    return [latitude, longitude];
+}
+$('#zip-code').on('select2:select', function (e) {
+    getLatLngByZipcode($('#zip-code option:selected').text());
+});
+
 function hideInfoBox(id){
     $('#infobox-'+id).hide();
     $('#infobox-'+id).parent('.infoBox').hide();
 }
-$(document).ready(function () {
-    google.maps.event.addDomListener(window, 'load', function () {
-        console.log(state);
-        var place_loc = document.getElementById('zip-code');
-        var options = {
-            componentRestrictions: {'country': 'us'},
-            types: ['(regions)'] // (cities)
-        };
-        var places = new google.maps.places.Autocomplete(place_loc, options, state);
-        google.maps.event.addListener(places, 'place_changed', function () {
-            var place = places.getPlace();
-            var address = place.formatted_address;
-            var latitude = place.geometry.location.lat();
-            var longitude = place.geometry.location.lng();
-            var mesg = "Address: " + address;
-            mesg += "\nLatitude: " + latitude;
-            mesg += "\nLongitude: " + longitude;
-            $('#latitude').val(latitude);
-            $('#longitude').val(longitude);
-            $('#zip-code').val(place.name);
-        });
-    });
-});
 </script>
 @endsection

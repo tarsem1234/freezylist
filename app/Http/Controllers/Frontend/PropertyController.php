@@ -170,16 +170,14 @@ class PropertyController extends Controller
                     'success' => true], 200);
             }
         } elseif($request->state_id && State::where('id', $request->state_id)->exists()){
-            $zipCodes = null;
             $usCities = true;
-            $cities   = City::where('state_id', $request->state_id)->get();
-            $zipCodes = ZipCode::whereIn('city_id', $cities->pluck('id'))->get();
-            
-            $cities   = view('properties.append_cities',
-                    compact('cities','usCities'))->render();
-            $zip   = view('properties.append_zipcodes',
-                    compact('zipCodes'))->render();
-            return response(['cities' => $cities,'zip'=>$zip, 'success' => true], 200);
+            $cities   = City::where('state_id', $request->state_id)->pluck('city','id');
+            $zipCodes = ZipCode::whereIn('city_id', array_keys($cities->toArray()))->pluck('zipcode','id');
+//            $cities   = view('properties.append_cities',
+//                    compact('cities','usCities'))->render();
+//            $zip   = view('properties.append_zipcodes',
+//                    compact('zipCodes'))->render();
+            return response(['cities' => $cities,'zipCodes'=>$zipCodes, 'success' => true], 200);
         } else {
 
             return response(['message' => 'Something went wrong.', 'success' => false],
@@ -212,11 +210,11 @@ class PropertyController extends Controller
     public function zipSearch(Request $request)
     {
         if ($request->city_id) {
-            $zipCodes = ZipCode::where('city_id', $request->city_id)->get();
+            $zipCodes = ZipCode::where('city_id', $request->city_id)->pluck('zipcode','id');
             $zip_id   = $request->zip_id;
             if ($zipCodes) {
-                $zipCodes = view('properties.append_zipcodes',
-                    compact('zipCodes', 'zip_id'))->render();
+//                $zipCodes = view('properties.append_zipcodes',
+//                    compact('zipCodes', 'zip_id'))->render();
                 return response(['zipCodes' => $zipCodes, 'success' => true],
                     200);
             }
@@ -982,14 +980,11 @@ class PropertyController extends Controller
 
     private function _searchedProperty($request)
     {
+//        dd($request->all());
         $data = $request->all();
-//        $ip = \Request::ip();
-//        $latLong = \Location::get($ip);
         $states = State::get();
-        $loggedInLatitude  = 40.727504;
-        $loggedInLongitude = -73.980065;
-//        $loggedInLatitude  = $request->latitude;
-//        $loggedInLongitude = $request->longitude;
+        $loggedInLatitude  = $request->latitude;
+        $loggedInLongitude = $request->longitude;
         $radius = 10;
         if($request->radius){
             $radius = $request->radius;
@@ -1046,11 +1041,11 @@ class PropertyController extends Controller
                 }
                 return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
+            $search = $search->where('zip_code_id',$request->zip);
             if($radius){
-                $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+                $search = $search->selectRaw("id,zip_code_id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$radius]);
             }
-//            $search = $search->where('state_id',$request->state)->where('zip_code_id',$isZip->id);
         }
 
         if ($request->pets) {

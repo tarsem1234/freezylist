@@ -278,10 +278,10 @@ class NetworkController extends Controller
             $rate->rating       = $request->rating;
 
             if ($rate->save()) {
-                return response(['success' => true, 'messege' => 'Rated successfully.'],
+                return response(['success' => true, 'message' => 'Rated successfully.'],
                     200);
             }
-            return response(['success' => false, 'messege' => 'Rating failed.'],
+            return response(['success' => false, 'message' => 'Rating failed.'],
                 500);
         }
     }
@@ -302,9 +302,9 @@ class NetworkController extends Controller
             $recommendations = Recommendation::where(['user_id' => $userId])->get()->count();
 
             return response(['recommended' => $recommended, 'recommendations' => $recommendations,
-                'success' => true, 'messege' => 'Recommended Successfully!!'],
+                'success' => true, 'message' => 'Recommended Successfully!!'],
                 200);
         }
-        return response(['success' => false, 'messege' => 'Recommendation failed.'], 500);
+        return response(['success' => false, 'message' => 'Recommendation failed.'], 500);
     }
 }

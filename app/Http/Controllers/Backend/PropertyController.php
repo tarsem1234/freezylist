@@ -55,6 +55,9 @@ class PropertyController extends Controller
 // Single Page details
     public function saleDetail($id)
     {
+        if(!Property::where('id',$id)->where('property_type', config('constant.inverse_property_type.Sale'))->exists()) {
+            return redirect()->back()->with('flash_danger', "Property not found.");
+        }
         $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Sale'))
                 ->with(['architechture', 'images', 'additional_information' => function($q) {
@@ -84,6 +87,9 @@ class PropertyController extends Controller
 
     public function rentDetail($id)
     {
+        if(!Property::where('id',$id)->where('property_type', config('constant.inverse_property_type.Rent'))->exists()) {
+            return redirect()->back()->with('flash_danger', "Property not found.");
+        }
         $details = Property::where('id', $id)->where('property_type',
                     config('constant.inverse_property_type.Rent'))
                 ->with(['architechture', 'images', 'additional_information' => function($q) {
@@ -107,6 +113,9 @@ class PropertyController extends Controller
 
     public function vacationDetail($id)
     {
+        if(!VacationProperty::where('id',$id)->where('property_type', config('constant.inverse_property_type.Sale'))->exists()) {
+            return redirect()->back()->with('flash_danger', "Property not found.");
+        }
         $vacationDetails = VacationProperty::where('id', $id)
                 ->with('images', 'availableWeeks')->first();
 //        dd($vacationDetails->toArray());

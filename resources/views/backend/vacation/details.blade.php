@@ -194,15 +194,7 @@
                                                     <tr>
                                                         <th class="table-heading">Check-In Day : </th>
                                                         @if(!empty($vacationDetails->availableWeeks))
-                                                        <?php
-                                                        $checkinDays = [];
-                                                        foreach ($vacationDetails->availableWeeks as $days) {
-                                                            $checkinDays[] = $weak->checkin_day;
-                                                        }
-                                                        $days = implode(", ",
-                                                            $checkinDays);
-                                                        ?>
-                                                        <td>{{ $days }}</td>
+                                                        <td>{{ config('constant.available_weeks.'.$vacationDetails->availableWeeks->first()->checkin_day) }}</td>
                                                         @else
                                                         <td>{{ $notAvailable }}</td>
                                                         @endif
@@ -225,11 +217,11 @@
                                                     </tr>
                                                     <tr>
                                                         <th class="table-heading">Is the timeshare available for sale? </th>
-                                                        <td>@if($vacationDetails->is_available_for_sale){{config('constant.is_available_for_sale.'.$vacationDetails->is_available_for_sale) }} @else {{ $notAvailable }} @endif</td>
+                                                        <td>{{(config('constant.inverse_is_available_for_sale.Yes') == $vacationDetails->is_available_for_sale) ? "Yes" : "No"}}</td>
                                                     </tr>
                                                     <tr>
                                                         <th class="table-heading">Points: </th>
-                                                        <td>NA</td>
+                                                        <td>{{(config('constant.inverse_point_based_timeshare.Yes') == $vacationDetails->point_based_timeshare)?"Yes":"No"}}</td>
                                                     </tr>
                                                     <tr>
                                                         <th class="table-heading">How may points? </th>

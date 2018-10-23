@@ -187,7 +187,7 @@ $(document).ready(function () {
                 $('#services-selection').children().remove();
                 $('#services-selection').append(response.services);
                 $('.service-select').select2({
-                    placeholder: "Select any option"
+                    placeholder: "Select Services"
                 });
             },
             error: function (error) {

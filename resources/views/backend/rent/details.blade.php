@@ -125,7 +125,7 @@
                                         <tbody>
                                             <tr>
                                                 <th class="table-heading">Are Pets Welcome?</th>
-                                                <td>@if($details->pets){{ config('constant.pets_welcome.' . $details->pets) }} @else {{ $notAvailable }} @endif</td>
+                                                <td>{{(config('constant.inverse_pets_welcome.Yes') == $details->pets) ? "Yes" : "No"}}</td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Beds</th>
@@ -240,7 +240,7 @@
                                         <tbody class="right-td">
                                             <tr>
                                                 <th class="table-heading">Lease Terms Available</th>
-                                                <td>@if($details->lease_term){{ config('constant.lease_terms_available.' . $details->lease_term) }} @else {{ $notAvailable }} @endif</td>
+                                                <td>{{ config('constant.lease_terms_available.' . $details->lease_term)??"NA" }} </td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Home Type</th>
@@ -345,9 +345,9 @@
                         <hr>
                         <h3>Interior Features</h3>
                         <?php
-                        if (isset($additional_information['Interior Features'])) {
+                        if (isset($additional_information['Indoor Features'])) {
                             $interior = [];
-                            foreach ($additional_information['Interior Features'] as $information) {
+                            foreach ($additional_information['Indoor Features'] as $information) {
                                 $interior[] = $information->name;
                             }
                             $interiorFeatures = implode(", ",$interior);
@@ -387,9 +387,9 @@
                         <hr>
                         <h3>Parkings</h3>
                         <?php
-                        if (isset($additional_information['Parkings'])) {
+                        if (isset($additional_information['Parking'])) {
                             $parkings = [];
-                            foreach ($additional_information['Parkings'] as $information) {
+                            foreach ($additional_information['Parking'] as $information) {
                                 $parkings[] = $information->name;
                             }
                             $parkingsAvail = implode(", ",$parkings);

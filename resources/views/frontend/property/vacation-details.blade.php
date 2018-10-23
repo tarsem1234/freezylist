@@ -172,7 +172,7 @@
                                     </tr>
                                     <tr class="">
                                         <th class="table-heading">Check-In Day:</th>
-                                        <td>{{$vacation->availableWeeks->first() == null ? $notAvailable : $vacation->availableWeeks->first()->checkin_day}}</td>
+                                        <td>{{ config('constant.available_weeks.'.$vacation->availableWeeks->first()->checkin_day)??"NA" }}</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -184,7 +184,7 @@
                                 <tbody>
                                     <tr>
                                         <th class="table-heading">Available for Sale?</th>
-                                        <td>@if($vacation->is_available_for_sale){{config('constant.is_available_for_sale.'.$vacation->is_available_for_sale)??""}} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{(config('constant.inverse_is_available_for_sale.Yes') == $vacation->is_available_for_sale) ? "Yes" : "No"}}</td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Annual Maint. Fees ($):</th>

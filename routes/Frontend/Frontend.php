@@ -61,8 +61,15 @@ Route::get('property/vacation/search', 'PropertyController@vacationSearch')->nam
 Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
 Route::get('property/vacaion/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
 Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
-Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
 Route::get('property/district/search', 'PropertyController@districtAdvanceSearch')->name('districtAdvanceSearch');
+
+//property ajax
+Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
+Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
+Route::get('property/zip/search', 'PropertyController@zipSearch')->name('zipSearch');
+Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
+Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
+Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'
@@ -102,14 +109,6 @@ Route::group(['middleware' => 'auth'], function () {
     Route::post('rent/store', 'PropertyController@propertyStore')->name('rentStore');
     Route::post('property/update', 'PropertyController@propertyUpdate')->name('propertyUpdate');
     Route::get('property/delete/{id}', 'PropertyController@propertyDelete')->name('propertyDelete');
-
-    //property ajax
-    Route::get('property/school/search', 'PropertyController@schoolSearch')->name('schoolSearch');
-    Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
-    Route::get('property/zip/search', 'PropertyController@zipSearch')->name('zipSearch');
-    Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
-    Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
-    Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 
     Route::get('sale/create', 'PropertyController@saleCreate')->name('saleCreate');
     Route::get('sale/edit/{id?}', 'PropertyController@saleCreate')->name('saleEdit');
