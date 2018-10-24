@@ -73,7 +73,9 @@
                             <select class="form-control orderby" name="state" id="state">
                                 <option value="">Select State</option>
                                 @foreach($states as $state)
-                                <option value="{{ $state->id }}">{{ $state->state }}</option>;
+                                <option value="{{ $state->id }}" <?php if($request && $state->id == $request->state){ ?>
+                                                selected="selected"
+                                        <?php } ?> >{{ $state->state }}</option>;
                                 @endforeach
                             </select>
                         </div>
@@ -81,7 +83,7 @@
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="formField">
                             <label>Name/Zip</label>
-                            <input type="text" class="form-control" name="name" id="inputPassword3" value="" placeholder="Name or Zip">
+                            <input type="text" class="form-control" name="name" id="name-zip" value="{{$request->name??""}}" placeholder="Name or Zip">
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -99,7 +101,7 @@
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" id="limit">
                         <div class="select formField">
                             <label>Results per page</label>
-                            <select class="form-control orderby" name="limit" id="limit"> 
+                            <select class="form-control orderby" name="limit" id="page-limit">
                                 <option value="10">10</option>
                                 <option value="25">25</option>
                                 <option value="50">50</option>
@@ -133,7 +135,6 @@
     </div><!-- row -->
 </div><!-- network-portal -->
 <?php if (isset($search)) { ?>
-    {{-- dd($user->toArray()) --}}
     <div class="network network-search-div">  
         <div class="container">
                 @foreach($search as $user)
@@ -176,6 +177,7 @@
                     </div>
                 </div>
                 @endforeach
+                {{ $search->links() }}
         </div>
     </div>
 <?php } ?>
@@ -183,6 +185,12 @@
 @section('after-scripts')
 <script>
     $(document).ready(function () {
+        <?php if(isset($request) && $request) { ?>
+            $('#state').val("{{$_GET['state']??''}}");
+            $('#radius').val("{{$_GET['radius']??''}}");
+            $('#page-limit').val("{{$_GET['limit']??''}}");
+            $('#industry').val("{{$_GET['industry']??''}}");
+        <?php } ?>
         $('select').select2();
     });
 </script>

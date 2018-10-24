@@ -9,6 +9,7 @@ use App\Models\Network;
 use App\Models\Access\User\User;
 use Auth;
 use App\Models\Recommendation;
+use App\Models\ZipCode;
 
 class NetworkController extends Controller
 {
@@ -16,24 +17,23 @@ class NetworkController extends Controller
     public function socialNetwork()
     {
         $states = state::get();
-
-        return view('frontend.network_portal.social', compact('states'));
+        $request = null;
+        return view('frontend.network_portal.social', compact('states','request'));
     }
 
     public function supportNetwork()
     {
         $states = state::get();
-        return view('frontend.network_portal.support', compact('states'));
+        $request = null;
+        return view('frontend.network_portal.support', compact('states','request'));
     }
 
     public function searchedSocialNetwork(Request $request)
     {
-
-        $search = $this->_searchedNetwork($request,
-            config('constant.user_type.3'));
+        $search = $this->_searchedNetwork($request,config('constant.user_type.3'));
         $states = state::get();
         return view('frontend.network_portal.social',
-            compact('states', 'search'));
+            compact('states', 'search','request'));
     }
 
     public function searchedSupportNetwork(Request $request)
@@ -42,7 +42,7 @@ class NetworkController extends Controller
             config('constant.user_type.2'));
         $states = state::get();
         return view('frontend.network_portal.support',
-            compact('states', 'search'));
+            compact('states', 'search','request'));
     }
 
     private function _searchedNetwork(Request $request, $userType)
@@ -50,8 +50,8 @@ class NetworkController extends Controller
 
 //        dd($request->all());
         //get current user ip adress
-        $ip                = \Request::ip();
-        $data              = \Location::get($ip);
+//        $ip                = \Request::ip();
+//        $data              = \Location::get($ip);
 //        dd($data->latitude);
 //        dd($data->longitude);
         $loggedInLatitude  = 40.727504;
@@ -66,30 +66,18 @@ class NetworkController extends Controller
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
 
-//        $search = new User();
-        $search = User::with(['roles', 'user_profile'])->where('id', '!=',
-            Auth::id());
-
-
+        $search = User::where('id', '!=',Auth::id())->where('status',1)->where('confirmed',1);
         if ($userType == config('constant.user_type.3')) {
-            $search->whereHas('roles',
-                function($query) {
-                $query
-                    ->where('name', '!=', config('constant.user_type.1'))
-                    ->where('name', '!=', config('constant.user_type.2'))
-                    ->where('name', config('constant.user_type.3'));
-            });
+        $search = $search->whereHas('user_profile')
+            ->whereHas('roles',function($query) {
+                $query->where('name', config('constant.user_type.3'));
+            })->with(['roles', 'user_profile']);;
         } else if ($userType == config('constant.user_type.2')) {
-            $search->whereHas('roles',
-                function($query) {
-                $query
-                    ->where('name', '!=', config('constant.user_type.1'))
-                    ->where('name', config('constant.user_type.2'))
-                    ->where('name', '!=', config('constant.user_type.3'));
-            });
+        $search = User::whereHas('business_profile')
+            ->whereHas('roles',function($query) {
+                $query->where('name', config('constant.user_type.2'));
+            })->with(['roles', 'business_profile']);
         }
-
-
 //        $search->hasRole('User');
         if ($request->radius) {
             $search = $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
@@ -101,24 +89,32 @@ class NetworkController extends Controller
         }
         if ($userType == config('constant.user_type.3')) {
             if ($request->name) {
-                $search = $search->where('zip_code', 'LIKE',
-                        '%'.$request->name.'%')->orWhere(function($query) use($request) {
-                    $query->whereHas('user_profile',
-                        function($query1) use($request) {
-                        $query1->where('full_name', 'LIKE',
-                            '%'.$request->name.'%');
+                $ifZip = ZipCode::where('zipcode', $request->name)->first();
+                if ($ifZip) {
+                    $search = $search->where('zip_code', $ifZip->zipcode);
+                } else {
+                    $search = $search->user_profile->where('full_name', 'LIKE', '%'.$request->name.'%');
+                }
+            }
+        } elseif ($userType == config('constant.user_type.2')) {
+            if ($request->name) {
+                $ifZip = ZipCode::where('zipcode', $request->name)->first();
+                if ($ifZip) {
+                    $search = $search->where('zip_code', $ifZip->zipcode);
+                } else {
+                    $search = $search->whereHas('business_profile',function($query) use($request) {
+                        $query->where('company_name', 'LIKE', '%'.$request->name.'%');
                     });
-                });
+                }
+            }
+            if ($request->industry) {
+                $search = $search->whereHas('business_profile',function($query) use($request) {
+                        $query->where('industry_id',$request->industry);
+                    });
             }
         }
 
 
-        if ($request->industry && $userType == config('constant.user_type.2')) {
-            $search = $search->with(['business_profile' => function($query) use($request) {
-                    $query->where('industry_id', 'LIKE',
-                        '%'.$request->industry.'%');
-                }]);
-        }
 //        if ($request->service && $request->userfor == config('constant.user_type.2')) {
 //            $search = $search->with(['business_profile.industry'=>function($query) use($request){
 //                $query->where('service_id', 'LIKE', '%'.$request->industry.'%');
@@ -126,9 +122,7 @@ class NetworkController extends Controller
 //        }
 
 
-        return $search->latest()->get();
-//        dd($search->toArray());
-//dd($search->get()->toArray());
+        return $search->latest()->paginate($request->limit);
     }
 
     public function myNetwork()
