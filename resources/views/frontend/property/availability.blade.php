@@ -178,7 +178,7 @@ var vueEl = new Vue({
             var ref = this;
             axios.post("{{route('frontend.property.getAvailabilities')}}", {id: "{{$property->id}}", search: this.search}).then(function (res) {
                 ref.loadingItems = false;
-                ref.items = res.data;
+                ref.items = res.data.availability;
             });
         },
         formatTime(time) {

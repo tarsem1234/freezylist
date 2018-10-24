@@ -622,130 +622,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
     $(document).ready(function () {
-        $('select').select2();
-        $('form').validate({
-            rules: {
-                vacation_property_type: {
-                    required: true
-                },
-                point_based_timeshare: {
-                    required: true
-                },
-                lock_out_unit: {
-                    required: true
-                },
-                variable: {
-                    required: true
-                },
-                exchange_timeshare: {
-                    required: true
-                },
-                rental_price_negotiable: {
-                    required: true
-                },
-                is_available_for_sale: {
-                    required: true
-                },
-                owner_zip: {
-                    required: function(element) {
-                        if($("#owner-vacation_property_type").is(":checked")) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                },
-                owner_address: {
-                    required: function(element) {
-                        if($("#owner-vacation_property_type").is(":checked")) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                },
-                locations: {
-                    required: function (element) {
-                        if ($('#exchange_timeshare-yes').is(":checked")) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                },
-                lease_expire_year: {
-                    required: function (element) {
-                        if ($("#ownership_type").val() == 2) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    },
-                    maxlength: 4
-                },
-                how_many_points: {
-                    required: function (element) {
-                        if ($("#ownership_type").val() == 3) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                }
-            },
-            messages: {
-                vacation_property_type: {
-                    required: "Please select any option"
-                },
-                point_based_timeshare: {
-                    required: "Please select any option"
-                },
-                lock_out_unit: {
-                    required: "Please select any option"
-                },
-                variable: {
-                    required: "Please select any option"
-                },
-                exchange_timeshare: {
-                    required: "Please select any option"
-                },
-                rental_price_negotiable: {
-                    required: "Please select any option"
-                },
-                is_available_for_sale: {
-                    required: "Please select any option"
-                },
-                ownership_type: {
-                    required: "Please select ownership type"
-                },
-                lease_expire_year: {
-                    required: "Please enter the year lease will expire",
-                    maxlength: "Please enter not more than 4 numbers"
-                },
-                locations: {
-                    required: "Please enter the locations you want to go to"
-                },
-                owner_zip: {
-                    required: "Please enter zip code"
-                },
-                owner_address: {
-                    required: "Please enter your address"
-                }
-            },
-            errorPlacement: function (error, element) {
-                if (element.is(":radio"))
-                {
-                    error.appendTo(element.parents('.rent-radio'));
-                } else if (element.is("select.form-control"))
-                {
-                    error.appendTo(element.parents('.formField'));
-                } else
-                {
-                    error.insertAfter(element);
-                }
-            }
-        });
-
         // validate image size on form submit
         $("form").submit(function (e) {
             var length = $('.tmpImage').length;
@@ -903,6 +779,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     success: function (response) {
                         $('#city').children('option').remove();
                         $('#city').append(response.cities);
+                        $("#city").val("{{$property->city??''}}");
                         $('form').validate();
                     },
                     error: function (error) {
@@ -922,6 +799,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     success: function (response) {
                         $('#city').children('option').remove();
                         $('#city').append(response.cities);
+                        $("#city").val("{{$property->city??''}}");
                         $('form').validate();
                         $('#city').change(function () {
                             $('#city-error').hide();
@@ -1092,6 +970,132 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
                 $("#points_price").show();
+            }
+        });
+        if($("#owner-vacation_property_type").is(":checked")) {
+            $("#vacation-list-zip, #vacation-list-address").show();
+        }
+        $('select').select2();
+        $('form').validate({
+            rules: {
+                vacation_property_type: {
+                    required: true
+                },
+                point_based_timeshare: {
+                    required: true
+                },
+                lock_out_unit: {
+                    required: true
+                },
+                variable: {
+                    required: true
+                },
+                exchange_timeshare: {
+                    required: true
+                },
+                rental_price_negotiable: {
+                    required: true
+                },
+                is_available_for_sale: {
+                    required: true
+                },
+                owner_zip: {
+                    required: function(element) {
+                        if($("#owner-vacation_property_type").is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                },
+                owner_address: {
+                    required: function(element) {
+                        if($("#owner-vacation_property_type").is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                },
+                locations: {
+                    required: function (element) {
+                        if ($('#exchange_timeshare-yes').is(":checked")) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                },
+                lease_expire_year: {
+                    required: function (element) {
+                        if ($("#ownership_type").val() == 2) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    },
+                    maxlength: 4
+                },
+                how_many_points: {
+                    required: function (element) {
+                        if ($("#ownership_type").val() == 3) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+            },
+            messages: {
+                vacation_property_type: {
+                    required: "Please select any option"
+                },
+                point_based_timeshare: {
+                    required: "Please select any option"
+                },
+                lock_out_unit: {
+                    required: "Please select any option"
+                },
+                variable: {
+                    required: "Please select any option"
+                },
+                exchange_timeshare: {
+                    required: "Please select any option"
+                },
+                rental_price_negotiable: {
+                    required: "Please select any option"
+                },
+                is_available_for_sale: {
+                    required: "Please select any option"
+                },
+                ownership_type: {
+                    required: "Please select ownership type"
+                },
+                lease_expire_year: {
+                    required: "Please enter the year lease will expire",
+                    maxlength: "Please enter not more than 4 numbers"
+                },
+                locations: {
+                    required: "Please enter the locations you want to go to"
+                },
+                owner_zip: {
+                    required: "Please enter zip code"
+                },
+                owner_address: {
+                    required: "Please enter your address"
+                }
+            },
+            errorPlacement: function (error, element) {
+                if (element.is(":radio"))
+                {
+                    error.appendTo(element.parents('.rent-radio'));
+                } else if (element.is("select.form-control"))
+                {
+                    error.appendTo(element.parents('.formField'));
+                } else
+                {
+                    error.insertAfter(element);
+                }
             }
         });
 

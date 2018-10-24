@@ -45,7 +45,7 @@
                 <h3>Rental Price :<span>$&nbsp;{{$vacation->price}}</span> </h3>
             </div>
             <div class="negotiable">
-                <h3>Negotiable ?<span class="text-color">{{config('constant.rental_price_negotiable.'.$vacation->rental_price_negotiable)??""}}</span></h3>
+                <h3>Negotiable? <span class="text-color">{{config('constant.rental_price_negotiable.'.$vacation->rental_price_negotiable)??""}}</span></h3>
             </div>
         </div>
         @endif
@@ -54,7 +54,7 @@
                 <tbody>
                     <tr class="bg-grey">
                         <th class="table-heading">Property Type</th>
-                        <td>@if($vacation->property_type){{config('constant.property_type.'.$vacation->property_type)??""}} @else {{ $notAvailable }} @endif</td>
+                        <td>@if($vacation->property_type){{config('constant.vacation_property_type.'.$vacation->property_type)??""}} @else {{ $notAvailable }} @endif</td>
                     </tr>
                     <tr>
                         <th class="table-heading">Sub-Region</th>
@@ -152,23 +152,23 @@
                                 <tbody>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Beds</th>
-                                        <td>@if($vacation->bedrooms){{ $vacation->bedrooms }} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{ config('constant.beds.'.$vacation->bedrooms)??"NA" }}</td>
                                     </tr>
                                     <tr>
                                         <th class="table-heading">Baths</th>
-                                        <td>@if($vacation->bathrooms){{ $vacation->bathrooms }} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{ config('constant.baths.'.$vacation->bathrooms)??"NA" }}</td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Sleeps</th>
-                                        <td>@if($vacation->sleeps){{ $vacation->sleeps }} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{ config('constant.sleeps.'.$vacation->sleeps)??"NA" }}</td>
                                     </tr>
                                     <tr class="">
                                         <th class="table-heading">Lock-out Unit? :</th>
-                                        <td>@if($vacation->lock_out_unit){{config('constant.lock_out_unit.'.$vacation->lock_out_unit)??""}} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{($vacation->lock_out_unit==1) ?"Yes":"No"}}</td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Variable Booking Dates?</th>
-                                        <td>@if($vacation->variable == "0"){{config('constant.variable.'.$vacation->variable)??""}} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{($vacation->variable==1) ?"Yes":"No"}}</td>
                                     </tr>
                                     <tr class="">
                                         <th class="table-heading">Check-In Day:</th>
@@ -196,11 +196,11 @@
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Sale Price ($):</th>
-                                        <td>@if($vacation->sale_price){{$vacation->sale_price}} @else {{ $notAvailable }}  @endif</td>
+                                        <td>{{$vacation->sale_price??"NA"}} </td>
                                     </tr>
                                     <tr>
                                         <th class="table-heading">Points(#):</th>
-                                        <td>@if($vacation->how_many_points){{$vacation->how_many_points}} @else {{ $notAvailable }} @endif </td>
+                                        <td>{{$vacation->how_many_points??"NA"}}</td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Lease Expiration :</th>
