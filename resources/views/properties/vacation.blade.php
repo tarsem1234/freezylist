@@ -391,6 +391,12 @@
                                     <div  class="contents"></div>
                                     <div class="height10"></div>
                                 </div>
+                                
+                                <div class="formField form-group">
+                                    <h4 for="propWebLink">Resort/Property Website :  </h4>
+                                    <input type="text" class="form-control" id="weblink" name="propWebLink" value="">
+                                </div>
+                                
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">

@@ -99,6 +99,11 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
     cursor: default;
 }
 /*css for property details page ends here*/
+
+.noprop {
+    text-align: center;
+}
+
 @media screen and (max-width: 767px) {
     form .form-group label.error,
     form label.error{

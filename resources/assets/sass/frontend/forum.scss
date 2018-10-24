@@ -177,6 +177,18 @@
     color: #727272;
     font-weight: 600; 
 }
+.network-search-div {
+    ul.pagination {
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        text-align: center;
+        li {
+            display: inline-block;
+            text-align: center;
+        }
+    }
+}
 /*--------------------------Responsive-css--------------------------*/
 @media screen and (max-width: 767px){
     .forum-page {

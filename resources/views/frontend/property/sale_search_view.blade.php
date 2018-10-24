@@ -8,7 +8,6 @@
 
 @section('content')
 <style>
-    
 </style>
 <div class="sale-listings">
     <div class="content-wrapper register-page contact-page">
@@ -72,7 +71,7 @@
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
                                     <option value>Miles of zip</option>
-                                    <option value="10" selected ="selected">10 Miles</option>
+                                    <option value="10">10 Miles</option>
                                     <option value="25">25 Miles</option>
                                     <option value="50">50 Miles</option>
                                     <option value="100">100 Miles</option>
@@ -258,7 +257,7 @@
                         <tbody>
                             <tr>
                                 <td class="nested-all-divs bg-green plot-size">
-                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{config('constant.home_size.'.$srch->architechture->home_size)??"0"}}&nbsp;SqFt</p>
+                                    <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
@@ -266,7 +265,6 @@
                                 <td class="nested-all-divs bg-green baths">
                                     <p>{{$srch->architechture->baths??"NA"}}</p>
                                 </td>
-                                
                             </tr>
                         </tbody>
                     </table>
@@ -276,7 +274,7 @@
             @endforeach
             {{ $search->appends($data)->links() }}
         <?php }  else { ?>
-        Property not found.
+            <h3 class="noprop">Property not found.</h3>
         <?php } ?>
         </div>
     </div>
@@ -350,7 +348,7 @@
                         @endforeach
                         {{ $search->appends($data)->links() }}
                         <?php } else { ?>
-                        Property not found.
+                        <h2 class="noprop">Property not found.</h2>
                         <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">
@@ -468,7 +466,7 @@ $(document).ready(function () {
             error: function (error) {
             }
         });        
-    } else{
+    } else {
         $('#city').prop('disabled','disabled');
         $('#zip-code').prop('disabled','true');
         $('#radius').prop('disabled','disabled');
@@ -705,7 +703,6 @@ $(document).ready(function () {
         $('.filter-image').show();
         $('.filter-image').click(function () {
             $('.form-search-property,.btn-clear-less-more-filetrs').toggle();
-            //                                                $('.btn-clear-less-more-filetrs').toggle();
             $(".btn-clear-less-more-filetrs").removeClass("margin-bottom");
             $(".map-view").addClass("margin-top");
             $(".list-view").addClass("margin-top");
@@ -788,22 +785,24 @@ $(document).ready(function () {
             dataType: 'json'
         }
     });
-});
-function getLatLngByZipcode(zipcode){
-    var geocoder = new google.maps.Geocoder();
-    var address = zipcode;
-    geocoder.geocode({ 'address': address }, function (results, status) {
-        if (status == google.maps.GeocoderStatus.OK) {
-            var latitude = results[0].geometry.location.lat();
-            var longitude = results[0].geometry.location.lng();
-            $('#latitude').val(latitude);
-            $('#longitude').val(longitude);
-        } 
+    
+    function getLatLngByZipcode(zipcode){
+        var geocoder = new google.maps.Geocoder();
+        var address = zipcode;
+        geocoder.geocode({ 'address': address }, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                var latitude = results[0].geometry.location.lat();
+                var longitude = results[0].geometry.location.lng();
+                $('#latitude').val(latitude);
+                $('#longitude').val(longitude);
+            } 
+        });
+        return [latitude, longitude];
+    }
+    $('#zip-code').on('select2:select', function (e) {
+        getLatLngByZipcode($('#zip-code option:selected').text());
     });
-    return [latitude, longitude];
-}
-$('#zip-code').on('select2:select', function (e) {
-    getLatLngByZipcode($('#zip-code option:selected').text());
+    
 });
 
 function hideInfoBox(id){

@@ -1276,6 +1276,16 @@ body {
 .house-images-row {
     max-height: 600px;
     overflow-y: scroll;
+    ul.pagination {
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        text-align: center;
+        li {
+            display: inline-block;
+            text-align: center;
+        }
+    }
 }
 
 /*end*/
