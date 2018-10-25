@@ -70,7 +70,7 @@
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="select formField">
                             <label>State</label>
-                            <select class="form-control orderby" name="state" id="state">
+                            <select class="form-control orderby" name="state" id="state" required="required">
                                 <option value="">Select State</option>
                                 @foreach($states as $state)
                                 <option value="{{ $state->id }}" <?php if($request && $state->id == $request->state){ ?>
@@ -82,10 +82,20 @@
                     </div>
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="formField">
-                            <label>Name/Zip</label>
-                            <input type="text" class="form-control" name="name" id="name-zip" value="{{$request->name??""}}" placeholder="Name or Zip">
+                            <label>Name</label>
+                            <input type="text" class="form-control" name="name" id="name" value="{{$request->name??""}}" placeholder="Name">
                         </div>
                     </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                        <div class="formField">
+                            <label>Zip Code</label>
+                            <select class="form-control" name="zip" value="" id="zip-code" >
+                                <option value="" selected="selected">Select Zip Code</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" name="latitude" id="latitude" value="">
+                    <input type="hidden" name="longitude" id="longitude" value="">
                     <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                         <div class="select formField">
                             <label>Radius of search</label>
@@ -109,7 +119,7 @@
                             </select>
                         </div> 
                     </div>
-                    <div class="col-lg-12 col-md-12 col-sm-6 col-xs-12" id="serve">
+                    <div class="col-lg-9 col-md-9 col-sm-6 col-xs-12" id="serve">
                         <div class="select formField">
                             <label>Industry</label>
                             <select class="form-control orderby" name="industry" id="industry">
@@ -183,6 +193,7 @@
 <?php } ?>
 @endsection
 @section('after-scripts')
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI" type="text/javascript"></script>
 <script>
     $(document).ready(function () {
         <?php if(isset($request) && $request) { ?>
@@ -190,7 +201,88 @@
             $('#radius').val("{{$_GET['radius']??''}}");
             $('#page-limit').val("{{$_GET['limit']??''}}");
             $('#industry').val("{{$_GET['industry']??''}}");
+            $('#latitude').val("{{$request->latitude??''}}");
+            $('#longitude').val("{{$request->longitude??''}}");
         <?php } ?>
+            $('#radius').prop('disabled',true);
+            if("{{$_GET['zip']??''}}"){
+                $('#radius').prop('disabled',false);
+            } else {
+                $('#radius').prop('disabled',true);
+            }
+            if("{{$_GET['state']??''}}"){
+                $('#zip-code').prop('disabled',false);
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.citySearch') }}",
+                    data: {
+                        state_id: parseInt($('#state option').filter(':selected').val())
+                    },
+                    success: function (response) {
+                        $('#zip-code').prop('disabled',false);
+                        $('#zip-code').children('option').remove();
+                        $('#zip-code').append($('<option value>Select Zip code</option>'));
+                        $.each(response.zipCodes, function (i, item) {
+                            $('#zip-code').append($('<option>', {
+                                value: i,
+                                text : item
+                            }));
+                        });
+                        $('#zip-code').val("{{$_GET['zip']??''}}");
+                    },
+                    error: function (error) {
+                    }
+                });
+            } else {
+                $('#zip-code').prop('disabled','true');
+                $('#radius').prop('disabled','disabled');
+            }
+            $("#state").change(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('frontend.citySearch') }}",
+                    data: {
+                        state_id: parseInt($('#state option').filter(':selected').val())
+                    },
+                    success: function (response) {
+                        $('#zip-code').prop('disabled',false);
+                        $('#zip-code').children('option').remove();
+                            $('#zip-code').append($('<option value>Select Zip code</option>'));
+                        $.each(response.zipCodes, function (i, item) {
+                            $('#zip-code').append($('<option>', {
+                                value: i,
+                                text : item
+                            }));
+                        });
+                    },
+                    error: function (error) {
+                    }
+                });
+            });
+            $("#zip-code").change(function(e) {
+                if($('#zip-code option:selected').val() != ""){
+                    $('#radius').prop('disabled',false);
+                } else {
+                    $('#radius').prop('disabled','disabled');
+                }
+            });
+            function getLatLngByZipcode(zipcode){
+                var geocoder = new google.maps.Geocoder();
+                var address = zipcode;
+                geocoder.geocode({ 'address': address }, function (results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        var latitude = results[0].geometry.location.lat();
+                        var longitude = results[0].geometry.location.lng();
+                        $('#latitude').val(latitude);
+                        $('#longitude').val(longitude);
+                    }
+                });
+                return [latitude, longitude];
+            }
+            $('#zip-code').on('select2:select', function (e) {
+                getLatLngByZipcode($('#zip-code option:selected').text());
+            });
         $('select').select2();
     });
 </script>

@@ -30,19 +30,12 @@ class NetworkController extends Controller
 
     public function searchedSocialNetwork(Request $request)
     {
-        $search = $this->_searchedNetwork($request,config('constant.user_type.3'));
-        $states = state::get();
-        return view('frontend.network_portal.social',
-            compact('states', 'search','request'));
+        return $this->_searchedNetwork($request,config('constant.user_type.3'));
     }
 
     public function searchedSupportNetwork(Request $request)
     {
-        $search = $this->_searchedNetwork($request,
-            config('constant.user_type.2'));
-        $states = state::get();
-        return view('frontend.network_portal.support',
-            compact('states', 'search','request'));
+        return $this->_searchedNetwork($request,config('constant.user_type.2'));
     }
 
     private function _searchedNetwork(Request $request, $userType)
@@ -54,14 +47,10 @@ class NetworkController extends Controller
 //        $data              = \Location::get($ip);
 //        dd($data->latitude);
 //        dd($data->longitude);
-        $loggedInLatitude  = 40.727504;
-        $loggedInLongitude = -73.980065;
+        $states = state::get();
+        $loggedInLatitude  = $request->latitude;
+        $loggedInLongitude = $request->longitude;
 
-        if ($request->radius) {
-            $radius = $request->radius;
-        } else {
-            $radius = 10;
-        }
         $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                 * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                 * sin(radians(latitude))))";
@@ -78,51 +67,57 @@ class NetworkController extends Controller
                 $query->where('name', config('constant.user_type.2'));
             })->with(['roles', 'business_profile']);
         }
-//        $search->hasRole('User');
-        if ($request->radius) {
-            $search = $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                ->whereRaw("{$haversine} < ?", [$radius]);
-        }
 
-        if ($request->state) {
+        if ($request->state && !$request->zip && !$request->radius) {
             $search = $search->where('state_id', $request->state);
         }
-        if ($userType == config('constant.user_type.3')) {
-            if ($request->name) {
-                $ifZip = ZipCode::where('zipcode', $request->name)->first();
-                if ($ifZip) {
-                    $search = $search->where('zip_code', $ifZip->zipcode);
-                } else {
-                    $search = $search->user_profile->where('full_name', 'LIKE', '%'.$request->name.'%');
+        if ($request->state && $request->zip && !$request->radius) {
+            $isZip = ZipCode::where('id',$request->zip)->first();
+            if(!$isZip){
+                if ($userType == config('constant.user_type.2')) {
+                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
                 }
+                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
             }
-        } elseif ($userType == config('constant.user_type.2')) {
-            if ($request->name) {
-                $ifZip = ZipCode::where('zipcode', $request->name)->first();
-                if ($ifZip) {
-                    $search = $search->where('zip_code', $ifZip->zipcode);
-                } else {
-                    $search = $search->whereHas('business_profile',function($query) use($request) {
-                        $query->where('company_name', 'LIKE', '%'.$request->name.'%');
-                    });
+
+            $search = $search->where('state_id', $request->state)->where('zip_code',$isZip->zipcode);
+        }
+        if ($request->state && $request->zip && $request->radius) {
+            $isZip = ZipCode::where('id',$request->zip)->first();
+            if(!$isZip){
+                if ($userType == config('constant.user_type.2')) {
+                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
                 }
+                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
             }
-            if ($request->industry) {
+            $search = $search->where('zip_code',$isZip->zipcode)->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
+                ->whereRaw("{$haversine} < ?", [$request->radius]);
+        }
+        if ($request->name) {
+            if ($userType == config('constant.user_type.3')) {
+                $search = $search->whereHas('user_profile',function($query) use($request) {
+                    $query->where('full_name', 'LIKE', '%'.$request->name.'%');
+                });
+            } elseif ($userType == config('constant.user_type.2')) {
                 $search = $search->whereHas('business_profile',function($query) use($request) {
-                        $query->where('industry_id',$request->industry);
-                    });
+                    $query->where('company_name', 'LIKE', '%'.$request->name.'%');
+                });
             }
         }
+        if ($request->industry) {
+            $search = $search->whereHas('business_profile',
+                function($query) use($request) {
+                $query->where('industry_id', $request->industry);
+            });
+        }
+        $search = $search->latest()->paginate($request->limit);
 
+        if ($userType == config('constant.user_type.3')) {
+            return view('frontend.network_portal.social',compact('states', 'search','request'));
+        }else{
+            return view('frontend.network_portal.support',compact('states', 'search','request'));
+        }
 
-//        if ($request->service && $request->userfor == config('constant.user_type.2')) {
-//            $search = $search->with(['business_profile.industry'=>function($query) use($request){
-//                $query->where('service_id', 'LIKE', '%'.$request->industry.'%');
-//            }]);
-//        }
-
-
-        return $search->latest()->paginate($request->limit);
     }
 
     public function myNetwork()
