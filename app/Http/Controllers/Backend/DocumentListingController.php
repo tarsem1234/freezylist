@@ -42,12 +42,16 @@ class DocumentListingController extends Controller {
             'state' => 'required',
             'document' => 'required|mimes:pdf',
         ]);
+        if(isset($request->timeshare_calender) && ($request->timeshare_calender == 1)
+            && DocumentListing::where('state_id',config('constant.instructions'))->where('status',1)->exists()){
+            return redirect()->back()->with('flash_danger','You have already uploaded timeshare document. If you want to add a new, please remove previous timeshare document first.');
+        }
         $checkState = State::where('id', $request->state)->first();
 
         if ($checkState || config('constant.instructions')) {
 
             $state = new DocumentListing();
-            $document        = $request->document;
+            $document = $request->document;
             $name   = $document->getClientOriginalName();
             $ifExists = DocumentListing::where('state_id',$request->state)->where('document',$name)->first();
             if($ifExists){
@@ -58,13 +62,17 @@ class DocumentListingController extends Controller {
             }else{
                 $name   = $document->getClientOriginalName();
             }
-            $destinationPath = public_path(config('constant.document_path'));
+            $destinationPath = storage_path(config('constant.document_path'));
 
             if (!file_exists($destinationPath)) {
                 mkdir($destinationPath, 0777, true);
             }
+
             $document->move($destinationPath, $name);
 
+            if($request->timeshare_calender){
+                $state->status = $request->timeshare_calender;
+            }
             $state->state_id = $request->state;
             $state->document = $name;
             if ($state->save()) {

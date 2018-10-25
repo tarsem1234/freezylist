@@ -1039,6 +1039,10 @@ class PropertyController extends Controller
             if($request->radius){
                 $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+            } else{
+                $search = $search->where('state_id',$request->state)
+                    ->where('city_id',$request->city)
+                    ->where('zip_code_id',$request->zip);
             }
         }
         if ($request->state && !$request->city && $request->zip) {
@@ -1053,6 +1057,9 @@ class PropertyController extends Controller
             if($request->radius){
                 $search = $search->selectRaw("id,zip_code_id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+            } else{
+                $search = $search->where('state_id',$request->state)
+                    ->where('zip_code_id',$request->zip);
             }
         }
         if ($request->pets) {

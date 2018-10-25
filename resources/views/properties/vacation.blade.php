@@ -267,7 +267,7 @@
                                     ?>
                                     @endif
                                     <h4 for="available_weeks">Available Timeshare Week(s) : <span style="color: Red;"> * </span></h4>
-                                    <a href="Timeshare_Calendar.pdf" target="_blank">Refer to Timeshare Calendar</a>
+                                    <a href="{{asset('storage/documents/Timeshare Calendar.pdf')}}" target="_blank">Refer to Timeshare Calendar</a>
                                     <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
                                         if (isset($weeks)) {
                                             echo $weeks;

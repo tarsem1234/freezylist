@@ -74,6 +74,14 @@
                     @endif
                 </div>
             </div>
+            <div class="row form-group" id="timeshareCalender" style="display:none;">
+                <div class="col-sm-2">
+                    {{ Form::label('timeshare calender', 'Timeshare Calender:') }}
+                </div>
+                <div class="col-sm-5">
+                    {{ Form::checkbox('timeshare_calender',1,null, array('id'=>'timeshare_calender')) }}
+                </div>
+            </div>
         </div>
     </div>
 </div>    
@@ -85,7 +93,7 @@
     @endif
     <a href="{{route("admin.document-listing.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
 </div>
-{{ Form::close() }}    
+{{ Form::close() }}
 
 @endsection
 
@@ -93,7 +101,16 @@
 
 <script>
     $(document).ready(function () {
-        
+                $('#timeshare_calender').prop('checked', false);
+        $("#state").change(function(e) {
+                $('#timeshareCalender').hide();
+                $('#timeshare_calender').prop('checked', false);
+            if($('#state option:selected').val() == "{{config('constant.instructions')}}"){
+                $('#timeshareCalender').show();
+            } else {
+                $('#timeshareCalender').hide();
+            }
+        });
         $('form').validate({
            rules: {
                document: {

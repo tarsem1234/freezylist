@@ -4,7 +4,7 @@ return[
     'image_count' => 10,
     'year_built' => 1978,
     'property_image_path' => '/uploads/',
-    'document_path' => '/documents/',
+    'document_path' => 'app/public/documents/',
     'pagination_count' => 4,
     'backend_item_count' => 10,
     'property_status' => [
