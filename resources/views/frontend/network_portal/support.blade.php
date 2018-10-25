@@ -108,7 +108,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" id="limit">
+                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" id="limit">
                         <div class="select formField">
                             <label>Results per page</label>
                             <select class="form-control orderby" name="limit" id="page-limit">
@@ -131,11 +131,11 @@
                             <input type="hidden" id="industry_selected" value="0">
                         </div>
                     </div>
-                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mr-top">
-                    <div class="formField form-group btns-green-blue text-center mr-top">
-                        <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mr-top">
+                        <div class="formField form-group btns-green-blue text-center mr-top">
+                            <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
+                        </div>
                     </div>
-                </div>
             
                 </div>
             </div>
@@ -196,6 +196,22 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI" type="text/javascript"></script>
 <script>
     $(document).ready(function () {
+        
+        $('form').validate({
+            messages: {
+                state: "Please enter state"
+            },
+            errorPlacement: function (error, element) {
+                if (element.is("select.form-control"))
+                {
+                    error.appendTo(element.parents('.formField'));
+                } else
+                {
+                    error.insertAfter(element);
+                }
+            }
+        });
+        
         <?php if(isset($request) && $request) { ?>
             $('#state').val("{{$_GET['state']??''}}");
             $('#radius').val("{{$_GET['radius']??''}}");
@@ -259,6 +275,7 @@
                     error: function (error) {
                     }
                 });
+                $("#state-error").hide();
             });
             $("#zip-code").change(function(e) {
                 if($('#zip-code option:selected').val() != ""){

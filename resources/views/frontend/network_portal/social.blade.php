@@ -64,7 +64,7 @@
                             <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
                                 <div class="select formField">
                                     <label>State</label>
-                                    <select class="form-control orderby" name="state" id="state">
+                                    <select class="form-control orderby" name="state" id="state" required="required">
                                         <option value="">Select State</option>
                                         @foreach($states as $state)
                                         <option value="{{ $state->id }}" <?php if($request && $state->id == $request->state){ ?>
@@ -183,6 +183,20 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI" type="text/javascript"></script>
 <script>
     $(document).ready(function () {
+        $('form').validate({
+            messages: {
+                state: "Please enter state"
+            },
+            errorPlacement: function (error, element) {
+                if (element.is("select.form-control"))
+                {
+                    error.appendTo(element.parents('.formField'));
+                } else
+                {
+                    error.insertAfter(element);
+                }
+            }
+        });
         <?php if(isset($request) && $request) { ?>
             $('#state').val("{{$_GET['state']??''}}");
             $('#radius').val("{{$_GET['radius']??''}}");
@@ -245,6 +259,7 @@
                     error: function (error) {
                     }
                 });
+                $("#state-error").hide();
             });
             $("#zip-code").change(function(e) {
                 if($('#zip-code option:selected').val() != ""){
