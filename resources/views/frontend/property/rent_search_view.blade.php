@@ -134,8 +134,8 @@
                                 </select>
                             </div>
                         </div>
-                        <input type="hidden" name="latitude" id="latitude" value="">
-                        <input type="hidden" name="longitude" id="longitude" value="">
+                        <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
+                        <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="limit" id="limit">

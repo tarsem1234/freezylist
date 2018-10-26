@@ -18,12 +18,12 @@ if (isset($city_id)&&$city_id) {
 @foreach($cities as $city)
 <option <?php
 if (isset($cityName)&& $cityName) {
-    if ($city->city_code == $cityName) {
+    if ($city->city_id == $cityName) {
         ?>
             selected="selected"
             <?php
         }
     }
-    ?>  value="{{$city->city_code}}">{{$city->city}}</option>
+    ?>  value="{{$city->id}}">{{$city->city}}</option>
 @endforeach
 @endif

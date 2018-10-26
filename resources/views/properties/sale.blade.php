@@ -91,8 +91,8 @@
                                     @endif
                                 </div>
                             </div>
-                            <input type="hidden" name="latitude" id="latitude" value="">
-                            <input type="hidden" name="longitude" id="longitude" value="">
+                            <input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
+                            <input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
                         </div>
 
                         <div class="form-group">
@@ -256,7 +256,7 @@
                                                 ?> selected="selected" <?php
                                                 }
                                             }
-                                            ?> value="{{$bath}}">{{$bath}}</option>
+                                            ?> value="{{$key}}">{{$bath}}</option>
                                         @endforeach
                                     </select>
                                     @if(count($errors->get('baths')) > 0)

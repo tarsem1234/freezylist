@@ -168,6 +168,8 @@
                             </div>
                         </div>
                     </div>
+                    <input type="hidden" name="latitude" id="latitude" value="">
+                    <input type="hidden" name="longitude" id="longitude" value="">
                     <div class="form-group col-md-12">
                         <h4>Signature:</h4>
                         <div class="">

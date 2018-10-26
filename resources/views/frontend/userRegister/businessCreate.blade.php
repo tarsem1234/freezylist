@@ -146,6 +146,8 @@
                             <div class="select__arrow"></div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
+                    <input type="hidden" name="latitude" id="latitude" value="">
+                    <input type="hidden" name="longitude" id="longitude" value="">
                     @if (config('access.captcha.registration'))
                     <div class="form-group user-captcha">
                         <div class="col-md-4 col-md-offset-0">

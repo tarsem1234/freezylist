@@ -199,7 +199,7 @@
                                 </div>
                                 <div class="formField form-group hidden_item" id="points_yes">
                                     <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
-                                    <input type="text" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
+                                    <input type="text" value="{{ $property->points??"NA" }}" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">

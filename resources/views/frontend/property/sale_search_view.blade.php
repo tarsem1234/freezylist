@@ -5,10 +5,8 @@
 @section('after-styles')
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
-
 @section('content')
-<style>
-</style>
+
 <div class="sale-listings">
     <div class="content-wrapper register-page contact-page">
         <div class="row">
@@ -130,8 +128,8 @@
                                 </select>
                             </div>
                         </div>
-                        <input type="hidden" name="latitude" id="latitude" value="">
-                        <input type="hidden" name="longitude" id="longitude" value="">
+                        <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
+                        <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">
                         <!--</div>-->
                         <!--<div class="col-sm-12 col-xs-12 nested-div">-->
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
@@ -214,7 +212,7 @@
         </div>
     </div>
 </div>
-@if(isset($search) )
+@if(isset($search))
 <div class="row map-view">
     <div class="col-sm-5 img-map">
         <div id="map"></div>

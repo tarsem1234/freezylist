@@ -115,9 +115,9 @@
                 <div role="tabpanel" class="tab-pane fade" id="rent" aria-labelledby="rent-tab">
                     <div class="row  mx-0">
                         <?php if(isset($rentProperties) && count($rentProperties) > 0){
-                            foreach($rentProperties as $rentProperty){ ?>
+                            foreach($rentProperties as $rentProperty){ ?> 
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{'frontend.propertyDetails',$rentProperty->id}}">
+                                <a href="{{route('frontend.propertyDetails',$rentProperty->id)}}">
                                     <div class="listing-image-div">
                                         <img src="{{asset("storage/".$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
@@ -131,7 +131,7 @@
                         <?php if(isset($saleProperties) && count($saleProperties) > 0){
                             foreach($saleProperties as $saleProperty){ ?>
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{'frontend.propertyDetails',$saleProperty->id}}">
+                                <a href="{{route('frontend.propertyDetails',$saleProperty->id)}}">
                                     <div class="listing-image-div">
                                         <img src="{{asset("storage/".$saleProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
@@ -145,7 +145,7 @@
                         <?php if(isset($vacationProperties) && count($vacationProperties) > 0){
                             foreach($vacationProperties as $vacationProperty){ ?>
                             <div class="col-sm-3 col-xs-6 image-div">
-                                <a href="{{'frontend.propertyDetails',$vacationProperty->id}}">
+                                <a href="{{route('frontend.propertyDetails',$vacationProperty->id)}}">
                                     <div class="listing-image-div">
                                         <img src="{{asset("storage/".$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>

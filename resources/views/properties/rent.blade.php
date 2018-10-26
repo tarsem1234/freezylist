@@ -100,8 +100,8 @@
                                     @endif
                                 </div>
                             </div>
-                            <input type="hidden" name="latitude" id="latitude" value="">
-                            <input type="hidden" name="longitude" id="longitude" value="">
+                            <input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
+                            <input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
                         </div>
 
                         <!----------------------------------------->
