@@ -271,7 +271,7 @@ return[
     ],
     'closing_cost_requested' => [
         1 => 'Yes',
-        0 => 'NO',
+        0 => 'No',
     ],
     'inverse_closing_cost_requested' => [
         'Yes' => 1,
@@ -279,7 +279,7 @@ return[
     ],
     'any_contingencies' => [
         1 => 'Yes',
-        0 => 'NO',
+        0 => 'No',
     ],
     'inverse_any_contingencies' => [
         'Yes' => 1,
