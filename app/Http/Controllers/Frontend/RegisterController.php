@@ -98,7 +98,6 @@ class RegisterController extends Controller
 
     public function userstore(RegisterRequest $request)
     {
-//        dd($request->toArray());
         $data = $request->all();
 
         // update new signer User
@@ -126,12 +125,12 @@ class RegisterController extends Controller
             $user->city              = $data['city'];
             $user->zip_code          = $data['zip_code'];
             $user->phone_no          = $data['phone_no'];
+            $user->longitude         = $data['longitude'];
+            $user->latitude          = $data['latitude'];
             $user->confirmed         = config('access.users.confirm_email') ? 0 : 1;
 
             if ($user->save()) {
-
                 $user->notify(new UserNeedsConfirmation($user->confirmation_code));
-
                 $userProfile = new UserProfile;
                 if ($data['user_type'] == config('constant.user_type.3')) {
 
@@ -165,8 +164,6 @@ class RegisterController extends Controller
                 }
 
                 if ($data['user_type'] == config('constant.user_type.2')) {
-
-
                     $businessProfile                  = new BusinessProfile();
                     $businessProfile->user_id         = $user->id;
                     $businessProfile->company_name    = $data['company_name'];

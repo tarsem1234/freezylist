@@ -395,28 +395,21 @@ class PropertyController extends Controller
         if ($request->property_type == config('constant.property_type.1') || $request->property_type
             == config('constant.property_type.2')) {
             $isState = State::where('state', $data['state'])->first();
-            $isCity  = City::where('city', $data['city'])->first();
-            if ($data['county']) {
-                $isCounty = County::where('county', $data['county'])->first();
-            }
-            $isZip            = ZipCode::where('zipcode', $data['zip'])->first();
-            $isSchoolDistrict = SchoolDistrict::where('id',
-                    $data['school_district'])->first();
-            $isSchool         = School::whereIn('id', $data['school'])->first();
-
             if (!$isState) {
                 $isState         = new State();
                 $isState->state  = $data['state'];
                 $isState->postal = $data['state_short'];
                 $isState->save();
             }
+            $isCity  = City::where('city', $data['city'])->where('state_id',$isState->id)->first();
             if (!$isCity) {
                 $isCity           = new City;
                 $isCity->state_id = $isState->id;
                 $isCity->city     = $data['city'];
                 $isCity->save();
             }
-            if (isset($isCounty)) {
+            if ($data['county']) {
+                $isCounty = County::where('county', $data['county'])->where('state_id',$isState->id)->first();
                 if (!$isCounty) {
                     $isCounty           = new County;
                     $isCounty->state_id = $isState->id;
@@ -424,7 +417,8 @@ class PropertyController extends Controller
                     $isCounty->save();
                 }
             }
-            if (!$isZip) {
+            $isZip = ZipCode::where('zipcode', $data['zip'])->where('city_id',$isCity->id)->first();
+             if (!$isZip) {
                 $isZip            = new ZipCode;
                 $isZip->state_id  = $isCity->id;
                 $isZip->city      = $data['zipcode'];
@@ -432,6 +426,9 @@ class PropertyController extends Controller
                 $isZip->longitude = $data['longitude'];
                 $isZip->save();
             }
+            $isSchoolDistrict = SchoolDistrict::where('id',
+                    $data['school_district'])->first();
+            $isSchool = School::whereIn('id', $data['school'])->first();
             if (!$isSchoolDistrict) {
                 return redirect()->route('frontend.rentCreate')->with('flash_danger',
                         'SchoolDistrict not found.');
@@ -534,12 +531,12 @@ class PropertyController extends Controller
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
 //            dd($request->all());
-            if (isset($data['state'])) {
+            if (isset($data['state']) && $data['state']) {
                 $isState = State::where('id', $data['state'])->first();
             }
             if ($data['city']) {
                 $isUsCity    = City::where('id', $data['city'])->first();
-                $isNonUsCity = NonUsCity::where('city', $data['city'])->first();
+                $isNonUsCity = NonUsCity::where('id', $data['city'])->first();
             }
             $isCountry   = Country::where('id', $data['country'])->first();
             $isRegion    = Region::where('id', $data['region'])->first();
@@ -594,6 +591,7 @@ class PropertyController extends Controller
             $vacationProperty->region_id               = $isRegion->id;
             $vacationProperty->subregion_id            = $isSubRegion->id;
             $vacationProperty->point_based_timeshare   = config('constant.inverse_point_based_timeshare.'.$data['point_based_timeshare']);
+            $vacationProperty->points                  = $data['points'];
             $vacationProperty->lock_out_unit           = config('constant.inverse_lock_out_unit.'.$data['lock_out_unit']);
             $vacationProperty->variable                = config('constant.inverse_variable.'.$data['variable']);
             $vacationProperty->exchange_timeshare      = config('constant.inverse_exchange_timeshare.'.$data['exchange_timeshare']);
@@ -667,37 +665,52 @@ class PropertyController extends Controller
             }
         }
         if ($data['property_submit'] && $data['property_table_id'] && $data['property_architecture_table_id']) {                       // Updating a property sale/rent
-            $isState  = State::where('state', $data['state'])->first();
-            $isCity   = City::where('city', $data['city'])->first();
-            $isCounty = County::where('county', $data['county'])->first();
-            $isZip    = ZipCode::where('zipcode', $data['zip'])->first();
-//            $isSchoolDistrict = SchoolDistrict::where('district',
-//                    $data['school_district'])->first();
-//            $isSchool         = School::whereIn('name', $data['school'])->first();
+            $isState = State::where('state', $data['state'])->first();
             if (!$isState) {
-                return redirect()->back()->with('flash_danger',
-                        'State not found.');
+                $isState         = new State();
+                $isState->state  = $data['state'];
+                $isState->postal = $data['state_short'];
+                $isState->save();
             }
+            $isCity  = City::where('city', $data['city'])->where('state_id',$isState->id)->first();
             if (!$isCity) {
-                return redirect()->route('frontend.saleCreate')->with('flash_danger',
-                        'City not found.');
+                $isCity           = new City;
+                $isCity->state_id = $isState->id;
+                $isCity->city     = $data['city'];
+                $isCity->save();
             }
-            if (!$isCounty) {
-                return redirect()->route('frontend.saleCreate')->with('flash_danger',
-                        'County not found.');
+
+            if ($data['county']) {
+                $isCounty = County::where('county', $data['county'])->where('state_id',$isState->id)->first();
+                if (!$isCounty) {
+                    $isCounty           = new County;
+                    $isCounty->state_id = $isState->id;
+                    $isCounty->city     = $data['county'];
+                    $isCounty->save();
+                }
             }
-            if (!$isZip) {
-                return redirect()->route('frontend.saleCreate')->with('flash_danger',
-                        'Zip code not found.');
+            $isZip = ZipCode::where('zipcode', $data['zip'])->where('city_id',$isCity->id)->first();
+             if (!$isZip) {
+                $isZip            = new ZipCode;
+                $isZip->state_id  = $isCity->id;
+                $isZip->city      = $data['zipcode'];
+                $isZip->latitude  = $data['latitude'];
+                $isZip->longitude = $data['longitude'];
+                $isZip->save();
             }
-//            if (!$isSchoolDistrict) {
-//                return redirect()->route('frontend.saleCreate')->with('flash_danger',
-//                        'SchoolDistrict not found.');
-//            }
-//            if (!$isSchool) {
-//                return redirect()->route('frontend.saleCreate')->with('flash_danger',
-//                        'School not found.');
-//            }
+            $isSchoolDistrict = SchoolDistrict::where('id',
+                    $data['school_district'])->first();
+            $isSchool = School::whereIn('id', $data['school'])->first();
+
+
+            if (!$isSchoolDistrict) {
+                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+                        'SchoolDistrict not found.');
+            }
+            if (!$isSchool) {
+                return redirect()->route('frontend.rentCreate')->with('flash_danger',
+                        'School not found.');
+            }
 
             if ($request->property_type == config('constant.property_type.1')) {
                 $input['pets'] = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
@@ -705,7 +718,6 @@ class PropertyController extends Controller
             if ($request->property_type == config('constant.property_type.1')) {
                 $input['lease_term'] = config('constant.inverse_pets_welcome.'.$data['pets_welcome']);
             }
-
 
             $input['property_name']    = $data['property_id'];
             $input['state_id']         = $isState->id;
@@ -851,6 +863,7 @@ class PropertyController extends Controller
             $input['bedrooms']                = $data['bedrooms'];
             $input['sleeps']                  = $data['sleeps'];
             $input['price']                   = $data['price'];
+            $input['points']                  = $data['points'];
             $input['rental_price_negotiable'] = config('constant.inverse_rental_price_negotiable.'.$data['rental_price_negotiable']);
             $input['property_description']    = $data['property_description'];
             $input['is_available_for_sale']   = config('constant.inverse_is_available_for_sale.'.$data['is_available_for_sale']);
@@ -993,8 +1006,6 @@ class PropertyController extends Controller
 //        dd($request->all());
         $data = $request->all();
         $states = State::get();
-        $loggedInLatitude  = $request->latitude;
-        $loggedInLongitude = $request->longitude;
         
         $rent = false;
         $sale = false;
@@ -1004,10 +1015,13 @@ class PropertyController extends Controller
         } else {
             $sale = true;
         }
-
-        $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
-                * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
-                * sin(radians(latitude))))";
+        if($request->latitude && $request->longitude){
+            $loggedInLatitude  = $request->latitude;
+            $loggedInLongitude = $request->longitude;
+            $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+                    * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
+                    * sin(radians(latitude))))";
+        }
         if ($request->type == config('constant.property_type.1')) {
             $search = Property::where('property_type',
                     config('constant.inverse_property_type.Rent'))->whereHas('user');
@@ -1015,37 +1029,23 @@ class PropertyController extends Controller
             $search = Property::where('property_type',
                     config('constant.inverse_property_type.Sale'))->whereHas('user');
         }
-//        if (isset($data['radius']) && $data['radius']) {
-//        $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
-//            ->whereRaw("{$haversine} < ?", [$radius]);
-//        }
 
-
-        if ($request->state && !$request->zip && !$request->city) {
-            $search = $search->where('state_id',$request->state);
+        if ($request->state && !$request->zip && !$request->city && !$request->radius) {
+            $search->where('state_id',$request->state);
         }
-        if ($request->state && $request->city && !$request->zip) {
-            $search = $search->where('state_id',$request->state)->where('city_id',$request->city);
+        if ($request->state && $request->city && !$request->zip && !$request->radius) {
+            $search->where('state_id',$request->state)->where('city_id',$request->city);
         }
-        if ($request->state && $request->city && $request->zip) {
-            $isZip = ZipCode::where('id',$request->zip)->select('id')->first();
-            if(!$isZip){
-                if ($rent) {
-                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
-                }
-                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
-            }
-            $search = $search->where('zip_code_id',$request->zip);
-            if($request->radius){
-                $search = $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
-                ->whereRaw("{$haversine} < ?", [$request->radius]);
-            } else{
-                $search = $search->where('state_id',$request->state)
+        if ($request->state && $request->city && $request->zip && !$request->radius) {
+            $search->where('state_id',$request->state)
                     ->where('city_id',$request->city)
                     ->where('zip_code_id',$request->zip);
-            }
         }
-        if ($request->state && !$request->city && $request->zip) {
+        if ($request->state && !$request->city && $request->zip && !$request->radius) {
+            $search->where('state_id',$request->state)
+                    ->where('zip_code_id',$request->zip);
+        }
+        if ($request->state && $request->city && $request->zip && $request->radius) {
             $isZip = ZipCode::where('id',$request->zip)->select('id')->first();
             if(!$isZip){
                 if ($rent) {
@@ -1053,98 +1053,103 @@ class PropertyController extends Controller
                 }
                 return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
-            $search = $search->where('zip_code_id',$request->zip);
-            if($request->radius){
-                $search = $search->selectRaw("id,zip_code_id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+            $search->where('city_id',$request->city)->where('zip_code_id',$request->zip);
+            $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
-            } else{
-                $search = $search->where('state_id',$request->state)
-                    ->where('zip_code_id',$request->zip);
+        }
+        if ($request->state && !$request->city && $request->zip && $request->radius) {
+            $isZip = ZipCode::where('id',$request->zip)->select('id')->first();
+            if(!$isZip){
+                if ($rent) {
+                    return view('frontend.property.rent_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
+                }
+                return view('frontend.property.sale_search_view',['search'=>[], 'states'=>$states,'data'=>$data]);
             }
+            $search->where('zip_code_id',$request->zip);
+            $search->selectRaw("id,zip_code_id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+            ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
         if ($request->pets) {
-            $search = $search->where('pets', 'LIKE',
+            $search->where('pets', 'LIKE',
                 '%'.config('constant.inverse_pets_welcome'.$request->pets).'%');
         }
         if ( $request->lease) {
-            $search = $search->where('lease_term', 'LIKE',
+            $search->where('lease_term', 'LIKE',
                 '%'.config('constant.inverse_lease_terms_available'.$request->lease).'%');
         }
         if ($request->beds) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('beds', 'LIKE', '%'.$request->beds.'%');
             });
         }
         if ($request->proptype) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('home_type',$request->proptype);
             });
         }
         if ($request->pricefrom) {
-            $search = $search->where('price','>=',$request->pricefrom);
+            $search->where('price','>=',$request->pricefrom);
         }
         if ($request->priceto) {
-            $search = $search->where('price','<=',$request->priceto);
+            $search->where('price','<=',$request->priceto);
         }
         if ($request->pricefrom && $request->priceto) {
-            $search = $search->whereBetween('price',
+            $search->whereBetween('price',
                 [$request->pricefrom, $request->priceto]);
         }
         if ($request->schoolDistrict) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('school_district_id', 'LIKE',
                     '%'.$request->schoolDistrict.'%');
             });
         }
         if ($request->baths) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('baths', 'LIKE', '%'.$request->baths.'%');
             });
         }
         if ($request->home_size) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('home_size',$request->home_size);
             });
         }
         
         if ($request->builtmax && $request->builtYear) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->whereBetween('year_built',
                     [$request->builtYear, $request->builtmax]);
             });
         }
         if ($request->builtYear) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('year_built','>=',$request->builtYear);
             });
         }
         if ($request->builtmax) {
-            $search = $search->whereHas('architechture',
+            $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->where('year_built','<=',$request->builtmax);
             });
         }
         if ($request->limit) {
-//            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(4);
+            $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate($request->limit);
         } else {
-            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(4);
-//            $search = $search->whereHas('architechture')->with('architechture', 'images')->latest()->get();
+            $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate($request->limit);
         }
         if ($rent) {
             return view('frontend.property.rent_search_view',
-                compact('search', 'states','data'));
+                compact('states','data'))->with(['search'=>$searchResult]);
         }
         
         return view('frontend.property.sale_search_view',
-            compact('search', 'states','data'));
+            compact('states','data'))->with(['search'=>$searchResult]);
     }
 
     public function vacationSearch()
@@ -1160,57 +1165,57 @@ class PropertyController extends Controller
     {
 //        dd($request->all());
 
-        $search = new VacationProperty();
+        new VacationProperty();
         if ($request->category) {
             if ($request->category == "Timeshare") {
-                $search = $search->where('property_type', 'LIKE',
+                $search->where('property_type', 'LIKE',
                     '%'.config('constant.inverse_vacation_property_type.Timeshare').'%');
             } elseif ($request->category == "Owner Property") {
-                $search = $search->where('property_type', 'LIKE',
+                $search->where('property_type', 'LIKE',
                     '%'.config('constant.inverse_vacation_property_type.Owner Property').'%');
             } else {
-                $search = $search->where('property_type', 'LIKE',
+                $search->where('property_type', 'LIKE',
                         '%'.config('constant.inverse_vacation_property_type.Owner Property').'%')
                     ->orWhere('property_type', 'LIKE',
                     '%'.config('constant.inverse_vacation_property_type.Timeshare').'%');
             }
         }
         if ($request->region) {
-            $search = $search->where('region_id', 'LIKE',
+            $search->where('region_id', 'LIKE',
                 '%'.$request->region.'%');
         }
         if ($request->beds) {
-            $search = $search->where('bedrooms', 'LIKE', '%'.$request->beds.'%');
+            $search->where('bedrooms', 'LIKE', '%'.$request->beds.'%');
         }
         if ($request->baths) {
-            $search = $search->where('bathrooms', 'LIKE',
+            $search->where('bathrooms', 'LIKE',
                 '%'.$request->baths.'%');
         }
 
         if ($request->pricefrom && $request->priceto) {
-            $search = $search->whereBetween('price',
+            $search->whereBetween('price',
                 [$request->pricefrom, $request->priceto]);
         }
         if ($request->book) {
-            $search = $search->whereHas('availabilities',
+            $search->whereHas('availabilities',
                 function($query) use($request) {
                 $query->where('start_date', $request->book);
             });
         }
         if ($request->locks) {
-            $search = $search->where('lock_out_unit', 'LIKE',
+            $search->where('lock_out_unit', 'LIKE',
                 '%'.config('constant.inverse_lock_out_unit'.$request->locks).'%');
         }
         if ($request->exchange_timeshare) {
-            $search = $search->where('exchange_timeshare', 'LIKE',
+            $search->where('exchange_timeshare', 'LIKE',
                 '%'.config('constant.inverse_exchange_timeshare'.$request->exchange_timeshare).'%');
         }
         if ($request->is_available_for_sale) {
-            $search = $search->where('is_available_for_sale', 'LIKE',
+            $search->where('is_available_for_sale', 'LIKE',
                 '%'.config('constant.inverse_is_available_for_sale'.$request->is_available_for_sale).'%');
         }
 
-        $search = $search->with('images', 'availableWeeks')->latest()->get();
+        $search->with('images', 'availableWeeks')->latest()->get();
 //        dump($search->toArray());
 
         $regions    = Region::get();
