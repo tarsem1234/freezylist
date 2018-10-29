@@ -121,20 +121,21 @@ if (!function_exists('homeRoute')) {
         return 'frontend.index';
     }
 
-    function image_store($image)
+    function image_store($image, $proeprtyId)
     {
-        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
-        $document  = Storage::disk('public')->put($timestamp, $image);
-//        $picture         = $image;
-//        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
-//                trim($picture->getClientOriginalName()));
-//        $destinationPath = storage_path(config('constant.property_image_path'));
-//
-//        if (!file_exists($destinationPath)) {
-//            mkdir($destinationPath, 0777, true);
-//        }
-//        $picture->move($destinationPath, $name);
-        return $document;
+//        $document  = Storage::disk('public')->put($proeprtyId, $image);
+
+        $picture         = $image;
+        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
+                trim($picture->getClientOriginalName()));
+        $destinationPath = storage_path(config('constant.property_image_path').'/'.$proeprtyId);
+
+        if (!file_exists($destinationPath)) {
+            mkdir($destinationPath, 0777, true);
+        }
+        $picture->move($destinationPath, $name);
+
+        return $name;
     }
 
     function document_store($doc)

@@ -353,7 +353,6 @@
                                     @endforeach
                                     <input type="hidden" name="image_ids" class="property-hidden">
                                     @endif
-
                                     <div class="row">
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
