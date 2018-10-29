@@ -126,7 +126,7 @@
             </div><!-- row -->
         </div>
 </div>
-<?php if (isset($search)) { ?> 
+<?php if (isset($search) && count($search)>0) { ?>
     <div class="network network-search-div">  
         <div class="container">
             <div class="">
@@ -177,6 +177,10 @@
             {{ $search->links() }}
         </div>
     </div>
+<?php } elseif(isset($search) && count($search)==0) { ?>
+<div>
+    <h3>No Social Found.</h3>
+</div>
 <?php } ?>
 @endsection
 @section('after-scripts')

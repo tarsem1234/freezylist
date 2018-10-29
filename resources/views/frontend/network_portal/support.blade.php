@@ -144,7 +144,7 @@
         </div> 
     </div><!-- row -->
 </div><!-- network-portal -->
-<?php if (isset($search)) { ?>
+<?php if (isset($search) && count($search)>0) { ?>
     <div class="network network-search-div">  
         <div class="container">
                 @foreach($search as $user)
@@ -190,6 +190,10 @@
                 {{ $search->links() }}
         </div>
     </div>
+<?php } elseif(isset($search) && count($search)==0) { ?>
+<div>
+    <h3>No Support Found.</h3>
+</div>
 <?php } ?>
 @endsection
 @section('after-scripts')
@@ -240,7 +244,7 @@
                         $('#zip-code').append($('<option value>Select Zip code</option>'));
                         $.each(response.zipCodes, function (i, item) {
                             $('#zip-code').append($('<option>', {
-                                value: i,
+                                value: item,
                                 text : item
                             }));
                         });
@@ -267,7 +271,7 @@
                             $('#zip-code').append($('<option value>Select Zip code</option>'));
                         $.each(response.zipCodes, function (i, item) {
                             $('#zip-code').append($('<option>', {
-                                value: i,
+                                value: item,
                                 text : item
                             }));
                         });

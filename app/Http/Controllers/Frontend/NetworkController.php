@@ -40,8 +40,6 @@ class NetworkController extends Controller
 
     private function _searchedNetwork(Request $request, $userType)
     {
-
-//        dd($request->all());
         $states = state::get();
         $haversine=null;
         if($request->latitude && $request->longitude){
@@ -65,54 +63,47 @@ class NetworkController extends Controller
                     $query->where('name', config('constant.user_type.2'));
                 })->with(['roles', 'business_profile']);
         }
-
         if ($request->state && !$request->zip && !$request->radius && !$request->name) {
             $search->where('state_id', $request->state);
         }
+        if ($request->state && $request->zip && !$request->radius && !$request->name) {
+            $search->where('state_id', $request->state)
+                ->where('zip_code', $request->zip);
+        }
         if ($request->state && !$request->zip && !$request->radius && $request->name) {
+            $search->where('state_id', $request->state);
             if ($userType == config('constant.user_type.3')) {
-                $search->where('state_id', $request->state)
-                    ->whereHas('user_profile',function($query) use($request) {
+                $search->whereHas('user_profile',function($query) use($request) {
                     $query->where('full_name', 'LIKE', '%'.$request->name.'%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
-                $search->where('state_id', $request->state)
-                    ->whereHas('business_profile',function($query) use($request) {
+                $search->whereHas('business_profile',function($query) use($request) {
                     $query->where('company_name', 'LIKE', '%'.$request->name.'%');
                 });
             }
         }
         if ($request->state && $request->name && $request->zip && !$request->radius) {
-            $isZip = ZipCode::where('id',$request->zip)->first();
-            if(!$isZip){
-                if ($userType == config('constant.user_type.2')) {
-                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
-                }
-                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
-            }
+//            $isZip = ZipCode::where('id',$request->zip)->first();
+//            if(!$isZip){
+//                if ($userType == config('constant.user_type.2')) {
+//                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
+//                }
+//                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
+//            }
+            $search->where('state_id', $request->state)
+                    ->where('zip_code',$request->zip);
             if ($userType == config('constant.user_type.3')) {
-                $search->where('state_id', $request->state)
-                    ->where('zip_code',$isZip->zipcode)
-                    ->whereHas('user_profile',function($query) use($request) {
+                $search->whereHas('user_profile',function($query) use($request) {
                     $query->where('full_name', 'LIKE', '%'.$request->name.'%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
-                $search->where('state_id', $request->state)
-                    ->where('zip_code',$isZip->zipcode)
-                    ->whereHas('business_profile',function($query) use($request) {
+                $search->whereHas('business_profile',function($query) use($request) {
                     $query->where('company_name', 'LIKE', '%'.$request->name.'%');
                 });
             }
         }
         if ($request->state && $request->name && $request->zip && $request->radius) {
-            $isZip = ZipCode::where('id',$request->zip)->first();
-            if(!$isZip){
-                if ($userType == config('constant.user_type.2')) {
-                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
-                }
-                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
-            }
-            $search->where('zip_code',$isZip->zipcode);
+            $search->where('zip_code',$request->zipcode);
             if ($userType == config('constant.user_type.3')) {
                 $search->whereHas('user_profile',function($query) use($request) {
                     $query->where('full_name', 'LIKE', '%'.$request->name.'%');
@@ -126,14 +117,7 @@ class NetworkController extends Controller
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
         if ($request->state && !$request->name && $request->zip && $request->radius) {
-            $isZip = ZipCode::where('id',$request->zip)->first();
-            if(!$isZip){
-                if ($userType == config('constant.user_type.2')) {
-                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
-                }
-                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
-            }
-            $search->where('zip_code',$isZip->zipcode);
+            $search->where('zip_code',$request->zip);
             $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
