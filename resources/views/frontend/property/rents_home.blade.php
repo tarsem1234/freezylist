@@ -121,7 +121,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{'frontend.propertyDetails',$rentProperty->id}}">
                                     <div class="listing-image-div">
-                                        <img src="{{asset("storage/".$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{asset("storage/property_images/".$rentProperty->id .'/'.$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
                                 </a>
                             </div>
@@ -135,7 +135,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{'frontend.propertyDetails',$saleProperty->id}}">
                                     <div class="listing-image-div">
-                                        <img src="{{asset("storage/".$saleProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{asset("storage/property_images/".$saleProperty->id .'/'.$saleProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
                                 </a>
                             </div>
@@ -149,7 +149,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{'frontend.propertyDetails',$vacationProperty->id}}">
                                     <div class="listing-image-div">
-                                        <img src="{{asset("storage/".$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{asset("storage/property_images/".$vacationProperty->id .'/'.$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
                                 </a>
                             </div>

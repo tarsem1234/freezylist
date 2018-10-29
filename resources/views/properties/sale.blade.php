@@ -15,6 +15,7 @@
             </div>
         </div>
     </div>
+    
     <div class="container">
         <div class="row">
             <div class="">
@@ -61,7 +62,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>City</h4>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true" required="true" data-msg-required="Please enter city">
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -119,7 +120,7 @@
                                     @foreach($property->images as $key=>$image)
                                     <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                         <a class="">
-                                            <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
+                                            <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" data-image_id="{{$image->id}}" alt="">
                                         </a>
                                         <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
                                             <i class="fa fa-times" aria-hidden="true"></i>
@@ -163,7 +164,7 @@
 
                                     @if(@$property->image)
                                     <div class="row" id="showImage">
-                                        <img src="{{ asset('storage'.'/'. $image->image )}}" class='img-responsive' alt="uploaded-photo" class="showUpload">
+                                        <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" class='img-responsive' alt="uploaded-photo" class="showUpload">
                                     </div>
                                     @endif
                                     <!--------------------------------->
@@ -465,7 +466,7 @@
                                 <input class="styled-checkbox for_phone" name="display_phone" id="display_phone" type="checkbox"
                                 <?php
                                 if (isset($property)) {
-                                    if ($property->agree == 1) {
+                                    if ($property->display_phone == 1) {
                                         ?>
                                                checked="checked" <?php
                                            }

@@ -30,7 +30,7 @@
         <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
             <?php if ($property->images) { ?>
                 @foreach($property->images as $image)
-                <div class="item"><img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive"></div>
+                <div class="item"><img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive"></div>
                 @endforeach
             <?php } else { ?>
                 <p>NA</p>
@@ -528,7 +528,7 @@
                 <?php if ($property->images) { ?>
                     @foreach($property->images as $image)
                     <div class="col-sm-4 img-photo-gallery">
-                        <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+                        <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive">
                     </div> 
                     @endforeach
                 <?php } else { ?>

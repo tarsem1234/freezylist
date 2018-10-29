@@ -161,7 +161,7 @@
                                         @foreach($property->images as $key=>$image)
                                         <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                             <a class="">
-                                                <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
+                                                <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" data-image_id="{{$image->id}}" alt="">
                                             </a>
                                             <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
                                                 <i class="fa fa-times" aria-hidden="true"></i>
@@ -303,7 +303,7 @@
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span>  </label>
+                                        <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span> </label>
                                         <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
                                             <option value="">Select</option>
                                             @foreach(config('constant.home_size') as $key=>$plotSize)

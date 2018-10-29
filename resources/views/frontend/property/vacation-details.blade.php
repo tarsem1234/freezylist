@@ -30,7 +30,7 @@
         <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
             <?php if ($vacation->images) { ?>
                 @foreach($vacation->images as $image)
-                <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+                <img src="{{asset("storage/property_images/".$vacation->id .'/'.$image->image)}}" alt="" class="img-responsive">
                 @endforeach
             <?php } else { ?>
                 <p>NA</p>
@@ -235,7 +235,7 @@
                 <?php if ($vacation->images) { ?>
                     @foreach($vacation->images as $image)
                     <div class="col-sm-4 img-photo-gallery">
-                        <img src="{{ asset('storage' . '/' . $image->image) }}" alt="" class="img-responsive">
+                        <img src="{{asset("storage/property_images/".$vacation->id .'/'.$image->image)}}" alt="" class="img-responsive">
                     </div> 
                     @endforeach
                 <?php } else { ?>

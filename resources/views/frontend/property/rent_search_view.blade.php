@@ -255,7 +255,7 @@
             @foreach($search as $srch)
             <div class="col-lg-6 col-md-12 col-sm-12 images">
                 <?php if ($srch->images->count()) { ?>
-                    <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
+                    <img src="{{asset("storage/property_images/".$srch->id .'/'.$srch->images->first()->image)}}" class="img-responsive">
                 <?php } else { ?>
                     <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
@@ -322,7 +322,7 @@
                         <div class="col-sm-12 col-xs-12 left-div-row">
                             <div class="col-sm-7 col-xs-12 image-div">
                                 <?php if ($srch->images->count()) { ?>
-                                    <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
+                                    <img src="{{asset("storage/property_images/".$srch->id .'/'.$srch->images->first()->image)}}" class="img-responsive">
                                 <?php } else { ?>
                                     <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
                                 <?php } ?>
@@ -591,7 +591,7 @@ $(document).ready(function () {
         var infoboxContent = '<div class="infoW" id="infobox-{{$srch->id}}">' +
                         '<div class="propImg">' +
                         <?php if ($srch->images->count()) { ?>
-                            '<img src="{{ asset("storage".'/'.$srch->images[0]->image) }}">' +
+                            '<img src="{{asset("storage/property_images/".$srch->id .'/'.$srch->images->first()->image)}}">' +
                         <?php } else { ?>
                             '<img src="{{ asset("img/frontend/no_image_available.jpg") }}">' +
                         <?php } ?>

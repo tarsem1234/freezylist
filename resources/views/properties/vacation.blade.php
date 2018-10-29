@@ -165,12 +165,12 @@
                             <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4 hidden_item" id="vacation-list-zip">
                                 <div class="formField form-group">
                                     <h4 for="owner_zip">Zip : </h4>
-                                    <input type="text" class="form-control" name="owner_zip" id="owner_zip">
+                                    <input type="text" class="form-control" name="owner_zip" value="{{$property->zip_code??""}}" id="owner_zip">
                                 </div>
                             </div>
                             <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 hidden_item" id="vacation-list-address">
                                 <h4 for="owner_zip">Address : </h4>
-                                <textarea class="form-control" type="text" id="owner_address" name="owner_address"></textarea>
+                                <textarea class="form-control" type="text" id="owner_address" name="owner_address">{{$property->address??""}}</textarea>
                             </div>
                         </div>
                         <div class="row">
@@ -199,7 +199,7 @@
                                 </div>
                                 <div class="formField form-group hidden_item" id="points_yes">
                                     <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
-                                    <input type="text" value="{{ $property->points??"NA" }}" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
+                                    <input type="text" value="{{ $property->points??"" }}" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
                                 </div>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
@@ -344,7 +344,7 @@
                                     @foreach($property->images as $key=>$image)
                                     <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                         <a class="">
-                                            <img src="{{asset("storage/".$image->image)}}" data-image_id="{{$image->id}}" alt="">
+                                            <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" data-image_id="{{$image->id}}" alt="">
                                         </a>
                                         <button type="button" id="stored-photos-btn" class="btn btn-default photo-store-btn" data-image-id="{{$image->id}}">
                                             <i class="fa fa-times" aria-hidden="true"></i>
@@ -933,7 +933,10 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $("#is_available_for_sale-no").click(function(){
             $("#avail_sale-yes").hide();
             $("#avail_sale-yes input").val('');
-        })
+        });
+        if($("#is_available_for_sale-yes").is(':checked')) {
+            $("#avail_sale-yes").show();
+        }
 
         //  owner property zip and address show code
         $("#owner-vacation_property_type").click(function () {
@@ -952,6 +955,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             $("#points_yes").hide();
             $("#points").val('');
         });
+        if($("#timeshare-yes").is(':checked')) {
+            $("#points_yes").show();
+        }
 
         // ownership type
         $("#ownership_type").change(function () {
@@ -969,6 +975,12 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 $("#points_price").show();
             }
         });
+        if($('#ownership_type').val() == 2) {
+            $('#lease_price').show();
+        }
+        if($('#ownership_type').val() == 3) {
+            $('#points_price').show();
+        }
         if($("#owner-vacation_property_type").is(":checked")) {
             $("#vacation-list-zip, #vacation-list-address").show();
         }
