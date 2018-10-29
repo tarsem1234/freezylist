@@ -373,11 +373,12 @@ class OfferController extends Controller
             dump('else');
             dump($offer->sender_id);
             dump(Auth::id());
-            if ($offer->sender_id == Auth::id()) {
+            if ($offer->sender_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending')) {
                 dump('if');
-                if ($offer->status == config('constant.inverse_offer_status.pending')) {
+                if ($offer->sale_counter_offers->isEmpty()) {
                     $message = 'Please wait for property owner to take appropraite action on your offer.';
-                } else {
+                } else if ($offer->sale_counter_offers->isNotEmpty() && $offer->sale_counter_offers->first()->user_id != Auth::id()) {
+
                     //shoW offer accept reject negotiation
                     $showNegotiationButton = TRUE;
                 }
@@ -396,7 +397,6 @@ class OfferController extends Controller
         return view('frontend.offer.sent_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
     }
 
-
     /**
      * seller side sale offer
      * @param Request $request
@@ -410,6 +410,7 @@ class OfferController extends Controller
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
+        $showOfferAceeptRejectButton = FALSE;
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
@@ -474,8 +475,10 @@ class OfferController extends Controller
                 }
             }
         } else {
-            if ($offer->owner_id == Auth::id()) {
+            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isEmpty()) {
                 //shoW offer accept reject negotiation
+                $showOfferAceeptRejectButton = TRUE;
+            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isNotEmpty() && $offer->sale_counter_offers->first()->user_id != Auth::id()) {
                 $showNegotiationButton = TRUE;
             }
         }
@@ -487,7 +490,7 @@ class OfferController extends Controller
         $this->_forgetPropertyOffer();                              //destroy previous session
         $this->_setPropertyOffer($offerArray, $offer->property_id);  //set session
 
-        return view('frontend.offer.recieved_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
+        return view('frontend.offer.recieved_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton'));
     }
 
     public function viewRecievedOfferRent(Request $request)
@@ -669,7 +672,7 @@ class OfferController extends Controller
             $rentOffer = $this->_findRentCounterOffer($id);
             $saleOffer = $this->_findSaleCounterOffer($id);
 
-            if (isset($rentOffer->property) && isset($rentOffer->rent_counter_offers[0]) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
+            if (!empty($rentOffer)) {
                 RentOffer::where('id', $id)
                         ->update(['status' => config('constant.inverse_offer_status.accepted')]);
                 CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
@@ -677,7 +680,7 @@ class OfferController extends Controller
 
                 return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
             }
-            if (isset($saleOffer->property) && isset($saleOffer->sale_counter_offers[0]) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
+            if (!empty($saleOffer)) {
                 SaleOffer::where('id', $id)
                         ->update(['status' => config('constant.inverse_offer_status.accepted')]);
                 CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
@@ -698,7 +701,7 @@ class OfferController extends Controller
                     'owner_id' => $saleOffer->owner_id]);
                 $propertyLink = route('frontend.propertyDetails', $saleOffer->id);
 
-                $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property from" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
+                $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
                 $emailSubject = "Freezylist : Counter Offer Acceptance.";
                 try {
                     Mail::send('frontend.offer.counter_offer_acceptance_mail', ['viewOfferLink' => $viewOfferLink,
@@ -719,7 +722,7 @@ class OfferController extends Controller
                 }
                 return redirect()->route('frontend.sent.offers')->withFlashMessage('Offer has been accepted.');
             }
-            return redirect()->back()->withFlashMessage('Offer not accepted.');
+            return redirect()->back()->withFlashDanger('Offer not accepted.');
         }
     }
 
@@ -727,36 +730,49 @@ class OfferController extends Controller
     {
         if ($id) {
             $rentOffer = $this->_findRentCounterOffer($id);
-            $saleOffer = $this->_findSaleCounterOffer($id);
 
-            if (isset($rentOffer->property) && isset($rentOffer->rent_counter_offers[0]) && $rentOffer->property->property_type == config('constant.inverse_property_type.Rent')) {
-                RentOffer::where('id', $id)
-                        ->update(['status' => config('constant.inverse_offer_status.rejected')]);
+            if (!empty($rentOffer)) {
+                $status = config('constant.inverse_offer_status.rejected_by_buyer');
+                if ($rentOffer->owner_id == Auth::id()) {
+                    $status = config('constant.inverse_offer_status.rejected_by_seller');
+                }
+                RentOffer::where('id', $id)->update(['status' => $status]);
                 CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
                         ->update(['status' => config('constant.inverse_counter_offer_status.declined')]);
 
                 return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
             }
-            if (isset($saleOffer->property) && isset($saleOffer->sale_counter_offers[0]) && $saleOffer->property->property_type == config('constant.inverse_property_type.Sale')) {
+            
+            $saleOffer = $this->_findSaleCounterOffer($id);
 
-                SaleOffer::where('id', $id)
-                        ->update(['status' => config('constant.inverse_offer_status.rejected')]);
+            if (!empty($saleOffer)) {
+
+                $status = config('constant.inverse_offer_status.rejected_by_buyer');
+                if ($saleOffer->owner_id == Auth::id()) {
+                    $status = config('constant.inverse_offer_status.rejected_by_seller');
+                }
+
+                SaleOffer::where('id', $id)->update(['status' => $status]);
                 CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
                         ->update(['status' => config('constant.inverse_counter_offer_status.declined')]);
 
                 return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
             }
-            return redirect()->back()->withFlashMessage('Offer not rejected.');
+
+            return redirect()->back()->withFlashDanger('Failed to reject Offer. Please try again.');
         }
+        return redirect()->back()->withFlashDanger('Invalid Offer.');
     }
 
     private function _findRentCounterOffer($id)
     {
         $rentOffer = RentOffer::where('id', $id)
-                ->whereHas('property')
-                ->with('property')
+                ->whereHas('property', function($query) {
+                    $query->where('property_type', config('constant.inverse_property_type.Rent'));
+                })
+                ->whereHas('rent_counter_offers')
                 ->with(['rent_counter_offers' => function($query) {
-                        $query->latest();
+                        $query->orderBy('created_at', 'desc')->first();
                     }])
                 ->first();
 
@@ -766,10 +782,11 @@ class OfferController extends Controller
     private function _findSaleCounterOffer($id)
     {
         $saleOffer = SaleOffer::where('id', $id)
-                ->whereHas('property')
-                ->with('property')
+                ->whereHas('property', function($query) {
+                    $query->where('property_type', config('constant.inverse_property_type.Sale'));
+                })->whereHas('sale_counter_offers')
                 ->with(['sale_counter_offers' => function($query) {
-                        $query->latest();
+                        $query->orderBy('created_at', 'desc')->first();
                     }])
                 ->first();
 

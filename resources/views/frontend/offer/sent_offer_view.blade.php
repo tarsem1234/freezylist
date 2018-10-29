@@ -124,25 +124,17 @@
                                                     Sent by you
                                                 </span>
                                                 @endif
-                                                <?php
-                                                if ($key == 0) {
-                                                    if ($offer->status == config('constant.inverse_offer_status.accepted')) {
-                                                        ?>
-                                                        <span class="alert-success">Accepted</span>
-                                                        <?php
-                                                    }
-                                                    if ($offer->status == config('constant.inverse_offer_status.rejected')) {
-                                                        ?>
-                                                        <span>Rejected</span>
-                                                        <?php
-                                                    }
-                                                }
-                                                ?>
+                                                @if ($key == 0) 
+                                                @if ($offer->status == config('constant.inverse_offer_status.accepted')) 
+
+                                                <span class="alert-success">Accepted</span>
+                                                @endif
+                                                @if ($offer->status == config('constant.inverse_offer_status.rejected'))
+                                                <span>Rejected</span>
+                                                @endif
+                                                @endif
                                             </p>
-                                            <?php
-                                            if ((($offer->sale_counter_offers->isNotEmpty() && $offer->sale_counter_offers[0]->user_id != Auth::id()) || (!isset($offer->sale_counter_offers) && Auth::id() == $offer->sender_id)) && (config('constant.inverse_offer_status.pending') == $offer->status)) {
-                                                ?>
-                                                @if($key == 0)
+                                                @if($showNegotiationButton == TRUE && $key == 0)
                                                 <div  class="bottom_btns" style="text-align: right;">
                                                     <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
                                                     <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
@@ -170,7 +162,6 @@
                                                     </form>
                                                 </div>
                                                 @endif
-                                            <?php } ?>
                                         </td>
                                     </tr>
                                     <?php
