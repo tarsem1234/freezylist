@@ -43,7 +43,7 @@
                                                         <?php
                                                         if (isset($favorite->property) && $favorite->property->images->count()) {
                                                             ?>
-                                                            <img src="{{asset("storage/".$favorite->property->images[0]->image)}}"  class="img-responsive" alt="profile photo">
+                                                            <img src="{{asset("storage/property_images/".$favorite->property->id .'/'.$favorite->property->images->first()->image)}}"  class="img-responsive" alt="profile photo">
                                                             <?php
                                                         } else {
                                                             ?>

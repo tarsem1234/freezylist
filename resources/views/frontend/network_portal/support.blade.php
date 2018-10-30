@@ -154,7 +154,7 @@
                             <div class="col-md-6 col-sm-12">
                                 <div class="profile-userpics-user-div">
                                     @if($user->image)
-                                    <img src="{{asset("storage/".$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
+                                    <img src="{{asset("storage/property_images/".$user->id .'/'.$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
                                     @else
                                     <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
                                     @endif
@@ -191,8 +191,8 @@
         </div>
     </div>
 <?php } elseif(isset($search) && count($search)==0) { ?>
-<div>
-    <h3>No Support Found.</h3>
+<div class="container no-network-search">
+    <h3 class="noprop">No Support Found.</h3>
 </div>
 <?php } ?>
 @endsection
