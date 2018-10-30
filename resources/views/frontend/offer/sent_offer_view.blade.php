@@ -136,8 +136,8 @@
                                             </p>
                                                 @if($showNegotiationButton == TRUE && $key == 0)
                                                 <div  class="bottom_btns" style="text-align: right;">
-                                                    <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                    <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                    <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                    <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
                                                     <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
                                                 </div>
 

@@ -144,11 +144,11 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('sent-view-offer-rent', 'OfferController@sentViewOfferRent')->name('sent.view.offer.rent');
     Route::get('view-recieved-offer', 'OfferController@ViewRecievedOffer')->name('recieved.view.offer');
     Route::get('view-recieved-offer-rent', 'OfferController@viewRecievedOfferRent')->name('recieved.view.offer.rent');
-    Route::get('accept-offer/{id}', 'OfferController@acceptOffer')->name('accept.offer');
-    Route::get('reject-offer/{id}', 'OfferController@rejectOffer')->name('reject.offer');
+    Route::get('accept-offer/{id}/{propertyType}', 'OfferController@acceptOffer')->name('accept.offer');
+    Route::get('reject-offer/{id}/{propertyType}', 'OfferController@rejectOffer')->name('reject.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
-    Route::get('counter-offer/accept/{id}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
-    Route::get('counter-offer/reject/{id}', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
+    Route::get('counter-offer/accept/{id}/{propertyType}', 'OfferController@acceptCounterOffer')->name('accept.counterOffer');
+    Route::get('counter-offer/reject/{id}/{propertyType}', 'OfferController@rejectCounterOffer')->name('reject.counterOffer');
 
     Route::get('accept-rent-offer/{id}', 'OfferController@acceptOffer')->name('acceptRent.offer');
 

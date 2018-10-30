@@ -143,7 +143,7 @@
                                                                 <p class="font-weight">Upon accepting this offer, you WILL NOT be able to modify any listing information on this property!</p>
                                                                 <p>Would you like to accept this offer? </p>
                                                                 <div class="btns-green-blue btns-text-align-right">
-                                                                    <a href="{{route('frontend.accept.offer',$offer->id)}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>
+                                                                    <a href="{{route('frontend.accept.offer',[$offer->id,$offer->property->property_type])}}" class="btn div-message btn-green button" id="accept-btn">Confirm</a>
                                                                     <input type="button" class="btn btn-blue button" name="cancel" id="cancel-accept" data-dismiss="modal" value="Cancel">
                                                                 </div>
                                                             </div>
@@ -170,7 +170,7 @@
                                                         <div class="form-group text-center">
                                                             <div>
                                                                 <p>Are you sure you want to reject this offer?</p>
-                                                                <a href="{{route('frontend.reject.offer',$offer->id)}}" class="btn btn-default"">Confirm</a>
+                                                                <a href="{{route('frontend.reject.offer',[$offer->id,$offer->property->property_type])}}" class="btn btn-default"">Confirm</a>
                                                                 <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel">
                                                             </div>
                                                         </div>
@@ -237,8 +237,8 @@
                                                     </p>
                                                     @if( $showNegotiationButton == TRUE && $key == 0)
                                                     <div  class="bottom_btns pull-right">
-                                                        <a href="{{route('frontend.accept.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                        <a href="{{route('frontend.reject.counterOffer',$offer->id)}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                        <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                        <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
                                                         <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
                                                     </div>
 
