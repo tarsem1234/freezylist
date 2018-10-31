@@ -171,6 +171,11 @@ if (!function_exists('homeRoute')) {
         $city = App\Models\City::where('id', $id)->first();
         return $city->city;
     }
+    function getNonUsCity($id)
+    {
+        $city = App\Models\NonUsCity::where('id', $id)->first();
+        return $city->city;
+    }
 
     function findState($id)
     {

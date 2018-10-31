@@ -62,11 +62,17 @@
                     </tr>
                     <tr class="bg-grey">
                         <th class="table-heading">City</th>
-                        <td>@if($vacation->city){{$vacation->city}} @else {{ $notAvailable }} @endif</td>
+                        <td>
+                            <?php if(isset($vacation->state) && $vacation->state) { ?>
+                                {{getCityName($vacation->city)}}
+                            <?php } else { ?>
+                                {{getNonUsCity($vacation->city)}}
+                            <?php } ?>
+                        </td>
                     </tr>
                     <tr>
                         <th class="table-heading">Address</th>
-                        <td>@if($vacation->address){{$vacation->address}} @else {{ $notAvailable }} @endif</td>
+                        <td>{{$vacation->address??"NA"}} </td>
                     </tr>
                 </tbody>
             </table>

@@ -100,16 +100,9 @@
                             <div class="select formField">
                                 <select class="form-control" name="beds" id="beds">
                                     <option value selected ="selected">Beds</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10+">10+</option>
+                                    @foreach(config('constant.beds') as $key=>$bed)
+                                    <option value="{{$key}}">{{$bed}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -117,14 +110,9 @@
                             <div class="select formField">
                                 <select class="form-control" name="baths" id="baths">
                                     <option value selected ="selected">Baths</option>
-                                    <option value="0.5">.5</option>
-                                    <option value="1">1</option>
-                                    <option value="1.5">1.5</option>
-                                    <option value="2">2</option>
-                                    <option value="2.5">2.5</option>
-                                    <option value="3">3</option>
-                                    <option value="3.5">3.5</option>
-                                    <option value="4+">4+</option>
+                                    @foreach(config('constant.baths') as $key=>$bath)
+                                    <option value="{{$key}}">{{$bath}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -168,19 +156,19 @@
                             <div class="select formField">
                                 <select class="form-control" name="locks" id="locks">
                                     <option value selected ="selected">Lock-Out Units?</option>
-                                    <option value="">Yes</option>
-                                    <option value="">No</option>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-6 formItem less-filter"> 
                             <div class="select formField">
                                 <select class="form-control" name="limit" id="limit">
-                                    <option value selected ="selected">Results per page</option>
-                                    <option value="">10</option>
-                                    <option value="">25</option>
-                                    <option value="">50</option>
-                                    <option value="">100</option>
+                                    <option value>Results per page</option>
+                                    <option value="10" selected="selected">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
                                 </select>
                             </div>
                         </div>
@@ -199,7 +187,7 @@
         </div>
     </div>
 </div>
-@if(isset($search) )
+<?php if(isset($search)){ ?>
 <div class="row map-view">
     <div class="col-sm-5 img-map">
         <div id="map"></div>
@@ -210,6 +198,7 @@
             <h2>Available Vacation Properties</h2>
         </div>
         <div class="col-sm-12 nested-divs first-img-row">
+            <?php if(count($search) > 0 ) { ?>
             @foreach($search as $srch)
             <div class="col-lg-6 col-md-12 col-sm-12 images">
                 <?php if ($srch->images->count()) { ?>
@@ -255,12 +244,15 @@
                 </div>
             </div>
             @endforeach
+            {{ $search->appends($request->all())->links() }}
+            <?php } else { ?>
+                <h3 class="noprop">Property not found.</h3>
+            <?php } ?>
         </div>
     </div>
 </div>
-@endif
-
-@if( isset($search) )
+<?php } ?>
+<?php if( isset($search) ) { ?>
 <div class="list-view">
     <div class="row properties-for-rent-row">
         <div class="container">
@@ -271,6 +263,7 @@
                         <h2>Properties For Vacational Rental</h2>
                     </div>
                     <div class="col-sm-9 col-xs-12 left-div">
+                        <?php if(count($search)>0) { ?>
                         @foreach($search as $srch)
                         <div class="col-sm-12 col-xs-12 left-div-row">
                             <div class="col-sm-7 col-xs-12 image-div">
@@ -323,6 +316,10 @@
                             </div>
                         </div>
                         @endforeach
+                        {{ $search->appends($request->all())->links() }}
+                        <?php } else { ?>
+                        <h2 class="noprop">Property not found.</h2>
+                        <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">
                         <div class="col-sm-12 col-xs-12 nested-div">
@@ -380,7 +377,7 @@
         </div>
     </div>
 </div>
-@endif
+<?php } ?>
 
 @endsection
 @section('after-scripts')
@@ -392,20 +389,27 @@
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
-
-    $('select').select2();
-    $("#booking-datepicker").datepicker({
-        format: 'yyyy-mm-dd'
-    });
+    <?php if(isset($search)) { ?>
+        $('#beds').val("{{$_GET['beds']??''}}");
+        $('#baths').val("{{$_GET['baths']??''}}");
+        $('#cate').val("{{$_GET['category']??''}}");
+        $('#region').val("{{$_GET['region']??''}}");
+        $('#subregion').val("{{$_GET['subregion']??''}}");
+        $('#country').val("{{$_GET['country']??''}}");
+        $('#state').val("{{$_GET['state']??''}}");
+        $('#non-us-city').val("{{$_GET['city']??''}}");
+        <?php if($request->state) { ?>
+            $('#us-city').val("{{$_GET['city']??''}}");
+        <?php } ?>
+        $('#limit').val("{{$_GET['limit']??''}}");
+        $('#locks').val("{{$request->locks??''}}");
+        $('#booking-datepicker').val("{{$_GET['book']??''}}");
+        $('#pricefrom').val("{{$_GET['pricefrom']??''}}");
+        $('#priceto').val("{{$_GET['priceto']??''}}");
+    <?php } ?>
 
     $('.btn-search button').click(function () {
         $('#vacSearch').submit();
-    });
-
-    $('.btn-clear-filters').click(function () {
-        $('.form-search-property input').val('');
-        $(".form-search-property select").prop('selectedIndex', 0);
-        $('select').select2();
     });
 
     function initMap(searchArray) {
@@ -531,8 +535,8 @@ $(document).ready(function () {
     }
     
     var searchArray = <?php
-                                if (isset($search)) {
-                                    echo json_encode($search);
+                                if (isset($search) && count($search)>0) {
+                                    echo json_encode($search->items());
                                 } else {
                                     echo "null";
                                 }
@@ -540,7 +544,10 @@ $(document).ready(function () {
     if (searchArray != null) {
         initMap(searchArray);
     }
-
+    <?php if(isset($search)){ ?>
+      $('.btn-more-filters').hide();
+       $('.btn-less-filters, .less-filter').show();
+    <?php } ?>
 
     $('.btn-clear-less-more-filetrs .btns-less-more').on('click', function () {
         var $this = $(this);
@@ -612,31 +619,39 @@ $(document).ready(function () {
     $('#non-us-city').prop('disabled', true);
     $('#us-city').prop('disabled', true);
 
-    $("#subregion").change(function (e) {
-        e.preventDefault();
-        $('#non-us-city').prop('disabled', true);
-        $('#us-city').prop('disabled', true);
-        $('#country').prop('disabled', false);
-        var $this = $(this);
-        $.ajax({
+    
+    <?php if(isset($request) && $request->state){ ?>
+            var state = "{{$request->country}}";
+            var country = "{{$request->state}}";
+           $.ajax({
             type: "get",
-            url: "{{ route('frontend.countrySearch') }}",
+            url: "{{ route('frontend.citySearch') }}",
             data: {
-                subregion_id: parseInt($this.val()),
+                state_id: parseInt(state),
+                country_id: parseInt(country),
             },
             success: function (response) {
-                $('#country').children('option').remove();
-//                $('#region').prop('selectedIndex',0);
-                $('#country').append(response.countries);
+                if (response.cities) {
+                    $('#us-city').prop('disabled', false);
+                    $('#non-us-city').prop('disabled', true);
+                    $('#us-city').children('option').remove();
+                    $('#us-city').append(response.cities);
+                    $('#us-city').val("{{$_GET['city']??''}}");
+                }
+                if (!empty(response.nonUsCities)) {
+                    $('#non-us-city').prop('disabled', false);
+                    $('#us-city').prop('disabled', true);
+                    $('#non-us-city').children('option').remove();
+                    $('#non-us-city').append(response.nonUsCities);
+                    $('#non-us-city').val("{{$_GET['city']??''}}");
+                }
             },
             error: function (error) {
             }
         });
-    });
+    <?php } ?>
     $("#state").change(function (e) {
         e.preventDefault();
-        $('#us-city').prop('disabled', true);
-        $('#non-us-city').prop('disabled', true);
         $.ajax({
             type: "get",
             url: "{{ route('frontend.citySearch') }}",
@@ -650,7 +665,7 @@ $(document).ready(function () {
                     $('#us-city').children('option').remove();
                     $('#us-city').append(response.usCities);
                 }
-                if (response.nonUsCities) {
+                if (!empty(response.nonUsCities)) {
                     $('#non-us-city').prop('disabled', false);
                     $('#non-us-city').children('option').remove();
                     $('#non-us-city').append(response.nonUsCities);
@@ -660,54 +675,24 @@ $(document).ready(function () {
             }
         });
     });
-    $("#country").change(function (e) {
-        e.preventDefault();
-
-        var getAdd = $(this).find(":selected").text();
-        var geocoder = new google.maps.Geocoder();
-        geocoder.geocode({'address': getAdd}, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                $('#latitude').val(results[0].geometry.location.lat());
-                $('#longitude').val(results[0].geometry.location.lng());
-            } else {
-                console.log('Something got wrong');
+    <?php if(isset($request) && $request->region){ ?>
+            var $this = "{{$request->region}}";
+            $.ajax({
+            type: "get",
+            url: "{{ route('frontend.countrySearch') }}",
+            data: {
+                region_id: parseInt($this),
+            },
+            success: function (response) {
+                $('#subregion').prop('disabled', false);
+                $('#subregion').children('option').remove();
+                $('#subregion').append(response.subregions);
+                $('#subregion').val("{{$_GET['subregion']??''}}");
+            },
+            error: function (error) {
             }
         });
-
-        var usCountryExists = $('#country option').filter(':selected').val();
-        if (usCountryExists == 227) {
-
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.stateSearch') }}",
-                data: {
-                    state_id: parseInt(usCountryExists),
-                },
-                success: function (response) {
-                    $('#state').prop('disabled', false);
-                    $('#state').children('option').remove();
-                    $('#state').append(response.states);
-                },
-                error: function (error) {
-                }
-            });
-        } else {
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.citySearch') }}",
-                data: {
-                    country_id: parseInt($('#country option').filter(':selected').val()),
-                },
-                success: function (response) {
-                    $('#non-us-city').prop('disabled', false);
-                    $('#non-us-city').children('option').remove();
-                    $('#non-us-city').append(response.cities);
-                },
-                error: function (error) {
-                }
-            });
-        }
-    });
+    <?php } ?>
     $("#region").change(function (e) {
         $('#country').prop('disabled', true);
         $('#state').prop('disabled', true);
@@ -725,10 +710,177 @@ $(document).ready(function () {
                 $('#subregion').prop('disabled', false);
                 $('#subregion').children('option').remove();
                 $('#subregion').append(response.subregions);
+                $('#non-us-city').find('option').not(':first').remove();
+                $('#us-city').find('option').not(':first').remove();
+                $('#state').find('option').not(':first').remove();
+                $('#country').find('option').not(':first').remove();
             },
             error: function (error) {
             }
         });
+    });
+    <?php if(isset($request) && $request->subregion){ ?>
+            var $this = "{{$request->subregion}}";
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.countrySearch') }}",
+                data: {
+                    subregion_id: parseInt($this),
+                },
+                success: function (response) {
+                    $('#country').children('option').remove();
+                    $('#country').prop('disabled', false);
+    //                $('#region').prop('selectedIndex',0);
+                    $('#country').append(response.countries);
+                    $('#country').val("{{$_GET['country']??''}}");
+                },
+                error: function (error) {
+                }
+            });
+    <?php } ?>
+
+    $("#subregion").change(function (e) {
+        e.preventDefault();
+        var $this = $(this);
+        $.ajax({
+            type: "get",
+            url: "{{ route('frontend.countrySearch') }}",
+            data: {
+                subregion_id: parseInt($this.val()),
+            },
+            success: function (response) {
+                $('#country').children('option').remove();
+//                $('#region').prop('selectedIndex',0);
+                $('#country').prop('disabled', false);
+                $('#country').append(response.countries);
+                $('#non-us-city').find('option').not(':first').remove();
+                $('#us-city').find('option').not(':first').remove();
+                $('#state').find('option').not(':first').remove();
+            },
+            error: function (error) {
+            }
+        });
+    });
+    <?php if(isset($request) && $request->country){ ?>
+        var getAdd = $('#country').find(":selected").text();
+        var geocoder = new google.maps.Geocoder();
+        geocoder.geocode({'address': getAdd}, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                $('#latitude').val(results[0].geometry.location.lat());
+                $('#longitude').val(results[0].geometry.location.lng());
+            } else {
+                console.log('Something got wrong');
+            }
+        });
+
+        var usCountryExists = "{{$request->country}}";
+        if (usCountryExists == 227) {
+//            alert('ff');
+//        $('#non-us-city').val();
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.stateSearch') }}",
+                data: {
+                    state_id: parseInt(usCountryExists),
+                },
+                success: function (response) {
+                    $('#state').prop('disabled', false);
+                    $('#state').children('option').remove();
+                    $('#state').append(response.states);
+                    $('#state').val("{{$_GET['state']??''}}");
+                    $('#non-us-city').find('option').not(':first').remove();
+                    $('#non-us-city').prop('disabled',true);
+                },
+                error: function (error) {
+                }
+            });
+        } else {
+//            $('#us-city').val();
+            var nonUs = "{{$request->country}}";
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.citySearch') }}",
+                data: {
+                    country_id: parseInt(nonUs),
+                },
+                success: function (response) {
+                    $('#non-us-city').prop('disabled', false);
+                    $('#non-us-city').children('option').remove();
+                    $('#non-us-city').append(response.cities);
+                    $('#non-us-city').val("{{$_GET['city']??''}}");
+                    $('#us-city').find('option').not(':first').remove();
+                    $('#state').find('option').not(':first').remove();
+                    $('#us-city').prop('disabled',true);
+                    $('#state').prop('disabled',true);
+                },
+                error: function (error) {
+                }
+            });
+        }
+    <?php } ?>
+
+    $("#country").change(function (e) {
+        e.preventDefault();
+
+        var getAdd = $(this).find(":selected").text();
+        var geocoder = new google.maps.Geocoder();
+        geocoder.geocode({'address': getAdd}, function (results, status) {
+            if (status == google.maps.GeocoderStatus.OK) {
+                $('#latitude').val(results[0].geometry.location.lat());
+                $('#longitude').val(results[0].geometry.location.lng());
+            } else {
+                console.log('Something got wrong');
+            }
+        });
+
+        var usCountryExists = $('#country option').filter(':selected').val();
+        if (usCountryExists == 227) {
+//            $('#non-us-city').val();
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.stateSearch') }}",
+                data: {
+                    state_id: parseInt(usCountryExists),
+                },
+                success: function (response) {
+                    $('#state').prop('disabled', false);
+                    $('#state').children('option').remove();
+                    $('#state').append(response.states);
+                    $('#non-us-city').find('option').not(':first').remove();
+                    $('#non-us-city').prop('disabled',true);
+                },
+                error: function (error) {
+                }
+            });
+        } else {
+            $.ajax({
+                type: "get",
+                url: "{{ route('frontend.citySearch') }}",
+                data: {
+                    country_id: parseInt($('#country option').filter(':selected').val()),
+                },
+                success: function (response) {
+                    $('#non-us-city').prop('disabled', false);
+                    $('#non-us-city').children('option').remove();
+                    $('#non-us-city').append(response.cities);
+                    $('#us-city').find('option').not(':first').remove();
+                    $('#state').find('option').not(':first').remove();
+                    $('#us-city').prop('disabled',true);
+                    $('#state').prop('disabled',true);
+                },
+                error: function (error) {
+                }
+            });
+        }
+    });
+    $('select').select2();
+    $("#booking-datepicker").datepicker({
+        format: 'yyyy-mm-dd'
+    });
+    $('.btn-clear-filters').click(function () {
+        $('.form-search-property input').val('');
+        $(".form-search-property select").prop('selectedIndex', 0);
+        $('select').select2();
     });
 });
 

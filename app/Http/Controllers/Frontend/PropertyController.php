@@ -906,11 +906,11 @@ class PropertyController extends Controller
                     Auth::id())->update($input)) {
                 if (isset($request->image_ids) && $request->image_ids) {
                     $deletedImageIds = explode(',',$request->image_ids);
-                    $deletedImages = PropertyImage::whereIn('id',$deletedImageIds)->where('property_id',$request->property_id)->get();
+                    $deletedImages = VacationImage::whereIn('id',$deletedImageIds)->where('vacation_property_id',$data['property_table_id'])->get();
                     foreach($deletedImages as $delete){
-                        if(File::delete(storage_path(config('constant.property_image_path'). $request->property_id .'/'. $delete->image)))
+                        if(File::delete(storage_path(config('constant.property_image_path').$data['property_table_id'] .'/'. $delete->image)))
                         {
-                            PropertyImage::where('id',$delete->id)->forceDelete();
+                            VacationImage::where('id',$delete->id)->forceDelete();
                         }
                     }
                 }
@@ -1202,32 +1202,41 @@ class PropertyController extends Controller
     public function vacationSearching(Request $request)
     {
 //        dd($request->all());
-
-        new VacationProperty();
+        $regions    = Region::get();
+        $subRegions = SubRegion::get();
+        $search = null;
         if ($request->category) {
             if ($request->category == "Timeshare") {
-                $search->where('property_type', 'LIKE',
-                    '%'.config('constant.inverse_vacation_property_type.Timeshare').'%');
+                $search = VacationProperty::where('property_type',config('constant.inverse_vacation_property_type.Timeshare'));
             } elseif ($request->category == "Owner Property") {
-                $search->where('property_type', 'LIKE',
-                    '%'.config('constant.inverse_vacation_property_type.Owner Property').'%');
+                $search = VacationProperty::where('property_type',config('constant.inverse_vacation_property_type.Owner Property'));
             } else {
-                $search->where('property_type', 'LIKE',
-                        '%'.config('constant.inverse_vacation_property_type.Owner Property').'%')
-                    ->orWhere('property_type', 'LIKE',
-                    '%'.config('constant.inverse_vacation_property_type.Timeshare').'%');
+                $search = VacationProperty::where(function($query){
+                    $query->orWhere('property_type',config('constant.inverse_vacation_property_type.Timeshare'))
+                    ->orWhere('property_type',config('constant.inverse_vacation_property_type.Owner Property'));
+                });
             }
+        } else {
+            return view('frontend.property.vacation_search',compact('regions', 'subRegions','request'))->with(['search'=>[]]);
         }
         if ($request->region) {
-            $search->where('region_id', 'LIKE',
-                '%'.$request->region.'%');
+            $search->where('region_id',$request->region);
+        }
+        if ($request->country) {
+            $search->where('country_id',$request->country);
+        }
+        if ($request->city) {
+            if($request->state){
+                $search->where('state_id',$request->state)->where('city',$request->city);
+            } else {
+                $search->where('city',$request->city);
+            }
         }
         if ($request->beds) {
-            $search->where('bedrooms', 'LIKE', '%'.$request->beds.'%');
+            $search->where('bedrooms', $request->beds);
         }
         if ($request->baths) {
-            $search->where('bathrooms', 'LIKE',
-                '%'.$request->baths.'%');
+            $search->where('bathrooms',$request->baths);
         }
 
         if ($request->pricefrom && $request->priceto) {
@@ -1240,27 +1249,13 @@ class PropertyController extends Controller
                 $query->where('start_date', $request->book);
             });
         }
-        if ($request->locks) {
-            $search->where('lock_out_unit', 'LIKE',
-                '%'.config('constant.inverse_lock_out_unit'.$request->locks).'%');
-        }
-        if ($request->exchange_timeshare) {
-            $search->where('exchange_timeshare', 'LIKE',
-                '%'.config('constant.inverse_exchange_timeshare'.$request->exchange_timeshare).'%');
-        }
-        if ($request->is_available_for_sale) {
-            $search->where('is_available_for_sale', 'LIKE',
-                '%'.config('constant.inverse_is_available_for_sale'.$request->is_available_for_sale).'%');
+        if ($request->locks || $request->locks == 0) {
+            $search->where('lock_out_unit',$request->locks);
         }
 
-        $search->with('images', 'availableWeeks')->latest()->get();
-//        dump($search->toArray());
-
-        $regions    = Region::get();
-        $subRegions = SubRegion::get();
-
+        $search = $search->with('images', 'availableWeeks')->latest()->paginate($request->limit);
         return view('frontend.property.vacation_search',
-            compact('search', 'regions', 'subRegions'));
+            compact('search', 'regions', 'subRegions','request'));
     }
 
     public function districtAdvanceSearch(Request $request)
