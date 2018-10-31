@@ -412,6 +412,12 @@ $(document).ready(function () {
         $('#vacSearch').submit();
     });
 
+    var map = new google.maps.Map(document.getElementById("map"), {
+        center: new google.maps.LatLng(42.73, -70.34),
+        zoom: 6,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    });
+
     function initMap(searchArray) {
         var latLongArr = [];
         $.each(searchArray, function (i, val) {
@@ -438,12 +444,6 @@ $(document).ready(function () {
             enableEventPropagation: false
         });
 
-        var map = new google.maps.Map(document.getElementById("map"), {
-            center: new google.maps.LatLng(42.73, -70.34),
-            zoom: 6,
-            mapTypeId: google.maps.MapTypeId.ROADMAP
-        });
-        
         var markerArray = [];
         var infoBoxes = [];
         

@@ -353,6 +353,7 @@
                                     @endforeach
                                     <input type="hidden" name="image_ids" class="property-hidden">
                                     @endif
+
                                     <div class="row">
                                         <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                             <div class="formField form-group upload-img-area">
@@ -382,7 +383,7 @@
                                             @if(count($errors->get('images[0]')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('images[0]'))}}</span>
                                             @endif     
-                                        </div>                                                                              
+                                        </div>
                                     </div>
                                     <div class="more-button"><label><a href="javascript:void(0);" class="add" id="addMore">Add More</a></label></div>
                                     <div  class="contents"></div>

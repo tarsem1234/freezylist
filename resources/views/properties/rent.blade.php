@@ -589,7 +589,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         // validate image size on form submit
         $("form").submit(function (e) {
             var length = $('.tmpImage').length;
-
+            console.log(length);
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;

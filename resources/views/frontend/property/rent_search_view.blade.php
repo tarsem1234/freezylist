@@ -551,6 +551,12 @@ $(document).ready(function () {
         var limVal = $("#limit").val();
         console.log(limVal);
     });
+    
+    var map = new google.maps.Map(document.getElementById("map"), {
+        center: new google.maps.LatLng(42.73, -70.34),
+        zoom: 6,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+    });
 
     function initMap(searchArray) {
         var latLongArr = [];
@@ -578,12 +584,6 @@ $(document).ready(function () {
             enableEventPropagation: false
         });
 
-        var map = new google.maps.Map(document.getElementById("map"), {
-            center: new google.maps.LatLng(42.73, -70.34),
-            zoom: 6,
-            mapTypeId: google.maps.MapTypeId.ROADMAP
-        });
-        
         var markerArray = [];
         var infoBoxes = [];
         
