@@ -21,13 +21,13 @@ class Message extends Model {
         return $this->belongsTo('App\Models\Access\User\User', 'user_id');
     }
 
-    public static function logToDB($toUserId, $messageContent) {
+    public static function logToDB($toUserId, $messageContent, $fromUserId=null) {
         $user = User::find($toUserId);
         if ($user) {
             if (empty($messageContent))
                 return ['status' => 'failed', 'message' => 'Message content can not be empty'];
             $message = new Message;
-            $message->user_id = Auth::id();
+            $message->user_id = $fromUserId ?? Auth::id();
             $message->to_user_id = $toUserId;
             $message->message = $messageContent;
             if ($message->save())

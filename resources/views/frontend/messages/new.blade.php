@@ -18,15 +18,18 @@
                 <div class="right-dashboard-div"> 
                     <div class="profile right-dashboard-div-text para-text"> 
                         <h4 class="pull-left">Compose Message</h4> 
-                        <div class="row"> 
-                            <div class="message-box">     
+                        <div class="row">
+                            @if(count($allAssociates)<=0)
+                            <div class="message-box text-center">
+                                <h3 class="text-danger">You don't have any associates yet.</h3>
+                            </div>
+                            @else
+                            <div class="message-box">
                                 {{Form::open(['route' => 'frontend.messages.new', 'method' => 'POST'])}}
                                 <div class="form-group col-md-12">
-                                    <!--                                <h4 class="control-label ">To</h4>-->
                                     {{Form::select('id', $allAssociates, null, ['class'=>'form-control'])}}
                                 </div>
                                 <div class="form-group col-md-12">
-                                    <!--                                <h4 class="control-label">Message</h4>-->
                                     {{Form::textarea('message', null, ['class'=>'form-control text-height', 'row'=>'2', 'placeholder'=>'Type A Message'])}}
                                 </div>
                                 <div class="form-group col-md-12 btns-green-blue pull-right">
@@ -34,6 +37,7 @@
                                 </div>
                                 {{Form::close()}} 
                             </div>
+                            @endif
                         </div> 
                     </div>
                 </div> 
@@ -47,27 +51,6 @@
 {!! Captcha::script() !!}
 <script>
     $(document).ready(function () {
-        $("#industry").change(function (e) {
-            e.preventDefault();
-            var $this = $(this);
-            $.ajax({
-                type: "get",
-                url: "{{ route('frontend.businessServices') }}",
-                data: {
-                    industry_id: parseInt($this.val()),
-                },
-                success: function (response) {
-                    $('#services-selection').children().remove();
-                    $('#services-selection').append(response.services);
-                    $('.service-select').select2({
-                        placeholder: "Select any option"
-                    });
-                },
-                error: function (error) {
-                }
-            });
-        });
-
         $('select').select2();
     });
 </script>
