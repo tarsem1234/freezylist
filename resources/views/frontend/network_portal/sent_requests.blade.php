@@ -64,6 +64,7 @@
                             <?php } else { ?>
                                 <h4 class="no-data">You don't have any sent requests waiting for approval. </h4>
                             <?php } ?>
+                                {{ $requests->links() }}
                         </div>
                     </div>
                 </div>

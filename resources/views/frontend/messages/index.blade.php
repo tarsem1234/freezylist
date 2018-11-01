@@ -48,7 +48,7 @@
                                                             <p>Are you sure you want to delete this message?</p>
                                                         </div>
                                                         <div class="text-center btns-green-blue small-buttons">
-                                                            <a href="#" type="button" class="btn btn-green">Confirm</a>
+                                                            <a href="{{route('frontend.messages.delete', encrypt($msg->user_id))}}" type="button" class="btn btn-green">Confirm</a>
                                                             <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>
                                                     </div>
@@ -63,6 +63,7 @@
                                 @else
                                 <h4 class="no-data">There are no messages for you.</h4>
                                 @endif
+                                {{-- $messages->links() --}}
                             </div>
                         </div>
                     </div>

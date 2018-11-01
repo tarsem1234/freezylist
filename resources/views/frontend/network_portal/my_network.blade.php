@@ -98,7 +98,8 @@
 
                         <?php } else { ?>
                             <h4 class="no-data">No Associates Found.</h4>
-                        <?php } ?>                                                          
+                        <?php } ?>
+                            {{ $allAssociates->links() }}
                     </div>
                 </div>
             </div<!--right-dashboard-div-->           

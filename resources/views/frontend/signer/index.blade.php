@@ -19,6 +19,7 @@
                             </div>
                         </div>
                         <div class="">
+                                        <?php if ($signers && count($signers)>0) { ?>
                             <div class="table-responsive">
                                 <table class="table table-striped ">
                                     <thead>
@@ -30,7 +31,6 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if ($signers) { ?>
                                             @foreach ($signers as $key => $sign)
                                                 <tr data-id="{{$sign->invited_users['id']}}">
                                                     <td>{{ getFullName($sign->invited_users) }}</td>
@@ -83,13 +83,15 @@
                                                     </td>
                                                 </tr>
                                            @endforeach
-                                        <?php } else { ?>
-                                            No record found.
-                                        <?php } ?>
+                                        
                                     </tbody>
                                 </table><!--table-->
                             </div><!-- table-responsive -->
+                            <?php } else { ?>
+                            <h3>No record found.</h3>
+                                        <?php } ?>
                         </div>
+                                           {{ $signers->links() }}
                     </div>
                 </div>
             </div>

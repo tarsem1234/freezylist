@@ -70,6 +70,9 @@ class PropertyRequest extends Request
                 'property_description' => 'required',
             ];
         }
+//        dump(count($this->deletedImageIds));
+//        dump($this->storedImageCount);
+//        dd($this->commingImageCount);
         if (((count($this->deletedImageIds) - $this->storedImageCount) == 0) && $this->commingImageCount == 0) {
             $rules += [
                 'images' => 'required',
@@ -110,7 +113,7 @@ class PropertyRequest extends Request
         $storedImageCount = null;
         $commingImageCount = null;
         $deletedImageIds = null;
-        if (isset($data['property_submit']) && $data['property_type'] == 'Vacation' && $data['property_submit'] == 'Update') {
+        if (isset($data['property_submit']) && $data['property_submit'] == 'Update') {
             if ($data['property_type'] == 'Vacation') {
                 $storedImageCount  = VacationImage::where('vacation_property_id',$data['property_table_id'])->count();
             } else{

@@ -114,6 +114,7 @@
                             </div>
 
                         <?php } ?>
+                        {{ $properties->links() }}
                     </div>
                 </div>
             </div<!--right-dashboard-div-->           

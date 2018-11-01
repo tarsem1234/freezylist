@@ -92,4 +92,18 @@ class MessageController extends Controller {
         return view('frontend.messages.new', compact("allAssociates"));
     }
 
+    public function delete($id) {
+         $id = decrypt($id);
+        if($id){
+            Message::where(function($query) use($id){
+                $query->where('user_id',Auth::id())->where('to_user_id',$id);
+            })->orWhere(function($query) use($id){
+                $query->where('user_id',$id)->where('to_user_id',Auth::id());
+            })->forcedelete();
+
+            return redirect()->route('frontend.messages.index');
+        }
+            return redirect()->back()->with(['flash_danger'=>'Something went wrong.']);
+    }
+
 }

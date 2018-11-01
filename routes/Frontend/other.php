@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function() {
     Route::get('messages', 'MessageController@index')->name('messages.index');
     Route::match(['post', 'get'], 'messages/new', 'MessageController@composeNew')->name('messages.new');
     Route::match(['post', 'get'], 'conversation/{id}', 'MessageController@conversation')->name('messages.conversation');
+    Route::get('delete/{id}', 'MessageController@delete')->name('messages.delete');
 
     /* Rating */
     Route::post('business/rate_user', 'MessageController@rateUser')->name('rateUser');

@@ -29,7 +29,7 @@
                                             </div>
                                             <div class="message-text-wrapper"> 
                                                 <div class="message-text">
-                                                    {{$message->message}}
+                                                    {!!$message->message!!}
                                                 </div>
                                             </div> 
                                             <p class="time-stamp"><i class="fa fa-check"></i>{{$message->created_at}}</p>

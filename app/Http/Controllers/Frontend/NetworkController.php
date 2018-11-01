@@ -154,7 +154,8 @@ class NetworkController extends Controller
                 ->orWhere('to_user_id', Auth::id());
             })
             ->where('status', config('constant.inverse_network_request.accepted'))
-            ->get();
+            ->paginate(config('constant.common_pagination'));
+
         return view('frontend.network_portal.my_network', compact('allAssociates'));
     }
 
@@ -190,6 +191,8 @@ class NetworkController extends Controller
                 $sentRequest->status       = config('constant.inverse_offer_status.pending');
 
                 if ($sentRequest->save()) {
+                    $recipientMessageContent = "May I join your network? <br> Has requested to join your network at freezylist.com.";
+                    Message::logToDB($id,$recipientMessageContent);
 
                     return redirect()->back()->withFlashSuccess('Add request sent successfully.');
                 }
@@ -205,10 +208,8 @@ class NetworkController extends Controller
 
             $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->with(['request_from_user' => function($query) {
                         $query->with('user_profile', 'business_profile');
-                    }])->get();
+                    }])->paginate(config('constant.common_pagination'));
 
-//        dd(Auth::id());
-//        dd($requests->toArray());
             return view('frontend.network_portal.recieved_requests', compact('requests'));
         }
         return redirect()->back()->withFlashSuccess('Request already sent.');
@@ -220,7 +221,7 @@ class NetworkController extends Controller
 
             $requests = Network::where('from_user_id', Auth::id())->where('status', 0)->with(['request_to_user' => function($query) {
                         $query->with('user_profile', 'business_profile');
-                    }])->get();
+                    }])->paginate(config('constant.common_pagination'));
 
 //        dd($requests->toArray());
             return view('frontend.network_portal.sent_requests', compact('requests'));
@@ -234,9 +235,8 @@ class NetworkController extends Controller
             $input['status'] = config('constant.inverse_network_request.accepted');
             if (Network::where('to_user_id', Auth::id())
                     ->where('from_user_id', $id)->update($input)) {
-                $recipientMessageContent = "Hi, you have accepted the request.";
+
                 $senderMessageContent = "Hi, your request has been accepted.";
-                Message::logToDB(Auth::id(),$recipientMessageContent,$id);
                 Message::logToDB($id,$senderMessageContent);
 
                 return redirect()->back()->withFlashSuccess('Request has been accepted successfully');
@@ -270,7 +270,8 @@ class NetworkController extends Controller
     public function deleteConnection($id)
     {
         if (Auth::check() && $id) {
-            if (Network::where('id', $id)->forcedelete()) {
+            if (Network::where('from_user_id',Auth::id())->where('id', $id)->exists()) {
+                Network::where('id', $id)->forcedelete();
                 return redirect()->back()->withFlashSuccess('Connection removed successfully');
             }
             return redirect()->back()->withFlashWarning('Connection did not removed.');

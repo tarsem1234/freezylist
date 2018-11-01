@@ -60,7 +60,7 @@ class PropertyController extends Controller
                 ->where('status',
                     config('constant.inverse_property_status.Available'))
                 ->with(['user', 'architechture', 'images', 'additional_information'])
-                ->latest()->get();
+                ->latest()->paginate(config('conatant.common_pagination'));
 //        dump($properties->toArray());
 
         return view('frontend.property.rents_list',
@@ -77,7 +77,7 @@ class PropertyController extends Controller
                     config('constant.inverse_property_status.Available'))
                 ->whereHas('architechture')
                 ->with(['user', 'architechture', 'latestImage', 'additional_information'])
-                ->latest()->get();
+                ->latest()->paginate(1);
         return view('frontend.property.sales_list',
             ['properties' => $properties]);
     }
@@ -87,8 +87,10 @@ class PropertyController extends Controller
         $properties = VacationProperty::where('user_id', Auth::id())
                 ->where('status',
                     config('constant.inverse_property_status.Available'))
-                ->with('images', 'availableWeeks')->latest()->get();
-//        dd($properties->toArray());
+                ->with('images', 'availableWeeks')
+            ->latest()
+            ->paginate(config('conatant.common_pagination'));
+
         return view('frontend.property.vacations_list',
             ['properties' => $properties]);
     }
@@ -1249,7 +1251,7 @@ class PropertyController extends Controller
                 $query->where('start_date', $request->book);
             });
         }
-        if ($request->locks || $request->locks == 0) {
+        if ($request->locks != null) {
             $search->where('lock_out_unit',$request->locks);
         }
 

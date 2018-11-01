@@ -7,6 +7,7 @@ return[
     'document_path' => 'app/public/documents/',
     'pagination_count' => 4,
     'backend_item_count' => 10,
+    'common_pagination' => 10,
     'property_status' => [
         1 => 'Rented',
         2 => 'Available',

@@ -22,7 +22,7 @@ class SignerController extends Controller
         $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with([
                 'invited_users' => function($query) {
                     $query->with('user_profile', 'business_profile');
-                }])->get();
+                }])->paginate(config('constant.common_pagination'));
 
 //        dd($signers);
         return view('frontend.signer.index', compact('signers'));

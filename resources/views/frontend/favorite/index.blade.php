@@ -98,7 +98,8 @@
                                         </div>
                                     </div>
                                 <?php } ?>
-                            </div> 
+                            </div>
+                            {{ $favorites->links() }}
                         </div>
                     </div>
                 </div>
