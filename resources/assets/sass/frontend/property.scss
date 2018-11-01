@@ -112,9 +112,20 @@ body {
             margin-right: 0;
             float: left;
             width: 100%;
+            p {
+                margin-bottom: 0;
+            }
         }
     }
-}  
+    .file_error {
+        padding-bottom: 5px;
+    }
+    .errorEdit {
+        display: none;
+        margin-bottom: 10px;
+    }
+}
+
 .add-property {
     .select {
         .select__arrow {

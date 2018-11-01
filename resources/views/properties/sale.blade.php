@@ -113,10 +113,11 @@
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 class="heading">Photos &amp; Media :</h4>
+                                    <span class="error errorEdit">You have to select atleast one photo</span>
                                     @if(isset($property))
-                                    <div class="col-md-12">
+                                    <p>
                                         Existing property photos, If you want to delete photos of this property then click on X button of specific image
-                                    </div>
+                                    </p>
                                     @foreach($property->images as $key=>$image)
                                     <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                         <a class="">
@@ -561,8 +562,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
-            console.log('hi');
+            var editImgError = $("#stored-photos img").length;
             var length = $('.tmpImage').length;
+            
+            if(editImgError < 1 && length < 1) {
+                $('.errorEdit').show();
+                e.preventDefault();
+            } else {
+                $('.errorEdit').hide();
+            }
 
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {

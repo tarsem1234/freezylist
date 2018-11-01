@@ -729,6 +729,12 @@ body {
                                 height: 300.16px;
                             }
                         }
+                        .image-div.images:hover:after {
+                            left: 15px;
+                            right: 15px;
+                            bottom: 15px;
+                            top: 15px;
+                        }
                         .text-div {
                             padding-left:0 !important;
                             .address-townhouse {
@@ -1276,16 +1282,6 @@ body {
 .house-images-row {
     max-height: 600px;
     overflow-y: scroll;
-    ul.pagination {
-        margin-left: auto;
-        margin-right: auto;
-        width: 100%;
-        text-align: center;
-        li {
-            display: inline-block;
-            text-align: center;
-        }
-    }
 }
 
 /*end*/

@@ -266,7 +266,7 @@
                         <?php if(count($search)>0) { ?>
                         @foreach($search as $srch)
                         <div class="col-sm-12 col-xs-12 left-div-row">
-                            <div class="col-sm-7 col-xs-12 image-div">
+                            <div class="col-sm-7 col-xs-12 image-div images">
                                 <?php if ($srch->images->count()) { ?>
                                     <img src="{{asset("storage/property_images/".$srch->id .'/'.$srch->images->first()->image)}}" class="img-responsive">
                                 <?php } else { ?>

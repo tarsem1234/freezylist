@@ -4,11 +4,8 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 <style>
-    .file_error {
-        padding-bottom: 5px;
-    }
 </style>
-<div class="register-page rent-page add-property">
+<div class="register-page rent-page add-property property-rent">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -154,10 +151,11 @@
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <h4 class="heading">Photos &amp; Media :</h4>
+                                        <span class="error errorEdit">You have to select atleast one photo</span>
                                         @if(isset($property))
-                                        <div class="col-md-12">
+                                        <p>
                                             Existing property photos, If you want to delete photos of this property then click on X button of specific image
-                                        </div>
+                                        </p>
                                         @foreach($property->images as $key=>$image)
                                         <div class="col-xs-6 col-md-3 photo_holder" id="stored-photos" align="center">
                                             <a class="">
@@ -306,14 +304,14 @@
                                         <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span> </label>
                                         <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
                                             <option value="">Select</option>
-                                            @foreach(config('constant.home_size') as $key=>$plotSize)
+                                            @foreach(config('constant.home_size') as $key=>$homeSize)
                                             <option <?php
                                             if (isset($property)) {
-                                                if ($key == $property->architechture->plot_size) {
+                                                if ($key == $property->architechture->home_size) {
                                                     ?> selected="selected" <?php
                                                     }
                                                 }
-                                                ?> value="{{$key}}">{{$plotSize}}</option>
+                                                ?> value="{{$key}}">{{$homeSize}}</option>
                                             @endforeach
                                         </select>
                                         @if(count($errors->get('plotsize')) > 0)
@@ -588,8 +586,17 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
+            
+            var editImgError = $("#stored-photos img").length;
             var length = $('.tmpImage').length;
-            console.log(length);
+            
+            if(editImgError < 1 && length < 1) {
+                $('.errorEdit').show();
+                e.preventDefault();
+            } else {
+                $('.errorEdit').hide();
+            }
+            
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;

@@ -1,10 +1,13 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
+<?php list($width, $height) = getimagesize(asset("storage/property_images/".$property->id .'/'.$property->images->first()->image)); ?>
 <meta property="og:url" content="{{ route('frontend.propertyDetails',$property->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
 <meta property="og:description" content="@if($property->architechture->describe_your_home){{ $property->architechture->describe_your_home }} @else {{ $notAvailable }}  @endif" />
 <meta property="og:image" content="<?php if(isset($property->images[0]->image)){ ?> {{ asset('storage' . '/' . $property->images[0]->image) }}" <?php } ?> />
+<meta property="og:image:width" content="<?php echo $width; ?>">
+<meta property="og:image:height" content="<?php echo $height; ?>">
 <meta property="fb:app_id" content="251462508896938" />
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
