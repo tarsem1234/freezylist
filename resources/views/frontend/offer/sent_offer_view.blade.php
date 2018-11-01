@@ -22,8 +22,7 @@
     <div class="offers-page">
         <div class="col-lg-12">
 
-            <div> <h4>Offer To : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->full_name:"N.A.")  }}</h4></div>
-
+            <div> <h4>Offer To : {{ isset($offer->seller->business_profile->company_name) ? $offer->seller->business_profile->company_name : (isset($offer->seller->user_profile->full_name) ? $offer->seller->user_profile->full_name:"N.A.")  }}</h4></div>
             <div class="" id="mymessagesviewreply-box">
                 <table class="summary">
                     <tbody>
@@ -134,34 +133,34 @@
                                                 @endif
                                                 @endif
                                             </p>
-                                                @if($showNegotiationButton == TRUE && $key == 0)
-                                                <div  class="bottom_btns" style="text-align: right;">
-                                                    <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                    <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
-                                                    <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
-                                                </div>
+                                            @if($showNegotiationButton == TRUE && $key == 0)
+                                            <div  class="bottom_btns" style="text-align: right;">
+                                                <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
+                                            </div>
 
-                                                <div id="buyer_counter-offer" style="display:none">
-                                                    {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                                    <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
-                                                    <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                                                    <div class="form-group">
-                                                        <label for="" class="control-label">Counter Offer Price</label>
-                                                        <div class="">
-                                                            <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
-                                                            <div class="bottom_btns">
-                                                                <div class="form-group">
-                                                                    <div class="pull-right">
-                                                                        <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
-                                                                        <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
-                                                                    </div>
+                                            <div id="buyer_counter-offer" style="display:none">
+                                                {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                                                <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
+                                                <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                                                <div class="form-group">
+                                                    <label for="" class="control-label">Counter Offer Price</label>
+                                                    <div class="">
+                                                        <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
+                                                        <div class="bottom_btns">
+                                                            <div class="form-group">
+                                                                <div class="pull-right">
+                                                                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
+                                                                    <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    </form>
                                                 </div>
-                                                @endif
+                                                </form>
+                                            </div>
+                                            @endif
                                         </td>
                                     </tr>
                                     <?php

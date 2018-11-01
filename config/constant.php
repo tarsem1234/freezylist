@@ -616,7 +616,15 @@ return[
         'unapproved' => 0,
         'approved' => 1
     ],
-    'instructions' => 999999
+    'instructions' => 999999,
+    'contract_tool_status' =>[
+        0 => 'False',
+        1 => 'True'
+    ],
+    'contract_tool_status_inverse' =>[
+        'False' => 0,
+        'True' => 1
+    ],
     
 ];
 

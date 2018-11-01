@@ -140,8 +140,8 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
     Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
-    Route::get('sent-view-offer', 'OfferController@sentViewOffer')->name('sent.view.offer');
-    Route::get('sent-view-offer-rent', 'OfferController@sentViewOfferRent')->name('sent.view.offer.rent');
+    Route::get('view-sent-offer', 'OfferController@viewSentOffer')->name('sent.view.offer');
+    Route::get('view-sent-offer-rent', 'OfferController@viewSentOfferRent')->name('sent.view.offer.rent');
     Route::get('view-recieved-offer', 'OfferController@ViewRecievedOffer')->name('recieved.view.offer');
     Route::get('view-recieved-offer-rent', 'OfferController@viewRecievedOfferRent')->name('recieved.view.offer.rent');
     Route::get('accept-offer/{id}/{propertyType}', 'OfferController@acceptOffer')->name('accept.offer');
@@ -363,7 +363,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('sign-documents-landlord', 'ContractTools\SignDocumentsController@signDocumentsLandlord')->name('signDocumentsLandlord');
         Route::get('sign-documents-tenant', 'ContractTools\SignDocumentsController@signDocumentsTenant')->name('signDocumentsTenant');
     });
-        require_once __DIR__ . '/other.php';
+    require_once __DIR__ . '/other.php';
 });
 
 Route::get('signer/account-confirm/{token}', 'SignerController@accountConfirm')->name('account.confirm');
