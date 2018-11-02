@@ -789,10 +789,7 @@ class PropertyController extends Controller
                         ->where('property_id', $data['property_table_id'])->update($architectureInput)) {
 
                     if (isset($data['additional_information'])) {
-                        additionalInformationProperty::where('property_id',
-                                $data['property_table_id'])
-                            ->where('additional_information_id',
-                                $data['property_architecture_table_id'])->forcedelete();
+                        additionalInformationProperty::where('property_id',$data['property_table_id'])->forcedelete();
 
                         foreach ($data['additional_information'] as $information) {
                             $additionalInfo                            = new additionalInformationProperty();
