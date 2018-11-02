@@ -230,7 +230,7 @@
                         <tbody>
                             <tr>
                                 <td class="nested-all-divs bg-green plot-size">
-                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>500&nbsp;SqFt</p>
+                                    <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>
@@ -406,17 +406,18 @@ $(document).ready(function () {
         $('#booking-datepicker').val("{{$_GET['book']??''}}");
         $('#pricefrom').val("{{$_GET['pricefrom']??''}}");
         $('#priceto').val("{{$_GET['priceto']??''}}");
+        var map = new google.maps.Map(document.getElementById("map"), {
+                        center: new google.maps.LatLng(42.73, -70.34),
+                        zoom: 6,
+                        mapTypeId: google.maps.MapTypeId.ROADMAP
+                    });
     <?php } ?>
 
     $('.btn-search button').click(function () {
         $('#vacSearch').submit();
     });
 
-    var map = new google.maps.Map(document.getElementById("map"), {
-        center: new google.maps.LatLng(42.73, -70.34),
-        zoom: 6,
-        mapTypeId: google.maps.MapTypeId.ROADMAP
-    });
+    
 
     function initMap(searchArray) {
         var latLongArr = [];

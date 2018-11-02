@@ -586,13 +586,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
-            
             var editImgError = $("#stored-photos img").length;
             var length = $('.tmpImage').length;
             
             if(editImgError < 1 && length < 1) {
                 $('.errorEdit').show();
                 e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $(".errorEdit").offset().top
+                }, 2000);
             } else {
                 $('.errorEdit').hide();
             }

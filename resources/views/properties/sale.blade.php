@@ -568,6 +568,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if(editImgError < 1 && length < 1) {
                 $('.errorEdit').show();
                 e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $(".errorEdit").offset().top
+                }, 2000);
             } else {
                 $('.errorEdit').hide();
             }

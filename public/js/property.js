@@ -12,6 +12,7 @@ function readURL(input) {
             if (hasExtension(imgObject.val())) {
                 imgObject.parent().append('<img class="tmpImage" src="' + e.target.result + '" />');
                 imgObject.parent().append('<img class="testtmp" src="' + e.target.result + '" />');
+                $('.errorEdit').hide();
             } else {
                 imgObject.parent().append('<span class="tmpImage text text-danger">Image file is not valid</span>');
             }

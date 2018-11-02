@@ -374,10 +374,20 @@ body {
     }
 }
 
+@media screen and (max-width: 1200px) and (min-width: 768px) {
+    .house-images-row {
+        .images:hover:after {
+            left: 0 !important;
+        }
+    }
+}
+
 @media screen and (max-width: 767px) {
-    .images:after {
-        left: 0;
-        bottom: 40px;
+    .house-images-row {
+        .images:hover:after {
+            left: 0;
+            bottom: 40px;
+        }
     }
     .search-property-row {
         .nested-div {
@@ -873,11 +883,6 @@ body {
                             .infoButtons {
                                 padding: 9px 6px;
                                 margin-top: 2px;
-                            }
-                        }
-                        .house-images-row {
-                            .images:after {
-                                left: 0 !important;
                             }
                         }
                     }

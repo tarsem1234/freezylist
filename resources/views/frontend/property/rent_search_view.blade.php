@@ -281,7 +281,7 @@
                         <tbody>
                             <tr>
                                 <td class="nested-all-divs bg-green plot-size">
-                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size??"NA"}}&nbsp;SqFt</p>
+                                    <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
@@ -438,6 +438,15 @@
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
+    
+    <?php if (isset($search)) { ?>
+        var map = new google.maps.Map(document.getElementById("map"), {
+            center: new google.maps.LatLng(42.73, -70.34),
+            zoom: 6,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        });
+    <?php } ?>
+    
     $('#beds').val("{{$_GET['beds']??''}}");
     $('#baths').val("{{$_GET['baths']??''}}");
     $('#proptype').val("{{$_GET['proptype']??''}}");
@@ -552,12 +561,6 @@ $(document).ready(function () {
         console.log(limVal);
     });
     
-    var map = new google.maps.Map(document.getElementById("map"), {
-        center: new google.maps.LatLng(42.73, -70.34),
-        zoom: 6,
-        mapTypeId: google.maps.MapTypeId.ROADMAP
-    });
-
     function initMap(searchArray) {
         var latLongArr = [];
         $.each(searchArray, function (i, val) {

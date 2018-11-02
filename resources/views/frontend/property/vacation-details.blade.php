@@ -5,7 +5,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
 <meta property="og:description" content="@if($vacation->property_description){{ $vacation->property_description }} @else {{ $notAvailable }} @endif " />
-<meta property="og:image" content="<?php if(isset($vacation->images[0]->image)){ ?> {{ asset('storage' . '/' . $vacation->images[0]->image) }}" <?php } ?> />
+<meta property="og:image" content="<?php if(isset($vacation->images[0]->image)){ ?> {{asset("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)}}" <?php } ?> />
 <meta property="og:image:width" content="<?php echo $width; ?>">
 <meta property="og:image:height" content="<?php echo $height; ?>">
 <meta property="fb:app_id" content="251462508896938" />

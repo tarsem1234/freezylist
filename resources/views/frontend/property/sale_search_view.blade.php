@@ -416,6 +416,15 @@
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
 <script>
 $(document).ready(function () {
+    
+    <?php if (isset($search)) { ?>
+        var map = new google.maps.Map(document.getElementById("map"), {
+            center: new google.maps.LatLng(42.73, -70.34),
+            zoom: 6,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        });
+    <?php } ?>
+    
     $('#beds').val("{{$_GET['beds']??''}}");
     $('#baths').val("{{$_GET['baths']??''}}");
     $('#proptype').val("{{$_GET['proptype']??''}}");
@@ -524,14 +533,7 @@ $(document).ready(function () {
         $('#searchAction').submit();
     });
     
-    var map = new google.maps.Map(document.getElementById("map"), {
-        center: new google.maps.LatLng(42.73, -70.34),
-        zoom: 6,
-        mapTypeId: google.maps.MapTypeId.ROADMAP
-    });
     function initMap(searchArray) {
-         
-        
         var latLongArr = [];
         $.each(searchArray, function (i, val) {
             latLongArr.push({
