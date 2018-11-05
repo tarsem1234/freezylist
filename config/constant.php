@@ -320,6 +320,10 @@ return[
         'declined' => 2,
         'accepted' => 3,
     ],
+    'offer_open_close' => [
+        'open' => 0,
+        'close' => 1
+    ],
     'network_request' => [
         0 => 'pending',
         1 => 'accepted',
@@ -617,14 +621,17 @@ return[
         'approved' => 1
     ],
     'instructions' => 999999,
-    'contract_tool_status' =>[
+    'contract_tool_status' => [
         0 => 'False',
         1 => 'True'
     ],
-    'contract_tool_status_inverse' =>[
+    'contract_tool_status_inverse' => [
         'False' => 0,
         'True' => 1
     ],
-    
+    'joint_coowner' => [
+        'Yes' => 1,
+        'No' => 2
+    ],
 ];
 

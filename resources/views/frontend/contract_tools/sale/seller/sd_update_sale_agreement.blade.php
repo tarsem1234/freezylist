@@ -65,7 +65,7 @@
     function addSignature(id){
             $.ajax({
                 type: "post",
-                url: "{{ route('frontend.saleAgreementSignature') }}",
+                url: "{{ route('frontend.saleAgreementSignatureSeller') }}",
                 data: {
                     id: id,
                 },

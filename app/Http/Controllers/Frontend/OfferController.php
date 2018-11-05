@@ -796,11 +796,12 @@ class OfferController extends Controller
                         $status = config('constant.inverse_offer_status.rejected_by_seller');
                     }
 
-                    SaleOffer::where('id', $id)->update(['status' => $status]);
-                    CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
-                            ->update(['status' => config('constant.inverse_counter_offer_status.declined')]);
+                    if (SaleOffer::where('id', $id)->update(['status' => $status]) &&
+                                    CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
+                                    ->update(['status' => config('constant.inverse_counter_offer_status.declined')])) {
 
-                    return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
+                        return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
+                    }
                 }
 
                 return redirect()->back()->withFlashDanger('Failed to reject counter offer. Please try again.');

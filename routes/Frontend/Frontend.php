@@ -242,6 +242,7 @@ Route::group(['middleware' => 'auth'], function () {
             Route::post('lead-based-signature', 'ContractToolBuyerController@leadBasedSignature')->name('leadBasedSignature');
             Route::post('va-fha-addendum-signature', 'ContractToolBuyerController@vaFhaSignature')->name('vaFhaSignature');
             Route::post('post-closing-occupancy-agreement-signature', 'ContractToolBuyerController@postClosingSignature')->name('postClosingSignature');
+            Route::post('sale-agreement-signature-seller', 'ContractToolBuyerController@saleAgreementSignatureSeller')->name('saleAgreementSignatureSeller');
 
             //sign documents seller
             Route::get('sd-summary-key-terms-for-seller', 'ContractToolSellerController@sdSummaryKeyTermsForSeller')->name('sdSummaryKeyTermsForSeller');
