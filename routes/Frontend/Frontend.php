@@ -185,6 +185,10 @@ Route::group(['middleware' => 'auth'], function () {
         });
         //check Offer session through (middleware)
         Route::group(['middleware' => 'checkOfferValues'], function () {
+
+            // when the seller or buyer is business.
+            Route::get('business-contract-tools', 'ContractToolSellerController@BusinessContractTools')->name('BusinessContractTools');
+
             Route::get('thankyou-pd', 'ContractToolSellerController@thankyouPd')->name('thankyouPd');
             Route::get('update-sale-agreement-byseller-contract', 'ContractToolSellerController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');
             Route::get('questions-to-seller-property', 'ContractToolSellerController@questionsToSellerProperty')->name('questionsToSellerProperty');

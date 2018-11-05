@@ -56,8 +56,9 @@ class NetworkController extends Controller
         $search = User::where('id', '!=', Auth::id())->where('status', 1)->where('confirmed', 1);
 
         if ($userType == config('constant.user_type.3')) {
-            $search->whereHas('user_profile')
-                ->whereHas('roles', function($query) {
+            $search->whereHas('user_profile',function($query1){
+                $query1->where('share_profile',1);
+            })->whereHas('roles', function($query) {
                     $query->where('name', config('constant.user_type.3'));
                 })->with(['roles', 'user_profile']);
             ;
@@ -89,13 +90,6 @@ class NetworkController extends Controller
             }
         }
         if ($request->state && $request->name && $request->zip && !$request->radius) {
-//            $isZip = ZipCode::where('id',$request->zip)->first();
-//            if(!$isZip){
-//                if ($userType == config('constant.user_type.2')) {
-//                    return view('frontend.network_portal.support',compact('states','request'),['search'=>[]]);
-//                }
-//                    return view('frontend.network_portal.social',compact('states','request'),['search'=>[]]);
-//            }
             $search->where('state_id', $request->state)
                 ->where('zip_code', $request->zip);
             if ($userType == config('constant.user_type.3')) {
