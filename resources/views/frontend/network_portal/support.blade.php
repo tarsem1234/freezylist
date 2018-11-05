@@ -154,7 +154,7 @@
                             <div class="col-md-6 col-sm-12">
                                 <div class="profile-userpics-user-div">
                                     @if($user->image)
-                                    <img src="{{asset("storage/property_images/".$user->id .'/'.$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
+                                    <img src="{{asset("storage/".$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
                                     @else
                                     <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
                                     @endif
@@ -187,7 +187,7 @@
                     </div>
                 </div>
                 @endforeach
-                {{ $search->links() }}
+                {{ $search->appends($request->toArray())->links() }}
         </div>
     </div>
 <?php } elseif(isset($search) && count($search)==0) { ?>
