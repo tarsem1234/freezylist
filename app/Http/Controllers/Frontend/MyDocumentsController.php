@@ -15,6 +15,14 @@ class MyDocumentsController extends Controller
 
     public function sentDocuments()
     {
+        $offer = SaleOffer::where(function($query) {
+            $query->orWhere('sender_id',Auth::id())->orWhere('owner_id',Auth::id());
+        })->whereHas('property',function($type) {
+            $type->where('property_type',config('constant.inverse_property_type.Sale'));
+        })->where('buyer_signature',1)->where('seller_signature',1)->get();
+
+        dd($offer);
+
         return view('frontend.my_documents.my-send-document');
     }
 
@@ -28,8 +36,20 @@ class MyDocumentsController extends Controller
         return view('frontend.my_documents.documents-for-review-update-rent');
     }
 
-    public function sentDocumentDetails()
+    public function sentDocumentDetails(Request $request)
     {
+        dd($request->all());
+
+        $offer = SaleOffer::where(function($query) use($request){
+            $query->orWhere('sender_id',$request->offer_id)->orWhere('owner_id',$request->offer_id);
+        })->whereHas('property',function($type) use($request){
+            $type->where('property_type',$request->type);
+        })->first();
+
+        if($offer){
+            $offer = $offer->where('');
+        }
+
         return view('frontend.my_documents.documents-for-download-by-owner');
     }
 

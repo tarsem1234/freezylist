@@ -15,14 +15,14 @@
                     <div class="heading-text">
                         <h2>PURCHASE AND SALE AGREEMENT</h2>
                     </div>
-                    <div class="para-text row">  
+                    <div class="para-text row">
                         <form>
                             <div class="form-group">
                                 <div class="col-md-12">                                      
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{ getFullName($offer->buyer) }}" readonly="readonly">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{ getFullName($offer->seller) }}" readonly="readonly">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>

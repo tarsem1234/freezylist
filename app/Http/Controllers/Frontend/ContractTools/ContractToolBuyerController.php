@@ -355,7 +355,6 @@ class ContractToolBuyerController extends Controller
                                 }])->first();
         }
         if ($offer->buyerQuestionnaire->using_VA_or_FHA == 1) {
-            dd('in');
             return view('frontend.contract_tools.sale.sign_documents.sd_VA_FHA_loan_addendum_by_buyer', compact('offer'));
         }
         return redirect()->route('frontend.sdPostClosingThankyouBySeller');
@@ -379,7 +378,7 @@ class ContractToolBuyerController extends Controller
     // Sign Documents
     public function sdSaleAgreementReviewByBuyer()
     {
-        return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+        return view('frontend.contract_tools.sale.sign_documents.sd_va_thank_you_for_buyer');
     }
 
     public function sdThankYouBuyerForPd()
@@ -552,6 +551,8 @@ class ContractToolBuyerController extends Controller
                                     $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
+                                },'buyerQuestionnaire', 'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile');
                                 }, 'buyer' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile');
                                 }, 'sale_counter_offers' => function($query) {
