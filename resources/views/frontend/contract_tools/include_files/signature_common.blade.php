@@ -21,7 +21,7 @@
                         }
                         ?>" readonly="readonly">
                         <label>BUYER SIGNATURE:</label>
-                        <input class="form-control intro" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
+                        <input class="form-control intro buyer-frst-sign" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
                             foreach($offer->signatures as $buyerSignature) {
                                 if($buyerSignature->user_id == $offer->sender_id) {
                                     echo $buyerSignature->signature;
@@ -29,6 +29,7 @@
                                         }
                                     }
                                     } ?>" style="color:#ff0000;">
+                        <span class="error buyer-sign-error">Please fill this field</span>
                         <!-- signature-modal -->
                         @if(Auth::id() == $offer->buyer->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
                         <div class="signature">
@@ -76,7 +77,7 @@
 
 
                             <label>BUYER SIGNATURE:</label>
-                            <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value=" <?php
+                            <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value=" <?php
                             if(isset($offer->signatures) && count($offer->signatures) > 0) {
                                 foreach($offer->signatures as $partnerSigns){
     //                        dump($partnerSigns);
@@ -87,6 +88,7 @@
                                 }
                             }
                             ?>"  style="color:#ff0000;">
+                            <span class="error buyer-sign-error">Please fill this field</span>
                             <!-- signature-modal -->
                             @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
                             <div class="signature">
@@ -138,7 +140,7 @@
                     }
                     ?>" readonly="readonly">
                     <label>SELLER SIGNATURE:</label>
-                    <input class="form-control intro" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
+                    <input class="form-control intro seller-frst-sign" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
                         foreach($offer->signatures as $sellerSignature) {
                             if($sellerSignature->user_id == $offer->owner_id) {
                                 echo $sellerSignature->signature;
@@ -146,6 +148,7 @@
                                     }
                                 }
                             } ?>"  style="color:#ff0000;">
+                    <span class="error seller-sign-error">Please fill this field</span>
                     @if(Auth::id() == $offer->seller->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
                     <div class="signature">
                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->owner_id+7 }}">Affix Signature</button>
@@ -190,7 +193,8 @@
             }
             ?> " readonly="readonly">
             <label>SELLER SIGNATURE:</label>
-            <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
+            <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
+            <span class="error seller-sign-error">Please fill this field</span>
             <!-- signature-modal -->
             @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
             <div class="signature">

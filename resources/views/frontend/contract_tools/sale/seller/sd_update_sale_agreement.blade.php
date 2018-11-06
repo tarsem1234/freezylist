@@ -49,7 +49,7 @@
                             </div>
                             @include('frontend.contract_tools.include_files.signature_common',['offer'=>$offer])
                             <div class="btns-green-blue col-lg-12">
-                                <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" class="btn btn-blue">Submit</a>
+                                <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" id="ad_seller_update" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->
                         </form>
                     </div>
@@ -62,27 +62,43 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
+    
+    $(document).ready(function(){
+        $("#ad_seller_update").click(function(e){
+            if( $('.seller-frst-sign').val() == "" ){
+                e.preventDefault();
+                $('.seller-sign-error').show();
+                $('html, body').animate({
+                    scrollTop: $(".seller-sign-error").offset().top
+                });
+            } else {
+                $('.seller-sign-error').hide();
+            }
+        });
+    });
+    
     function addSignature(id){
-            $.ajax({
-                type: "post",
-                url: "{{ route('frontend.saleAgreementSignatureSeller') }}",
-                data: {
-                    id: id,
-                },
-                success: function (response) {
-                    if (response.signature) {
-                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
-                        var time = moment(response.signature.created_at).format('hh:mm a');
-                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
-                        $('#sd-buyer-time-'+(id+7)).val(time);
-                        $('#sd-buyer-date-'+(id+7)).val(date);
-                    }
-                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $('.signature-button').remove();
-                },
-                error: function (error) {
+        $.ajax({
+            type: "post",
+            url: "{{ route('frontend.saleAgreementSignatureSeller') }}",
+            data: {
+                id: id,
+            },
+            success: function (response) {
+                if (response.signature) {
+                    var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                    var time = moment(response.signature.created_at).format('hh:mm a');
+                    $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
+                    $('#sd-buyer-time-'+(id+7)).val(time);
+                    $('#sd-buyer-date-'+(id+7)).val(date);
                 }
-            });
-        }
+                $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                $('.seller-sign-error').hide();
+                $('.signature-button').remove();
+            },
+            error: function (error) {
+            }
+        });
+    }
 </script>
 @endsection

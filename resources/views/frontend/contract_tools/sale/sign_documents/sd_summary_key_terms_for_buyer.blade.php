@@ -85,13 +85,14 @@
                     <div class="form-group">
                         <div class="checkbox"> 
                             <p class="align-left"><strong>I have reviewed the above (summary) terms and agree this information is correct to the best of my knowledge. Further, I understand that Freezyist.com is not providing legal guidance and recommends I consult with an attorney regarding these and other relevant legal matters.</p> 
-                            <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="Y" aria-required="true">
-                            <label for="agree"><b>I Understand and Agree</b></label>
+                            <input type="checkbox" class="styled-checkbox i_agree" data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="Y" aria-required="true">
+                            <label for="agree" id="i_agree-label"><b>I Understand and Agree</b></label>
+                            <span class="error" id="i_agree-error">Please check this to proceed</span>
                         </div>                                   
                     </div>
                     <div class="lager-content-button">
                         <div class="bottom_btns pull-right btns-green-blue">
-                            <a href="{{route('frontend.sdAdvisoryToBuyersAndSellers')}}" class="btn btn-blue"> Proceed To Sign Documents</a>
+                            <a href="{{route('frontend.sdAdvisoryToBuyersAndSellers')}}" class="btn btn-blue" id="proceed-sign"> Proceed To Sign Documents</a>
                         </div>
                     </div>                   
                 </div>
@@ -99,4 +100,40 @@
         </div><!--</row>-->
     </div><!--</container>-->
 </div><!--</offers-page>-->
+@endsection
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+@section('after-scripts')
+<script>
+$(document).ready(function () {
+    $('form').validate({
+       errorPlacement: function(error, element) 
+        {
+            if ( element.is(":radio") || element.is(":checkbox") ) 
+            {
+                error.appendTo( element.parents('.form-group') );
+            }
+            else 
+            {
+                error.insertAfter( element );
+            }
+        }
+    });
+    $("#proceed-sign").click(function(e){
+        if($('.i_agree').is(":checked")){
+            $('#i_agree-error').hide();
+        } else {
+            $('#i_agree-error').css("display","block");
+            e.preventDefault();
+        }
+    });
+
+    $('#i_agree-label').mouseup(function () {
+        if ($('.i_agree').prop("checked") == true) {
+            $('#i_agree-error').css("display", "block");
+        } else if ($('.i_agree').prop("checked") == false) {
+            $('#i_agree-error').hide();
+        }
+    });
+});
+</script>
 @endsection

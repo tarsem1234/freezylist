@@ -155,3 +155,13 @@
    </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+@section('after-scripts')
+<script>
+$(document).ready(function () {
+    $('form').validate({
+        
+    });
+});
+</script>
+@endsection

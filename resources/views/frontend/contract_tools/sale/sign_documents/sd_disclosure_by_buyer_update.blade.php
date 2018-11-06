@@ -28,7 +28,7 @@
                             </div> 
                             @include('frontend.contract_tools.include_files.signature_common')
                             <div class="btns-green-blue col-lg-12">
-                                  <a href="{{route('frontend.sdThankYouBuyerForPd')}}" class="btn btn-blue">Update</a>
+                                  <a href="{{route('frontend.sdThankYouBuyerForPd')}}" id="ad_buyer_update" class="btn btn-blue">Update</a>
                             </div><!--</btns-green-blue>-->
                         </form>
                     </div>
@@ -41,27 +41,43 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
-        function addSignature(id){
-            $.ajax({
-                type: "post",
-                url: "{{ route('frontend.disclaimerSignature') }}",
-                data: {
-                    id: id,
-                },
-                success: function (response) {
-                    if (response.signature) {
-                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
-                        var time = moment(response.signature.created_at).format('hh:mm a');
-                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
-                        $('#sd-buyer-time-'+(id+7)).val(time);
-                        $('#sd-buyer-date-'+(id+7)).val(date);
-                    }
-                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $('.signature-button').remove();
-                },
-                error: function (error) {
+    
+    $(document).ready(function(){
+        $("#ad_buyer_update").click(function(e){
+            if( $('.buyer-frst-sign').val() == "" ){
+                e.preventDefault();
+                $('.buyer-sign-error').show();
+                $('html, body').animate({
+                    scrollTop: $(".buyer-sign-error").offset().top
+                });
+            } else {
+                $('.buyer-sign-error').hide();
+            }
+        });
+    });
+    
+    function addSignature(id){
+        $.ajax({
+            type: "post",
+            url: "{{ route('frontend.disclaimerSignature') }}",
+            data: {
+                id: id,
+            },
+            success: function (response) {
+                if (response.signature) {
+                    var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                    var time = moment(response.signature.created_at).format('hh:mm a');
+                    $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
+                    $('#sd-buyer-time-'+(id+7)).val(time);
+                    $('#sd-buyer-date-'+(id+7)).val(date);
                 }
-            });
-        }
+                $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                $('.buyer-sign-error').hide();
+                $('.signature-button').remove();
+            },
+            error: function (error) {
+            }
+        });
+    }
 </script>
 @endsection

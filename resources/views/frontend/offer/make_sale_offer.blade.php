@@ -151,7 +151,7 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <div class="checkbox">                                       
-                                    <input type="checkbox" class="styled-checkbox i_agree" data-rule-required="true" data-msg-required="You must select one option" value="1" name="agree" id="styled-checkbox1">
+                                    <input type="checkbox" class="styled-checkbox i_agree" data-rule-required="true" value="1" name="agree" id="styled-checkbox1">
                                     <label for="styled-checkbox1" id="i_agree-label">I Understand &amp; Agree </label>
                                     <span class="error" id="i_agree-error">Please check this to proceed</span>
                                 </div>

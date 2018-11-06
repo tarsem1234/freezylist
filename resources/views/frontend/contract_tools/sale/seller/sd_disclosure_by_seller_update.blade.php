@@ -29,7 +29,7 @@
                              @include('frontend.contract_tools.include_files.signature_common')
                             <div class="col-sm-12">
                                 <div class="btns-green-blue btns-text-align-right">
-                                    <a href="{{route('frontend.sdThankYouSellerForPd')}}" class="btn btn-blue">Update</a>   
+                                    <a href="{{route('frontend.sdThankYouSellerForPd')}}" id="ad_seller_update" class="btn btn-blue">Update</a>   
                                 </div>
                             </div> 
                         </form>  
@@ -90,29 +90,43 @@
         if ($("#selleryes").is(":checked")) {
             $("#seller").show();
         }
+        
+        $("#ad_seller_update").click(function(e){
+            if( $('.seller-frst-sign').val() == "" ){
+                e.preventDefault();
+                $('.seller-sign-error').show();
+                $('html, body').animate({
+                    scrollTop: $(".seller-sign-error").offset().top
+                });
+            } else {
+                $('.seller-sign-error').hide();
+            }
+        });
+        
     });
     function addSignature(id){
-            $.ajax({
-                type: "post",
-                url: "{{ route('frontend.disclaimerSignature') }}",
-                data: {
-                    id: id,
-                },
-                success: function (response) {
-                    if (response.signature) {
-                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
-                        var time = moment(response.signature.created_at).format('hh:mm a');
-                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
-                        $('#sd-buyer-time-'+(id+7)).val(time);
-                        $('#sd-buyer-date-'+(id+7)).val(date);
-                    }
-                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $('.signature-button').remove();
-                },
-                error: function (error) {
+        $.ajax({
+            type: "post",
+            url: "{{ route('frontend.disclaimerSignature') }}",
+            data: {
+                id: id,
+            },
+            success: function (response) {
+                if (response.signature) {
+                    var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                    var time = moment(response.signature.created_at).format('hh:mm a');
+                    $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
+                    $('#sd-buyer-time-'+(id+7)).val(time);
+                    $('#sd-buyer-date-'+(id+7)).val(date);
                 }
-            });
-        }
+                $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                $('.seller-sign-error').hide();
+                $('.signature-button').remove();
+            },
+            error: function (error) {
+            }
+        });
+    }
 </script>
 @endsection
 
