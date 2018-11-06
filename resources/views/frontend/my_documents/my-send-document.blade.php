@@ -1,15 +1,15 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('My Send Documents'))   
+@section ('title', ('Documents For download By Owner'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 <style>#submenu-Documents{ font-weight: bold;color: #000;}</style>
-@endsection  
+@endsection
 @section('content')
-<div class="forum-page signer-page dashboard-page left-content-table">    
+<div class="forum-page signer-page dashboard-page left-content-table">
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
-            <div class="col-md-9 col-sm-8" style="text-align: left !important;">
+            <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
                     <div class="profile right-dashboard-div-text">
                         <div class="row">
@@ -17,83 +17,92 @@
                                 <h4 class="pull-left">My Sent Documents</h4>
                             </div>
                         </div>
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                <th>Sr. No.</th>
-                                <th>Type</th>
-                                <th>Offer Price</th>
-                                <th>Documents Sent To</th>
-                                <th>Property ID</th>
-                                <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                <td>Amonia</td>
-                                <td>rent</td>
-                                <td>$2345</td>
-                                <td>freezylist name</td>
-                                <td>123456</td>
-                                <td><a href="{{ route('frontend.sentDocumentDetails') }}">Document Details</a></td>
-                                </tr>
-                            </tbody>
-                        </table><!--table-->
+                        <div id="tabs" class="col-md-12">
+                            <ul  class="nav nav-pills">
+                                <li class="active">
+                                    <a  href="#Rent" data-toggle="tab">Rent</a>
+                                </li>
+                                <li><a href="#Sale" data-toggle="tab">Sale</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content clearfix">
+                                <div class="tab-pane active" id="Rent">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped ">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sr. No.</th>
+                                                    <th>Offer Price</th>
+                                                    <th>Documents Sent To</th>
+                                                    <th>Property ID</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Amonia</td>
+                                                    <td>$2345</td>
+                                                    <td>freezylist renter</td>
+                                                    <td>654321</td>
+                                                    <td><a href="{{ route('frontend.sentDocumentDetailsRent') }}">Document Details</a></td>
+                                                </tr>
+                                            </tbody>
+                                        </table><!--table-->
+                                    </div>
+
+                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                        <div class="col-sm-12">
+                                            <a class="btn button btn-blue" href="{{ route('frontend.sentDocumentDetails') }}">Back</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="Sale">
+                                    <?php
+                                    if (isset($saleOffers) && count($saleOffers) > 0) {
+                                        ?>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sr. No.</th>
+                                                        <th>Offer Price</th>
+                                                        <th>Documents Sent To</th>
+                                                        <th>Property ID</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <?php foreach ($saleOffers as $key => $saleOffer) { ?>
+                                                        <tr>
+                                                            <td>{{ $key + 1}}</td>
+                                                            <?php if(count($saleOffer->sale_counter_offers) > 0) { ?>
+                                                            <td><?php echo $saleOffer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php } else { ?>
+                                                            <td>{{ $saleOffer->tentative_offer_price??"NA" }}</td>
+                                                            <?php } ?>
+                                                            <td>{{ getFullName($saleOffer->property_sender_user) }}</td>
+                                                            <td>{{$saleOffer->property->id}}</td>
+                                                            <td><a href="{{ route('frontend.sentDocumentDetailsSale',['offer_id'=> $saleOffer->id,'type'=> $saleOffer->property->property_type])}}">Document Details</a></td>
+                                                        </tr>
+                                                    <?php } ?>
+                                                </tbody>
+                                            </table><!--table-->
+                                        </div>
+                                    <?php } else { ?>
+                                        <h4 class="no-data">No Document Sent.</h4>
+                                    <?php } ?>
+                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                        <div class="col-sm-12">
+                                            <a class="btn button btn-blue" href="{{ route('frontend.sentDocumentDetails') }}">Back</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-<!--            <div class="col-md-9 col-sm-8">
-                <div class="right-dashboard-div">
-                    <div class="profile right-dashboard-div-text">
-                        <div class="row">  
-                            <div class="col-md-12">
-                                <h4 class="pull-left">My Send Documents</h4>                          
-                            </div>
-                        </div>
-                        <table class="table">  
-                            <thead>
-                                <tr>
-                                <th class="text-left">Title</th> 
-                                <th class="text-left">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                <td>Sale Agreement :</td>
-                                <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td>                                                                  
-                                </tr>
-                                <tr>
-                                <td>Property Condition Disclaimer :</td>
-                                <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
-                                </tr> 
-                                <tr>
-                                <td>VA/FHA Loan Addendum:</td>
-                                <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
-                                </tr>
-                                <tr>
-                                <td>Advisory to Buyers and Sellers :</td>
-                                <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
-                                </tr>
-                                <tr>
-                                <td>Lead-Based Paint Disclosure :</td>
-                                <td> <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a></td> 
-                                </tr>
-                                <tr>
-                                <td>Post Closing Occupancy Agreement :</td>
-                                <td>Not Available</td>                                                                                                     
-                                </tr>
-                            </tbody>
-                        </table>table
-                        <div class="btns-green-blue btns-text-align-right text-right mr-top">
-                            <div class="col-sm-12">                   
-                                <a class="btn btn-blue" href="{{ route('frontend.sentDocuments') }}">Back</a>  
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>-->
         </div>
     </div>
 </div>
 @endsection
-

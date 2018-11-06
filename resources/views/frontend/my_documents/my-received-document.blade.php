@@ -52,7 +52,7 @@
 
                                     <div class="btns-green-blue btns-text-align-right text-right">
                                         <div class="col-sm-12">
-                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
+                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsRent') }}">Back</a>
                                         </div>
                                     </div>
                                 </div>
@@ -74,7 +74,7 @@
                                                 <td>$6532</td>
                                                 <td>freezylist seller</td>
                                                 <td>123456</td>
-                                                <td><a href="{{ route('frontend.receivedDocumentDetails') }}">Document Details</a></td>
+                                                <td><a href="{{ route('frontend.receivedDocumentDetailsSale') }}">Document Details</a></td>
                                                 </tr>
                                             </tbody>
                                         </table><!--table-->
@@ -82,7 +82,7 @@
 
                                     <div class="btns-green-blue btns-text-align-right text-right">
                                         <div class="col-sm-12">
-                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetails') }}">Back</a>
+                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsSale') }}">Back</a>
                                         </div>
                                     </div>
                                 </div>

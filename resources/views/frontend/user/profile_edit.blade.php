@@ -88,32 +88,32 @@
                             <div class="form-group">
                                 <h4 class="control-label">Zip Code</h4>
                                 <div class="">
-                                    {{ Form::number('zip_code', $user->zip_code, ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>'true' ]) }}
+                                    {{ Form::number('zip_code', $user->zip_code??"", ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>'true' ]) }}
                                 </div>
                             </div>
                             <div class="form-group">
                                 <h4 class="control-label">State</h4>
                                 <div class="">
-                                    {{ Form::text('state', $state->state, ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{ Form::text('state', $state->state??"", ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                 </div>
                             </div>
                             <div class="form-group">
                                 <h4 class="control-label">County</h4>
                                 <div class="">
-                                    {{ Form::text('county', $user->county, ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{ Form::text('county', $user->county??"", ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                 </div>
                             </div>
                             <div class="form-group">
                                 <h4 class="control-label">City</h4>
                                 <div class="">
-                                    {{ Form::text('city', $user->city, ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{ Form::text('city', $user->city??"", ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
                                 </div>
                             </div>
                             @if(isset($user->user_profile->address))
                             <div class="form-group">
                                 <h4 class=" control-label">Address</h4>
                                 <div class="">
-                                    {{ Form::textarea('address', $user->user_profile->address, ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height', 'aria-invalid'=>"false"]) }}
+                                    {{ Form::textarea('address', $user->user_profile->address??"", ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height', 'aria-invalid'=>"false"]) }}
                                 </div>
                             </div>
                             @endif
@@ -277,8 +277,7 @@
 @endsection
 @section('after-scripts')
 <script>
-$(function () {
-    $('select').select2();
+$('select').select2();
 $(document).ready(function () {
     $('.update-form').validate();
     $('#previewButton').on('click', function () {

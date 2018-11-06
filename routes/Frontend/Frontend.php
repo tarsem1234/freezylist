@@ -354,7 +354,9 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('received-documents', 'MyDocumentsController@receivedDocuments')->name('receivedDocuments');
         Route::get('sent-documents', 'MyDocumentsController@sentDocuments')->name('sentDocuments');
         Route::get('received-document-details-rent', 'MyDocumentsController@receivedDocumentDetailsRent')->name('receivedDocumentDetailsRent');
-        Route::get('received-document-details', 'MyDocumentsController@receivedDocumentDetails')->name('receivedDocumentDetails');
+        Route::get('received-document-details-sale', 'MyDocumentsController@receivedDocumentDetailsSale')->name('receivedDocumentDetailsSale');
+        Route::get('sent-document-details-rent', 'MyDocumentsController@sentDocumentDetailsRent')->name('sentDocumentDetailsRent');
+        Route::get('sent-document-details-sale', 'MyDocumentsController@sentDocumentDetailsSale')->name('sentDocumentDetailsSale');
         Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
         Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocuments');
 
