@@ -25,7 +25,7 @@
             <div> <h4>Offer To : {{ isset($offer->seller->business_profile->company_name) ? $offer->seller->business_profile->company_name : (isset($offer->seller->user_profile->full_name) ? $offer->seller->user_profile->full_name:"N.A.")  }}</h4></div>
             <div class="" id="mymessagesviewreply-box">
                 <table class="summary">
-                    <tbody>
+                    <tbody> 
                         <tr>
                             <?php if (count($offer->sale_counter_offers) > 0) { ?>
                                 <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
@@ -96,7 +96,7 @@
                     @endif
 
                     @if($downloadButton == TRUE)
-                    <a href="{{route('frontend.sentDocumentDetails',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                    <a href="{{route('frontend.sentDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                     @endif
 
                     <a href="{{route('frontend.sent.offers')}}" type="button" class="btn btn-default mar-left">Back</a>

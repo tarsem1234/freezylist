@@ -10,7 +10,7 @@
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
-            <div class="col-md-9 col-sm-8">
+            <div class="col-md-9 col-sm-8"> 
 
                 <div class="nested-div register-page">
                     <div class="heading-text">
@@ -26,9 +26,9 @@
                                 <div class="congo-contract">
                                     <div class="col-sm-3">Buyer's Information:</div>
                                     <div class="col-sm-9">
-                                        <p>Buyer's Name - last one</p>	 
-                                    <p>Buyer's Email - lastOne@yopmail.com</p>	 
-                                    <p>Buyer's Phone # -</p>
+                                        <p>Buyer's Name - {{$buyer->user_profile->full_name??"NA" }}</p>	 
+                                        <p>Buyer's Email - {{$buyer->email??"NA"}}</p>	 
+                                        <p>Buyer's Phone - {{$buyer->phone??"NA"}}</p>
                                     </div>
                                 </div>	 
                                 <p>Thank you!"</p>

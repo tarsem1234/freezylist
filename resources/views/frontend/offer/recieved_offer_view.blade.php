@@ -80,6 +80,18 @@
                             <tr>
                                 <td><p><strong>Offer Date  :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
                             </tr>
+                            @if($buisnessuserPage == TRUE)
+                            
+                            <tr>
+                                <td><p><strong>Buyer's Name :</strong> <span>{{ $offer->buyer->user_profile->full_name??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                                <td><p><strong>Buyer's Email  :</strong> <span>{{ $offer->buyer->email??"NA" }}</span></p></td>
+                            </tr>
+                            <tr>
+                                <td><p><strong>Buyer's Phone  :</strong> <span>{{ $offer->buyer->phone_no??"NA" }}</span></p></td>
+                            </tr>
+                            @endif
                         </tbody>
                     </table>
                     <div  class="bottom_btns pull-right mr-top">
@@ -97,7 +109,7 @@
                         @endif
 
                         @if($downloadButton == TRUE)
-                        <a href="{{route('frontend.receivedDocumentDetails',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                        <a href="{{route('frontend.receivedDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                         @endif
 
                         <a href="{{route('frontend.recieved.offers')}}" type="button" class="btn btn-default submit mar-left">Back</a>

@@ -36,7 +36,6 @@
                                                             <th>Offer To</th>
                                                             <th>Offer Price</th>
                                                             <th>Offer Date</th>
-                                                            <th>Listing Type</th>
                                                             <th>Status</th>
                                                             <th>Action</th>
                                                         </tr>
@@ -51,7 +50,6 @@
                                                             <td>{{ $offer->rent_price??"NA" }}</td>
                                                             <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                            <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
@@ -82,7 +80,6 @@
                                                             <th>Offer To</th>
                                                             <th>Offer Price</th>
                                                             <th>Offer Date</th>
-                                                            <th>Listing Type</th>
                                                             <th>Status</th>
                                                             <th>Action</th>
                                                         </tr>
@@ -97,7 +94,6 @@
                                                             <td>{{ $offer->tentative_offer_price??"NA" }}</td>
                                                             <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                            <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                             <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}

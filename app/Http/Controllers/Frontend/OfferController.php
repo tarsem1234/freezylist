@@ -257,7 +257,7 @@ class OfferController extends Controller
                             }])->latest()->get();
 //        dd($saleOffers->toArray());
         return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
-    }
+    } 
 
     public function viewSentOfferRent(Request $request)
     {
@@ -336,7 +336,9 @@ class OfferController extends Controller
             }
         } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
             //if offer is accepted by any of parties
-            if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
+            if ($offer->property_owner_user->hasRole(config('constant.inverse_user_type.Business'))) {
+                $message = "Your offer is accepted. Property owner will contact you for further process.";
+            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
                 //if both parties have signed the documents show download button 
                 $downloadButton = TRUE;
             } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
@@ -412,6 +414,7 @@ class OfferController extends Controller
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
         $showOfferAceeptRejectButton = FALSE;
+        $buisnessuserPage = TRUE;
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
@@ -444,7 +447,9 @@ class OfferController extends Controller
             $message = "Offer Rejected by Buyer";
         } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
             //if offer is accepted by any of parties
-            if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
+            if ($offer->property_owner_user->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
+                $buisnessuserPage = TRUE;
+            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
                 //if both parties have signed the documents show download button 
                 $downloadButton = TRUE;
             } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
@@ -492,7 +497,7 @@ class OfferController extends Controller
         $this->_forgetPropertyOffer();                              //destroy previous session
         $this->_setPropertyOffer($offerArray, $offer->property_id);  //set session
 
-        return view('frontend.offer.recieved_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton'));
+        return view('frontend.offer.recieved_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton', 'buisnessuserPage'));
     }
 
     public function viewRecievedOfferRent(Request $request)
@@ -502,6 +507,8 @@ class OfferController extends Controller
         $isTenantSigned = false;
         $isAgreement = false;
         $isPartnerSigned = false;
+        $isSellerSigned = false;
+        $isBuyerSigned = false;
         $owner = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
         $isBothAgreement = false;
         if ($request->type == config('constant.property_type.1')) {
@@ -529,7 +536,7 @@ class OfferController extends Controller
                 $isBothAgreement = true;
             }
         }
-        dd($offer->toArray());
+//        dd($offer->toArray());
         $offerArray = [
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
@@ -560,6 +567,15 @@ class OfferController extends Controller
                 if (!empty($rentOffer)) {
                     if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
                         $rentOffer->seller->notify(new OfferShowsAcceptance($rentOffer->buyer));
+
+                        if ($rentOffer->property_owner_user->hasRole(config('constant.inverse_user_type.Business'))) {
+
+                            if (Auth::id() == $rentOffer->owner_id) {
+                                return redirect()->route('frontend.BusinessContractTools')->with(['buyerDetails' => $rentOffer->sent_offer_user])->withFlashMessage('Offer has been accepted.');
+                            } else if (Auth::id() == $rentOffer->buyer_id) {
+                                return redirect()->back()->withFlashMessage('Offer has been accepted.');
+                            }
+                        }
 
                         return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer has been accepted.');
                     }

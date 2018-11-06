@@ -1043,6 +1043,11 @@ class ContractToolSellerController extends Controller
 
     public function BusinessContractTools()
     {
-        return view('frontend.contract_tools.business_contract_tools');
+        $buyerDetails = NULL;
+        if(Session::has('buyerDetails')){
+              $buyerDetails = Session::get('buyerDetails');
+        } 
+        
+        return view('frontend.contract_tools.business_contract_tools',compact('buyerDetails'));
     }
 }

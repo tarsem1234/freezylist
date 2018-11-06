@@ -16,7 +16,6 @@
                             <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
                                 <h4>Recieved Offers To Your Listings</h4>
                             </div>
-                            {{--dd($offers[0]->property->property_type)--}}
                             <div id="tabs" class="col-md-12">
                                 <ul  class="nav nav-pills">
                                     <li class="active">
@@ -37,7 +36,6 @@
                                                                 <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
-                                                                <th>Listing Type</th>
                                                                 <th>Status</th>
                                                                 <th>Action</th>
                                                             </tr>
@@ -52,7 +50,6 @@
                                                                 <td>{{ $offer->rent_price??"NA" }}</td>
                                                                 <?php } ?>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                                <td>{{ (isset($offer->property) && $offer->property) ? config('constant.property_type.'.$offer->property->property_type) :"NA" }}</td>
                                                                 <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
@@ -85,7 +82,6 @@
                                                                 <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
-                                                                <th>Listing Type</th>
                                                                 <th>Status</th>
                                                                 <th>Action</th>
                                                             </tr>
@@ -101,7 +97,6 @@
                                                                 <?php } ?>
 
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                                <td>{{ config('constant.property_type.'.$offer->property->property_type) }}</td>
                                                                 <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
