@@ -27,64 +27,86 @@
                             </ul>
                             <div class="tab-content clearfix">
                                 <div class="tab-pane active" id="Rent">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped ">
-                                            <thead>
-                                                <tr>
-                                                <th>Sr. No.</th>
-                                                <th>Offer Price</th>
-                                                <th>Documents Sent To</th>
-                                                <th>Property ID</th>
-                                                <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                <td>Amonia</td>
-                                                <td>$2345</td>
-                                                <td>freezylist renter</td>
-                                                <td>654321</td>
-                                                <td><a href="{{ route('frontend.receivedDocumentDetailsRent') }}">Document Details</a></td>
-                                                </tr>
-                                            </tbody>
-                                        </table><!--table-->
-                                    </div>
-
-                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                    <?php
+                                    if (isset($rentOffers) && count($rentOffers) > 0) {
+                                        ?>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sr. No.</th>
+                                                        <th>Offer Price</th>
+                                                        <th>Documents Recieved From</th>
+                                                        <th>Property ID</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <?php foreach ($rentOffers as $key => $rentOffers) { ?>
+                                                        <tr>
+                                                            <td>{{ $key + 1}}</td>
+                                                            <?php if (count($rentOffer->rent_counter_offers) > 0) { ?>
+                                                                <td><?php echo $rentOffer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php } else { ?>
+                                                                <td>{{ $rentOffer->rent_price??"NA" }}</td>
+                                                            <?php } ?>
+                                                            <td>{{ getFullName($rentOffer->property_owner_user) }}</td>
+                                                            <td>{{$saleOffer->property->id}}</td>
+                                                            <td><a href="{{ route('frontend.receivedDocumentDetailsRent',['offer_id'=> $rentOffer->id,'type'=> $rentOffer->property->property_type])}}">Document Details</a></td>
+                                                        </tr>
+                                                    <?php } ?>
+                                                </tbody>
+                                            </table><!--table-->
+                                        </div>
+                                    <?php } else { ?>
+                                        <h4 class="no-data">No Document Sent.</h4>
+                                    <?php } ?>
+<!--                                    <div class="btns-green-blue btns-text-align-right text-right">
                                         <div class="col-sm-12">
                                             <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsRent') }}">Back</a>
                                         </div>
-                                    </div>
+                                    </div>-->
                                 </div>
                                 <div class="tab-pane" id="Sale">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped ">
-                                            <thead>
-                                                <tr>
-                                                <th>Sr. No.</th>
-                                                <th>Offer Price</th>
-                                                <th>Documents Sent To</th>
-                                                <th>Property ID</th>
-                                                <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                <td>ainoma</td>
-                                                <td>$6532</td>
-                                                <td>freezylist seller</td>
-                                                <td>123456</td>
-                                                <td><a href="{{ route('frontend.receivedDocumentDetailsSale') }}">Document Details</a></td>
-                                                </tr>
-                                            </tbody>
-                                        </table><!--table-->
-                                    </div>
-
-                                    <div class="btns-green-blue btns-text-align-right text-right">
-                                        <div class="col-sm-12">
-                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsSale') }}">Back</a>
+                                    <?php
+                                    if (isset($saleOffers) && count($saleOffers) > 0) {
+                                        ?>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sr. No.</th>
+                                                        <th>Offer Price</th>
+                                                        <th>Documents Sent To</th>
+                                                        <th>Property ID</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <?php foreach ($saleOffers as $key => $saleOffer) { ?>
+                                                        <tr>
+                                                            <td>{{ $key + 1}}</td>
+                                                            <?php if (count($saleOffer->sale_counter_offers) > 0) { ?>
+                                                                <td><?php echo $saleOffer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php } else { ?>
+                                                                <td>{{ $saleOffer->tentative_offer_price??"NA" }}</td>
+                                                            <?php } ?>
+                                                            <td>{{ getFullName($saleOffer->property_owner_user) }}</td>
+                                                            <td>{{$saleOffer->property->id}}</td>
+                                                            <td><a href="{{ route('frontend.receivedDocumentDetailsSale',['offer_id'=> $saleOffer->id,'type'=> $saleOffer->property->property_type])}}">Document Details</a></td>
+                                                        </tr>
+                                                    <?php } ?>
+                                                </tbody>
+                                            </table><!--table-->
                                         </div>
-                                    </div>
+                                    <?php } else { ?>
+                                        <h4 class="no-data">No Document Sent.</h4>
+                                    <?php } ?>
+<!--                                    <div class="btns-green-blue btns-text-align-right text-right">
+                                        <div class="col-sm-12">
+                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocuments') }}">Back</a>
+                                        </div>
+                                    </div>-->
                                 </div>
                             </div>
                         </div>

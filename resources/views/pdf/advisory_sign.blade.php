@@ -4,7 +4,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">   
-    <title>Disclosure</title> 
+    <title>Advisory to Buyers and Sellers</title>
     <style>  
         body {
             font-family: 'Poppins', sans-serif;

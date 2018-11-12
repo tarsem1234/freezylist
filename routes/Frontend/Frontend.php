@@ -152,6 +152,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::get('accept-rent-offer/{id}', 'OfferController@acceptOffer')->name('acceptRent.offer');
 
+    Route::get('document-lead-based-paint-hazards', 'MyDocumentsController@documentLeadBasedPaintHazards')->name('documentLeadBasedPaintHazards');
 
         Route::group(['namespace' => 'ContractTools'], function () {
             // independent from contract tools
@@ -323,12 +324,12 @@ Route::group(['middleware' => 'auth'], function () {
     });
     Route::post('contract-tool-signers', 'SignerController@contractToolSigner')->name('contractToolSigner');
 
-    Route::get('sale-agreement-signature-Pdf/{id?}', 'PdfController@saleAgreementSignPdf')->name('saleAgreementSignPdf');
-    Route::get('Va-Fha-signature-Pdf/{id?}', 'PdfController@VaFhsSignPdf')->name('VaFhsSignPdf');
-    Route::get('post-closing-signature-Pdf/{id?}', 'PdfController@postClosingSignPdf')->name('postClosingSignPdf');
-    Route::get('advisory-signature-Pdf/{id?}', 'PdfController@advisorySignPdf')->name('advisorySignPdf');
-    Route::get('lead-based-signature-Pdf/{id?}', 'PdfController@leadBasedSignPdf')->name('leadBasedSignPdf');
-    Route::get('property-disclaimer-signature-Pdf/{id?}', 'PdfController@propertyDisclaimerSignPdf')->name('propertyDisclaimerSignPdf');
+    Route::get('sale-agreement-signature-Pdf/', 'PdfController@saleAgreementSignPdf')->name('saleAgreementSignPdf');
+    Route::get('Va-Fha-signature-Pdf', 'PdfController@VaFhsSignPdf')->name('VaFhsSignPdf');
+    Route::get('post-closing-signature-Pdf', 'PdfController@postClosingSignPdf')->name('postClosingSignPdf');
+    Route::get('advisory-signature-Pdf', 'PdfController@advisorySignPdf')->name('advisorySignPdf');
+    Route::get('lead-based-signature-Pdf', 'PdfController@leadBasedSignPdf')->name('leadBasedSignPdf');
+    Route::get('property-disclaimer-signature-Pdf', 'PdfController@propertyDisclaimerSignPdf')->name('propertyDisclaimerSignPdf');
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
     Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');
@@ -358,7 +359,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('sent-document-details-rent', 'MyDocumentsController@sentDocumentDetailsRent')->name('sentDocumentDetailsRent');
         Route::get('sent-document-details-sale', 'MyDocumentsController@sentDocumentDetailsSale')->name('sentDocumentDetailsSale');
         Route::get('sent-documents-details', 'MyDocumentsController@sentDocumentDetails')->name('sentDocumentDetails');
-        Route::get('download-documents', 'MyDocumentsController@downloadDocument')->name('downloadDocuments');
+        Route::get('download-documents-rent', 'MyDocumentsController@downloadDocumentsRent')->name('downloadDocumentsRent');
+        Route::get('download-documents-sale', 'MyDocumentsController@downloadDocumentsSale')->name('downloadDocumentsSale');
 
         //Favorites
         Route::get('favorites', 'FavoriteController@index')->name('favorites');

@@ -18,88 +18,115 @@
                             </div>
                         </div>
                         <div id="tabs" class="col-md-12">
-                            <ul  class="nav nav-pills">
-                                <li class="active">
-                                    <a  href="#Rent" data-toggle="tab">Rent</a>
-                                </li>
-                                <li><a href="#Sale" data-toggle="tab">Sale</a>
-                                </li>
-                            </ul>
-                            <div class="tab-content clearfix">
-                                <div class="tab-pane active" id="Rent">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped ">
-                                            <thead>
-                                                <tr>
-                                                    <th class="text-left">Title</th>
-                                                    <th class="text-left">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>Sale Agreement :</td>
-                                                    <td> <a href="{{route('frontend.saleAgreementSignPdf')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Property Condition Disclaimer :</td>
-                                                    <td> <a href="{{route('frontend.propertyDisclaimerSignPdf','37')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Lead-Based Paint Disclosure :</td>
-                                                    <td> <a href="{{route('frontend.leadBasedSignPdf','37')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                            </tbody>
-                                        </table><!--table-->
-                                    </div>
-
-                                    <div class="btns-green-blue btns-text-align-right text-right">
-                                        <div class="col-sm-12">
-                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsRent') }}">Back</a>
-                                        </div>
-                                    </div>
+                            <div class="" id="sale-rent">
+                                <div class="table-responsive">
+                                    <table class="table table-striped ">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-left">Title</th>
+                                                <th class="text-left">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php
+                                            $saleAgreement      = false;
+                                            $leadBased          = false;
+                                            $postClosing        = false;
+                                            $propertydisclaimer = false;
+                                            $vaFha              = false;
+                                            if (count($sentDocuments->signatures) > 0) {
+                                                foreach ($sentDocuments->signatures as $document) {
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
+                                                        $saleAgreement = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
+                                                        $propertydisclaimer = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.VA FHA loan addendum')) {
+                                                        $vaFha = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.advisory to buyers and sellers')) {
+                                                        $advisory = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.post closing occupancy agreement')) {
+                                                        $postClosing = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
+                                                        $leadBased = true;
+                                                    }
+                                                }
+                                            }
+                                            ?>
+                                            <tr>
+                                                <td>Sale Agreement :</td>
+                                                <td>
+                                                    <?php if ($saleAgreement) { ?>
+                                                        <a href="{{route('frontend.saleAgreementSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Property Condition Disclaimer :</td>
+                                                <td>
+                                                    <?php if ($propertydisclaimer) { ?>
+                                                        <a href="{{route('frontend.propertyDisclaimerSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                                <!--<td> <a href="{{route('frontend.propertyDisclaimerSignPdf','37')}}" target="_blank"> Download / Print</a></td>-->
+                                            </tr>
+                                            <tr>
+                                                <td>Lead-Based Paint Disclosure :</td>
+                                                <td>
+                                                    <?php if ($leadBased) { ?>
+                                                        <a href="{{route('frontend.leadBasedSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <?php if(!isset($rent)) { ?>
+                                            <tr>
+                                                <td>VA/FHA Loan Addendum :</td>
+                                                <td>
+                                                    <?php if ($vaFha) { ?>
+                                                        <a href="{{route('frontend.VaFhsSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Advisory to Buyers and Sellers :</td>
+                                                <td>
+                                                    <?php if ($advisory) { ?>
+                                                        <a href="{{route('frontend.advisorySignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Post Closing Occupancy Agreement :</td>
+                                                <td>
+                                                    <?php if ($postClosing) { ?>
+                                                        <a href="{{route('frontend.postClosingSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                    <?php } else { ?>
+                                                        <p> Not Available</p>
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                            <?php } ?>
+                                        </tbody>
+                                    </table><!--table-->
                                 </div>
-                                <div class="tab-pane" id="Sale">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped ">
-                                            <thead>
-                                                <tr>
-                                                    <th class="text-left">Title</th>
-                                                    <th class="text-left">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>Sale Agreement :</td>
-                                                    <td> <a href="{{route('frontend.saleAgreementSignPdf')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Property Condition Disclaimer :</td>
-                                                    <td> <a href="{{route('frontend.propertyDisclaimerSignPdf','37')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>VA/FHA Loan Addendum :</td>
-                                                    <td> <a href="{{route('frontend.VaFhsSignPdf')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Advisory to Buyers and Sellers :</td>
-                                                    <td> <a href="{{route('frontend.advisorySignPdf')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Lead-Based Paint Disclosure :</td>
-                                                    <td> <a href="{{route('frontend.leadBasedSignPdf','37')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Post Closing Occupancy Agreement :</td>
-                                                    <td> <a href="{{route('frontend.postClosingSignPdf')}}" target="_blank"> Download / Print</a></td>
-                                                </tr>
-                                            </tbody>
-                                        </table><!--table-->
-                                    </div>
 
-                                    <div class="btns-green-blue btns-text-align-right text-right">
-                                        <div class="col-sm-12">
-                                            <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsRent') }}">Back</a>
-                                        </div>
+                                <div class="btns-green-blue btns-text-align-right text-right">
+                                    <div class="col-sm-12">
+                                        <a class="btn button btn-blue" href="{{ URL::previous() }}">Back</a>
                                     </div>
                                 </div>
                             </div>
