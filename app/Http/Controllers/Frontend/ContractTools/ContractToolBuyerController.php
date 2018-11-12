@@ -551,7 +551,7 @@ class ContractToolBuyerController extends Controller
                                     $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
-                                },'buyerQuestionnaire', 'buyer' => function($buyerQuery) {
+                                }, 'buyerQuestionnaire', 'buyer' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile');
                                 }, 'buyer' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile');
@@ -667,7 +667,19 @@ class ContractToolBuyerController extends Controller
                         'sale_counter_offers' => function($query) {
                             $query->latest();
                         }])->first();
-//            dd($offer);
+//            dump($buyer);
+//            dump($owner);
+//            dump($offer);
+
+            $buyerDetails = BuyerQuestionnaire::where('id', $id)->whereHas('saleOffer')->with(['saleOffer' => function($query) {
+                            $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+                                    $subquery->with(['business_profile', 'user_profile']);
+                                }, 'sale_counter_offers' => function($query) {
+                                    $query->latest();
+                                }]);
+                        }])->first();
+//            dump($buyerDetails);
+//            dd('dead');
             $isAgreement = false;
             if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status != 0) {
                 $isAgreement = true;

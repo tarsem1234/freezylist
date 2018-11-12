@@ -82,16 +82,16 @@
                             </tr>
                             @if($buisnessuserPage == TRUE)
                             <tr><h4>Buyer's Details</h4><tr>
-                            <tr>
-                                <td><p><strong>Buyer's Name : </strong> <span>{{ $offer->buyer->user_profile->full_name??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Buyer's Email : </strong> <span>{{ $offer->buyer->email??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Buyer's Phone : </strong> <span>{{ $offer->buyer->phone_no??"NA" }}</span></p></td>
-                            </tr>
-                            @endif
+                        <tr>
+                            <td><p><strong>Buyer's Name : </strong> <span>{{ $offer->buyer->user_profile->full_name??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Buyer's Email : </strong> <span>{{ $offer->buyer->email??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Buyer's Phone : </strong> <span>{{ $offer->buyer->phone_no??"NA" }}</span></p></td>
+                        </tr>
+                        @endif
                         </tbody>
                     </table>
                     <div  class="bottom_btns pull-right mr-top">
@@ -224,28 +224,23 @@
                             <table>
                                 <tbody>
                                     <?php
-                                    if (isset($offer->sale_counter_offers) && $offer->sale_counter_offers->count()) {
+                                    if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers) > 0) {
+                                   
                                         foreach ($offer->sale_counter_offers as $key => $off) {
                                             ?>
                                             <tr>
                                                 <td>
                                                     <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
                                                         <span class="date">
-                                                            {{ date('H:i:s', strtotime($off->created_at))}} / {{date("d F Y", strtotime($off->created_at))}}
+                                                            {{ date("H:i:s", strtotime($off->created_at)) }} / {{date("d F Y", strtotime($off->created_at))}}
                                                         </span>
                                                         @if($off->user_id == Auth::id())
                                                         <span class="pull-right">
                                                             Sent by you
                                                         </span>
                                                         @endif
-                                                        @if ($key == 0) 
-                                                        @if ($offer->status == config('constant.inverse_offer_status.accepted')) 
-                                                        <span class="alert-success">Accepted</span>
-                                                        @endif
-                                                        @if ($offer->status == config('constant.inverse_offer_status.rejected')) 
-                                                        <span>Rejected</span>
-                                                        @endif
-                                                        @endif
+
+                                                        <span > {{config('constant.counter_offer_status')[$off->status] }}</span>
                                                     </p>
                                                     @if( $showNegotiationButton == TRUE && $key == 0)
                                                     <div  class="bottom_btns pull-right">
@@ -278,10 +273,25 @@
                                                     @endif
                                                 </td>
                                             </tr>
-                                            <?php
-                                        }
-                                    }
-                                    ?>
+                                            <?php }
+                                        ?>
+                                        <tr>
+                                            <td>
+                                                <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }} 
+                                                    <span class="date">
+                                                        {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
+                                                    </span>
+                                                    @if($offer->sender_id == Auth::id())
+                                                    <span class="pull-right">
+                                                        Sent by you
+                                                    </span>
+                                                    @endif
+                                                    <span > Counter</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <?php }
+                                        ?>
                                 </tbody>
                             </table>
                         </div>

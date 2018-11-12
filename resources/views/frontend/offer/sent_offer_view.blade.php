@@ -106,10 +106,10 @@
 
                 <div class="" id="mymessagesviewreply-box date-box">
 
-                    <table width="100%" border="0" style="border:0px;" cellspacing="0" cellpadding="0">
+                    <table>
                         <tbody>
                             <?php
-                            if (isset($offer->sale_counter_offers) && $offer->sale_counter_offers->count()) {
+                            if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers) > 0) {
                                 foreach ($offer->sale_counter_offers as $key => $off) {
                                     ?>
                                     <tr>
@@ -123,15 +123,8 @@
                                                     Sent by you
                                                 </span>
                                                 @endif
-                                                @if ($key == 0) 
-                                                @if ($offer->status == config('constant.inverse_offer_status.accepted')) 
 
-                                                <span class="alert-success">Accepted</span>
-                                                @endif
-                                                @if ($offer->status == config('constant.inverse_offer_status.rejected'))
-                                                <span>Rejected</span>
-                                                @endif
-                                                @endif
+                                                <span > {{config('constant.counter_offer_status')[$off->status] }}</span>
                                             </p>
                                             @if($showNegotiationButton == TRUE && $key == 0)
                                             <div  class="bottom_btns" style="text-align: right;">
@@ -163,9 +156,25 @@
                                             @endif
                                         </td>
                                     </tr>
-                                    <?php
-                                }
-                            }
+                                <?php }
+                                ?>
+                                <tr>
+                                    <td>
+                                        <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }}
+                                            <span class="date">
+                                                {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
+                                            </span>
+                                            @if($offer->sender_id == Auth::id())
+                                            <span class="pull-right">
+                                                Sent by you
+                                            </span>
+                                            @endif
+
+                                            <span > Counter</span>
+                                        </p>
+                                    </td>
+                                </tr>
+                            <?php }
                             ?>
                         </tbody>
                     </table>

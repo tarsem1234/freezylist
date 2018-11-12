@@ -257,7 +257,7 @@ class OfferController extends Controller
                             }])->latest()->get();
 //        dd($saleOffers->toArray());
         return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
-    } 
+    }
 
     public function viewSentOfferRent(Request $request)
     {
@@ -293,7 +293,7 @@ class OfferController extends Controller
      */
     public function viewSentOffer(Request $request)
     {
-        $partners = [];
+        //$partners = [];
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -315,15 +315,15 @@ class OfferController extends Controller
 
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
-        } elseif (!empty($offer)) {
-            if (isset($offer->buyerQuestionnaire->partners) && !empty($offer->buyerQuestionnaire->partners)) {
-                $partners = explode(",", $offer->buyerQuestionnaire->partners);
-                $partners = array_filter($partners);
-            }
-            if (($offer->sender_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->sender_id != Auth::id()) {
-
-                return redirect()->back()->withFlashDanger('Unauthorized.');
-            }
+        } elseif ($offer->sender_id != Auth::id()) {
+            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+            /* if (isset($offer->buyerQuestionnaire->partners) && !empty($offer->buyerQuestionnaire->partners)) {
+              $partners = explode(",", $offer->buyerQuestionnaire->partners);
+              $partners = array_filter($partners);
+              }
+              if (($offer->sender_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->sender_id != Auth::id()) {
+              return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+              } */
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
@@ -407,14 +407,14 @@ class OfferController extends Controller
      */
     public function viewRecievedOffer(Request $request)
     {
-        $partners = [];
+        //$partners = [];
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
         $showOfferAceeptRejectButton = FALSE;
-        $buisnessuserPage = TRUE;
+        $buisnessuserPage = FALSE;
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
@@ -430,15 +430,17 @@ class OfferController extends Controller
 
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
-        } elseif (!empty($offer)) {
-            if (isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners)) {
-                $partners = explode(",", $offer->sellerQuestionnaire->partners);
-                $partners = array_filter($partners);
-            }
-            if (($offer->owner_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->owner_id != Auth::id()) {
+        } elseif ($offer->owner_id != Auth::id()) {
+            return redirect()->back()->withFlashDanger('Unauthorized.');
 
-                return redirect()->back()->withFlashDanger('Unauthorized.');
-            }
+            /* if (isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners)) {
+              $partners = explode(",", $offer->sellerQuestionnaire->partners);
+              $partners = array_filter($partners);
+              }
+              if (($offer->owner_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->owner_id != Auth::id()) {
+
+              return redirect()->back()->withFlashDanger('Unauthorized.');
+              } */
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {

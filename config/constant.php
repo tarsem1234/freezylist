@@ -311,9 +311,9 @@ return[
         'rejected_by_buyer' => 3
     ],
     'counter_offer_status' => [
-        1 => 'counter',
-        2 => 'declined',
-        3 => 'accepted',
+        1 => 'Counter',
+        2 => 'Declined',
+        3 => 'Accepted',
     ],
     'inverse_counter_offer_status' => [
         'counter' => 1,
