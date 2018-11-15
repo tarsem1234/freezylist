@@ -64,14 +64,14 @@
                                                 </div>
                                                 <div class="listing-div-icons">
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$property->architechture->beds??'NA'}}</p>
+                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{ config('constant.beds.'.$property->architechture->beds)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
                                                         <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$property->architechture->plot_size??'NA'}}</p>
                                                     </span>
 
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$property->architechture->baths??'NA'}}</p>
+                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{ config('constant.baths.'.$property->architechture->baths)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
                                                         <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>

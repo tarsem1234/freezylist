@@ -64,6 +64,28 @@ body {
 .textarea-height {
    min-height: 150px !important;
 }
+.image-div {
+    .caption.main_single {
+        position: absolute;
+        top: 0;
+        background-color: rgba(66, 139, 202, 0.75);
+        bottom: 0;
+        text-align: center;
+        color: #fff;
+        display: block;
+        left: 15px;
+        width: calc(100% - 30px);
+        transition: all 0.5s ease-in-out;
+        display: none;
+        padding-top: 8vh;
+    }
+}
+.image-div:hover {
+    .caption.main_single {
+        display: block;
+        transition: all 0.5s ease-in-out;
+    }
+}
 @media screen and (max-width: 1200px) {
    .owl-carousel {  
       .owl-item {

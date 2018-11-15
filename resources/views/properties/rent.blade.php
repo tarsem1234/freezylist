@@ -350,8 +350,8 @@
 
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
-                                        <label for="lotsizeacre">Lot Size (Acres) :  </label>
-                                        <input type="number" value="0" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
+                                        <label for="lotsizeacre">Lot Size (Acres) :  <span style="color: Red;"> * </span>  </label>
+                                        <input type="number" value="{{$property->architechture->plot_size??""}}" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                     </div>
                                 </div>
 

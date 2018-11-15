@@ -50,6 +50,11 @@ class PropertyRequest extends Request
                 'school.*' => 'required',
                 'agree' => 'required',
             ];
+            if(isset($this->total_rooms) && $this->total_rooms){
+                $rules+= [
+                    'total_rooms' => 'required|numeric'
+                ];
+            }
         }
         if ($this->property_type == config('constant.property_type.3')) {
             $rules += [

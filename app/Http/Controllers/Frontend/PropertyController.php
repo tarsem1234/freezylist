@@ -948,11 +948,12 @@ class PropertyController extends Controller
     public function salesHome()
     {
         $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
-            ->with('images')
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();
         $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();
@@ -966,11 +967,12 @@ class PropertyController extends Controller
     public function rentsHome()
     {
         $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
-            ->with('images')
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();
         $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();
@@ -983,12 +985,12 @@ class PropertyController extends Controller
     public function vacationsHome()
     {
         $saleProperties = Property::where('property_type',config('constant.inverse_property_type.Sale'))
-            ->with('images')
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();
         $rentProperties = Property::where('property_type',config('constant.inverse_property_type.Rent'))
-            ->with('images')
+            ->with('architechture','images')
             ->latest()
             ->limit(4)
             ->get();

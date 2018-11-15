@@ -76,11 +76,11 @@
                                                 </div>
                                                 <div class="listing-div-icons">
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$property->bedrooms??'NA'}}</p>
+                                                        <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{ config('constant.beds.'.$property->bedrooms)??'NA'}}</p>
                                                     </span>
 
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$property->bathrooms??'NA'}}</p>
+                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$property->bathrooms)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
                                                         <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>

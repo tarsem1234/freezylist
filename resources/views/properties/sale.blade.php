@@ -315,10 +315,9 @@
                                     <input type="number" value="{{ $property->architechture->year_updated ??'' }}" class="form-control" id="updatedyear" data-rule-number="true" data-rule-maxlength="4" data-rule-minlength="4" data-msg-number="Please enter appropriate year" data-msg-maxlength="Not enter more than 4 digit" data-msg-minlength="Year required 4 digit." value="" name="updatedyear">
                                 </div>
                             </div>
-
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <label for="lotsizeacre">Lot Size (Acres) :  </label>
+                                    <label for="lotsizeacre">Lot Size (Acres) :  <span style="color: Red;"> * </span>  </label>
                                     <input type="number" value="{{$property->architechture->plot_size??""}}" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                 </div>
                             </div>
@@ -391,6 +390,9 @@
                             <div class="formField form-group">
                                 <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)?</h4>
                                 <input type="text" value="{{ $property->architechture->total_rooms ??'' }}"  name="total_rooms" id="total_rooms" class="form-control">
+                                @if(count($errors->get('total_rooms')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('total_rooms'))}}</span>
+                                @endif
                             </div>
                         </div>
                         <!--------------------------------->
