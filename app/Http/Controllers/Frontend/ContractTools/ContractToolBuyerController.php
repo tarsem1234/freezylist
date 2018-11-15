@@ -611,7 +611,6 @@ class ContractToolBuyerController extends Controller
                                 ->with('architechture', 'disclosure')->first();
             }
             $diffInYears = null;
-//        dump($property->toArray());
             if (isset($property)) {
                 $now = Carbon::now()->year;
                 $from = $property->architechture->year_built;
@@ -627,8 +626,6 @@ class ContractToolBuyerController extends Controller
                                             ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
                                         }])->first();
                 }
-//                dump(Auth::id());
-//                dd($offer->toArray());
                 return view('frontend.contract_tools.sale.sign_documents.sd_disclosure_by_buyer_update', compact('diffInYears', 'property', 'offer'));
             }
 
@@ -659,42 +656,63 @@ class ContractToolBuyerController extends Controller
 
     public function signOffersSaleReplyBuyer($id)
     {
-        $buyer = BuyerQuestionnaire::where('id', $id)->whereHas('saleOffer')->first();
-        if ($buyer) {
-            $owner = User::where('id', $buyer->saleOffer->owner_id)->with(['business_profile', 'user_profile'])->first();
-            $offer = SaleOffer::where('id', $buyer->saleOffer->id)->with(['property',
-                        'saleAgreement',
-                        'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }])->first();
-//            dump($buyer);
-//            dump($owner);
-//            dump($offer);
+        $buyerDetails = BuyerQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('saleOffer')->with(['saleOffer' => function($query) {
+                        $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+                                $subquery->with(['business_profile', 'user_profile']);
+                            }, 'sale_counter_offers' => function($query) {
+                                $query->latest();
+                            }, 'signatures' => function($signQuery) {
+                                $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                            }, 'buyer' => function($sellerQuery) {
+                                $sellerQuery->select('id', 'email')
+                                        ->with(['user_profile', 'business_profile']);
+                            }]);
+                    }])->first();
 
-            $buyerDetails = BuyerQuestionnaire::where('id', $id)->whereHas('saleOffer')->with(['saleOffer' => function($query) {
-                            $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
-                                    $subquery->with(['business_profile', 'user_profile']);
-                                }, 'sale_counter_offers' => function($query) {
-                                    $query->latest();
-                                }]);
-                        }])->first();
-//            dump($buyerDetails);
-//            dd('dead');
-            $isAgreement = false;
-            if (isset($offer->saleAgreement) && $offer->saleAgreement->buyer_contract_tool_status != 0) {
-                $isAgreement = true;
-            }
-            $offerArray = [
-                'offer_id' => $offer->id,
-                'type' => $offer->property->property_type
-            ];
-            //        dd($offer->toArray());
-            $this->_forgetPropertyOffer();
-            $this->_setPropertyOffer($offerArray, $offer->property_id);
-
-            return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_reply_buyer', compact('offer', 'owner'));
+        if (empty($buyerDetails)) {
+            return redirect()->back()->withFlashDanger('Invalid Offer.');
         }
-        return redirect()->back();
+        $partners = explode(",", $buyerDetails->partners);
+        $partners = array_filter($partners);
+        if (!in_array(Auth::id(), $partners)) {
+            return redirect()->back()->withFlashDanger('Unauthorized.');
+        }
+
+        $signButton = FALSE;
+        $message = NULL;
+        $downloadBtn = FALSE;
+        //if main buyer has signed
+        if ($buyerDetails->saleOffer->signatures->contains('user_id', $buyerDetails->user_id)) {
+            //if current logged in user has signed
+            if ($buyerDetails->saleOffer->signatures->contains('user_id', Auth::id())) {
+                //if contract documents are ready
+                if ($buyerDetails->saleOffer->buyer_signature == config('constant.offer_signature.true') && $buyerDetails->saleOffer->seller_signature == config('constant.offer_signature.true')) {
+                    $downloadBtn = TRUE;
+                } else if ($buyerDetails->saleOffer->buyer_signature == config('constant.offer_signature.true') && $buyerDetails->saleOffer->seller_signature == config('constant.offer_signature.false')) {
+                    //if all buyers have signed but not seller or his partner
+                    $message = "Please wait for property owner's to sign the documents. ";
+                } else if ($buyerDetails->saleOffer->buyer_signature == config('constant.offer_signature.false')) {
+                    //if current user has signed but not other co-partner of property
+                    $message = "Please wait for your co-singer's to sign the documents. ";
+                }
+            } else {
+                //if main buyer  signed but not  current user who is a co-buyer.
+                $signButton = TRUE;
+            }
+        }else{
+            
+        }
+
+
+        $offerArray = [
+            'offer_id' => $buyerDetails->saleOffer->id,
+            'type' => $buyerDetails->saleOffer->property->property_type
+        ];
+
+        $this->_forgetPropertyOffer();
+        $this->_setPropertyOffer($offerArray, $buyerDetails->saleOffer->property_id);
+
+        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_reply_buyer', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $buyerDetails->saleOffer]);
     }
 
     public function saleAgreementSignatureSeller(Request $request)
@@ -794,13 +812,11 @@ class ContractToolBuyerController extends Controller
                 if (!empty($offer)) {
                     if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.No')) {
                         $this->_updateAgrementStatus($offer->id);
-                    } else if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.yes') && !empty($offer->buyerQuestionnaire->partners)) {
+                    } else if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->buyerQuestionnaire->partners)) {
+
                         $partners = explode(",", $offer->buyerQuestionnaire->partners);
                         $partners = array_filter($partners);
                         $total = count($partners) + 1;
-
-                        dump($total);
-                        dump($offer->signatures->count());
 
                         if ($total == $offer->signatures->count()) {
                             $this->_updateAgrementStatus($offer->id);
@@ -808,7 +824,6 @@ class ContractToolBuyerController extends Controller
                     }
                 }
             }
-
             return response(['success' => true, 'signature' => $signatureNew], 200);
         }
 

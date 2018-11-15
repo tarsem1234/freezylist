@@ -5,15 +5,9 @@
 @endsection
 @section('content')
 <div class="container">
-    @if(isset($offer) && isset($owner))
     <div class="offers-page">
         <div class="col-lg-12">
-            @if($owner->business_profile)
-            <div class=""> <h4>Offer To : {{ $owner->business_profile->company_name }}</h4></div>
-            @endif
-            @if($owner->user_profile)
-            <div class=""> <h4>Offer To : {{ $owner->user_profile->full_name }}</h4></div>
-            @endif
+            <div class=""> <h4>Offer To : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->full_name:"N.A.") }}</h4></div>
             <div class="" id="mymessagesviewreply-box">
                 <table class="summary">
                     <tbody>
@@ -68,13 +62,21 @@
                     </tbody>
                 </table>
                 <div class="bottom_btns pull-right">
+                    @if($signButton == TRUE)
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
+                    @endif
+                    @if(!empty($message))
+                    <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
+                    @endif
+                    @if($downloadBtn == TRUE)
+                    <a href="{{route('frontend.sentDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                    @endif
                     <a href="{{route('frontend.sent.offers')}}"> <button type="button" class="btn btn-default submit mar-left">Back</button></a>
                     <a  href="{{route('frontend.propertyDetails',$offer->property->id)}}"> <button type="button" class="btn btn-default related_listing mar-left">Related Listing</button></a>
+
                 </div>
             </div>
         </div>
     </div>
-@endif
 </div>
 @endsection
