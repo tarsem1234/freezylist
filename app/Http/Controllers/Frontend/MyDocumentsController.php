@@ -8,6 +8,8 @@ use Auth;
 use Session;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
+use App\Models\Property;
+use Carbon\Carbon;
 
 class MyDocumentsController extends Controller
 {
@@ -241,7 +243,7 @@ class MyDocumentsController extends Controller
             $from = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
-            return view('frontend.contract_tools.document.document_disclosure_by_buyer_update', compact('diffInYears', 'property'));
+            return view('frontend.contract_tools.document.document_disclosure_by_seller_buyer_update', compact('diffInYears', 'property'));
         }
         return redirect()->back();
     }
@@ -267,7 +269,7 @@ class MyDocumentsController extends Controller
                                 }])->first();
         }
 
-        return view('frontend.contract_tools.document.documents.document_VA_FHA_loan_addendum_by_buyer', compact('offer'));
+        return view('frontend.contract_tools.document.documents.document_VA_FHA_loan_addendum_by_seller_buyer', compact('offer'));
     }
     public function documentPostClosing(){
         $offerData = Session::get('OFFER');
@@ -288,6 +290,6 @@ class MyDocumentsController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
+        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
     }
 }

@@ -153,7 +153,14 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('accept-rent-offer/{id}', 'OfferController@acceptOffer')->name('acceptRent.offer');
 
     Route::get('document-lead-based-paint-hazards', 'MyDocumentsController@documentLeadBasedPaintHazards')->name('documentLeadBasedPaintHazards');
-
+    Route::group(['middleware' => 'checkOfferValues'], function () {
+        // my documents
+        Route::get('document-disclosure', 'MyDocumentsController@documentDisclosure')->name('documentDisclosure');
+        Route::get('document-sale-agreement', 'MyDocumentsController@documentSaleAgreement')->name('documentSaleAgreement');
+        Route::get('document-advisory-to-buyers-and-sellers', 'MyDocumentsController@documentAdvisoryToBuyersAndSellers')->name('documentAdvisoryToBuyersAndSellers');
+        Route::get('document-Va-Fha-loanAddendum-by-buyer', 'MyDocumentsController@documentVaFhaloanAddendumByBuyer')->name('documentVaFhaloanAddendumByBuyer');
+        Route::get('document-post-closing', 'MyDocumentsController@documentPostClosing')->name('documentPostClosing');
+    });
         Route::group(['namespace' => 'ContractTools'], function () {
             // independent from contract tools
             Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');

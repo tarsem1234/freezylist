@@ -5,6 +5,9 @@
 @import "form-contact-us";
 @import "common-home-icon";
 @import "../plugin/select2/select2";
+.right-dashboard-div .profile p {
+    text-align: left;
+}
 .wrapper {
     width: 100%  !important;
     max-width: 100%  !important;  
