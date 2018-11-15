@@ -149,7 +149,7 @@
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?> value="incurred Buyer">
+                                     checked="checked" <?php } ?> value="incurred Buyer" disabled="disabled">
                            <label for="incurred no">Buyer</label></p>
                      </div>
                   </div>
@@ -167,7 +167,7 @@
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->utilities == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?> value="Buyer">
+                                     checked="checked" <?php } ?> value="Buyer" disabled="disabled">
                            <label for="electricpaidbyno">Buyer  </label>
                            Arrangements for the final reading and payments for said utilities and services shall be made by both parties.</p>
                      </div>
@@ -186,7 +186,7 @@
                            <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->renter_policy == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?>value="Seller">
+                                     checked="checked" <?php } ?>value="Seller" disabled="disabled">
                            <label for="paySeller">Will Not</label>
                            Will Not  maintain and pay the cost of (1) a Seller's "Renters Policy" covering Seller's personal property on the Property and (2)
                            <input type="radio" id="costBuyer" name=""  <?php
@@ -197,7 +197,7 @@
                            <input type="radio" id="costSeller" name="waterpaidbyr" <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->liability_insurance == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?>  value="Seller">
+                                     checked="checked" <?php } ?>  value="Seller" disabled="disabled">
                            <label for="costSeller">Will Not</label>
                            maintain and pay the cost of adequate liability insurance in favor of both Seller and Buyer and supply to Buyer evidence of such insurance. Buyer agrees to maintain and shall pay the cost of Homeowner's Property Insurance Policy (which may be endorsed as a non-owner occupant/Buyer).
                         </p>

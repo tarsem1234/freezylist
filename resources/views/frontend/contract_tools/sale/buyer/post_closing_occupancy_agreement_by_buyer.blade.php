@@ -103,7 +103,7 @@
                                     <input type="radio" id="will-not" value="" name="" <?php
                            if (isset($savedQuestionSellerPostClosing) && $savedQuestionSellerPostClosing->unearned_rents == config('constant.inverse_common_yes_no.No')) {
                               ?>
-                                     checked="checked" <?php } ?> >
+                                     checked="checked" <?php } ?> disabled="disabled">
                                     <label for="will-not">Will not be</label>
                                     Will Not  be refunded to Seller.</p>
                                 </div>
