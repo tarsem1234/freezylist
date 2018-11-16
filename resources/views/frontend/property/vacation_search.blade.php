@@ -39,8 +39,8 @@
                     <div class="col-sm-12 col-xs-12 nested-div"> 
                         <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
                             <div class="select formField">
-                                <select class="form-control" name="category" id="cate">
-                                    <option value selected ="selected">Category</option>
+                                <select class="form-control" name="category" id="cate" required="required">
+                                    <option value="All" selected ="selected">Category</option>
                                     <option value="All">All</option>
                                     <option value="Timeshare">Timeshare</option>
                                     <option value="Owner Property">Owner Property</option>
