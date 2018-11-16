@@ -256,33 +256,34 @@ class OfferController extends Controller
                                 $query->with('user_profile')->with('business_profile');
                             }])->latest()->paginate('1');
 //        dd($saleOffers->toArray());
-        return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]); 
+        return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
 
     public function viewSentOfferRent(Request $request)
     {
-        $offer = null;
-        if ($request->type == config('constant.inverse_property_type.Rent')) {
-            $offer = RentOffer::where('id', $request->offer_id)->with([
-                        'property',
-                        'rentAgreement', 'signatures' => function($signQuery) use($request) {
-                            $signQuery->where('offer_id', $request->offer_id);
-                        }, 'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }])->first();
-            if (isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
-                foreach ($offer->rentSignatures as $sign) {
-                    if ($sign->user_id == $offer->owner_id) {
-                        $isLandlordSigned = true;
-                    }
-                }
-                foreach ($offer->rentSignatures as $sign) {
-                    if ($sign->user_id == $offer->buyer_id) {
-                        $isTenantSigned = true;
-                    }
-                }
-            }
-        }
+
+
+        $message = NULL;
+        $downloadButton = FALSE;
+        $signButton = FALSE;
+        $showContractToolsButton = FALSE;
+        $showNegotiationButton = FALSE;
+        \DB::enableQueryLog();
+        $offer = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property', function($query) {
+                            $query->where('property_type', config('constant.inverse_property_type.Rent'));
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+                        $query->latest();
+                    }, 'rentSignatures' => function($signQuery) {
+                        $signQuery->where('user_id', Auth::id())
+                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                    }, 'tenant' => function($buyerQuery) {
+                        $buyerQuery->select('id', 'email')
+                                ->with(['user_profile', 'business_profile']);
+                    }])->first();
+                    
+                    dump(\DB::getQueryLog()); 
+
         dd($offer);
     }
 
