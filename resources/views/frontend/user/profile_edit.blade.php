@@ -54,7 +54,7 @@
                             <div class="form-group">
                                 <h4 class="control-label">Name</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" data-rule-minlength="1" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" minlength="1" maxlength="50" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
                                 </div>
                             </div>
                             @endif
@@ -240,13 +240,13 @@
                                 </div>
                                 <div class="row"> 
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}"  aria-required="true">
+                                        <input type="text" class="form-control" id="fname" maxlength="50" minlength="1" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}"  aria-required="true">
                                     </div>
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" aria-required="true">
+                                        <input type="text" class="form-control" id="mname"  maxlength="50" minlength="1" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" aria-required="true">
                                     </div>
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" aria-required="true">
+                                        <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true"  maxlength="50" minlength="1" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" aria-required="true">
                                     </div>
                                 </div>
                             </div>

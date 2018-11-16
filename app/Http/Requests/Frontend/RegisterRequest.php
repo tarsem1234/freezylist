@@ -43,13 +43,13 @@ class RegisterRequest extends Request
         }
         if ($this->user_type == config('constant.user_type.3')) {
             $rules += [
-                'name' => 'required',
+                'name' => 'required|max:50',
                 'address' => 'required',
                 'interest' => 'required',
                 'share_profile' => 'required',
                 'loan_status' => 'required',
-                'first_name' => 'required',
-                'last_name' => 'required',
+                'first_name' => 'required|max:50',
+                'last_name' => 'required|max:50',
                 'electronic_signature' => 'required',
             ];
         }

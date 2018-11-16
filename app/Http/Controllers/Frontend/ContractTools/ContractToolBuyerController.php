@@ -378,6 +378,12 @@ class ContractToolBuyerController extends Controller
     // Sign Documents
     public function sdSaleAgreementReviewByBuyer()
     {
+        $offerData = Session::get('OFFER');
+
+        if(QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->exists()){
+            return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
+        }
+        
         return view('frontend.contract_tools.sale.sign_documents.sd_va_thank_you_for_buyer');
     }
 
