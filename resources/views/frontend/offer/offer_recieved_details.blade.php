@@ -66,6 +66,7 @@
                                                     </table><!--table-->
 
                                                 </div><!-- col-md-12 -->
+                                                {{ $rentOffers->links() }} 
                                             <?php } else { ?>
                                                 <h4 class="no-data">No Rent offer recieved</h4>
                                             <?php } ?>
@@ -113,6 +114,8 @@
                                                     </table><!--table-->
 
                                                 </div><!-- col-md-12 -->
+                                                {{ $saleOffers->links() }}
+
                                             <?php } else { ?>
                                                 <h4 class="no-data">No Sale offer recieved</h4>
                                             <?php } ?>

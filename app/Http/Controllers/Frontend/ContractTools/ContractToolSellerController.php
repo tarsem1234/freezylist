@@ -890,6 +890,7 @@ class ContractToolSellerController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
+        dd($offer->toArray());
         return view('frontend.contract_tools.sale.seller.sd_post_closing_occupancy_agreement_by_seller', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer'));
     }
 
@@ -1060,7 +1061,7 @@ class ContractToolSellerController extends Controller
                                 $query->latest();
                             }, 'signatures' => function($signQuery) {
                                 $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                            }, 'seller' => function($sellerQuery) {
+                            }, 'buyer' => function($sellerQuery) {
                                 $sellerQuery->select('id', 'email')
                                         ->with(['user_profile', 'business_profile']);
                             }]);
@@ -1099,7 +1100,7 @@ class ContractToolSellerController extends Controller
 
                 $message = "Please wait for buyers to sign the documents. ";
             } else {
-                $message = "Please wait untill property documents are prepared. ";
+                $message = "Please wait for property owner to sign the documents. ";
             }
         }
 
@@ -1108,10 +1109,13 @@ class ContractToolSellerController extends Controller
             'offer_id' => $sellerDetails->saleOffer->id,
             'type' => $sellerDetails->saleOffer->property->property_type
         ];
-        $this->_forgetPropertyOffer();
-        $this->_setPropertyOffer($offerArray, $sellerDetails->saleOffer->property_id);
 
-        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_reply_buyer', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $sellerDetails->saleOffer]);
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $sellerDetails->saleOffer->property_id);
+
+        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_seller_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $sellerDetails->saleOffer]);
     }
 
 }

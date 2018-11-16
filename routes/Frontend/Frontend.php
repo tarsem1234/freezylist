@@ -138,12 +138,12 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('rent-offer/{id}', 'OfferController@makeRentOffer')->name('rent.offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
     Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
-    Route::get('recieved-offers', 'OfferController@recievedOffers')->name('recieved.offers');
+    Route::get('received-offers', 'OfferController@recievedOffers')->name('recieved.offers');
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
     Route::get('view-sent-offer', 'OfferController@viewSentOffer')->name('sent.view.offer');
     Route::get('view-sent-offer-rent', 'OfferController@viewSentOfferRent')->name('sent.view.offer.rent');
-    Route::get('view-recieved-offer', 'OfferController@ViewRecievedOffer')->name('recieved.view.offer');
-    Route::get('view-recieved-offer-rent', 'OfferController@viewRecievedOfferRent')->name('recieved.view.offer.rent');
+    Route::get('view-received-offer', 'OfferController@ViewRecievedOffer')->name('recieved.view.offer');
+    Route::get('view-received-offer-rent', 'OfferController@viewRecievedOfferRent')->name('recieved.view.offer.rent');
     Route::get('accept-offer/{id}/{propertyType}', 'OfferController@acceptOffer')->name('accept.offer');
     Route::get('reject-offer/{id}/{propertyType}', 'OfferController@rejectOffer')->name('reject.offer');
     Route::post('counter-offer', 'OfferController@counterOffer')->name('counter.offer');
@@ -161,20 +161,20 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('document-Va-Fha-loanAddendum-by-buyer', 'MyDocumentsController@documentVaFhaloanAddendumByBuyer')->name('documentVaFhaloanAddendumByBuyer');
         Route::get('document-post-closing', 'MyDocumentsController@documentPostClosing')->name('documentPostClosing');
     });
-        Route::group(['namespace' => 'ContractTools'], function () {
-            // independent from contract tools
-            Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
-            Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
-            Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
-            Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
+    Route::group(['namespace' => 'ContractTools'], function () {
+        // independent from contract tools
+        Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
+        Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
+        Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
+        Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
 
-            Route::get('lead-based-paint-hazards-rent/{id?}', 'ContractToolLandlordController@leadBasedPaintHazardsRent')->name('leadBasedPaintHazardsRent');
-            Route::post('save-lead-based-paint-hazards-landlord/{id?}', 'ContractToolLandlordController@saveLeadBasedPaintHazardsLandlord')->name('saveLeadBasedPaintHazardsLandlord');
-            Route::post('save-lead-based-paint-hazards-tenant/{id?}', 'ContractToolTenantController@saveLeadBasedPaintHazardsTenant')->name('saveLeadBasedPaintHazardsTenant');
-        });
+        Route::get('lead-based-paint-hazards-rent/{id?}', 'ContractToolLandlordController@leadBasedPaintHazardsRent')->name('leadBasedPaintHazardsRent');
+        Route::post('save-lead-based-paint-hazards-landlord/{id?}', 'ContractToolLandlordController@saveLeadBasedPaintHazardsLandlord')->name('saveLeadBasedPaintHazardsLandlord');
+        Route::post('save-lead-based-paint-hazards-tenant/{id?}', 'ContractToolTenantController@saveLeadBasedPaintHazardsTenant')->name('saveLeadBasedPaintHazardsTenant');
+    });
     Route::group(['middleware' => 'OnlyUsers'], function () {
         Route::group(['namespace' => 'ContractTools'], function () {
-            
+
             // Contract Tools Sale    //Seller
             //check Property session through (middleware)
             Route::group(['middleware' => 'checkPropertyId'], function () {
@@ -266,7 +266,8 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('sd-post-closing-thankyou-by-seller', 'ContractToolSellerController@sdPostClosingThankyouBySeller')->name('sdPostClosingThankyouBySeller');
                 Route::get('sd-sale-agreement-review-by-seller', 'ContractToolSellerController@sdSaleAgreementReviewBySeller')->name('sdSaleAgreementReviewBySeller');
             });
-            Route::get('sign-offers-sale-reply-buyer/{id}', 'ContractToolBuyerController@signOffersSaleReplyBuyer')->name('signOffersSaleReplyBuyer');
+            Route::get('sign-offers-sale-buyer-partner/{id}', 'ContractToolBuyerController@signOffersSaleBuyerPartner')->name('signOffersSaleBuyerPartner');
+            Route::get('sign-offers-sale-seller-partner/{id}', 'ContractToolSellerController@signOffersSaleSellerPartner')->name('signOffersSaleSellerPartner');
 
             //sign documents buyer (use both offer and property_id)
             Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
@@ -277,7 +278,7 @@ Route::group(['middleware' => 'auth'], function () {
             //sign documents seller
             Route::get('sd-update-sale-agreement', 'ContractToolSellerController@sdUpdateSaleAgreement')->name('sdUpdateSaleAgreement');
             Route::get('sd-thankyou-purchase-agreement', 'ContractToolSellerController@sdThankyouPurchaseAgreement')->name('sdThankyouPurchaseAgreement');
-    //    Route::get('va-fha-thank-you-for-buyer', 'ContractToolBuyerController@vaFhaThankYouForBuyer')->name('vaFhaThankYouForBuyer');
+            //    Route::get('va-fha-thank-you-for-buyer', 'ContractToolBuyerController@vaFhaThankYouForBuyer')->name('vaFhaThankYouForBuyer');
 
             Route::post('save-landlord-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveLandlordPropertyConditionDisclosure');
 

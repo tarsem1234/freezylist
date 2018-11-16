@@ -36,7 +36,7 @@
                                             <td>{{getFirstLastName($seller->saleOffer->buyer)}}</td>
                                             <td>{{getFirstLastName($seller->saleOffer->seller)}}</td>
                                             <td>Sale</td>
-                                            <td class="blue-text"><a href="{{route('frontend.signOffersSaleReplyBuyer',$seller->id)}}">View &amp; Sign Documents</a></td>
+                                            <td class="blue-text"><a href="{{route('frontend.signOffersSaleSellerPartner',$seller->id)}}">View &amp; Sign Documents</a></td>
                                         </tr>
                                         <?php } } else { ?>
                                         <tr>

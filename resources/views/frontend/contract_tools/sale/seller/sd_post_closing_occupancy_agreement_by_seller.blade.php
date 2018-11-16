@@ -216,227 +216,7 @@
                                 </div>
                             </div>
 
-                            <div class="lease-agreement-inner-box">
-                                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                    <div class="heading-text-buyer">
-                                        <h3>BUYER DETAILS:</h3>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="buyer-details">
-                                        <div class="buyer-details-div">
-                                            <div class="form-group">
-                                                <label>BUYER NAME:</label>
-                                                <input id="main-buyer-name" class="form-control" value="<?php
-                                                if (isset($offer->buyer->user_profile) && $offer->buyer->user_profile) {
-                                                    $firstName  = $offer->buyer->user_profile->first_name;
-                                                    $middleName = $offer->buyer->user_profile->middle_name??"";
-                                                    $lastName   = $offer->buyer->user_profile->last_name;
-                                                    echo $firstName." ".$middleName." ".$lastName;
-                                                } else{
-                                                    echo getFullName($offer->buyer);
-                                                }
-                                                ?>" readonly="readonly">
-                                                <label>BUYER SIGNATURE:</label>
-                                                <input class="form-control intro" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
-                                                    foreach($offer->signatures as $buyerSignature) {
-                                                        if($buyerSignature->user_id == $offer->sender_id) {
-                                                            echo $buyerSignature->signature;
-                                                            $matchedBuyerSignature = $buyerSignature;
-                                                                }
-                                                            }
-                                                            } ?>" style="color:#ff0000;">
-                                                <!-- signature-modal -->
-                                                @if(Auth::id() == $offer->buyer->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
-                                                <div class="signature">
-                                                    <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->sender_id+7 }}">Affix Signature</button>
-                                                    <!-- Modal -->
-                                                    <div id="myModal-{{ $offer->sender_id+7 }}" class="modal fade dashboard-page" role="dialog">
-                                                        <div class="modal-dialog">
-                                                            <!-- Modal content-->
-                                                            <div class="modal-content signature-model">
-                                                                <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                                                                <p class="m-zero">This document is not required to be signed at this time. Due to the implications of this agreement, we recommend deferring the signing of this document until closing, with an attorney present- Please proceed to the next document</p>
-                                                                <div class="btns-green-blue text-center small-buttons">
-                                                                    <button type="button" id="sd-buyer-signature-ok-{{$offer->sender_id+7}}" class="button btn btn-green" data-dismiss="modal" onclick="addSignature({{$offer->sender_id}})">Ok</button>
-                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
-                                                                </div>
-                                                            </div>
-                                                        </div><!-- modal-dialog -->
-                                                    </div><!-- myModal -->
-                                                </div>
-                                                @endif
-                                                <label>Date:</label>
-                                                <input class="form-control" id="sd-buyer-date-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ isset($matchedBuyerSignature)?date_format($matchedBuyerSignature->created_at,'Y-m-d'):"" }}">
-                                                <label>Time:</label>
-                                                <input class="form-control" id="sd-buyer-time-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ isset($matchedBuyerSignature)?date_format($matchedBuyerSignature->created_at,'H:i a'):"" }}">
-                                                <label>IP ADDRESS:</label>
-                                                <input class="form-control" id="sd-buyer-ip-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ $matchedBuyerSignature->ip??"" }}">
-                                            </div>
-                                            <?php if(isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
-                                                $allPartners = explode(',',$offer->buyerQuestionnaire->partners);
-                                                foreach($allPartners as $partner){
-                                                    $partnerProfile = getPartnerProfile($partner);
-                                                ?>
-                                            <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
-                                                    <label>BUYER NAME:</label>
-                                                    <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
-                                                    if (isset($partnerProfile->user_profile) && $partnerProfile->user_profile) {
-                                                        $firstName  = $partnerProfile->user_profile->first_name;
-                                                        $middleName = $partnerProfile->user_profile->middle_name??"";
-                                                        $lastName   = $partnerProfile->user_profile->last_name;
-                                                        echo $firstName." ".$middleName." ".$lastName;
-                                                    } else {
-                                                        echo getFullName($partnerProfile);
-                                                    }
-                                                    ?> " readonly="readonly">
-
-
-                                                    <label>BUYER SIGNATURE:</label>
-                                                    <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value=" <?php
-                                                    if(isset($offer->signatures) && count($offer->signatures) > 0) {
-                                                        foreach($offer->signatures as $partnerSigns){
-                            //                        dump($partnerSigns);
-                                                            if($partnerProfile->id == $partnerSigns->user_id){
-                                                                echo $partnerSigns->signature;
-                                                                $matchedPartnerSignature = $partnerSigns;
-                                                            }
-                                                        }
-                                                    }
-                                                    ?>"  style="color:#ff0000;">
-                                                    <!-- signature-modal -->
-                                                    @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
-                                                    <div class="signature">
-                                                        <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $partnerProfile->id + 7 ?>">Affix Signature</button>
-                                                        <!-- Modal -->
-                                                        <div id="myModal-<?= $partnerProfile->id + 7 ?>" class="modal fade dashboard-page" role="dialog">
-                                                            <div class="modal-dialog">
-                                                                <!-- Modal content-->
-                                                                <div class="modal-content signature-model">
-                                                                    <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                                                                    <p class="m-zero">This document is not required to be signed at this time. Due to the implications of this agreement, we recommend deferring the signing of this document until closing, with an attorney present- Please proceed to the next document</p>
-                                                                    <div class="btns-green-blue text-center small-buttons">
-                                                                        <button type="button" class="button btn btn-green" id="sd-buyer-signature-ok-<?= $partnerProfile->id + 7 ?>" onclick="addSignature({{$partnerProfile->id}})" data-dismiss="modal">Ok</button>
-                                                                        <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div><!-- modal-dialog -->
-                                                        </div><!-- myModal -->
-                                                    </div>
-                                                    @endif
-                                                    <label>Date:</label>
-                                                    <input class="form-control" id="sd-buyer-date-<?= $partnerProfile->id + 7 ?>" readonly="readonly" value="{{ (isset($matchedPartnerSignature) && $matchedPartnerSignature) ? date_format($matchedPartnerSignature->created_at,'Y-m-d'):"" }}">
-                                                    <label>Time:</label>
-                                                    <input class="form-control" id="sd-buyer-time-<?= $partnerProfile->id + 7 ?>" readonly="readonly" value="{{ (isset($matchedPartnerSignature) && $matchedPartnerSignature) ? date_format($matchedPartnerSignature->created_at,'H:i a'):"" }}">
-                                                    <label>IP ADDRESS:</label>
-                                                    <input class="form-control" id="sd-buyer-ip-<?= $partnerProfile->id + 7 ?>" readonly="readonly" value="{{ (isset($matchedPartnerSignature) && $matchedPartnerSignature) ? $matchedPartnerSignature->ip:"" }}">
-                                                </div>
-                                            <?php } }?>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-                                    <div class="heading-text-seller">
-                                        <h3>SELLER DETAILS:</h3>
-                                    </div>
-                                    <div class="seller-details">
-                                        <div class="seller-details-div">
-                                            <div class="form-group">
-                                                <label>SELLER NAME:</label>
-                                                <input class="form-control" id="main-seller-name" value="<?php
-                                                if (isset($offer->seller->user_profile) && $offer->seller->user_profile) {
-                                                    $firstName  = $offer->seller->user_profile->first_name;
-                                                    $middleName = $offer->seller->user_profile->middle_name??"";
-                                                    $lastName   = $offer->seller->user_profile->last_name;
-                                                    echo $firstName." ".$middleName." ".$lastName;
-                                                } else {
-                                                    echo getFullName($offer->seller);
-                                                }
-                                                ?>" readonly="readonly">
-                                                <label>SELLER SIGNATURE:</label>
-                                                <input class="form-control intro" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php if(isset($offer->signatures) && count($offer->signatures)>0){
-                                                    foreach($offer->signatures as $sellerSignature) {
-                                                        if($sellerSignature->user_id == $offer->owner_id) {
-                                                            echo $sellerSignature->signature;
-                                                            $matchedSellerSignature = $sellerSignature;
-                                                                }
-                                                            }
-                                                        } ?>"  style="color:#ff0000;">
-                                                @if(Auth::id() == $offer->seller->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
-                                                <div class="signature">
-                                                    <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->owner_id+7 }}">Affix Signature</button>
-                                                    <!-- Modal -->
-                                                    <div id="myModal-{{ $offer->owner_id+7 }}" class="modal fade dashboard-page" role="dialog">
-                                                        <div class="modal-dialog">
-                                                            <!-- Modal content-->
-                                                            <div class="modal-content signature-model">
-                                                                <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                                                                <p class="m-zero">This document is not required to be signed at this time. Due to the implications of this agreement, we recommend deferring the signing of this document until closing, with an attorney present- Please proceed to the next document</p>
-                                                                <div class="btns-green-blue text-center small-buttons">
-                                                                    <button type="button" id="sd-buyer-signature-ok-{{$offer->owner_id+7}}" class="button btn btn-green" data-dismiss="modal" onclick="addSignature({{$offer->owner_id}})">Ok</button>
-                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
-                                                                </div>
-                                                            </div>
-                                                        </div><!-- modal-dialog -->
-                                                    </div><!-- myModal -->
-                                                </div>
-                                                @endif
-                                                <label>Date:</label>
-                                                <input class="form-control" id="sd-buyer-date-{{$offer->owner_id+7}}" readonly="readonly" value="{{ (isset($matchedSellerSignature) && $matchedSellerSignature) ? date_format($matchedSellerSignature->created_at,'Y-m-d'):"" }}">
-                                                <label>Time:</label>
-                                                <input class="form-control" id="sd-buyer-time-{{$offer->owner_id+7}}" readonly="readonly" value="{{ (isset($matchedSellerSignature) && $matchedSellerSignature) ? date_format($matchedSellerSignature->created_at,'H:i a'):"" }}">
-                                                <label>IP ADDRESS:</label>
-                                                <input class="form-control" id="sd-buyer-ip-{{$offer->owner_id+7}}" readonly="readonly" value="{{ (isset($matchedSellerSignature) && $matchedSellerSignature) ? $matchedSellerSignature->ip:"" }}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?php if(isset($offer->sellerQuestionnaire->partners) && count($offer->sellerQuestionnaire->partners) > 0) {
-                                    $allPartners = explode(',',$offer->sellerQuestionnaire->partners);
-                                    foreach($allPartners as $partner){
-                                        $sellerPartnerProfile = getPartnerProfile($partner);
-                                    ?>
-                                <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
-                                        <label>SELLER NAME:</label>
-                                        <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control" value="<?php
-                                        if (isset($sellerPartnerProfile->user_profile) && $sellerPartnerProfile->user_profile) {
-                                                echo $partnerProfile->user_profile->electronic_signature;
-                                        } else {
-                                            echo getFullName($sellerPartnerProfile);
-                                        }
-                                        ?> " readonly="readonly">
-                                        <label>SELLER SIGNATURE:</label>
-                                        <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
-                                        <!-- signature-modal -->
-                                        @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
-                                        <div class="signature">
-                                            <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $sellerPartnerProfile->id + 7; ?>">Affix Signature</button>
-                                            <!-- Modal -->
-                                            <div id="myModal-<?= $sellerPartnerProfile->id + 7; ?>" class="modal fade dashboard-page" role="dialog">
-                                                <div class="modal-dialog">
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content signature-model">
-                                                        <h4 class="modal-title">freezylist.lusites.xyz says</h4>
-                                                        <p class="m-zero">This document is not required to be signed at this time. Due to the implications of this agreement, we recommend deferring the signing of this document until closing, with an attorney present- Please proceed to the next document</p>
-                                                        <div class="btns-green-blue text-center small-buttons">
-                                                            <button type="button" class="button btn btn-green" id="sd-buyer-signature-ok-<?= $sellerPartnerProfile->id + 7; ?>" data-dismiss="modal">Ok</button>
-                                                            <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
-                                                        </div>
-                                                    </div>
-                                                </div><!-- modal-dialog -->
-                                            </div><!-- myModal -->
-                                        </div>
-                                        @endif
-                                        <label>Date:</label>
-                                        <input class="form-control" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? date_format($sellerPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
-                                        <label>Time:</label>
-                                        <input class="form-control" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? date_format($sellerPartnerProfile->signature->created_at,'H:i a'):"" }}">
-                                        <label>IP ADDRESS:</label>
-                                        <input class="form-control" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->ip:"" }}">
-                                    </div>
-                                <?php } } ?>
-                            </div>
-
+                            @include('frontend.contract_tools.include_files.signature_common')
 
                             <div class="col-sm-12">
                                 <div class="btns-green-blue">
@@ -452,37 +232,36 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
-{{-- Html::script(asset('js/moment.min.js')) --}}
+{{ Html::script(asset('js/moment.min.js')) }}
 <script>
     $(document).ready(function () {
         $(':input[type=number]').on('mousewheel', function (e) {
             $(this).blur();
         });
 
-
-
     });
-//    function addSignature(id){
-//            $.ajax({
-//                type: "post",
-//                url: "{{ route('frontend.postClosingSignature') }}",
-//                data: {
-//                    id: id,
-//                },
-//                success: function (response) {
-//                    if (response.signature) {
-//                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
-//                        var time = moment(response.signature.created_at).format('hh:mm a');
-//                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
-//                        $('#sd-buyer-time-'+(id+7)).val(time);
-//                        $('#sd-buyer-date-'+(id+7)).val(date);
-//                    }
-//                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-//                    $('.signature-button').remove();
-//                },
-//                error: function (error) {
-//                }
-//            });
-//        }
+    function addSignature(id){
+            $.ajax({
+                type: "post",
+                url: "{{ route('frontend.postClosingSignature') }}",
+                data: {
+                    id: id,
+                },
+                success: function (response) {
+                    if (response.signature) {
+                        var date = moment(response.signature.created_at).format('YYYY-MM-DD');
+                        var time = moment(response.signature.created_at).format('hh:mm a');
+                        $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
+                        $('#sd-buyer-time-'+(id+7)).val(time);
+                        $('#sd-buyer-date-'+(id+7)).val(date);
+                    }
+                    $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                    $('.seller-sign-error').hide();
+                    $('.signature-button').remove();
+                },
+                error: function (error) {
+                }
+            });
+        }
 </script>
 @endsection

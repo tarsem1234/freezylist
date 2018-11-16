@@ -247,16 +247,16 @@ class OfferController extends Controller
                                 $query->latest();
                             }, 'property_sender_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->latest()->get();
+                            }])->latest()->paginate('1');
         $rentOffers = RentOffer::where('owner_id', Auth::id())
                         ->whereHas('property')
                         ->with(['property', 'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->latest()->get();
+                            }])->latest()->paginate('1');
 //        dd($saleOffers->toArray());
-        return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
+        return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]); 
     }
 
     public function viewSentOfferRent(Request $request)

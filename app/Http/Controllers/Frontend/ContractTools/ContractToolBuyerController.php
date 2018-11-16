@@ -654,7 +654,7 @@ class ContractToolBuyerController extends Controller
         return view('frontend.contract_tools.sale.sign_documents.sd_summary_key_terms_for_buyer', compact('offer'));
     }
 
-    public function signOffersSaleReplyBuyer($id)
+    public function signOffersSaleBuyerPartner($id)
     {
         $buyerDetails = BuyerQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('saleOffer')->with(['saleOffer' => function($query) {
                         $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
@@ -663,7 +663,7 @@ class ContractToolBuyerController extends Controller
                                 $query->latest();
                             }, 'signatures' => function($signQuery) {
                                 $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                            }, 'buyer' => function($sellerQuery) {
+                            }, 'seller' => function($sellerQuery) {
                                 $sellerQuery->select('id', 'email')
                                         ->with(['user_profile', 'business_profile']);
                             }]);
@@ -699,8 +699,8 @@ class ContractToolBuyerController extends Controller
                 //if main buyer  signed but not  current user who is a co-buyer.
                 $signButton = TRUE;
             }
-        }else{
-            
+        } else {
+            $message = 'Please wait untill your partner to sign the documents.';
         }
 
 
@@ -712,7 +712,7 @@ class ContractToolBuyerController extends Controller
         $this->_forgetPropertyOffer();
         $this->_setPropertyOffer($offerArray, $buyerDetails->saleOffer->property_id);
 
-        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_reply_buyer', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $buyerDetails->saleOffer]);
+        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_buyer_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $buyerDetails->saleOffer]);
     }
 
     public function saleAgreementSignatureSeller(Request $request)
