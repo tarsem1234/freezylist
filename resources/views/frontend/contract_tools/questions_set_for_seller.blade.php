@@ -81,7 +81,7 @@
                                 <h5>3. Do you have a Real Estate Agent?</h5>
                                 <input type="radio" id="AgentYes" name="real_estate_agent" <?php
                                 if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
+                                    if ($sellerQuestionnaire->real_estate_agent == config('constant.inverse_seller_questionnaire.Yes')) {
                                         ?>
                                                checked="checked"
                                                <?php
@@ -91,7 +91,7 @@
                                 <label for="AgentYes">Yes</label>
                                 <input type="radio" id="AgentNo" name="real_estate_agent" <?php
                                 if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
+                                    if ($sellerQuestionnaire->	real_estate_agent == config('constant.inverse_seller_questionnaire.No')) {
                                         ?>
                                                checked="checked"
                                                <?php

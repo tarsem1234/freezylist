@@ -113,6 +113,7 @@ class ContractToolBuyerController extends Controller
             }
         }
         if (BuyerQuestionnaire::where('id', $id)->update($buyerQuestionnaire)) {
+            
             return redirect()->route('frontend.thankYouToBuyerForAnswer');
         }
 
@@ -146,17 +147,27 @@ class ContractToolBuyerController extends Controller
     public function advisoryToBuyersAndSellers()
     {
         $offerArray = Session::get('OFFER');
-
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
                                 'seller.business_profile', 'property'])->first();
         }
+//        if ($offer->property->architechture->year_built < config('constant.year_built')) {
+//            return view('frontend.contract_tools.lead_based_paint_hazards');
+//        }
         return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers', compact('offer'));
     }
 
-    public function advisoryToBuyersAndSellersThank_you_buyer()
+    public function advisoryToBuyersAndSellersThankYouBuyer()
     {
+        $propertyData = Session::get('PROPERTY');
+        $property = Property::where('id', $propertyData)
+                ->with('architechture')
+                ->first();
+        if ($property->architechture->year_built < config('constant.year_built')) {
+//            Session::put('leadBuyer',true); 
+            return redirect()->route('frontend.thankYouLeadBased');
+        }
         return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers_thank_you_buyer');
     }
 
@@ -367,7 +378,12 @@ class ContractToolBuyerController extends Controller
 
     public function thankyouPdBuyer()
     {
-        return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
+        $offerData = Session::get('OFFER');
+        $buyerQuestionnaire = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
+        if($buyerQuestionnaire->using_VA_or_FHA == 1){
+            return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
+        }
+        return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
     }
 
     public function thankYouAcceptOffer()
@@ -596,6 +612,15 @@ class ContractToolBuyerController extends Controller
 
     public function sdAdvisoryToBuyersAndSellersThankYouBuyer()
     {
+        $propertyData = Session::get('PROPERTY');
+        $property = Property::where('id', $propertyData)
+                ->where('user_id', Auth::id())
+                ->with('architechture')
+                ->first();
+//            dd($property->architechture->year_built);
+//        if ($property->architechture->year_built < config('constant.year_built')) {
+//            return redirect()->route('frontend.thankYouLeadBased');
+//        }
         return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers_thank_you_buyer');
     }
 

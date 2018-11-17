@@ -9,6 +9,7 @@ use Session;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\Property;
+use App\Models\{QuestionSellerPostClosing, SellerQuestionnaire};
 use Carbon\Carbon;
 
 class MyDocumentsController extends Controller
@@ -269,7 +270,7 @@ class MyDocumentsController extends Controller
                                 }])->first();
         }
 
-        return view('frontend.contract_tools.document.documents.document_VA_FHA_loan_addendum_by_seller_buyer', compact('offer'));
+        return view('frontend.contract_tools.document.document_VA_FHA_loan_addendum_by_seller_buyer', compact('offer'));
     }
     public function documentPostClosing(){
         $offerData = Session::get('OFFER');

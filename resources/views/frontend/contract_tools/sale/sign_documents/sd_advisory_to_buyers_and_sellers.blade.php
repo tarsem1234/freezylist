@@ -18,26 +18,27 @@
                     <div class="para-text row">   
                         <form>
                             <div class="col-md-12">
-                                <h4 class="first-child">PROPERTY ADDRESS:</h5>
+                                <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
-                                        <label>Address </label>
-                                        <input type="text" class="form-control"  value="{{$offer->property->street_address??""}}" readonly="readonly">
+                                        <label>Street Address</label>
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
-                                        <label>City: </label>
-                                        <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
+                                        <label>City</label>
+                                    <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" type="text" readonly="readonly">
                                     </div>
-
+                                        <label>State</label>
                                     <div class="form-group">
-                                        <label>state: </label>
-                                        <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
+                                           <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
                                     </div>
+                                        <label>Zip Code</label>
                                     <div class="form-group">
-                                        <label>Zip code: </label>
-                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}"  readonly="readonly">
+                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" readonly="readonly">
                                     </div>
-                                    <input type="text" class="form-control" readonly="readonly" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}">
-                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                        <label>Buyer Name</label>
+                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
+                                        <label>Seller Name</label>
+                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist seller name">
                                     <h5>**It is strongly recommended that Buyers and Sellers include appropriate contingency or other clauses in all Purchase and Sale Agreement offers with respect to these or any other items of concern, and that all such contingencies should include enough time to get a professional evaluation of these items.**</h5>
                             </div><!--col-md-12-->
                             <div class="include-text">
@@ -74,6 +75,7 @@
     });
     
     function addSignature(id){
+        alert('fff');
         $.ajax({
             type: "post",
             url: "{{ route('frontend.advisorySignature') }}",

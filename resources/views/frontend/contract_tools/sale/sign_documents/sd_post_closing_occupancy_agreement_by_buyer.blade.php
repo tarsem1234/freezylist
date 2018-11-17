@@ -233,7 +233,7 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
-{{-- Html::script(asset('js/moment.min.js')) --}}
+{{ Html::script(asset('js/moment.min.js')) }}
 <script>
     $(document).ready(function () {
         $(':input[type=number]').on('mousewheel', function (e) {

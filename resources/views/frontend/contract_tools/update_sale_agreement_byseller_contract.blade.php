@@ -203,7 +203,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" <?php if (isset($addendas) && $addendas) {
+                            <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php if (isset($addendas) && $addendas) {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')) {
                                     ?>
@@ -211,7 +211,7 @@
                                            <?php
                                         }
                                      }
-                                  } elseif(isset($property->propertyConditionDisclaimer) && count($property->propertyConditionDisclaimer) > 0){
+                                  } elseif(isset($offer->property) && $offer->property->architechture->built_year <= 1978){
                                       ?>
                                            checked="checked"
                                  <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')}}" name="addenda[]" id="addenda">
@@ -220,7 +220,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php
                            if (isset($addendas) && $addendas) {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')) {
@@ -229,46 +229,28 @@
                                            <?php
                                         }
                                      }
-                                  }
-                                  ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')}}" name="addenda[]" id="Occupancy">
+                                  }elseif(isset($offer->postClosing) && $offer->postClosing){
+                                      ?>
+                                           checked="checked"
+                                 <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')}}" name="addenda[]" id="Occupancy">
                            <label for="Occupancy">Post-Closing Occupancy Agreement /or Existing Lease Agreement<b> (See Stipulation B above)</b> </label>
                         </div>
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" <?php
-                           if (isset($addendas) && $addendas) {
-                              foreach ($addendas as $addenda) {
-                                 if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                        }
-                                     }
-                                  }
-                                  ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')}}" name="addenda[]" id="Addendum">
+                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" value="{{config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')}}" name="addenda[]" id="Addendum">
                            <label for="Addendum">VA/FHA Loan Addendum<b> (required if sale involves VA or FHA financing)</b> </label>
                         </div>
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" <?php
-                           if (isset($addendas) && $addendas) {
-                              foreach ($addendas as $addenda) {
-                                 if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Advisory to Buyers and Sellers')) {
-                                    ?>
-                                           checked="checked"
-                                           <?php
-                                        }
-                                     }
-                                  }
-                                  ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Advisory to Buyers and Sellers')}}" name="addenda[]" id="Advisory">
+                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" checked="checked" value="{{config('constant.inverse_update_sale_agreement_by_seller.Advisory to Buyers and Sellers')}}" name="addenda[]" id="Advisory">
                            <label for="Advisory">Advisory to Buyers and Sellers </label>
                         </div>
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php
                            if (isset($addendas) && $addendas) {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Addendum')) {
@@ -277,8 +259,10 @@
                                            <?php
                                         }
                                      }
-                                  }
-                                  ?>  value="{{config('constant.inverse_update_sale_agreement_by_seller.Addendum')}}" name="addenda[]" id="Stipulations">
+                                  } elseif(isset($offer->postClosing) && $offer->postClosing){
+                                      ?>
+                                           checked="checked"
+                                 <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Addendum')}}" name="addenda[]" id="Stipulations">
                            <label for="Stipulations">Addendum (extra page for additional Special Stipulations, if needed) </label>
                         </div>
                      </div><!--col-md-12-->
@@ -293,8 +277,7 @@
                                            <?php
                                         }
                                      }
-                                  }
-                                  ?>  value="{{config('constant.inverse_update_sale_agreement_by_seller.Other')}}" name="addenda[]" id="other">
+                                  } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Other')}}" name="addenda[]" id="other">
                            <label for="other">Other</label>
                         </div>
                      </div><!--col-md-12-->
@@ -310,7 +293,7 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" name="addenda[]" id="Range" <?php
+                           <input type="checkbox" class="styled-checkbox add_attach" name="addenda[]" id="Range" disabled="disabled" <?php
                            if (isset($addendas) && $addendas) {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Tennessee Residential Property Condition Disclosure')) {

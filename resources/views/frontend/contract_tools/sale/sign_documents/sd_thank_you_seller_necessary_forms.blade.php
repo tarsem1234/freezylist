@@ -18,8 +18,10 @@
                     <div class="para-text">
                         <p class="first-child">You are getting closer, keep going! </p>
                         <p>The following form [VA/FHA Loan Addendum] is required if the buyer will be using a VA/FHA insured mortgage loan. </p>
+                        <ul>
                             <li>  We have included the VA/FHA Loan Addendum , as you identified that you may obtain a VA/FHA loan.</li>
                             <li>  We have populated the information automatically for your convenience- Please ensure the following information is correct.</li>
+                        </ul>
                     </div>
                     <div class="btns-green-blue col-lg-12">
                         <a href="{{ route('frontend.sdVaFhaloanAddendumBySeller') }}" class="button btn btn-green">next</a>

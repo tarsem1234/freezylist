@@ -33,7 +33,6 @@
                      <li>Property Condition Disclosure.</li>
                      <li>Purchase and Sale Agreement.</li>
                   </ul>
-
                   <div class="btns-green-blue">
                     @if(isset($lead) && $lead)
                      <a href="{{route('frontend.thankYouLeadBased')}}" class="btn btn-green">Next</a>
@@ -43,7 +42,6 @@
                   </div>
                </div>
                @else
-
                <div class="para-text">
                   <p>
                      Based on the answers you provided, your property is currently occupied by a tenant (Leased),
@@ -56,7 +54,11 @@
                   </h4>
                </div>
                <div class="btns-green-blue">
+                   @if(isset($lead) && $lead)
+                     <a href="{{route('frontend.thankYouLeadBased')}}" class="btn btn-green">Yes</a>
+                   @else
                   <a href="{{route('frontend.sellerPropertyConditionDisclosure')}}" class="btn btn-green">Yes</a>
+                   @endif
                   <a href="{{route('frontend.questionsToSellerProperty')}}" class="btn btn-blue">No</a>
                </div>
                <div class="para-text">

@@ -26,7 +26,7 @@
                         </ul>
                     </div>
                     <div class="btns-green-blue col-lg-12">
-                        <a href="{{ route('frontend.sdUpdateSaleAgreement') }}" class="button btn btn-green">next</a>
+                        <a href="{{ route('frontend.sdUpdateSaleAgreementBuyer') }}" class="button btn btn-green">next</a>
                     </div>
                 </div>
             </div>

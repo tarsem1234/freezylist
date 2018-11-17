@@ -59,4 +59,8 @@ class SaleOffer extends Model
     {
         return $this->hasMany('App\Models\Signature','offer_id');
     }
+    public function postClosing()
+    {
+        return $this->hasOne('App\Models\QuestionSellerPostClosing','offer_id');
+    }
 }

@@ -62,9 +62,7 @@ class ContractToolSellerController extends Controller
             $houseownersAssociations = true;
             return view('frontend.contract_tools.thank_you_to_seller_for_answer', compact('houseownersAssociations', 'property', 'lead'));
         }
-
-
-        return view('frontend.contract_tools.thank_you_to_seller_for_answer');
+        return view('frontend.contract_tools.thank_you_to_seller_for_answer',compact('lead'));
     }
 
     public function sellerPropertyConditionDisclosure()
@@ -890,7 +888,6 @@ class ContractToolSellerController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        dd($offer->toArray());
         return view('frontend.contract_tools.sale.seller.sd_post_closing_occupancy_agreement_by_seller', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer'));
     }
 
