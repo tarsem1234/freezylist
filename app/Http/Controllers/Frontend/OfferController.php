@@ -261,14 +261,12 @@ class OfferController extends Controller
 
     public function viewSentOfferRent(Request $request)
     {
-
-
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
-        \DB::enableQueryLog();
+//        \DB::enableQueryLog();
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
@@ -277,14 +275,91 @@ class OfferController extends Controller
                     }, 'rentSignatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
                                 ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                    }, 'tenant' => function($buyerQuery) {
-                        $buyerQuery->select('id', 'email')
+                    }, 'landlord' => function($landlordQuery) {
+                        $landlordQuery->select('id', 'email','phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-                    
-                    dump(\DB::getQueryLog()); 
 
-        dd($offer);
+//                    dump(\DB::getQueryLog()); 
+//        dd($offer);
+
+        if (empty($offer)) {
+            return redirect()->back()->withFlashDanger('Invalid Offer.');
+        } elseif ($offer->buyer_id != Auth::id()) {
+            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+        }
+
+
+        if ($offer->status == config('constant.inverse_offer_status.rejected_by_landlord')) {
+            $message = "Offer Rejected by Landlord";
+        } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_tenant')) {
+            if ($offer->sender_id == Auth::id()) {
+                $message = "Offer Rejected by You";
+            } else {
+                $message = "Offer Rejected by Tenant";
+            }
+        } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
+            //if offer is accepted by any of parties
+            if ($offer->landlord->hasRole(config('constant.inverse_user_type.Business'))) {
+                $message = "Your offer is accepted. Landlord will contact you for further process.";
+            } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.true')) {
+                //if both parties have signed the documents show download button 
+                $downloadButton = TRUE;
+            } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.false')) {
+                //if all tenant has signed documnets but not all landlord parties   
+                $message = "Please wait for landlord's to sign the contract documents.";
+            } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
+                //if rent agrement exists and all ten has not signed the documents
+
+                if ($offer->rentSignatures->isNotEmpty()) {
+                    //if logged in tenant has signed the document but not his parties
+                    $message = "Please wait for your co-tenant's to sign the documents.";
+                } elseif ($offer->rentSignatures->isEmpty()) {
+
+//                if logged in user have not signed and is main Tenat
+
+                    if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
+
+                        $signButton = TRUE;
+                    } elseif ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
+                        $showContractToolsButton = TRUE;
+                    }
+                }
+            } else {
+
+                $message = 'Please wait until rent agreement documents are prepared';
+            }
+        } else {
+            if ($offer->buyer_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending')) {
+                if ($offer->rent_counter_offers->isEmpty()) {
+                    $message = 'Please wait for landlord to take appropraite action on your offer.';
+                } else if ($offer->rent_counter_offers->isNotEmpty() && $offer->rent_counter_offers->first()->user_id != Auth::id()) {
+
+                    //shoW offer accept reject negotiation
+                    $showNegotiationButton = TRUE;
+                }
+            } else {
+                $message = 'Please wait until rent agreement documents are prepared';
+            }
+        }
+
+
+
+
+//        return view('frontend.offer.sent_offer_rent_view',
+//            ['offer' => $offer, 'owner' => $owner, 'isSellerSigned' => $isSellerSigned,
+//            'isTenantSigned' => $isTenantSigned,
+//            'isBuyerSigned' => $isBuyerSigned, 'isAgreement' => $isAgreement, 'isLandlordSigned' => $isLandlordSigned,
+//            'isBothAgreement' => $isBothAgreement]);
+
+        $offerArray = [
+            'offer_id' => $offer->id,
+            'type' => $offer->property->property_type
+        ];
+
+        $this->_forgetPropertyOffer();
+        $this->_setPropertyOffer($offerArray, $offer->property_id);
+        return view('frontend.offer.sent_offer_rent_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
     }
 
     /**
@@ -303,13 +378,13 @@ class OfferController extends Controller
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property', 'buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                        })->with(['property','saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
                                 ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                    }, 'buyer' => function($buyerQuery) {
-                        $buyerQuery->select('id', 'email')
+                    }, 'seller' => function($sellerQuery) {
+                        $sellerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
 
@@ -318,13 +393,6 @@ class OfferController extends Controller
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->sender_id != Auth::id()) {
             return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
-            /* if (isset($offer->buyerQuestionnaire->partners) && !empty($offer->buyerQuestionnaire->partners)) {
-              $partners = explode(",", $offer->buyerQuestionnaire->partners);
-              $partners = array_filter($partners);
-              }
-              if (($offer->sender_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->sender_id != Auth::id()) {
-              return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
-              } */
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
@@ -398,7 +466,7 @@ class OfferController extends Controller
 
         $this->_forgetPropertyOffer();
         $this->_setPropertyOffer($offerArray, $offer->property_id);
-        return view('frontend.offer.sent_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
+        return view('frontend.offer.sent_offer_sale_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
     }
 
     /**
@@ -419,13 +487,13 @@ class OfferController extends Controller
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property', 'sellerQuestionnaire', 'buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                        })->with(['property','buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
                                 ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                    }, 'seller' => function($sellerQuery) {
-                        $sellerQuery->select('id', 'email')
+                    }, 'buyer' => function($buyerQuery) {
+                        $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
 
@@ -433,15 +501,6 @@ class OfferController extends Controller
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
             return redirect()->back()->withFlashDanger('Unauthorized.');
-
-            /* if (isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners)) {
-              $partners = explode(",", $offer->sellerQuestionnaire->partners);
-              $partners = array_filter($partners);
-              }
-              if (($offer->owner_id != Auth::id() && !in_array(Auth::id(), $partners)) || $offer->owner_id != Auth::id()) {
-
-              return redirect()->back()->withFlashDanger('Unauthorized.');
-              } */
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {

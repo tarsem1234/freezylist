@@ -310,6 +310,18 @@ return[
         'rejected_by_seller' => 2,
         'rejected_by_buyer' => 3
     ],
+    'rent_offer_status' => [
+        0 => 'pending',
+        1 => 'accepted',
+        2 => 'rejected_by_landlord',
+        3 => 'rejected_by_buyer'
+    ],
+    'inverse_offer_status' => [
+        'pending' => 0,
+        'accepted' => 1,
+        'rejected_by_landlord' => 2,
+        'rejected_by_tenant' => 3
+    ],
     'counter_offer_status' => [
         1 => 'Counter',
         2 => 'Declined',

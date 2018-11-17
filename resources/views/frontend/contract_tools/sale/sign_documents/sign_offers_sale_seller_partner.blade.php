@@ -63,7 +63,7 @@
                 </table>
                 <div class="bottom_btns pull-right">
                     @if($signButton == TRUE)
-                    <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
+                    <a href="{{route('frontend.sdSummaryKeyTermsForSeller')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
                     @if(!empty($message))
                     <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
