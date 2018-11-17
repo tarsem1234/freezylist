@@ -5,6 +5,7 @@
 @endsection 
 
 @section('content') 
+
 <div class="row">
     <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
         <div class="item properties-for-sale-bg-img ">
@@ -119,17 +120,17 @@
                             foreach ($rentProperties as $rentProperty) {
                                 ?>
                                 <div class="col-sm-3 col-xs-6 image-div">
-                                    <a href="{{route('frontend.propertyDetails',$rentProperty->id)}}">
+                                    
                                         <div class="listing-image-div">
                                             <img src="{{asset("storage/property_images/".$rentProperty->id .'/'.$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                         </div>
-                                    </a>
                                     <div class="col-sm-3 col-xs-6 caption main_single">
-                                        <div class="property-details">
+                                        <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $rentProperty->price }}</h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($rentProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $rentProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home" aria-hidden="true"></i> {{ config('constant.home_type.'.$rentProperty->architechture->home_type)??"" }}</h6>
+                                            <a href="{{route('frontend.propertyDetails',$rentProperty->id)}}">View Property</a>
                                         </div>
                                     </div>
                                 </div>
@@ -152,11 +153,12 @@
                                         </div>
                                     </a>
                                     <div class="col-sm-3 col-xs-6 caption main_single">
-                                        <div class="property-details">
+                                        <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $saleProperty->price??"" }}</h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($saleProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $saleProperty->architechture->plot_size??"NA" }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$saleProperty->architechture['home_type'])}}</h6>
+                                            <a href="{{route('frontend.propertyDetails',$saleProperty->id)}}">View Property</a>
                                         </div>
                                     </div>
                                 </div>
@@ -179,10 +181,11 @@
                                         </div>
                                     </a>
                                     <div class="col-sm-3 col-xs-6 caption main_single">
-                                        <div class="property-details">
+                                        <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $vacationProperty->price }}</h4>
                                             <p><b>Resort Name:</b> {{ $vacationProperty->property_name }}</p>
                                             <h6 class="single_fam"><i class="fa fa-bed color-green" aria-hidden="true"></i> <span>{{ config('constant.sleeps.'.$vacationProperty->sleeps) }}</span></h6>
+                                            <a href="{{route('frontend.propertyDetails',$vacationProperty->id)}}">View Property</a>
                                         </div>
                                     </div>
                                 </div>

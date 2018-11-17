@@ -236,6 +236,7 @@
         </div>
     </div>
 </div>
+
 @if(isset($search) )
 <div class="row map-view">
     <div class="col-sm-5 img-map">
@@ -244,13 +245,14 @@
     <div class="col-sm-7 house-images-row">
         <div class="col-sm-12 properties-for-sale-heading">
             <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
-            <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
+            <?php if (isset($search[0]) && $search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                 <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
             <?php } else { ?>
                 <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
             <?php } ?>
             <h4>Search your House</h4>
         </div>
+     
         <div class="col-sm-12 nested-divs first-img-row">
             @foreach($search as $srch)
             <div class="col-lg-6 col-md-12 col-sm-12 images">
@@ -296,6 +298,7 @@
                 </div>
             </div>
             @endforeach
+            
             {{ $search->appends($data)->links() }}
         </div>
     </div>
@@ -309,7 +312,7 @@
                 <div class="col-sm-12  properties-for-rent-div">
                     <div class="col-sm-12 properties-for-rent-text">
                         <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
-                        <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
+                        <?php if (isset($search[0]) && $search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                             <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
                         <?php } else { ?>
                             <h2>Properties For&nbsp;{{ config('constant.property_type.1') }}</h2>
