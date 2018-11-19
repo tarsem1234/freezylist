@@ -266,7 +266,7 @@ class OfferController extends Controller
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
-//        \DB::enableQueryLog();
+
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
@@ -274,21 +274,17 @@ class OfferController extends Controller
                         $query->latest();
                     }, 'rentSignatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
-                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                                ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
                     }, 'landlord' => function($landlordQuery) {
-                        $landlordQuery->select('id', 'email','phone_no')
+                        $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-
-//                    dump(\DB::getQueryLog()); 
-//        dd($offer);
 
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->buyer_id != Auth::id()) {
             return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
         }
-
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_landlord')) {
             $message = "Offer Rejected by Landlord";
@@ -344,14 +340,6 @@ class OfferController extends Controller
         }
 
 
-
-
-//        return view('frontend.offer.sent_offer_rent_view',
-//            ['offer' => $offer, 'owner' => $owner, 'isSellerSigned' => $isSellerSigned,
-//            'isTenantSigned' => $isTenantSigned,
-//            'isBuyerSigned' => $isBuyerSigned, 'isAgreement' => $isAgreement, 'isLandlordSigned' => $isLandlordSigned,
-//            'isBothAgreement' => $isBothAgreement]);
-
         $offerArray = [
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
@@ -378,7 +366,7 @@ class OfferController extends Controller
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property','saleAgreement', 'sale_counter_offers' => function($query) {
+                        })->with(['property', 'saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
@@ -476,7 +464,6 @@ class OfferController extends Controller
      */
     public function viewRecievedOffer(Request $request)
     {
-        //$partners = [];
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -487,7 +474,7 @@ class OfferController extends Controller
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property','buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                        })->with(['property', 'buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
@@ -559,46 +546,90 @@ class OfferController extends Controller
         $this->_forgetPropertyOffer();                              //destroy previous session
         $this->_setPropertyOffer($offerArray, $offer->property_id);  //set session
 
-        return view('frontend.offer.recieved_offer_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton', 'buisnessuserPage'));
+        return view('frontend.offer.recieved_offer_view_sale', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton', 'buisnessuserPage'));
     }
 
+    //view landlord side offers for rent
     public function viewRecievedOfferRent(Request $request)
     {
-        $isLandlordSigned = false;
-        $offer = null;
-        $isTenantSigned = false;
-        $isAgreement = false;
-        $isPartnerSigned = false;
-        $isSellerSigned = false;
-        $isBuyerSigned = false;
-        $owner = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
-        $isBothAgreement = false;
-        if ($request->type == config('constant.property_type.1')) {
-            $offer = RentOffer::where('id', $request->offer_id)->with(['property',
-                        'rentAgreement', 'tenantQuestionnaire', 'landlordQuestionnaire',
-                        'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }])->first();
-            if (isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
-                foreach ($offer->rentSignatures as $sign) {
-                    if ($sign->user_id == $offer->owner_id) {
-                        $isLandlordSigned = true;
+        $message = NULL;
+        $downloadButton = FALSE;
+        $signButton = FALSE;
+        $showContractToolsButton = FALSE;
+        $showNegotiationButton = FALSE;
+        $showOfferAceeptRejectButton = FALSE;
+        $buisnessuserPage = FALSE;
+
+        $offer = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property', function($query) {
+                            $query->where('property_type', config('constant.inverse_property_type.Rent'));
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+                        $query->latest();
+                    }, 'rentSignatures' => function($signQuery) {
+                        $signQuery->where('user_id', Auth::id())
+                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                    }, 'tenant' => function($buyerQuery) {
+                        $buyerQuery->select('id', 'email')
+                                ->with(['user_profile', 'business_profile']);
+                    }])->first();
+
+        if (empty($offer)) {
+            return redirect()->back()->withFlashDanger('Invalid Offer.');
+        } elseif ($offer->owner_id != Auth::id()) {
+            return redirect()->back()->withFlashDanger('Unauthorized.');
+        }
+
+        if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
+            $message = "Offer Rejected by Seller";
+        } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_buyer')) {
+            $message = "Offer Rejected by Buyer";
+        } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
+            //if offer is accepted by any of parties
+            if ($offer->property_owner_user->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
+                $buisnessuserPage = TRUE;
+            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
+                //if both parties have signed the documents show download button 
+                $downloadButton = TRUE;
+            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
+                //if buyer has signed documnets but not all seller parties   
+
+                if ($offer->signatures->isNotEmpty()) {
+                    //if logged in seller has signed the document but not his parties
+                    $message = "Please wait for your co-singer's to sign the documents.";
+                } else {
+//                    if logged in user have not signed
+                    if ($offer->signatures->isEmpty() && $offer->owner_id != Auth::id()) {
+//                        if logged in user have not signed and is a cosigner
+                        $message = 'Please wait until property contract documents are prepared';
+                    } else {
+                        //show signature to seller if he has not signed all the documnets
+                        $signButton = TRUE;
                     }
                 }
-                foreach ($offer->rentSignatures as $sign) {
-                    if ($sign->user_id == $offer->buyer_id) {
-                        $isTenantSigned = true;
-                    }
+            } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
+                //if sale agrement exists and all buyers has not signed the documents
+
+                $message = "Please wait for buyer's to review & sign the contract documents.";
+            } else {
+
+                if ($offer->owner_id == Auth::id() && (empty($offer->saleAgreement) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->buyerQuestionnaire)))) {
+                    //agrement does not exist show contrat Tools button to seller
+                    $showContractToolsButton = TRUE;
+                } else {
+                    $message = 'Please wait until property contract documents are prepared';
                 }
             }
-            if (isset($offer->rentAgreement) && $offer->rentAgreement->landlord_contract_tool_status != 0) {
-                $isAgreement = true;
-            }
-            if (isset($offer->rentAgreement) && $offer->rentAgreement->landlord_contract_tool_status != 0 && $offer->rentAgreement->tenant_contract_tool_status != 0) {
-                $isBothAgreement = true;
+        } else {
+            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isEmpty()) {
+                //shoW offer accept reject negotiation
+                $showOfferAceeptRejectButton = TRUE;
+            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isNotEmpty() && $offer->sale_counter_offers->first()->user_id != Auth::id()) {
+                $showNegotiationButton = TRUE;
             }
         }
-//        dd($offer->toArray());
+
+
+
         $offerArray = [
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
@@ -606,9 +637,7 @@ class OfferController extends Controller
         $this->_forgetPropertyOffer();                              //destroy session
         $this->_setPropertyOffer($offerArray, $offer->property_id);  //set session
 
-        return view('frontend.offer.recieved_offer_view_rent', ['offer' => $offer, 'owner' => $owner, 'isSellerSigned' => $isSellerSigned,
-            'isTenantSigned' => $isTenantSigned,
-            'isBuyerSigned' => $isBuyerSigned, 'isAgreement' => $isAgreement, 'isBothAgreement' => $isBothAgreement]);
+        return view('frontend.offer.recieved_offer_view_rent', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton', 'showOfferAceeptRejectButton', 'buisnessuserPage'));
     }
 
     public function viewOffers(Request $request)

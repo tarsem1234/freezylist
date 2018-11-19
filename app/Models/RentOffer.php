@@ -9,6 +9,7 @@ class RentOffer extends Model
 {
 
     use SoftDeletes;
+
     protected $table = "rent_offers";
 
     public function property()
@@ -25,15 +26,7 @@ class RentOffer extends Model
     {
         return $this->belongsTo('App\Models\Access\User\User', 'buyer_id');
     }
-    public function seller()
-    {
-        return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
-    }
 
-    public function buyer()
-    {
-        return $this->belongsTo('App\Models\Access\User\User', 'buyer_id');
-    }
     public function landlord()
     {
         return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
@@ -46,27 +39,27 @@ class RentOffer extends Model
 
     public function rent_counter_offers()
     {
-        return $this->hasMany('App\Models\CounterRentOffer','rent_offer_id');
+        return $this->hasMany('App\Models\CounterRentOffer', 'rent_offer_id');
     }
 
     public function landlordQuestionnaire()
     {
-        return $this->hasOne('App\Models\LandlordQuestionnaire','offer_id');
+        return $this->hasOne('App\Models\LandlordQuestionnaire', 'offer_id');
     }
+
     public function tenantQuestionnaire()
     {
-        return $this->hasOne('App\Models\TenantQuestionnaire','rent_offer_id');
+        return $this->hasOne('App\Models\TenantQuestionnaire', 'rent_offer_id');
     }
+
     public function rentAgreement()
     {
-        return $this->hasOne('App\Models\RentAgreement','rent_offer_id');
+        return $this->hasOne('App\Models\RentAgreement', 'rent_offer_id');
     }
-    public function signatures()
-    {
-        return $this->hasMany('App\Models\Signature','offer_id');
-    }
+
     public function rentSignatures()
     {
-        return $this->hasMany('App\Models\RentSignature','offer_id');
+        return $this->hasMany('App\Models\RentSignature', 'offer_id');
     }
+
 }
