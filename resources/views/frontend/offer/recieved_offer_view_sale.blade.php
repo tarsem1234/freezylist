@@ -115,7 +115,7 @@
                         @endif
 
                         @if($downloadButton == TRUE)
-                        <a href="{{route('frontend.receivedDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                        <a href="{{route('frontend.sentDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                         @endif
 
                         <a href="{{route('frontend.recieved.offers')}}" type="button" class="btn btn-default submit mar-left">Back</a>

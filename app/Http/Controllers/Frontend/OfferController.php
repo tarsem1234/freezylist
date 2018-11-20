@@ -680,7 +680,29 @@ class OfferController extends Controller
                 if (!empty($saleOffer)) {
                     if (SaleOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
 
-                        $saleOffer->buyer->notify(new OfferShowsAcceptance($saleOffer->buyer));
+//                        $saleOffer->buyer->notify(new OfferShowsAcceptance($saleOffer));
+                        $buyerName = getFullName($saleOffer->buyer);
+                        $to = $saleOffer->buyer->email;
+                        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $saleOffer->id,
+                            'type' => config('constant.property_type.' . $saleOffer->property->property_type),
+                            'property_id' => $saleOffer->property->id,
+                            'owner_id' => $saleOffer->owner_id]);
+                        $propertyLink = route('frontend.propertyDetails', $saleOffer->property->id);
+
+                        $emailBody = "Your offer has been accepted. Please wait for the Seller to make Contract Tool. To view offer click here." . $viewOfferLink;
+                        $emailSubject = "Freezylist : Reply For Your Sent Offer";
+                        try {
+                            Mail::send('frontend.offer.accept_mail_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                                'propertyLink' => $propertyLink,
+                                'buyerName' => $buyerName], function($mg) use($to, $emailSubject) {
+                                $mg->to($to)->subject($emailSubject);
+                            });
+                        } catch (Exception $e) {
+                            Log::error('failed to send email on offer acceptance having error message' . $e->getMessage());
+                        }
+                    //Save auto email logs.
+                        $saveLog = new EmailLogService();
+                        $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $saleOffer->property->property_type), url()->previous());
 
                         return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                     }

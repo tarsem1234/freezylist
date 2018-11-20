@@ -160,36 +160,36 @@ class ContractToolBuyerController extends Controller
 
     public function advisoryToBuyersAndSellersThankYouBuyer()
     {
-        $propertyData = Session::get('PROPERTY');
-        $property = Property::where('id', $propertyData)
-                ->with('architechture')
-                ->first();
-        if ($property->architechture->year_built < config('constant.year_built')) {
-//            Session::put('leadBuyer',true); 
-            return redirect()->route('frontend.thankYouLeadBased');
-        }
         return view('frontend.contract_tools.sale.buyer.advisory_to_buyers_and_sellers_thank_you_buyer');
     }
 
     public function vaThankYouForBuyer()
     {
         $offerData = Session::get('OFFER');
-        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
-        $sellerQues = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
-        if (Session::get('leadBased') == true) {
-            if ($sellerQues->houseowners_associations == 1 && $postClosingQuestion) {
-                return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
-            }
-            return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
-        }
+        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         $propertyId = Session::get('PROPERTY');
         $property = Property::where('id', $propertyId)->with('architechture')->first();
-        if ($property->architechture['year_built'] < config('constant.year_built')) {
+        if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
             return redirect()->route('frontend.thankYouLeadBased');
         }
+        if ($buyerQues->using_VA_or_FHA == 1 ) {
+            return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
+        }
+
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
     }
 
+    public function checkPostClosing()
+    {
+        Session::forget('lead');
+        $offerData = Session::get('OFFER');
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+        if($postClosingQuestion){
+            return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
+        }
+        return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+
+    }
     public function saveLeadBasedPaintHazardsBuyer(Request $request)
     {
         $epa = [1, 2];

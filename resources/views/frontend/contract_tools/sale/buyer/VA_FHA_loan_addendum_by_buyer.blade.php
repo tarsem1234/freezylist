@@ -65,7 +65,7 @@
                                 </div><!--col-md-12-->
                             </div>
                            <div class="btns-green-blue col-lg-12">
-                                <a href="{{route('frontend.vaThankYouForBuyer')}}" class="btn btn-blue">Next</a>
+                                <a href="{{route('frontend.checkPostClosing')}}" class="btn btn-blue">Next</a>
                             </div><!--</btns-green-blue>-->
                         </form>
                     </div>

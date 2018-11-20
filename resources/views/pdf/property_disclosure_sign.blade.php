@@ -3620,7 +3620,7 @@
                 <p class="offer-text">Buyer understands that this Disclosure is not intended as a substitute for any inspection, and that buyer has a responsibility to pay diligent attention to and inquire about defects which are evident by careful observation. Buyer acknowledges receipt of a copy of this Disclosure. </p>
             </div>
         </div>
-         @include('pdf.signature_common');
+         @include('pdf.signature_common')
     </main>
 </body>
 </html>        

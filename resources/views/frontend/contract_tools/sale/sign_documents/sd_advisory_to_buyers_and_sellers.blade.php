@@ -75,7 +75,6 @@
     });
     
     function addSignature(id){
-        alert('fff');
         $.ajax({
             type: "post",
             url: "{{ route('frontend.advisorySignature') }}",
