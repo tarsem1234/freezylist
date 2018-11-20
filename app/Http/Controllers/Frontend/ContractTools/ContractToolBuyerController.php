@@ -170,10 +170,15 @@ class ContractToolBuyerController extends Controller
         $propertyId = Session::get('PROPERTY');
         $property = Property::where('id', $propertyId)->with('architechture')->first();
         if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
+            Session::put('lead',true);
             return redirect()->route('frontend.thankYouLeadBased');
         }
         if ($buyerQues->using_VA_or_FHA == 1 ) {
             return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
+        }
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+        if($postClosingQuestion){
+            return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
         }
 
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
@@ -188,7 +193,6 @@ class ContractToolBuyerController extends Controller
             return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
         }
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
-
     }
     public function saveLeadBasedPaintHazardsBuyer(Request $request)
     {
@@ -212,7 +216,6 @@ class ContractToolBuyerController extends Controller
 
             return redirect()->route('frontend.thankyouPdBuyer');
         }
-
         return redirect()->back();
     }
 
@@ -351,7 +354,23 @@ class ContractToolBuyerController extends Controller
 
     public function sdThankYouBuyerNecessaryForms()
     {
-        return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_buyer_necessary_forms');
+        $offerData = Session::get('OFFER');
+        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
+        if ($buyerQues->using_VA_or_FHA == 1 ) {
+            return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_buyer_necessary_forms');
+        }
+
+        return redirect()->route('frontend.checkSignaturePostClosingbuyer');
+    }
+    public function checkSignaturePostClosingBuyer()
+    {
+        Session::forget('lead');
+        $offerData = Session::get('OFFER');
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+        if($postClosingQuestion){
+            return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
+        }
+        return view('frontend.contract_tools.sale.sign_documents.sd_post_closing_thankyou_by_buyer');
     }
 
     public function sdVaFhaloanAddendumByBuyer()
@@ -383,7 +402,10 @@ class ContractToolBuyerController extends Controller
         if($buyerQuestionnaire->using_VA_or_FHA == 1){
             return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
         }
-        return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
+        if(QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->exists()){
+            return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
+        }
+        return view('frontend.contract_tools.sale.sign_documents.sd_va_thank_you_for_buyer');
     }
 
     public function thankYouAcceptOffer()
@@ -405,14 +427,20 @@ class ContractToolBuyerController extends Controller
 
     public function sdThankYouBuyerForPd()
     {
-//        if (Session::get('leadBased') == true) {
-//
-//            return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
-//        }
+        $offerData = Session::get('OFFER');
+        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
-//        if ($property->architechture['year_built'] < config('constant.year_built')) {
-//            return redirect()->route('frontend.thankYouLeadBased');
-//        }
+        if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
+            Session::put('lead',true);
+            return redirect()->route('frontend.sdThankYouBuyerForPd');
+        }
+        if ($buyerQues->using_VA_or_FHA == 1 ) {
+            return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_buyer_necessary_forms');
+        }
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+        if($postClosingQuestion){
+            return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
+        }
 
         return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd', compact('property'));
     }
@@ -777,6 +805,7 @@ class ContractToolBuyerController extends Controller
                         }, 'signatures' => function($signQuery) {
                             $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
                         }])->first(['id', 'property_id', 'sender_id', 'owner_id', 'seller_signature']);
+
             if (!empty($offer)) {
                 if ($offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.No')) {
                     $this->_updateAgrementStatusSeller($offer->id);
@@ -784,9 +813,6 @@ class ContractToolBuyerController extends Controller
                     $partners = explode(",", $offer->sellerQuestionnaire->partners);
                     $partners = array_filter($partners);
                     $total = count($partners) + 1;
-
-                    dump($total);
-                    dump($offer->signatures->count());
 
                     if ($total == $offer->signatures->count()) {
                         $this->_updateAgrementStatusSeller($offer->id);
@@ -803,7 +829,7 @@ class ContractToolBuyerController extends Controller
     private function _updateAgrementStatusSeller($offerId)
     {
         SaleOffer::where('id', $offerId)->update(['seller_signature' => config('constant.offer_signature.true'), 'closed' => config('constant.offer_open_close.close')]);
-        Property::where('id', $offerId)->update(['status', config('constant.inverse_property_status.Sold')]);
+        Property::where('id', $offerId)->update(['status'=> config('constant.inverse_property_status.Sold')]);
         return true;
     }
 

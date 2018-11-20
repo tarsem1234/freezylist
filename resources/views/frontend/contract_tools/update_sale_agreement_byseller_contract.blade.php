@@ -203,15 +203,16 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12">
                         <div class="checkbox">
-                            <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php if (isset($addendas) && $addendas) {
+                            <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')) {
+                                     dd('in');
                                     ?>
                                            checked="checked"
                                            <?php
                                         }
                                      }
-                                  } elseif(isset($offer->property) && $offer->property->architechture->built_year <= 1978){
+                                  } elseif(isset($offer->property) && $offer->property->architechture->year_built <= 1978){
                                       ?>
                                            checked="checked"
                                  <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')}}" name="addenda[]" id="addenda">
@@ -221,7 +222,7 @@
                      <div class="col-md-12">
                         <div class="checkbox">
                            <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php
-                           if (isset($addendas) && $addendas) {
+                           if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')) {
                                     ?>
@@ -238,7 +239,19 @@
                      </div><!--col-md-12-->
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
-                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" value="{{config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')}}" name="addenda[]" id="Addendum">
+                           <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php
+                           if (isset($addendas) && $addendas['0'] != '') {
+                              foreach ($addendas as $addenda) {
+                                 if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')) {
+                                    ?>
+                                           checked="checked"
+                                           <?php
+                                        }
+                                     }
+                                  }elseif(isset($offer->buyerQuestionnaire) && $offer->buyerQuestionnaire->using_VA_or_FHA==1){
+                                      ?>
+                                           checked="checked"
+                                 <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.VA/FHA Loan Addendum')}}" name="addenda[]" id="Addendum">
                            <label for="Addendum">VA/FHA Loan Addendum<b> (required if sale involves VA or FHA financing)</b> </label>
                         </div>
                      </div><!--col-md-12-->
@@ -251,7 +264,7 @@
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                            <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php
-                           if (isset($addendas) && $addendas) {
+                           if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Addendum')) {
                                     ?>
@@ -269,7 +282,7 @@
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                            <input type="checkbox" class="styled-checkbox add_attach" <?php
-                           if (isset($addendas) && $addendas) {
+                           if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Other')) {
                                     ?>
@@ -294,7 +307,7 @@
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                            <input type="checkbox" class="styled-checkbox add_attach" name="addenda[]" id="Range" disabled="disabled" <?php
-                           if (isset($addendas) && $addendas) {
+                           if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Tennessee Residential Property Condition Disclosure')) {
                                     ?>
