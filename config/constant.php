@@ -316,7 +316,7 @@ return[
         2 => 'rejected_by_landlord',
         3 => 'rejected_by_buyer'
     ],
-    'inverse_offer_status' => [
+    'inverse_rent_offer_status' => [
         'pending' => 0,
         'accepted' => 1,
         'rejected_by_landlord' => 2,

@@ -286,15 +286,15 @@ class OfferController extends Controller
             return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
         }
 
-        if ($offer->status == config('constant.inverse_offer_status.rejected_by_landlord')) {
+        if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
             $message = "Offer Rejected by Landlord";
-        } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_tenant')) {
+        } elseif ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_tenant')) {
             if ($offer->sender_id == Auth::id()) {
                 $message = "Offer Rejected by You";
             } else {
                 $message = "Offer Rejected by Tenant";
             }
-        } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
+        } elseif ($offer->status == config('constant.inverse_rent_offer_status.accepted')) {
             //if offer is accepted by any of parties
             if ($offer->landlord->hasRole(config('constant.inverse_user_type.Business'))) {
                 $message = "Your offer is accepted. Landlord will contact you for further process.";
@@ -326,7 +326,7 @@ class OfferController extends Controller
                 $message = 'Please wait until rent agreement documents are prepared';
             }
         } else {
-            if ($offer->buyer_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending')) {
+            if ($offer->buyer_id == Auth::id() && $offer->status == config('constant.inverse_rent_offer_status.pending')) {
                 if ($offer->rent_counter_offers->isEmpty()) {
                     $message = 'Please wait for landlord to take appropraite action on your offer.';
                 } else if ($offer->rent_counter_offers->isNotEmpty() && $offer->rent_counter_offers->first()->user_id != Auth::id()) {
