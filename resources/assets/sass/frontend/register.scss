@@ -60,12 +60,10 @@
     .files {
         min-width: 264px;
         float: left;
-
-    }
-    .files {
         opacity: 1;
         position: relative;
         z-index: 1;
+        padding-left: 27px;
     }
 }
 @media screen and (max-width: 767px) {
@@ -78,7 +76,7 @@
                 font-size: 36px !important;
                 padding: 60px 20px !important;
             }
-        } 
+        }
     }
 }
 @media screen and (max-device-width: 520px) {

@@ -170,8 +170,9 @@ class ContractToolBuyerController extends Controller
         $propertyId = Session::get('PROPERTY');
         $property = Property::where('id', $propertyId)->with('architechture')->first();
         if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
+
             Session::put('lead',true);
-            return redirect()->route('frontend.thankYouLeadBased');
+            return redirect()->route('frontend.thankYouLeadBasedBuyer');
         }
         if ($buyerQues->using_VA_or_FHA == 1 ) {
             return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
@@ -183,6 +184,10 @@ class ContractToolBuyerController extends Controller
 
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
     }
+    public function thankYouLeadBasedBuyer()
+    {
+        return view('frontend.contract_tools.thank_you_lead_based_buyer');
+    }
 
     public function checkPostClosing()
     {
@@ -193,6 +198,26 @@ class ContractToolBuyerController extends Controller
             return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
         }
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+    }
+    public function leadBasedPaintHazardsBuyer($id = null)
+    {
+        $offerData = Session::get('OFFER');
+        if ($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type', 1)) {
+            $property = true;
+            $offer = Property::where('id', $id)
+                    ->select('id', 'lead_based', 'lead_based_report', 'user_id')
+                    ->first();
+            return view('frontend.contract_tools.lead_based_paint_hazards_buyer', compact('offer', 'property'));
+        } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
+                        ->where('user_id', Auth::id())
+                        ->where('property_type', 2)) {
+            $offer = SaleOffer::where('id', $offerData['offer_id'])
+                            ->with(['property' => function($query) {
+                                    $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                                }])->first();
+            return view('frontend.contract_tools.lead_based_paint_hazards_buyer', compact('offer'));
+        }
+        return redirect()->back()->with(['flash_danger' => 'Something went wrong']);
     }
     public function saveLeadBasedPaintHazardsBuyer(Request $request)
     {

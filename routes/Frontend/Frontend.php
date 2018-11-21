@@ -165,6 +165,7 @@ Route::group(['middleware' => 'auth'], function () {
         // independent from contract tools
         Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
         Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
+        Route::get('lead-based-paint-hazards-buyer/{id?}', 'ContractToolSellerController@leadBasedPaintHazardsBuyer')->name('leadBasedPaintHazardsBuyer');
         Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
         Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
 
@@ -228,6 +229,7 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@advisoryToBuyersAndSellersThankYouBuyer')->name('advisoryToBuyersAndSellersThankYouBuyer');
                 Route::get('advisory-to-buyers-and-sellers', 'ContractToolBuyerController@advisoryToBuyersAndSellers')->name('advisoryToBuyersAndSellers');
                 Route::get('VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@vaFhaloanAddendumByBuyer')->name('vaFhaloanAddendumByBuyer');
+                Route::get('thank-you-lead-based-buyer', 'ContractToolBuyerController@thankYouLeadBasedBuyer')->name('thankYouLeadBasedBuyer');
 
                 Route::post('store-question-set-for-buyer/{id?}', 'ContractToolBuyerController@storeQuestionSetForBuyer')->name('storeQuestionSetForBuyer');
                 //sign documents buyer

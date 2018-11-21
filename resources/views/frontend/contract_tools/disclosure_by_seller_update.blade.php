@@ -13,7 +13,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
                     <div class="heading-text">
-                        <h2>Property Condition Disclosure</h2>
+                        <h2>Step 5 of 6: Property Condition Disclosure</h2>
                     </div>
                     <div class="para-text row mar-top">
                         <?php if (isset($property)) { ?>

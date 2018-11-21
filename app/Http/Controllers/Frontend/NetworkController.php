@@ -161,9 +161,14 @@ class NetworkController extends Controller
                     ->with(['user_profile' => function($query) {
                             $query->with('user_interests');
                         }])->first();
-            $network = Network::where('from_user_id', Auth::id())
-                    ->where('to_user_id', $id)->first();
-
+            $network = Network::where(function($query) use($id){
+                $query->where('from_user_id', Auth::id())
+                    ->where('to_user_id', $id);
+            })->orWhere(function($query) use($id){
+                $query->where('from_user_id', $id)
+                    ->where('to_user_id', Auth::id());
+            })->first();
+            
             $userRating      = $user->ratings()->where('from_user_id', Auth::id())->first();
             $recommended     = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
             $recommendations = Recommendation::where(['user_id' => $id])->get()->count();

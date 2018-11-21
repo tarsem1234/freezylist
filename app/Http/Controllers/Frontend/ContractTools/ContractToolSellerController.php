@@ -655,7 +655,8 @@ class ContractToolSellerController extends Controller
 
     public function thankYouLeadBased()
     {
-        return view('frontend.contract_tools.thank_you_lead_based');
+//        return view('frontend.contract_tools.thank_you_lead_based');
+        return view('frontend.contract_tools.thank_you_lead_based_seller');
     }
 
     public function leadBasedPaintHazards($id = null)
@@ -674,7 +675,7 @@ class ContractToolSellerController extends Controller
                             ->with(['property' => function($query) {
                                     $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
                                 }])->first();
-            return view('frontend.contract_tools.lead_based_paint_hazards', compact('offer'));
+            return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer'));
         }
         return redirect()->back()->with(['flash_danger' => 'Something went wrong']);
     }

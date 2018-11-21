@@ -11,13 +11,6 @@
             @include('frontend.includes.sidebar')
          </div>
          <div class="col-md-9 col-sm-8">
-             @if(isset($offer) && ($offer->owner_id == Auth::id() || (isset($property) && $property)))
-             @if(isset($property) && $property)
-            {{ Form::open(['route' => ['frontend.saveLeadBasedPaintHazards',$offer->id],'role' => 'form', 'method' => 'post']) }}
-            @else
-            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazards','role' => 'form', 'method' => 'post']) }}
-            @endif
-            @endif
             <div class="nested-div register-page">
                <div class="heading-text">
                   <h2>Lead-Based Paint Hazards</h2>
@@ -25,7 +18,7 @@
                <div class="para-text row">
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h4 class="first-child">1. Lead Warning Statement</h5><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
+                        <h4 class="first-child">1. Lead Warning Statement</h4><p>Every purchaser of any interest in residential real property on which a residential dwelling was built prior to 1978 is notified that such property may present exposure to lead from lead-based paint that may place young children at risk of developing lead poisoning. Lead poisoning in young children may produce permanent neurological damage, including learning disabilities, reduced intelligence quotient, behavioral problems, and impaired memory. Lead poisoning also poses a particular risk to pregnant women. The seller of any interest in residential real property is required to provide the buyer with any information on lead-based paint hazards from risk assessments or inspections in the seller's possession and notify the buyer of any known lead-based paint hazards. A risk assessment or inspection for possible lead-based paint hazards is recommended prior to purchase.<br>
                            <i><b>Please note seller's disclosure obligations under 42 U.S.C. 4852d.</b></i></p>
                      </div><!--col-md-12-->
                   </div>
@@ -76,9 +69,6 @@
                      </div>
                       @endif
                   </div><!--col-md-12-->
-            @if(isset($offer) && ($offer->owner_id == Auth::id() || $offer->user_id == Auth::id()))
-            {{Form::close()}}
-            @endif
              @if(isset($offer) && $offer->sender_id == Auth::id())
             {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsBuyer','role' => 'form', 'method' => 'post']) }}
             @endif

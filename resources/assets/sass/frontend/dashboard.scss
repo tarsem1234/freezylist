@@ -374,11 +374,13 @@ body {
     }
     .change-pic{
         position: relative;
+         width: 150px;
+    margin: 0px auto;
     }
     .change-pic-button {
-        position: absolute;
+        position: absolute; 
         border: 0;
-        left: 56%;
+        left: 118px;
         bottom: 15px; 
         .pic-button{
             background: #25bbe2;
@@ -1153,11 +1155,6 @@ td, tr{
 
 /*************************** responsive-css ****************************/  
 @media screen and (max-width: 767px) {
-    .profile-view{
-        .change-pic-button { 
-            left:56%; 
-        }
-    }
     .offers-page {
         margin-top: 30px;
         .bottom_btns {
@@ -1191,7 +1188,15 @@ td, tr{
         }  
     }
 } 
+@media screen and (min-width: 1200px) { 
+    .detail-page-width{
+        max-width: 1170px;
+    }
+}
 @media screen and (max-width: 1200px) {
+    .detail-page-width{
+        max-width: 1170px;
+    }
     .learning-center.learning_topic_single {
         .learning-topics {
             .l-topic-btns {
@@ -1238,11 +1243,6 @@ td, tr{
             text-align: center;
         } 
     } 
-    .profile-view{
-        .change-pic-button {
-            left: 59%; 
-        }
-    } 
     .listing{
         .listing-div-img { 
             padding: 0;
@@ -1257,13 +1257,6 @@ td, tr{
             } 
         }
     }  
-}
-@media screen and (max-width: 520px) {
-    .profile-view{
-        .change-pic-button {
-            left: 61%;
-        }
-    } 
 }
 @media screen and (max-width: 420px) {
     .listing{
@@ -1282,11 +1275,6 @@ td, tr{
             padding: 15px 15px;
             font-size: 12px;  
         } 
-    }
-    .profile-view{
-        .change-pic-button { 
-            left: 64%;
-        }
     }
 
 }

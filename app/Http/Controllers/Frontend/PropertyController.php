@@ -365,15 +365,15 @@ class PropertyController extends Controller
                 if (!$isCounty) {
                     $isCounty = new County;
                     $isCounty->state_id = $isState->id;
-                    $isCounty->city = $data['county'];
+                    $isCounty->county = $data['county'];
                     $isCounty->save();
                 }
             }
             $isZip = ZipCode::where('zipcode', $data['zip'])->where('city_id', $isCity->id)->first();
             if (!$isZip) {
                 $isZip = new ZipCode;
-                $isZip->state_id = $isCity->id;
-                $isZip->city = $data['zipcode'];
+                $isZip->city_id = $isCity->id;
+                $isZip->zipcode = $data['zipcode'];
                 $isZip->latitude = $data['latitude'];
                 $isZip->longitude = $data['longitude'];
                 $isZip->save();

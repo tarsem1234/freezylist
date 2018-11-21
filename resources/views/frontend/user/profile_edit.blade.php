@@ -34,9 +34,11 @@
                                 <div id="target" style="display:none;" class="row mr-top">
                                     <form id="imageform" method="post" files="true" enctype="multipart/form-data" action="{{ route('frontend.profile.image') }}">
                                         <div class="form-group  file-upload">
-                                            <div class="files upload-img-area">   
-                                                <input type="file" name="profile_image" id="profile_image" class="form-control more-option files">
-                                                <div class="file-upload__input">Browser</div>
+                                            <div class="image-holder-col">
+                                                <div class="new-img-area file-upload">
+                                                    <input class="form-control more-option files" id="upload_photo0" type="file" name="profile_image" aria-required="true" />
+                                                    <div class="file-upload__input">Browse</div>
+                                                </div>
                                             </div>
                                         </div>
                                     </form>
@@ -229,7 +231,7 @@
 
                             <div class="form-group">
                                 <div class="">
-                                    <p class="no-padding">(Pleaseenter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                                    <p class="no-padding">(Please enter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
                                 </div>
                             </div>
                             <div class="form-group">
@@ -388,6 +390,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         }
         ;
     });
+});
+$(document).on('click', '.file-upload__input', function () {
+    $(this).prev('.files').trigger('click');
 });
 </script>
 @endsection

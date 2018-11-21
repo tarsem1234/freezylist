@@ -159,6 +159,10 @@
                         <div id="ere-overview" class="tab-pane fade in active">                           
                             <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                                 <tbody>
+                                    <tr>
+                                        <th class="table-heading">Website Link</th>
+                                        <td><a href="{{ 'http://www.'. $vacation->property_web_link??"#" }}">{{ $vacation->property_web_link??"NA" }}</a></td>
+                                    </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Beds</th>
                                         <td>{{ config('constant.beds.'.$vacation->bedrooms)??"NA" }}</td>

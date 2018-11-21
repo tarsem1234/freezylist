@@ -53,6 +53,13 @@
       @yield('before-scripts')
       {{ Html::script(mix('js/frontend.js')) }}
       @yield('after-scripts')
+      <script>
+        $(document).ready(function () {
+          $(':input[type=number]').on('mousewheel', function (e) {
+              $(this).blur();
+          });
+      });
+      </script>
    </body>
 
 </html>

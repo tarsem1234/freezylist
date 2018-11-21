@@ -165,8 +165,7 @@
                             <!-- END MENU -->
 
                             <div class="btns-green-blue text-center">
-                                <?php if ($network) { ?>
-                                    <?php
+                                <?php if ($network) {
                                     if ($network->status != config('constant.inverse_network_request.pending')) {
                                         ?>
                                         <a type="button"class="button btn btn-blue">Friend</a>
