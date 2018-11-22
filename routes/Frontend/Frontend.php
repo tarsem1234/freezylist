@@ -165,7 +165,7 @@ Route::group(['middleware' => 'auth'], function () {
         // independent from contract tools
         Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
         Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
-        Route::get('lead-based-paint-hazards-buyer/{id?}', 'ContractToolSellerController@leadBasedPaintHazardsBuyer')->name('leadBasedPaintHazardsBuyer');
+        Route::get('lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@leadBasedPaintHazardsBuyer')->name('leadBasedPaintHazardsBuyer');
         Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
         Route::post('save-lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@saveLeadBasedPaintHazardsBuyer')->name('saveLeadBasedPaintHazardsBuyer');
 
@@ -223,6 +223,7 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@thankyouPurchaseAgreementByBuyer')->name('thankyouPurchaseAgreementByBuyer');
                 Route::get('purchase-agreement-by-buyer', 'ContractToolBuyerController@purchaseAgreementByBuyer')->name('purchaseAgreementByBuyer');
                 Route::get('va-thank-you-for-buyer', 'ContractToolBuyerController@vaThankYouForBuyer')->name('vaThankYouForBuyer');
+                Route::get('lead-thank-you-for-buyer', 'ContractToolBuyerController@checkVaFhaBuyer')->name('checkVaFhaBuyer');
                 Route::get('va-fha-thank-you-for-buyer', 'ContractToolBuyerController@checkPostClosing')->name('checkPostClosing');
                 Route::get('post-closing-occupancy-agreement-by-buyer', 'ContractToolBuyerController@postClosingOccupancyAgreementByBuyer')->name('postClosingOccupancyAgreementByBuyer');
                 Route::get('post-closing-thankyou-by-buyer', 'ContractToolBuyerController@postClosingThankyouByBuyer')->name('postClosingThankyouByBuyer');
@@ -236,14 +237,16 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('sd-advisory-to-buyers-and-sellers-thank-you-buyer', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellersThankYouBuyer')->name('sdAdvisoryToBuyersAndSellersThankYouBuyer');
                 Route::get('sd-summary-key-terms-for-buyer', 'ContractToolBuyerController@sdSummaryKeyTermsForBuyer')->name('sdSummaryKeyTermsForBuyer');
                 Route::get('sd-thank-you-buyer-for-pd', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
+                Route::get('sd-thank-you-buyer-for-pd-va-fha', 'ContractToolBuyerController@sdThankYouBuyerForPd')->name('sdThankYouBuyerForPd');
                 Route::get('sd-advisory-to-buyers-and-sellers', 'ContractToolBuyerController@sdAdvisoryToBuyersAndSellers')->name('sdAdvisoryToBuyersAndSellers');
                 Route::get('sd-thankyou-purchase-agreement-by-buyer', 'ContractToolBuyerController@sdThankyouPurchaseAgreementByBuyer')->name('sdThankyouPurchaseAgreementByBuyer');
                 Route::get('sd-lead-based-paint-hazards-update-by-buyer', 'ContractToolBuyerController@sdLeadBasedPaintHazardsUpdateByBuyer')->name('sdLeadBasedPaintHazardsUpdateByBuyer');
+                Route::get('sd-va-fha-thank-you-buyer', 'ContractToolBuyerController@sdCheckVaFha')->name('sdCheckVaFha');
                 Route::get('sd-VA-FHA-loan-addendum-by-buyer', 'ContractToolBuyerController@sdVaFhaloanAddendumByBuyer')->name('sdVaFhaloanAddendumByBuyer');
                 Route::get('sd-va-fha-thank-you-for-buyer', 'ContractToolBuyerController@sdVaFhaThankYouForBuyer')->name('sdVaFhaThankYouForBuyer');
                 Route::get('sd-post-closing-occupancy-agreement-by-buyer', 'ContractToolBuyerController@sdPostClosingOccupancyAgreementByBuyer')->name('sdPostClosingOccupancyAgreementByBuyer');
                 Route::get('sd-post-closing-thankyou-by-buyer', 'ContractToolBuyerController@sdPostClosingThankyouByBuyer')->name('sdPostClosingThankyouByBuyer');
-                Route::get('sd-post-closing-thankyou-buyer', 'ContractToolBuyerController@checkSignaturePostClosingBuyer')->name('checkSignaturePostClosingBuyer');
+                Route::get('sd-post-closing-thankyou-buyer', 'ContractToolBuyerController@sdCheckSignaturePostClosingBuyer')->name('sdCheckSignaturePostClosingBuyer');
                 Route::get('sd-thank-you-buyer-necessary-forms', 'ContractToolBuyerController@sdThankYouBuyerNecessaryForms')->name('sdThankYouBuyerNecessaryForms');
                 Route::get('sd-sale-agreement-review-by-buyer', 'ContractToolBuyerController@sdSaleAgreementReviewByBuyer')->name('sdSaleAgreementReviewByBuyer');
                 Route::get('sd-update-sale-agreement-buyer', 'ContractToolBuyerController@sdUpdateSaleAgreementBuyer')->name('sdUpdateSaleAgreementBuyer');
@@ -266,7 +269,8 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('sd-thank-you-seller-necessary-forms', 'ContractToolSellerController@sdThankYouSellerNecessaryForms')->name('sdThankYouSellerNecessaryForms');
                 Route::get('sd-va-fha-thank-you-for-seller', 'ContractToolSellerController@sdVaFhaThankYouForSeller')->name('sdVaFhaThankYouForSeller');
                 Route::get('sd-VA-FHA-loan-addendum-by-seller', 'ContractToolSellerController@sdVaFhaloanAddendumBySeller')->name('sdVaFhaloanAddendumBySeller');
-                Route::get('sd-post-closing-thankyou-seller', 'ContractToolSellerController@checkSignaturePostClosingSeller')->name('checkSignaturePostClosingSeller');
+                Route::get('sd-va-fha-thank-you-seller', 'ContractToolSellerController@sdCheckVaFhaSeller')->name('sdCheckVaFhaSeller');
+                Route::get('sd-post-closing-thankyou-seller', 'ContractToolSellerController@sdCheckSignaturePostClosingSeller')->name('sdCheckSignaturePostClosingSeller');
                 Route::get('sd-post-closing-occupancy-agreement-by-seller', 'ContractToolSellerController@sdPostClosingOccupancyAgreementBySeller')->name('sdPostClosingOccupancyAgreementBySeller');
                 Route::get('sd-post-closing-thankyou-by-seller', 'ContractToolSellerController@sdPostClosingThankyouBySeller')->name('sdPostClosingThankyouBySeller');
                 Route::get('sd-sale-agreement-review-by-seller', 'ContractToolSellerController@sdSaleAgreementReviewBySeller')->name('sdSaleAgreementReviewBySeller');

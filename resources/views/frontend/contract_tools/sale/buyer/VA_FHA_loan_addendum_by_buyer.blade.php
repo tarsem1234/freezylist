@@ -13,7 +13,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
-                        <h2>VA-FHA Loan Addendum</h2>
+                        <h2>STEP 4 OF 6: VA-FHA Loan Addendum</h2>
                     </div>
                     <div class="para-text row mar-top">                         
                         <form>

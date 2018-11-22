@@ -27,6 +27,7 @@ class SaleAgreementLandlordMailing extends Mailable
     public $userName;
     public $view;
     public $signupLink;
+    public $partner;
 
     /**
      * SendContact constructor.
@@ -36,7 +37,7 @@ class SaleAgreementLandlordMailing extends Mailable
     public function __construct($to, $userName, $sender, $emailSubject,
                                 $emailBody = null, $viewOfferLink = null,
                                 $propertyLink = null, $view = null,
-                                $signupLink = null)
+                                $signupLink = null,$partner=null)
     {
         $this->sender        = $sender;
         $this->emailSubject  = $emailSubject;
@@ -47,6 +48,7 @@ class SaleAgreementLandlordMailing extends Mailable
         $this->userName      = $userName;
         $this->view          = $view;
         $this->signupLink    = $signupLink;
+        $this->partner       = $partner;
     }
 
     /**
@@ -62,6 +64,7 @@ class SaleAgreementLandlordMailing extends Mailable
                 ->view($this->view,
                     ['updated' => $this->emailBody,
                     'propertyLink' => $this->propertyLink,
+                    'partner' => $this->partner,
                     'viewOfferLink' => $this->viewOfferLink]);
     }
 }

@@ -18,6 +18,6 @@ class LandlordQuestionnaire extends Model
         return $this->belongsTo('App\Models\RentOffer','offer_id');
     }
     public function user() {
-        return $this->belongsTo('App\Models\Access\User\User');
+        return $this->belongsTo('App\Models\Access\User\User', 'user_id');
     }
 }

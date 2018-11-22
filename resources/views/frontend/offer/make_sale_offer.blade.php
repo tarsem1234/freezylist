@@ -59,7 +59,9 @@
                                 <p for="fixed_amount" class="col-sm-12 offer-text">(Usually &lt; 1% of Selling Price)</p>
                             </div>    
                         </div> 
-
+                        @if(count($errors->get('percentage_of_price')) > 0 || count($errors->get('fixed_amount')) > 0)
+                        <span class="backend-errors alert-danger">{{ $errors->first('percentage_of_price') }}</span>
+                        @endif
                         <div class="form-group">
                             <p class="col-sm-12 offer-text">Closing Cost Assistance may be requested by Buyers to offset the administrative fees at Closing (Upon Ownership Transfer). Helpful Hint! - Asking for Closing Cost Assistance is essentially reducing your offer
                                 price.</p>
@@ -81,7 +83,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="col-sm-12">
                             <div class="form-group">                             
                                 <p> Contingencies are special contract requirements which need to be met in order for this transaction to be completed. Helpful Hint! –If you require bank financing and are not currently pre-qualified for a loan, you should speak with a lender before entering any contracts for real estate!</p>
@@ -178,7 +180,14 @@
 @section('after-scripts')
 <script>
 $(document).ready(function () {
-    
+
+    $("#percentage_of_price, #fixed_amount").keyup(function (e) {
+        var otherField = e.target.id == 'fixed_amount' ? 'percentage_of_price' : 'fixed_amount';
+        if ($('#' + otherField).val() != '')
+            $('#' + e.target.id).val("");
+        $('form').valid();
+    });
+
     $('form').validate({
         rules: {
             closing_cost_requested: {
@@ -188,29 +197,21 @@ $(document).ready(function () {
                 required: true
             },
             percentage_of_price: {
-                required: function(element) {
-                    if($('.closing_cost').is(':checked') && ($('#fixed_amount').val()== '')){
-                        return true;
-                    } else {
-                        return false;
-                    }
+                required: function (element) {
+                    return $("#fixed_amount").val() == '' ? true : false;
                 }
             },
             fixed_amount: {
-                required: function(element) {
-                    if(($('.closing_cost').is(':checked')) && ($('#percentage_of_price').val()== '')){
-                        return true;
-                    } else {
-                        return false;
-                    }
+                required: function (element) {
+                    return $("#percentage_of_price").val() == '' ? true : false;
                 }
             },
             any_contingencies: {
                 required: true
             },
             contingencies_explain: {
-                required: function(element){
-                    if($('.any_cont').is(':checked')) {
+                required: function (element) {
+                    if ($('.any_cont').is(':checked')) {
                         return true;
                     } else {
                         return false;
@@ -221,8 +222,8 @@ $(document).ready(function () {
                 required: true
             },
             source_of_cash: {
-                required: function(element){
-                    if($('#cashYes').is(':checked')) {
+                required: function (element) {
+                    if ($('#cashYes').is(':checked')) {
                         return true;
                     } else {
                         return false;
@@ -237,37 +238,34 @@ $(document).ready(function () {
             percentage_of_price: "Either fill this",
             fixed_amount: "Or this"
         },
-        errorPlacement: function(error, element) 
+        errorPlacement: function (error, element)
         {
             if (element.is(":radio") && element.attr("name") === "qualification_documents") {
                 error.insertAfter(".qualification_doc_part");
-                error.css("padding-left","15px");
-            }
-            else if ( element.is(":radio") ) 
+                error.css("padding-left", "15px");
+            } else if (element.is(":radio"))
             {
-                error.appendTo( element.parents('.form-group') );
-                error.css("padding-left","15px");
-            }
-            else if ( element.is(":checkbox") ){
-                error.appendTo( element.parents('.form-group') );
-                error.css("padding-left","15px");
-            }
-            else 
+                error.appendTo(element.parents('.form-group'));
+                error.css("padding-left", "15px");
+            } else if (element.is(":checkbox")) {
+                error.appendTo(element.parents('.form-group'));
+                error.css("padding-left", "15px");
+            } else
             { // This is the default behavior 
-                error.insertAfter( element );
+                error.insertAfter(element);
             }
         }
     });
-    
-    $("form").submit(function(e){
-        if($('.i_agree').is(":checked")){
+
+    $("form").submit(function (e) {
+        if ($('.i_agree').is(":checked")) {
             $('#i_agree-error').hide();
         } else {
-            $('#i_agree-error').css("display","block");
+            $('#i_agree-error').css("display", "block");
             e.preventDefault();
         }
     });
-    
+
     $('#i_agree-label').mouseup(function () {
         if ($('.i_agree').prop("checked") == true) {
             $('#i_agree-error').css("display", "block");
@@ -275,23 +273,7 @@ $(document).ready(function () {
             $('#i_agree-error').hide();
         }
     });
-    
-    $("#percentage_of_price").keyup(function(){
-        if( $(this).val() !== '') {
-            $('#fixed_amount-error').hide();
-        } else {
-            $('#fixed_amount-error').show();
-        }
-    });
-    
-    $("#fixed_amount").keyup(function(){
-        if( $(this).val() !== '') {
-            $('#percentage_of_price-error').hide();
-        } else {
-            $('#percentage_of_price-error').show();
-        }
-    });
-    
+
     $("input[name='closing_cost_requested']").click(function () {
         if ($("#chkYes").is(":checked")) {
             $("#cost").show();
@@ -299,12 +281,12 @@ $(document).ready(function () {
             $("#cost").hide();
         }
     });
-    
-    $("#chkNo").click(function(){
-       $("#cost input").val(''); 
+
+    $("#chkNo").click(function () {
+        $("#cost input").val('');
     });
-    
-    $("#contingenciesNo").click(function(){
+
+    $("#contingenciesNo").click(function () {
         $("#contingencies_explain").val('');
     });
 

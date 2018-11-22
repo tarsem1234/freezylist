@@ -13,7 +13,7 @@
          <div class="col-md-9 col-sm-8">
             <div class="nested-div register-page">
                <div class="heading-text">
-                  <h2>Lead-Based Paint Hazards</h2>
+                  <h2>STEP 3 OF 6: Lead-Based Paint Hazards</h2>
                </div>
                <div class="para-text row">
                   <div class="form-group">

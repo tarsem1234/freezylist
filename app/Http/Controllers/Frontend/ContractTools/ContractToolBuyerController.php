@@ -165,24 +165,22 @@ class ContractToolBuyerController extends Controller
 
     public function vaThankYouForBuyer()
     {
-        $offerData = Session::get('OFFER');
-        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         $propertyId = Session::get('PROPERTY');
         $property = Property::where('id', $propertyId)->with('architechture')->first();
-        if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
-
-            Session::put('lead',true);
+        if ($property->architechture['year_built'] < config('constant.year_built')) {
             return redirect()->route('frontend.thankYouLeadBasedBuyer');
         }
+
+        return redirect()->route('frontend.checkVaFhaBuyer');
+    }
+    public function checkVaFhaBuyer()
+    {
+        $offerData = Session::get('OFFER');
+        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         if ($buyerQues->using_VA_or_FHA == 1 ) {
             return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
         }
-        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
-        if($postClosingQuestion){
-            return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
-        }
-
-        return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+        return redirect()->route('frontend.checkPostClosing');
     }
     public function thankYouLeadBasedBuyer()
     {
@@ -191,7 +189,6 @@ class ContractToolBuyerController extends Controller
 
     public function checkPostClosing()
     {
-        Session::forget('lead');
         $offerData = Session::get('OFFER');
         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
         if($postClosingQuestion){
@@ -361,6 +358,20 @@ class ContractToolBuyerController extends Controller
         return view('frontend.contract_tools.sale.buyer.disclosure_by_buyer_update');
     }
 
+    public function thankyouPdBuyer()
+    {
+        $offerData = Session::get('OFFER');
+        $buyerQuestionnaire = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
+        if($buyerQuestionnaire->using_VA_or_FHA == 1){
+            return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
+        }
+        if(QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->exists()){
+            return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
+        }
+        return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
+    }
+
+
     public function vaFhaloanAddendumByBuyer()
     {
         $offerArray = Session::get('OFFER');
@@ -385,9 +396,9 @@ class ContractToolBuyerController extends Controller
             return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_buyer_necessary_forms');
         }
 
-        return redirect()->route('frontend.checkSignaturePostClosingbuyer');
+        return redirect()->route('frontend.sdCheckSignaturePostClosingBuyer');
     }
-    public function checkSignaturePostClosingBuyer()
+    public function sdCheckSignaturePostClosingBuyer()
     {
         Session::forget('lead');
         $offerData = Session::get('OFFER');
@@ -420,7 +431,7 @@ class ContractToolBuyerController extends Controller
         return view('frontend.contract_tools.sale.buyer.thank_you_buyer_necessary_forms');
     }
 
-    public function thankyouPdBuyer()
+    public function sdThankyouPdBuyer()
     {
         $offerData = Session::get('OFFER');
         $buyerQuestionnaire = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
@@ -453,21 +464,23 @@ class ContractToolBuyerController extends Controller
     public function sdThankYouBuyerForPd()
     {
         $offerData = Session::get('OFFER');
-        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
-        if ($property->architechture['year_built'] < config('constant.year_built')  && !Session::get('lead')) {
-            Session::put('lead',true);
-            return redirect()->route('frontend.sdThankYouBuyerForPd');
+        if ($property->architechture['year_built'] < config('constant.year_built') ) {
+            return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd', compact('property'));
         }
+
+        return redirect()->route('frontend.sdCheckVaFha');
+
+//            return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd', compact('property'));
+    }
+    public function sdCheckVaFha(){
+        $offerData = Session::get('OFFER');
+        $buyerQues = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         if ($buyerQues->using_VA_or_FHA == 1 ) {
             return view('frontend.contract_tools.sale.sign_documents.sd_thank_you_buyer_necessary_forms');
         }
-        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
-        if($postClosingQuestion){
-            return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
-        }
 
-        return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd', compact('property'));
+        return redirect()->route('frontend.sdCheckSignaturePostClosingBuyer');
     }
 
     public function sdPostClosingOccupancyAgreementByBuyer()
@@ -570,7 +583,7 @@ class ContractToolBuyerController extends Controller
                     //mail send to landlord.
                     $to = $offer->seller->email;
                     $userName = getFullName($offer->seller);
-                    $emailSubject = "Freezylist : Buyer completed the sign document process";
+                    $emailSubject = "Freezylist : Buyer's completed the sign document process";
                     $emailBody = "Hello " . $userName . ', ' . $sender . " and their partner signed property sale agreement. Thank You";
                     $view = "frontend.offer.buyer_completed_sale_agreement";
                     $emailLinks = $this->_generatePartnersEmailLink($offer);
@@ -580,8 +593,8 @@ class ContractToolBuyerController extends Controller
                         'property_id' => $offer->property->id,
                         'owner_id' => $offer->owner_id]);
                     $emailLinks['viewOfferLink'] = $viewOfferLink;
-
-                    Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender, $emailSubject, $emailBody, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view));
+                    $partner=true;
+                    Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender, $emailSubject, $emailBody, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view,$partner));
 
                     $saveLog = new EmailLogService();
                     $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody, config('constant.property_type.' . $offer->property->property_type), url()->previous());
@@ -644,7 +657,7 @@ class ContractToolBuyerController extends Controller
     public function sdAdvisoryToBuyersAndSellers()
     {
         $offerArray = Session::get('OFFER');
-
+        Session::forget('lead');
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',

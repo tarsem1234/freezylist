@@ -73,9 +73,13 @@
                                             <!-- Greeting -->
 
                                             <br>
-
                                             <p>Hello <strong>{{ $userName }} </strong>,</p>
+                                                <?php if(empty($partner) || isset($partner)) { ?>
+                                                <p>  Buyer's completed the sign document process.</p>
+                                                <?php }else{ ?>
+                                            {{dd('ee')}}
                                                 <p>  {{$sender}} has completed the sign document process.</p>
+                                                <?php } ?>
                                                 <br>
                                                 <?php if(!empty($propertyLink) && !empty($viewOfferLink)) { ?>
                                                 <a style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;" href="{{$propertyLink}}">View Property</a>

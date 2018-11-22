@@ -13,7 +13,7 @@
             <div class="col-md-9 col-sm-8"> 
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
-                        <h2 class="first-child">Property Condition Disclaimer</h2>
+                        <h2 class="first-child">STEP 2 OF 6: Property Condition Disclaimer</h2>
                     </div>
                     <div class="para-text row mar-top"> 
                         <div class="form-group">

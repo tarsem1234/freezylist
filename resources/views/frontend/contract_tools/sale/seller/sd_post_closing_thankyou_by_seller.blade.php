@@ -13,7 +13,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page">
                     <div class="heading-text">
-                        <h2>Step 6 of 6: Purchase and Sale Agreement</h2>
+                        <h2>SIGNATURES Step 6 of 6: Purchase and Sale Agreement</h2>
                     </div>
                     <div class="para-text">
                         <p class="first-child">Your final and most important document is the Purchase and Sale Agreement.</p>

@@ -29,22 +29,22 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if(isset($tenants) && count($tenants)>0){
-                                           foreach($tenants as $tenant){
-                                            $exploded = explode(',',$tenant->partners);
+                                        <?php if(isset($landlords) && count($landlords)>0){
+                                           foreach($landlords as $landlord){
+                                            $exploded = explode(',',$landlord->partners);
                                             foreach($exploded as $explode){
                                             if($explode == Auth::id()){ ?>
                                             <tr>
-                                                <td>{{getFullName($tenant->rentOffer->tenant)}}</td>
-                                                <td>{{getFullName($tenant->rentOffer->landlord)}}</td>
-                                                <td>{{config('constant.property_type.'.$tenant->rentOffer->property->property_type)}}</td>
+                                                <td>{{getFullName($landlord->rentOffer->tenant)}}</td>
+                                                <td>{{getFullName($landlord->rentOffer->landlord)}}</td>
+                                                <td>{{config('constant.property_type.'.$landlord->rentOffer->property->property_type)}}</td>
 
                                                 <td blue-text>
                                                     {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
-                                                    <input type="hidden" name="offer_id" value="{{ $tenant->rentOffer->id }}">
-                                                    <input type="hidden" name="type" value="{{ $tenant->rentOffer->property->property_type }}">
-                                                    <input type="hidden" name="property_id" value="{{ $tenant->rentOffer->property->id }}">
-                                                    <input type="hidden" name="owner_id" value="{{ $tenant->rentOffer->property->user_id }}">
+                                                    <input type="hidden" name="offer_id" value="{{ $landlord->rentOffer->id }}">
+                                                    <input type="hidden" name="type" value="{{ $landlord->rentOffer->property->property_type }}">
+                                                    <input type="hidden" name="property_id" value="{{ $landlord->rentOffer->property->id }}">
+                                                    <input type="hidden" name="owner_id" value="{{ $landlord->rentOffer->property->user_id }}">
                                                     <button class="single-btn-offer view" type="submit">View &amp; Sign Documents</button>
                                                     {{ Form::close() }}
                                                 </td>

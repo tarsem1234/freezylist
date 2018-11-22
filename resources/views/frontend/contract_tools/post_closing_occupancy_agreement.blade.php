@@ -256,17 +256,17 @@
 @endsection
 @section('after-scripts')
 <script>
-   $(document).ready(function () {
-      $('form').validate({
-         messages: {
-            additional_provisions: {
-               required: "Please fill additional provision"
-            }
-         }
-      });
-      $(':input[type=number]').on('mousewheel', function (e) {
-         $(this).blur();
-      });
-   });
+//   $(document).ready(function () {
+//      $('form').validate({
+//         messages: {
+//            additional_provisions: {
+//               required: "Please fill additional provision"
+//            }
+//         }
+//      });
+//      $(':input[type=number]').on('mousewheel', function (e) {
+//         $(this).blur();
+//      });
+//   });
 </script>
 @endsection 
