@@ -226,11 +226,11 @@
                 </div>
                 @endif
                 <label>Date:</label>
-                <input class="form-control" id="sd-buyer-date-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature->signature) && $matchedSellerPartnerSignature->signature) ? date_format($matchedSellerPartnerSignature->signature->created_at,'Y-m-d'):"" }}">
+                <input class="form-control" id="sd-buyer-date-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature) && $matchedSellerPartnerSignature->signature) ? date_format($matchedSellerPartnerSignature->created_at,'Y-m-d'):"" }}">
                 <label>Time:</label>
-                <input class="form-control" id="sd-buyer-time-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature) && $matchedSellerPartnerSignature->signature) ? date_format($matchedSellerPartnerSignature->signature->created_at,'H:i a'):"" }}">
+                <input class="form-control" id="sd-buyer-time-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature) && $matchedSellerPartnerSignature->signature) ? date_format($matchedSellerPartnerSignature->created_at,'H:i a'):"" }}">
                 <label>IP ADDRESS:</label>
-                <input class="form-control" id="sd-buyer-ip-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature) && $matchedSellerPartnerSignature->signature) ? $matchedSellerPartnerSignature->signature->ip:"" }}">
+                <input class="form-control" id="sd-buyer-ip-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedSellerPartnerSignature) && $matchedSellerPartnerSignature->signature) ? $matchedSellerPartnerSignature->ip:"" }}">
             </div>
             <?php
         }

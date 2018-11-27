@@ -75,7 +75,7 @@
                                             <br>
 
                                             <p>Hello <strong>{{ $userName }} </strong>,</p>
-                                                <p>  {{$sender}} has completed the sign document process.</p>
+                                                <p>  Signature Process completed for sale agreement property and ready to download the documents.</p>
                                                 <br>
                                                 <?php if(!empty($propertyLink) && !empty($viewOfferLink)) { ?>
                                                 <a style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;" href="{{$propertyLink}}">View Property</a>

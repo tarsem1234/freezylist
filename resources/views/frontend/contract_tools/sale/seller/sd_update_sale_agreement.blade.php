@@ -49,7 +49,7 @@
                             </div>
                             @include('frontend.contract_tools.include_files.signature_common',['offer'=>$offer])
                             <div class="btns-green-blue col-lg-12">
-                                <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" id="ad_seller_update" class="btn btn-blue">Submit</a>
+                                <a href="{{route('frontend.sdThankyouPurchaseAgreement')}}" id="ad_seller_update" onclick="saleAgreementBtn()" class="btn btn-blue">Submit</a>
                             </div><!--</btns-green-blue>-->
                         </form>
                     </div>
@@ -75,6 +75,7 @@
                 $('.seller-sign-error').hide();
             }
         });
+
     });
     
     function addSignature(id){
