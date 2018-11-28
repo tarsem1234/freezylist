@@ -66,7 +66,7 @@
                                 <td><p><strong>Security Deposit Required :</strong> <span>{{$offer->landlordQuestionnaire->security_deposit??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Lease Term :</strong></p></td>
+                                <td><p><strong>Lease Term :</strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>
                             </tr>
                             <?php
                             if(isset($offer->landlordQuestionnaire) && $offer->landlordQuestionnaire ){

@@ -20,9 +20,7 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsBuyer()
     {
-        $questions = BuyerQuestionnaire::whereHas('saleOffer', function($query) {
-                $query->where('closed', 0);
-            })->whereHas('user')->with('saleOffer')->get();
+        $questions = BuyerQuestionnaire::whereHas('saleOffer')->whereHas('user')->with('saleOffer')->get();
         $authId = Auth::id();
         $buyers = [];
         foreach ($questions as $question) {
@@ -36,14 +34,11 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsSeller()
     {
-        $questions = SellerQuestionnaire::whereHas('saleOffer', function($query) {
-                $query->where('closed', 0);
-            })->whereHas('user')->with('saleOffer')->get();
-        $authId  = Auth::id();
+        $questions = SellerQuestionnaire::whereHas('saleOffer')->whereHas('user')->with('saleOffer')->get();
         $sellers = [];
         foreach ($questions as $question) {
             $exploded = explode(',', $question->partners);
-            if (in_array($authId, $exploded)) {
+            if (in_array(Auth::id(), $exploded)) {
                 $sellers[] = $question;
             }
         }

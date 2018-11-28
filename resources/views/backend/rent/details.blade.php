@@ -240,7 +240,7 @@
                                         <tbody class="right-td">
                                             <tr>
                                                 <th class="table-heading">Lease Terms Available</th>
-                                                <td>{{ config('constant.lease_terms_available.' . $details->lease_term)??"NA" }} </td>
+                                                <td>{{ $details->lease_term??"NA" }} </td>
                                             </tr>
                                             <tr>
                                                 <th class="table-heading">Home Type</th>

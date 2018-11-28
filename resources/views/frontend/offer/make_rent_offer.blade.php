@@ -49,20 +49,14 @@
                                 <label for="" class="col-sm-12 control-label">Lease Term:</label>
                                 <div class="col-sm-12">
                                     <div class="row lease_doc">
-                                        <div class="col-md-6">
-                                            <input type="radio" name="lease_term" id="month" value="Month-To-Month">
+                                        <div class="col-md-6 checkbox">
+                                            <input type="checkbox" name="lease_term[]" id="month" class="styled-checkbox" value="Month-To-Month">
                                             <label for="month">Month-To-Month</label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <input type="radio" name="lease_term" id="six-month" value="< 6 Months">
+                                            <input type="checkbox" name="lease_term[]" class="styled-checkbox" id="six-month" value="< 6 Months">
                                             <label for="six-month">&lt; 6 Months </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <input type="radio" name="lease_term" id="twelve" value="6 - 12 Months">
+                                            <input type="checkbox" name="lease_term[]" id="twelve" class="styled-checkbox" value="6 - 12 Months">
                                             <label for="twelve">6 to 12 Months </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <input type="radio" name="lease_term" id="one" value="> 1 Year">
+                                            <input type="checkbox" name="lease_term[]" id="one" class="styled-checkbox" value="> 1 Year">
                                             <label for="one">More than 1 Year</label>
                                         </div>
                                     </div>

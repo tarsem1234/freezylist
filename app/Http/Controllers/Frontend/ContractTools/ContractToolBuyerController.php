@@ -800,7 +800,6 @@ class ContractToolBuyerController extends Controller
             $message = 'Please wait untill your partner to sign the documents.';
         }
 
-
         $offerArray = [
             'offer_id' => $buyerDetails->saleOffer->id,
             'type' => $buyerDetails->saleOffer->property->property_type
@@ -825,7 +824,6 @@ class ContractToolBuyerController extends Controller
         }
         $type = config('constant.inverse_signature_type.sale agreement');
 
-
         $signatureNew = new Signature;
         $signatureNew->offer_id = $offerArray['offer_id'];
         $signatureNew->user_id = Auth::id();
@@ -843,16 +841,25 @@ class ContractToolBuyerController extends Controller
                         }, 'signatures' => function($signQuery) {
                             $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
                         }])->first(['id', 'property_id', 'sender_id', 'owner_id', 'seller_signature']);
-
             if (!empty($offer)) {
+                $totalBuyers = 1;
+                $totalSellers = 1;
                 if ($offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.No')) {
                     $this->_updateAgrementStatusSeller($offer->id);
-                } else if ($offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.yes') && !empty($offer->sellerQuestionnaire->partners)) {
-                    $partners = explode(",", $offer->sellerQuestionnaire->partners);
-                    $partners = array_filter($partners);
-                    $total = count($partners) + 1;
+                } else {
+                    if ($offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->sellerQuestionnaire->partners)) {
+                        $partners = explode(",", $offer->sellerQuestionnaire->partners);
+                        $partners = array_filter($partners);
+                        $totalSellers = count($partners) + $totalSellers;
 
-                    if ($total == $offer->signatures->count()) {
+                    }
+                    if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->buyerQuestionnaire->partners)) {
+                        $buyerPartners = explode(",", $offer->buyerQuestionnaire->partners);
+                        $buyerPartners = array_filter($buyerPartners);
+                        $totalBuyers = count($buyerPartners) + $totalBuyers;
+                    }
+
+                    if (($totalSellers + $totalBuyers) == $offer->signatures->count()) {
                         $this->_updateAgrementStatusSeller($offer->id);
                     }
                 }

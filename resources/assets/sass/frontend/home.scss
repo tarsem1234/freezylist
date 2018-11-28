@@ -77,7 +77,13 @@ body {
         width: calc(100% - 30px);
         transition: all 0.5s ease-in-out;
         display: none;
-        padding-top: 8vh;
+        /*padding-top: 7vh;*/
+        .property-details.property-higlight {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
     }
 }
 .image-div:hover {
@@ -88,13 +94,15 @@ body {
 }
 
 .property-higlight a{
-        color: white;
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000000;
     }
     
     .property-higlight a:hover{
         transition: color 0.5s ease;
         color: #EDEFF2;
-        text-shadow: 2px 2px 4px #000000;
+        text-shadow: 2px 2px 4px #630000;
     }
 @media screen and (max-width: 1200px) {
    .owl-carousel {  

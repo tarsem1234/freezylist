@@ -131,7 +131,7 @@
                                             <p><i class="far fa-flag"></i> {{ findState($rentProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $rentProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$rentProperty->architechture->home_type)??"" }}</h6>
-                                            <a href="{{route('frontend.propertyDetails',$rentProperty->id)}}">View Property</a>
+                                            <a href="{{route('frontend.propertyDetails',$rentProperty->id)}}"><i class="fa fa-eye"></i>View Property</a>
                                         </div>
                                     </div>
                                 </div>
@@ -158,7 +158,7 @@
                                             <p><i class="far fa-flag"></i> {{ findState($saleProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $saleProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$saleProperty->architechture->home_type)??"" }}</h6>
-                                            <a href="{{route('frontend.propertyDetails',$saleProperty->id)}}">View Property</a>
+                                            <a href="{{route('frontend.propertyDetails',$saleProperty->id)}}"><i class="fa fa-eye"></i>View Property</a>
                                         </div>
                                     </div>
                                 </div>
@@ -184,7 +184,7 @@
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i> {{ $vacationProperty->price }}</h4>
                                             <p><b>Resort Name:</b> {{ $vacationProperty->property_name }}</p>
                                             <h6 class="single_fam"><i class="fa fa-bed color-green" aria-hidden="true"></i> <span>{{ config('constant.sleeps.'.$vacationProperty->sleeps) }}</span></h6>
-                                            <a href="{{route('frontend.propertyDetails',$vacationProperty->id)}}">View Property</a>
+                                            <a href="{{route('frontend.propertyDetails',$vacationProperty->id)}}"><i class="fa fa-eye"></i>View Property</a>
                                         </div>
                                     </div>
                                 </div>

@@ -202,7 +202,7 @@ class OfferController extends Controller
         $offer->name = $data['name'];
         $offer->email = $data['email'];
         $offer->phone = $data['phone'];
-        $offer->lease_term = config('constant.inverse_lease_terms_available.' . $data['lease_term']);
+        $offer->lease_term = $data['lease_term'];
         $offer->date_of_occupancy = $data['date_of_occupancy'];
         $offer->month_count = $data['month_count'];
         $offer->pets_welcome = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
@@ -226,13 +226,13 @@ class OfferController extends Controller
                                 $query->latest();
                             }, 'property_sender_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->latest()->get();
+                            }])->latest()->paginate(config('constant.common_pagination'));
         $rentOffers = RentOffer::where('buyer_id', Auth::id())
                         ->with(['property', 'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->get();
+                            }])->latest()->paginate(config('constant.common_pagination'));
 
         return view('frontend.offer.offer_send_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
@@ -247,14 +247,14 @@ class OfferController extends Controller
                                 $query->latest();
                             }, 'property_sender_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->latest()->paginate('1');
+                            }])->latest()->paginate(config('constant.common_pagination'));
         $rentOffers = RentOffer::where('owner_id', Auth::id())
                         ->whereHas('property')
                         ->with(['property', 'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
-                            }])->latest()->paginate('1');
+                            }])->latest()->paginate(config('constant.common_pagination'));
 //        dd($saleOffers->toArray());
         return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }

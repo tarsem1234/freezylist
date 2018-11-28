@@ -44,7 +44,7 @@
                             <td><p><strong>Phone :</strong> <span>{{  $offer->landlord->phone_no??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Lease Term: </strong><span>{{  config('constant.lease_terms_available.'. $offer->lease_term)??"NA" }}</span></p></td>
+                            <td><p><strong>Lease Term: </strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>

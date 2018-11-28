@@ -115,20 +115,22 @@
                             <div class="form-group">
                                 <div class="col-md-12 rent-radio">
                                     <h4 class="heading">LEASE TERMS AVAILABLE</h4>
-                                    @foreach(config('constant.lease_terms_available') as $key=>$lease)
-                                    <input type="radio" id="lease-{{$lease}}" name="lease_term" <?php
-                                    if (isset($property)) {
-                                        if ($key == $property->lease_term) {
-                                            ?> checked="checked" <?php
+                                    <div class="checkbox">
+                                        @foreach(config('constant.lease_terms_available') as $key=>$lease)
+                                        <input type="checkbox" id="lease-{{$lease}}" class="styled-checkbox" name="lease_term[]" <?php
+                                        if (isset($property)) {
+                                            if ($key == $property->lease_term) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               } else {
+                                                   if ($key == 1) {
+                                                       ?> checked="checked" <?php
+                                                   }
                                                }
-                                           } else {
-                                               if ($key == 1) {
-                                                   ?> checked="checked" <?php
-                                               }
-                                           }
-                                           ?>  value="{{ $lease }}">
-                                    <label for="lease-{{$lease}}">{{ $lease }}</label>
-                                    @endforeach
+                                               ?>  value="{{ $lease }}">
+                                        <label for="lease-{{$lease}}">{{ $lease }}</label>
+                                        @endforeach
+                                </div>
                                 </div><!--col-md-12-->
                             </div>
                             <!----------------------------------------->
@@ -476,7 +478,7 @@
                                             <h4>School </h4>
                                             <div class="multiselect">
                                                 <div class="selectBox">
-                                                    <select class="form-control" name="school[]" data-district_id = "{{$property->architechture->school_id??''}}" multiple="multiple" data-rule-required="true" id="school-select" aria-required="true" placeholder="Please select any option" style="padding:8px">
+                                                    <select class="form-control" name="school[]" data-district_id = "{{$property->architechture->school_id??''}}" multiple="multiple" id="school-select" placeholder="Please select any option" style="padding:8px">
                                                         <option value="">Select School</option>
                                                     </select>
                                                     <div class="overSelect"></div>
@@ -560,15 +562,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         $('form').validate({
             rules: {
-                school: {
-                    required: function () {
-                        if ($("#school_district").val() !== '') {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                }
+                
             },
             errorPlacement: function (error, element) {
                 if (element.is(":radio"))

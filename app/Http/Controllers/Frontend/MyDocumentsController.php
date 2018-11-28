@@ -9,7 +9,10 @@ use Session;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\Property;
-use App\Models\{QuestionSellerPostClosing, SellerQuestionnaire};
+use App\Models\{
+    QuestionSellerPostClosing,
+    SellerQuestionnaire
+};
 use Carbon\Carbon;
 
 class MyDocumentsController extends Controller
@@ -64,6 +67,27 @@ class MyDocumentsController extends Controller
 
             return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
         }
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('sellerQuestionnaire')->first();
+
+
+
+        if ($offer->sellerQuestionnaire->partners) {
+            $partners = explode(',', $offer->sellerQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = SaleOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['signatures' => function($saleSignatures) {
+                            $saleSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+
+                return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
+            }
+        }
         return redirect()->back();
 //        dd($sentDocuments->toArray());
 //        return view('frontend.my_documents.documents-for-download-by-owner', compact('sentDocuments'));
@@ -91,17 +115,44 @@ class MyDocumentsController extends Controller
                 $type->where('property_type', $request->type);
             })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
-            
-            $offerArray = [
-                'offer_id' => $sentDocuments->id,
-                'type' => $sentDocuments->property->property_type
-            ];
-            Session::put('OFFER', $offerArray);
-            Session::put('PROPERTY', $sentDocuments->property_id);
+
+            $this->_setSession($sentDocuments);
 //            dd($sentDocuments);
             return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
         }
+
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('buyerQuestionnaire')->first();
+
+
+
+        if ($offer->buyerQuestionnaire->partners) {
+            $partners = explode(',', $offer->buyerQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = SaleOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['signatures' => function($saleSignatures) {
+                            $saleSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+
+                return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
+            }
+        }
         return redirect()->back();
+    }
+
+    private function _setSession($sentDocuments)
+    {
+        $offerArray = [
+            'offer_id' => $sentDocuments->id,
+            'type' => $sentDocuments->property->property_type
+        ];
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $sentDocuments->property_id);
     }
 
     public function receivedDocumentDetailsRent(Request $request)
@@ -147,6 +198,41 @@ class MyDocumentsController extends Controller
 
             return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
         }
+
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('buyerQuestionnaire','sellerQuestionnaire')->first();
+
+        if ($offer->sellerQuestionnaire->partners) {
+            $partners = explode(',', $offer->sellerQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = SaleOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['signatures' => function($saleSignatures) {
+                            $saleSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
+            }
+        }
+        if ($offer->buyerQuestionnaire->partners) {
+            $partners = explode(',', $offer->buyerQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = SaleOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['signatures' => function($saleSignatures) {
+                            $saleSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
+            }
+        }
+
         return redirect()->back();
     }
 
@@ -197,93 +283,104 @@ class MyDocumentsController extends Controller
         return $sentDocuments;
     }
 
-    public function documentLeadBasedPaintHazards(){
-        $offerData = Session::get('OFFER');
-        $offer = SaleOffer::where('id', $offerData['offer_id'])
-                        ->with(['property' => function($query) {
-                                $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                            }, 'signatures' => function($query) use($offerData) {
-                                $query->where('offer_id', $offerData['offer_id'])
-                                ->where('signature_type', config('constant.inverse_signature_type.lead based'));
-                            }])->first();
+    public function documentLeadBasedPaintHazards()
+    {
+        $offerData   = Session::get('OFFER');
+        $offer       = SaleOffer::where('id', $offerData['offer_id'])
+                ->with(['property' => function($query) {
+                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                    }, 'signatures' => function($query) use($offerData) {
+                        $query->where('offer_id', $offerData['offer_id'])
+                        ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                    }])->first();
 
         return view('frontend.contract_tools.document.document_lead_based_paint_hazards', compact('offer'));
     }
-    public function documentSaleAgreement(){
+
+    public function documentSaleAgreement()
+    {
         Session::forget('leadBased');
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                            ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                                }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
-                                    $sellerQuery->with('user_profile', 'business_profile');
-                                }, 'buyer' => function($buyerQuery) {
-                                    $buyerQuery->with('user_profile', 'business_profile');
-                                }, 'sale_counter_offers' => function($query) {
-                                    $query->latest();
-                                }, 'saleAgreement'])->first();
+            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                        }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile', 'business_profile');
+                        }, 'buyer' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'saleAgreement'])->first();
             return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
         }
         return redirect()->back();
     }
-    public function documentDisclosure(){
+
+    public function documentDisclosure()
+    {
         $propertyData = Session::get('PROPERTY');
 
         if (!$propertyData) {
             return redirect()->back();
         }
         $property = Property::where('id', $propertyData)
-                        ->with('architechture', 'disclosure')->first();
+                ->with('architechture', 'disclosure')->first();
 
 
         $diffInYears = null;
         if (isset($property)) {
-            $now = Carbon::now()->year;
-            $from = $property->architechture->year_built;
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
             return view('frontend.contract_tools.document.document_disclosure_by_seller_buyer_update', compact('diffInYears', 'property'));
         }
         return redirect()->back();
     }
-    public function documentAdvisoryToBuyersAndSellers(){
+
+    public function documentAdvisoryToBuyersAndSellers()
+    {
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                            ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                                'seller.business_profile', 'property'])->first();
+                    ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                        'seller.business_profile', 'property'])->first();
         }
         return view('frontend.contract_tools.document.document_advisory_to_buyers_and_sellers', compact('offer'));
     }
-    public function documentVaFhaloanAddendumByBuyer(){
+
+    public function documentVaFhaloanAddendumByBuyer()
+    {
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                            ->with(['buyer', 'seller', 'buyerQuestionnaire',
-                                'property', 'signatures' => function($query) use($offerArray) {
-                                    $query->where('offer_id', $offerArray['offer_id'])
-                                    ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
-                                }])->first();
+                    ->with(['buyer', 'seller', 'buyerQuestionnaire',
+                        'property', 'signatures' => function($query) use($offerArray) {
+                            $query->where('offer_id', $offerArray['offer_id'])
+                            ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
+                        }])->first();
         }
 
         return view('frontend.contract_tools.document.document_VA_FHA_loan_addendum_by_seller_buyer', compact('offer'));
     }
-    public function documentPostClosing(){
-        $offerData = Session::get('OFFER');
+
+    public function documentPostClosing()
+    {
+        $offerData                      = Session::get('OFFER');
         $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                        ->with('saleOffer')->first();
+                ->with('saleOffer')->first();
 
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
-                        ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
-                            'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
-                            'saleOffer.property'])->first();
-        $currentDate = date('Y-m-d');
-        $days = null;
-        $currentMortgage = null;
+                ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                    'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                    'saleOffer.property'])->first();
+        $currentDate         = date('Y-m-d');
+        $days                = null;
+        $currentMortgage     = null;
         if ($sellerQuestionnaire) {
             $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate)) / (60 * 60 * 24);
             $days = $days - 30;
@@ -291,6 +388,7 @@ class MyDocumentsController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
+        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer',
+            compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
     }
 }

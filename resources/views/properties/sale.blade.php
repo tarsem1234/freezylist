@@ -524,12 +524,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         $('form').validate({
             rules: {
-                pets_welcome: {
-                    required: true
-                },
-                lease_term: {
-                    required: true
-                },
                 school: {
                     required: function () {
                         if ($("#school_district").val() !== '') {
@@ -541,12 +535,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             },
             messages: {
-                pets_welcome: {
-                    required: "Please select any option"
-                },
-                lease_term: {
-                    required: "Please select any option"
-                }
             },
             errorPlacement: function (error, element) {
                 if (element.is(":radio"))

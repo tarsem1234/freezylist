@@ -561,7 +561,6 @@ $(document).ready(function () {
 
     $("#limit").change(function () {
         var limVal = $("#limit").val();
-        console.log(limVal);
     });
     
     function initMap(searchArray) {
@@ -681,11 +680,11 @@ $(document).ready(function () {
     }
     
     var searchArray = <?php
-    if (isset($search)) {
-        echo json_encode($search);
-    } else {
-        echo "null";
-    }
+    if (isset($search) && count($search) > 0) {
+            echo json_encode($search->items());
+        } else {
+            echo "null";
+        }
     ?>;
     if (searchArray != null) {
         initMap(searchArray);

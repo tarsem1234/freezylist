@@ -1065,9 +1065,9 @@ class ContractToolSellerController extends Controller
 
                 }
             }
-            return response(['success'=>true],200);
+//            return response(['success'=>true],200);
 //            dd('dfdh');
-//            return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
+            return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
         } else {
 
             foreach ($allUsers as $userName => $userEmail) {
@@ -1086,8 +1086,8 @@ class ContractToolSellerController extends Controller
             }
         }
 
-            return response(['success'=>true],200);
-//        return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
+//            return response(['success'=>true],200);
+        return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
     }
 
     private function _generatePartnersEmailLink($offer)
@@ -1125,7 +1125,6 @@ class ContractToolSellerController extends Controller
                                 ->with(['user_profile', 'business_profile']);
                         }]);
                 }])->first();
-
         if (empty($sellerDetails)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         }

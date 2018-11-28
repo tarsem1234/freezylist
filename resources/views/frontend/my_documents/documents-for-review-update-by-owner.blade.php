@@ -34,6 +34,7 @@
                                             $postClosing        = false;
                                             $propertydisclaimer = false;
                                             $vaFha              = false;
+                                            $advisory           = false;
                                             if (count($sentDocuments->signatures) > 0) {
                                                 foreach ($sentDocuments->signatures as $document) {
                                                     if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {

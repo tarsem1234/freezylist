@@ -57,17 +57,8 @@
                         <tr>
                             <td colspan="2"><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
                         </tr>
-                        <tr class="parent_last_child">
-                            <td colspan="2" class="child_spacing {{ (isset($offer->source_of_cash) && $offer->source_of_cash) ? '' : 'na_prop' }}"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
-                        </tr>
                         <tr>
-                            <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
-                        </tr>
-                        <tr>
-                            <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
+                            <td class="child_spacing {{ (isset($offer->doc_path) && $offer->doc_path) ? '' : 'na_prop' }}">
                                 <p><strong>Attached Qualification Document :</strong>&nbsp;
                                     @if( $offer->doc_path)
                                     <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" target="_blank" class="download_btn">Download</a>
@@ -76,6 +67,15 @@
                                     @endif
                                 </p>
                             </td>
+                        </tr>
+                        <tr class="parent_last_child">
+                            <td colspan="2" class="child_spacing {{ (isset($offer->source_of_cash) && $offer->source_of_cash) ? '' : 'na_prop' }}"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>

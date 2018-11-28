@@ -39,7 +39,7 @@ class OfferRequest extends Request
                 'name' => 'required',
                 'email' => 'required|email',
                 'phone' => 'required',
-                'lease_term' => 'required',
+                'lease_term.*' => 'required',
                 'date_of_occupancy' => 'required|date',
                 'month_count' => 'required',
                 'pets_welcome' => 'required',

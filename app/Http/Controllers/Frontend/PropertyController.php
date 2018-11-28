@@ -341,8 +341,6 @@ class PropertyController extends Controller
 //Store property
     public function propertyStore(PropertyRequest $request)
     {
-//        dd($request->all());
-
         $data = $request->all();
         //Store Rent and Sale
         if ($request->property_type == config('constant.property_type.1') || $request->property_type == config('constant.property_type.2')) {
@@ -393,7 +391,7 @@ class PropertyController extends Controller
                 $property->pets = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
             }
             if ($request->property_type == config('constant.property_type.1')) {
-                $property->lease_term = config('constant.inverse_lease_terms_available.' . $data['lease_term']);
+                $property->lease_term = implode(', ', $data['lease_term']);
             }
 
             $property->property_name = $data['property_id'];
@@ -648,7 +646,7 @@ class PropertyController extends Controller
                 $input['pets'] = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
             }
             if ($request->property_type == config('constant.property_type.1')) {
-                $input['lease_term'] = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
+                $input['lease_term'] = implode(', ',$data['lease_term']);
             }
 
             $input['property_name'] = $data['property_id'];
@@ -1017,7 +1015,7 @@ class PropertyController extends Controller
             $search->where('pets', 'LIKE', '%' . config('constant.inverse_pets_welcome' . $request->pets) . '%');
         }
         if ($request->lease) {
-            $search->where('lease_term', 'LIKE', '%' . config('constant.inverse_lease_terms_available' . $request->lease) . '%');
+            $search->where('lease_term', 'LIKE', '%' . $request->lease . '%');
         }
         if ($request->beds) {
             $search->whereHas('architechture', function($q) use($request) {

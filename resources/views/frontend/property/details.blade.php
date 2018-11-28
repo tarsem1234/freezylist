@@ -411,7 +411,7 @@
                                         @if($property->property_type == config('constant.inverse_property_type.Rent'))
                                         <tr>
                                             <th class="table-heading">Lease Terms Available </th>
-                                            <td> {{config('constant.lease_terms_available.'.$property->lease_term)??"NA"}} </td>
+                                            <td> {{ $property->lease_term??"NA"}} </td>
                                         </tr>
                                         @endif
                                     </tbody>

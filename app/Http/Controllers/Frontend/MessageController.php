@@ -33,7 +33,7 @@ class MessageController extends Controller {
                         $query->where('user_id', $id)->where('to_user_id', Auth::id());
                     })->orWhere(function ($query) use($id) {
                         $query->where('user_id', Auth::id())->where('to_user_id', $id);
-                    })->with('fromUser')->get();
+                    })->with('fromUser')->orderBy('created_at')->get();
             return view('frontend.messages.conversation', compact('messages', 'fromUser'));
         }
         return redirect()->back()->withFlashDanger('User is not in your network anymore');
