@@ -202,7 +202,7 @@ class OfferController extends Controller
         $offer->name = $data['name'];
         $offer->email = $data['email'];
         $offer->phone = $data['phone'];
-        $offer->lease_term = $data['lease_term'];
+        $offer->lease_term = implode(',',$data['lease_term']);
         $offer->date_of_occupancy = $data['date_of_occupancy'];
         $offer->month_count = $data['month_count'];
         $offer->pets_welcome = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
@@ -572,7 +572,6 @@ class OfferController extends Controller
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
@@ -606,13 +605,13 @@ class OfferController extends Controller
                         $signButton = TRUE;
                     }
                 }
-            } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
+            } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
                 //if sale agrement exists and all buyers has not signed the documents
 
                 $message = "Please wait for buyer's to review & sign the contract documents.";
             } else {
 
-                if ($offer->owner_id == Auth::id() && (empty($offer->saleAgreement) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->buyerQuestionnaire)))) {
+                if ($offer->owner_id == Auth::id() && (empty($offer->rentAgreement) || (!empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->buyerQuestionnaire)))) {
                     //agrement does not exist show contrat Tools button to seller
                     $showContractToolsButton = TRUE;
                 } else {

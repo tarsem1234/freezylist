@@ -61,7 +61,7 @@
                                         $pets = explode(',', $offer->pets_type);
                                         foreach ($pets as $pet) {
                                             ?>
-                                            <span>{{config('constant.pets_type.'.$pet)}}</span>
+                                            <span>{{ $pet }}</span>
                                             <?php
                                         }
                                     } else {

@@ -107,15 +107,15 @@
                                     <div class="col-sm-12">
                                         <div class="row">
                                             <div class="col-md-4 checkbox">
-                                                <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="dog" value="{{config('constant.inverse_pets_type.Dogs')}}">
+                                                <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="dog" value="{{config('constant.pets_type.1')}}">
                                                 <label for="dog">Dog(s)</label>
                                             </div>
                                             <div class="col-md-4 checkbox">
-                                                <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="Cat" value="{{config('constant.inverse_pets_type.Cats')}}">
+                                                <input type="checkbox"  class="styled-checkbox"  name="pets_type[]" id="Cat" value="{{config('constant.pets_type.2')}}">
                                                 <label for="Cat">Cat(s)</label>
                                             </div>
                                             <div class="col-md-4 checkbox">
-                                                <input type="checkbox"  class="styled-checkbox"  id="OtherYes" class="makeofferradio" value="{{config('constant.inverse_pets_type.Other')}}" name="pets_type[]">
+                                                <input type="checkbox"  class="styled-checkbox"  id="OtherYes" class="makeofferradio" value="{{config('constant.pets_type.3')}}" name="pets_type[]">
                                                 <label for="OtherYes">Other</label>
                                             </div><!--col-md-12-->
                                             <div id="other" style="display: none;" class="form-group">
