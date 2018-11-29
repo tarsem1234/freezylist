@@ -996,7 +996,7 @@ class ContractToolSellerController extends Controller
                 $allUsers[getFullName($sellerPartnerProfile)] = $sellerPartnerProfile->email;
             }
         }
-        if (!empty($offer->sellerQuestionnaire->partners)) {
+        if (!empty($offer->buyerQuestionnaire->partners)) {
             $buyerPartners = explode(',', $offer->buyerQuestionnaire->partners);
             foreach ($buyerPartners as $buyerPartner) {
                 $buyerPartnerProfile                         = getPartnerProfile($buyerPartner);
