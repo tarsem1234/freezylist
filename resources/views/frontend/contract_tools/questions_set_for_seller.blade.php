@@ -314,7 +314,8 @@ $(document).ready(function () {
     /*questions_set_for_seller*/
 
     $('#datepicker').datepicker({
-        format: "yyyy-mm-dd"
+        format: "yyyy-mm-dd",
+        startDate: new Date()
     });
     $('form').validate({
         messages: {

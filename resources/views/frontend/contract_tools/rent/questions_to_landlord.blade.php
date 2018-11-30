@@ -221,8 +221,10 @@
 <script>
 $(document).ready(function () {
     $('#datepicker').datepicker({
-        format: "yyyy-mm-dd"
+        format: "yyyy-mm-dd",
+        startDate: new Date()
     });
+
 
     if ($('#pets_welcome_yes').is(":checked")) {
         $("#pets_welcome").show();

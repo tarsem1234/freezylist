@@ -279,7 +279,6 @@ class OfferController extends Controller
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->buyer_id != Auth::id()) {
@@ -630,8 +629,6 @@ class OfferController extends Controller
             }
         }
 
-
-
         $offerArray = [
             'offer_id' => $offer->id,
             'type' => $offer->property->property_type
@@ -834,6 +831,9 @@ class OfferController extends Controller
                             $profile = getPartnerProfile($rentOffer->buyer_id);
                         }
                         $this->_offerAcceptedEmail($rentOffer, $profile, $propertyType);
+                        if($rentOffer->buyer_id == Auth::id()){
+                            return redirect()->back()->withFlashMessage('Offer accepted successfully.');
+                        }
                         return redirect()->route('frontend.contractTools')->withFlashMessage('Offer accepted successfully.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to accept offer.');

@@ -876,7 +876,8 @@ $(document).ready(function () {
     });
     $('select').select2();
     $("#booking-datepicker").datepicker({
-        format: 'yyyy-mm-dd'
+        format: 'yyyy-mm-dd',
+        startDate: new Date()
     });
     $('.btn-clear-filters').click(function () {
         $('.form-search-property input').val('');

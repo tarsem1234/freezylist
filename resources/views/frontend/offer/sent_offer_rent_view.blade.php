@@ -44,7 +44,21 @@
                             <td><p><strong>Phone :</strong> <span>{{  $offer->landlord->phone_no??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Lease Term: </strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>
+                            <td><p><strong>Lease Term: </strong>
+                                <?php
+                                    if (isset($offer) && $offer->lease_term) {
+                                        $leaseTerms = explode(',', $offer->lease_term);
+                                        foreach ($leaseTerms as $leaseTerm) {
+                                            ?>
+                                            <span>{{ $leaseTerm }}</span>
+                                            <?php
+                                        }
+                                    } else {
+                                        echo "<span>NA</span>";
+                                    }
+                                    ?>
+                                </p>
+                            </td>
                         </tr>
                         <tr>
                             <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>
@@ -88,7 +102,6 @@
                     @if(!empty($message))
                     <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                     @endif
-
                     @if($showContractToolsButton == TRUE)
                     <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                     @endif

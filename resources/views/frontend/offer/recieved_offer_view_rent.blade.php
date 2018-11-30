@@ -45,7 +45,21 @@
                             <td><p><strong>Phone :</strong> <span>{{  $offer->tenant->phone_no??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Lease Term: </strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>
+                            <td><p><strong>Lease Term: </strong>
+                                    <?php
+                                    if (isset($offer) && $offer->lease_term) {
+                                        $leaseTerms = explode(',', $offer->lease_term);
+                                        foreach ($leaseTerms as $leaseTerm) {
+                                            ?>
+                                            <span>{{ $leaseTerm }}</span>
+                                            <?php
+                                        }
+                                    } else {
+                                        echo "<span>NA</span>";
+                                    }
+                                    ?>
+                                </p>
+                            </td>
                         </tr>
                         <tr>
                             <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>
@@ -57,7 +71,9 @@
                             <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong><?php
+                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2">
+                                <p><strong>Pet Type(s) :</strong>
+                                    <?php
                                     if (isset($offer) && $offer->pets_type) {
                                         $pets = explode(',', $offer->pets_type);
                                         foreach ($pets as $pet) {
@@ -68,7 +84,9 @@
                                     } else {
                                         echo "<span>NA</span>";
                                     }
-                                    ?></p></td>
+                                    ?>
+                                </p>
+                            </td>
                         </tr>
                         <tr class="parent_last_child">
                             <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> <span>{{  $offer->pet_other_explanation??"NA" }}</span></p></td>
@@ -224,84 +242,81 @@
                     @endif
 
 
+                    @if (isset($offer->rent_counter_offers) && count($offer->rent_counter_offers) > 0)
                     <div class="" id="mymessagesviewreply-box date-box">
-                        <div>
-                            <table>
-                                <tbody>
-                                    <?php
-                                    if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers) > 0) {
-                                   
-                                        foreach ($offer->sale_counter_offers as $key => $off) {
-                                            ?>
-                                            <tr>
-                                                <td>
-                                                    <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
-                                                        <span class="date">
-                                                            {{ date("H:i:s", strtotime($off->created_at)) }} / {{date("d F Y", strtotime($off->created_at))}}
-                                                        </span>
-                                                        @if($off->user_id == Auth::id())
-                                                        <span class="pull-right">
-                                                            Sent by you
-                                                        </span>
-                                                        @endif
 
-                                                        <span > {{config('constant.counter_offer_status')[$off->status] }}</span>
-                                                    </p>
-                                                    @if( $showNegotiationButton == TRUE && $key == 0)
-                                                    <div  class="bottom_btns pull-right">
-                                                        <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
-                                                        <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
-                                                        <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
-                                                    </div>
+                        <table>
+                            <tbody>
+                                <?php
+                                foreach ($offer->rent_counter_offers as $key => $off) {
+                                    ?>
+                                    <tr>
+                                        <td>
+                                            <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
+                                                <span class="date">
+                                                    {{ date("H:i:s", strtotime($off->created_at)) }} / {{date("d F Y", strtotime($off->created_at))}}
+                                                </span>
+                                                @if($off->user_id == Auth::id())
+                                                <span class="pull-right">
+                                                    Sent by you
+                                                </span>
+                                                @endif
 
-                                                    <div id="buyer_counter-offer" style="display:none">
-                                                        {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                                        <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
-                                                        <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
-                                                        <div class="form-group">
-                                                            <label for="" class="control-label">Counter Offer Price</label>
-                                                            <div class="">
-                                                                <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
-                                                                <div class="bottom_btns">
-                                                                    <div class="form-group">
-                                                                        <div class="pull-right">
-                                                                            <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
-                                                                            <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
-                                                                        </div>
-                                                                    </div>
+                                                <span > {{config('constant.counter_offer_status')[$off->status] }}</span>
+                                            </p>
+                                            @if($showNegotiationButton == TRUE && $key == 0)
+                                            <div  class="bottom_btns" style="text-align: right;">
+                                                <a href="{{route('frontend.accept.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default">Accept</button></a>
+                                                <a href="{{route('frontend.reject.counterOffer',[$offer->id,$offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing">Reject</button></a>
+                                                <button type="button" id="buyer_decline_counter" class="btn btn-default related_listing">Decline & Counter</button>
+                                            </div>
+
+                                            <div id="buyer_counter-offer" style="display:none">
+                                                {{ Form::open(['url'=>route('frontend.counter.offer'), 'id'=>"make-an-offer-form", 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                                                <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
+                                                <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
+                                                <div class="form-group">
+                                                    <label for="" class="control-label">Counter Offer Price</label>
+                                                    <div class="">
+                                                        <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
+                                                        <div class="bottom_btns">
+                                                            <div class="form-group">
+                                                                <div class="pull-right">
+                                                                    <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
+                                                                    <button type="button" id="toggleclose" class="btn btn-default">Cancel</button>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        </form>
                                                     </div>
+                                                </div>
+                                                </form>
+                                            </div>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                <?php }
+                                ?>
+                                <tr>
+                                    <td>
+                                        <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }}
+                                            <span class="date">
+                                                {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
+                                            </span>
+                                            @if($offer->sender_id == Auth::id())
+                                            <span class="pull-right">
+                                                Sent by you
+                                            </span>
+                                            @endif
 
-                                                    @endif
-                                                </td>
-                                            </tr>
-                                            <?php }
-                                        ?>
-                                        <tr>
-                                            <td>
-                                                <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }} 
-                                                    <span class="date">
-                                                        {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
-                                                    </span>
-                                                    @if($offer->sender_id == Auth::id())
-                                                    <span class="pull-right">
-                                                        Sent by you
-                                                    </span>
-                                                    @endif
-                                                    <span > Counter</span>
-                                                </p>
-                                            </td>
-                                        </tr>
-                                        <?php }
-                                        ?>
-                                </tbody>
-                            </table>
-                        </div>
+                                            <span > Counter</span>
+                                        </p>
+                                    </td>
+                                </tr>
+
+                            </tbody>
                         </table>
                     </div>
+                    @endif
                 </div>
             </div>
         </div><!--</row>-->

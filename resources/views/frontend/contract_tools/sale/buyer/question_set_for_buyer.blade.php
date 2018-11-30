@@ -405,10 +405,12 @@ $(document).ready(function () {
         $(".error-validations").show();
     });
     $("#datepicker1").datepicker({
-        format: "yyyy-mm-dd"
+        format: "yyyy-mm-dd",
+        startDate: new Date()
     });
     $('#datepicker2').datepicker({
-        format: "yyyy-mm-dd"
+        format: "yyyy-mm-dd",
+        startDate: new Date()
     });
 });
 </script>
