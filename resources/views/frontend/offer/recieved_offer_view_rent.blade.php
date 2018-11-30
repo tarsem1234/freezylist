@@ -21,16 +21,16 @@
 <div class="offers-page"> 
     <div class="container">
         <div class="col-lg-12">
-            <div> <h4>Received From : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->full_name:"N.A.") }}</h4></div>
+            <div> <h4>Received From : {{ isset($offer->tenant->business_profile->company_name) ? $offer->tenant->business_profile->company_name : (isset($offer->tenant->user_profile->full_name) ? $offer->tenant->user_profile->full_name:"N.A.") }}</h4></div>
             <div id="mymessagesviewreply-box">
                 <div>
                     <table class="summary">
                         <tbody>
                             <tr>
-                                <?php if (count($offer->sale_counter_offers) > 0) { ?>
-                                    <td><p><strong>Offer Price :</strong> <span>{{  $offer->sale_counter_offers->first()->counter_offer_price }}</span></p></td>
+                                <?php if (count($offer->rent_counter_offers) > 0) { ?>
+                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span>{{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
                                 <?php } else { ?>
-                                    <td><p><strong>Offer Price :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
+                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span>{{  $offer->tentative_offer_price??"NA" }} </span></p></td>
                                 <?php } ?>
 
                             </tr>
@@ -38,52 +38,51 @@
                                 <td><p><strong>Listing Type :</strong> <span>{{  config('constant.property_type.'. $offer->property->property_type)??"NA" }}</span></p></td>
                             </tr>
 
-                            <tr>
-                                <td><p><strong>Any Closing Cost Assistance Requested? :</strong><span> {{ config('constant.closing_cost_requested.'. $offer->closing_cost_requested)??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td class="child_spacing {{ (isset($offer->percentage_of_price)) ? '' : 'na_prop' }}"><p><strong>Percentage of Price :</strong> <span>{{ $offer->percentage_of_price??"NA" }}</span></p></td>
-                            </tr>
-                            <tr class="parent_last_child">
-                                <td class="child_spacing {{ (isset($offer->fixed_amount) && $offer->fixed_amount) ? '' : 'na_prop' }}"><p><strong>Fixed $ Amount :</strong> <span> @if( $offer->fixed_amount) {{  $offer->fixed_amount }} @else NA @endif </span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Any Contingencies :</strong> <span>  {{ isset($offer->any_contingencies)?config('constant.any_contingencies.'. $offer->any_contingencies):"NA" }} </span> </p></td>
-                            </tr> 
-
-                            <tr class="parent_last_child ">
-                                <td class="child_spacing {{ (isset($offer->contingencies_explain) && $offer->contingencies_explain) ? '' : 'na_prop' }}" colspan="2"><p><strong>Details :</strong> <span> {{ $offer->contingencies_explain??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Loan Status :</strong><span> {{ config('constant.qualification_documents.'. $offer->qualification_document)??"NA" }}</span></p></td>
-                            </tr>
-                            <tr class="parent_last_child">
-                                <td class="child_spacing {{ (isset($offer->source_of_cash) && $offer->source_of_cash) ? '' : 'na_prop' }}"><p><strong>Source of cash :</strong> <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <p><strong>Attached Qualification Document :</strong>&nbsp;
-                                        @if( $offer->doc_path)
-                                        <a href="{{ URL::to( '/storage/' . $offer->doc_path)  }}" target="_blank" class="download_btn">Download</a>
-                                        @else
-                                        <span>NA</span>
-                                        @endif
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><p><strong>Offer Date  :</strong><span> {{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
-                            </tr>
-                            </tbody>
+                           <tr>
+                            <td><p><strong>Email :</strong><span class="mail-text"> {{ $offer->tenant->email??"NA" }}</span> </p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Phone :</strong> <span>{{  $offer->tenant->phone_no??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Lease Term: </strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Total months to lease the property :</strong> <span>{{  $offer->month_count??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td class="child_spacing {{ (isset($offer->pets_type)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Pet Type(s) :</strong><?php
+                                    if (isset($offer) && $offer->pets_type) {
+                                        $pets = explode(',', $offer->pets_type);
+                                        foreach ($pets as $pet) {
+                                            ?>
+                                            <span>{{ $pet }}</span>
+                                            <?php
+                                        }
+                                    } else {
+                                        echo "<span>NA</span>";
+                                    }
+                                    ?></p></td>
+                        </tr>
+                        <tr class="parent_last_child">
+                            <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> <span>{{  $offer->pet_other_explanation??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td> <p><strong>Status :</strong> <span>{{  config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
+                        </tr>
+                    </tbody>
                     </table>
                     @if($buisnessuserPage == TRUE)
-                    <div class="buyer-details-business"> <h4>Buyer's Details</h4></div>
+                    <div class="buyer-details-business"> <h4>Tenant's Details</h4></div>
                     <div id="mymessagesviewreply-box">
                         <table class="summary">
                             <tbody>

@@ -306,8 +306,6 @@ class OfferController extends Controller
                 $message = "Please wait for landlord's to sign the contract documents.";
             } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
                 //if rent agrement exists and all ten has not signed the documents
-                dump(Auth::id());
-                dd($offer->rentSignatures);
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in tenant has signed the document but not his parties
                     $message = "Please wait for your co-tenant's to sign the documents.";
@@ -568,7 +566,7 @@ class OfferController extends Controller
                         $query->latest();
                     }, 'rentSignatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
-                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                                ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
                     }, 'tenant' => function($buyerQuery) {
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
@@ -579,40 +577,44 @@ class OfferController extends Controller
             return redirect()->back()->withFlashDanger('Unauthorized.');
         }
 
-        if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
-            $message = "Offer Rejected by Seller";
-        } elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_buyer')) {
+        if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
+            if ($offer->owner_id == Auth::id()) {
+                $message = "Offer Rejected by You";
+            } else {
+                $message = "Offer Rejected by Landlord";
+            }
+        } elseif ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_tenant')) {
             $message = "Offer Rejected by Buyer";
-        } elseif ($offer->status == config('constant.inverse_offer_status.accepted')) {
+        } elseif ($offer->status == config('constant.inverse_rent_offer_status.accepted')) {
             //if offer is accepted by any of parties
-            if ($offer->property_owner_user->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
+            if ($offer->landlord->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
                 $buisnessuserPage = TRUE;
-            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
+            } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.true')) {
                 //if both parties have signed the documents show download button 
                 $downloadButton = TRUE;
-            } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
-                //if buyer has signed documnets but not all seller parties   
+            } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.false')) {
+                //if tenant has signed documnets but not all seller parties   
 
-                if ($offer->signatures->isNotEmpty()) {
+                if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
                     $message = "Please wait for your co-singer's to sign the documents.";
                 } else {
 //                    if logged in user have not signed
-                    if ($offer->signatures->isEmpty() && $offer->owner_id != Auth::id()) {
+                    if ($offer->rentSignatures->isEmpty() && $offer->owner_id != Auth::id()) {
 //                        if logged in user have not signed and is a cosigner
-                        $message = 'Please wait until property contract documents are prepared';
+                        $message = 'Please wait until rent agreement documents are prepared';
                     } else {
-                        //show signature to seller if he has not signed all the documnets
+                        //show signature to lanlord if he has not signed all the documnets
                         $signButton = TRUE;
                     }
-                }
-            } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
-                //if sale agrement exists and all buyers has not signed the documents
+                } 
+            } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement) && $offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
+                //if rent agrement exists and all buyers has not signed the documents
 
-                $message = "Please wait for buyer's to review & sign the contract documents.";
+                $message = "Please wait for Tenant's to review & sign the contract documents.";
             } else {
 
-                if ($offer->owner_id == Auth::id() && (empty($offer->rentAgreement) || (!empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->rentAgreement) && $offer->rentAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->buyerQuestionnaire)))) {
+                if ($offer->owner_id == Auth::id() && (empty($offer->rentAgreement) || (!empty($offer->rentAgreement) && $offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->rentAgreement) && $offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->tenantQuestionnaire)))) {
                     //agrement does not exist show contrat Tools button to seller
                     $showContractToolsButton = TRUE;
                 } else {
@@ -620,10 +622,10 @@ class OfferController extends Controller
                 }
             }
         } else {
-            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->rent_counter_offers->isEmpty()) {
+            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_rent_offer_status.pending') && $offer->rent_counter_offers->isEmpty()) {
                 //shoW offer accept reject negotiation
                 $showOfferAceeptRejectButton = TRUE;
-            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->rent_counter_offers->isNotEmpty() && $offer->rent_counter_offers->first()->user_id != Auth::id()) {
+            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_rent_offer_status.pending') && $offer->rent_counter_offers->isNotEmpty() && $offer->rent_counter_offers->first()->user_id != Auth::id()) {
                 $showNegotiationButton = TRUE;
             }
         }
@@ -657,7 +659,7 @@ class OfferController extends Controller
 
                 if (!empty($rentOffer)) {
                     if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
-                        $rentOffer->seller->notify(new OfferShowsAcceptance($rentOffer->buyer));
+                        $rentOffer->landlord->notify(new OfferShowsAcceptance($rentOffer->tenant));
 
                         if ($rentOffer->property_owner_user->hasRole(config('constant.inverse_user_type.Business'))) {
 
@@ -735,7 +737,7 @@ class OfferController extends Controller
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
                         })
-                        ->with('property', 'buyer', 'seller')
+                        ->with('property', 'landlord', 'tenant')
                         ->first();
     }
 
@@ -747,9 +749,9 @@ class OfferController extends Controller
                 $rentOffer = $this->_getRentOffer($id);
 
                 if (!empty($rentOffer)) {
-                    $status = config('constant.inverse_offer_status.rejected_by_buyer');
+                    $status = config('constant.inverse_rent_offer_status.rejected_by_tenant');
                     if ($rentOffer->owner_id == Auth::id()) {
-                        $status = config('constant.inverse_offer_status.rejected_by_seller');
+                        $status = config('constant.inverse_rent_offer_status.rejected_by_landlord');
                     }
                     if (RentOffer::where('id', $id)->update(['status' => $status])) {
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer rejected successfully.');
@@ -822,7 +824,7 @@ class OfferController extends Controller
                 $rentOffer = $this->_findRentCounterOffer($id);
 
                 if (!empty($rentOffer)) {
-                    If (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')]) &&
+                    If (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_rent_offer_status.accepted')]) &&
                                     CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
                                     ->update(['status' => config('constant.inverse_counter_offer_status.accepted')])) {
 
@@ -901,9 +903,9 @@ class OfferController extends Controller
                 $rentOffer = $this->_findRentCounterOffer($id);
 
                 if (!empty($rentOffer)) {
-                    $status = config('constant.inverse_offer_status.rejected_by_buyer');
+                    $status = config('constant.inverse_rent_offer_status.rejected_by_tenant');
                     if ($rentOffer->owner_id == Auth::id()) {
-                        $status = config('constant.inverse_offer_status.rejected_by_seller');
+                        $status = config('constant.inverse_rent_offer_status.rejected_by_landlord');
                     }
                     if (RentOffer::where('id', $id)->update(['status' => $status]) &&
                                     CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
