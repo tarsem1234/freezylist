@@ -289,7 +289,7 @@ class OfferController extends Controller
         if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
             $message = "Offer Rejected by Landlord";
         } elseif ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_tenant')) {
-            if ($offer->sender_id == Auth::id()) {
+            if ($offer->owner_id == Auth::id()) {
                 $message = "Offer Rejected by You";
             } else {
                 $message = "Offer Rejected by Tenant";
@@ -306,7 +306,8 @@ class OfferController extends Controller
                 $message = "Please wait for landlord's to sign the contract documents.";
             } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
                 //if rent agrement exists and all ten has not signed the documents
-
+                dump(Auth::id());
+                dd($offer->rentSignatures);
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in tenant has signed the document but not his parties
                     $message = "Please wait for your co-tenant's to sign the documents.";
@@ -619,10 +620,10 @@ class OfferController extends Controller
                 }
             }
         } else {
-            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isEmpty()) {
+            if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->rent_counter_offers->isEmpty()) {
                 //shoW offer accept reject negotiation
                 $showOfferAceeptRejectButton = TRUE;
-            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isNotEmpty() && $offer->sale_counter_offers->first()->user_id != Auth::id()) {
+            } else if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->rent_counter_offers->isNotEmpty() && $offer->rent_counter_offers->first()->user_id != Auth::id()) {
                 $showNegotiationButton = TRUE;
             }
         }

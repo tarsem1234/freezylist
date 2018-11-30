@@ -111,7 +111,7 @@
                         @endif
 
                         @if($showContractToolsButton == TRUE)
-                        <a href="{{route('frontend.questionsSetForSeller')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
+                        <a href="{{route('frontend.questionsToLandlord')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                         @endif
 
                         @if($downloadButton == TRUE)

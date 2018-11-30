@@ -74,13 +74,16 @@
                                             <h1 style="{{ $style['header-1'] }}">
                                                 {{ trans('strings.emails.auth.greeting') }} {{ $ownerName }}
                                             </h1>
-                                            <p>Your Counter offer has accepted on sale property from {{$sender}} on your <a href="{{ $propertyLink }}"> property</a>.</p>
+                                            <p>Your Counter offer has accepted on sale property from {{$sender}} on your property.</p>
                                             <br>
                                             <p> To view offer click here.</p>
                                             <br>
-                                            <p>
-                                                <a href="{{$viewOfferLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Offer</a>
-                                            </p>
+                                            <?php if(!empty($propertyLink) && !empty($viewOfferLink)) { ?>
+                                            <a style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;" href="{{$propertyLink}}">View Property</a>
+                                            <a href="{{$viewOfferLink}}" style="padding: 11px 27px; background: #92c800; color:#fff; text-decoration: none; border-radius:20px; font-size:15px;">View offer</a>
+                                            <br>
+                                            <br>
+                                            <?php } ?>
                                             <br>
                                             <br>
                                             <!-- Salutation -->
