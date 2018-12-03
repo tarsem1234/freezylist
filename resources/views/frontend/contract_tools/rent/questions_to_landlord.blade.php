@@ -55,7 +55,7 @@
                             <div id="pets_welcome" style="display: none">
                                 <div>
                                     <p>If Yes, what non-refundable pet deposit do you require (if any):</p>
-                                    <input type="number" class="form-control non-refund-pet-deposit" value="{{$landlordQuestionnaire->non_refundable_pet_deposit??""}}" name="non_refundable_pet_deposit" required>
+                                    <input type="number" class="form-control non-refund-pet-deposit" value="{{$landlordQuestionnaire->non_refundable_pet_deposit??""}}" name="non_refundable_pet_deposit">
                                 </div>
                             </div>
                             <div>
@@ -68,7 +68,7 @@
                             </div>
                             <div>
                                 <h5>5. What Utilities/Services are covered in the lease agreement (If any)? </h5>
-                                <textarea id="optional_message_services" class="form-control text-height" name="utilities" placeholder="Example:Landlord will pay upto $75/month in gas/electric.OR Landlord will provide TV and Internet services monthly.(Please explain your policy) " required>{{$landlordQuestionnaire->utilities??""}}</textarea>
+                                <textarea id="optional_message_services" class="form-control text-height" name="utilities" placeholder="Example:Landlord will pay upto $75/month in gas/electric.OR Landlord will provide TV and Internet services monthly.(Please explain your policy) ">{{$landlordQuestionnaire->utilities??""}}</textarea>
                             </div>
                             <div>
                                 <h5>6. Will you require a Co-Signer on the Lease?</h5>

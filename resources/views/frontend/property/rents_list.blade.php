@@ -95,8 +95,27 @@
                                                 <div class="text-center"> 
                                                     <a href="{{route('frontend.rentEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-                                                    <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
-                                                    <a href="{{route('frontend.leadBasedPaintHazardsRent',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
+
+                                                    <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && $property->propertyConditionDisclaimer &&
+                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0){ ?>
+                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                    <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && empty($property->propertyConditionDisclaimer)  &&
+                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
+                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
+                                                    <?php }elseif(isset($property->rentOffer) && $property->status == config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
+                                                        <!-- no button shown -->
+                                                    <?php } ?>
+
+
+                                                    <?php if($property->architechture->year_built!=null && $property->architechture->year_built <= 1978){
+                                                        if($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based==null && $property->lead_based_report==null && count($property->rentOffer) == 0){ ?>
+                                                            <a href="{{route('frontend.leadBasedPaintHazardsRent',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
+                                                        <?php } elseif($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report!= null && count($property->rentOffer) == 0){ ?>
+                                                            <a href="{{route('frontend.leadBasedPaintHazardsRent',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
+                                                        <?php } elseif( count($property->rentOffer) == 0 && $property->status == config('constant.property_status.inverse_property_status.Sold') && $property->lead_based!= null && $property->lead_based_report!= null){ ?>
+                                                        <!-- no button shown -->
+                                                        <?php } ?>
+                                                    <?php } ?>
                                                 </div>
                                             </div>
                                         </div><!--profile-sidebar-->

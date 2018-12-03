@@ -97,6 +97,9 @@ Route::group(['middleware' => 'auth'], function () {
 
         Route::get('forum/loadMore/{count}', 'ForumController@loadMoreForums')->name('forums.loadMore');
     });
+    //sent message from property details page
+    Route::post('contact-seller-message', 'PropertyController@contactMessage')->name('contactMessage');
+    
     Route::post('forum/topic/store', 'ForumController@store')->name('forum.topic.store');
     Route::get('forum/reply/create', 'ForumReplyController@replyCreate')->name('reply.create');
     Route::post('forumReply', 'ForumReplyController@saveForumReply')->name('saveForumReply');

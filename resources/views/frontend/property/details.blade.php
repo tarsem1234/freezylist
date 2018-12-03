@@ -118,29 +118,74 @@
                 @endif
             </div>
             @if(!Auth::check())
-            <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
+            <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
             @else 
-            <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
-                @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
-                <div class="col-md-2 col-sm-4 col-xs-6 first-div get-directions particular-btn">
-                    <a href="{{route('frontend.rent.offer',$property->id)}}" class="btn">Make an Offer</a>
-                </div>
-                @endif
-            <?php } else { ?>
-                @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
-                <div class="col-md-2 col-sm-4 col-xs-6 first-div make-an-offer particular-btn">
-                    <a href="{{route('frontend.sale.offer',$property->id)}}" class="btn">Make an Offer</a>
-                </div>
-                @endif
-            <?php } ?>
+                <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+                    @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
+                    <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
+                        <a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                        <?php
+//                        $rentOfferExists = false;
+//                        if(isset($property->rentOffer) && count($property->rentOffer)>0){
+//                            foreach($property->rentOffer as $rentOffer){
+//                                if($rentOffer->buyer_id == Auth::id()) $rentOfferExists = true;
+//                            }
+//                        }
+//                        if($rentOfferExists) { ?>
+                        <!--<a class="btn" id="direction-btn">Make an Offer</a>-->
+                        <?php // } else { ?>
+                            <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
+                        <?php // } ?>
+                    </div>
+                    @endif
+                <?php } else { ?>
+                    @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
+                    <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
+                        <a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                        <?php
+//                        $saleOfferExists = false;
+//                        if(isset($property->saleOffer) && count($property->saleOffer)>0){
+//                            foreach($property->saleOffer as $saleOffer){
+//                                if($saleOffer->sender_id == Auth::id()) $saleOfferExists = true;
+//                            }
+//                        }
+//                        if($saleOfferExists) { ?>
+                            <!--<a class="btn" id="direction-btn" data-toggle="modal" data-target="#existedSaleOffer">Make an Offer</a>-->
+                        <?php // } else { ?>
+                            <!--<a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
+                        <?php // } ?>
+                    </div>
+                    @endif
+                <?php } ?>
             @endif
             @endif
+            <div class="modal fade" id="existedSaleOffer" role="dialog">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p>You have already sent the offer for this property and currently it is in process. </p>
+                        <p>For more details kindly check My sent offers section.</p>
+                        <p>Thank you.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="pull-left btns-green-blue">
+                            <button  data-dismiss="modal" class="btn btn-primary btn-blue">Close</button>
+                        </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            @if($property->display_phone == 1)
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
                 <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
             </div>
-
+            @endif
             <div class="fb-share-button" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
                 <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.propertyDetails',$property->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
             </div>
@@ -162,7 +207,11 @@
                     @if(Auth::id() == $property->user->id)
                     <a href="#" class="btn btn-your-own-property">Your Own Property</a>
                     @else
-                    <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
+                        @if(Auth::check())
+                            <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
+                        @else
+                            <a href="{{ route('frontend.auth.login') }}" class="btn btn-contact-seller">Contact Seller</a>
+                        @endif
                     @endif
                 </div>
             </div>
@@ -557,12 +606,15 @@
                     </div>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-horizontal list-seller-form">
+                    <form action="{{route('frontend.contactMessage')}}" method="POST" class="form-horizontal list-seller-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="user_id" value="{{ encrypt($property->user_id) }}">
+                        <input type="hidden" name="property_id" value="{{ encrypt($property->id) }}">
                         <div class="row form-group">
                             <div class="col-sm-12">
                                 <div class="col-sm-3"><label for="seller-message">Message</label></div>
                                 <div class="col-sm-9">
-                                    <textarea name="seller-message" class="message-seller"></textarea>
+                                    <textarea name="message" class="message-seller"></textarea>
                                 </div>
                             </div>
                             <div class="col-sm-offset-3 col-sm-9 btns-green-blue">

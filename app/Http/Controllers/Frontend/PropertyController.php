@@ -23,6 +23,7 @@ use App\Models\PropertyImage;
 use App\Models\additionalInformationProperty;
 use App\Models\PropertyArchitecture;
 use App\Models\AdditionalInformation;
+use App\Models\Message;
 use App\Models\Access\User\User;
 use App\Http\Requests\Frontend\TestUserRequest;
 use Illuminate\Support\Facades\Redirect;
@@ -30,6 +31,8 @@ use Auth;
 use App\Models\PropertyAvailability;
 use App\Mail\AvailabilityConfirmation;
 use Illuminate\Support\Facades\Mail;
+use App\Services\EmailLogService;
+use App\Mail\Frontend\SendMessageToSeller;
 use Session;
 use File;
 
@@ -71,8 +74,15 @@ class PropertyController extends Controller
                         ->where('property_type', config('constant.inverse_property_type.Sale'))
                         ->where('status', config('constant.inverse_property_status.Available'))
                         ->whereHas('architechture')
-                        ->with(['user', 'architechture', 'latestImage', 'additional_information'])
-                        ->latest()->paginate(1);
+                        ->with(['user', 'architechture', 'latestImage', 'additional_information',
+                            'propertyConditionDisclaimer','saleOffer'=>function($query){
+                            $query->where(function($offerQuery){
+                                $offerQuery->orWhere('status',config('constant.inverse_offer_status.accepted'))
+                                    ->orWhere('closed',config('constant.offer_open_close.close'));
+                            })->first();
+                        }])
+                        ->latest()
+                        ->paginate(1);
         return view('frontend.property.sales_list', ['properties' => $properties]);
     }
 
@@ -1326,4 +1336,34 @@ class PropertyController extends Controller
         return response()->json(['success' => false, 'message' => 'Please enter a valid image.'], 500);
     }
 
+    public function contactMessage(Request $request)
+    {
+        $userId = decrypt($request->user_id);
+        $propertyId = decrypt($request->property_id);
+        $property = Property::where('id',$propertyId)->where('user_id',$userId)->with(['user'])->first();
+        if($request->property_id && $request->user_id && $request->message && $property){
+            $message = new Message;
+            $message->user_id = Auth::id();
+            $message->to_user_id = $propertyId;
+            $message->message = $request->get('message', '');
+            if($message->save()){
+                $to = $property->user->email;
+                $emailSubject = "Freezylist :  You have received a new message.";
+                $userName = getFullName($property->user->seller);
+                $sender = getFullName(Auth::user());
+                $conversationLInk = route('frontend.messages.conversation',encrypt($property->user_id));
+                $emailBody = "Hi ". $userName. "You have received a new message from " . $sender . ' ' . $request->message . "For replying to this message please go to Your Frezylist Inbox or click on following link. " .$conversationLInk;
+                $view = "frontend.messages.sendMessageToSellerMail";
+
+                Mail::send(new SendMessageToSeller($to, $userName, $sender, $emailSubject, $emailBody, $view,$conversationLInk,$request->message));
+
+                $saveLog = new EmailLogService();
+                $saveLog->saveLog($property->id, Auth::id(), $property->user_id, $emailSubject, $emailBody, config('constant.property_type.' . $property->property_type), url()->previous());
+
+                return redirect()->back()-> withFlashSuccess('Message sent to Property Owner.');
+            }
+        }
+        return redirect()->back();
+
+    }
 }

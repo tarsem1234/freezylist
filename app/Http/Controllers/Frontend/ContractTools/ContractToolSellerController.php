@@ -676,7 +676,7 @@ class ContractToolSellerController extends Controller
             $offer    = Property::where('id', $id)
                 ->select('id', 'lead_based', 'lead_based_report', 'user_id')
                 ->first();
-            return view('frontend.contract_tools.lead_based_paint_hazards', compact('offer', 'property'));
+            return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer', 'property'));
         } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
                 ->where('user_id', Auth::id())
                 ->where('property_type', 2)) {
