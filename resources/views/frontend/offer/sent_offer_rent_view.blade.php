@@ -64,7 +64,7 @@
                             <td><p><strong>Desired Date of Occupancy:</strong> <span>{{  $offer->date_of_occupancy??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Total months to lease the property :</strong> <span>{{  $offer->month_count??"NA" }}</span></p></td>
+                            <td><p><strong>Total months to lease the property :</strong> <span>{{  isset($offer->month_count)?(($offer->month_count == 12) ? '12 +':$offer->month_count ):"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Have Pet(s)? :</strong> <span>{{  config('constant.pets_welcome.'. $offer->pets_welcome)??"NA" }}</span></p></td>

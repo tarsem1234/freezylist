@@ -243,7 +243,6 @@ class ContractToolTenantController extends Controller
 
         $agreement                              = new RentAgreement;
         $agreement->rent_offer_id               = $offerArray['offer_id'];
-        $agreement->user_id                     = Auth::id();
         $agreement->tenant_contract_tool_status = 1;
         $agreement->save();
 

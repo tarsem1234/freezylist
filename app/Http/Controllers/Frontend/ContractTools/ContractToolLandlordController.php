@@ -159,7 +159,6 @@ class ContractToolLandlordController extends Controller
         }
         $rentAgreement                = new RentAgreement;
         $rentAgreement->rent_offer_id = $offerArray['offer_id'];
-        $rentAgreement->user_id       = Auth::id();
         $rentAgreement->landlord_contract_tool_status       = 1;
 
         if ($rentAgreement->save()) {
@@ -216,7 +215,6 @@ class ContractToolLandlordController extends Controller
 
         $agreement                              = new RentAgreement;
         $agreement->rent_offer_id               = $offerArray['offer_id'];
-        $agreement->user_id                     = Auth::id();
         $agreement->landlord_contract_tool_status = 1;
         $agreement->save();
 
