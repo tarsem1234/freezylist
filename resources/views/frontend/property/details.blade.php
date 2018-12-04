@@ -341,7 +341,7 @@
                                         <tr class="bg-grey">
                                             <th class="table-heading">Virtual Tour</th>
                                             @if($property->virtual_tour_url)
-                                            <td><a href="{{ 'http://www.'.$property->virtual_tour_url}}">{{ $property->virtual_tour_url }}</a></td>
+                                            <td><a href="{{ 'http://'.$property->virtual_tour_url}}" target="_blank">{{ $property->virtual_tour_url }}</a></td>
                                             @else
                                             <td>{{ $notAvailable }}</td>
                                             @endif
@@ -555,7 +555,7 @@
                 <!--<div class="row">-->
                 <?php if ($property->favorites->count() == 0) { ?>
                     <div class="btn-favorite">
-                        <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
+                        <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Add To Favorites</a>
                     </div>
                 <?php } ?>
                 <?php if ($property->architechture->year_built <= 1978) { ?>

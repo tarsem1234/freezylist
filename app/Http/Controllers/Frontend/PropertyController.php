@@ -60,9 +60,14 @@ class PropertyController extends Controller
         $properties = Property::where('user_id', Auth::id())
                         ->where('property_type', config('constant.inverse_property_type.Rent'))
                         ->where('status', config('constant.inverse_property_status.Available'))
-                        ->with(['user', 'architechture', 'images', 'additional_information'])
+                        ->with(['user', 'architechture', 'images', 'additional_information',
+                            'propertyConditionDisclaimer','rentOffer'=>function($query){
+                            $query->where(function($offerQuery){
+                                $offerQuery->orWhere('status',config('constant.inverse_offer_status.accepted'))
+                                    ->orWhere('closed',config('constant.offer_open_close.close'));
+                            })->first();
+                        }])
                         ->latest()->paginate(config('conatant.common_pagination'));
-//        dump($properties->toArray());
 
         return view('frontend.property.rents_list', ['properties' => $properties]);
     }
@@ -82,7 +87,7 @@ class PropertyController extends Controller
                             })->first();
                         }])
                         ->latest()
-                        ->paginate(1);
+                        ->paginate(config('constant.common_pagination'));
         return view('frontend.property.sales_list', ['properties' => $properties]);
     }
 
@@ -387,12 +392,14 @@ class PropertyController extends Controller
                 $isZip->save();
             }
             $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
-            $isSchool = School::whereIn('id', $data['school'])->first();
             if (!$isSchoolDistrict) {
                 return redirect()->route('frontend.rentCreate')->with('flash_danger', 'SchoolDistrict not found.');
             }
-            if (!$isSchool) {
-                return redirect()->route('frontend.rentCreate')->with('flash_danger', 'School not found.');
+            if($request->school){
+                $isSchool = School::whereIn('id', $data['school'])->first();
+                if (!$isSchool) {
+                    return redirect()->route('frontend.rentCreate')->with('flash_danger', 'School not found.');
+                }
             }
 
             $property = new Property();
@@ -443,7 +450,9 @@ class PropertyController extends Controller
                 $propertyArchitecture = new PropertyArchitecture;
                 $propertyArchitecture->property_id = $property->id;
                 $propertyArchitecture->school_district_id = $isSchoolDistrict->id;
-                $propertyArchitecture->school_id = implode(',', $data['school']);
+                if($request->school){
+                    $propertyArchitecture->school_id = implode(',', $data['school']);
+                }
                 $propertyArchitecture->home_type = config('constant.inverse_home_type.' . $data['home_type']);
                 $propertyArchitecture->beds = $data['beds'];
                 $propertyArchitecture->baths = $data['baths'];
@@ -643,13 +652,14 @@ class PropertyController extends Controller
                 $isZip->save();
             }
             $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
-            $isSchool = School::whereIn('id', $data['school'])->first();
-
             if (!$isSchoolDistrict) {
                 return redirect()->route('frontend.rentCreate')->with('flash_danger', 'SchoolDistrict not found.');
             }
-            if (!$isSchool) {
-                return redirect()->route('frontend.rentCreate')->with('flash_danger', 'School not found.');
+            if($request->school){
+                $isSchool = School::whereIn('id', $data['school'])->first();
+                if (!$isSchool) {
+                    return redirect()->route('frontend.rentCreate')->with('flash_danger', 'School not found.');
+                }
             }
 
             if ($request->property_type == config('constant.property_type.1')) {
@@ -700,7 +710,9 @@ class PropertyController extends Controller
                 }
                 $architectureInput['property_id'] = $data['property_table_id'];
                 $architectureInput['school_district_id'] = $data['school_district'];
-                $architectureInput['school_id'] = implode(',', $data['school']);
+                if($request->school){
+                    $architectureInput['school_id'] = implode(',', $data['school']);
+                }
                 $architectureInput['home_type'] = config('constant.inverse_home_type.' . $data['home_type']);
                 $architectureInput['beds'] = $data['beds'];
                 $architectureInput['baths'] = $data['baths'];

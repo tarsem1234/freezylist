@@ -221,9 +221,9 @@
                                 <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <h4 for="vturl">Virtual Tour URL :  </h4>
-                                        <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
+                                        <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}" placeholder="ex: abc.com">
                                     </div>
-                                </div>  
+                                </div>
                             </div>
                             <!--------------------------------->
                             <div class="">

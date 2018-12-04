@@ -735,6 +735,7 @@ td.active {
         margin-top: 20px;
     }
     .green,.black {
+        float: left;
         color: #fff;
         background-color: #91c815;
         padding: 6px;
@@ -751,7 +752,7 @@ td.active {
         color: #fff;
         background-color: #000;
     }
-    .green::before {
+/*    .green::before {
         content: '';
         display: block;
         width: 0;
@@ -762,7 +763,7 @@ td.active {
         bottom: 0; 
         right: -20px;
         z-index: 99;
-    }
+    }*/
     .listing-div-icons {
         display: inline-block;
         width: 100%;
@@ -1190,7 +1191,7 @@ td, tr{
 } 
 @media screen and (min-width: 1200px) { 
     .detail-page-width{
-        max-width: 1170px;
+        /*max-width: 1170px;*/
     }
 }
 @media screen and (max-width: 1200px) {

@@ -393,7 +393,7 @@
                                 
                                 <div class="formField form-group">
                                     <h4 for="propWebLink">Resort/Property Website :  </h4>
-                                    <input type="text" class="form-control" id="weblink" name="propWebLink" value="">
+                                    <input type="text" class="form-control" id="weblink" name="propWebLink" value="" placeholder="ex: abc.com">
                                 </div>
                                 
                                 <div class="row m-t">

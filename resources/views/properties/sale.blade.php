@@ -184,7 +184,7 @@
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="vturl">Virtual Tour URL :  </h4>
-                                    <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}">
+                                    <input type="text" class="form-control" id="vturl" name="vturl" value="{{ $property->virtual_tour_url ??'' }}" placeholder="ex: abc.com">
                                 </div>
                             </div>
                         </div>
@@ -409,7 +409,7 @@
                             <div class="col-lg-12">
                                 <div class="formField form-group">
                                     <h4>Capacity of Garage (1 Car, 2 Car, etc.)?</h4>
-                                    <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" required="true">
+                                    <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control" >
                                 </div>
                             </div>
                         </div>
@@ -443,7 +443,7 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  data-rule-required="true" id="school-select" aria-required="true" style="padding:8px">
+                                            <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  id="school-select" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
 

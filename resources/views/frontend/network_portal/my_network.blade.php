@@ -2,7 +2,14 @@
 @section ('title', ('Associates'))
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
-<style>#myassociates{ font-weight: bold;color: #000;}</style>
+
+<style>
+    #myassociates{ font-weight: bold;color: #000;}
+    .text-center a {
+        margin-right: 0;
+        margin-bottom: 10px !important;
+    }
+</style>
 @endsection 
 @section('content')
 <div class="dashboard-page associates profile-view signer-page">    
@@ -88,7 +95,7 @@
                                         <!-- END MENU -->
                                         <div class="btns-green-blue text-center row">
                                             <a href="{{ route('frontend.messages.conversation',encrypt($associate->associate->id)) }}" type="button" class="btn btn-green">Message</a>
-                                            <a href="{{ route('frontend.network.userDetails',$associate->associate->id) }}" type="button" class="btn btn-blue">Details</a>
+                                            <a href="{{ route('frontend.network.userDetails',$associate->associate->id) }}" type="button" class="btn btn-blue" style="margin-right: 15px;">Details</a>
                                         </div>
                                     </div><!--profile-sidebar-->
 
@@ -107,12 +114,4 @@
     </div><!--row-->
 </div><!--container-->
 </div><!--dashboard-->
-@endsection
-@section('after-scripts')
-<script>
-    $(document).ready(function () {
-
-
-
-</script>
 @endsection

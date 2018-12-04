@@ -20,6 +20,7 @@ use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 use App\Http\Requests\Frontend\RegisterRequest;
 use App\Http\Requests\Frontend\UpdateRegisterRequest;
 use Auth;
+use File;
 use Illuminate\Support\Facades\Input;
 use Hash;
 
@@ -359,6 +360,9 @@ class RegisterController extends Controller
             'profile_image' => 'required|mimes:jpeg,jpg,png|max:1000',
         ]);
         if ($request->hasFile('profile_image')) {
+
+            $user = User::where('id', Auth::id())->first();
+            File::delete(storage_path(config('constant.profile_images_path') . Auth::id() . '/' . $user->image));
             $imageName = store_profile_image($request->profile_image);
 
             $Input['image'] = $imageName;
@@ -406,11 +410,5 @@ class RegisterController extends Controller
             return redirect()->back()->with('flash_success',
                     'Password Updation Failed.');
         }
-    }
-
-    public function signerUserUpdate($id, $ifNewUser)
-    {
-        dump($id);
-        dd($ifNewUser);
     }
 }

@@ -28,6 +28,7 @@
     }(document, 'script', 'facebook-jssdk'));
 </script>
 <?php $notAvailable = "NA" ?>
+<div class="detail-page-width">
 <div class="row img-slider-row bg-white-border">
     <div class="col-sm-4 col-xs-12 left-div-img">
         <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
@@ -102,22 +103,22 @@
                 </tbody>
             </table>
         </div>
-        <div class="col-sm-12 col-xs-12 all-buttons right-div table-responsive no-padding">
-            @if(!Auth::check() || (Auth::check() && Auth::user()->id != $vacation->user_id))
-            <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-                @if(!Auth::check())
-                <a href="{{route('frontend.auth.login')}}" class="btn">View Availability</a>
-                @else
-                <a class="btn" id="view_availabilites">View Availability</a>
-                @endif
-            </div>
-            @endif
-            <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
-                <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
-            </div>
             <div class="fb-share-button" data-href="{{route('frontend.vacationDetails', $vacation->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
                 <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.vacationDetails', $vacation->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
             </div>
+    </div>
+    <div class="col-sm-12 col-xs-12 all-buttons">
+        @if(!Auth::check() || (Auth::check() && Auth::user()->id != $vacation->user_id))
+        <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
+            @if(!Auth::check())
+            <a href="{{route('frontend.auth.login')}}" class="btn">View Availability</a>
+            @else
+            <a class="btn" id="view_availabilites">View Availability</a>
+            @endif
+        </div>
+        @endif
+        <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
+            <a href="{{ URL::previous() }}" class="btn">Back to Listings</a>
         </div>
     </div>
 </div>
@@ -161,7 +162,7 @@
                                 <tbody>
                                     <tr>
                                         <th class="table-heading">Website Link</th>
-                                        <td><a href="{{ 'http://www.'. $vacation->property_web_link??"#" }}">{{ $vacation->property_web_link??"NA" }}</a></td>
+                                        <td><a href="{{ 'http://www.'. $vacation->property_web_link??"#" }}" target="_blank">{{ $vacation->property_web_link??"NA" }}</a></td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Beds</th>
@@ -304,6 +305,7 @@
         </div>
     </div>
 </div>
+</div>
 @endsection
 
 @section('after-scripts')
@@ -313,7 +315,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
+    function adjustContainer() {
+        $('.detail-page-width').removeClass('container container-fluid');
+        $(window).width() > 1286 ? $('.detail-page-width').addClass('container') : $('.detail-page-width').addClass('');
+    }
     $(document).ready(function () {
+        adjustContainer();
+        $(window).on('resize', function(){
+            adjustContainer();
+        });
         $('#ere-features-tabs a').on('click', function () {
             var $this = $(this);
             $('#' + $this.attr('data-show')).show().siblings().hide();

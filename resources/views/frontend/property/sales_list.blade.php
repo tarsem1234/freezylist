@@ -77,18 +77,18 @@
                                                         <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>
                                                     </span>
                                                 </div>
-                                                <table>
-                                                    <tbody>
-                                                        <tr>
-                                                        <td class="green">
+                                                <div>
+                                                    <div>
+                                                        <div>
+                                                        <div class="green">
                                                             List Price : {{$property->price??'NA'}}
-                                                        </td>
-                                                        <td class="black">
+                                                        </div>
+                                                        <div class="black">
                                                             <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>
-                                                        </td>
-                                                        </tr>
-                                                    </tbody> 
-                                                </table>
+                                                        </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div class="col-md-12 col-sm-12 no-padding">
                                                 <div class="text-center">                                                   
@@ -97,7 +97,7 @@
                                                     <?php if(isset($property->propertyConditionDisclaimer) && isset($property->saleOffer) && $property->propertyConditionDisclaimer &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0){ ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
-                                                    <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->saleOffer) && empty($property->propertyConditionDisclaimer)  &&
+                                                    <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->saleOffer) && empty($property->propertyConditionDisclaimer) &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0) { ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
                                                     <?php }elseif(isset($property->saleOffer) && $property->status == config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0) { ?>
