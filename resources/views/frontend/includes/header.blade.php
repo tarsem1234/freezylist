@@ -9,7 +9,7 @@
                         <li><a href="https://www.youtube.com/channel/UCCdkFbK7DqO7JjwwpLU8oWQ" target="_blank"><i class="fa fa-youtube-play" aria-hidden="true"></i></i></a></li>
                         <li><a href="#" target="_blank"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
                         <li class="info-freezylist-com">
-                            <a href="#">
+                            <a>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
                                 info@freezylist.com
                             </a>

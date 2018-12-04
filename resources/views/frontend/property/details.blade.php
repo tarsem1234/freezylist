@@ -558,6 +558,14 @@
                         <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Favorites</a>
                     </div>
                 <?php } ?>
+                <?php if ($property->architechture->year_built <= 1978) { ?>
+                    <div class="btn-favorite">
+                        <a href="{{ route("frontend.leadBasedPaintHazardsPdf",$property->id) }}" target="_blank" class="btn">View Lead Based Paint Disclosure</a>
+                    </div>
+                <?php } ?>
+                    <div class="btn-favorite">
+                        <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure</a>
+                    </div>
             </div>
             <div id="schools-details">
                 <div class="col-sm-12 all-headings-values">

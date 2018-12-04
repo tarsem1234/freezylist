@@ -4,6 +4,7 @@ return[
     'image_count' => 10,
     'year_built' => 1978,
     'property_image_path' => 'app/public/property_images/',
+    'profile_images_path' => 'app/public/profile_images/',
     'document_path' => 'app/public/documents/',
     'pagination_count' => 4,
     'backend_item_count' => 10,

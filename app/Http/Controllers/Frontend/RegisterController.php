@@ -359,7 +359,7 @@ class RegisterController extends Controller
             'profile_image' => 'required|mimes:jpeg,jpg,png|max:1000',
         ]);
         if ($request->hasFile('profile_image')) {
-            $imageName = image_store($request->profile_image);
+            $imageName = store_profile_image($request->profile_image);
 
             $Input['image'] = $imageName;
             if (User::where('id', Auth::id())->update($Input)) {

@@ -58,7 +58,18 @@
           $(':input[type=number]').on('mousewheel', function (e) {
               $(this).blur();
           });
-      });
+        });
+        $(window).on('load',function(){
+            setTimeout(function () {
+                $('.alert-success').fadeOut('fast');
+            }, 4000);
+            setTimeout(function () {
+                $('.alert-danger').fadeOut('fast');
+            }, 4000);
+            setTimeout(function () {
+                $('.alert-warning').fadeOut('fast');
+            }, 4000);
+        });
       </script>
    </body>
 

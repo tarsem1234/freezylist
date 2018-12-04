@@ -18,7 +18,7 @@
                                 <div class="row">    
                                     <div id="preview" class="change-pic"> 
                                         @if($user->image)
-                                        <img src="{{ asset('storage'.'/'. $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
+                                        <img src="{{ asset('storage/profile_images/'. Auth::id() . '/' . $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
                                         @else
                                         <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
                                         @endif
@@ -36,7 +36,7 @@
                                         <div class="form-group  file-upload">
                                             <div class="image-holder-col">
                                                 <div class="new-img-area file-upload">
-                                                    <input class="form-control more-option files" id="upload_photo0" type="file" name="profile_image" aria-required="true" />
+                                                    <input class="form-control more-option files" id="profile_image" type="file" name="profile_image" aria-required="true" />
                                                     <div class="file-upload__input">Browse</div>
                                                 </div>
                                             </div>
@@ -286,28 +286,41 @@ $(document).ready(function () {
         $('#target').show();
     });
     $('#profile_image').on('change', function (e) {
-        e.preventDefault();
-        $("#preview").html('');
-        $("#preview").html('<i class="fa fa-spin fa-spinner fa-4x"></i>');
-        var url = $("#imageform").attr('action');
-        $("#image-response").removeClass().addClass('hidden');
-        $.ajax({
-            type: "POST",
-            url: url,
-            data: new FormData($('#imageform')[0]),
-            processData: false,
-            contentType: false,
-            success: function (response) {
-                $("#preview").html("<img class='img-responsive' src='{{ asset('storage')}}/" + response.imageName + "'/>");
-                $("#profile_image").css('display', 'none');
-                $("#image-response").text("Image updated successfully!!").addClass('alert alert-success').removeClass('hidden');
-
-            },
-            error: function (error) {
-                $("#preview").html('');
-                $("#image-response").text(error.responseJSON.profile_image.join("<br>")).addClass('alert alert-danger').removeClass('hidden');
-            }
-        });
+//        var image = $('#profile_image').val();
+        if(!$('#profile_image').val()){
+            
+        } else {
+            e.preventDefault();
+//            $("#preview").html('<i class="fa fa-spin fa-spinner fa-4x"></i>');
+            var url = $("#imageform").attr('action');
+            $("#image-response").removeClass().addClass('hidden');
+            $.ajax({
+                type: "POST",
+                url: url,
+                data: new FormData($('#imageform')[0]),
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    $('.alert-success').fadeIn('fast');
+                    $("#preview").html("<img class='img-responsive' src='{{ asset('storage/profile_images')}}/"+ "{{Auth::id()}}/" + response.imageName + "'/>"
+                    + "<div class='change-pic-button'>\n\
+                    <button id='previewButton' class='pic-button' type='submit'> \n\
+                    <span><i class='fa fas fa-pencil' aria-hidden='true'></i></span></button><br></div>");
+                    $("#profile_image",".file-upload__input").css('display', 'none');
+                    $("#image-response").text("Image updated successfully!!").addClass('alert alert-success').removeClass('hidden');
+                    setTimeout(function () {
+                        $('.alert-success').fadeOut('fast');
+                    }, 4000);
+                },
+                error: function (error) {
+                    $('.alert-danger').fadeIn('fast');
+                    $("#image-response").text(error.responseJSON.profile_image.join("<br>")).addClass('alert alert-danger').removeClass('hidden');
+                    setTimeout(function () {
+                        $('.alert-danger').fadeOut('fast');
+                    }, 4000);
+                }
+            });
+        }
     });
     $('#signature').val($("#fname").val() + ' ' + $("#mname").val() + ' ' + $("#lname").val());
 

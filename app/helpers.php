@@ -137,6 +137,22 @@ if (!function_exists('homeRoute')) {
 
         return $name;
     }
+    function store_profile_image($image)
+    {
+//        $document  = Storage::disk('public')->put($proeprtyId, $image);
+
+        $picture         = $image;
+        $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
+                trim($picture->getClientOriginalName()));
+        $destinationPath = storage_path(config('constant.profile_images_path').'/'.Auth::id());
+
+        if (!file_exists($destinationPath)) {
+            mkdir($destinationPath, 0777, true);
+        }
+        $picture->move($destinationPath, $name);
+
+        return $name;
+    }
 
     function document_store($doc)
     {
