@@ -19,7 +19,7 @@ class MessageController extends Controller {
 
     public function conversation(Request $request, $id) {
         $id = decrypt($id);
-        if ($this->areFriends($id, Auth::id())) {
+        if (User::where('id', $id)->exists()) {
             $fromUser = User::find($id);
             if ($request->isMethod('post')) {
                 $message = new Message;

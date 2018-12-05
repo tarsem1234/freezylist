@@ -88,6 +88,9 @@ class PropertyController extends Controller
                         }])
                         ->latest()
                         ->paginate(config('constant.common_pagination'));
+//                        dump(config('constant.inverse_offer_status.accepted'));
+//                        dump(config('constant.offer_open_close.close'));
+//                        dd($properties->toArray());
         return view('frontend.property.sales_list', ['properties' => $properties]);
     }
 
@@ -273,10 +276,10 @@ class PropertyController extends Controller
                 $county = County::where('id', $property->county_id)->first();
                 $city = City::where('id', $property->city_id)->first();
                 $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
-                $school = School::where('id', $property->architechture->school_id)->first();
+                $schools = School::whereIn('id', explode(',',$property->architechture->school_id))->get();
                 //            $allDistricts = SchoolDistrict::get();
 
-                return view('properties.rent', compact('zipCodes', 'counties', 'states', 'cities'), ['property' => $property, 'school' => $school, 'state' => $state,
+                return view('properties.rent', compact('zipCodes', 'counties', 'states', 'cities'), ['property' => $property, 'schools' => $schools, 'state' => $state,
                     'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
                     'AdditionalInformation' => $AdditionalInformation]);
             }
@@ -1191,10 +1194,12 @@ class PropertyController extends Controller
             $county = County::where('id', $property->county_id)->first();
             $city = City::where('id', $property->city_id)->first();
             $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
-            $schools = School::where('id', $property->architechture->school_id ?? 0)->with('district')->get();
+            $schools = School::whereIn('id', explode(',',$property->architechture->school_id ?? 0))->get();
+            $schoolDistrict = SchoolDistrict::where('id', $property->architechture->school_district_id ?? 0)->first();
             $additional_information = $property->additional_information->groupBy('parent_name');
-//            dd($property->toArray());
-            return view("frontend.property.details", ['property' => $property, 'schools' => $schools, 'state' => $state,
+            
+            return view("frontend.property.details", 
+                ['property' => $property, 'schools' => $schools, 'state' => $state,'schoolDistrict'=>$schoolDistrict,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
         } else {
             return redirect()->back()->withFlashDanger('Property not found.');

@@ -172,6 +172,10 @@
                                             <table class="table" id="detail-inner-table" style="width:100%; float:left;">
                                                 <tbody>
                                                     <tr>
+                                                        <th class="table-heading">Website Link</th>
+                                                        <td><a href="{{ (isset($vacationDetails->property_web_link) && $vacationDetails->property_web_link) ?'http://www.'. $vacationDetails->property_web_link:"" }}" target="_blank">{{ $vacation->property_web_link??"NA" }}</a></td>
+                                                    </tr>
+                                                    <tr>
                                                         <th class="table-heading" style="width: 175px;">Ownership Type :</th>
                                                         <td>@if($vacationDetails->ownership_type){{config('constant.ownership_type.'.$vacationDetails->ownership_type) }} @else {{ $notAvailable }} @endif</td>
                                                     </tr>

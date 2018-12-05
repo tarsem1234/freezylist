@@ -409,7 +409,14 @@
                     <div class="tab-pane fade" id="home-pills">
                         <div class="table-responsive99">
                             <p>
-                                School Name:-<a href="#"> @if($school){{ $school->name }} @else {{ $notAvailable }} @endif</a>
+                                Schools Name:-
+                                <?php
+                                    if (count($schools) > 0) {
+                                        echo "<a>", implode('</a>, <a>', $schools->pluck('name')->toArray()), "</a>";
+                                        ?>
+                                    <?php } else { ?>
+                                        {{ $notAvailable }}
+                                <?php } ?>
                             </p>
                         </div>
                     </div>

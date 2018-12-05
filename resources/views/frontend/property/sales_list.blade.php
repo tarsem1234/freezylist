@@ -94,17 +94,20 @@
                                                 <div class="text-center">                                                   
                                                     <a href="{{route('frontend.saleEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-                                                    <?php if(isset($property->propertyConditionDisclaimer) && isset($property->saleOffer) && $property->propertyConditionDisclaimer &&
-                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0){ ?>
-                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
-                                                    <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->saleOffer) && empty($property->propertyConditionDisclaimer) &&
-                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0) { ?>
+
+                                                    <?php  if($property->propertyConditionDisclaimer) { 
+                                                        if(count($property->saleOffer) == 0 && $property->status != config('constant.property_status.inverse_property_status.Sold')) {
+
+                                                        } else{ ?>
+                                                            <a href ="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                        <?php }
+                                                    }else{ ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
-                                                    <?php }elseif(isset($property->saleOffer) && $property->status == config('constant.property_status.inverse_property_status.Sold') && count($property->saleOffer) == 0) { ?>
-                                                        <!-- no button shown -->
                                                     <?php } ?>
 
+
                                                     <?php if($property->architechture->year_built!=null && $property->architechture->year_built <= 1978){
+
                                                         if($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based==null && $property->lead_based_report==null && count($property->saleOffer) == 0){ ?>
                                                             <a href="{{route('frontend.leadBasedPaintHazards',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
                                                         <?php } elseif($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report!= null && count($property->saleOffer) == 0){ ?>
@@ -112,6 +115,7 @@
                                                         <?php } elseif( count($property->saleOffer) == 0 && $property->status == config('constant.property_status.inverse_property_status.Sold') && $property->lead_based!= null && $property->lead_based_report!= null){ ?>
                                                         <!-- no button shown -->
                                                         <?php } ?>
+
                                                     <?php } ?>
                                                 </div>
                                             </div>

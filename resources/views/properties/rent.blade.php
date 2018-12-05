@@ -119,14 +119,13 @@
                                         @foreach(config('constant.lease_terms_available') as $key=>$lease)
                                         <input type="checkbox" id="lease-{{$lease}}" class="styled-checkbox" name="lease_term[]" <?php
                                         if (isset($property)) {
-                                            if ($key == $property->lease_term) {
-                                                ?> checked="checked" <?php
-                                                   }
-                                               } else {
-                                                   if ($key == 1) {
-                                                       ?> checked="checked" <?php
-                                                   }
-                                               }
+                                            $leaseTerms = explode(',',$property->lease_term);
+                                            foreach($leaseTerms as $leaseTerm){
+                                                if ($lease == $leaseTerm) {
+                                                    ?> checked="checked" <?php
+                                                }
+                                            }
+                                        }
                                                ?>  value="{{ $lease }}">
                                         <label for="lease-{{$lease}}">{{ $lease }}</label>
                                         @endforeach
@@ -478,7 +477,7 @@
                                             <h4>School </h4>
                                             <div class="multiselect">
                                                 <div class="selectBox">
-                                                    <select class="form-control" name="school[]" data-district_id = "{{$property->architechture->school_id??''}}" multiple="multiple" id="school-select" placeholder="Please select any option" style="padding:8px">
+                                                    <select class="form-control" name="school[]" data-district_id = "{{-- (isset($property->architechture->school_id) && $property->architechture->school_id) ? explode(',',$property->architechture->school_id) : '' --}}" multiple="multiple" id="school-select" placeholder="Please select any option" style="padding:8px">
                                                         <option value="">Select School</option>
                                                     </select>
                                                     <div class="overSelect"></div>

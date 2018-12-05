@@ -443,7 +443,7 @@
                                     <h4>School </h4>
                                     <div class="multiselect">
                                         <div class="selectBox">
-                                            <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{$property->architechture->school_id??''}}"  id="school-select" style="padding:8px">
+                                            <select class="form-control text-height" name="school[]" multiple="multiple" data-district_id="{{-- (isset($property->architechture->school_id) && $property->architechture->school_id) ? explode(',',$property->architechture->school_id) : '' --}}"  id="school-select" style="padding:8px">
                                                 <option value="">Select School</option>
                                             </select>
 

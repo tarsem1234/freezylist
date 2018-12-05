@@ -72,7 +72,7 @@ class PropertyController extends Controller
         $county  = County::where('id', $details->county_id)->first();
         $city    = City::where('id', $details->city_id)->first();
         $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
-        $school  = School::where('id', $details->architechture->school_id)->first();
+        $schools  = School::whereIn('id', explode(',',$details->architechture->school_id))->get();
 
         $isPropertyConditionDisclaimer = PropertyConditionDisclaimer::where('property_id',$id)->count();
         $isLeadBasedPaintHazards = Property::where('id',$id)
@@ -80,7 +80,7 @@ class PropertyController extends Controller
             ->where('lead_based_report', '!=', null)->count();
         
         return view('backend.sale.details',
-            ['details' => $details, 'school' => $school, 'state' => $state,
+            ['details' => $details, 'schools' => $schools, 'state' => $state,
             'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
                 'isPropertyConditionDisclaimer'=>$isPropertyConditionDisclaimer,'isLeadBasedPaintHazards'=>$isLeadBasedPaintHazards]);
     }
@@ -104,10 +104,10 @@ class PropertyController extends Controller
         $county  = County::where('id', $details->county_id)->first();
         $city    = City::where('id', $details->city_id)->first();
         $zipCode = ZipCode::where('id', $details->zip_code_id)->first();
-        $school  = School::where('id', $details->architechture->school_id)->first();
+        $schools  = School::whereIn('id', explode(',',$details->architechture->school_id))->get();
 
         return view('backend.rent.details',
-            ['details' => $details, 'school' => $school, 'state' => $state,
+            ['details' => $details, 'schools' => $schools, 'state' => $state,
             'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
     }
 

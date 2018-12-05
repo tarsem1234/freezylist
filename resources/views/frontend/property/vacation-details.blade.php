@@ -162,7 +162,7 @@
                                 <tbody>
                                     <tr>
                                         <th class="table-heading">Website Link</th>
-                                        <td><a href="{{ 'http://www.'. $vacation->property_web_link??"#" }}" target="_blank">{{ $vacation->property_web_link??"NA" }}</a></td>
+                                        <td><a href="{{ (isset($vacation->property_web_link) && $vacation->property_web_link) ?'http://www.'. $vacation->property_web_link:"" }}" target="_blank">{{ $vacation->property_web_link??"NA" }}</a></td>
                                     </tr>
                                     <tr class="bg-grey">
                                         <th class="table-heading">Beds</th>

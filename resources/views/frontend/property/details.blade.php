@@ -122,65 +122,67 @@
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
             @else 
-                <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
-                    @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
-                    <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                        <a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
-                        <?php
+            <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+                @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
+                <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
+                    <a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                    <?php
 //                        $rentOfferExists = false;
 //                        if(isset($property->rentOffer) && count($property->rentOffer)>0){
 //                            foreach($property->rentOffer as $rentOffer){
 //                                if($rentOffer->buyer_id == Auth::id()) $rentOfferExists = true;
 //                            }
 //                        }
-//                        if($rentOfferExists) { ?>
-                        <!--<a class="btn" id="direction-btn">Make an Offer</a>-->
-                        <?php // } else { ?>
-                            <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
-                        <?php // } ?>
-                    </div>
-                    @endif
-                <?php } else { ?>
-                    @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
-                    <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                        <a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
-                        <?php
+//                        if($rentOfferExists) {
+                    ?>
+                    <!--<a class="btn" id="direction-btn">Make an Offer</a>-->
+                    <?php // } else {  ?>
+                    <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
+                    <?php // }  ?>
+                </div>
+                @endif
+            <?php } else { ?>
+                @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
+                <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
+                    <a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                    <?php
 //                        $saleOfferExists = false;
 //                        if(isset($property->saleOffer) && count($property->saleOffer)>0){
 //                            foreach($property->saleOffer as $saleOffer){
 //                                if($saleOffer->sender_id == Auth::id()) $saleOfferExists = true;
 //                            }
 //                        }
-//                        if($saleOfferExists) { ?>
-                            <!--<a class="btn" id="direction-btn" data-toggle="modal" data-target="#existedSaleOffer">Make an Offer</a>-->
-                        <?php // } else { ?>
-                            <!--<a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
-                        <?php // } ?>
-                    </div>
-                    @endif
-                <?php } ?>
+//                        if($saleOfferExists) {
+                    ?>
+                    <!--<a class="btn" id="direction-btn" data-toggle="modal" data-target="#existedSaleOffer">Make an Offer</a>-->
+                    <?php // } else { ?>
+                    <!--<a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
+                    <?php // }  ?>
+                </div>
+                @endif
+            <?php } ?>
             @endif
             @endif
             <div class="modal fade" id="existedSaleOffer" role="dialog">
                 <div class="modal-dialog">
-                  <div class="modal-content">
-                    <div class="modal-header">
-                      <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <p>You have already sent the offer for this property and currently it is in process. </p>
-                        <p>For more details kindly check My sent offers section.</p>
-                        <p>Thank you.</p>
-                    </div>
-                    <div class="modal-footer">
-                        <div class="pull-left btns-green-blue">
-                            <button  data-dismiss="modal" class="btn btn-primary btn-blue">Close</button>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p>You have already sent the offer for this property and currently it is in process. </p>
+                            <p>For more details kindly check My sent offers section.</p>
+                            <p>Thank you.</p>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="pull-left btns-green-blue">
+                                <button  data-dismiss="modal" class="btn btn-primary btn-blue">Close</button>
+                            </div>
                         </div>
                     </div>
-                  </div>
 
                 </div>
-              </div>
+            </div>
             @if($property->display_phone == 1)
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
                 <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
@@ -207,11 +209,11 @@
                     @if(Auth::id() == $property->user->id)
                     <a href="#" class="btn btn-your-own-property">Your Own Property</a>
                     @else
-                        @if(Auth::check())
-                            <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
-                        @else
-                            <a href="{{ route('frontend.auth.login') }}" class="btn btn-contact-seller">Contact Seller</a>
-                        @endif
+                    @if(Auth::check())
+                    <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
+                    @else
+                    <a href="{{ route('frontend.auth.login') }}" class="btn btn-contact-seller">Contact Seller</a>
+                    @endif
                     @endif
                 </div>
             </div>
@@ -563,20 +565,20 @@
                         <a href="{{ route("frontend.leadBasedPaintHazardsPdf",$property->id) }}" target="_blank" class="btn">View Lead Based Paint Disclosure</a>
                     </div>
                 <?php } ?>
-                    <div class="btn-favorite">
-                        <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure</a>
-                    </div>
+                <div class="btn-favorite">
+                    <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure</a>
+                </div>
             </div>
             <div id="schools-details">
                 <div class="col-sm-12 all-headings-values">
                     <h2>Nearby Schools</h2>
-                    <p>School District :- <a>{{ $schools[0]->district ? $schools[0]->district->district : "NA" }}</a></p>
+                    <p>School District :- <a>{{ $schoolDistrict->district??"NA" }}</a></p>
                     <p>
                         School Name :-
-                        <?php if (count($schools) > 0) { ?>
-                            @foreach($schools as $school)
-                            <a> {{ $school->name }} </a>
-                            @endforeach
+                        <?php
+                        if (count($schools) > 0) {
+                            echo "<a>", implode('</a>, <a>', $schools->pluck('name')->toArray()), "</a>";
+                            ?>
                         <?php } else { ?>
                             {{ $notAvailable }}
                         <?php } ?>
@@ -729,7 +731,7 @@
     }
     $(document).ready(function () {
         adjustContainer();
-        $(window).on('resize', function(){
+        $(window).on('resize', function () {
             adjustContainer();
         });
         $('#direction-btn').click(function () {

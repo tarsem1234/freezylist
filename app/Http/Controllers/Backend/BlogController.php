@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\Backend\Blog\StoreBlogPost;
 use Carbon\Carbon;
 use Storage;
+use File;
 
 class BlogController extends Controller
 {
@@ -94,10 +95,14 @@ class BlogController extends Controller
 
     public function destroy($id)
     {
-        if (Blog::where('id', $id)->delete()) {
-            return response()->json(['success' => true,
+        $blog = Blog::where('id', $id)->first();
+        if ($blog) {
+            if (File::deleteDirectory(storage_path('app/public/'.strstr($blog->image, '/', true)))) {
+                Blog::where('id', $id)->forceDelete();
+                return response()->json(['success' => true,
                         'message' => 'Blog deleted successfully.'
                             ], 200);
+            }
         }
         return response()->json(['success' => false], 500);
     }

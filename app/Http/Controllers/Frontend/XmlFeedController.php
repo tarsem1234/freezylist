@@ -213,15 +213,16 @@ class XmlFeedController extends Controller {
                 $Availability = $dom->createElement('Availability', $time);
                 $infolNode->appendChild($Availability);
                 if (!empty($property['lease_term'])) {
-                    if ($property['lease_term'] === config('constant.inverse_lease_terms_available.Month-To-Month')) {
-                        $leaseTerms = 'Monthly';
-                    } else if ($property['lease_term'] === config('constant.inverse_lease_terms_available.< 6 Months')) {
-                        $leaseTerms = 'SixMonths';
-                    } else if ($property['lease_term'] === config('constant.inverse_lease_terms_available.6 - 12 Months')) {
-                        $leaseTerms = 'OneYear';
-                    } else {
-                        $leaseTerms = 'OneYear';
-                    }
+                    $lease = explode(',',$property['lease_term']);
+//                    if ($property['lease_term'] === config('constant.inverse_lease_terms_available.Month-To-Month')) {
+//                        $leaseTerms = 'Monthly';
+//                    } else if ($property['lease_term'] === config('constant.inverse_lease_terms_available.< 6 Months')) {
+//                        $leaseTerms = 'SixMonths';
+//                    } else if ($property['lease_term'] === config('constant.inverse_lease_terms_available.6 - 12 Months')) {
+//                        $leaseTerms = 'OneYear';
+//                    } else {
+                        $leaseTerms = $lease[0];
+//                    }
                 } else {
                     $leaseTerms = "ContactForDetails";
                 }

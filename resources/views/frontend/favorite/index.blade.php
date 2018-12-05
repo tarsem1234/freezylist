@@ -81,7 +81,7 @@
                                                                 List Price : {{$favorite->property->price??"NA"}}
                                                             </td>
                                                             <td class="black">
-                                                                <a href="{{ route('frontend.propertyDetails',$favorite->property->id)  }}">more info</a>
+                                                                <a href="{{ route('frontend.propertyDetails',$favorite->property->id)  }}">More Info</a>
                                                             </td>
                                                             </tr>
                                                         </tbody>
