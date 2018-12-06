@@ -163,14 +163,16 @@
                                 </ul>
                             </div>
                             <!-- END MENU -->
-
                             <div class="btns-green-blue text-center">
                                 <?php if ($network) {
                                     if ($network->status != config('constant.inverse_network_request.pending')) {
                                         ?>
                                         <a type="button"class="button btn btn-blue">Friend</a>
                                         <a href="{{ route('frontend.messages.conversation',encrypt($user->id)) }}" type="button" class="button btn btn-green m-left">Send Message</a>
-                                    <?php } else { ?>
+                                    <?php } elseif($network->to_user_id == Auth::id() && $network->status == config('constant.inverse_network_request.pending')){ ?>
+                                        <a href="{{ route('frontend.accept.request',$user->id) }}" type="button" class="button btn btn-blue m-left">Accept Request</a>
+                                        <a href="{{ route('frontend.reject.request',$user->id) }}" type="button" class="button btn btn-green m-left">Reject Request</a>
+                                    <?php } elseif($network->from_user_id == Auth::id() && $network->status == config('constant.inverse_network_request.pending')) { ?>
                                         <a type="button" disabled="disabled" class="button btn btn-green">Request Sent</a>
                                     <?php } ?>
                                 <?php } else { ?>

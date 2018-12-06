@@ -32,6 +32,9 @@
                                         <tbody>
                                             @foreach($messages as $index => $message)
                                             @php $msg =  $message->first() @endphp
+                                            @if($msg->user_id == Auth::id())
+                                                @continue
+                                            @endif
                                             <tr>
                                             <td>{{getFullName($msg->fromUserInbox)}}</td>
                                             <td>{{$msg->created_at}}</td>

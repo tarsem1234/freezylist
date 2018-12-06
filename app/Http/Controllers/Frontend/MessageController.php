@@ -13,7 +13,7 @@ use App\Models\ProfileRating;
 class MessageController extends Controller {
 
     public function index() {
-        $messages = Message::where('to_user_id', Auth::id())->with('fromUserInbox')->orderBy('created_at', 'desc')->get()->groupBy('user_id');
+        $messages = Message::where('to_user_id', Auth::id())->orWhere('user_id',Auth::id())->with('fromUserInbox')->orderBy('created_at', 'desc')->get()->groupBy('user_id');
         return view('frontend.messages.index', compact('messages'));
     }
 
