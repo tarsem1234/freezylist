@@ -19,14 +19,14 @@ class NetworkController extends Controller
 
     public function socialNetwork()
     {
-        $states  = state::get();
+        $states = state::get();
         $request = null;
         return view('frontend.network_portal.social', compact('states', 'request'));
     }
 
     public function supportNetwork()
     {
-        $states  = state::get();
+        $states = state::get();
         $request = null;
         return view('frontend.network_portal.support', compact('states', 'request'));
     }
@@ -43,10 +43,10 @@ class NetworkController extends Controller
 
     private function _searchedNetwork(Request $request, $userType)
     {
-        $states    = state::get();
+        $states = state::get();
         $haversine = null;
         if ($request->latitude && $request->longitude) {
-            $loggedInLatitude  = $request->latitude;
+            $loggedInLatitude = $request->latitude;
             $loggedInLongitude = $request->longitude;
 
             $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
@@ -56,74 +56,68 @@ class NetworkController extends Controller
         $search = User::where('id', '!=', Auth::id())->where('status', 1)->where('confirmed', 1);
 
         if ($userType == config('constant.user_type.3')) {
-            $search->whereHas('user_profile',function($query1){
-                $query1->where('share_profile',1);
+            $search->whereHas('user_profile', function($query1) {
+                $query1->where('share_profile', 1);
             })->whereHas('roles', function($query) {
-                    $query->where('name', config('constant.user_type.3'));
-                })->with(['roles', 'user_profile']);
+                $query->where('name', config('constant.user_type.3'));
+            })->with(['roles', 'user_profile']);
             ;
         } else if ($userType == config('constant.user_type.2')) {
             $search->whereHas('business_profile')
-                ->whereHas('roles', function($query) {
-                    $query->where('name', config('constant.user_type.2'));
-                })->with(['roles', 'business_profile']);
+                    ->whereHas('roles', function($query) {
+                        $query->where('name', config('constant.user_type.2'));
+                    })->with(['roles', 'business_profile']);
         }
         if ($request->state && !$request->zip && !$request->radius && !$request->name) {
             $search->where('state_id', $request->state);
         }
         if ($request->state && $request->zip && !$request->radius && !$request->name) {
             $search->where('state_id', $request->state)
-                ->where('zip_code', $request->zip);
+                    ->where('zip_code', $request->zip);
         }
         if ($request->state && !$request->zip && !$request->radius && $request->name) {
             $search->where('state_id', $request->state);
             if ($userType == config('constant.user_type.3')) {
-                $search->whereHas('user_profile',
-                    function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('user_profile', function($query) use($request) {
+                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
-                $search->whereHas('business_profile',
-                    function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('business_profile', function($query) use($request) {
+                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
                 });
             }
         }
         if ($request->state && $request->name && $request->zip && !$request->radius) {
             $search->where('state_id', $request->state)
-                ->where('zip_code', $request->zip);
+                    ->where('zip_code', $request->zip);
             if ($userType == config('constant.user_type.3')) {
-                $search->whereHas('user_profile',
-                    function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('user_profile', function($query) use($request) {
+                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
-                $search->whereHas('business_profile',
-                    function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('business_profile', function($query) use($request) {
+                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
                 });
             }
         }
         if ($request->state && $request->name && $request->zip && $request->radius) {
             $search->where('zip_code', $request->zipcode);
             if ($userType == config('constant.user_type.3')) {
-                $search->whereHas('user_profile',
-                    function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('user_profile', function($query) use($request) {
+                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
-                $search->whereHas('business_profile',
-                    function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%'.$request->name.'%');
+                $search->whereHas('business_profile', function($query) use($request) {
+                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
                 });
             }
             $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                ->whereRaw("{$haversine} < ?", [$request->radius]);
+                    ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
         if ($request->state && !$request->name && $request->zip && $request->radius) {
             $search->where('zip_code', $request->zip);
             $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                ->whereRaw("{$haversine} < ?", [$request->radius]);
+                    ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
         if ($request->industry) {
             $search->whereHas('business_profile', function($query) use($request) {
@@ -143,12 +137,12 @@ class NetworkController extends Controller
     public function myNetwork()
     {
         $allAssociates = Network::where(function($query) {
-                $query
-                ->where('from_user_id', Auth::id())
-                ->orWhere('to_user_id', Auth::id());
-            })
-            ->where('status', config('constant.inverse_network_request.accepted'))
-            ->paginate(config('constant.common_pagination'));
+                    $query
+                    ->where('from_user_id', Auth::id())
+                    ->orWhere('to_user_id', Auth::id());
+                })
+                ->where('status', config('constant.inverse_network_request.accepted'))
+                ->paginate(config('constant.common_pagination'));
 
         return view('frontend.network_portal.my_network', compact('allAssociates'));
     }
@@ -157,20 +151,20 @@ class NetworkController extends Controller
     {
         if ($id != Auth::id()) {
             $user = User::where('id', $id)
-                    ->with('roles', 'business_profile', 'lerning_points')
-                    ->with(['user_profile' => function($query) {
-                            $query->with('user_interests');
-                        }])->first();
-            $network = Network::where(function($query) use($id){
-                $query->where('from_user_id', Auth::id())
-                    ->where('to_user_id', $id);
-            })->orWhere(function($query) use($id){
-                $query->where('from_user_id', $id)
-                    ->where('to_user_id', Auth::id());
-            })->first();
-            
-            $userRating      = $user->ratings()->where('from_user_id', Auth::id())->first();
-            $recommended     = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
+                            ->with('roles', 'business_profile', 'lerning_points')
+                            ->with(['user_profile' => function($query) {
+                                    $query->with('user_interests');
+                                }])->first();
+            $network = Network::where(function($query) use($id) {
+                        $query->where('from_user_id', Auth::id())
+                                ->where('to_user_id', $id);
+                    })->orWhere(function($query) use($id) {
+                        $query->where('from_user_id', $id)
+                                ->where('to_user_id', Auth::id());
+                    })->first();
+
+            $userRating = $user->ratings()->where('from_user_id', Auth::id())->first();
+            $recommended = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
             $recommendations = Recommendation::where(['user_id' => $id])->get()->count();
             return view('frontend.network_portal.user_details', compact('user', 'network', 'allowedToRate', 'userRating', 'recommended', 'recommendations'));
         }
@@ -186,12 +180,12 @@ class NetworkController extends Controller
                 $sentRequest = new Network();
 
                 $sentRequest->from_user_id = Auth::id();
-                $sentRequest->to_user_id   = $id;
-                $sentRequest->status       = config('constant.inverse_offer_status.pending');
+                $sentRequest->to_user_id = $id;
+                $sentRequest->status = config('constant.inverse_offer_status.pending');
 
                 if ($sentRequest->save()) {
                     $recipientMessageContent = "May I join your network? <br> Has requested to join your network at freezylist.com.";
-                    Message::logToDB($id,$recipientMessageContent);
+                    Message::logToDB($id, $recipientMessageContent);
 
                     return redirect()->back()->withFlashSuccess('Add request sent successfully.');
                 }
@@ -206,8 +200,8 @@ class NetworkController extends Controller
         if (Auth::check()) {
 
             $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->with(['request_from_user' => function($query) {
-                        $query->with('user_profile', 'business_profile');
-                    }])->paginate(config('constant.common_pagination'));
+                            $query->with('user_profile', 'business_profile');
+                        }])->paginate(config('constant.common_pagination'));
 
             return view('frontend.network_portal.recieved_requests', compact('requests'));
         }
@@ -219,8 +213,8 @@ class NetworkController extends Controller
         if (Auth::check()) {
 
             $requests = Network::where('from_user_id', Auth::id())->where('status', 0)->with(['request_to_user' => function($query) {
-                        $query->with('user_profile', 'business_profile');
-                    }])->paginate(config('constant.common_pagination'));
+                            $query->with('user_profile', 'business_profile');
+                        }])->paginate(config('constant.common_pagination'));
 
 //        dd($requests->toArray());
             return view('frontend.network_portal.sent_requests', compact('requests'));
@@ -233,10 +227,10 @@ class NetworkController extends Controller
         if (Auth::check()) {
             $input['status'] = config('constant.inverse_network_request.accepted');
             if (Network::where('to_user_id', Auth::id())
-                    ->where('from_user_id', $id)->update($input)) {
+                            ->where('from_user_id', $id)->update($input)) {
 
                 $senderMessageContent = "Hi, your request has been accepted.";
-                Message::logToDB($id,$senderMessageContent);
+                Message::logToDB($id, $senderMessageContent);
 
                 return redirect()->back()->withFlashSuccess('Request has been accepted successfully');
             }
@@ -248,7 +242,7 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
             if (Network::where('to_user_id', Auth::id())
-                    ->where('from_user_id', $id)->forcedelete()) {
+                            ->where('from_user_id', $id)->forcedelete()) {
                 return redirect()->back()->withFlashSuccess('Request deleted successfully');
             }
             return redirect()->back()->withFlashWarning('Request deletion failed.');
@@ -259,7 +253,7 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
             if (Network::where('from_user_id', Auth::id())
-                    ->where('to_user_id', $id)->forcedelete()) {
+                            ->where('to_user_id', $id)->forcedelete()) {
                 return redirect()->back()->withFlashSuccess('Request canceled successfully');
             }
             return redirect()->back()->withFlashWarning('Request cancelation failed.');
@@ -269,11 +263,13 @@ class NetworkController extends Controller
     public function deleteConnection($id)
     {
         if (Auth::check() && $id) {
-            if (Network::where('from_user_id',Auth::id())->where('id', $id)->exists()) {
-                Network::where('id', $id)->forcedelete();
+            if (Network::where(function($q) {
+                        $q->where('from_user_id', Auth::id())
+                                ->orWhere('to_user_id', Auth::id());
+                    })->where('id', $id)->forcedelete()) {
                 return redirect()->back()->withFlashSuccess('Connection removed successfully');
             }
-            return redirect()->back()->withFlashWarning('Connection did not removed.');
+            return redirect()->back()->withFlashWarning('Failed to remove Connection.');
         }
     }
 
@@ -284,8 +280,8 @@ class NetworkController extends Controller
             $rate = new ProfileRate();
 
             $rate->from_user_id = Auth::id();
-            $rate->to_user_id   = $request->rated_id;
-            $rate->rating       = $request->rating;
+            $rate->to_user_id = $request->rated_id;
+            $rate->rating = $request->rating;
 
             if ($rate->save()) {
                 return response(['success' => true, 'message' => 'Rated successfully.'], 200);
@@ -296,15 +292,17 @@ class NetworkController extends Controller
 
     public function recommendBusiness($userId)
     {
-        $user                    = User::find($userId);
-        if (!$user && !isset($user->business_profile)) return redirect()->back()->withFlashDanger('User not found');
-        $recommended             = Recommendation::where(['user_id' => $userId, 'from_user_id' => Auth::id()])->first();
-        if ($recommended) return redirect()->back()->withFlashDanger('You already recommended this');
-        $recommend               = new Recommendation;
-        $recommend->user_id      = $userId;
+        $user = User::find($userId);
+        if (!$user && !isset($user->business_profile))
+            return redirect()->back()->withFlashDanger('User not found');
+        $recommended = Recommendation::where(['user_id' => $userId, 'from_user_id' => Auth::id()])->first();
+        if ($recommended)
+            return redirect()->back()->withFlashDanger('You already recommended this');
+        $recommend = new Recommendation;
+        $recommend->user_id = $userId;
         $recommend->from_user_id = Auth::id();
         if ($recommend->save()) {
-            $recommended     = Recommendation::where(['user_id' => $userId, 'from_user_id' => Auth::id()])->first();
+            $recommended = Recommendation::where(['user_id' => $userId, 'from_user_id' => Auth::id()])->first();
             $recommendations = Recommendation::where(['user_id' => $userId])->get()->count();
 
             return response(['recommended' => $recommended, 'recommendations' => $recommendations,
@@ -312,6 +310,5 @@ class NetworkController extends Controller
         }
         return response(['success' => false, 'message' => 'Recommendation failed.'], 500);
     }
+
 }
-
-
