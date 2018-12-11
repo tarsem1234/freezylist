@@ -986,7 +986,7 @@ class OfferController extends Controller
         $propertyLink = route('frontend.propertyDetails', $offer->property_id);
 
         $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
-        $emailSubject = "Freezylist : Counter Offer Acceptance.";
+        $emailSubject = "Freezylist : Counter Offer Rejected.";
 
         try {
             Mail::send('frontend.offer.counter_offer_decline_mail', ['viewOfferLink' => $viewOfferLink,
