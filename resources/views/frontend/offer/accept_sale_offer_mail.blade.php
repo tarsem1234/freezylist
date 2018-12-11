@@ -42,9 +42,9 @@
         'button' => 'display: block; display: inline-block; width: 200px; min-height: 20px; padding: 10px;
                  background-color: #3869D4; border-radius: 3px; color: #ffffff; font-size: 15px; line-height: 25px;
                  text-align: center; text-decoration: none; -webkit-text-size-adjust: none;',
-        'button--green' => 'background-color: #22BC66;',
+        'button--green' => 'background-color:#92c800;',
         'button--red' => 'background-color: #dc4d2f;',
-        'button--blue' => 'background-color: #3869D4;',
+        'button--blue' => 'background-color:#25bbe2;',
     ];
     ?>
 
@@ -82,8 +82,8 @@
                                             <p> To view offer or property click here.</p>
                                             <br>
                                             <p>
-                                                <a href="{{$propertyLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Property</a>
-                                                <a href="{{$viewOfferLink}}" style="{{ $style['button'] }}{{ $style['button--blue'] }}">View Offer</a>
+                                                <a href="{{$propertyLink}}" style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;">View Property</a>
+                                                <a href="{{$viewOfferLink}}" style="padding: 11px 27px; background: #92c800; color:#fff; text-decoration: none; border-radius:20px; font-size:15px;">View Offer</a>
                                             </p>
                                             <br>
                                             <br>

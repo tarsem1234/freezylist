@@ -12,6 +12,7 @@ use App\Models\CounterSaleOffer;
 use App\Models\CounterRentOffer;
 use App\Models\Access\User\User;
 use App\Models\Signature;
+use App\Models\Message;
 use App\Models\AutoEmailLog;
 use Auth;
 use App\Notifications\Frontend\Auth\OfferShowsAcceptance;
@@ -658,7 +659,32 @@ class OfferController extends Controller
 
                 if (!empty($rentOffer)) {
                     if (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_offer_status.accepted')])) {
-                        $rentOffer->landlord->notify(new OfferShowsAcceptance($rentOffer->tenant));
+//                        $rentOffer->landlord->notify(new OfferShowsAcceptance($rentOffer->tenant));
+
+                        $tenantName = getFullName($rentOffer->tenant);
+                        $to = $rentOffer->tenant->email;
+                        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $rentOffer->id,
+                            'type' => config('constant.property_type.' . $rentOffer->property->property_type),
+                            'property_id' => $rentOffer->property->id,
+                            'owner_id' => $rentOffer->owner_id]);
+                        $propertyLink = route('frontend.propertyDetails', $rentOffer->property->id);
+
+                        $emailBody = "Your offer has been accepted. Please wait for the Landlord to make Contract Tool. To view offer click here." . $viewOfferLink;
+                        $emailSubject = "Freezylist : Reply For Your Sent Offer";
+                        try {
+                            Mail::send('frontend.offer.accept_rent_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                                'propertyLink' => $propertyLink,
+                                'tenantName' => $tenantName], function($mg) use($to, $emailSubject) {
+                                $mg->to($to)->subject($emailSubject);
+                            });
+                        } catch (Exception $e) {
+                            Log::error('failed to send email on offer acceptance having error message' . $e->getMessage());
+                        }
+
+                        $saveLog = new EmailLogService();
+                        $saveLog->saveLog($rentOffer->property->id, $rentOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $rentOffer->property->property_type), url()->previous());
+
+                        Message::logToDB($rentOffer->tenant->id, $emailSubject);
 
                         if ($rentOffer->property_owner_user->hasRole(config('constant.inverse_user_type.Business'))) {
 
@@ -693,7 +719,7 @@ class OfferController extends Controller
                         $emailBody = "Your offer has been accepted. Please wait for the Seller to make Contract Tool. To view offer click here." . $viewOfferLink;
                         $emailSubject = "Freezylist : Reply For Your Sent Offer";
                         try {
-                            Mail::send('frontend.offer.accept_mail_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                            Mail::send('frontend.offer.accept_sale_offer_mail', ['viewOfferLink' => $viewOfferLink,
                                 'propertyLink' => $propertyLink,
                                 'buyerName' => $buyerName], function($mg) use($to, $emailSubject) {
                                 $mg->to($to)->subject($emailSubject);
@@ -704,6 +730,8 @@ class OfferController extends Controller
                     //Save auto email logs.
                         $saveLog = new EmailLogService();
                         $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $saleOffer->property->property_type), url()->previous());
+
+                        Message::logToDB($saleOffer->buyer->id, $emailSubject);
 
                         return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                     }
@@ -753,12 +781,36 @@ class OfferController extends Controller
                         $status = config('constant.inverse_rent_offer_status.rejected_by_landlord');
                     }
                     if (RentOffer::where('id', $id)->update(['status' => $status])) {
+
+                        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $rentOffer->id,
+                            'type' => config('constant.property_type.' . $rentOffer->property->property_type),
+                            'property_id' => $rentOffer->property->id,
+                            'owner_id' => $rentOffer->owner_id]);
+                        $propertyLink = route('frontend.propertyDetails', $rentOffer->property->id);
+                        $emailBody = "Your offer has been rejected. To view offer click here." . $viewOfferLink;
+                        $emailSubject = "Freezylist : Reply For Your Offer Rejection";
+
+                        $name = getFullName($rentOffer->tenant);
+                        $to = $rentOffer->tenant->email;
+                        try {
+                            Mail::send('frontend.offer.reject_rent_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                                'propertyLink' => $propertyLink,
+                                'tenantName' => $name], function($mg) use($to, $emailSubject) {
+                                $mg->to($to)->subject($emailSubject);
+                            });
+                        } catch (Exception $e) {
+                            Log::error('failed to send email on offer acceptance having error message' . $e->getMessage());
+                        }
+
+                        $saveLog = new EmailLogService();
+                        $saveLog->saveLog($rentOffer->property->id, $rentOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $rentOffer->property->property_type), url()->previous());
+                        Message::logToDB($rentOffer->tenant->id, $emailSubject);
+
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer rejected successfully.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to reject offer. Please try again.');
                 }
             }
-
 
             if ($propertyType == config('constant.inverse_property_type.Sale')) {
                 $saleOffer = $this->_getSaleOffer($id);
@@ -771,6 +823,30 @@ class OfferController extends Controller
                     }
 
                     if (SaleOffer::where('id', $id)->update(['status' => $status])) {
+
+                        $propertyLink = route('frontend.propertyDetails', $saleOffer->property->id);
+
+                        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $saleOffer->id,
+                            'type' => config('constant.property_type.' . $saleOffer->property->property_type),
+                            'property_id' => $saleOffer->property->id,
+                            'owner_id' => $saleOffer->owner_id]);
+                        $emailBody = "Your offer has been rejected. To view offer click here." . $viewOfferLink;
+                        $emailSubject = "Freezylist : Reply For Your Offer Rejection";
+                        $name = getFullName($saleOffer->buyer);
+                        $to = $saleOffer->buyer->email;
+                        try {
+                            Mail::send('frontend.offer.accept_sale_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                                'propertyLink' => $propertyLink,
+                                'buyerName' => $name], function($mg) use($to, $emailSubject) {
+                                $mg->to($to)->subject($emailSubject);
+                            });
+                        } catch (Exception $e) {
+                            Log::error('failed to send email on offer acceptance having error message' . $e->getMessage());
+                        }
+                        $saveLog = new EmailLogService();
+                        $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $saleOffer->property->property_type), url()->previous());
+                        Message::logToDB($saleOffer->buyer->id, $emailSubject);
+
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer rejected successfully.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to reject offer. Please try again.');
@@ -870,7 +946,6 @@ class OfferController extends Controller
     private function _offerAcceptedEmail($offer, $profile, $propertyType)
     {
         $sender = getFullName(Auth::user());
-
         $to = $profile->email;
         $ownerName = getFullName($profile);
         $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
@@ -881,6 +956,7 @@ class OfferController extends Controller
 
         $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
         $emailSubject = "Freezylist : Counter Offer Acceptance.";
+
         try {
             Mail::send('frontend.offer.counter_offer_acceptance_mail', ['viewOfferLink' => $viewOfferLink,
                 'propertyLink' => $propertyLink,
@@ -894,6 +970,38 @@ class OfferController extends Controller
         $saveLog = new EmailLogService();
 
         $saveLog->saveLog($offer->property_id, $offer->owner_id, Auth::id(), $emailSubject, $emailBody, $propertyType, url()->previous());
+        Message::logToDB($profile->id, $emailSubject);
+        return true;
+    }
+
+    private function _offerRejectEmail($offer, $profile, $propertyType)
+    {
+        $sender = getFullName(Auth::user());
+        $to = $profile->email;
+        $ownerName = getFullName($profile);
+        $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+            'type' => $propertyType,
+            'property_id' => $offer->property_id,
+            'owner_id' => $offer->owner_id]);
+        $propertyLink = route('frontend.propertyDetails', $offer->property_id);
+
+        $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
+        $emailSubject = "Freezylist : Counter Offer Acceptance.";
+
+        try {
+            Mail::send('frontend.offer.counter_offer_decline_mail', ['viewOfferLink' => $viewOfferLink,
+                'propertyLink' => $propertyLink,
+                'ownerName' => $ownerName,
+                'sender' => $sender], function($mg) use($to, $emailSubject) {
+                $mg->to($to)->subject($emailSubject);
+            });
+        } catch (Exception $e) {
+            Log::error('Failed to send email on offer id ' . $offer->id . ' having error message' . $e->getMessage());
+        }
+        $saveLog = new EmailLogService();
+
+        $saveLog->saveLog($offer->property_id, $offer->owner_id, Auth::id(), $emailSubject, $emailBody, $propertyType, url()->previous());
+        Message::logToDB($profile->id, $emailSubject);
         return true;
     }
 
@@ -912,6 +1020,13 @@ class OfferController extends Controller
                     if (RentOffer::where('id', $id)->update(['status' => $status]) &&
                                     CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
                                     ->update(['status' => config('constant.inverse_counter_offer_status.declined')])) {
+
+                        if ($rentOffer->owner_id == $rentOffer->rent_counter_offers->first()->user_id) {
+                            $profile = getPartnerProfile($rentOffer->owner_id);
+                        } else {
+                            $profile = getPartnerProfile($rentOffer->buyer_id);
+                        }
+                        $this->_offerRejectEmail($rentOffer, $profile, $propertyType);
 
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
                     }
@@ -932,6 +1047,14 @@ class OfferController extends Controller
                     if (SaleOffer::where('id', $id)->update(['status' => $status]) &&
                                     CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
                                     ->update(['status' => config('constant.inverse_counter_offer_status.declined')])) {
+
+                        if ($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id) {
+                            $profile = getPartnerProfile($saleOffer->owner_id);
+                        } else {
+                            $profile = getPartnerProfile($saleOffer->sender_id);
+                        }
+
+                        $this->_offerRejectEmail($saleOffer, $profile, $propertyType);
 
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
                     }
