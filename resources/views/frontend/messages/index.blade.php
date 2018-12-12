@@ -15,10 +15,10 @@
                         <div class="row">  
                             <div class="col-md-12"> 
                                 <div class="col-sm-7 p-zero">
-                                    <h4 class="pull-left">My Messages</h4>   
+                                    <h4 class="pull-left">My Messages</h4>
                                 </div>
                             </div>
-                            <div class="col-md-12"> 
+                            <div class="col-md-12">
                                 @if($messages->count() > 0)
                                 <div class="table-responsive">
                                     <table class="table">
@@ -31,33 +31,29 @@
                                         </thead>
                                         <tbody>
                                             @foreach($messages as $index => $message)
-                                            @php $msg =  $message->first() @endphp
-                                            @if($msg->user_id == Auth::id())
-                                                @continue
-                                            @endif
                                             <tr>
-                                            <td>{{getFullName($msg->fromUserInbox)}}</td>
-                                            <td>{{$msg->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('frontend.messages.conversation', encrypt($msg->user_id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
-                                            <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#myModal" title="Delete"><i class="fa fa-trash-o"></i> </span>
-                                            <!-- Modal -->
-                                            <div id="myModal" class="modal fade" role="dialog">
-                                                <div class="modal-dialog">
+                                                <td style="{{ ($message->status == 0 && $message->toUserId == Auth::id()) ? 'text-decoration: underline;font-style: italic;' :  "" }}">{{getFullName($message->otherUser)}}</td>
+                                                <td>{{$message->created_at}}</td>
+                                                <td>
+                                                    <a href="{{route('frontend.messages.conversation', encrypt($message->otherUser->id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                                    <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#myModal" title="Delete"><i class="fa fa-trash-o"></i> </span>
+                                                    <!-- Modal -->
+                                                    <div id="myModal" class="modal fade" role="dialog">
+                                                        <div class="modal-dialog">
 
-                                                    <!-- Modal content-->
-                                                    <div class="modal-content">
-                                                        <div class="modal-body">
-                                                            <p>Are you sure you want to delete this message?</p>
-                                                        </div>
-                                                        <div class="text-center btns-green-blue small-buttons">
-                                                            <a href="{{route('frontend.messages.delete', encrypt($msg->user_id))}}" type="button" class="btn btn-green">Confirm</a>
-                                                            <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                            <!-- Modal content-->
+                                                            <div class="modal-content">
+                                                                <div class="modal-body">
+                                                                    <p>Are you sure you want to delete this message?</p>
+                                                                </div>
+                                                                <div class="text-center btns-green-blue small-buttons">
+                                                                    <a href="{{route('frontend.messages.delete', encrypt($message->otherUser->id))}}" type="button" class="btn btn-green">Confirm</a>
+                                                                    <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                            </td>
+                                                </td>
                                             </tr>
                                             @endforeach
                                         </tbody>
@@ -66,7 +62,6 @@
                                 @else
                                 <h4 class="no-data">There are no messages for you.</h4>
                                 @endif
-                                {{-- $messages->links() --}}
                             </div>
                         </div>
                     </div>

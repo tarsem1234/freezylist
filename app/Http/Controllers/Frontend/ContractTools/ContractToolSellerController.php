@@ -61,7 +61,6 @@ class ContractToolSellerController extends Controller
         if ($property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
         }
-//        dd($offer->toArray());
         if ($offer->sellerQuestionnaire->houseowners_associations == 2) {
             $houseownersAssociations = true;
             return view('frontend.contract_tools.thank_you_to_seller_for_answer', compact('houseownersAssociations', 'property', 'lead'));
@@ -540,7 +539,6 @@ class ContractToolSellerController extends Controller
     private function _updateSellerPropertyConditionDisclosure($request, $data, $propertyIncludes, $centralHeatingType, $centralAirConditioningType, $waterHeaterType,
                                                               $waterSupplyType, $sewageDisposalType, $gasSupplyType)
     {
-//        dd($data);
         $input['property_id']                  = $request->id;
         $input['user_id']                      = Auth::id();
         $input['property_age']                 = $data['propertyage'];
@@ -702,8 +700,6 @@ class ContractToolSellerController extends Controller
         } else {
             $propertyId = Session::get('PROPERTY');
         }
-//        dump($propertyId);
-//        dd($data);
         $input['lead_based']        = $data['lead_based'];
         $input['lead_based_report'] = $data['lead_based_report'];
 
@@ -1065,8 +1061,6 @@ class ContractToolSellerController extends Controller
 
                 }
             }
-//            return response(['success'=>true],200);
-//            dd('dfdh');
             return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
         } else {
 

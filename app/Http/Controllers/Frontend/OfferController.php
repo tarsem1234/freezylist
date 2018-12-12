@@ -87,7 +87,6 @@ class OfferController extends Controller
                 if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
                     $pets_type = implode(",", $data['pets_type']);
                 }
-//                dd($data);
                 $offer = $this->_saveRentOffer($data, $existigProperty, $pets_type);                     // Save Rent Offer.
             }
             $sender = getFullName($senderData);
@@ -256,7 +255,6 @@ class OfferController extends Controller
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
                             }])->latest()->paginate(config('constant.common_pagination'));
-//        dd($saleOffers->toArray());
         return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
 
@@ -280,7 +278,6 @@ class OfferController extends Controller
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-//                    dd($offer);
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->buyer_id != Auth::id()) {
@@ -572,7 +569,6 @@ class OfferController extends Controller
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-//                    dd($offer);
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
@@ -979,11 +975,19 @@ class OfferController extends Controller
         $sender = getFullName(Auth::user());
         $to = $profile->email;
         $ownerName = getFullName($profile);
-        $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
-            'type' => $propertyType,
-            'property_id' => $offer->property_id,
-            'owner_id' => $offer->owner_id]);
-        $propertyLink = route('frontend.propertyDetails', $offer->property_id);
+        if($propertyType == "Rent"){
+            $viewOfferLink = route('frontend.recieved.view.offer.rent', ['offer_id' => $offer->id,
+                'type' => $propertyType,
+                'property_id' => $offer->property_id,
+                'owner_id' => $offer->owner_id]);
+            $propertyLink = route('frontend.propertyDetails', $offer->property_id);
+        }else{
+            $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+                'type' => $propertyType,
+                'property_id' => $offer->property_id,
+                'owner_id' => $offer->owner_id]);
+            $propertyLink = route('frontend.propertyDetails', $offer->property_id);
+        }
 
         $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
         $emailSubject = "Freezylist : Counter Offer Rejected.";
@@ -1009,9 +1013,7 @@ class OfferController extends Controller
     {
         if (!empty($id) && !empty($propertyType)) {
             if ($propertyType == config('constant.inverse_property_type.Rent')) {
-
                 $rentOffer = $this->_findRentCounterOffer($id);
-
                 if (!empty($rentOffer)) {
                     $status = config('constant.inverse_rent_offer_status.rejected_by_tenant');
                     if ($rentOffer->owner_id == Auth::id()) {
@@ -1020,30 +1022,25 @@ class OfferController extends Controller
                     if (RentOffer::where('id', $id)->update(['status' => $status]) &&
                                     CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
                                     ->update(['status' => config('constant.inverse_counter_offer_status.declined')])) {
-
                         if ($rentOffer->owner_id == $rentOffer->rent_counter_offers->first()->user_id) {
                             $profile = getPartnerProfile($rentOffer->owner_id);
                         } else {
                             $profile = getPartnerProfile($rentOffer->buyer_id);
                         }
+                        $propertyType = 'Rent';
                         $this->_offerRejectEmail($rentOffer, $profile, $propertyType);
 
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to reject counter offer. Please try again.');
                 }
-            }
-
-            if ($propertyType == config('constant.inverse_property_type.Sale')) {
+            }else if ($propertyType == config('constant.inverse_property_type.Sale')) {
                 $saleOffer = $this->_findSaleCounterOffer($id);
-
                 if (!empty($saleOffer)) {
-
                     $status = config('constant.inverse_offer_status.rejected_by_buyer');
                     if ($saleOffer->owner_id == Auth::id()) {
                         $status = config('constant.inverse_offer_status.rejected_by_seller');
                     }
-
                     if (SaleOffer::where('id', $id)->update(['status' => $status]) &&
                                     CounterSaleOffer::where('id', $saleOffer->sale_counter_offers[0]->id)
                                     ->update(['status' => config('constant.inverse_counter_offer_status.declined')])) {
@@ -1053,7 +1050,7 @@ class OfferController extends Controller
                         } else {
                             $profile = getPartnerProfile($saleOffer->sender_id);
                         }
-
+                        $propertyType = 'Sale';
                         $this->_offerRejectEmail($saleOffer, $profile, $propertyType);
 
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer has been rejected.');
@@ -1090,5 +1087,4 @@ class OfferController extends Controller
                             }])
                         ->first();
     }
-
 }

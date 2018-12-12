@@ -35,10 +35,6 @@
                                             <p class="time-stamp"><i class="fa fa-check"></i>{{$message->created_at}}</p>
                                         </div>
                                         @php
-                                        if($message->user_id != auth()->id()) {
-                                        $message->status = 1;
-                                        $message->save();
-                                        }
                                         @endphp
                                         @empty 
                                         <div class="text text-success">Start conversation</div>
