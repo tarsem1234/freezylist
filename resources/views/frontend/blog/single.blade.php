@@ -67,8 +67,11 @@
                                 <div class="form-group">                                         
                                     <h4 class="chat-text">What's on your mind?</h4>
                                     {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
-                                    <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10" data-msg-required="Please leave your comment"></textarea>
+                                    <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10" data-msg-required="Please leave your comment" value="{{old('comment')}}"></textarea>
+                                    <span class="text text-danger">{{$errors->first('comment')}} </span>
+                                    
                                     <input type="hidden"name="blog_id" value="{{$blog->id}}">
+                                    <span class="text text-danger">{{$errors->first('blog_id')}}</span>
                                     <div class="btns-green-blue text-center mar-top margin-bottom">                                       
                                         <input class="btn button btn-green" type="submit" value="Submit"/>
                                         <a class="btn button btn-blue" href="{{ route('frontend.blogs') }}">Back</a>
@@ -97,7 +100,7 @@
             },
             messages: {
                 comment: {
-                    minlength: "Your message must contain atleast 50 characters"
+                    minlength: "Blog posts require a minimum of fifty characters."
                 }
             }
         });
