@@ -19,6 +19,9 @@
                             <div class="col-md-12">
                                 <p>Following are the availability calendar for your vacation listing. You can set the availability by clicking on multiple dates. To remove or edit the availability you can click on the highlighted dates. </p>
                                 <div id="calendar"></div>
+                                
+                                <button type="button">Select All</button>
+                                <button type="button">Unselect All</button>
                             </div>
                         </div>
                     </div>
