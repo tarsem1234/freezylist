@@ -179,6 +179,7 @@ body {
             background-color: #fff !important;
             margin-top: 49px;
             margin: 49px 0 0 0;
+            color: #00bbeb;
             .bg-black {
                 background-color: #000;
                 padding:15px 15px;
@@ -227,7 +228,8 @@ body {
                     padding: 0 0px 0px 15px;
                     .formItem {
                         padding-left: 0;
-                        padding-bottom:18px;
+                            margin: 0 0 5px 0;
+                        padding-bottom:0;
                         ul {
                             margin-bottom: 0 !important;
                         }
@@ -333,7 +335,7 @@ body {
             .btn-less-filters {
                 background-color: #222222;
                 display: none;
-                padding: 7px 7px;
+                padding: 4px 10px;
             }
             .btn-less-filters:hover {
                 background-color: transparent;
@@ -1093,6 +1095,7 @@ body {
                         }
                     }
                     @media screen and (max-width:878px) and (min-width: 768px) {
+                            
                         .nested-div {
                             .explore-products {
                                 .bg-black {
@@ -1524,8 +1527,11 @@ body {
         .right-div-data { 
             padding-top:0;
             .additional-features-row {
-                padding-bottom: 35px;
-                margin: 0 -15px;
+                /*padding-bottom: 35px;*/
+                display: inline-block;
+                /*margin: 0 -15px;*/
+                margin: auto;
+                    width: 100%;
                 margin-bottom: 38px;
             }
 
@@ -1557,11 +1563,14 @@ body {
     .img-slider-row {
         .right-div-data { 
             .additional-features-row {
+                margin: 0 auto 15px auto;
+                /*width: 100%;*/
                 p {
                     font-size: 3.8vw;
                 }
                 h3 {
                     font-size: 4vw;
+                    width: 100%;
                 }
             }
         }
@@ -1582,7 +1591,7 @@ body {
     .img-slider-row {
         .right-div-data { 
             .additional-features-row {
-                padding-bottom:62px;
+                /*padding-bottom:62px;*/
 
                 h3 {
                     float: left;

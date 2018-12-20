@@ -11,6 +11,9 @@ h3 {
 .filter-image {
     display: none;
 }
+.search-diff-color {
+    color: #aeb828 !important;
+}
 .map-view {
     display:none;
     .house-images-row {
@@ -23,9 +26,12 @@ h3 {
 .form-search-property {
     .nested-div {
         .formItem {
-            height: 62px;
+            /*height: 62px;*/
         }
     }
+}
+#international-search {
+    margin-top: -22px;
 }
 .img-slider-row {
     .right-div-data {
@@ -40,6 +46,61 @@ h3 {
             .negotiable {
                 float: right !important;
                 color: #fff ! important;
+            }
+        }
+    }
+}
+#search-per-page {
+    #search-limit {
+        select {
+            /*width: 100%;*/
+        }
+    }
+}
+#search-per-page {
+    label{
+        padding: 9px 0;
+    }
+}
+@media screen and (max-width: 1052px) {
+    #international-search, #region-country {
+        margin-top: -22px;
+    }
+}
+@media screen and (max-width: 991px) {
+    #international-search, #region-country {
+        margin-top: 0;
+    }
+}
+/*@media screen and (max-width: 799px) {
+    #region-country {
+        margin-top: -22px;
+    }
+}*/
+@media screen and (max-width: 768px) {
+    .nested-div {
+        .formItem {
+            label {
+                font-size: 13px;
+            }
+        }
+    }
+    #less-more {
+        margin: 10px 0;
+    }
+}
+@media screen and (max-width: 479px) {
+    .img-slider-row {
+        .right-div-data {
+            .additional-features-row {
+                margin: 0 auto 15px auto;
+                width: 100%;
+                .prop-name-price {
+                    width: 100%;
+                }
+                .negotiable {
+                    float: left !important;
+                }
             }
         }
     }
@@ -192,4 +253,9 @@ h3 {
         }
     }
 
+}
+
+
+form .select2-container .select2-selection{
+    min-width: 0 !important;
 }

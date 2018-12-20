@@ -31,8 +31,8 @@
                                         </thead>
                                         <tbody>
                                             @foreach($messages as $index => $message)
-                                            <tr>
-                                                <td style="{{ ($message->status == 0 && $message->toUserId == Auth::id()) ? 'text-decoration: underline;font-style: italic;' :  "" }}">{{getFullName($message->otherUser)}}</td>
+                                            <tr class="{{ ($message->status == 0 && $message->toUserId == Auth::id()) ? 'shadow-tr-unreadmsg' :  "" }}">
+                                                <td style="{{ ($message->status == 0 && $message->toUserId == Auth::id()) ? 'font-style: italic;font-style: italic;' :  "" }}"> @if($message->status == 0 && $message->toUserId == Auth::id())  <i class='fa fa-bell' style="color:#ef8080;float: left;margin-top: 5px;"></i> @else  @endif {{getFullName($message->otherUser)}}</td>
                                                 <td>{{$message->created_at}}</td>
                                                 <td>
                                                     <a href="{{route('frontend.messages.conversation', encrypt($message->otherUser->id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
