@@ -67,10 +67,12 @@
                     <tr class="bg-grey">
                         <th class="table-heading">City</th>
                         <td>
-                            <?php if(isset($vacation->state_id) && $vacation->state_id) { ?>
+                            <?php if(isset($vacation->state_id) && $vacation->state_id && $vacation->city) { ?>
                                 <?php echo getCityName($vacation->city); ?>
-                            <?php } else { ?>
+                            <?php } elseif($vacation->city) { ?>
                                 {{getNonUsCity($vacation->city)}}
+                            <?php } else { ?>
+                                NA
                             <?php } ?>
                         </td>
                     </tr>

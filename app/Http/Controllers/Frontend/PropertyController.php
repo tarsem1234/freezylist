@@ -498,10 +498,12 @@ class PropertyController extends Controller
             }
         } elseif ($request->property_type == config('constant.property_type.3')) {              //store vacation property
 //            dd($request->all());
+            $isUsCity = null;
+            $isNonUsCity = null;
             if (isset($data['state']) && $data['state']) {
                 $isState = State::where('id', $data['state'])->first();
             }
-            if ($data['city']) {
+            if (isset($data['city']) && $data['city']) {
                 $isUsCity = City::where('id', $data['city'])->first();
                 $isNonUsCity = NonUsCity::where('id', $data['city'])->first();
             }
@@ -512,12 +514,12 @@ class PropertyController extends Controller
             if (isset($data['state']) && !$isState) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'State not found.');
             }
-            if (isset($isUsCity) && !$isUsCity) {
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
-            }
-            if (isset($isNonUsCity) && !$isNonUsCity) {
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
-            }
+//            if (isset($isUsCity) && !$isUsCity) {
+//                return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
+//            }
+//            if (isset($isNonUsCity) && !$isNonUsCity) {
+//                return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
+//            }
             if (!$isCountry) {
                 return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'County not found.');
             }

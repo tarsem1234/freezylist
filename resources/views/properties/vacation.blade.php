@@ -151,8 +151,8 @@
                             </div>
                             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <h4 for="city">City <span style="color: Red;"> * </span></h4>
-                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_id="{{$property->city??""}}" id="city" data-msg-required="Please select city" data-rule-required="true" name="city" aria-required="true">
+                                    <h4 for="city">City </h4>
+                                    <select class="form-control" data-country_id="{{$property->country_id??""}}" data-city_id="{{$property->city??""}}" id="city" name="city">
                                         <option value="">Choose a city</option>
                                     </select>
                                     @if(count($errors->get('city')) > 0)

@@ -278,9 +278,9 @@
                 <?php } else { ?>
                     <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
-                <div class="available-weeks">
+<!--                <div class="available-weeks">
                     <p><i class="fa fa-calendar" aria-hidden="true"></i>{{!$srch->availableWeeks->isEmpty() ? config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day):"NA"}}</p>
-                </div>
+                </div>-->
                 <div class="more-info">
                     <a href="{{ route('frontend.vacationDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
                 </div>
@@ -293,7 +293,15 @@
                         </div>
                         <div style="float:right;" class="right-text">
                             <li class="home-type">{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</li><br>
-                            <li class="city">{{ $srch->city??"NA" }}</li>
+                            <li class="city">
+                                <?php if(isset($srch->state_id) && $srch->state_id && $srch->city) {
+                                    echo getCityName($srch->city);
+                                } elseif($srch->city) {
+                                        echo getNonUsCity($srch->city);
+                                    } else { ?>
+                                    NA
+                                <?php } ?>
+                            </li>
                         </div>
                     </ul>
                 </div>
@@ -302,7 +310,7 @@
                         <tbody>
                             <tr>
                                 <td class="nested-all-divs bg-green plot-size">
-                                    <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
+                                    <p>{{!$srch->availableWeeks->isEmpty() ? config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day):"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
                                     <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>

@@ -28,13 +28,13 @@ class PropertyRequest extends Request
     {
         $rules = [
             'property_type' => 'required',
-            'city' => 'required',
             'limit' => 'required|integer|between:1,10',
-                'price' => 'required',
+            'price' => 'required',
         ];
         if ($this->property_type == config('constant.property_type.1') || $this->property_type
             == config('constant.property_type.2')) {
             $rules += [
+                'city' => 'required',
                 'state' => 'required',
                 'zip' => 'required',
                 'county' => 'required',
