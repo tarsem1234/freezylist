@@ -20,9 +20,9 @@
                             <div class="col-md-12 btns-green-blue">
                                 <p>Following are the availability calendar for your vacation listing. You can set the availability by clicking on multiple dates. To remove or edit the availability you can click on the highlighted dates. </p>
                                 <div id="calendar"></div>
-                                
-                                <button type="button" class="btn btn-lg btn-green button">Select All</button>
-                                <button type="button" class="btn btn-lg btn-blue button">Unselect All</button>
+
+                                <button type="button" class="btn btn-lg btn-green button" id="select-all">Select All</button>
+                                <button type="button" class="btn btn-lg btn-blue button" id="unselect-all">Unselect All</button>
                             </div>
                         </div>
                     </div>
@@ -37,6 +37,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
+var selectedMonth;
+var updateSelectedEventsCount = 0;
 $(function () {
     var events = <?= $property->availabilities->pluck('start_date') ?>;
     $('#calendar').fullCalendar({
@@ -57,23 +59,41 @@ $(function () {
             updateSelectedEvents();
         }
     });
+    $('#select-all').on('click', function () {
+        $('#calendar').find('td').not('.fc-other-month').addClass('selectedEvent');
+        selectedMonth = $('.fc-day-top.selectedEvent').data('date');
+        updateEvents('all', 'select');
+    });
+    $('#unselect-all').on('click', function () {
+        selectedMonth = $('.fc-day-top.selectedEvent:first').data('date');
+        $('#calendar').find('.selectedEvent').removeClass('selectedEvent');
+        if (selectedMonth) {
+            updateEvents('all', 'unselect');
+        }
+    });
     function updateSelectedEvents() {
-        $.each(events, function (i, v) {
-            $('[data-date=' + v + ']').addClass('selectedEvent');
-        });
+        if(updateSelectedEventsCount==0){
+            updateSelectedEventsCount++
+            $.each(events, function (i, v) {
+                $('[data-date=' + v + ']').addClass('selectedEvent');
+            });
+        }
     }
-    function updateEvents(type, dt) {
-        dt = dt.format('Y-MM-DD');
+    function updateEvents(type = 'all', dt) {
+        if (type != 'all')
+            dt = dt.format('Y-MM-DD');
         var type;
         if (type == 'push') {
             type = 'add';
             events.push(dt);
-        } else {
-            type = 'remove';
+        } else if (type == 'pop') {
             $('.fc-center').addClass('text text-success').text('Availability Removed');
             events = $.grep(events, function (value) {
                 return value != dt;
             });
+        } else if (type == 'all') {
+            type = dt;
+            dt = selectedMonth;
         }
         updateSelectedEvents();
         $.ajax({
