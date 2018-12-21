@@ -227,6 +227,9 @@
                     <div class="col-sm-12 col-xs-12 btn-search">
                         <button type="submit" class="btn">Search</button>
                     </div> 
+                    <div class="col-lg-12 col--md-12 col-sm-12 col-xs-12 explore_other_search_options">
+                        (Optional): Explore Other Search Options
+                    </div>
                 </div>
                 
             </div>
@@ -247,9 +250,9 @@
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-4 col-xs-12 formItem pull-right" id="less-more">
-                    <a class="btn btn-clear-filters pull-right">Clear Filters</a>
-                    <a class="btn btn-less-filters btns-less-more pull-right" data-show="btn-less-filters">Less Filters</a>
-                    <a class="btn btn-more-filters btns-less-more pull-right" data-show="btn-more-filters">More Filters</a>
+                    <a class="btn btn-less-filters btns-less-more pull-right" data-show="btn-less-filters">ADVANCED FILTERS</a>
+                    <a class="btn btn-more-filters btns-less-more pull-right" data-show="btn-more-filters">ADVANCED FILTERS</a>
+                    <a class="btn btn-clear-filters pull-right">START OVER</a>
                 </div>
             </div>
         </div>
