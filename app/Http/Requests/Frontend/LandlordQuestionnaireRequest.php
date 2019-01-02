@@ -33,7 +33,6 @@ class LandlordQuestionnaireRequest extends Request
                 Rule::in($sellerAware),
             ],
             'property_vacant_date' => 'required|date',
-            'utilities' => 'required',
             'require_cosigner' => [
                 'required',
                 Rule::in($sellerAware),
@@ -43,9 +42,9 @@ class LandlordQuestionnaireRequest extends Request
                 Rule::in($sellerAware),
             ],
         ];
-            if ($this->pets_welcome == config('constant.inverse_yes_no.Yes')) {
+            if ($this->pets_welcome == config('constant.inve rse_yes_no.Yes')) {
                 $rules += [
-                    'non_refundable_pet_deposit' => 'required',
+                    'non_refundable_pet_deposit' => 'numeric',
                 ];
             }
             if ($this->joint_cowners == config('constant.inverse_yes_no.Yes')) {

@@ -26,6 +26,9 @@
                             <div>
                                 <h5 class="first-child">1. What security deposit do you require? </h5>
                                 <input type="number" id="security_deposit" name="security_deposit" class="form-control" value="{{$landlordQuestionnaire->security_deposit??""}}" placeholder="Enter the security deposit" required>
+                                @if ($errors->has('security_deposit'))
+                                <div class="alert alert-danger">{{ $errors->first('security_deposit') }}</div>
+                                @endif
                                 <p>(Typically less than two month's rent). </p>
                                 <h5>Please Note: Some US States have set limits on the amounts of security deposit collected by landlords</h5>
                                 <!--<p><a>Please refer to the Information page for more details.</a></p>-->
@@ -33,16 +36,14 @@
                             <div>
                                 <h5>2. Are Pets Welcome?</h5>
                                 <input type="radio" name="pets_welcome" <?php
-                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome
-                                    == config('constant.inverse_pets_welcome.Yes')) {
+                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_pets_welcome.Yes')) {
                                     ?>
                                            checked="checked"
                                        <?php } ?> id="pets_welcome_yes" value="{{config('constant.inverse_common_yes_no.Yes')}}" required>
                                 <label for="pets_welcome_yes">Yes</label>
 
                                 <input type="radio" name="pets_welcome" <?php
-                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome
-                                    == config('constant.inverse_pets_welcome.No')) {
+                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_pets_welcome.No')) {
                                     ?>
                                            checked="checked"
                                        <?php } ?> id="pets_welcome_no" value="{{config('constant.inverse_common_yes_no.No')}}" required>
@@ -50,21 +51,30 @@
                                 <div class="error-validations form-group">
                                     <label class="error" id="pets_welcome-error" for="pets_welcome"></label>
                                 </div>
+                                @if ($errors->has('pets_welcome'))
+                                <div class="alert alert-danger">{{ $errors->first('pets_welcome') }}</div>
+                                @endif
                             </div>
 
                             <div id="pets_welcome" style="display: none">
                                 <div>
                                     <p>If Yes, what non-refundable pet deposit do you require (if any):</p>
                                     <input type="number" class="form-control non-refund-pet-deposit" value="{{$landlordQuestionnaire->non_refundable_pet_deposit??""}}" name="non_refundable_pet_deposit">
+                                    @if ($errors->has('non_refundable_pet_deposit'))
+                                    <div class="alert alert-danger">{{ $errors->first('non_refundable_pet_deposit') }}</div>
+                                    @endif
                                 </div>
                             </div>
                             <div>
                                 <h5>3.When will the lease be effective (Start Date)? </h5>
                                 <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="property_vacant_date" required>
+                                @if ($errors->has('property_vacant_date'))
+                                <div class="alert alert-danger">{{ $errors->first('property_vacant_date') }}</div>
+                                @endif
                             </div>
                             <div>
                                 <h5>4. What furnishings are included in the lease? </h5>
-                                <textarea id="optional_message_furnishings" class="form-control text-height" name="furnishings" placeholder="Example: Furnished Living Room,Furnished Bed_Room,Furnished Dinning Room,Washer/Dryer etc. " required>{{$landlordQuestionnaire->furnishings??""}}</textarea>
+                                <textarea id="optional_message_furnishings" class="form-control text-height" name="furnishings" placeholder="Example: Furnished Living Room,Furnished Bed_Room,Furnished Dinning Room,Washer/Dryer etc. ">{{$landlordQuestionnaire->furnishings??""}}</textarea>
                             </div>
                             <div>
                                 <h5>5. What Utilities/Services are covered in the lease agreement (If any)? </h5>
@@ -74,16 +84,14 @@
                                 <h5>6. Will you require a Co-Signer on the Lease?</h5>
                                 <div class="radio-btns">
                                     <input type="radio" name='require_cosigner' <?php
-                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner
-                                        == config('constant.inverse_common_yes_no.Yes')) {
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner == config('constant.inverse_common_yes_no.Yes')) {
                                         ?>
                                                checked="checked" <?php
                                            }
                                            ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" id ='require_cosigner_yes' required>
                                     <label for="require_cosigner_yes" class='label-yes'>Yes</label>
                                     <input type="radio" name='require_cosigner' <?php
-                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner
-                                        == config('constant.inverse_common_yes_no.No')) {
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->require_cosigner == config('constant.inverse_common_yes_no.No')) {
                                         ?>
                                                checked="checked" <?php
                                            }
@@ -92,6 +100,9 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="require_cosigner-error" for="require_cosigner"></label>
                                     </div>
+                                    @if ($errors->has('require_cosigner_no'))
+                                    <div class="alert alert-danger">{{ $errors->first('require_cosigner_no') }}</div>
+                                    @endif
                                 </div>
                             </div>
                             <div class="btns-green-blue btns-text-align-right">
@@ -111,16 +122,14 @@
                                 <p><i>(Please Note: Contracts may not be considered legal without ALL owner signatures.)</i></p>
                                 <div class="radio-btns">
                                     <input type="radio" name='joint_cowners' <?php
-                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->joint_cowners
-                                        == config('constant.inverse_common_yes_no.Yes')) {
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
                                         ?>
                                                checked="checked" <?php
                                            }
                                            ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" id ='joint_cowners_yes' required>
                                     <label for="joint_cowners_yes" class='label-yes'>Yes</label>
                                     <input type="radio" name='joint_cowners' <?php
-                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->joint_cowners
-                                        == config('constant.inverse_common_yes_no.No')) {
+                                    if (isset($landlordQuestionnaire) && $landlordQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
                                         ?>
                                                checked="checked" <?php
                                            }
@@ -129,6 +138,9 @@
                                     <div class="error-validations form-group">
                                         <label class="error" id="joint_cowners-error" for="joint_cowners"></label>
                                     </div>
+                                    @if ($errors->has('joint_cowners_no'))
+                                    <div class="alert alert-danger">{{ $errors->first('joint_cowners_no') }}</div>
+                                    @endif
                                 </div>
                                 <div class="show-yes-radio-btn">
                                     <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
@@ -143,19 +155,24 @@
                             </div>
                             <?php
                             if (isset($landlordQuestionnaire) && $landlordQuestionnaire->partners) {
-                                $selectedEmails = explode(',',
-                                    $landlordQuestionnaire->partners);
+                                $selectedEmails = explode(',', $landlordQuestionnaire->partners);
                             }
                             ?>
                             <div class="select-box-div show-yes-radio-btn">
                                 <select name="select-email[]" id="select-email" multiple="multiple" required>
                                     @if( isset($signers))
                                     @foreach($signers as $signer)
-                                    <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
-                                        foreach($selectedEmails as $email) {
-                                            if($email == $signer->invited_users->id){ ?>
-                                            selected="selected"
-                                    <?php }}} ?> >{{ $signer->invited_users->email }}</option>
+                                    <option value="{{ $signer->invited_users->id }}" <?php
+                                    if (isset($selectedEmails)) {
+                                        foreach ($selectedEmails as $email) {
+                                            if ($email == $signer->invited_users->id) {
+                                                ?>
+                                                        selected="selected"
+                                                        <?php
+                                                    }
+                                                }
+                                            }
+                                            ?> >{{ $signer->invited_users->email }}</option>
                                     @endforeach
                                     @elseif( isset($selectedEmails) )
                                     @foreach($selectedEmails as $selectedEmail)
@@ -292,33 +309,33 @@ $(document).ready(function () {
         $(".add-signers-form").hide();
     });
 
-   $("#newSigner").click(function (e) {
-      e.preventDefault();
-      var name = $('#signer_name').val(),
-              email = $('#email').val();
-      $.ajax({
-         type: 'POST',
-         dataType: 'json',
-         data: {
-            name: name,
-            email: email
-         },
-         url: "{{route('frontend.contractToolSigner')}}",
-         success: function (data) {
-            var option = '';
-            $.each(data.signers, function (i, invited) {
-               option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
-            });
-               $('#select-email').html(option);
-            $('#addSigner')[0].reset();
-         },
-         error: function (data) {
-            swal("Oops", "We couldn't connect to the server!", "error");
-         }
-      });
+    $("#newSigner").click(function (e) {
+        e.preventDefault();
+        var name = $('#signer_name').val(),
+                email = $('#email').val();
+        $.ajax({
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                name: name,
+                email: email
+            },
+            url: "{{route('frontend.contractToolSigner')}}",
+            success: function (data) {
+                var option = '';
+                $.each(data.signers, function (i, invited) {
+                    option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
+                });
+                $('#select-email').html(option);
+                $('#addSigner')[0].reset();
+            },
+            error: function (data) {
+                swal("Oops", "We couldn't connect to the server!", "error");
+            }
+        });
 
 
-   });
+    });
 
 
     /*errorvalidations*/
