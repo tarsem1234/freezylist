@@ -61,7 +61,8 @@
                                     <hr class="lc_hr" /> 
                                     <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp
-                                        <div class="l-topic-btns btns-green-blue all-buttons clearfix">  
+                                        <div class="col-sm-12 l-topic-btns btns-green-blue all-buttons clearfix">
+                                        <div class="row">
                                             @foreach ($categories as $category) 
                                             @if ($x != 0 && $x % 4 == 0)                                                                                  
                                             @endif                                            
@@ -70,6 +71,7 @@
                                                 </a>                                          
                                             @php ++$x @endphp
                                             @endforeach
+                                        </div>
                                         </div>
                                     </div> 
                                     </div>

@@ -119,14 +119,14 @@
                                         @foreach(config('constant.lease_terms_available') as $key=>$lease)
                                         <input type="checkbox" id="lease-{{$lease}}" class="styled-checkbox" name="lease_term[]" <?php
                                         if (isset($property)) {
-                                            $leaseTerms = explode(',',$property->lease_term);
+                                            $leaseTerms = explode(', ',$property->lease_term);
                                             foreach($leaseTerms as $leaseTerm){
                                                 if ($lease == $leaseTerm) {
                                                     ?> checked="checked" <?php
                                                 }
                                             }
                                         }
-                                               ?>  value="{{ $lease }}">
+                                               ?>  value="{{ $lease }}" >
                                         <label for="lease-{{$lease}}">{{ $lease }}</label>
                                         @endforeach
                                 </div>
@@ -558,6 +558,10 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </style>
 <script>
     $(document).ready(function () {
+
+//        $('.file-upload__input').click(function(){
+//            $(this).siblings('input').trigger('click');
+//        });
 
         $('form').validate({
             rules: {

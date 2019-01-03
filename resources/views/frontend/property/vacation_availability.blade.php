@@ -57,6 +57,8 @@ $(function () {
         },
         eventAfterAllRender() {
             updateSelectedEvents();
+        }, viewRender: function (view, element) {
+            updateEvents();
         }
     });
     $('#select-all').on('click', function () {
@@ -102,7 +104,7 @@ $(function () {
             data: {date: dt, type: type},
             success(response) {
                 $('.fc-center').removeClass().addClass('fc-center');
-                $('.fc-center').text(type == 'add' ? 'Availability Added' : 'Availability Removed');
+                $('.fc-center').text((type == 'add' || type == 'select') ? 'Availability Added' : 'Availability Removed');
                 if (response.status == true)
                     $('.fc-center').addClass('text text-success');
                 else

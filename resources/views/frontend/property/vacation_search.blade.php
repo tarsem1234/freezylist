@@ -4,7 +4,6 @@
 {{ Html::style(mix('css/vacation-search.css')) }}
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
 <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css" />
-
 @endsection
 @section('content')
 <div class="vacation-rental">
@@ -249,7 +248,7 @@
                         <label class="search-diff-color" style="float: left">Results Per Page</label>
                     </div>
                 </div>
-                <div class="col-md-3 col-sm-4 col-xs-12 formItem pull-right" id="less-more">
+                <div class="col-md-4 col-sm-5 col-xs-12 formItem pull-right" id="less-more">
                     <a class="btn btn-less-filters btns-less-more pull-right" data-show="btn-less-filters">LESS FILTERS</a>
                     <a class="btn btn-more-filters btns-less-more pull-right" data-show="btn-more-filters">ADVANCED FILTERS</a>
                     <a class="btn btn-clear-filters pull-right">START OVER</a>
