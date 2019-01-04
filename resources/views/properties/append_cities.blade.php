@@ -1,5 +1,5 @@
 @if(isset($usCities))
-<option  value="">US Cities</option>
+<option  value="">Select Your Destination City</option>
 @foreach($cities as $city)
 <option <?php
 if (isset($city_id)&&$city_id) {
@@ -14,7 +14,7 @@ if (isset($city_id)&&$city_id) {
 @endif
 
 @if(isset($nonUsCities))    
-<option value="">Select City</option>
+<option value="">International Destination City</option>
 @foreach($cities as $city)
 <option <?php
 if (isset($cityName)&& $cityName) {

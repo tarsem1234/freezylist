@@ -37,8 +37,8 @@
                                             @if ($x != 0 && $x % 4 == 0)                                  
                                             @endif
                                             <a class="btn btn-blue button" data-spy="scroll" data-value="{{$cat->id}}"  href="{{ route('frontend.learning.topic',$cat->id) }}">
-                                                {{ $cat->category }}
-                                            </a>                                          
+                                                <span class="heading_text">{{ $cat->category }}</span>
+                                            </a>                                        
                                             @php ++$x @endphp 
                                             @endforeach
                                         </div>                                   

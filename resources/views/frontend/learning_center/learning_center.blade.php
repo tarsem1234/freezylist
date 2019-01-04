@@ -2,18 +2,27 @@
 @section('title', app_name() . ' | Learning Center') 
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}  
-<style>#learning_center{ font-weight: bold;color: #000;}
-.learning-center{
-    .l-topic-btns{   
-                a {
-                    max-width: 258px;
-                    min-width: 258px;
-                }
-                a:nth-of-type(3n) {
-                    margin-right: 0  ! important; 
-                }
+<style>
+    #learning_center{ font-weight: bold;color: #000;}
+    .learning-center{
+        .l-topic-btns{
+            a {
+                max-width: 258px;
+                min-width: 258px;
             }
-}
+            a:nth-of-type(3n) {
+                margin-right: 0  ! important;
+            }
+        }
+    }
+    .tooltip{
+        font-size: 16px;
+    }
+    .tooltip-inner {
+        padding: 3px 8px;
+        text-align: center;
+        border-radius: 2px;
+      }
 </style> 
 @endsection 
 @section('content')
@@ -27,7 +36,7 @@
                         <div class="row">  
                             <div class="col-md-12"> 
                                 <div class="col-sm-7 p-zero">
-                                    <h4 class="pull-left">Welcome to your Learning Center!</h4>   
+                                    <h5 class="pull-left welcome-learning-center">Welcome to your personal Learning Center!</h5>
                                 </div>
                                 <div class="col-sm-5 level-img p-zero">
                                     <div id="learning-points" class="pull-left">
@@ -44,46 +53,49 @@
                         <div class="description">
                             <ul>
                                 <li>
-                                    Here at the learning center, we offer a fun and friendly platform which allows you to earn points towards cool prizes and account stature!
-                                </li>
-                                <li>
                                     It’s fun and simple. Click on the learning links, enjoy the brief training modules at your leisure, and earn points towards your account!
                                 </li>
                             </ul>
                             <h4 class="m-bottom">*We also offer a new bonus training session each week - Offers bonus points!*</h4>
                         </div>
                     </div>
+                    <div class="weekly-bonus-session">
+                        Weekly Bonus Session (Click Here!)
+                    </div>
                     <div class="learning-topics">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
                             <div class="row"> 
                                 <div class="right-dashboard-div-text">
-                                    <h4 class="m-bottom">Learning Topics</h4> 
+                                    <h4 class="m-bottom">Learning Topics <span class="like_to_learn">(What would you like to learn?)</span></h4>
                                     <hr class="lc_hr" /> 
                                     <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp
                                         <div class="col-sm-12 l-topic-btns btns-green-blue all-buttons clearfix">
-                                        <div class="row">
-                                            @foreach ($categories as $category) 
-                                            @if ($x != 0 && $x % 4 == 0)                                                                                  
-                                            @endif                                            
-                                                <a class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
-                                                    {{ $category->category }}
+                                            <div class="row">
+                                                @foreach ($categories as $category)
+                                                @if ($x != 0 && $x % 4 == 0)
+                                                @endif
+                                                <a data-toggle="tooltip" title="{{ $category->category }}" class="btn btn-blue button" href="{{ route('frontend.learning.topic',$category->id) }}">
+                                                    <span class="heading_text">
+                                                        <?php
+                                                        $string = $category->category;
+                                                        if (strlen($category->category) > 20) {
+                                                            $stringCut = substr($string, 0, 20);
+                                                            $endPoint  = strrpos($stringCut, ' ');
+                                                            $string = $endPoint ? substr($stringCut, 0, $endPoint) : substr($stringCut, 0);
+                                                            $string .= '...';
+                                                            echo $string;
+                                                        } else {
+                                                            echo $category->category;
+                                                        }
+                                                        ?></span>
+                                                    <!--<span class="heading_text"> {{ $category->category }}</span>-->
                                                 </a>                                          
-                                            @php ++$x @endphp
-                                            @endforeach
-                                        </div>
+                                                @php ++$x @endphp
+                                                @endforeach
+                                            </div>
                                         </div>
                                     </div> 
-                                    </div>
-                                    <div class="description-btns">
-                                        <h4 class="m-top"><i>*Click on any of the above links to go customize your learning experience*</i></h4>
-                                        <h4 id="l-topics">OR</h4>
-                                        <h4 class="click-bonus m-bottom">
-                                            <a href="{{route('frontend.learning.bonus_session', $bonusSession->category_session_id)}}">
-                                                Click Here - To Access the Weekly Bonus Training Event (+{{$bonusSession->status==0 ? config('lc_config.bonus_points') : 0}} Pts)
-                                            </a>
-                                        </h4>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -92,12 +104,17 @@
             </div>
         </div>
     </div>
+</div>
 @endsection
 
 @section('after-scripts')
 @if (config('access.captcha.registration'))
 {!! Captcha::script() !!}
 @endif
-
+<script>
+    $(document).ready(function(){
+        $('[data-toggle="tooltip"]').tooltip();
+      });
+</script>
 @endsection
 

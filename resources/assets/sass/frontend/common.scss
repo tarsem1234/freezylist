@@ -126,12 +126,24 @@ ul.pagination {
     .btns-green-blue{
         .btn-green {
             margin-right: 5px !important;
+            
+             .learning-buttons-padding {
+                a:nth-of-type(3n) {
+                    margin-right: 10px;
+                } 
+                  a:nth-of-type(4n) {
+                    margin-right: 0;
+                } 
+            } 
         }  
         a,.button {
             padding: 15px 30px;
-            margin-bottom: 20px !important; 
-            margin-left: 5px  !important;
-            margin-right: 5px !important;
+            margin-bottom: 20px !important;   width:100%!important;   max-width:100%!important;
+    min-width:100%!important;  
+            margin-left: 0  !important;
+            margin-right: 0 !important;
+            
+            
         }
     }
 }

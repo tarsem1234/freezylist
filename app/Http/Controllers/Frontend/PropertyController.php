@@ -156,10 +156,9 @@ class PropertyController extends Controller
 
     public function citySearch(Request $request)
     {
-        if ($request->country_id) {
+        if ($request->country_id && !isset($request->search)) {
             $country = Country::where('id', $request->country_id)->first();
             if ($request->country_id == 227) {
-
                 $cities   = City::where('state_id', $request->state_id)->get();
                 $usCities = true;
                 $city_id  = $request->city_id;
@@ -174,7 +173,7 @@ class PropertyController extends Controller
                 return response(['cities' => $cities, 'nonUsCities' => $nonUsCities,
                     'success' => true], 200);
             }
-        } elseif ($request->state_id && State::where('id', $request->state_id)->exists()) {
+        } elseif ($request->state_id && isset($request->search) && State::where('id', $request->state_id)->exists()) {
             $usCities = true;
             $cities   = City::where('state_id', $request->state_id)->pluck('city', 'id');
             $zipCodes = ZipCode::whereIn('city_id', array_keys($cities->toArray()))->pluck('zipcode', 'id');
@@ -184,7 +183,7 @@ class PropertyController extends Controller
 //                    compact('zipCodes'))->render();
             return response(['cities' => $cities, 'zipCodes' => $zipCodes, 'success' => true], 200);
         } else {
-
+            dd('3');
             return response(['message' => 'Something went wrong.', 'success' => false], 500);
         }
     }
@@ -1146,6 +1145,9 @@ class PropertyController extends Controller
         if ($request->country) {
             $search->where('country_id', $request->country);
         }
+        if ($request->state && !$request->city) {
+            $search->where('state_id', $request->state);
+        }
         if ($request->city) {
             if ($request->state) {
                 $search->where('state_id', $request->state)->where('city', $request->city);
@@ -1325,6 +1327,11 @@ class PropertyController extends Controller
         return view("frontend.property.vacation_availability")->with('property', $property);
     }
 
+    public function getVacationAvailability(Request $request, $id)
+    {
+        $property = VacationProperty::where(['id' => $id, 'user_id' => Auth::id()])->get()->first();
+        return $property->availabilities->pluck('start_date');
+    }
     public function updateVacationDates(Request $request, $id)
     {
         $month = date("m", strtotime($request->date));

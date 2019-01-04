@@ -40,6 +40,7 @@
 var selectedMonth;
 var updateSelectedEventsCount = 0;
 $(function () {
+
     var events = <?= $property->availabilities->pluck('start_date') ?>;
     $('#calendar').fullCalendar({
         header: {
@@ -57,9 +58,32 @@ $(function () {
         },
         eventAfterAllRender() {
             updateSelectedEvents();
-        }, viewRender: function (view, element) {
-            updateEvents();
+        },
+        viewRender(e, v) {
+//            console.log(e.intervalStart.format('M'));
+//            console.log(e.intervalStart.format('Y'));
+            date = e.intervalStart.format('YYYY-MM-DD');
+            type = 'all';
+            renderSelectedDays(date, type);
+//            updateSelectedEvents();
         }
+    });
+    function renderSelectedDays(dt, type){
+        $.ajax({
+            url: "{{route('frontend.getVacationAvailability', $property->id)}}",
+            success(response) {
+                events = response;
+                updateSelectedEventsCount = 0;
+                updateSelectedEvents();
+            },
+            error() {
+                $('.fc-center').text('Something went wrong. Please try again').addClass('text text-danger');
+
+            }
+        });
+    }
+    $('.fc-button').on('click', function () {
+        updateEvents('next', );
     });
     $('#select-all').on('click', function () {
         $('#calendar').find('td').not('.fc-other-month').addClass('selectedEvent');
@@ -74,7 +98,7 @@ $(function () {
         }
     });
     function updateSelectedEvents() {
-        if(updateSelectedEventsCount==0){
+        if (updateSelectedEventsCount == 0) {
             updateSelectedEventsCount++
             $.each(events, function (i, v) {
                 $('[data-date=' + v + ']').addClass('selectedEvent');
@@ -82,7 +106,7 @@ $(function () {
         }
     }
     function updateEvents(type = 'all', dt) {
-        if (type != 'all')
+        if (type != 'all' && type != 'next')
             dt = dt.format('Y-MM-DD');
         var type;
         if (type == 'push') {
@@ -104,19 +128,26 @@ $(function () {
             data: {date: dt, type: type},
             success(response) {
                 $('.fc-center').removeClass().addClass('fc-center');
-                $('.fc-center').text((type == 'add' || type == 'select') ? 'Availability Added' : 'Availability Removed');
                 if (response.status == true)
                     $('.fc-center').addClass('text text-success');
                 else
                     $('.fc-center').text('Something went wrong. Please try again').addClass('text text-danger');
+                if(type == 'next'){
+                    $('.fc-center').css('display','none');
+                } else if(type == 'add' || type == 'select'){
+                    $('.fc-center').css('display','block');
+                    $('.fc-center').text('Availability Added');
+                }
+                else{
+                    $('.fc-center').css('display','block');
+                   $('.fc-center').text('Availability Removed');
+                }
             },
             error() {
                 $('.fc-center').text('Something went wrong. Please try again').addClass('text text-danger');
-
             }
         });
     }
-
 });
 </script>
 @endsection

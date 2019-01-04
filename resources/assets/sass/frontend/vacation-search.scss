@@ -267,3 +267,13 @@ form .select2-container .select2-selection{
 .explore_other_search_options {
     text-align: right;
 }
+@media screen and (max-width: 320px) {
+    .explore_other_search_options {
+        text-align: center;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+    #less-more {
+        margin: 20px 0;
+    }
+}

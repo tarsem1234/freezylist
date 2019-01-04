@@ -1,4 +1,4 @@
-<option>Select Subregion</option>
+<option>Continental Regions</option>
 @foreach($subregions as $subregion)
 <option <?php
 if (!empty($subregion_id)) {

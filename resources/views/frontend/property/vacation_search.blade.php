@@ -72,7 +72,7 @@
                                     <label>
                                         3. Focus Your Search Area
                                     </label>
-                                    <select class="select form-control" id="subregion" data-msg-required="Please select SubRegion" data-rule-required="true" name="subregion" aria-required="true">
+                                    <select class="select form-control" id="subregion" data-msg-required="Continental Regions" data-rule-required="true" name="subregion" aria-required="true">
                                         <option value="">Continental Regions</option>
                                         <?php foreach ($subRegions as $key => $sRegion) { ?>
                                             <option value="{{ $sRegion->id }}">{{ $sRegion->subregion }}</option>
@@ -476,9 +476,10 @@ $(document).ready(function () {
         $('#subregion').val("{{$_GET['subregion']??''}}");
         $('#country').val("{{$_GET['country']??''}}");
         $('#state').val("{{$_GET['state']??''}}");
-        $('#non-us-city').val("{{$_GET['city']??''}}");
         <?php if($request->state) { ?>
             $('#us-city').val("{{$_GET['city']??''}}");
+        <?php } else { ?>
+            $('#non-us-city').val("{{$_GET['city']??''}}");
         <?php } ?>
         $('#limit').val("{{$_GET['limit']??''}}");
         $('#locks').val("{{$request->locks??''}}");
@@ -701,9 +702,9 @@ $(document).ready(function () {
 
     
     <?php if(isset($request) && $request->state){ ?>
-            var state = "{{$request->country}}";
-            var country = "{{$request->state}}";
-           $.ajax({
+            var state = "{{$request->state}}";
+            var country = "{{$request->country}}";
+        $.ajax({
             type: "get",
             url: "{{ route('frontend.citySearch') }}",
             data: {
@@ -711,19 +712,11 @@ $(document).ready(function () {
                 country_id: parseInt(country),
             },
             success: function (response) {
-                if (response.cities) {
+                if (response.usCities) {
                     $('#us-city').prop('disabled', false);
-                    $('#non-us-city').prop('disabled', true);
                     $('#us-city').children('option').remove();
-                    $('#us-city').append(response.cities);
+                    $('#us-city').append(response.usCities);
                     $('#us-city').val("{{$_GET['city']??''}}");
-                }
-                if (!empty(response.nonUsCities)) {
-                    $('#non-us-city').prop('disabled', false);
-                    $('#us-city').prop('disabled', true);
-                    $('#non-us-city').children('option').remove();
-                    $('#non-us-city').append(response.nonUsCities);
-                    $('#non-us-city').val("{{$_GET['city']??''}}");
                 }
             },
             error: function (error) {
