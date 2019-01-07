@@ -1142,6 +1142,9 @@ class PropertyController extends Controller
         if ($request->region) {
             $search->where('region_id', $request->region);
         }
+        if ($request->subregion) {
+            $search->where('subregion_id', $request->subregion);
+        }
         if ($request->country) {
             $search->where('country_id', $request->country);
         }

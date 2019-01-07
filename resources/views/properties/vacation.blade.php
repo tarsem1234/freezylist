@@ -164,12 +164,12 @@
                             <input type="hidden" name="longitude" id="longitude" value="">
                             <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4 hidden_item" id="vacation-list-zip">
                                 <div class="formField form-group">
-                                    <h4 for="owner_zip">Zip : </h4>
+                                    <h4 for="owner_zip">Zip : <span style="color: Red;"> * </span></h4>
                                     <input type="text" class="form-control" name="owner_zip" value="{{$property->zip_code??""}}" id="owner_zip">
                                 </div>
                             </div>
                             <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 hidden_item" id="vacation-list-address">
-                                <h4 for="owner_zip">Address : </h4>
+                                <h4 for="owner_zip">Address : <span style="color: Red;"> * </span></h4>
                                 <textarea class="form-control" type="text" id="owner_address" name="owner_address">{{$property->address??""}}</textarea>
                             </div>
                         </div>

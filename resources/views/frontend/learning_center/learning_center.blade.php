@@ -35,17 +35,19 @@
                     <div class="profile right-dashboard-div-text">
                         <div class="row">  
                             <div class="col-md-12"> 
-                                <div class="col-sm-7 p-zero">
+                                <div class="col-sm-12 col-lg-7  col-md-7 p-zero">
                                     <h5 class="pull-left welcome-learning-center">Welcome to your personal Learning Center!</h5>
                                 </div>
-                                <div class="col-sm-5 level-img p-zero">
-                                    <div id="learning-points" class="pull-left">
-                                        <span class="current-std"><b><i> Current Standing: </i>{{$level['points']}} Pts </b></span> <br>
-                                        <span class="next-level"><i>[Next Level: {{$level['next_level_points']}} Pts!]</i></span>
+                                <div class="col-sm-12 col-lg-5 col-md-5 level-img p-zero">
+                                    <div class="level-img-points pull-right">
+                                        <div id="learning-points">
+                                            <span class="current-std"><b><i> Current Standing: </i>{{$level['points']}} Pts </b></span> <br>
+                                            <span class="next-level"><i>[Next Level: {{$level['next_level_points']}} Pts!]</i></span>
+                                        </div>
+                                        <div id="learning-level">
+                                            <img src="{{$level['level_image']}}" class="img-responsive">
+                                        </div>
                                     </div>
-                                    <div id="learning-level" class="pull-left">
-                                        <img src="{{$level['level_image']}}" class="img-responsive">   
-                                    </div>  
                                 </div>
                             </div>
                         </div>
@@ -79,8 +81,8 @@
                                                     <span class="heading_text">
                                                         <?php
                                                         $string = $category->category;
-                                                        if (strlen($category->category) > 20) {
-                                                            $stringCut = substr($string, 0, 20);
+                                                        if (strlen($category->category) > 25) {
+                                                            $stringCut = substr($string, 0, 25);
                                                             $endPoint  = strrpos($stringCut, ' ');
                                                             $string = $endPoint ? substr($stringCut, 0, $endPoint) : substr($stringCut, 0);
                                                             $string .= '...';

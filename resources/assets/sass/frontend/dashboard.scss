@@ -3,7 +3,7 @@
 body {  
     background-color: #f6f6f6 !important;  
 }
-.dashboard-page{ 
+.dashboard-page{
     .mar-top {
         margin-top: 30px;
     }  
@@ -20,7 +20,26 @@ body {
             margin-top: 30px;
             color: #fff;
         }
+        @media screen and (max-width: 414px) {
+            .weekly-bonus-session {
+                font-size: 17px;
+                padding: 2px 10px;
+            }
+        }
+        @media screen and (max-width: 320px) {
+            .weekly-bonus-session {
+                font-size: 15px;
+                padding: 2px 10px;
+            }
+        }
     }
+    /*    @media screen and (max-width: 360px) {
+            .dashboard-page .right-dashboard-div .weekly-bonus-session {
+                font-size: 17px;
+                padding: 2px 10px;
+            }
+        }*/
+
     .right-dashboard-div-text {
         width: 100%;
         background: #fff;
@@ -37,10 +56,54 @@ body {
         h4 {
             .like_to_learn{
                 color: #25bbe2;
-           }   
+            }
+            @media screen and (max-width: 768px) {
+                .like_to_learn {
+                    font-size: 17px;
+                }
+            }
         }
-
+        .level-img-points {
+            display: inline-block;
+            margin-right: 50px;
+            div#learning-points {
+                display: inline-block;
+            }
+            div#learning-level {
+                display: inline-block;
+            }
+        }
+        @media screen and (max-width: 994px) {
+            .level-img-points {
+                margin-right: 0px;
+            }
+        }
+        @media screen and (max-width: 951px) {
+            .level-img-points {
+                margin-right: 0px;
+            }
+        }
     }
+    @media screen and (min-width: 1639px) and (max-width: 1640px) {
+       .right-dashboard-div-text {
+            min-height: 190px;
+        }
+    }
+    @media screen and (min-width: 1200px) {
+       .right-dashboard-div-text {
+            min-height: 215px;
+        }
+    }
+    @media screen and (max-width: 767px) and (min-width: 767px) {
+       .right-dashboard-div-text {
+            min-height: 205px;
+        }
+    }
+/*    @media screen and (max-width: 767px) {
+       .right-dashboard-div-text {
+            min-height: 205px;
+        }
+    }*/
     .right-dashboard-div-table {
         width: 100%; 
         background: #fff;
@@ -69,7 +132,12 @@ body {
         color:#727272;
         text-align: left;
         font-weight: 400;  
-    } 
+    }
+    @media screen and (max-width: 375px) {
+        h5 {
+            font-size: 11px;
+        }
+    }
     td , th {
         padding: 13px 15px;
         border-top: 1px solid #e4e7ed; 
@@ -967,7 +1035,7 @@ td.active {
         margin-top: -10px;
     }
     #learning-points {
-        margin:12px 25px 0 0 !important;
+        margin:12px 12px 0 0 !important;
         .current-std { 
             color: #F57925;
             font-size: 12px;
@@ -995,7 +1063,7 @@ td.active {
         h4 {
             font-size: 15px !important;
             text-align: center;
-            color: rgb(145, 200, 21);
+            color: #6d8a42;
         }
     }
     .learning-topics { 
@@ -1023,20 +1091,18 @@ td.active {
                     display: block;
                     vertical-align: middle;
                     white-space: normal;
-                    padding: 0 !important;
-                    /* line-height: 25px !important; */
+                    line-height: 25px !important; 
                     white-space: normal;
-
                     height: 72px;
+                    padding: 25px 5px 25px 5px;
 
                     .heading_text {
-                        vertical-align: middle;
-                        display: inline-block;
                         height: 100%;
                         white-space: normal;
-                        padding: 19px 20px;
                         height: 72px;
-                        line-height: 20px;
+                        line-height: 17px;
+                        display: inline-block;
+                        vertical-align: middle;
                     }
                 }
             } 
@@ -1050,7 +1116,7 @@ td.active {
             }  
         }
         .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n) {
-            margin-right: 0;
+            /*margin-right: 0;*/
         } 
         .description-btns {
             text-align:center;
@@ -1268,9 +1334,7 @@ td, tr{
             } 
         } 
     }
-    .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n){ 
-        margin-right: 0;
-    }
+
 } 
 @media screen and (max-width: 850px) {
     .add-property{
@@ -1290,16 +1354,22 @@ td, tr{
 }
 
 @media only screen and (max-width: 2560px) {
+    .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n),
+    .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n) {
+        margin-right:10px !important;
+    }
+}
+@media only screen and (min-width: 2561px) {
     .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n), .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n) {
         margin-right:10px !important;
     }
 }
 @media only screen and (min-width: 1024px) and (max-width: 1039px) {
-    /* For portrait layouts only */
-    /*    .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n), 
-        .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n) {
-            margin-right:10px !important;
-        }*/
+    For portrait layouts only 
+    .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n), 
+    .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n) {
+        margin-right:10px !important;
+    }
     .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning-center .learning-topics .l-topic-btns .btns-green-blue a{
         margin-right:10px !important;
         max-width: 159px !important;
@@ -1336,8 +1406,9 @@ td, tr{
         }
     }
     .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning_topic_single .learning-topics .l-topic-btns .all-buttons a {
-        max-width: 134px;
-        min-width: 134px;width:134px;
+        max-width: 130px;
+        min-width: 130px;
+        width:130px;
 
     }
     .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n), .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n) {

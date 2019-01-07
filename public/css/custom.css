@@ -1,7 +1,7 @@
 div#learning-points {
     margin: 12px 50px 0 0;
 }
-#learning-level img{width:70px}
+#learning-level img{width:50px}
 .lc_hr{height: 5px; background-color: gray;width: 100%; display: inherit}
 .l-descr p {
     text-align: left !important;

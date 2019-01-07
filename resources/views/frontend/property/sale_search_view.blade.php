@@ -38,10 +38,11 @@
                 {{ Form::open(['route' => 'frontend.searchedSale', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
                 <input type="hidden" value="Sale" name="type">
                 <div class="col-sm-12 form-search-property">
-                    <div class="col-sm-12 col-xs-12 nested-div"> 
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                    <div class="col-sm-12 col-xs-12 nested-div">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField">
-                                <select class="form-control" name="state" id="state" required="true" data-msg-required="Please fill state">
+                                <label>1. Select Your State</label>
+                                <select class="form-control" name="state" id="state" required="true" data-msg-required="Select State">
                                     <option value="" selected ="selected">Select State</option>
                                     <?php foreach ($states as $state) { ?>
                                         <option value="{{$state->id}}" data-state="{{$state->state}}" <?php if(isset($data['state']) && $state->id == $data['state']){ echo "selected ='selected'"; }?>>
@@ -49,23 +50,47 @@
                                         </option>
                                     <?php } ?>
                                 </select>
-                            </div> 
-                        </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
-                            <div class="formField">
-                                <select class="form-control" name="city" id="city">
-                                    <option value="" selected ="selected">Select City</option>
-                                </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem"> 
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div">
+                        <label>2. Choose Search Criteria (Only Select One Of The Below Options)</label>
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div"> 
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField input_container">
                                 <select class="form-control" name="zip" value="{{$data['zip']??''}}" id="zip-code" >
-                                    <option value="" selected="selected">Select Zip Code</option>
+                                    <option value="" selected="selected">Search By Zip Code</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
+                            <div class="formField">
+                                <select class="form-control" name="city" id="city">
+                                    <option value="" selected ="selected">Search By City</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
+                            <div class="formField">
+                                <select class="form-control" name="military_location" id="military_location">
+                                    <option value="" selected ="selected">Search By Military Locations</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
+                            <div class="formField">
+                                <select class="form-control" name="county" id="county">
+                                    <option value="" selected ="selected">Search By County</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div">
+                            <label>3. Interested In Extending Your Search Area? (Not Available When Searching By County)</label>
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
                                     <option value>Miles of zip</option>
@@ -76,10 +101,15 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div less-filter">
+                        Advanced Filters (Optional)
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="beds" id="beds">
-                                    <option value selected ="selected">Beds</option>
+                                    <option value selected ="selected">Bedrooms</option>
                                     <option value="1">1</option>
                                     <option value="2">2</option>
                                     <option value="3">3</option>
@@ -93,10 +123,10 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="baths" id="baths">
-                                    <option value selected ="selected">Baths</option>
+                                    <option value selected ="selected">Bathrooms</option>
                                     <option value="0.5">.5</option>
                                     <option value="1">1</option>
                                     <option value="1.5">1.5</option>
@@ -108,7 +138,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="form-content">
                                 <select name="proptype" id="proptype" class="form-control">
                                     <option value selected ="selected">Property Type</option>
@@ -118,7 +148,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="form-content">
                                 <select id="home_size" name="home_size" class="form-control">
                                     <option value selected ="selected">Size of Home &gt;</option>
@@ -128,11 +158,18 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-each-5 formItem less-filter">
+                            <div class="form-content">
+                                <input type="text" name="street_address" class="form-control" placeholder="Search By Street Address">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xs-12 nested-div less-filter">
                         <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
                         <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">
                         <!--</div>-->
                         <!--<div class="col-sm-12 col-xs-12 nested-div">-->
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="limit" id="limit">
                                     <option value>Results per page</option>
@@ -143,7 +180,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                        <div class="col-each-5 formItem less-filter">
                             <div class="formField">
                                 <select name="pricefrom" id="pricefrom" class="form-control" id="pricefrom">
                                     <option value selected ="selected">Min Price</option>

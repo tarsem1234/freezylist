@@ -1,4 +1,4 @@
-<option>Country Selection</option>
+<option value="">Country Selection</option>
 @foreach($countries as $key=>$country)
 <option <?php
 if (!empty($country_id)) {

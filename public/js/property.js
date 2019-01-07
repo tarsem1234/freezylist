@@ -13,6 +13,7 @@ function readURL(input) {
                 imgObject.parent().append('<img class="tmpImage" src="' + e.target.result + '" />');
                 imgObject.parent().append('<img class="testtmp" src="' + e.target.result + '" />');
                 $('.errorEdit').hide();
+                imgObject.parent().find('label.error').remove();
             } else {
                 imgObject.parent().append('<span class="tmpImage text text-danger">Image file is not valid</span>');
             }

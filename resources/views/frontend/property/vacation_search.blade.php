@@ -85,8 +85,8 @@
                                     <label>
                                         4. Select A Country In Your Region
                                     </label>
-                                    <select class="form-control" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" required="true" aria-required="true">
-                                        <option value="">Country Selection</option>
+                                    <select class="form-control" id="country" data-msg-required="Please select country" data-rule-required="true" name="country" aria-required="true">
+                                        <option>Country Selection</option>
                                     </select>
                                 </div>
                             </div>
