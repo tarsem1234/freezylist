@@ -176,6 +176,48 @@ body {
     float: left;
     padding: 0 15px;
 }
+.parent_vertical_bar {
+    position: relative;
+    padding-right: 10px;
+}
+.vertical-bar {
+    border: 2px solid;
+    position: absolute;
+    right: -5px;
+    height: 44px;
+}
+@media screen and (max-width: 767px) {
+    .parent_vertical_bar {
+        padding-right: 0px;
+    }
+    .vertical-bar {
+        display: none;
+    }
+}
+.explore_other_search_options {
+    text-align: right;
+}
+@media screen and (max-width: 320px) {
+    .explore_other_search_options {
+        text-align: center;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+    #less-more {
+        margin: 20px 0;
+    }
+}
+#search-per-page {
+    label{
+        padding: 9px 0;
+    }
+}
+.form-control {
+    padding: 12px 12px !important;
+}
+.search-diff-color {
+    color: #aeb828 !important;
+}
 .search-property-row { 
     .nested-div {
         padding:0 15px;

@@ -16,6 +16,7 @@ use App\Models\City;
 use App\Models\NonUsCity;
 use App\Models\SchoolDistrict;
 use App\Models\School;
+use App\Models\MilitaryLocation;
 use App\Models\VacationAvailableCheckin;
 use App\Models\VacationImage;
 use App\Models\VacationProperty;
@@ -215,6 +216,33 @@ class PropertyController extends Controller
 //                $zipCodes = view('properties.append_zipcodes',
 //                    compact('zipCodes', 'zip_id'))->render();
                 return response(['zipCodes' => $zipCodes, 'success' => true], 200);
+            }
+        }
+
+        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+    }
+    public function militaryLocationSearch(Request $request)
+    {
+        if ($request->state_id) {
+            $militarylocations = MilitaryLocation::where('state', $request->state)->pluck('base', 'id');
+            if ($militarylocations) {
+                return response(['militarylocations' => $militarylocations, 'success' => true], 200);
+            }
+        }
+
+        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+    }
+    public function stateRelatedDataSearch(Request $request)
+    {
+        if ($request->state_id) {
+            $findCitiesForZipCode = City::where('state_id', $request->state_id)->pluck('id');
+            $cities = City::where('state_id', $request->state_id)->pluck('city','id');
+            $zipCodes = ZipCode::whereIn('city_id', $findCitiesForZipCode)->pluck('zipcode', 'id');
+            $militarylocations = MilitaryLocation::where('state_id', $request->state_id)->pluck('base', 'id');
+            $counties = County::where('state_id', $request->state_id)->pluck('county', 'id');
+            if ($militarylocations) {
+                return response(['militarylocations' => $militarylocations,'zipCodes'=>$zipCodes,
+                    'cities'=>$cities,'counties'=>$counties,'success' => true], 200);
             }
         }
 
@@ -956,16 +984,22 @@ class PropertyController extends Controller
 
     public function searchedSale(Request $request)
     {
+        $this->validate($request,
+            [
+            'state' => 'required',
+            'type' => 'required',
+        ]);
         return $this->_searchedProperty($request);
-        return view('frontend.property.sale_search_view');
     }
 
     public function searchedRent(Request $request)
     {
-        if ($request->type) {
-            return $this->_searchedProperty($request);
-        }
-        return view('frontend.property.rent_search_view');
+        $this->validate($request,
+            [
+            'state' => 'required',
+            'type' => 'required',
+        ]);
+        return $this->_searchedProperty($request);
     }
 
 //    public function propertySearch(Request $request, $type = '')
@@ -1003,22 +1037,12 @@ class PropertyController extends Controller
             $search = Property::where('property_type', config('constant.inverse_property_type.Sale'))->whereHas('user');
         }
 
-        if ($request->state && !$request->zip && !$request->city && !$request->radius) {
+        if ($request->state) {
             $search->where('state_id', $request->state);
         }
-        if ($request->state && $request->city && !$request->zip && !$request->radius) {
-            $search->where('state_id', $request->state)->where('city_id', $request->city);
-        }
-        if ($request->state && $request->city && $request->zip && !$request->radius) {
-            $search->where('state_id', $request->state)
-                ->where('city_id', $request->city)
-                ->where('zip_code_id', $request->zip);
-        }
-        if ($request->state && !$request->city && $request->zip && !$request->radius) {
-            $search->where('state_id', $request->state)
-                ->where('zip_code_id', $request->zip);
-        }
-        if ($request->state && $request->city && $request->zip && $request->radius) {
+        if ($request->zip && !$request->radius) {
+            $search->where('zip_code_id', $request->zip);
+        } else if ($request->zip && $request->radius) {
             $isZip = ZipCode::where('id', $request->zip)->select('id')->first();
             if (!$isZip) {
                 if ($rent) {
@@ -1026,21 +1050,37 @@ class PropertyController extends Controller
                 }
                 return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
             }
-            $search->where('city_id', $request->city)->where('zip_code_id', $request->zip);
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
-        if ($request->state && !$request->city && $request->zip && $request->radius) {
-            $isZip = ZipCode::where('id', $request->zip)->select('id')->first();
-            if (!$isZip) {
+        if ($request->city && !$request->radius) {
+            $search->where('city_id', $request->city);
+        } else if ($request->city && $request->radius) {
+            $isCity = City::where('id', $request->city)->select('id')->first();
+            if (!$isCity) {
                 if ($rent) {
                     return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
                 }
                 return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
             }
-            $search->where('zip_code_id', $request->zip);
-            $search->selectRaw("id,zip_code_id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+            $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+        }
+//        if ($request->military_location && !$request->radius) {
+//            $search->where('military_location_id', $request->military_location);
+//        } else if ($request->military_location && $request->radius) {
+//            $search->where('military_location_id', $request->military_location);
+//        }
+        if ($request->county && !$request->radius) {
+            $search->where('county_id', $request->county);
+        } else if ($request->county && $request->radius) {
+            if ($rent) {
+                return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+            }
+            return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+        }
+        if ($request->street_address) {
+            $search->where('street_address', 'LIKE', '%'.$request->street_address.'%');
         }
         if ($request->pets) {
             $search->where('pets', 'LIKE', '%'.config('constant.inverse_pets_welcome'.$request->pets).'%');
@@ -1066,12 +1106,6 @@ class PropertyController extends Controller
         }
         if ($request->pricefrom && $request->priceto) {
             $search->whereBetween('price', [$request->pricefrom, $request->priceto]);
-        }
-        if ($request->schoolDistrict) {
-            $search->whereHas('architechture',
-                function($q) use($request) {
-                $q->where('school_district_id', 'LIKE', '%'.$request->schoolDistrict.'%');
-            });
         }
         if ($request->baths) {
             $search->whereHas('architechture', function($q) use($request) {

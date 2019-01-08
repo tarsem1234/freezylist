@@ -68,6 +68,8 @@ Route::get('property/school/search', 'PropertyController@schoolSearch')->name('s
 Route::get('property/country/search', 'PropertyController@countrySearch')->name('countrySearch');
 Route::get('property/zip/search', 'PropertyController@zipSearch')->name('zipSearch');
 Route::get('property/state/search', 'PropertyController@stateSearch')->name('stateSearch');
+Route::get('property/military-location/search', 'PropertyController@militaryLocationSearch')->name('militaryLocationSearch');
+Route::get('property/state-related-data/search', 'PropertyController@stateRelatedDataSearch')->name('stateRelatedDataSearch');
 Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
 Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 /*

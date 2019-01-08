@@ -230,10 +230,7 @@
                          <label>(Optional): Explore Other Search Options</label>
                     </div>
                 </div>
-                
             </div>
-
-
             <div class="col-sm-12 btn-clear-less-more-filetrs margin-bottom">
                 <div class="col-md-3 col-sm-4 col-xs-12 formItem" id="search-per-page">
                     <div>
