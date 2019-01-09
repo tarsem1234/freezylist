@@ -75,7 +75,9 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>County <span style="color: Red;"> * </span></h4>
-                                    <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
+                                    <select id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                        <option value="" selected ="selected">Select County</option>
+                                    </select>
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                                     @endif
@@ -302,7 +304,7 @@
                                 </div>
                                 <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                     <div class="select formField form-group">
-                                        <label for="lotsize">Size of Home (SqFt) <span style="color: Red;"> * </span> </label>
+                                        <label for="lotsize">Size of Home (Sq Ft) <span style="color: Red;"> * </span> </label>
                                         <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
                                             <option value="">Select</option>
                                             @foreach(config('constant.home_size') as $key=>$homeSize)

@@ -62,7 +62,7 @@
                         <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField input_container parent_vertical_bar">
                             <span class="vertical-bar"></span>
-                                <select class="form-control search_criteria_select" name="zip" value="{{$data['zip']??''}}" id="zip-code" >
+                            <select class="form-control search_criteria_select" name="zip" value="{{$data['zip']??''}}" id="zip-code" disabled>
                                     <option value="" selected="selected">Search By Zip Code</option>
                                 </select>
                             </div>
@@ -70,7 +70,7 @@
                         <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField parent_vertical_bar">
                             <span class="vertical-bar"></span>
-                                <select class="form-control search_criteria_select" name="city" id="city">
+                                <select class="form-control search_criteria_select" name="city" id="city" disabled>
                                     <option value="" selected ="selected">Search By City</option>
                                 </select>
                             </div>
@@ -124,7 +124,8 @@
                                     <option value="7">7</option>
                                     <option value="8">8</option>
                                     <option value="9">9</option>
-                                    <option value="10+">10+</option>
+                                    <option value="10">10</option>
+                                    <option value="11">10+</option>
                                 </select>
                             </div>
                         </div>
@@ -132,14 +133,9 @@
                             <div class="formField">
                                 <select class="form-control" name="baths" id="baths">
                                     <option value selected ="selected">Bathrooms</option>
-                                    <option value="0.5">.5</option>
-                                    <option value="1">1</option>
-                                    <option value="1.5">1.5</option>
-                                    <option value="2">2</option>
-                                    <option value="2.5">2.5</option>
-                                    <option value="3">3</option>
-                                    <option value="3.5">3.5</option>
-                                    <option value="4+">4+</option>
+                                    @foreach(config('constant.baths') as $key=>$bath)
+                                    <option value="{{$key}}">{{$bath}}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -165,7 +161,7 @@
                         </div>
                         <div class="col-lg-3 col-md-5 col-sm-6 formItem less-filter">
                             <div class="form-content">
-                                <input type="text" name="street_address" class="form-control" placeholder="Search By Street Address">
+                                <input type="text" name="street_address" id="street_address" class="form-control" placeholder="Search By Street Address">
                             </div>
                         </div>
                     </div>
@@ -220,14 +216,28 @@
                                 <div class="formField">
                                     <select name="acreagefrom" id="acreagefrom" class="form-control">
                                         <option value selected ="selected">Min Acreage</option>
-                                        <option value="10000">$10000</option>
-                                        <option value="20000">$20000</option>
-                                        <option value="30000">$30000</option>
-                                        <option value="40000">$40000</option>
-                                        <option value="50000">$50000</option>
-                                        <option value="60000">$60000</option>
-                                        <option value="70000">$70000</option>
-                                        <option value="80000">$80000</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="40">40</option>
+                                        <option value="50">50</option>
+                                        <option value="75">75</option>
+                                        <option value="100">100</option>
+                                        <option value="150">150</option>
+                                        <option value="200">200</option>
+                                        <option value="300">300</option>
+                                        <option value="400">400</option>
+                                        <option value="500">500</option>
+                                        <option value="600">600</option>
+                                        <option value="700">700</option>
+                                        <option value="800">800</option>
+                                        <option value="900">900</option>
+                                        <option value="1000">1000</option>
                                     </select>
                                 </div>
                             </div>
@@ -235,15 +245,27 @@
                                 <div class="formField">
                                     <select name="acreageto" id="acreageto" class="form-control">
                                         <option value selected ="selected">Max Acreage</option>
-                                        <option value="10000">$10000</option>
-                                        <option value="20000">$20000</option>
-                                        <option value="30000">$30000</option>
-                                        <option value="40000">$40000</option>
-                                        <option value="50000">$50000</option>
-                                        <option value="60000">$60000</option>
-                                        <option value="70000">$70000</option>
-                                        <option value="80000">$80000</option>
-                                        <option value="90000">$90000</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="40">40</option>
+                                        <option value="50">50</option>
+                                        <option value="75">75</option>
+                                        <option value="100">100</option>
+                                        <option value="150">150</option>
+                                        <option value="200">200</option>
+                                        <option value="300">300</option>
+                                        <option value="400">400</option>
+                                        <option value="500">500</option>
+                                        <option value="600">600</option>
+                                        <option value="700">700</option>
+                                        <option value="800">800</option>
+                                        <option value="900">900</option>
+                                        <option value="1000">1000</option>
                                     </select>
                                 </div>
                             </div>
@@ -258,12 +280,12 @@
                         <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem less-filter built-year-from">
                                 <div class="form-content formField">
-                                    <input type="text" class="form-control" name="builtYear" value="{{$data['builtYear']??""}}" placeholder="Year Built (From)">
+                                    <input type="text" pattern="\d*" maxlength="4" class="form-control" id="builtYear" name="builtYear" value="{{$data['builtYear']??""}}" placeholder="Year Built (From)">
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem less-filter">
                                 <div class="form-content formField">
-                                    <input type="text" class="form-control" name="builtmax" value="{{$data['builtmax']??""}}" placeholder="Year Built (To)">
+                                    <input type="text" pattern="\d*" maxlength="4" class="form-control" name="builtmax" id="builtmax" value="{{$data['builtmax']??""}}" placeholder="Year Built (To)">
                                 </div>
                             </div>
                         </div>
@@ -346,10 +368,10 @@
                                     <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
-                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
+                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{config('constant.beds.'.$srch->architechture->beds)??"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
-                                    <p>{{$srch->architechture->baths??"NA"}}</p>
+                                    <p>{{config('constant.baths.'.$srch->architechture->baths)??"NA"}}</p>
                                 </td>
                             </tr>
                         </tbody>
@@ -406,10 +428,10 @@
                                         <tbody>
                                             <tr>
                                                 <td>
-                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
+                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{config('constant.beds.'.$srch->architechture->beds)??"NA"}}</p>
                                                 </td>
                                                 <td>
-                                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$srch->architechture->baths??"NA"}}</p>
+                                                    <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$srch->architechture->baths)??"NA"}}</p>
                                                 </td>
                                                 <td>
                                                     <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size??"NA"}}&nbsp;SqFt</p>
@@ -520,36 +542,36 @@ $(document).ready(function () {
     $('#limit').val("{{$_GET['limit']??''}}");
     $('#pricefrom').val("{{$_GET['pricefrom']??''}}");
     $('#priceto').val("{{$_GET['priceto']??''}}");
+    $('#acreagefrom').val("{{$_GET['acreagefrom']??''}}");
+    $('#acreageto').val("{{$_GET['acreageto']??''}}");
     $('#radius').val("{{$_GET['radius']??''}}");
+    $('#street_address').val("{{$_GET['street_address']??''}}");
     $('#radius').prop('disabled',true);
 
-    if("{{$_GET['zip']??''}}"){
-        $('#radius').prop('disabled',false);
-    }
     if("{{$_GET['state']??''}}"){
-        $('#city').prop('disabled',false);
-        $('#zip-code').prop('disabled',false);
         $.ajax({
             type: "get",
-            url: "{{ route('frontend.citySearch') }}",
+            url: "{{ route('frontend.stateRelatedDataSearch') }}",
             data: {
                 state_id: parseInt($('#state option').filter(':selected').val())
             },
             success: function (response) {
                 $('#city').prop('disabled',false);
                 $('#zip-code').prop('disabled',false);
+                $('#military_location').prop('disabled',false);
+                $('#county').prop('disabled',false);
 
                 $('#city').children('option').remove();
-                $('#city').append($('<option value>Select City</option>'));
+                $('#city').append($('<option value>Search By City</option>'));
                 $.each(response.cities, function (i, item) {
                   $('#city').append($('<option>', {
-                      value: i,
-                      text : item
+                      value: item,
+                      text : i
                   }));
                 });
                 $('#city').val("{{$_GET['city']??''}}");
                 $('#zip-code').children('option').remove();
-                $('#zip-code').append($('<option value>Select Zip code</option>'));
+                    $('#zip-code').append($('<option value>Search By Zip Code</option>'));
                 $.each(response.zipCodes, function (i, item) {
                     $('#zip-code').append($('<option>', {
                         value: i,
@@ -557,54 +579,7 @@ $(document).ready(function () {
                     }));
                 });
                 $('#zip-code').val("{{$_GET['zip']??''}}");
-            },
-            error: function (error) {
-            }
-        });        
-    } else {
-        $('#city').prop('disabled','disabled');
-        $('#zip-code').prop('disabled','true');
-        $('#radius').prop('disabled','disabled');
-    }
-    
-    if("{{$_GET['city']??''}}"){
-        if("{{$_GET['zip']??''}}"){
-            $('#radius').prop('disabled',false);
-        } else {
-            $('#radius').prop('disabled',true);
-        }
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.zipSearch') }}",
-            data: {
-                city_id: "{{$_GET['city']??''}}"
-            },
-            success: function (response) {
-                $('#zip-code').children('option').remove();
-                $('#zip-code').append($('<option value>Select Zip code</option>'));
-                $.each(response.zipCodes, function (i, item) {
-                    $('#zip-code').append($('<option>', {
-                        value: i,
-                        text : item
-                    }));
-                });
-                $('#zip-code').val("{{$_GET['zip']??''}}");
-            },
-            error: function (error) {
-            }
-        });
-    }
-    if("{{$_GET['military_location']??''}}" && "{{$_GET['state']??''}}" ){
-        $('#military_location').prop('disabled',false);
-        $.ajax({
-            type: "get",
-            url: "{{ route('frontend.militaryLocationSearch') }}",
-            data: {
-                state_id: "{{$_GET['state']??''}}"
-            },
-            success: function (response) {
-                $('#military_location').children('option').remove();
-                $('#military_location').append($('<option value>Search By Military Locations</option>'));
+//                $('#military_location').append($('<option value>Search By Military Locations</option>'));
                 $.each(response.militarylocations, function (i, item) {
                     $('#military_location').append($('<option>', {
                         value: i,
@@ -612,12 +587,25 @@ $(document).ready(function () {
                     }));
                 });
                 $('#military_location').val("{{$_GET['military_location']??''}}");
+//                $('#county').append($('<option value>Search By County</option>'));
+                $.each(response.counties, function (i, item) {
+                    $('#county').append($('<option>', {
+                        value: i,
+                        text : item
+                    }));
+                });
+                $('#county').val("{{$_GET['county']??''}}");
             },
             error: function (error) {
             }
         });
     }
-
+    if("{{$_GET['radius']??''}}"){
+        if ("{{$_GET['city']??''}}" && "{{$_GET['zip-code']??''}}" && "{{$_GET['military_location']??''}}") {
+            $('#radius').prop('disabled',true);
+        } else
+            $('#radius').prop('disabled',false);
+    }
     $('properties-for-rent-row').hide();
     $('select').select2();
     $('form').validate({
@@ -828,6 +816,11 @@ $(document).ready(function () {
        selected = $(this).val();
        $('.search_criteria_select').val('').select2();
        $(this).val(selected).select2();
+        if ($(this)[0].selectedIndex <= 0) {
+                $('#radius').prop('disabled',true);
+            }
+        else
+            $('#radius').prop('disabled',false);
     });
 
 
@@ -852,8 +845,8 @@ $(document).ready(function () {
                 $('#city').append($('<option value>Search By City</option>'));
                 $.each(response.cities, function (i, item) {
                   $('#city').append($('<option>', {
-                      value: i,
-                      text : item
+                      value: item,
+                      text : i
                   }));
                 });
                 $('#zip-code').children('option').remove();
@@ -864,14 +857,14 @@ $(document).ready(function () {
                         text : item
                     }));
                 });
-                $('#military_location').append($('<option value>Search By Military Locations</option>'));
+//                $('#military_location').append($('<option value>Search By Military Locations</option>'));
                 $.each(response.militarylocations, function (i, item) {
                     $('#military_location').append($('<option>', {
                         value: i,
                         text : item
                     }));
                 });
-                $('#county').append($('<option value>Search By County</option>'));
+//                $('#county').append($('<option value>Search By County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
                         value: i,
@@ -882,79 +875,7 @@ $(document).ready(function () {
             error: function (error) {
             }
         }); 
-//        $.ajax({
-//            type: "get",
-//            url: "{{ route('frontend.citySearch') }}",
-//            data: {
-//                state_id: parseInt($('#state option').filter(':selected').val())
-//            },
-//            success: function (response) {
-//                $('#city').prop('disabled',false);
-//                $('#zip-code').prop('disabled',false);
-//                    $('#city').children('option').remove();
-//                    $('#city').append($('<option value>Select City</option>'));
-//                  $.each(response.cities, function (i, item) {
-//                    $('#city').append($('<option>', {
-//                        value: i,
-//                        text : item
-//                    }));
-//                });
-//                $('#zip-code').children('option').remove();
-//                    $('#zip-code').append($('<option value>Select Zip code</option>'));
-//                $.each(response.zipCodes, function (i, item) {
-//                    $('#zip-code').append($('<option>', {
-//                        value: i,
-//                        text : item
-//                    }));
-//                });
-//            },
-//            error: function (error) {
-//            }
-//        });
     });
-    
-//    $("#zip-code").change(function(e) {
-//        if($('#zip-code option:selected').val() != ""){
-//            $('#radius').prop('disabled',false);
-//        } else {
-//            $('#radius').prop('disabled','disabled');
-//        }
-//    });
-//    $("#city").change(function(e) {
-//        $.ajax({
-//            type: "get",
-//            url: "{{ route('frontend.zipSearch') }}",
-//            data: {
-//                city_id: parseInt($('#city option').filter(':selected').val())
-//            },
-//            success: function (response) {
-//                $('#zip-code').children('option').remove();
-//                    $('#zip-code').append($('<option value>Select Zip code</option>'));
-//                $.each(response.zipCodes, function (i, item) {
-//                    $('#zip-code').append($('<option>', {
-//                        value: i,
-//                        text : item
-//                    }));
-//                });
-//            },
-//            error: function (error) {
-//            }
-//        });
-//    });
-    
-    
-// find districts
-    <?php
-//    $districtId = null;
-//    if(isset($data['schoolDistrict']) && $data['schoolDistrict']){
-//        $districtId = $data['schoolDistrict'];
-//    } ?>
-//    $('#schoolDistrict').select2({
-//        ajax: {
-//            url: '{{ route('frontend.districtAdvanceSearch') }}',
-//            dataType: 'json'
-//        }
-//    });
     
     function getLatLngByZipcode(zipcode){
         var geocoder = new google.maps.Geocoder();

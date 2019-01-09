@@ -232,11 +232,29 @@ class PropertyController extends Controller
 
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
     }
+    public function getCounties(Request $request)
+    {
+//        dd($request->all());
+        if($request->state){
+            $state = State::where('state',$request->state)->first();
+            if($request->county && !County::where('county',$request->county)->exists()){
+                $newCounty = new County();
+                $newCounty->state_id = $state->id;
+                $newCounty->county = $request->county;
+                $newCounty->save();
+            }
+            $counties = County::where('state_id',$state->id)->pluck('id','county');
+            return response(['counties' => $counties, 'success' => true], 200);
+        }
+        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+    }
     public function stateRelatedDataSearch(Request $request)
     {
         if ($request->state_id) {
             $findCitiesForZipCode = City::where('state_id', $request->state_id)->pluck('id');
-            $cities = City::where('state_id', $request->state_id)->pluck('city','id');
+
+            $cities = City::where('state_id', $request->state_id)->orderBy('city','asc')->pluck('id','city');
+
             $zipCodes = ZipCode::whereIn('city_id', $findCitiesForZipCode)->pluck('zipcode', 'id');
             $militarylocations = MilitaryLocation::where('state_id', $request->state_id)->pluck('base', 'id');
             $counties = County::where('state_id', $request->state_id)->pluck('county', 'id');
@@ -1066,11 +1084,28 @@ class PropertyController extends Controller
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
-//        if ($request->military_location && !$request->radius) {
-//            $search->where('military_location_id', $request->military_location);
-//        } else if ($request->military_location && $request->radius) {
-//            $search->where('military_location_id', $request->military_location);
-//        }
+
+        if ($request->military_location && !$request->radius) {
+            $militaryBase = MilitaryLocation::where('id',$request->military_location)->first();
+            $search->where('zip_code_id', $militaryBase->zipcode_id);
+        } else if ($request->military_location && $request->radius) {
+            $militaryBase = MilitaryLocation::where('id',$request->military_location)->with('zipCode')->first();
+            //find lat long
+            $url = "https://maps.googleapis.com/maps/api/geocode/xml?address=".$militaryBase->zipCode->zipcode."&key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI";
+            $details=file_get_contents($url);
+            $fileContents = str_replace(array("\n", "\r", "\t"), '', $details);
+            $fileContents = trim(str_replace('"', "'", $fileContents));
+            $simpleXml = simplexml_load_string($fileContents);
+            
+            $loggedInLongitude = $simpleXml->result->geometry->location->lng;
+            $loggedInLatitude = $simpleXml->result->geometry->location->lat;
+            $haversine         = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+                    * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
+                    * sin(radians(latitude))))";
+            $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
+                ->whereRaw("{$haversine} < ?", [$request->radius]);
+        }
+        
         if ($request->county && !$request->radius) {
             $search->where('county_id', $request->county);
         } else if ($request->county && $request->radius) {
@@ -1088,9 +1123,22 @@ class PropertyController extends Controller
         if ($request->lease) {
             $search->where('lease_term', 'LIKE', '%'.$request->lease.'%');
         }
-        if ($request->beds) {
+        if ($request->beds && ($request->beds != '11')) {
             $search->whereHas('architechture', function($q) use($request) {
                 $q->where('beds', 'LIKE', '%'.$request->beds.'%');
+            });
+        } elseif($request->beds == '11'){
+            $search->whereHas('architechture', function($q) use($request) {
+                $q->where('beds', '>=',$request->beds);
+            });
+        }
+        if ($request->baths && ($request->baths != '8')) {
+            $search->whereHas('architechture', function($q) use($request) {
+                $q->where('baths', 'LIKE', '%'.$request->baths.'%');
+            });
+        } elseif($request->baths == '8'){
+            $search->whereHas('architechture', function($q) use($request) {
+                $q->where('baths', '>=',$request->baths);
             });
         }
         if ($request->proptype) {
@@ -1107,31 +1155,41 @@ class PropertyController extends Controller
         if ($request->pricefrom && $request->priceto) {
             $search->whereBetween('price', [$request->pricefrom, $request->priceto]);
         }
-        if ($request->baths) {
-            $search->whereHas('architechture', function($q) use($request) {
-                $q->where('baths', 'LIKE', '%'.$request->baths.'%');
-            });
-        }
         if ($request->home_size) {
             $search->whereHas('architechture', function($q) use($request) {
                 $q->where('home_size', $request->home_size);
             });
         }
-
         if ($request->builtmax && $request->builtYear) {
             $search->whereHas('architechture',
                 function($q) use($request) {
                 $q->whereBetween('year_built', [$request->builtYear, $request->builtmax]);
             });
         }
-        if ($request->builtYear) {
+        if ($request->builtYear && !$request->builtmax) {
             $search->whereHas('architechture', function($q) use($request) {
                 $q->where('year_built', '>=', $request->builtYear);
             });
         }
-        if ($request->builtmax) {
+        if ($request->builtmax && !$request->builtYear) {
             $search->whereHas('architechture', function($q) use($request) {
                 $q->where('year_built', '<=', $request->builtmax);
+            });
+        }
+        if ($request->acreagefrom && $request->acreageto) {
+            $search->whereHas('architechture',
+                function($q) use($request) {
+                $q->whereBetween('plot_size', [$request->acreagefrom, $request->acreageto]);
+            });
+        }
+        if ($request->acreagefrom && !$request->acreageto) {
+            $search->whereHas('architechture', function($q) use($request) {
+                $q->where('plot_size', '>=', $request->acreagefrom);
+            });
+        }
+        if ($request->acreageto && !$request->acreagefrom) {
+            $search->whereHas('architechture', function($q) use($request) {
+                $q->where('plot_size', '<=', $request->acreageto);
             });
         }
         if ($request->limit) {

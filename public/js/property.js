@@ -103,7 +103,8 @@ google.maps.event.addDomListener(window, 'load', function () {
             types: ['(regions)'] // (cities)
         };
         var stateName = null;
-        var places = new google.maps.places.Autocomplete(place_loc, options, stateName);
+        var countyName = null;
+        var places = new google.maps.places.Autocomplete(place_loc, options, stateName, countyName);
 
 //    places.setComponentRestrictions({'country': ['us']});
 
@@ -141,6 +142,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                         $('#postal_code').val(component.long_name);
                     }
                     if (type == 'administrative_area_level_2') {
+                        countyName = component.long_name;
                         $('#county').val(component.long_name);
                     }
                     if (type == 'street_number') {
@@ -166,6 +168,25 @@ google.maps.event.addDomListener(window, 'load', function () {
                 success: function (response) {
                     $('#school_district').children('option').remove();
                     $('#school_district').append(response.schoolDistrict);
+                }
+            });
+            var getCounties = $('#county').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCounties,
+                data: {
+                    state: stateName,
+                    county: countyName
+                },
+                success: function (response) {
+                    
+                    $('#county').prop('disabled',false);
+                    $.each(response.counties, function (i, item) {
+                        $('#county').append($('<option>', {
+                            value: item,
+                            text : i
+                        }));
+                    });
                 }
             });
 

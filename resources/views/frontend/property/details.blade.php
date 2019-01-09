@@ -51,7 +51,7 @@
                     <tbody>
                         <tr class="bg-grey">
                             <th class="table-heading">Baths</th>
-                            <td>{{ $property->architechture->baths??"NA" }} </td>
+                            <td>{{ config('constant.baths.'.$property->architechture->baths)??"NA" }} </td>
                         </tr>
                         <tr>
                             <th class="table-heading">Year Built</th>
@@ -67,7 +67,7 @@
                         </tr>
                         <tr class="bg-grey">
                             <th class="table-heading">Beds</th>
-                            <td>@if($property->architechture->beds){{ $property->architechture->beds }} @else {{ $notAvailable }} @endif</td>
+                            <td>@if($property->architechture->beds){{ config('constant.beds.'.$property->architechture->beds) }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                     </tbody>
                 </table>
@@ -76,7 +76,7 @@
                 <table class="table">
                     <tbody>
                         <tr>
-                            <th class="table-heading">Plot Size(Sq Ft)</th>
+                            <th class="table-heading">Lot Size(Sq Ft)</th>
                             <td>@if($property->architechture->plot_size){{ $property->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr class="bg-grey">
@@ -247,15 +247,15 @@
                                     <tbody>
                                         <tr class="bg-grey">
                                             <th class="table-heading">Beds</th>
-                                            <td>@if($property->architechture->beds){{ $property->architechture->beds }} @else {{ $notAvailable }}  @endif</td>
+                                            <td>@if($property->architechture->beds){{ config('constant.beds.'.$property->architechture->beds) }} @else {{ $notAvailable }}  @endif</td>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Baths</th>
-                                            <td>@if($property->architechture->baths){{ $property->architechture->baths }} @else {{ $notAvailable }}  @endif</td>
+                                            <td>@if($property->architechture->baths){{ config('constant.baths.'.$property->architechture->baths) }} @else {{ $notAvailable }}  @endif</td>
                                         </tr>
                                         <tr class="bg-grey">
-                                            <th class="table-heading">Plot Size</th>
-                                            <td>@if($property->architechture->plot_size){{ $property->architechture->plot_size }} @else {{ $notAvailable }}  @endif</td>
+                                            <th class="table-heading">Size of Home (Sq Ft)</th>
+                                            <td>@if($property->architechture->home_size){{ $property->architechture->home_size }} @else {{ $notAvailable }}  @endif</td>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Cooling Type</th>

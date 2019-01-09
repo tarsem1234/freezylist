@@ -8,7 +8,7 @@ class MilitaryLocation extends Model
 {
     protected $table = "military_bases";
 
-//     public function state() {
-//        return $this->hasMany('App\Models\ZipCode','city_id');
-//    }
+     public function zipCode() {
+        return $this->hasOne('App\Models\ZipCode','id');
+    }
 }
