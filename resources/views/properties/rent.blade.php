@@ -75,8 +75,12 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>County <span style="color: Red;"> * </span></h4>
-                                    <select id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
-                                        <option value="" selected ="selected">Select County</option>
+                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                        <option value="" >Select County</option>
+                                        <?php if(count($counties) > 0){
+                                            foreach($counties as $count){ ?>
+                                            <option value="{{$count->id}}" <?=(isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
+                                        <?php } } ?>
                                     </select>
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
@@ -564,6 +568,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 //        $('.file-upload__input').click(function(){
 //            $(this).siblings('input').trigger('click');
 //        });
+        
 
         $('form').validate({
             rules: {
@@ -704,7 +709,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
-
     });
 </script>
 @if (config('access.captcha.registration'))

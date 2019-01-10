@@ -256,6 +256,7 @@ class RegisterController extends Controller
                     $q->with('user_interests');
                 }])->with('business_profile')->first();
         $state = State::where('id', $user->state_id)->first();
+        $counties= County::where('state_id', $user->state_id)->orderBy('county','asc')->get();
         if ($user->business_profile) {
             $industry      = Industry::where('id',
                     $user->business_profile->industry_id)->whereHas('services')->with('services')->first();
@@ -263,7 +264,7 @@ class RegisterController extends Controller
         }
 //        dd($user->toArray());
         return view('frontend.user.profile_edit')->with(compact('user', 'state',
-                    'allIndustries', 'industry'));
+                    'allIndustries', 'industry','counties'));
     }
 
     public function profileUpdate(UpdateRegisterRequest $request)

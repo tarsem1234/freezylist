@@ -243,7 +243,7 @@ class PropertyController extends Controller
                 $newCounty->county = $request->county;
                 $newCounty->save();
             }
-            $counties = County::where('state_id',$state->id)->pluck('id','county');
+            $counties = County::where('state_id',$state->id)->orderBy('county','asc')->pluck('id','county');
             return response(['counties' => $counties, 'success' => true], 200);
         }
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
@@ -256,8 +256,8 @@ class PropertyController extends Controller
             $cities = City::where('state_id', $request->state_id)->orderBy('city','asc')->pluck('id','city');
 
             $zipCodes = ZipCode::whereIn('city_id', $findCitiesForZipCode)->pluck('zipcode', 'id');
-            $militarylocations = MilitaryLocation::where('state_id', $request->state_id)->pluck('base', 'id');
-            $counties = County::where('state_id', $request->state_id)->pluck('county', 'id');
+            $militarylocations = MilitaryLocation::where('state_id', $request->state_id)->orderBy('base','asc')->pluck('id','base');
+            $counties = County::where('state_id', $request->state_id)->orderBy('county','asc')->pluck('id','county');
             if ($militarylocations) {
                 return response(['militarylocations' => $militarylocations,'zipCodes'=>$zipCodes,
                     'cities'=>$cities,'counties'=>$counties,'success' => true], 200);
@@ -320,6 +320,7 @@ class PropertyController extends Controller
 
                 $state   = State::where('id', $property->state_id)->first();
                 $county  = County::where('id', $property->county_id)->first();
+                $counties= County::where('state_id', $property->state_id)->orderBy('county','asc')->get();
                 $city    = City::where('id', $property->city_id)->first();
                 $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
                 $schools = School::whereIn('id', explode(',', $property->architechture->school_id))->get();
@@ -328,7 +329,7 @@ class PropertyController extends Controller
                 return view('properties.rent', compact('zipCodes', 'counties', 'states', 'cities'),
                     ['property' => $property, 'schools' => $schools, 'state' => $state,
                     'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information,
-                    'AdditionalInformation' => $AdditionalInformation]);
+                    'AdditionalInformation' => $AdditionalInformation, 'counties'=>$counties]);
             }
 
             return redirect()->back()->with(['flash_warning' => 'Something went wrong.']);
@@ -361,6 +362,7 @@ class PropertyController extends Controller
 
                 $state   = State::where('id', $property->state_id)->first();
                 $county  = County::where('id', $property->county_id)->first();
+                $counties= County::where('state_id', $property->state_id)->orderBy('county','asc')->get();
                 $city    = City::where('id', $property->city_id)->first();
                 $zipCode = ZipCode::where('id', $property->zip_code_id)->first();
                 //            dd($property->toArray());
@@ -369,7 +371,7 @@ class PropertyController extends Controller
                 return view('properties.sale', compact('zipCodes', 'counties', 'states', 'cities'),
                     ['property' => $property, 'school' => $school, 'state' => $state,
                     'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'AdditionalInformation' => $AdditionalInformation,
-                    'additional_information' => $additional_information]);
+                    'additional_information' => $additional_information, 'counties'=>$counties]);
             }
         }
         return redirect()->route('frontend.property.salesList');

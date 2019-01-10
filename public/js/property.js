@@ -96,6 +96,7 @@ $(document).ready(function () {
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
+    
     if ($('#postal_code').length > 0) {
         var place_loc = document.getElementById('postal_code');
         var options = {
@@ -143,14 +144,13 @@ google.maps.event.addDomListener(window, 'load', function () {
                     }
                     if (type == 'administrative_area_level_2') {
                         countyName = component.long_name;
-                        $('#county').val(component.long_name);
+//                        $('#county').val(component.long_name);
                     }
                     if (type == 'street_number') {
                         $('#townhouse').val(component.long_name);
                     }
                 });
             });
-
             // if county empty then remove class disable code
             if ($("#county").val() === "") {
                 $("#county").removeClass("not-allow");
@@ -179,8 +179,9 @@ google.maps.event.addDomListener(window, 'load', function () {
                     county: countyName
                 },
                 success: function (response) {
-                    
                     $('#county').prop('disabled',false);
+                    $('#county').children('option').remove();
+                    $('#county').append($('<option value>Select County</option>'));
                     $.each(response.counties, function (i, item) {
                         $('#county').append($('<option>', {
                             value: item,
@@ -189,7 +190,6 @@ google.maps.event.addDomListener(window, 'load', function () {
                     });
                 }
             });
-
         });
     }
 });

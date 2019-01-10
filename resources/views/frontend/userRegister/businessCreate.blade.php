@@ -73,7 +73,9 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('county', null, ['id'=>'county','class' => 'form-control not-allow', 'placeholder' => 'County' ]) }}
+                            <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                <option value="" >Select County</option>
+                            </select>
                             @if(count($errors->get('county')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                             @endif
@@ -299,7 +301,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         componentRestrictions: {'country': 'us'},
         types: ['(regions)'] // (cities)
     };
-    var places = new google.maps.places.Autocomplete(place_loc, options);
+    var stateName = null;
+    var countyName = null;
+    var places = new google.maps.places.Autocomplete(place_loc, options, stateName, countyName);
 
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
@@ -328,12 +332,14 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
                 if (type == "administrative_area_level_1") {
                     $('#state').val(component.long_name);
+                    stateName = component.long_name;
                 }
                 if (type == 'postal_code') {
                     $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
+//                    $('#county').val(component.long_name);
+                    countyName = component.long_name;
                 }
             });
         });
@@ -345,7 +351,26 @@ google.maps.event.addDomListener(window, 'load', function () {
             console.log("ne");
             $("#county").addClass("not-allow");
         }
-        ;
+        var getCounties = $('#county').attr('data-get_counties');
+        $.ajax({
+            type: "get",
+            url: getCounties,
+            data: {
+                state: stateName,
+                county: countyName
+            },
+            success: function (response) {
+                $('#county').prop('disabled',false);
+                $('#county').children('option').remove();
+                $('#county').append($('<option value>Select County</option>'));
+                $.each(response.counties, function (i, item) {
+                    $('#county').append($('<option>', {
+                        value: item,
+                        text : i
+                    }));
+                });
+            }
+        });
     });
 });
 </script>

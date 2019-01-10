@@ -102,7 +102,14 @@
                             <div class="form-group">
                                 <h4 class="control-label">County</h4>
                                 <div class="">
-                                    {{ Form::text('county', $user->county??"", ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{-- Form::text('county', $user->county??"", ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) --}}
+                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                        <option value="" >Select County</option>
+                                        <?php if(isset($counties) && count($counties) > 0){
+                                            foreach($counties as $count){ ?>
+                                            <option value="{{$count->county}}" <?=(isset($user->county) and $user->county == $count->county) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
+                                        <?php } } ?>
+                                    </select>
                                 </div>
                             </div>
                             <div class="form-group">

@@ -71,7 +71,13 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>County <span style="color: Red;"> * </span></h4>
-                                    <input type="text" id="county" class="form-control not-allow" value="{{ isset($property)?findCounty($property->county_id):"" }}" name="county" aria-required="true">
+                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                        <option value="" >Select County</option>
+                                        <?php if(count($counties) > 0){
+                                            foreach($counties as $count){ ?>
+                                            <option value="{{$count->id}}" <?=(isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
+                                        <?php } } ?>
+                                    </select>
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                                     @endif

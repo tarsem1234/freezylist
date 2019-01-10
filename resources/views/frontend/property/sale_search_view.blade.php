@@ -582,16 +582,16 @@ $(document).ready(function () {
 //                $('#military_location').append($('<option value>Search By Military Locations</option>'));
                 $.each(response.militarylocations, function (i, item) {
                     $('#military_location').append($('<option>', {
-                        value: i,
-                        text : item
+                        value: item,
+                        text : i
                     }));
                 });
                 $('#military_location').val("{{$_GET['military_location']??''}}");
 //                $('#county').append($('<option value>Search By County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
-                        value: i,
-                        text : item
+                        value: item,
+                        text : i
                     }));
                 });
                 $('#county').val("{{$_GET['county']??''}}");
@@ -860,15 +860,15 @@ $(document).ready(function () {
 //                $('#military_location').append($('<option value>Search By Military Locations</option>'));
                 $.each(response.militarylocations, function (i, item) {
                     $('#military_location').append($('<option>', {
-                        value: i,
-                        text : item
+                        value: item,
+                        text : i
                     }));
                 });
 //                $('#county').append($('<option value>Search By County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
-                        value: i,
-                        text : item
+                        value: item,
+                        text : i
                     }));
                 });
             },
