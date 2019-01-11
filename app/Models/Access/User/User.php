@@ -112,5 +112,8 @@ class User extends Authenticatable {
     public function getRatingAttribute() {
         return ceil($this->ratings->average('rating'));
     }
+    public function subscribeServices() {
+        return $this->hasMany(\App\Models\SubscribeServices::class);
+    }
 
 }

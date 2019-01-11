@@ -36,6 +36,7 @@ use App\Services\EmailLogService;
 use App\Mail\Frontend\SendMessageToSeller;
 use Session;
 use File;
+use DB;
 
 /**
  * Class LanguageController.
@@ -237,7 +238,7 @@ class PropertyController extends Controller
 //        dd($request->all());
         if($request->state){
             $state = State::where('state',$request->state)->first();
-            if($request->county && !County::where('county',$request->county)->exists()){
+            if($request->county && !County::where('county',$request->county)->exists() && $state){
                 $newCounty = new County();
                 $newCounty->state_id = $state->id;
                 $newCounty->county = $request->county;
@@ -429,7 +430,7 @@ class PropertyController extends Controller
                 $isCity->save();
             }
             if ($data['county']) {
-                $isCounty = County::where('county', $data['county'])->where('state_id', $isState->id)->first();
+                $isCounty = County::where('id', $data['county'])->where('state_id', $isState->id)->first();
                 if (!$isCounty) {
                     $isCounty           = new County;
                     $isCounty->state_id = $isState->id;
@@ -689,9 +690,8 @@ class PropertyController extends Controller
                 $isCity->city     = $data['city'];
                 $isCity->save();
             }
-
             if ($data['county']) {
-                $isCounty = County::where('county', $data['county'])->where('state_id', $isState->id)->first();
+                $isCounty = County::where('id', $data['county'])->where('state_id', $isState->id)->first();
                 if (!$isCounty) {
                     $isCounty           = new County;
                     $isCounty->state_id = $isState->id;
@@ -1047,7 +1047,7 @@ class PropertyController extends Controller
         if ($request->latitude && $request->longitude) {
             $loggedInLatitude  = $request->latitude;
             $loggedInLongitude = $request->longitude;
-            $haversine         = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+            $haversine         = "( 3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                     * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                     * sin(radians(latitude))))";
         }
@@ -1072,6 +1072,7 @@ class PropertyController extends Controller
             }
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+            $search->orWhere('zip_code_id', $request->zip);
         }
         if ($request->city && !$request->radius) {
             $search->where('city_id', $request->city);
@@ -1091,6 +1092,7 @@ class PropertyController extends Controller
             $militaryBase = MilitaryLocation::where('id',$request->military_location)->first();
             $search->where('zip_code_id', $militaryBase->zipcode_id);
         } else if ($request->military_location && $request->radius) {
+            
             $militaryBase = MilitaryLocation::where('id',$request->military_location)->with('zipCode')->first();
             //find lat long
             $url = "https://maps.googleapis.com/maps/api/geocode/xml?address=".$militaryBase->zipCode->zipcode."&key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI";
@@ -1194,11 +1196,15 @@ class PropertyController extends Controller
                 $q->where('plot_size', '<=', $request->acreageto);
             });
         }
+//        dump($search->get());
+//            \DB::enableQueryLog();
         if ($request->limit) {
             $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate($request->limit);
+
         } else {
             $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate($request->limit);
         }
+//        dd(\DB::getQueryLog());
         if ($rent) {
             return view('frontend.property.rent_search_view', compact('states', 'data'))->with(['search' => $searchResult]);
         }

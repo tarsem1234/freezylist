@@ -127,6 +127,7 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
             $('#street_address').val($('#tmpDiv').find('span.street-address').text());
             $('#tmpDiv').remove();
+            console.log(place);
             var address_components = place.address_components;
             $.each(address_components, function (index, component, e) {
                 var types = component.types;

@@ -244,7 +244,9 @@ $(function () {
     });
 
 //    $.datetimepicker.setLocale('pt-BR');
-    $('#datetimepicker').datetimepicker();
+    $('#datetimepicker').datetimepicker({
+        minDate: 0
+    });
 });
 
 </script> 

@@ -73,7 +73,7 @@
                                     <h4>County <span style="color: Red;"> * </span></h4>
                                     <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
                                         <option value="" >Select County</option>
-                                        <?php if(count($counties) > 0){
+                                        <?php if(isset($counties) && count($counties) > 0){
                                             foreach($counties as $count){ ?>
                                             <option value="{{$count->id}}" <?=(isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
                                         <?php } } ?>
@@ -638,6 +638,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             success: function (response) {
                 $('#school_district').children('option').remove();
                 $('#school_district').append(response.schoolDistrict);
+                $('#school-select').children('option').remove();
             }
         });
         var schools = "{{isset($property)?$property->architechture->school_id:''}}";

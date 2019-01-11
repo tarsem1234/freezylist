@@ -91,7 +91,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address', 'rows' => 2]) }}
+                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address', 'rows' => 2, 'required'=>true]) }}
                             @if(count($errors->get('company_address')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_address'))}}</span>
                             @endif
@@ -129,8 +129,9 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <div class="form-control" id="services-selection" >
-                                </div>
+                                <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px">
+                                    <option value="">Select Service</option>
+                                </select>
                             </div>
                             <div class="select__arrow"></div>
                         </div><!--col-md-6-->
@@ -188,9 +189,14 @@ $(document).ready(function () {
                 industry_id: parseInt($this.val()),
             },
             success: function (response) {
-                $('#services-selection').children().remove();
-                $('#services-selection').append(response.services);
-                $('.service-select').select2({
+                $('#services').children('option').remove();
+                $.each(response.services, function (i, item) {
+                  $('#services').append($('<option>', {
+                      value: i,
+                      text : item
+                  }));
+                });
+                $('#services').select2({
                     placeholder: "Select Services"
                 });
             },
@@ -243,6 +249,7 @@ $(document).ready(function () {
                 equalTo: "Please enter the same password as above"
             },
             zip_code: "Please enter postal code",
+            company_address: "Please enter your company address",
             phone_no: {
                 required: "Please provide your phone number",
                 minlength: "Please enter valid phone number",

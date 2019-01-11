@@ -114,7 +114,7 @@
                         <div class="col-lg-2 col-md-3 col-sm-4 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="beds" id="beds">
-                                    <option value selected ="selected">Bedrooms</option>
+                                    <option value selected ="selected">Beds</option>
                                     <option value="1">1</option>
                                     <option value="2">2</option>
                                     <option value="3">3</option>
@@ -132,7 +132,7 @@
                         <div class="col-lg-2 col-md-3 col-sm-4 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="baths" id="baths">
-                                    <option value selected ="selected">Bathrooms</option>
+                                    <option value selected ="selected">Baths</option>
                                     @foreach(config('constant.baths') as $key=>$bath)
                                     <option value="{{$key}}">{{$bath}}</option>
                                     @endforeach
@@ -368,7 +368,7 @@
                                     <p><i class="fa fa-calendar color-black" aria-hidden="true"></i>Year&nbsp;{{$srch->architechture->year_built??"0"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
-                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{config('constant.beds.'.$srch->architechture->beds)??"NA"}}</p>
+                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
                                     <p>{{config('constant.baths.'.$srch->architechture->baths)??"NA"}}</p>
@@ -428,7 +428,7 @@
                                         <tbody>
                                             <tr>
                                                 <td>
-                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{config('constant.beds.'.$srch->architechture->beds)??"NA"}}</p>
+                                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->architechture->beds??"NA"}}</p>
                                                 </td>
                                                 <td>
                                                     <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$srch->architechture->baths)??"NA"}}</p>
@@ -600,11 +600,10 @@ $(document).ready(function () {
             }
         });
     }
-    if("{{$_GET['radius']??''}}"){
-        if ("{{$_GET['city']??''}}" && "{{$_GET['zip-code']??''}}" && "{{$_GET['military_location']??''}}") {
-            $('#radius').prop('disabled',true);
-        } else
-            $('#radius').prop('disabled',false);
+    if ("{{$_GET['city']??''}}" || "{{$_GET['zip']??''}}" || "{{$_GET['military_location']??''}}") {
+        $('#radius').prop('disabled',false);
+    } else {
+        $('#radius').prop('disabled',true);
     }
     $('properties-for-rent-row').hide();
     $('select').select2();

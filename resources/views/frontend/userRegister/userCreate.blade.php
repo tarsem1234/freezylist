@@ -97,7 +97,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' ]) }}
+                            {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' , 'required'=>true]) }}
                             @if(count($errors->get('address')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('address'))}}</span>
                             @endif
@@ -259,6 +259,9 @@ $(document).ready(function () {
                 required: "Please provide a password",
                 minlength: "Your password must be at least 6 characters long",
                 equalTo: "Please enter the same password as above"
+            },
+            address: {
+                required: "Please enter your address",
             },
             phone_no: {
                 required: "Please enter your phone number",

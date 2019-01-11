@@ -27,7 +27,7 @@ class UpdateRegisterRequest extends Request
         $rules = [
             'email' => 'required',
             'state' => 'required',
-            'county' => 'required',
+//            'county' => 'required',
             'city' => 'required',
             'zip_code' => 'required',
             'phone_no' => 'required',

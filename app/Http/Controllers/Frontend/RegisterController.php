@@ -90,9 +90,9 @@ class RegisterController extends Controller
 
     public function businessServices(Request $request)
     {
-        $services = Service::where('industry_id', $request->industry_id)->get();
-        $services = view('frontend.userRegister.appendServices',
-            compact('services'))->render();
+        $services = Service::where('industry_id', $request->industry_id)->pluck('service','id');
+//        $services = view('frontend.userRegister.appendServices',
+//            compact('services'))->render();
 
         return response(['success' => true, 'services' => $services], 200);
     }
@@ -254,15 +254,16 @@ class RegisterController extends Controller
     {
         $user = User::where('id', Auth::id())->with(['user_profile' => function($q) {
                     $q->with('user_interests');
-                }])->with('business_profile')->first();
+                }])->with(['business_profile','subscribeServices'])->first();
         $state = State::where('id', $user->state_id)->first();
         $counties= County::where('state_id', $user->state_id)->orderBy('county','asc')->get();
         if ($user->business_profile) {
-            $industry      = Industry::where('id',
-                    $user->business_profile->industry_id)->whereHas('services')->with('services')->first();
+            $industry      = Industry::where('id',$user->business_profile->industry_id)->whereHas('services')->with('services')->first();
             $allIndustries = Industry::get();
         }
-//        dd($user->toArray());
+//        dump($user->toArray());
+//        dump($allIndustries->toArray());
+//        dd($industry->toArray());
         return view('frontend.user.profile_edit')->with(compact('user', 'state',
                     'allIndustries', 'industry','counties'));
     }
@@ -336,8 +337,7 @@ class RegisterController extends Controller
                         $loggedInUser->business_profile->id)->update($businessInput)) {
                     if ($data['services']) {
                         foreach ($data['services'] as $service) {
-                            $ifexists                      = SubscribeServices::where('user_id',
-                                    Auth::id())->where('service_id', $service)->forcedelete();
+                            SubscribeServices::where('user_id',Auth::id())->where('service_id', $service)->forcedelete();
                             $subscribeServices             = new SubscribeServices;
                             $subscribeServices->service_id = $service;
                             $subscribeServices->user_id    = Auth::id();

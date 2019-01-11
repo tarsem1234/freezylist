@@ -1,5 +1,10 @@
 @extends('frontend.layouts.app')
+@if($user->user_profile)
 @section ('title', ('User-Profile'))
+@endif
+@if($user->business_profile)
+@section ('title', ('Business-Profile'))
+@endif
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }} 
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
@@ -44,7 +49,7 @@
                                     </form>
                                 </div> 
                                 <div class="hidden" id="image-response"></div>
-                            </div>                                  <!-- Close Display Profile Image -->
+                            </div>
                             {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal update-form', 'role' => 'form', 'method' => 'post']) }}
                             @if($user->user_profile)
                             {{ Form::hidden('user_type', config('constant.user_type.3')) }}
@@ -91,12 +96,18 @@
                                 <h4 class="control-label">Zip Code</h4>
                                 <div class="">
                                     {{ Form::number('zip_code', $user->zip_code??"", ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>'true' ]) }}
+                                    @if(count($errors->get('zip_code')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="form-group">
                                 <h4 class="control-label">State</h4>
                                 <div class="">
                                     {{ Form::text('state', $state->state??"", ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    @if(count($errors->get('state')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="form-group">
@@ -116,13 +127,16 @@
                                 <h4 class="control-label">City</h4>
                                 <div class="">
                                     {{ Form::text('city', $user->city??"", ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    @if(count($errors->get('city')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             @if(isset($user->user_profile->address))
                             <div class="form-group">
                                 <h4 class=" control-label">Address</h4>
                                 <div class="">
-                                    {{ Form::textarea('address', $user->user_profile->address??"", ['id'=>'formatted_address','cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height', 'aria-invalid'=>"false"]) }}
+                                    {{ Form::textarea('address', $user->user_profile->address??"", ['id'=>'formatted_address','data-msg-required'=>"Please enter your address",'cols'=>'10','style'=>'width: 100%','class' => 'form-control text-height', 'aria-invalid'=>"false", 'required']) }}
                                 </div>
                             </div>
                             @endif
@@ -130,66 +144,80 @@
                             <div class="form-group">
                                 <h4 class="control-label">Company Address</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter your company address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
+                                    @if(count($errors->get('company_address')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('company_address'))}}</span>
+                                    @endif
                                 </div>
                             </div>
-                            @endif
-                            @if(isset($user->business_profile))
                             <div class="form-group">
                                 <h4  class="control-label">Company Website</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" id="burl" name="company_website" value="{{ $user->business_profile->company_website }}">
+                                    <input type="text" class="form-control" id="burl" required name="company_website" value="{{ $user->business_profile->company_website }}">
+                                    @if(count($errors->get('company_website')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             @endif
                             <div class="form-group">
                                 <h4 class="control-label">Phone</h4>
                                 <div class="">
-                                    <input type="number" class="form-control" id="phone" data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
+                                    <input type="number" class="form-control" id="phone" required data-rule-required="true" data-rule-number="true" data-rule-minlength="10" data-rule-maxlength="10" data-msg-minlength="Keep typing, minimum 10 digits required" data-msg-required="Please enter phone number" name="phone_no" value="{{ $user->phone_no }}" aria-required="true">
+                                    @if(count($errors->get('phone_no')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
+                                    @endif
                                 </div>
                             </div>
                             @if(isset($user->business_profile))
                             <div class="form-group">
                                 <h4 class="control-label">Industry:</h4>
                                 <div class="">
-                                    <select class="form-control valid" name="industry" id="industry">
-                                        <option value="{{ $industry->id }}">{{ $industry->industry }}</option>
+                                    <select class="form-control valid" name="industry" id="industry" required data-msg-required="Please select industry">
+                                        <option value>Select Services</option>
                                         @foreach($allIndustries as $inds)
-                                        <option id="" value="{{ $inds->id }}">{{ $inds->industry }}</option>;
+                                        <option id="" value="{{ $inds->id }}" <?= ($user->business_profile->industry_id == $inds->id) ? "selected='selected'" : ""; ?>>{{ $inds->industry }}</option>;
                                         @endforeach
                                     </select>
+                                    @if(count($errors->get('industry')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('industry'))}}</span>
+                                    @endif
                                 </div>
                             </div>
+
                             <div class="form-group">
                                 <h4 class="control-label">Services:</h4>
                                 <div class="" id="businesssignup-checkbox">
                                     <div id="afererror">
-                                        <div class="selectBox">
-                                            <select class="form-control">
-                                                <option disabled="disabled" selected="" hidden="">Select Service</option>
-                                            </select>
-                                            <div class="overSelect"></div>
-                                        </div>
                                         <div id="services-checkboxes" class="">
-                                            @foreach($industry->services as $service)
-                                            <div class="service-checkbox" style="display: block;">
-                                                <input class="styled-checkbox" type="checkbox" name="services[]" value="{{ $service->id }}"> {{ $service->service }}
-                                            </div>
-                                            @endforeach
+                                            <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px">
+                                                <option value="">Select Service</option>
+                                                @foreach($industry->services as $service)
+                                                    <option value="{{ $service->id }}" <?php if(count($user->subscribeServices) > 0) { 
+                                                        foreach($user->subscribeServices as $subscribeService){ 
+                                                            if($subscribeService->service_id == $service->id) { 
+                                                            echo "selected='selected'";
+                                                     } } } ?> >{{ $service->service }}</option>
+                                                @endforeach
+                                            </select>
+                                            @if(count($errors->get('services')) > 0)
+                                            <span class="text text-danger">{{implode('<br>', $errors->get('services'))}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <label class=" col-xs-12 control-label">Area of service:</label>
-                                <div class="">
-                                    <select class="form-control" id="barea" name="area_of_service" class="form-control valid">
-                                        <option value="{{ $user->business_profile->area_of_service }}" selected="selected">{{ config('constant.area_of_service.'.$user->business_profile->area_of_service) }}</option>
-                                        @foreach(config('constant.area_of_service') as $area)
-                                        <option value="{{ $area }}">{{ $area }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                            <div class="form-group select formField">
+                                <h4 class="control-label">Area of service:</h4>
+                                <select class="form-control valid" id="areaOfService" name="area_of_service" required data-msg-required="Please select Miles">
+                                    <option value="">Select Area of service</option>
+                                    @foreach(config('constant.area_of_service') as $key=>$area)
+                                    <option value="{{ $key }}" <?= ($user->business_profile->area_of_service == $key) ? "selected='selected'" : ""; ?>>{{ $area }}</option>
+                                    @endforeach
+                                </select>
+                                @if(count($errors->get('area_of_service')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('area_of_service'))}}</span>
+                                @endif
                             </div>
                             @endif
 
@@ -287,6 +315,65 @@
 @section('after-scripts')
 <script>
 $('select').select2();
+// jquery validation
+$('form').validate({
+    rules: {
+        email: {
+            email: true
+        },
+        password: {
+            minlength: 6
+        },
+        password_confirmation: {
+            minlength: 6,
+            equalTo: "#business_password"
+        },
+        company_website: {
+            url: true
+        },
+        phone_no: {
+            minlength: 10,
+            maxlength: 10
+        }
+    },
+    messages: {
+        company_name: "Please enter comapny name",
+        email: "Please enter valid email address",
+        password: {
+            required: "Please provide a password",
+            minlength: "Your password must be at least 6 characters long"
+        },
+        password_confirmation: {
+            required: "Please provide a password",
+            minlength: "Your password must be at least 6 characters long",
+            equalTo: "Please enter the same password as above"
+        },
+        zip_code: "Please enter postal code",
+        address: "Please enter your address",
+        company_address: "Please enter your company address",
+        phone_no: {
+            required: "Please provide your phone number",
+            minlength: "Please enter valid phone number",
+            maxlength: "Please enter valid phone number"
+        },
+        company_website: {
+            required: "Please enter company website",
+            url: "Please enter valid address e.g: http://xyz.com"
+        },
+        industry: "Please select industry",
+        area_of_service: "Please select miles"
+    },
+    errorPlacement: function (error, element) {
+        if (element.is("select.form-control"))
+        {
+            error.appendTo(element.parents('.formField'));
+        } else
+        { // This is the default behavior
+            error.insertAfter(element);
+        }
+    }
+
+});
 $(document).ready(function () {
     $('.update-form').validate();
     $('#previewButton').on('click', function () {
@@ -348,8 +435,16 @@ $(document).ready(function () {
                 industry_id: parseInt($this.val()),
             },
             success: function (response) {
-                $('#services-checkboxes .service-checkbox').remove();
-                $('#services-checkboxes').append(response.services);
+                $('#services').children('option').remove();
+                $.each(response.services, function (i, item) {
+                  $('#services').append($('<option>', {
+                      value: i,
+                      text : item
+                  }));
+                });
+                $('#services').select2({
+                    placeholder: "Select Services"
+                });
             },
             error: function (error) {
             }
@@ -358,6 +453,7 @@ $(document).ready(function () {
     $("#postal_code").change(function () {
         $("#formatted_address").val('');
     });
+//    $('#areaOfService').val("{{ $user->business_profile->area_of_service??''}}");
 });
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
