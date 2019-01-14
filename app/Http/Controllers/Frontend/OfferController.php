@@ -265,7 +265,6 @@ class OfferController extends Controller
         $signButton = FALSE;
         $showContractToolsButton = FALSE;
         $showNegotiationButton = FALSE;
-
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
@@ -304,13 +303,12 @@ class OfferController extends Controller
                 $message = "Please wait for landlord's to sign the contract documents.";
             } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
                 //if rent agrement exists and all ten has not signed the documents
+                dd($offer);
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in tenant has signed the document but not his parties
                     $message = "Please wait for your co-tenant's to sign the documents.";
                 } elseif ($offer->rentSignatures->isEmpty()) {
-
 //                if logged in user have not signed and is main Tenat
-
                     if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
 
                         $signButton = TRUE;
@@ -346,12 +344,7 @@ class OfferController extends Controller
         $this->_setPropertyOffer($offerArray, $offer->property_id);
         return view('frontend.offer.sent_offer_rent_view', compact('offer', 'message', 'downloadButton', 'signButton', 'showContractToolsButton', 'showNegotiationButton'));
     }
-
-    /**
-     * buyer side sale offer
-     * @param Request $request
-     * @return view
-     */
+    
     public function viewSentOffer(Request $request)
     {
         //$partners = [];
@@ -908,7 +901,7 @@ class OfferController extends Controller
                         if($rentOffer->buyer_id == Auth::id()){
                             return redirect()->back()->withFlashMessage('Offer accepted successfully.');
                         }
-                        return redirect()->route('frontend.contractTools')->withFlashMessage('Offer accepted successfully.');
+                        return redirect()->route('frontend.contractToolsRent')->withFlashMessage('Offer accepted successfully.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to accept offer.');
                 }

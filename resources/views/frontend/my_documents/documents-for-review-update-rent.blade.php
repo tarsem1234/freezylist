@@ -26,13 +26,13 @@
                             </thead>
                             <tbody>
                                 <?php
-                                $saleAgreement      = false;
+                                $rentAgreement      = false;
                                 $leadBased          = false;
                                 $propertydisclaimer = false;
-                                if (count($sentDocuments->signatures) > 0) {
-                                    foreach ($sentDocuments->signatures as $document) {
-                                        if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
-                                            $saleAgreement = true;
+                                if (!empty($sentDocuments)  && count($sentDocuments->rentSignatures) > 0) {
+                                    foreach ($sentDocuments->rentSignatures as $document) {
+                                        if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
+                                            $rentAgreement = true;
                                         }
                                         if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
                                             $propertydisclaimer = true;
@@ -44,10 +44,10 @@
                                 }
                                 ?>
                                 <tr>
-                                    <td>Sale Agreement </td>
+                                    <td>Rent Agreement </td>
                                     <td>
-                                        <?php if ($saleAgreement) { ?>
-                                            <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                        <?php if ($rentAgreement) { ?>
+                                            <a href="{{ route('frontend.documentRentAgreement') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -55,17 +55,19 @@
                                 </tr>
                                 <tr>
                                     <td>Property Condition Disclaimer </td>
+                                    <td>
                                         <?php if ($propertydisclaimer) { ?>
-                                            <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentDisclosure') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
+                                    </td>
                                 </tr> 
                                 <tr>
                                     <td>Lead-Based Paint Disclosure </td>
                                     <td>
                                         <?php if ($leadBased) { ?>
-                                            <a href="#" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{route('frontend.documentLeadBasedPaintHazards')}}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>

@@ -100,7 +100,7 @@ class MyDocumentsController extends Controller
                 function($type) use($request) {
                 $type->where('property_type', $request->type);
             })->exists()) {
-            $sentDocuments = $this->_getSaleDocuments($request);
+            $sentDocuments = $this->_getRentDocuments($request);
             $rent          = true;
             return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
         }
@@ -276,7 +276,7 @@ class MyDocumentsController extends Controller
                 $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
             })->whereHas('property', function($type) use($request) {
                 $type->where('property_type', $request->type);
-            })->with(['signatures' => function($rentSignatures) {
+            })->with(['rentSignatures' => function($rentSignatures) {
                     $rentSignatures->where('user_id', Auth::id());
                 }])->first();
 
@@ -313,6 +313,38 @@ class MyDocumentsController extends Controller
                         }, 'sale_counter_offers' => function($query) {
                             $query->latest();
                         }, 'saleAgreement'])->first();
+            return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
+        }
+        return redirect()->back();
+    }
+    public function documentLeadBasedPaintHazardsRent()
+    {
+        $offerData   = Session::get('OFFER');
+        $offer       = RentOffer::where('id', $offerData['offer_id'])
+                ->with(['property' => function($query) {
+                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                    }, 'signatures' => function($query) use($offerData) {
+                        $query->where('offer_id', $offerData['offer_id'])
+                        ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                    }])->first();
+
+        return view('frontend.contract_tools.document.document_lead_based_paint_hazards', compact('offer'));
+    }
+    public function documentRentAgreement()
+    {
+        Session::forget('leadBased');
+        $offerArray = Session::get('OFFER');
+        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $offer   = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                        }, 'landlordQuestionnaire', 'tenantQuestionnaire', 'landlord' => function($landlordQuery) {
+                            $landlordQuery->with('user_profile', 'business_profile');
+                        }, 'tenant' => function($tenantQuery) {
+                            $tenantQuery->with('user_profile', 'business_profile');
+                        }, 'rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement'])->first();
             return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
         }
         return redirect()->back();

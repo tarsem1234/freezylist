@@ -545,6 +545,7 @@ class ContractToolLandlordController extends Controller
                     url()->previous());
 
                 if ($count == count($partners)) {
+                    RentOffer::where('id',$offer->id)->update(['landlord_signature'=>'1']);
                     //mail send to landlord.
                     $to           = $offer->tenant->email;
                     $userName     = getFullName($offer->tenant);
@@ -574,7 +575,7 @@ class ContractToolLandlordController extends Controller
             }
             return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thankyou_lease_agreement_landlord');
         } else {
-
+            RentOffer::where('id',$offer->id)->update(['landlord_signature'=>'1']);
             // mail to tenant for sign
             $to           = $offer->tenant->email;
             $userName     = getFullName($offer->tenant);
