@@ -277,10 +277,27 @@ class OfferController extends Controller
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
+        $ifTenantPartnerExists = false;
+        $ifLandlordPartnerExists = false;
+        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
+        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
+        foreach($tenantPartners as $partner){
+            if($partner == Auth::id()){
+                $ifTenantPartnerExists = true;
+            }
+        }
+        foreach($landlordPartners as $lPartner){
+            if($lPartner == Auth::id()){
+                $ifLandlordPartnerExists = true;
+            }
+        }
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
-        } elseif ($offer->buyer_id != Auth::id()) {
-            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+        }
+        if ($offer->buyer_id != Auth::id()) {
+            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
+                return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+            }
         }
 
         if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
@@ -303,14 +320,12 @@ class OfferController extends Controller
                 $message = "Please wait for landlord's to sign the contract documents.";
             } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
                 //if rent agrement exists and all ten has not signed the documents
-                dd($offer);
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in tenant has signed the document but not his parties
                     $message = "Please wait for your co-tenant's to sign the documents.";
                 } elseif ($offer->rentSignatures->isEmpty()) {
 //                if logged in user have not signed and is main Tenat
                     if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
-
                         $signButton = TRUE;
                     } elseif ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
                         $showContractToolsButton = TRUE;
@@ -562,10 +577,27 @@ class OfferController extends Controller
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
+        $ifTenantPartnerExists = false;
+        $ifLandlordPartnerExists = false;
+        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
+        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
+        foreach($tenantPartners as $partner){
+            if($partner == Auth::id()){
+                $ifTenantPartnerExists = true;
+            }
+        }
+        foreach($landlordPartners as $lPartner){
+            if($lPartner == Auth::id()){
+                $ifLandlordPartnerExists = true;
+            }
+        }
+
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
-            return redirect()->back()->withFlashDanger('Unauthorized.');
+            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
+                return redirect()->back()->withFlashDanger('Unauthorized.');
+            }
         }
 
         if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
@@ -591,7 +623,7 @@ class OfferController extends Controller
                     $message = "Please wait for your co-singer's to sign the documents.";
                 } else {
 //                    if logged in user have not signed
-                    if ($offer->rentSignatures->isEmpty() && $offer->owner_id != Auth::id()) {
+                    if ($offer->rentSignatures->isEmpty() && ($offer->owner_id != Auth::id())) {
 //                        if logged in user have not signed and is a cosigner
                         $message = 'Please wait until rent agreement documents are prepared';
                     } else {

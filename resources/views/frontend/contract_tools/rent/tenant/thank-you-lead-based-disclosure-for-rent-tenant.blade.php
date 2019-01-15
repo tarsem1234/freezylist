@@ -25,11 +25,10 @@
                      <li>Known Defects on the property should be clearly disclosed.</li>
                   </ul>
 
-                  <div class="btns-green-blue">
-                     <a href="{{route('frontend.disclosuresRentContractToolReviewTenant')}}" class="btn btn-green">Next</a>
-                  </div>
                </div>
-
+                <div class="btns-green-blue pull-right">
+                   <a href="{{route('frontend.disclosuresRentContractToolReviewTenant')}}" class="btn btn-blue">Next</a>
+                </div>
             </div>
          </div>
       </div>

@@ -38,7 +38,10 @@
                             </td>
                         </tr>
                         <tr>
-                            <td><p><strong>Email :</strong><span class="mail-text"> {{ $offer->landlord->email??"NA" }}</span> </p></td>
+                            <td><p><strong>Name :</strong><span class="mail-text"> {{ $offer->name??"NA" }}</span> </p></td>
+                        </tr>
+                        <tr>
+                            <td><p><strong>Email :</strong><span class="mail-text"> {{ $offer->email??"NA" }}</span> </p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Phone :</strong> <span>{{  $offer->landlord->phone_no??"NA" }}</span></p></td>
@@ -107,7 +110,7 @@
                     @endif
 
                     @if($downloadButton == TRUE)
-                    <a href="{{route('frontend.sentDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                    <a href="{{route('frontend.receivedDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                     @endif
 
                     <a href="{{route('frontend.sent.offers')}}" type="button" class="btn btn-default mar-left">Back</a>

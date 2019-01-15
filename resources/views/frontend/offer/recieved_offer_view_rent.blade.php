@@ -39,6 +39,9 @@
                             </tr>
 
                             <tr>
+                                <td><p><strong>Name :</strong><span class="mail-text"> {{ $offer->name??"NA" }}</span> </p></td>
+                            </tr>
+                            <tr>
                                 <td><p><strong>Email :</strong><span class="mail-text"> {{ $offer->email??"NA" }}</span> </p></td>
                             </tr>
                             <tr>

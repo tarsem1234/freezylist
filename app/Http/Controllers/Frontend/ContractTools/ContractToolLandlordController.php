@@ -400,6 +400,19 @@ class ContractToolLandlordController extends Controller
                             $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.lead based'));
                         }])->first();
+        return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lead_based_paint_hazards_update_by_tenant',compact('offer'));
+    }
+    public function sdLeadBasedPaintHazardsDisclosureForRentByLandlord()
+    {
+        $offerData = Session::get('OFFER');
+        $offer = RentOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        },'rentSignatures' => function($query) {
+                            $query->where('signature_type',
+                                config('constant.inverse_signature_type_rent.lead based'));
+                        }])->first();
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lead_based_paint_hazards_update_by_landlord',compact('offer'));
     }
 
@@ -616,5 +629,70 @@ class ContractToolLandlordController extends Controller
             'owner_id' => $offer->owner_id]);
         $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
         return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
+    }
+
+    public function signOffersRentLandlordPartner($id)
+    {
+        $sellerDetails = SellerQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('saleOffer')->with(['saleOffer' => function($query) {
+                    $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+                            $subquery->with(['business_profile', 'user_profile']);
+                        }, 'sale_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'signatures' => function($signQuery) {
+                            $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                        }, 'buyer' => function($sellerQuery) {
+                            $sellerQuery->select('id', 'email')
+                                ->with(['user_profile', 'business_profile']);
+                        }]);
+                }])->first();
+        if (empty($sellerDetails)) {
+            return redirect()->back()->withFlashDanger('Invalid Offer.');
+        }
+        $partners = explode(",", $sellerDetails->partners);
+        $partners = array_filter($partners);
+        if (!in_array(Auth::id(), $partners)) {
+            return redirect()->back()->withFlashDanger('Unauthorized.');
+        }
+
+        $signButton  = FALSE;
+        $message     = NULL;
+        $downloadBtn = FALSE;
+        //if main seller has signed
+        if ($sellerDetails->saleOffer->signatures->contains('user_id', $sellerDetails->user_id)) {
+            //if current logged in user has signed
+            if ($sellerDetails->saleOffer->signatures->contains('user_id', Auth::id())) {
+                //if contract documents are ready
+                if ($sellerDetails->saleOffer->buyer_signature == config('constant.offer_signature.true') && $sellerDetails->saleOffer->seller_signature == config('constant.offer_signature.true')) {
+                    $downloadBtn = TRUE;
+                } else if ($sellerDetails->saleOffer->buyer_signature == config('constant.offer_signature.true') && $sellerDetails->saleOffer->seller_signature == config('constant.offer_signature.false')) {
+                    //if all buyers have signed but not seller or his partner
+                    $message = "Please wait for your co-singer's to sign the documents. ";
+                }
+            } else {
+                //if main seller  has signed but not  current user who is a co-seller.
+                $signButton = TRUE;
+            }
+        } else {
+            if ($sellerDetails->saleOffer->buyer_signature == config('constant.offer_signature.false')) {
+                //if current user has signed but not other co-partner of property
+
+                $message = "Please wait for buyers to sign the documents. ";
+            } else {
+                $message = "Please wait for property owner to sign the documents. ";
+            }
+        }
+
+
+        $offerArray = [
+            'offer_id' => $sellerDetails->saleOffer->id,
+            'type' => $sellerDetails->saleOffer->property->property_type
+        ];
+
+        SESSION::forget('PROPERTY');
+        SESSION::forget('OFFER');
+        Session::put('OFFER', $offerArray);
+        Session::put('PROPERTY', $sellerDetails->saleOffer->property_id);
+
+        return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_seller_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $sellerDetails->saleOffer]);
     }
 }

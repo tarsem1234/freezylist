@@ -30,11 +30,25 @@
                                         <tbody>
                                             <?php
                                             $saleAgreement      = false;
+                                            $rentAgreement      = false;
                                             $leadBased          = false;
                                             $postClosing        = false;
                                             $propertydisclaimer = false;
                                             $vaFha              = false;
                                             $advisory           = false;
+                                            if (count($sentDocuments->rentSignatures) > 0) {
+                                                foreach ($sentDocuments->rentSignatures as $document) {
+                                                    if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
+                                                        $rentAgreement = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
+                                                        $propertydisclaimer = true;
+                                                    }
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
+                                                        $leadBased = true;
+                                                    }
+                                                }
+                                            }
                                             if (count($sentDocuments->signatures) > 0) {
                                                 foreach ($sentDocuments->signatures as $document) {
                                                     if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
@@ -58,6 +72,7 @@
                                                 }
                                             }
                                             ?>
+                                            <?php if(!isset($rent)) { ?>
                                             <tr>
                                                 <td>Sale Agreement :</td>
                                                 <td>
@@ -89,7 +104,6 @@
                                                     <?php } ?>
                                                 </td>
                                             </tr>
-                                            <?php if(!isset($rent)) { ?>
                                             <tr>
                                                 <td>VA/FHA Loan Addendum :</td>
                                                 <td>
@@ -120,6 +134,39 @@
                                                     <?php } ?>
                                                 </td>
                                             </tr>
+                                            <?php } ?>
+                                            <?php if(isset($rent)) { ?>
+                                                <tr>
+                                                    <td>Rent Agreement :</td>
+                                                    <td>
+                                                        <?php if ($rentAgreement) { ?>
+                                                            <a href="{{route('frontend.rentAgreementSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                        <?php } else { ?>
+                                                            <p> Not Available</p>
+                                                        <?php } ?>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Property Condition Disclaimer :</td>
+                                                    <td>
+                                                        <?php if ($propertydisclaimer) { ?>
+                                                            <a href="{{route('frontend.propertyDisclaimerRentSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                        <?php } else { ?>
+                                                            <p> Not Available</p>
+                                                        <?php } ?>
+                                                    </td>
+                                                    <!--<td> <a href="{{route('frontend.propertyDisclaimerSignPdf','37')}}" target="_blank"> Download / Print</a></td>-->
+                                                </tr>
+                                                <tr>
+                                                    <td>Lead-Based Paint Disclosure :</td>
+                                                    <td>
+                                                        <?php if ($leadBased) { ?>
+                                                            <a href="{{route('frontend.leadBasedRentSignPdf',['property_id'=>$sentDocuments->property_id,'offer_id'=>$sentDocuments->id])}}" target="_blank"> Download / Print</a>
+                                                        <?php } else { ?>
+                                                            <p> Not Available</p>
+                                                        <?php } ?>
+                                                    </td>
+                                                </tr>
                                             <?php } ?>
                                         </tbody>
                                     </table><!--table-->

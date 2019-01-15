@@ -121,9 +121,8 @@
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
-            @else 
+            @else
             <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
-                @if(!in_array(Auth::id(), array_column($property->rentOffer->toArray(), 'buyer_id')))
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                     <a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
                     <?php
@@ -140,7 +139,6 @@
                     <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
                     <?php // }  ?>
                 </div>
-                @endif
             <?php } else { ?>
                 @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">

@@ -93,19 +93,6 @@ class MyDocumentsController extends Controller
 //        return view('frontend.my_documents.documents-for-download-by-owner', compact('sentDocuments'));
     }
 
-    public function sentDocumentDetailsRent(Request $request)
-    {
-        if ($request->type && $request->offer_id &&
-            RentOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
-            $sentDocuments = $this->_getRentDocuments($request);
-            $rent          = true;
-            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
-        }
-        return redirect()->back();
-    }
 
     public function receivedDocumentDetailsSale(Request $request)
     {
@@ -145,6 +132,20 @@ class MyDocumentsController extends Controller
         return redirect()->back();
     }
 
+    public function sentDocumentDetailsRent(Request $request)
+    {
+        if ($request->type && $request->offer_id &&
+            RentOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->exists()) {
+            $sentDocuments = $this->_getRentDocuments($request);
+            $rent          = true;
+            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+        }
+        return redirect()->back();
+    }
+
     private function _setSession($sentDocuments)
     {
         $offerArray = [
@@ -162,9 +163,8 @@ class MyDocumentsController extends Controller
                 function($type) use($request) {
                 $type->where('property_type', $request->type);
             })->exists()) {
-            $sentDocuments = $this->_getSaleDocuments($request);
+            $sentDocuments = $this->_getRentDocuments($request);
             $rent          = true;
-
             return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
         }
         return redirect()->back();
@@ -172,8 +172,6 @@ class MyDocumentsController extends Controller
 
     public function sentDocumentDetails(Request $request)
     {
-        dd($request->all());
-
         if ($request->type && $request->offer_id &&
             SaleOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
                 function($type) use($request) {
@@ -330,25 +328,6 @@ class MyDocumentsController extends Controller
 
         return view('frontend.contract_tools.document.document_lead_based_paint_hazards', compact('offer'));
     }
-    public function documentRentAgreement()
-    {
-        Session::forget('leadBased');
-        $offerArray = Session::get('OFFER');
-        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
-            $offer   = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                        }, 'landlordQuestionnaire', 'tenantQuestionnaire', 'landlord' => function($landlordQuery) {
-                            $landlordQuery->with('user_profile', 'business_profile');
-                        }, 'tenant' => function($tenantQuery) {
-                            $tenantQuery->with('user_profile', 'business_profile');
-                        }, 'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'rentAgreement'])->first();
-            return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
-        }
-        return redirect()->back();
-    }
 
     public function documentDisclosure()
     {
@@ -422,5 +401,29 @@ class MyDocumentsController extends Controller
         }
         return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer',
             compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
+    }
+
+    public function documentRentAgreement()
+    {
+        $offerArray = Session::get('OFFER');
+        if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $offer     = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
+                            $sellerQuery->with('user_profile',
+                                'business_profile');
+                        }, 'tenant' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                        }, 'rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement'])->first();
+            return view('frontend.contract_tools.document.document_rent_agreement',
+                compact('offer'));
+        }
+
+        return view('frontend.contract_tools.document.document_rent_agreement');
     }
 }

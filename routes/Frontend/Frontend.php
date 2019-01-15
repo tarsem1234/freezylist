@@ -286,6 +286,9 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('sign-offers-sale-buyer-partner/{id}', 'ContractToolBuyerController@signOffersSaleBuyerPartner')->name('signOffersSaleBuyerPartner');
             Route::get('sign-offers-sale-seller-partner/{id}', 'ContractToolSellerController@signOffersSaleSellerPartner')->name('signOffersSaleSellerPartner');
 
+            Route::get('sign-offers-rent-tenant-partner/{id}', 'ContractToolTenantController@signOffersRentTenantPartner')->name('signOffersRentTenantPartner');
+            Route::get('sign-offers-rent-landlord-partner/{id}', 'ContractToolLandlordController@signOffersRentLandlordPartner')->name('signOffersRentLandlordPartner');
+
             //sign documents buyer (use both offer and property_id)
             Route::get('sd-disclosure-by-buyer-update', 'ContractToolBuyerController@sdDisclosureByBuyerUpdate')->name('sdDisclosureByBuyerUpdate');
 
@@ -355,6 +358,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('advisory-signature-Pdf', 'PdfController@advisorySignPdf')->name('advisorySignPdf');
     Route::get('lead-based-signature-Pdf', 'PdfController@leadBasedSignPdf')->name('leadBasedSignPdf');
     Route::get('property-disclaimer-signature-Pdf', 'PdfController@propertyDisclaimerSignPdf')->name('propertyDisclaimerSignPdf');
+
+    Route::get('rent-agreement-signature-Pdf/', 'PdfController@rentAgreementSignPdf')->name('rentAgreementSignPdf');
+    Route::get('lead-based-rent-signature-Pdf', 'PdfController@leadBasedRentSignPdf')->name('leadBasedRentSignPdf');
+    Route::get('property-disclaimer-rent-signature-Pdf', 'PdfController@propertyDisclaimerRentSignPdf')->name('propertyDisclaimerRentSignPdf');
     //Network searched user details show
     Route::get('network/user-details/{id}', 'NetworkController@userDetails')->name('network.userDetails');
     Route::get('network/request-sent/{id}', 'NetworkController@requestSent')->name('request.sent');

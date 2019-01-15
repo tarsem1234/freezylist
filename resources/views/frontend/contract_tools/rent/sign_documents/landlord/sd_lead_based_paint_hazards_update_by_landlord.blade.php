@@ -133,7 +133,7 @@
                         @include('frontend.contract_tools.include_files.signature_common_rent')
 
                         <div class="btns-green-blue col-lg-12">
-                            <a href="{{ route('frontend.sdThankYouTenantNecessaryForms') }}" class="button btn btn-green">Submit</a>
+                            <a href="{{ route('frontend.sdThankYouLandlordNecessaryForms') }}" class="button btn btn-green">Submit</a>
                         </div><!--</btns-green-blue>-->
                     </div>
                 </div>

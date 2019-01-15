@@ -300,7 +300,7 @@
                                         <h5>(b) SELLER NAME(s):  </h5>
                                         @if(isset($offer) && $offer->seller->user_profile)
                                         <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
-                                        @elseif(isset($offer) && $offer->buyer->business_profile)
+                                        @elseif(isset($offer) && $offer->seller->business_profile)
                                         <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
                                         @endif
                                         <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>

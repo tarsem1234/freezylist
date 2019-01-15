@@ -25,7 +25,7 @@
                    <li>We have customized your documents based on the information you submitted on your listing.</li>
                 </ul>
                 <p>The following document [Lead-Based Paint Disclosure] is a required document for homes built prior to 1978.</p>
-                <p class="last-child">Responsive image Please review and complete the form to the best of your knowledge.</p>
+                <p class="last-child">Please review and complete the form to the best of your knowledge.</p>
 
                 <div class="btns-green-blue">
                    <a href="{{route('frontend.leadBasedPaintHazardsRent')}}" class="btn btn-blue">Next</a>
