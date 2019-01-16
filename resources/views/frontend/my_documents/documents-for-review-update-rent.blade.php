@@ -29,7 +29,11 @@
                                 $rentAgreement      = false;
                                 $leadBased          = false;
                                 $propertydisclaimer = false;
+                                $isOwner            = false;
                                 if (!empty($sentDocuments)  && count($sentDocuments->rentSignatures) > 0) {
+                                    if($sentDocuments->owner_id == Auth::id()){
+                                        $isOwner = true;
+                                    }
                                     foreach ($sentDocuments->rentSignatures as $document) {
                                         if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
                                             $rentAgreement = true;
@@ -67,7 +71,7 @@
                                     <td>Lead-Based Paint Disclosure </td>
                                     <td>
                                         <?php if ($leadBased) { ?>
-                                            <a href="{{route('frontend.documentLeadBasedPaintHazards')}}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{route('frontend.documentLeadBasedPaintHazardsRent')}}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -78,7 +82,11 @@
                         <div class="btns-green-blue btns-text-align-right text-right mr-top">
                             <div class="col-sm-12">                   
                                 <a class="btn btn-green" href="{{ route('frontend.downloadDocumentsRent',['offer_id'=> $sentDocuments->id,'type'=> $sentDocuments->property->property_type]) }}">Download Documents</a>
-                                <a class="btn btn-blue" href="{{ route('frontend.sentDocuments') }}">Back</a>
+                                @if(isset($isOwner) && $isOwner)
+                                    <a class="btn btn-blue" href="{{ route('frontend.sent.offers') }}">Back</a>
+                                @else
+                                    <a class="btn btn-blue" href="{{ URL::previous() }}">Back</a>
+                                @endif
                             </div>
                         </div>
                     </div>

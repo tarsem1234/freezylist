@@ -551,7 +551,7 @@
 @endif
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
 <script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
 <script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
 <script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
@@ -918,10 +918,10 @@ $(document).ready(function () {
         });
         return [latitude, longitude];
     }
-    function getLatLngByCity(city){
+    function getLatLngByCity(city,state){
         var geocoder = new google.maps.Geocoder();
         var address = city;
-        geocoder.geocode({ 'address': address }, function (results, status) {
+        geocoder.geocode({ 'address': address + ',' + state}, function (results, status) {
             if (status == google.maps.GeocoderStatus.OK) {
                 var latitude = results[0].geometry.location.lat();
                 var longitude = results[0].geometry.location.lng();
@@ -935,7 +935,7 @@ $(document).ready(function () {
         getLatLngByZipcode($('#zip-code option:selected').text());
     });
     $('#city').on('select2:select', function (e) {
-        getLatLngByCity($('#city option:selected').text());
+        getLatLngByCity($('#city option:selected').text(), $('#state option:selected').text());
     });
 });
 

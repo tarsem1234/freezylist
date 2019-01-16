@@ -195,7 +195,7 @@
         <div class="col-sm-12 img-map">
             <!--<div id="map"></div>-->
             <iframe width="100%" height="100%" frameborder="0" style="border:0"
-                    src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs&q={{$property->street_address}}" allowfullscreen>
+                    src="https://www.google.com/maps/embed/v1/place?key=<?= env('GOOGLE_MAP_API_KEY') ?>&q={{$property->street_address}}" allowfullscreen>
             </iframe>
         </div>
     </div>
@@ -707,7 +707,7 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCeWkFkWq9GPY7zfmiozWCnNTYMZ0isyWs"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>

@@ -180,20 +180,30 @@
     <?php if(isset($offer->landlordQuestionnaire->partners) && count($offer->landlordQuestionnaire->partners) > 0) {
         $allPartners = explode(',',$offer->landlordQuestionnaire->partners);
         foreach($allPartners as $partner){
-            $landlordPartnerProfile = getPartnerProfile($partner);
+            $landlordPartnerProfile = getRentPartnerProfile($partner);
         ?>
     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
         <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
                 <label>LANDLORD NAME:</label>
                 <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
                 if (isset($landlordPartnerProfile->user_profile) && $landlordPartnerProfile->user_profile) {
-                        echo $partnerProfile->user_profile->electronic_signature;
+                        echo $landlordPartnerProfile->user_profile->electronic_signature;
                 } else {
                     echo getFullName($landlordPartnerProfile);
                 }
                 ?> " readonly="readonly">
                 <label>LANDLORD SIGNATURE:</label>
-                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
+                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="<?php
+                        if(isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
+                            foreach($offer->rentSignatures as $landlordPartnerSigns){
+//                        dump($partnerSigns);
+                                if($landlordPartnerProfile->id == $landlordPartnerSigns->user_id){
+                                    echo $landlordPartnerSigns->signature;
+                                    $matchedLandlordPartnerSignature = $landlordPartnerSigns;
+                                }
+                            }
+                        }
+                        ?>"  style="color:#ff0000;">
                 <!-- signature-modal -->
                 @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
                 <div class="signature">
@@ -206,7 +216,7 @@
                                 <h4 class="modal-title">freezylist.lusites.xyz says</h4>
                                 <p class="m-zero">By affixing your digital signature, you are signing this document. Please confirm your signature</p>
                                 <div class="btns-green-blue text-center small-buttons">
-                                    <button type="button" class="button btn btn-green" id="sd-tenant-signature-ok-<?= $landlordPartnerProfile->id + 7; ?>" data-dismiss="modal" onclick="addSignature({{$offer->owner_id}})">Ok</button>
+                                    <button type="button" class="button btn btn-green" id="sd-tenant-signature-ok-<?= $landlordPartnerProfile->id + 7; ?>" data-dismiss="modal" onclick="addSignature({{$landlordPartnerProfile->id}})">Ok</button>
                                     <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                 </div>
                             </div>
@@ -215,11 +225,11 @@
                 </div>
                 @endif
                 <label>Date:</label>
-                <input class="form-control" id="sd-tenant-date-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
+                <input class="form-control" id="sd-tenant-date-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedLandlordPartnerSignature) && $matchedLandlordPartnerSignature) ? date_format($matchedLandlordPartnerSignature->created_at,'Y-m-d'):"" }}">
                 <label>Time:</label>
-                <input class="form-control" id="sd-tenant-time-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? date_format($landlordPartnerProfile->signature->created_at,'H:i a'):"" }}">
+                <input class="form-control" id="sd-tenant-time-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedLandlordPartnerSignature) && $matchedLandlordPartnerSignature) ? date_format($matchedLandlordPartnerSignature->created_at,'H:i a'):"" }}">
                 <label>IP ADDRESS:</label>
-                <input class="form-control" id="sd-tenant-ip-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($landlordPartnerProfile->signature) && $landlordPartnerProfile->signature) ? $landlordPartnerProfile->signature->ip:"" }}">
+                <input class="form-control" id="sd-tenant-ip-<?= $landlordPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($matchedLandlordPartnerSignature) && $matchedLandlordPartnerSignature) ? $matchedLandlordPartnerSignature->ip:"" }}">
             </div>
         </div>
     <?php } } ?>

@@ -197,7 +197,7 @@
 <?php } ?>
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>" type="text/javascript"></script>
 <script>
     $(document).ready(function () {
         

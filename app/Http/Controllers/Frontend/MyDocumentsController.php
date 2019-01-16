@@ -141,7 +141,28 @@ class MyDocumentsController extends Controller
             })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
             $rent          = true;
-            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+
+            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+        }
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('landlordQuestionnaire')->first();
+
+        if ($offer->landlordQuestionnaire->partners) {
+            $partners = explode(',', $offer->landlordQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['rentSignatures' => function($rentSignatures) {
+                            $rentSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+            $rent          = true;
+
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+            }
         }
         return redirect()->back();
     }
@@ -164,8 +185,45 @@ class MyDocumentsController extends Controller
                 $type->where('property_type', $request->type);
             })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
+            $this->_setSession($sentDocuments);
             $rent          = true;
             return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+        }
+
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('tenantQuestionnaire','landlordQuestionnaire')->first();
+
+        if ($offer->tenantQuestionnaire->partners) {
+            $partners = explode(',', $offer->tenantQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['rentSignatures' => function($rentSignatures) {
+                            $rentSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+            $rent          = true;
+
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+            }
+        }
+        if ($offer->landlordQuestionnaire->partners) {
+            $partners = explode(',', $offer->landlordQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['rentSignatures' => function($rentSignatures) {
+                            $rentSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+            $rent          = true;
+
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+            }
         }
         return redirect()->back();
     }
@@ -236,6 +294,17 @@ class MyDocumentsController extends Controller
 
     public function downloadDocumentsRent(Request $request)
     {
+//        if ($request->type && $request->offer_id &&
+//            RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+//                $type->where('property_type', $request->type);
+//            })->exists()) {
+//            $sentDocuments = $this->_getRentDocuments($request);
+//            $rent          = true;
+//
+//            return view('frontend.my_documents.c', compact('sentDocuments', 'rent'));
+//        }
+//        return redirect()->back();
+
         if ($request->type && $request->offer_id &&
             RentOffer::where('id', $request->offer_id)->where(function($query) use($request) {
                 $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
@@ -245,8 +314,45 @@ class MyDocumentsController extends Controller
             $sentDocuments = $this->_getRentDocuments($request);
             $rent          = true;
 
-            return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments', 'rent'));
+            return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
         }
+
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
+                function($type) use($request) {
+                $type->where('property_type', $request->type);
+            })->with('tenantQuestionnaire','landlordQuestionnaire')->first();
+
+        if ($offer->landlordQuestionnaire->partners) {
+            $partners = explode(',', $offer->landlordQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['rentSignatures' => function($rentSignatures) {
+                            $rentSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+            $rent          = true;
+
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
+            }
+        }
+        if ($offer->tenantQuestionnaire->partners) {
+            $partners = explode(',', $offer->tenantQuestionnaire->partners);
+            if (in_array(Auth::id(), $partners)) {
+                $sentDocuments = RentOffer::where('id', $request->offer_id)
+                        ->whereHas('property',
+                            function($type) use($request) {
+                            $type->where('property_type', $request->type);
+                        })->with(['rentSignatures' => function($rentSignatures) {
+                            $rentSignatures->where('user_id', Auth::id());
+                        }, 'property'])->first();
+            $rent          = true;
+
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
+            }
+        }
+
         return redirect()->back();
     }
 
@@ -270,9 +376,7 @@ class MyDocumentsController extends Controller
 
     private function _getRentDocuments($request)
     {
-        $sentDocuments = RentOffer::where('id', $request->offer_id)->where(function($query) {
-                $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
-            })->whereHas('property', function($type) use($request) {
+        $sentDocuments = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
                 $type->where('property_type', $request->type);
             })->with(['rentSignatures' => function($rentSignatures) {
                     $rentSignatures->where('user_id', Auth::id());
@@ -321,7 +425,7 @@ class MyDocumentsController extends Controller
         $offer       = RentOffer::where('id', $offerData['offer_id'])
                 ->with(['property' => function($query) {
                         $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                    }, 'signatures' => function($query) use($offerData) {
+                    }, 'rentSignatures' => function($query) use($offerData) {
                         $query->where('offer_id', $offerData['offer_id'])
                         ->where('signature_type', config('constant.inverse_signature_type.lead based'));
                     }])->first();

@@ -9,6 +9,6 @@ class MilitaryLocation extends Model
     protected $table = "military_bases";
 
      public function zipCode() {
-        return $this->hasOne('App\Models\ZipCode','id');
+        return $this->hasOne('App\Models\ZipCode','id','zipcode_id');
     }
 }

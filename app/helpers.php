@@ -302,6 +302,12 @@ if (!function_exists('homeRoute')) {
 
         return $partner;
     }
+    function getRentPartnerProfile($partner = null)
+    {
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'rentSignature')->first();
+
+        return $partner;
+    }
 
     function getIndustryName($id)
     {

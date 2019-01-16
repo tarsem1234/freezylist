@@ -619,17 +619,18 @@ class ContractToolTenantController extends Controller
     public function signOffersRentTenantPartner($id)
     {
         $tenantDetails = TenantQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('rentOffer')->with(['rentOffer' => function($query) {
-                    $query->with(['property', 'rentAgreement', 'property_owner_user' => function($subquery) {
-                            $subquery->with(['business_profile', 'user_profile']);
-                        }, 'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'rentSignatures' => function($signQuery) {
-                            $signQuery->where('signature_type', config('constant.inverse_signature_type.rent agreement'));
-                        }, 'buyer' => function($sellerQuery) {
-                            $sellerQuery->select('id', 'email')
-                                ->with(['user_profile', 'business_profile']);
-                        }]);
-                }])->first();
+                        $query->with(['property', 'rentAgreement', 'property_owner_user' => function($subquery) {
+                                $subquery->with(['business_profile', 'user_profile']);
+                            }, 'rent_counter_offers' => function($query) {
+                                $query->latest();
+                            }, 'rentSignatures' => function($signQuery) {
+                                $signQuery->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
+                            }, 'landlord' => function($landlordQuery) {
+                                $landlordQuery->select('id', 'email')
+                                        ->with(['user_profile', 'business_profile']);
+                            }]);
+                    }])->first();
+
         if (empty($tenantDetails)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         }
@@ -639,10 +640,10 @@ class ContractToolTenantController extends Controller
             return redirect()->back()->withFlashDanger('Unauthorized.');
         }
 
-        $signButton  = FALSE;
-        $message     = NULL;
+        $signButton = FALSE;
+        $message = NULL;
         $downloadBtn = FALSE;
-        //if main seller has signed
+        //if main buyer has signed
         if ($tenantDetails->rentOffer->rentSignatures->contains('user_id', $tenantDetails->user_id)) {
             //if current logged in user has signed
             if ($tenantDetails->rentOffer->rentSignatures->contains('user_id', Auth::id())) {
@@ -651,33 +652,26 @@ class ContractToolTenantController extends Controller
                     $downloadBtn = TRUE;
                 } else if ($tenantDetails->rentOffer->tenant_signature == config('constant.offer_signature.true') && $tenantDetails->rentOffer->landlord_signature == config('constant.offer_signature.false')) {
                     //if all buyers have signed but not seller or his partner
+                    $message = "Please wait for property owner's to sign the documents. ";
+                } else if ($tenantDetails->rentOffer->tenant_signature == config('constant.offer_signature.false')) {
+                    //if current user has signed but not other co-partner of property
                     $message = "Please wait for your co-singer's to sign the documents. ";
                 }
             } else {
-                //if main seller  has signed but not  current user who is a co-seller.
+                //if main buyer  signed but not  current user who is a co-buyer.
                 $signButton = TRUE;
             }
         } else {
-            if ($tenantDetails->rentOffer->tenant_signature == config('constant.offer_signature.false')) {
-                //if current user has signed but not other co-partner of property
-
-                $message = "Please wait for tenants to sign the documents. ";
-            } else {
-                $message = "Please wait for property owner to sign the documents. ";
-            }
+            $message = 'Please wait untill your partner to sign the documents.';
         }
-
-
         $offerArray = [
             'offer_id' => $tenantDetails->rentOffer->id,
             'type' => $tenantDetails->rentOffer->property->property_type
         ];
 
-        SESSION::forget('PROPERTY');
-        SESSION::forget('OFFER');
-        Session::put('OFFER', $offerArray);
-        Session::put('PROPERTY', $tenantDetails->rentOffer->property_id);
+        $this->_forgetPropertyOffer();
+        $this->_setPropertyOffer($offerArray, $tenantDetails->rentOffer->property_id);
 
-        return view('frontend.contract_tools.rent.sign_documents.sign_offers_rent_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $tenantDetails->rentOffer]);
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sign_offers_rent_tenant_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $tenantDetails->rentOffer]);
     }
 }

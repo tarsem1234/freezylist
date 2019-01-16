@@ -1047,7 +1047,7 @@ class PropertyController extends Controller
         if ($request->latitude && $request->longitude) {
             $loggedInLatitude  = $request->latitude;
             $loggedInLongitude = $request->longitude;
-            $haversine         = "( 3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+            $haversine         = "(3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                     * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                     * sin(radians(latitude))))";
         }
@@ -1086,28 +1086,32 @@ class PropertyController extends Controller
             }
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+                $search->orWhere('city_id', $request->city);
         }
 
         if ($request->military_location && !$request->radius) {
             $militaryBase = MilitaryLocation::where('id',$request->military_location)->first();
             $search->where('zip_code_id', $militaryBase->zipcode_id);
         } else if ($request->military_location && $request->radius) {
-            
             $militaryBase = MilitaryLocation::where('id',$request->military_location)->with('zipCode')->first();
             //find lat long
-            $url = "https://maps.googleapis.com/maps/api/geocode/xml?address=".$militaryBase->zipCode->zipcode."&key=AIzaSyCn6z8TWk_2F4q-O0WTXBA5zAeW_xtxAzI";
+            $url = "https://maps.googleapis.com/maps/api/geocode/xml?address=".$militaryBase->zipCode->zipcode."&key=". env('GOOGLE_MAP_API_KEY') ."";
             $details=file_get_contents($url);
             $fileContents = str_replace(array("\n", "\r", "\t"), '', $details);
             $fileContents = trim(str_replace('"', "'", $fileContents));
             $simpleXml = simplexml_load_string($fileContents);
+//            dump($request->all());
+//            dump($militaryBase);
+//            dd($simpleXml);
             
             $loggedInLongitude = $simpleXml->result->geometry->location->lng;
             $loggedInLatitude = $simpleXml->result->geometry->location->lat;
-            $haversine         = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+            $haversine         = "(3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                     * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                     * sin(radians(latitude))))";
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                 ->whereRaw("{$haversine} < ?", [$request->radius]);
+                $search->orWhere('zip_code_id', $militaryBase->zipcode_id);
         }
         
         if ($request->county && !$request->radius) {
