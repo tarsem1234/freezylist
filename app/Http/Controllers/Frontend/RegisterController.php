@@ -196,8 +196,7 @@ class RegisterController extends Controller
             }
         }
 
-        return view('frontend.userRegister.UserCreate')->with('flash_danger',
-                'Enter data correctly.');
+        return redirect()->back()->with('flash_danger','Invalid User Data.');
     }
 
     private function _checkState($data)

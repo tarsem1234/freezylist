@@ -19,12 +19,13 @@
                                 <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="">Dashboard </span>
                             </a>
                         </li>
-
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="myprofile" href="{{ route('frontend.profile.view') }}">
                                 <span class="icons-dashboard"><i class="fa fa-user-circle"></i></span>My Profile
                             </a>
                         </li>
+                        @endif
                         <li>
                             <a id="editprofile" href="{{ route('frontend.profile.edit',Auth::id()) }}">
                                 <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile

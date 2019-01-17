@@ -304,66 +304,66 @@
                                            <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.Yes')}}">
                                     <label for="lead_based">Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                                     <input type="radio" name="lead_based" id="lead_based-no" <?php
-                                           if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.No')) {
-                                               ?>
+                                    if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
                                                checked="checked"
-                                    <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.No')}}">
+                                           <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.No')}}">
                                     <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
                                     <h5>b. Records and reports available to the seller below:</h5>
                                     <input type="radio" name="lead_based_report" id="lead_based_report" <?php
                                     if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) {
                                         ?>
                                                checked="checked"
-                                    <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.Yes')}}">
+                                           <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.Yes')}}">
                                     <label for="lead_based_report">Seller has provided the purchaser with all available records and reports pertaining to lead-based paint and/or lead-based paint hazards in the housing (list documents below).Known lead-based paint and/or lead-based paint hazards are present in the housing.</label>
                                     <input type="radio" name="lead_based_report" id="lead_based_report-no" <?php
-                                           if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.No')) {
-                                               ?>
+                                    if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
                                                checked="checked"
-                                    <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.No')}}">
+                                           <?php } ?> disabled="disabled" value="{{config('constant.inverse_common_yes_no.No')}}">
                                     <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
                                 </div>
                             </div><!--col-md-12-->
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4>3.Purchaser's/Lessee's Acknowledgment (initial) </h4>
-                                    <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href=""> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
+                                    <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead-Based-Paint-brochure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
                                     <p> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                                 </div><!--col-md-12-->
                                 <div class="col-md-12 clearfix">
                                     <div class="checkbox">
-<?php
-if (isset($offer->epa) && $offer->epa) {
-    $epas = explode(',', $offer->epa);
-}
-?>
+                                        <?php
+                                        if (isset($offer->epa) && $offer->epa) {
+                                            $epas = explode(',', $offer->epa);
+                                        }
+                                        ?>
                                         <input type="checkbox" class="styled-checkbox" name="epa[]" id="read-epa" <?php
                                         if (isset($offer->epa) && $offer->epa) {
                                             foreach ($epas as $epa) {
                                                 if ($epa == config('constant.inverse_epa.readepa')) {
                                                     ?>
                                                            checked="checked"
-                                                    <?php
-                                                }
-                                            }
-                                        }
-                                        ?> value="{{config('constant.inverse_epa.readepa')}}" disabled="disabled" >
+                                                           <?php
+                                                       }
+                                                   }
+                                               }
+                                               ?> value="{{config('constant.inverse_epa.readepa')}}" disabled="disabled" >
                                         <label for="read-epa">I have read the EPA's "Lead Based Paint Disclosure Pamphlet" </label>
                                     </div>
                                 </div><!--col-md-12-->
                                 <div class="col-md-12">
                                     <div class="checkbox clearfix">
                                         <input type="checkbox" class="styled-checkbox" name="epa[]" id="received-copies" <?php
-                                               if (isset($offer->epa) && $offer->epa) {
-                                                   foreach ($epas as $epa) {
-                                                       if ($epa == config('constant.inverse_epa.receivedcopies')) {
-                                                           ?>
+                                        if (isset($offer->epa) && $offer->epa) {
+                                            foreach ($epas as $epa) {
+                                                if ($epa == config('constant.inverse_epa.receivedcopies')) {
+                                                    ?>
                                                            checked="checked"
-                                                    <?php
-                                                }
-                                            }
-                                        }
-                                        ?> value="{{config('constant.inverse_epa.receivedcopies')}}" disabled="disabled" >
+                                                           <?php
+                                                       }
+                                                   }
+                                               }
+                                               ?> value="{{config('constant.inverse_epa.receivedcopies')}}" disabled="disabled" >
                                         <label for="received-copies">Purchaser has received copies of all information from the seller/lessor listed above. </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -372,20 +372,20 @@ if (isset($offer->epa) && $offer->epa) {
                                 <div class="col-md-12">
                                     <h5 class="first-child">d. Purchaser has check below:</h5>
                                     <input type="radio" name="opportunity" id="opportunityDay" <?php
-                                               if (isset($offer->opportunity) && $offer->opportunity && $offer->opportunity == config('constant.inverse_lead_opportunity.10-day opportunity')) {
-                                                   ?>
+                                    if (isset($offer->opportunity) && $offer->opportunity && $offer->opportunity == config('constant.inverse_lead_opportunity.10-day opportunity')) {
+                                        ?>
                                                checked="checked"
-                                        <?php
-                                    }
-                                    ?> value="{{config('constant.inverse_lead_opportunity.10-day opportunity')}}" disabled="disabled">
+                                               <?php
+                                           }
+                                           ?> value="{{config('constant.inverse_lead_opportunity.10-day opportunity')}}" disabled="disabled">
                                     <label for="opportunityDay">Received a 10-day opportunity (or mutually agreed upon period) to conduct a risk assess-ment or inspection for the presence of lead-based paint and/or lead-based paint hazards; or</label>
                                     <input type="radio" name="opportunity" id="opportunityWaived" <?php
-                                           if (isset($offer->opportunity) && $offer->opportunity && $offer->opportunity == config('constant.inverse_lead_opportunity.Waived the opportunity')) {
-                                               ?>
+                                    if (isset($offer->opportunity) && $offer->opportunity && $offer->opportunity == config('constant.inverse_lead_opportunity.Waived the opportunity')) {
+                                        ?>
                                                checked="checked"
-    <?php
-}
-?> value="{{config('constant.inverse_lead_opportunity.Waived the opportunity')}}" disabled="disabled">
+                                               <?php
+                                           }
+                                           ?> value="{{config('constant.inverse_lead_opportunity.Waived the opportunity')}}" disabled="disabled">
                                     <label for="opportunityWaived">Waived the opportunity to conduct a risk assessment or inspection for the presence of lead-based paint and/or lead-based paint hazards.</label>
                                 </div><!--col-md-12-->
                             </div>

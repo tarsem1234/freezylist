@@ -228,7 +228,7 @@
                         $('#zip-code').append($('<option value>Select Zip code</option>'));
                         $.each(response.zipCodes, function (i, item) {
                             $('#zip-code').append($('<option>', {
-                                value: i,
+                                value: item,
                                 text : item
                             }));
                         });
@@ -255,7 +255,7 @@
                             $('#zip-code').append($('<option value>Select Zip code</option>'));
                         $.each(response.zipCodes, function (i, item) {
                             $('#zip-code').append($('<option>', {
-                                value: i,
+                                value: item,
                                 text : item
                             }));
                         });

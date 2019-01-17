@@ -1,6 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | User')
 @section('after-styles')
+{{ Html::style(mix('css/profile-edit.css')) }}
 {{ Html::style(mix('css/login.css')) }}
 @endsection 
 @section('content')
@@ -63,7 +64,7 @@
                     </div><!--form-group-->                                             
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                            {{ Form::text('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'maxlength="6"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
@@ -71,7 +72,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true]) }}
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -79,17 +80,19 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
-                                <option value="" >Select County</option>
-                            </select>
-                            @if(count($errors->get('county')) > 0)
-                            <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
-                            @endif
+                            <div class="select formField">
+                                <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
+                                    <option value="" >Select County</option>
+                                </select>
+                                @if(count($errors->get('county')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                                @endif
+                            </div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true]) }}
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -225,6 +228,9 @@ $(document).ready(function () {
 
         }
     });
+    $('#county').select2({
+        placeholder: "Select County",
+    });
     $('form').validate({
         rules: {
             email: {
@@ -251,6 +257,9 @@ $(document).ready(function () {
         messages: {
             name: "Please enter your name",
             email: "Please enter valid email address",
+            city: "Please enter city",
+            state: "Please enter state",
+            county: "Please select county",
             password: {
                 required: "Please provide a password",
                 minlength: "Your password must be at least 6 characters long"
@@ -307,7 +316,12 @@ $(document).ready(function () {
             $('#captchaError').hide();
         }
     });
-
+     
+    $('#postal_code').keyup(function(){
+        $('#county').val('').trigger('change');
+        $('#state').val('');
+        $('#city').val('');
+    });
 });
 
 $(document).on("change", "#fname, #mname, #lname", function () {

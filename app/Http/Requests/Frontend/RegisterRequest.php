@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends Request
 {
@@ -24,12 +25,17 @@ class RegisterRequest extends Request
      */
     public function rules()
     {
+        $userType = ['User', 'Business'];
         $rules = [
+            'user_type' => [
+                'required',
+                Rule::in($userType),
+            ],
             'password' => 'required|min:6|confirmed',
             'state' => 'required',
             'county' => 'required',
             'city' => 'required',
-            'zip_code' => 'required',
+            'zip_code' => 'required|max:6',
             'phone_no' => 'required',
         ];
         if ($this->savedTime && $this->code) {

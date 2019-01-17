@@ -184,8 +184,11 @@ class PropertyController extends Controller
 //            $zip   = view('properties.append_zipcodes',
 //                    compact('zipCodes'))->render();
             return response(['cities' => $cities, 'zipCodes' => $zipCodes, 'success' => true], 200);
+        } elseif($request->state_id && !$request->search && State::where('id', $request->state_id)->exists()) {
+            $cities   = City::where('state_id', $request->state_id)->pluck('city', 'id');
+            $zipCodes = ZipCode::whereIn('city_id', array_keys($cities->toArray()))->pluck('zipcode', 'id');
+            return response(['zipCodes' => $zipCodes, 'success' => true], 200);
         } else {
-            dd('3');
             return response(['message' => 'Something went wrong.', 'success' => false], 500);
         }
     }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Frontend;
 
 use App\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class UpdateRegisterRequest extends Request
 {
@@ -24,7 +25,12 @@ class UpdateRegisterRequest extends Request
      */
     public function rules()
     {
+        $userType = ['User', 'Business'];
         $rules = [
+            'user_type' => [
+                'required',
+                Rule::in($userType),
+            ],
             'email' => 'required',
             'state' => 'required',
 //            'county' => 'required',

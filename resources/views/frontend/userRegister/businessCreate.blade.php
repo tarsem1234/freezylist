@@ -4,6 +4,11 @@
 {{ Html::style(mix('css/profile-edit.css')) }}
 @endsection 
 @section('content')
+@if (count($errors->get('user_type')) > 0)
+    <div class="alert alert-danger">
+        {{implode('<br>', $errors->get('user_type'))}}
+    </div>
+@endif
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
         <div class="row">
@@ -57,7 +62,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('zip_code', ' ', ['id'=>'postal_code','class' => 'form-control', 'min="0"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                            {{ Form::text('zip_code', '', ['id'=>'postal_code','class' => 'form-control', 'maxlength="6"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
@@ -65,7 +70,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State' ]) }}
+                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State','required'=>true]) }}
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -73,17 +78,19 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
-                                <option value="" >Select County</option>
-                            </select>
-                            @if(count($errors->get('county')) > 0)
-                            <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
-                            @endif
+                            <div class="select formField">
+                                <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
+                                    <option value="" >Select County</option>
+                                </select>
+                                @if(count($errors->get('county')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                                @endif
+                            </div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City' ]) }}
+                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true]) }}
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -107,7 +114,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('company_website', null, ['class' => 'form-control website-url', 'placeholder' => 'COMPANY WEBSITE e.g: http://xyz.com', 'required'=>true ]) }}
+                            {{ Form::text('company_website', null, ['class' => 'form-control website-url', 'placeholder' => 'COMPANY WEBSITE e.g: www.freezylist.com', 'required'=>true]) }}
                             @if(count($errors->get('company_website')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
                             @endif
@@ -129,7 +136,7 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px">
+                                <select class="form-control" name="services[]" multiple="multiple" id="services" required="true" style="padding:8px">
                                     <option value="">Select Service</option>
                                 </select>
                             </div>
@@ -214,6 +221,12 @@ $(document).ready(function () {
     $('.miles-select').select2({
        placeholder: "Area of Service" 
     });
+    $('#county').select2({
+        placeholder: "Select County",
+    });
+    $('#services').select2({
+        placeholder: "Select Services",
+    });
  
     // jquery validation
     $('form').validate({
@@ -228,17 +241,18 @@ $(document).ready(function () {
                 minlength: 6,
                 equalTo: "#business_password"
             },
-            company_website: {
-                url: true
-            },
             phone_no: {
                 minlength: 10,
                 maxlength: 10
-            }
+            },
+            "services[]": "required",
         },
         messages: {
             company_name: "Please enter comapny name",
             email: "Please enter valid email address",
+            city: "Please enter city",
+            state: "Please enter state",
+            county: "Please select county",
             password: {
                 required: "Please provide a password",
                 minlength: "Your password must be at least 6 characters long"
@@ -257,9 +271,10 @@ $(document).ready(function () {
             },
             company_website: {
                 required: "Please enter company website",
-                url: "Please enter valid address e.g: http://xyz.com"
+                url: "Please enter valid address e.g: www.freezylist.com"
             },
             industry: "Please select industry",
+            "services[]": "Please select Services",
             area_of_service: "Please select miles"
         },
         errorPlacement: function (error, element) {
@@ -289,7 +304,12 @@ $(document).ready(function () {
             $('#captchaError').hide();
         }
     });
-
+    
+    $('#postal_code').keyup(function(){
+        $('#county').val('').trigger('change');
+        $('#state').val('');
+        $('#city').val('');
+    });
 });
 
 var recaptchaCallback = function () {
@@ -301,7 +321,6 @@ var recaptchaCallback = function () {
         }
     });
 };
-
 google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {

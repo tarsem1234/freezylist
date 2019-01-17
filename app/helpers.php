@@ -209,6 +209,12 @@ if (!function_exists('homeRoute')) {
             return $industry;
         }
     }
+    function getSubscribedServices($id)
+    {
+            $service = App\Models\Service::where('id', $id)->first();
+
+            return $service->service;
+    }
 
     function findCountry($id)
     {

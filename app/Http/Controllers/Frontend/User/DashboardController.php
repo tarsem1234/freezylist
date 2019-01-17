@@ -22,7 +22,9 @@ class DashboardController extends Controller
     public function index()
     {
         if (Auth::check()) {
-            $user = User::where('id', Auth::id())->with('user_profile')->with('business_profile')->first();
+            $user = User::where('id', Auth::id())->with(['user_profile','business_profile'=>function($query){
+                $query->with('industry');
+            },'subscribeServices'])->first();
 
 //            $categorySessions = UserLearningPoint::where('user_id', Auth::id())->get();
 //            $points           = 0;

@@ -49,7 +49,7 @@ class NetworkController extends Controller
             $loggedInLatitude = $request->latitude;
             $loggedInLongitude = $request->longitude;
 
-            $haversine = "( 6371 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
+            $haversine = "( 3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                     * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                     * sin(radians(latitude))))";
         }
@@ -72,8 +72,7 @@ class NetworkController extends Controller
             $search->where('state_id', $request->state);
         }
         if ($request->state && $request->zip && !$request->radius && !$request->name) {
-            $search->where('state_id', $request->state)
-                    ->where('zip_code', $request->zip);
+            $search->where('state_id', $request->state)->where('zip_code', $request->zip);
         }
         if ($request->state && !$request->zip && !$request->radius && $request->name) {
             $search->where('state_id', $request->state);
@@ -101,23 +100,25 @@ class NetworkController extends Controller
             }
         }
         if ($request->state && $request->name && $request->zip && $request->radius) {
-            $search->where('zip_code', $request->zipcode);
             if ($userType == config('constant.user_type.3')) {
+                $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
+                        ->whereRaw("{$haversine} < ?", [$request->radius]);
                 $search->whereHas('user_profile', function($query) use($request) {
                     $query->where('full_name', 'LIKE', '%' . $request->name . '%');
                 });
             } elseif ($userType == config('constant.user_type.2')) {
+                $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
+                        ->whereRaw("{$haversine} < ?", [$request->radius]);
                 $search->whereHas('business_profile', function($query) use($request) {
                     $query->where('company_name', 'LIKE', '%' . $request->name . '%');
                 });
             }
-            $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                    ->whereRaw("{$haversine} < ?", [$request->radius]);
+            $search->orWhere('zip_code', $request->zip);
         }
         if ($request->state && !$request->name && $request->zip && $request->radius) {
-            $search->where('zip_code', $request->zip);
             $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
                     ->whereRaw("{$haversine} < ?", [$request->radius]);
+            $search->orWhere('zip_code', $request->zip);
         }
         if ($request->industry) {
             $search->whereHas('business_profile', function($query) use($request) {
