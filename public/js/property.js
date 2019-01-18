@@ -132,7 +132,7 @@ google.maps.event.addDomListener(window, 'load', function () {
             $.each(address_components, function (index, component, e) {
                 var types = component.types;
                 $.each(types, function (index, type) {
-                    if (type == 'locality' || type == 'sublocality_level_1') {
+                    if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
                         $('#city').val(component.long_name);
                     }
                     if (type == "administrative_area_level_1") {

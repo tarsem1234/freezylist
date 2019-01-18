@@ -55,14 +55,16 @@
                         <div class="description">
                             <ul>
                                 <li>
-                                    It’s fun and simple. Click on the learning links, enjoy the brief training modules at your leisure, and earn points towards your account!
+                                    It’s fun and simple. Clweekly-bonus-sessionick on the learning links, enjoy the brief training modules at your leisure, and earn points towards your account!
                                 </li>
                             </ul>
                             <h4 class="m-bottom">*We also offer a new bonus training session each week - Offers bonus points!*</h4>
                         </div>
                     </div>
                     <div class="weekly-bonus-session">
-                        Weekly Bonus Session (Click Here!)
+                        <a href="{{route('frontend.learning.bonus_session', $bonusSession->category_session_id)}}" >
+                            Weekly Bonus Session (Click Here!)
+                        </a>
                     </div>
                     <div class="learning-topics">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">

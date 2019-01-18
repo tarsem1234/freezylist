@@ -6,7 +6,8 @@
 @section ('title', ('Business-Profile'))
 @endif
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }} 
+{{ Html::style(mix('css/dashboard.css')) }}
+{{ Html::style(mix('css/profile-edit.css')) }}
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
@@ -104,7 +105,7 @@
                             <div class="form-group">
                                 <h4 class="control-label">State</h4>
                                 <div class="">
-                                    {{ Form::text('state', $state->state??"", ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{ Form::text('state', $state->state??"", ['id' => 'state', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false", "required"=>true]) }}
                                     @if(count($errors->get('state')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                                     @endif
@@ -113,8 +114,7 @@
                             <div class="form-group">
                                 <h4 class="control-label">County</h4>
                                 <div class="">
-                                    {{-- Form::text('county', $user->county??"", ['id' => 'county', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) --}}
-                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                    <select id="county" class="form-control"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
                                         <option value="" >Select County</option>
                                         <?php if(isset($counties) && count($counties) > 0){
                                             foreach($counties as $count){ ?>
@@ -126,7 +126,7 @@
                             <div class="form-group">
                                 <h4 class="control-label">City</h4>
                                 <div class="">
-                                    {{ Form::text('city', $user->city??"", ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false" ]) }}
+                                    {{ Form::text('city', $user->city??"", ['id' => 'city', 'class' => 'form-control','readonly'=>"readonly", 'aria-invalid'=>"false", "required"=>true ]) }}
                                     @if(count($errors->get('city')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -170,27 +170,29 @@
                                 </div>
                             </div>
                             @if(isset($user->business_profile))
-                            <div class="form-group">
+                            <div class="form-group industry-selection">
                                 <h4 class="control-label">Industry:</h4>
-                                <div class="">
-                                    <select class="form-control valid" name="industry" id="industry" required data-msg-required="Please select industry">
-                                        <option value>Select Services</option>
-                                        @foreach($allIndustries as $inds)
-                                        <option id="" value="{{ $inds->id }}" <?= ($user->business_profile->industry_id == $inds->id) ? "selected='selected'" : ""; ?>>{{ $inds->industry }}</option>;
-                                        @endforeach
-                                    </select>
-                                    @if(count($errors->get('industry')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('industry'))}}</span>
-                                    @endif
-                                </div>
-                            </div>
+                                    <div class="select formField">
+                                        <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true" required>
+                                            <option value="">Select Industry</option>
+                                            @foreach($allIndustries as $key => $ind)
+                                            <option value="{{ $ind->id }}" <?= ($user->business_profile->industry_id == $ind->id) ? "selected='selected'" : ""; ?>>{{ $ind->industry }}</option>
+                                            @endforeach
+                                        </select>
+                                        @if(count($errors->get('industry')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('industry'))}}</span>
+                                        @endif
+                                    </div>
+                                    <div class="select__arrow"></div>
+                            </div><!--form-group-->
+
 
                             <div class="form-group">
                                 <h4 class="control-label">Services:</h4>
                                 <div class="" id="businesssignup-checkbox">
                                     <div id="afererror">
                                         <div id="services-checkboxes" class="">
-                                            <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px">
+                                            <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px" required>
                                                 <option value="">Select Service</option>
                                                 @foreach($industry->services as $service)
                                                     <option value="{{ $service->id }}" <?php if(count($user->subscribeServices) > 0) { 
@@ -334,11 +336,15 @@ $('form').validate({
         phone_no: {
             minlength: 10,
             maxlength: 10
-        }
+        },
+        "services[]": "required"
     },
     messages: {
         company_name: "Please enter comapny name",
         email: "Please enter valid email address",
+        city: "Please enter city",
+        state: "Please enter state",
+        county: "Please select county",
         password: {
             required: "Please provide a password",
             minlength: "Your password must be at least 6 characters long"
@@ -361,6 +367,7 @@ $('form').validate({
             url: "Please enter valid address e.g: http://xyz.com"
         },
         industry: "Please select industry",
+        "services[]": "Please select Services",
         area_of_service: "Please select miles"
     },
     errorPlacement: function (error, element) {
@@ -425,6 +432,12 @@ $(document).ready(function () {
         $('#signature').val(fname + ' ' + mname + ' ' + lname);
     });
 
+    $('#postal_code').keyup(function(){
+        $('#county').val('').trigger('change');
+        $('#state').val('');
+        $('#city').val('');
+    });
+
     $("#industry").change(function (e) {
         e.preventDefault();
         var $this = $(this);
@@ -481,7 +494,7 @@ google.maps.event.addDomListener(window, 'load', function () {
         $.each(address_components, function (index, component, e) {
             var types = component.types;
             $.each(types, function (index, type) {
-                if (type == 'locality' || type == 'sublocality_level_1') {
+                if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
                 }
                 if (type == "administrative_area_level_1") {

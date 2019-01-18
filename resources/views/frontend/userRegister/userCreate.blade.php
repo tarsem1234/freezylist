@@ -350,12 +350,11 @@ google.maps.event.addDomListener(window, 'load', function () {
         var mesg = "Address: " + address;
 //        $('#formatted_address').val(address);
         var address_components = place.address_components;
-        //        console.log(address_components);
         $.each(address_components, function (index, component, e) {
             var types = component.types;
             $.each(types, function (index, type) {
 
-                if (type == 'locality' || type == 'sublocality_level_1') {
+                if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_1') {
@@ -367,7 +366,6 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
                 if (type == 'administrative_area_level_2') {
                     countyName = component.long_name;
-//                    $('#county').val(component.long_name);
                 }
             });
         });

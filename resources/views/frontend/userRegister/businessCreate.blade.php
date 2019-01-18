@@ -129,6 +129,9 @@
                                     <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
                                     @endforeach
                                 </select>
+                                @if(count($errors->get('industry')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('industry'))}}</span>
+                                @endif
                             </div>    
                             <div class="select__arrow"></div>
                         </div><!--col-md-6-->
@@ -139,6 +142,9 @@
                                 <select class="form-control" name="services[]" multiple="multiple" id="services" required="true" style="padding:8px">
                                     <option value="">Select Service</option>
                                 </select>
+                                @if(count($errors->get('services')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('services'))}}</span>
+                                @endif
                             </div>
                             <div class="select__arrow"></div>
                         </div><!--col-md-6-->
@@ -348,12 +354,11 @@ google.maps.event.addDomListener(window, 'load', function () {
 //        $('#address').val(address);
 
         var address_components = place.address_components;
-//        console.log(place);
         $.each(address_components, function (index, component, e) {
             var types = component.types;
             $.each(types, function (index, type) {
 
-                if (type == 'locality' || type == 'sublocality_level_1') {
+                if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
                 }
                 if (type == "administrative_area_level_1") {
@@ -364,7 +369,6 @@ google.maps.event.addDomListener(window, 'load', function () {
                     $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
-//                    $('#county').val(component.long_name);
                     countyName = component.long_name;
                 }
             });

@@ -455,6 +455,7 @@
                                     <p>State :&nbsp;<span><?php echo findState($srch->state_id); ?></span></p>
                                     <p>Lot Size :&nbsp;<span>4 acres</span></p>
                                     <p>Home Type :&nbsp;<span>{{ isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type) :"NA" }}</span></p>
+                                    <p>Pets :&nbsp;<span>{{($srch->pets == 1)?"Allowed":"Not Allowed"}}</span></p>
                                 </div>
                                 <div class="beds-baths-row"> 
                                     <table>
@@ -467,10 +468,7 @@
                                                     <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$srch->architechture->baths)??"NA"}}</p>
                                                 </td>
                                                 <td>
-                                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->plot_size??"NA"}}&nbsp;SqFt</p>
-                                                </td>
-                                                <td class="last-child">
-                                                    <p><span>Pets :&nbsp</span>allowed</p>
+                                                    <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$srch->architechture->home_size??"NA"}}&nbsp;SqFt</p>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -481,7 +479,7 @@
                                         <p>For Rent</p>
                                     </div>
                                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
-                                        <p>List Price :&nbsp;<span>${{$srch->price??"NA"}}</span></p>
+                                        <p>&nbsp;<span>${{$srch->price??"NA"}}</span></p>
                                     </div>
                                 </div>
                             </div>

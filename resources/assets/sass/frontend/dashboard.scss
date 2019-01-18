@@ -3,6 +3,9 @@
 body {  
     background-color: #f6f6f6 !important;  
 }
+.user_related_class {
+    margin-top: 86px !important;
+}
 .dashboard-page{
     #account_info_overall_rating {
         p{
@@ -26,10 +29,14 @@ body {
             text-align: center;
             background: #91c815;
             width: max-content;
-            padding: 2px 40px;
             margin: auto;
             margin-top: 30px;
             color: #fff;
+            a{
+                color:#fff;
+                width: 100%;
+                padding: 2px 40px;
+            }
         }
         @media screen and (max-width: 414px) {
             .weekly-bonus-session {
@@ -168,7 +175,7 @@ body {
         }
     }
     td , th {
-        padding: 13px 15px;
+        padding: 13px 7px;
         border-top: 1px solid #e4e7ed; 
         padding-right: 30px;
         text-align: right; 
@@ -1112,7 +1119,7 @@ td.active {
         h4 {
             font-size: 15px !important;
             text-align: center;
-            color: #6d8a42;
+            color: #91c815;
         }
     }
     .learning-topics { 

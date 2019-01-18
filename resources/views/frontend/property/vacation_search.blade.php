@@ -355,13 +355,19 @@
                             <div class="col-sm-5 col-xs-12 text-div">
                                 <div class="address-townhouse">
                                     <h3 class="townhouse">{{ $srch->property_name??"NA" }}</h3>
-                                    <p>{{ $srch->city }},<?php echo findCountry($srch->country_id); ?>,<?php echo findRegion($srch->region_id); ?></p>
+                                    <p>
+                                        <?php if(isset($srch->state_id) && $srch->state_id && $srch->city) {
+                                                echo getCityName($srch->city);
+                                            } elseif($srch->city) {
+                                                echo getNonUsCity($srch->city) . ', ';
+                                            } echo findCountry($srch->country_id); ?>,<?php echo findRegion($srch->region_id); ?></p>
                                 </div>
                                 <div class="state-plot-home">
-                                    <p>Is this a lock-out unit ? : &nbsp;<span>{{config('constant.lock_out_unit.'.$srch->lock_out_unit)??""}}</span></p>
-                                    <p>Points Based Timeshare ? : &nbsp;<span>{{config('constant.point_based_timeshare.'.$srch->point_based_timeshare)??""}}</span></p>
-                                    <p>	Available Week(S)  : &nbsp;<span>{{ !$srch->availableWeeks->isEmpty()?$srch->availableWeeks->first()->available_week:"NA" }}</span></p>
-                                    <p>Willing to exchange  : &nbsp;<span>{{config('constant.exchange_timeshare.'.$srch->exchange_timeshare)??""}}</span></p>
+<!--                                    <p>Is this a lock-out unit ? : &nbsp;<span>{{config('constant.lock_out_unit.'.$srch->lock_out_unit)??""}}</span></p>
+                                    <p>Points Based Timeshare ? : &nbsp;<span>{{config('constant.point_based_timeshare.'.$srch->point_based_timeshare)??""}}</span></p>-->
+                                    <p>	Available Week(S)  : &nbsp;<span>{{ !$srch->availableWeeks->isEmpty()? config('constant.available_weeks.'.$srch->availableWeeks->first()->available_week):"NA" }}</span></p>
+                                    <p>Home Type  : &nbsp;<span>{{ config('constant.vacation_property_type.'.$srch->property_type)??"" }}</span></p>
+                                    <!--<p>Willing to exchange  : &nbsp;<span>{{config('constant.exchange_timeshare.'.$srch->exchange_timeshare)??""}}</span></p>-->
                                     <p>	Ownership Type  : &nbsp;<span>{{config('constant.ownership_type.'.$srch->ownership_type)??""}}</span></p>
                                 </div>
                                 <div class="beds-baths-row">
