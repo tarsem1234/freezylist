@@ -68,15 +68,14 @@ class RegisterController extends Controller
     {
         $industries = Industry::get();
 
-        $user = false;
+        $business = false;
         if ($request->time && $request->code) {
 
-            $user = User::where('confirmation_code', $request->code)->where('created_at',
+            $business = User::where('confirmation_code', $request->code)->where('created_at',
                     $request->time)->first();
-            if ($user) {
-
+            if ($business) {
                 return view('frontend.userRegister.businessCreate',
-                    compact('user', 'industries'));
+                    compact('business', 'industries'));
             } else {
 
                 return redirect()->route('frontend.auth.login')->with('flash_danger',
@@ -117,6 +116,9 @@ class RegisterController extends Controller
             == config('constant.user_type.3')) {
 
             $checkState              = $this->_checkState($data);   //find if state exists or not
+            if (!$checkState) {
+                return redirect()->back()->with('flash_danger','State not found.');
+            }
             $user                    = new User();
             $user->email             = $data['email'];
             $user->password          = bcrypt($data['password']);
@@ -191,8 +193,7 @@ class RegisterController extends Controller
                 }
             } else {
 
-                return redirect()->route('frontend.vacationCreate')->with('flash_danger',
-                        'Profile not saved.');
+                return redirect()->back()->with('flash_danger','Profile not saved.');
             }
         }
 
@@ -202,12 +203,6 @@ class RegisterController extends Controller
     private function _checkState($data)
     {
         $checkState = State::where('state', $data['state'])->first();
-
-        if (!$checkState) {
-            return redirect()->route('frontend.rentCreate')->with('flash_danger',
-                    'State not found.');
-        }
-
         return $checkState;
     }
 
@@ -227,24 +222,44 @@ class RegisterController extends Controller
 
         if (User::where('email', $data['email'])->where('created_at',
                 $data['savedTime'])->update($input)) {
-            $userProfile                       = new UserProfile();
-            $userProfile->user_id              = $existingUser->id;
-            $userProfile->full_name            = $data['name'];
-            $userProfile->address              = $data['address'];
-            $userProfile->share_profile        = config('constant.inverse_share_profile.'.$data['share_profile']);
-            $userProfile->loan_status          = config('constant.inverse_loan_status.'.$data['loan_status']);
-            $userProfile->first_name           = $data['first_name'];
-            $userProfile->middle_name          = $data['middle_name'];
-            $userProfile->last_name            = $data['last_name'];
-            $userProfile->electronic_signature = $data['electronic_signature'];
-
-            if ($userProfile->save()) {
-                foreach ($data['interest'] as $interest) {
-                    $userInterest                  = new UserInterest();
-                    $userInterest->user_profile_id = $userProfile->id;
-                    $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
-                    $userInterest->save();
+            if(in_array(config('constant.inverse_user_type.User'), array_column($existingUser->roles->toArray(), 'id'))){
+                $userProfile                       = new UserProfile();
+                $userProfile->user_id              = $existingUser->id;
+                $userProfile->full_name            = $data['name'];
+                $userProfile->address              = $data['address'];
+                $userProfile->share_profile        = config('constant.inverse_share_profile.'.$data['share_profile']);
+                $userProfile->loan_status          = config('constant.inverse_loan_status.'.$data['loan_status']);
+                $userProfile->first_name           = $data['first_name'];
+                $userProfile->middle_name          = $data['middle_name'];
+                $userProfile->last_name            = $data['last_name'];
+                $userProfile->electronic_signature = $data['electronic_signature'];
+                if ($userProfile->save()) {
+                    foreach ($data['interest'] as $interest) {
+                        $userInterest                  = new UserInterest();
+                        $userInterest->user_profile_id = $userProfile->id;
+                        $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                        $userInterest->save();
+                    }
                 }
+            }else if(in_array(config('constant.inverse_user_type.Business'), array_column($existingUser->roles->toArray(), 'id'))){
+                $businessProfile = new BusinessProfile();
+                $businessProfile->user_id = $existingUser->id;
+                $businessProfile->company_name    = $data['company_name'];
+                $businessProfile->company_address = $data['company_address'];
+                $businessProfile->company_website = $data['company_website'];
+                $businessProfile->industry_id     = $data['industry'];
+                $businessProfile->area_of_service = config('constant.inverse_area_of_service.'.$data['area_of_service']);
+                $businessProfile->save();
+                if ($data['services']) {
+                    foreach ($data['services'] as $service) {
+                        SubscribeServices::where('user_id',Auth::id())->where('service_id', $service)->forcedelete();
+                        $subscribeServices             = new SubscribeServices;
+                        $subscribeServices->service_id = $service;
+                        $subscribeServices->user_id    = Auth::id();
+                        $subscribeServices->save();
+                    }
+                }
+
             }
         }
     }
@@ -256,8 +271,10 @@ class RegisterController extends Controller
                 }])->with(['business_profile','subscribeServices'])->first();
         $state = State::where('id', $user->state_id)->first();
         $counties= County::where('state_id', $user->state_id)->orderBy('county','asc')->get();
-        if ($user->business_profile) {
-            $industry      = Industry::where('id',$user->business_profile->industry_id)->whereHas('services')->with('services')->first();
+        if ($user->business_profile || in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id'))) {
+            if($user->business_profile){
+                $industry = Industry::where('id',$user->business_profile->industry_id)->whereHas('services')->with('services')->first();
+            }
             $allIndustries = Industry::get();
         }
 //        dump($user->toArray());
@@ -269,7 +286,6 @@ class RegisterController extends Controller
 
     public function profileUpdate(UpdateRegisterRequest $request)
     {
-//        dd($request->all());
         $data       = $request->all();
         $checkState = State::where('state', $data['state'])->first();
 
@@ -285,6 +301,7 @@ class RegisterController extends Controller
             $input['password'] = bcrypt($data['password']);
         }
 
+        $input['state_id'] = $checkState['id'];
         $input['zip_code'] = $data['zip_code'];
         $input['county']   = $data['county'];
         $input['city']     = $data['city'];
@@ -295,64 +312,84 @@ class RegisterController extends Controller
             if ($data['user_type'] == config('constant.user_type.3')) {
 
                 $loggedInUser = User::where('id', Auth::id())->with('user_profile')->first();
-
-                $userInput['full_name']            = $data['name'];
-                $userInput['address']              = $data['address'];
-                $userInput['share_profile']        = config('constant.inverse_share_profile.'.$data['share_profile']);
-                $userInput['loan_status']          = config('constant.inverse_loan_status.'.$data['loan_status']);
-                $userInput['first_name']           = $data['first_name'];
-                $userInput['middle_name']          = $data['middle_name'];
-                $userInput['last_name']            = $data['last_name'];
-                $userInput['electronic_signature'] = $data['electronic_signature'];
-
-                if (UserProfile::where('id', $loggedInUser->user_profile->id)->update($userInput)) {
-
-                    $ifInterestExist = UserInterest::where('user_profile_id',
-                            $loggedInUser->user_profile->id)->forcedelete();
-                    foreach ($data['interest'] as $interest) {
-                        $userInterest = new UserInterest();
-
-                        $userInterest->user_profile_id = $loggedInUser->user_profile->id;
-                        $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
-                        $userInterest->save();
-                    }
-
-                    return redirect()->route('frontend.user.dashboard')->with('flash_success',
-                            'User updated successfully.');
+                if(!$loggedInUser->user_profile){
+                    $this->_createUser($request->all());
+                } else{
+                    $userInput['full_name']            = $data['name'];
+                    $userInput['address']              = $data['address'];
+                    $userInput['share_profile']        = config('constant.inverse_share_profile.'.$data['share_profile']);
+                    $userInput['loan_status']          = config('constant.inverse_loan_status.'.$data['loan_status']);
+                    $userInput['first_name']           = $data['first_name'];
+                    $userInput['middle_name']          = $data['middle_name'];
+                    $userInput['last_name']            = $data['last_name'];
+                    $userInput['electronic_signature'] = $data['electronic_signature'];
+                    UserProfile::where('id', $loggedInUser->user_profile->id)->update($userInput);
                 }
-            }
+                $loggedInUser = User::where('id', Auth::id())->with('user_profile')->first();
+                UserInterest::where('user_profile_id',$loggedInUser->user_profile->id)->forcedelete();
+                foreach ($data['interest'] as $interest) {
+                    $userInterest = new UserInterest();
+                    $userInterest->user_profile_id = $loggedInUser->user_profile->id;
+                    $userInterest->interest_type   = config('constant.inverse_interests.'.$interest);
+                    $userInterest->save();
+                }
 
-            if ($data['user_type'] == config('constant.user_type.2')) {
+                return redirect()->route('frontend.user.dashboard')->with('flash_success',
+                        'User updated successfully.');
+            } else if ($data['user_type'] == config('constant.user_type.2')) {
 
                 $loggedInUser = User::where('id', Auth::id())->with('business_profile')->first();
-
+                if(!$loggedInUser->business_profile){
+                    $this->_createBusinessUser($request->all());
+                } else{
                 $businessInput['company_name']    = $data['company_name'];
                 $businessInput['company_address'] = $data['company_address'];
                 $businessInput['company_website'] = $data['company_website'];
                 $businessInput['industry_id']     = $data['industry'];
                 $businessInput['area_of_service'] = $data['area_of_service'];
 
-                if (BusinessProfile::where('id',
-                        $loggedInUser->business_profile->id)->update($businessInput)) {
-                    if ($data['services']) {
-                        foreach ($data['services'] as $service) {
-                            SubscribeServices::where('user_id',Auth::id())->where('service_id', $service)->forcedelete();
-                            $subscribeServices             = new SubscribeServices;
-                            $subscribeServices->service_id = $service;
-                            $subscribeServices->user_id    = Auth::id();
-                            $subscribeServices->save();
-                        }
-                    }
-
-                    return redirect()->route('frontend.user.dashboard')->with('flash_success',
-                            'User updated successfully.');
+                BusinessProfile::where('id',$loggedInUser->business_profile->id)->update($businessInput);
                 }
+                if ($data['services']) {
+                    foreach ($data['services'] as $service) {
+                        SubscribeServices::where('user_id',Auth::id())->where('service_id', $service)->forcedelete();
+                        $subscribeServices             = new SubscribeServices;
+                        $subscribeServices->service_id = $service;
+                        $subscribeServices->user_id    = Auth::id();
+                        $subscribeServices->save();
+                    }
+                }
+
+                return redirect()->route('frontend.user.dashboard')->with('flash_success','User updated successfully.');
+               
             }
         }
 
-        return view('frontend.user.profile_edit', ['user' => $user]);
+        return view('frontend.user.profile_edit', ['user' => Auth::user()]);
     }
-
+    private function _createBusinessUser($data){
+        $businessProfile = new BusinessProfile();
+        $businessProfile->user_id = Auth::id();
+        $businessProfile->company_name    = $data['company_name'];
+        $businessProfile->company_address = $data['company_address'];
+        $businessProfile->company_website = $data['company_website'];
+        $businessProfile->industry_id     = $data['industry'];
+        $businessProfile->area_of_service = config('constant.inverse_area_of_service.'.$data['area_of_service']);
+        $businessProfile->save();
+    }
+    private function _createUser($data){
+        $userProfile = new UserProfile();
+        $userProfile->user_id              = Auth::id();
+        $userProfile->full_name            = $data['name'];
+        $userProfile->address              = $data['address'];
+        $userProfile->share_profile        = config('constant.inverse_share_profile.'.$data['share_profile']);
+        $userProfile->loan_status          = config('constant.inverse_loan_status.'.$data['loan_status']);
+        $userProfile->first_name           = $data['first_name'];
+        $userProfile->middle_name          = $data['middle_name'];
+        $userProfile->last_name            = $data['last_name'];
+        $userProfile->electronic_signature = $data['electronic_signature'];
+        $userProfile->save();
+    }
     public function profileImage(Request $request)
     {
         $this->validate($request,

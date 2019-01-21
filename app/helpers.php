@@ -371,7 +371,7 @@ function offerCount()
 function getFullName($user = null)
 {
     $user = $user ?? Auth::User();
-    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name;
+    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name??"NA";
     return ucfirst($name);
 }
 

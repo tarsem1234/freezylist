@@ -46,7 +46,7 @@ class UpdateRegisterRequest extends Request
                 'share_profile' => 'required',
                 'loan_status' => 'required',
                 'first_name' => 'required',
-                'middle_name' => 'required',
+//                'middle_name' => 'required',
                 'last_name' => 'required',
                 'electronic_signature' => 'required',
             ];

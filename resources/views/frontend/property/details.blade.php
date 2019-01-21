@@ -195,7 +195,7 @@
         <div class="col-sm-12 img-map">
             <!--<div id="map"></div>-->
             <iframe width="100%" height="100%" frameborder="0" style="border:0"
-                    src="https://www.google.com/maps/embed/v1/place?key=<?= env('GOOGLE_MAP_API_KEY') ?>&q={{$property->street_address}}" allowfullscreen>
+                    src="https://www.google.com/maps/embed/v1/place?key=<?= env('GOOGLE_MAP_API_KEY') ?>&q={{$property->street_address . ', ' .getCityName($property->city_id).', '.findState($property->state_id)}}" allowfullscreen>
             </iframe>
         </div>
     </div>

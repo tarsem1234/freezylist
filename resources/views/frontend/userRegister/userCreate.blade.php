@@ -154,19 +154,19 @@
                                 <h4 class="">Full (Legal) Name:</h4>
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true">
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true" placeholder="First Name">
                                 @if(count($errors->get('first_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="mname" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="" aria-required="true" required="true">
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="" placeholder="Middle Name" >
                                 @if(count($errors->get('middle_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true" placeholder="Last Name">
                                 @if(count($errors->get('last_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
                                 @endif
@@ -220,10 +220,8 @@ $(document).ready(function () {
     $('#fname, #lname, #mname').bind('keypress', testInput);
 
     $(document).on('click', '.rc-anchor-center-container', function () {
-        console.log('2');
         var attr = $(this).attr('aria-disabled');
         if (attr == false) {
-            console.log('diksha');
         } else {
 
         }
@@ -322,6 +320,7 @@ $(document).ready(function () {
         $('#state').val('');
         $('#city').val('');
     });
+    $('select').select2();
 });
 
 $(document).on("change", "#fname, #mname, #lname", function () {
@@ -339,7 +338,7 @@ google.maps.event.addDomListener(window, 'load', function () {
     };
      var countyName = null;
      var stateName = null;
-    var places = new google.maps.places.Autocomplete(place_loc, options, countyName);
+    var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#postal_code').val('');
@@ -372,10 +371,8 @@ google.maps.event.addDomListener(window, 'load', function () {
 
         // if county empty then remove class disable code
         if ($("#county").val() === "") {
-            console.log("empty");
             $("#county").removeClass("not-allow");
         } else if ($("#county").val() !== "") {
-            console.log("ne");
             $("#county").addClass("not-allow");
         }
         var getCounties = $('#county').attr('data-get_counties');

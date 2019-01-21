@@ -38,7 +38,15 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+
+                            <?php if (isset($business)) { ?>
+                                <input type="hidden" name="savedTime" value="{{ $business->created_at }}">
+                                <input type="hidden" name="code" value="{{ $business->confirmation_code }}">
+                                {{ Form::email('email', $business->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } else { ?>
+                                {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } ?>
+
                             @if(count($errors->get('email')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
                             @endif

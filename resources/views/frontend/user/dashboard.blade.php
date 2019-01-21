@@ -40,7 +40,7 @@
                                 </div>
                             </div>
                         </div>
-                        @if(isset($user->user_profile) && $user->user_profile)
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id')))
                         <div class="col-md-8 col-lg-8 col-sm-12 col-xs-12">
                             <div class="row">
                                 <div class="table-responsive">
@@ -53,7 +53,7 @@
                                                 </tr>
                                                 <tr>
                                                     <th width="30%"><span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>Email</th>
-                                                    @if($logged_in_user->phone_no)
+                                                    @if($logged_in_user->email)
                                                     <td width="50%">{{ $logged_in_user->email }}</td>
                                                     @else
                                                     <td width="50%">NA</td>
@@ -69,10 +69,8 @@
                                                 </tr>
                                                 <tr>
                                                     <th width="30%"><span><i class="fa fa-paper-plane-o" aria-hidden="true"></i>Address</th>
-                                                    @if(isset($user->user_profile))
+                                                    @if(isset($user->user_profile) && $user->user_profile)
                                                     <td width="50%">{{ $user->user_profile->address }}</td>
-                                                    @elseif(isset($user->user_profile))
-                                                    <td width="50%">{{ $user->business_profile->address }}</td>
                                                     @else
                                                     <td width="50%">NA</td>
                                                     @endif
@@ -84,14 +82,14 @@
                             </div>
                         </div>
                         @endif
-                        <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12 button-div <?= (isset($user->user_profile) && $user->user_profile) ? 'user_related_class' : ''; ?>">
-                            @if(isset($user->business_profile) && $user->business_profile)
+                        <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12 button-div <?= (in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id'))) ? 'user_related_class' : ''; ?>">
+                            @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
                                 <a class="edit-button" href="{{ route("frontend.userReviews", $user->id) }}" id="read_user_review">Read User Review</a>
                             @endif
                             <a class="change-button" href="{{ route('frontend.password.edit') }}">Change Password</a>
                             <a class="edit-button" href="{{ route('frontend.profile.edit',$user->id) }}">Edit Information</a>
                         </div>
-                        @if(isset($user->business_profile) && $user->business_profile)
+                        @if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
                         <div class="info-wraper">
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 account-info">
                                 <div class="row account-info-left">
@@ -105,7 +103,7 @@
                                                 </tr>
                                                 <tr>
                                                     <th width="30%"><span><i class="fa fa-envelope-o" aria-hidden="true"></i></span>Email</th>
-                                                    @if($logged_in_user->phone_no)
+                                                    @if($logged_in_user->email)
                                                     <td width="50%">{{ $logged_in_user->email }}</td>
                                                     @else
                                                     <td width="50%">NA</td>
@@ -121,10 +119,8 @@
                                                 </tr>
                                                 <tr>
                                                     <th width="30%"><span><i class="fa fa-paper-plane-o" aria-hidden="true"></i>Address</th>
-                                                    @if(isset($user->user_profile))
-                                                    <td width="50%">{{ $user->user_profile->address }}</td>
-                                                    @elseif(isset($user->user_profile))
-                                                    <td width="50%">{{ $user->business_profile->address }}</td>
+                                                    @if(isset($user->business_profile) && $user->business_profile)
+                                                    <td width="50%">{{ $user->business_profile->company_address }}</td>
                                                     @else
                                                     <td width="50%">NA</td>
                                                     @endif

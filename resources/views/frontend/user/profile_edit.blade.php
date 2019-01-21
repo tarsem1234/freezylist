@@ -2,7 +2,15 @@
 @if($user->user_profile)
 @section ('title', ('User-Profile'))
 @endif
-@if($user->business_profile)
+<?php
+    $isUser = false;
+    $isBusiness = false;
+if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id'))){
+    $isBusiness = true;
+}elseif(in_array(config('constant.inverse_user_type.User'), array_column($user->roles->toArray(), 'id'))){
+    $isUser = true;
+} ?>
+@if(in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id')))
 @section ('title', ('Business-Profile'))
 @endif
 @section('after-styles')
@@ -52,33 +60,32 @@
                                 <div class="hidden" id="image-response"></div>
                             </div>
                             {{ Form::open(['route' => ['frontend.profileUpdateSave'], 'class' => 'form-horizontal update-form', 'role' => 'form', 'method' => 'post']) }}
-                            @if($user->user_profile)
+                             @if(isset($isUser) && $isUser)
                             {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                             @endif
-                            @if($user->business_profile)
+                             @if(isset($isBusiness) && $isBusiness)
                             {{ Form::hidden('user_type', config('constant.user_type.2')) }} 
                             @endif
-                            @if($user->user_profile)
+                             @if(isset($isUser) && $isUser)
                             <div class="form-group">
                                 <h4 class="control-label">Name</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" minlength="1" maxlength="50" id="name" name="name" value="{{ $user->user_profile->full_name }}" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter the name" minlength="1" maxlength="50" id="name" name="name" value="{{ $user->user_profile->full_name??"" }}" aria-required="true">
                                 </div>
                             </div>
                             @endif
-                            @if($user->business_profile)
+                            @if($isBusiness)
                             <div class="form-group">
                                 <h4 class="control-label">Company Name</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" data-rule-required="true" id="bcompany" name="company_name" value="{{ $user->business_profile->company_name }}" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" id="bcompany" name="company_name" value="{{ $user->business_profile->company_name??"" }}" aria-required="true">
                                 </div>
-
                             </div>
                             @endif
                             <div class="form-group">
                                 <h4 class="control-label">Email</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" id="email" data-rule-required="true" data-rule-email="true" data-msg-required="Please enter email" name="email" value="{{ $user->email }}" readonly="readonly" aria-required="true">
+                                    <input type="text" class="form-control" id="email" data-rule-required="true" data-rule-email="true" data-msg-required="Please enter email" name="email" value="{{ $user->email??"" }}" readonly="readonly" aria-required="true">
                                 </div>
                             </div>
                             <div class="form-group">
@@ -132,7 +139,7 @@
                                     @endif
                                 </div>
                             </div>
-                            @if(isset($user->user_profile->address))
+                            @if(isset($isUser) && $isUser)
                             <div class="form-group">
                                 <h4 class=" control-label">Address</h4>
                                 <div class="">
@@ -140,11 +147,11 @@
                                 </div>
                             </div>
                             @endif
-                            @if(isset($user->business_profile))
+                            @if(isset($isBusiness) && $isBusiness)
                             <div class="form-group">
                                 <h4 class="control-label">Company Address</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter your company address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address }}" aria-required="true">
+                                    <input type="text" class="form-control" data-rule-required="true" data-msg-required="Please enter your company address" id="company_address" name="company_address" value="{{ $user->business_profile->company_address??"" }}" aria-required="true">
                                     @if(count($errors->get('company_address')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('company_address'))}}</span>
                                     @endif
@@ -153,7 +160,7 @@
                             <div class="form-group">
                                 <h4  class="control-label">Company Website</h4>
                                 <div class="">
-                                    <input type="text" class="form-control" id="burl" required name="company_website" value="{{ $user->business_profile->company_website }}">
+                                    <input type="text" class="form-control" id="burl" required name="company_website" value="{{ $user->business_profile->company_website??"" }}">
                                     @if(count($errors->get('company_website')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
                                     @endif
@@ -169,15 +176,15 @@
                                     @endif
                                 </div>
                             </div>
-                            @if(isset($user->business_profile))
+                            @if(isset($isBusiness) && $isBusiness)
                             <div class="form-group industry-selection">
                                 <h4 class="control-label">Industry:</h4>
                                     <div class="select formField">
                                         <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true" required>
                                             <option value="">Select Industry</option>
-                                            @foreach($allIndustries as $key => $ind)
-                                            <option value="{{ $ind->id }}" <?= ($user->business_profile->industry_id == $ind->id) ? "selected='selected'" : ""; ?>>{{ $ind->industry }}</option>
-                                            @endforeach
+                                                @foreach($allIndustries as $key => $ind)
+                                                    <option value="{{ $ind->id }}" <?= (isset($user->business_profile) && $user->business_profile && $user->business_profile->industry_id == $ind->id) ? "selected='selected'" : ""; ?>>{{ $ind->industry }}</option>
+                                                @endforeach
                                         </select>
                                         @if(count($errors->get('industry')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('industry'))}}</span>
@@ -194,13 +201,15 @@
                                         <div id="services-checkboxes" class="">
                                             <select class="form-control" name="services[]" multiple="multiple" id="services" required placeholder="Please select any option" style="padding:8px" required>
                                                 <option value="">Select Service</option>
-                                                @foreach($industry->services as $service)
-                                                    <option value="{{ $service->id }}" <?php if(count($user->subscribeServices) > 0) { 
-                                                        foreach($user->subscribeServices as $subscribeService){ 
-                                                            if($subscribeService->service_id == $service->id) { 
-                                                            echo "selected='selected'";
-                                                     } } } ?> >{{ $service->service }}</option>
-                                                @endforeach
+                                                @if(isset($industry) && !empty($industry))
+                                                    @foreach($industry->services as $service)
+                                                        <option value="{{ $service->id }}" <?php if(count($user->subscribeServices) > 0) {
+                                                            foreach($user->subscribeServices as $subscribeService){
+                                                                if($subscribeService->service_id == $service->id) {
+                                                                echo "selected='selected'";
+                                                         } } } ?> >{{ $service->service }}</option>
+                                                    @endforeach
+                                                @endif
                                             </select>
                                             @if(count($errors->get('services')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('services'))}}</span>
@@ -214,7 +223,7 @@
                                 <select class="form-control valid" id="areaOfService" name="area_of_service" required data-msg-required="Please select Miles">
                                     <option value="">Select Area of service</option>
                                     @foreach(config('constant.area_of_service') as $key=>$area)
-                                    <option value="{{ $key }}" <?= ($user->business_profile->area_of_service == $key) ? "selected='selected'" : ""; ?>>{{ $area }}</option>
+                                    <option value="{{ $key }}" <?= (isset($user->business_profile) && $user->business_profile && $user->business_profile->area_of_service == $key) ? "selected='selected'" : ""; ?>>{{ $area }}</option>
                                     @endforeach
                                 </select>
                                 @if(count($errors->get('area_of_service')) > 0)
@@ -223,7 +232,7 @@
                             </div>
                             @endif
 
-                            @if(isset($user->user_profile))
+                            @if(isset($isUser) && $isUser)
                             <div class="form-group">
                                 <div class="">
                                     <div class="checkbox">
@@ -231,9 +240,11 @@
                                         @foreach(config('constant.interests') as $key=>$interest)
                                         <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox"
                                         <?php
-                                        foreach ($user->user_profile->user_interests as $savedInterest) {
-                                            if ($key == $savedInterest->interest_type) {
-                                                ?> checked="checked" <?php
+                                        if(isset($user->user_profile) && $user->user_profile){
+                                            foreach ($user->user_profile->user_interests as $savedInterest) {
+                                                if ($key == $savedInterest->interest_type) {
+                                                    ?> checked="checked" <?php
+                                                       }
                                                    }
                                                }
                                                ?>value="{{$interest}}">
@@ -247,7 +258,7 @@
                                     <h4>Share Profile </h4>
                                     @foreach(config('constant.share_profile') as $key=>$share)
                                     <input type="radio" id="share{{$key+1}}" name="share_profile" <?php
-                                    if ($key == $user->user_profile->share_profile) {
+                                    if (isset($user->user_profile) && $user->user_profile && $key == $user->user_profile->share_profile) {
                                         ?> checked="checked" <?php } ?> value="{{$share}}">
                                     <label for="share{{$key+1}}">{{$share}}</label>
                                     @endforeach
@@ -259,7 +270,7 @@
                                     <h4>Loan Status </h4>
                                     @foreach(config('constant.loan_status') as $key=>$status)
                                     <input type="radio" id="status{{$key+1}}" name="loan_status" <?php
-                                    if ($key == $user->user_profile->loan_status) {
+                                    if (isset($user->user_profile) && $user->user_profile && $key == $user->user_profile->loan_status) {
                                         ?> checked="checked" <?php } ?>   value="{{$status}}">
                                     <label for="status{{$key+1}}">Not approved</label>
                                     @endforeach
@@ -279,20 +290,20 @@
                                 </div>
                                 <div class="row"> 
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="fname" maxlength="50" minlength="1" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name }}"  aria-required="true">
+                                        <input type="text" class="form-control" id="fname" maxlength="50" minlength="1" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="{{ $user->user_profile->first_name??"" }}"  aria-required="true">
                                     </div>
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="mname"  maxlength="50" minlength="1" name="middle_name" data-rule-required="true" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name }}" aria-required="true">
+                                        <input type="text" class="form-control" id="mname"  maxlength="50" minlength="1" name="middle_name" data-msg-required="Enter middle name" value="{{ $user->user_profile->middle_name??"" }}" >
                                     </div>
                                     <div class="col-sm-4 col-xs-12">
-                                        <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true"  maxlength="50" minlength="1" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name }}" aria-required="true">
+                                        <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true"  maxlength="50" minlength="1" data-msg-required="Enter last name" value="{{ $user->user_profile->last_name??"" }}" aria-required="true">
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <h4 for="inputEmail3" class="control-label">Signature:</h4>
                                 <div class="">
-                                    <input type="text" class="form-control valid" name="electronic_signature" id="signature" readonly="readonly" value="{{ $user->user_profile->electronic_signature}}" aria-invalid="false">
+                                    <input type="text" class="form-control valid" name="electronic_signature" id="signature" readonly="readonly" value="{{ $user->user_profile->electronic_signature??""}}" aria-invalid="false">
                                 </div>
                             </div>
                             @endif
@@ -316,7 +327,7 @@
 @endsection
 @section('after-scripts')
 <script>
-$('select').select2();
+
 // jquery validation
 $('form').validate({
     rules: {
@@ -466,6 +477,8 @@ $(document).ready(function () {
     $("#postal_code").change(function () {
         $("#formatted_address").val('');
     });
+    $('select').select2();
+        $('#county').val("{{$user->county??''}}");
 //    $('#areaOfService').val("{{ $user->business_profile->area_of_service??''}}");
 });
 google.maps.event.addDomListener(window, 'load', function () {
@@ -474,7 +487,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         componentRestrictions: {'country': 'us'},
         types: ['(regions)'] // (cities)
     };
-    var places = new google.maps.places.Autocomplete(place_loc, options);
+    var countyName = null;
+    var stateName = null;
+    var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#postal_code').val('');
@@ -499,26 +514,45 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
                 if (type == "administrative_area_level_1") {
                     $('#state').val(component.long_name);
+                    stateName = component.long_name;
                 }
                 if (type == 'postal_code') {
                     $('#postal_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
-                    $('#county').val(component.long_name);
+                    countyName = component.long_name;
                 }
             });
         });
 
         // if county empty then remove class disable code
         if ($("#county").val() === "") {
-            console.log("empty");
             $("#county").removeAttr("readonly");
         } else if ($("#county").val() !== "") {
-            console.log("ne");
             $("#county").attr("readonly", "readonly");
-        }
-        ;
+        };
+        var getCounties = $('#county').attr('data-get_counties');
+        $.ajax({
+            type: "get",
+            url: getCounties,
+            data: {
+                state: stateName,
+                county: countyName
+            },
+            success: function (response) {
+                $('#county').prop('disabled',false);
+                $('#county').children('option').remove();
+                $('#county').append($('<option value>Select County</option>'));
+                $.each(response.counties, function (i, item) {
+                    $('#county').append($('<option>', {
+                        value: i,
+                        text : i
+                    }));
+                });
+            }
+        });
     });
+    $('select').select2();
 });
 $(document).on('click', '.file-upload__input', function () {
     $(this).prev('.files').trigger('click');

@@ -99,7 +99,7 @@ class MessageController extends Controller
     {
         $user = User::find($id);
         if ($user) {
-            return view('frontend.network_portal.reviews', ['ratings' => $user->ratings]);
+            return view('frontend.network_portal.reviews', ['ratings' => $user->ratings()->paginate(config('constant.common_pagination'))]);
         }
         return redirect()->back()->withFlashDanger("User not found");
     }

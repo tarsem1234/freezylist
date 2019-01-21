@@ -67,6 +67,7 @@
                                     @endforelse
                                 </tbody>
                             </table>
+                            {{ $ratings->links() }}
                         </div>
                     </div>
                 </div>

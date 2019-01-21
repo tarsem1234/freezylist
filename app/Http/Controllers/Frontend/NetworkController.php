@@ -125,8 +125,10 @@ class NetworkController extends Controller
                 $query->where('industry_id', $request->industry);
             });
         }
-        $searchResult = $search->latest()->paginate($request->limit);
-
+        if($request->limit){ $searchResult = $search->latest()->paginate($request->limit);
+        } else{
+            $searchResult = $search->latest()->paginate(config('constant.common_pagination'));
+        }
         if ($userType == config('constant.user_type.3')) {
             return view('frontend.network_portal.social', compact('states', 'request'))->with(['search' => $searchResult]);
             ;
