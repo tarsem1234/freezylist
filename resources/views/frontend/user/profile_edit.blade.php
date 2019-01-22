@@ -66,6 +66,8 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                              @if(isset($isBusiness) && $isBusiness)
                             {{ Form::hidden('user_type', config('constant.user_type.2')) }} 
                             @endif
+                            <input type="hidden" name="latitude" id="latitude" value="">
+                            <input type="hidden" name="longitude" id="longitude" value="">
                              @if(isset($isUser) && $isUser)
                             <div class="form-group">
                                 <h4 class="control-label">Name</h4>

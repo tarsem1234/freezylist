@@ -346,6 +346,10 @@ google.maps.event.addDomListener(window, 'load', function () {
         $('#city').val('');
         var place = places.getPlace();
         var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
         var mesg = "Address: " + address;
 //        $('#formatted_address').val(address);
         var address_components = place.address_components;
@@ -389,7 +393,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                 $('#county').append($('<option value>Select County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
-                        value: item,
+                        value: i,
                         text : i
                     }));
                 });

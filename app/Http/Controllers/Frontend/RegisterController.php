@@ -217,6 +217,12 @@ class RegisterController extends Controller
         $input['city']              = $data['city'];
         $input['phone_no']          = $data['phone_no'];
         $input['zip_code']          = $data['zip_code'];
+        if(isset($data['longitude']) && $data['longitude']){
+            $input['longitude'] = $data['longitude'];
+        }
+        if(isset($data['latitude']) && $data['latitude']){
+            $input['latitude'] = $data['latitude'];
+        }
         $input['status']            = 1;
         $input['confirmed']         = 1;
 
@@ -277,9 +283,6 @@ class RegisterController extends Controller
             }
             $allIndustries = Industry::get();
         }
-//        dump($user->toArray());
-//        dump($allIndustries->toArray());
-//        dd($industry->toArray());
         return view('frontend.user.profile_edit')->with(compact('user', 'state',
                     'allIndustries', 'industry','counties'));
     }
@@ -288,11 +291,9 @@ class RegisterController extends Controller
     {
         $data       = $request->all();
         $checkState = State::where('state', $data['state'])->first();
-
         if (!$checkState) {
             return redirect()->back()->with('flash_danger', 'State not found.');
         }
-
         if ($data['password'] && $data['password_confirmation']) {
             $this->validate($request,
                 [
@@ -300,17 +301,19 @@ class RegisterController extends Controller
             ]);
             $input['password'] = bcrypt($data['password']);
         }
-
         $input['state_id'] = $checkState['id'];
         $input['zip_code'] = $data['zip_code'];
         $input['county']   = $data['county'];
         $input['city']     = $data['city'];
         $input['phone_no'] = $data['phone_no'];
-
+        if(isset($data['longitude']) && $data['longitude']){
+            $input['longitude'] = $data['longitude'];
+        }
+        if(isset($data['latitude']) && $data['latitude']){
+            $input['latitude'] = $data['latitude'];
+        }
         if (User::where('id', Auth::id())->update($input)) {
-
             if ($data['user_type'] == config('constant.user_type.3')) {
-
                 $loggedInUser = User::where('id', Auth::id())->with('user_profile')->first();
                 if(!$loggedInUser->user_profile){
                     $this->_createUser($request->all());

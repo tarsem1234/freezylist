@@ -61,7 +61,6 @@ class NetworkController extends Controller
             })->whereHas('roles', function($query) {
                 $query->where('name', config('constant.user_type.3'));
             })->with(['roles', 'user_profile']);
-            ;
         } else if ($userType == config('constant.user_type.2')) {
             $search->whereHas('business_profile')
                     ->whereHas('roles', function($query) {

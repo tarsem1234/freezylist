@@ -403,7 +403,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                 $('#county').append($('<option value>Select County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
-                        value: item,
+                        value: i,
                         text : i
                     }));
                 });
