@@ -1103,9 +1103,12 @@ class PropertyController extends Controller
             $fileContents = str_replace(array("\n", "\r", "\t"), '', $details);
             $fileContents = trim(str_replace('"', "'", $fileContents));
             $simpleXml = simplexml_load_string($fileContents);
-//            dump($request->all());
-//            dump($militaryBase);
-//            dd($simpleXml);
+            if($simpleXml->status == 'REQUEST_DENIED'){
+                if ($rent) {
+                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                }
+                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+            }
             
             $loggedInLongitude = $simpleXml->result->geometry->location->lng;
             $loggedInLatitude = $simpleXml->result->geometry->location->lat;

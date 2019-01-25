@@ -281,7 +281,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
 
                             <div class="form-group">
                                 <div class="">
-                                    <p class="no-padding">(Please enter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                                    <p class="no-padding">(Please enter your full name as it appears on your drivers license - will be used in Official Contracts)</p>
                                 </div>
                             </div>
                             <div class="form-group">
