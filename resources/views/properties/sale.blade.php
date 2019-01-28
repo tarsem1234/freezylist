@@ -71,7 +71,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>County <span style="color: Red;"> * </span></h4>
-                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
                                         <option value="" >Select County</option>
                                         <?php if(isset($counties) && count($counties) > 0){
                                             foreach($counties as $count){ ?>
@@ -92,7 +92,7 @@
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="street_address">Street Address <span style="color: Red;"> * </span></h4>
-                                    <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
+                                    <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true" required>
                                     @if(count($errors->get('street_address')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('street_address'))}}</span>
                                     @endif
@@ -679,8 +679,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
-
-
     });
 
 

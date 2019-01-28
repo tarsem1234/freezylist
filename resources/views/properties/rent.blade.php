@@ -56,7 +56,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>State</h4>
-                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true">
+                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true" required>
                                     <input type="hidden" id="district-route-name" data-district_route_name="{{ route('frontend.schoolDistrict') }}" value="">
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
@@ -66,7 +66,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>City</h4>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true">
+                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true"  required>
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -75,7 +75,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>County <span style="color: Red;"> * </span></h4>
-                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}">
+                                    <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}"  required>
                                         <option value="" >Select County</option>
                                         <?php if(count($counties) > 0){
                                             foreach($counties as $count){ ?>
@@ -97,7 +97,7 @@
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="street_address">Street Address <span style="color:red"> * (without city/state/zip)</span></h4>
-                                    <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true">
+                                    <input type="text" class="form-control" id="street_address" value="{{$property->street_address??""}}" name="street_address" aria-required="true"  required>
                                     @if(count($errors->get('street_address')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('street_address'))}}</span>
                                     @endif

@@ -19,7 +19,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
 <style>#editprofile{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
-<div class="dashboard-page profile-view edit-rofile-page">    
+<div class="dashboard-page profile-view edit-rofile-page">
     <div class="container">
         <div class="content">
             @include('frontend.includes.sidebar')
@@ -122,8 +122,8 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                             </div>
                             <div class="form-group">
                                 <h4 class="control-label">County</h4>
-                                <div class="">
-                                    <select id="county" class="form-control"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
+                                <div class="select-error">
+                                    <select id="county" class="form-control not-allow" name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
                                         <option value="" >Select County</option>
                                         <?php if(isset($counties) && count($counties) > 0){
                                             foreach($counties as $count){ ?>
@@ -132,6 +132,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                                     </select>
                                 </div>
                             </div>
+                           
                             <div class="form-group">
                                 <h4 class="control-label">City</h4>
                                 <div class="">
@@ -194,8 +195,6 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                                     </div>
                                     <div class="select__arrow"></div>
                             </div><!--form-group-->
-
-
                             <div class="form-group">
                                 <h4 class="control-label">Services:</h4>
                                 <div class="" id="businesssignup-checkbox">
@@ -325,7 +324,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
 </div><!--container-->
 </div><!--dashboard-->
 
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?v=3&sensor=true&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
 @endsection
 @section('after-scripts')
 <script>
@@ -384,15 +383,17 @@ $('form').validate({
         area_of_service: "Please select miles"
     },
     errorPlacement: function (error, element) {
-        if (element.is("select.form-control"))
+        if (element.is(":radio"))
         {
-            error.appendTo(element.parents('.formField'));
+            error.appendTo(element.parents('.rent-radio'));
+        } else if (element.is("select.form-control"))
+        {
+            error.appendTo(element.parents('.select-error'));
         } else
-        { // This is the default behavior
+        {
             error.insertAfter(element);
         }
     }
-
 });
 $(document).ready(function () {
     $('.update-form').validate();
@@ -498,61 +499,63 @@ google.maps.event.addDomListener(window, 'load', function () {
         $('#state').val('');
         $('#city').val('');
         var place = places.getPlace();
-        var address = place.formatted_address;
-        var latitude = place.geometry.location.lat();
-        var longitude = place.geometry.location.lng();
-        var mesg = "Address: " + address;
-        mesg += "\nLatitude: " + latitude;
-        mesg += "\nLongitude: " + longitude;
-        $('#latitude').val(latitude);
-        $('#longitude').val(longitude);
-        var address_components = place.address_components;
-        //            console.log(place);
-        $.each(address_components, function (index, component, e) {
-            var types = component.types;
-            $.each(types, function (index, type) {
-                if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
-                    $('#city').val(component.long_name);
-                }
-                if (type == "administrative_area_level_1") {
-                    $('#state').val(component.long_name);
-                    stateName = component.long_name;
-                }
-                if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
-                }
-                if (type == 'administrative_area_level_2') {
-                    countyName = component.long_name;
+        if(place.name != ''){
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            var mesg = "Address: " + address;
+            mesg += "\nLatitude: " + latitude;
+            mesg += "\nLongitude: " + longitude;
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            var address_components = place.address_components;
+            //            console.log(place);
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
+                    if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
+                        $('#city').val(component.long_name);
+                    }
+                    if (type == "administrative_area_level_1") {
+                        $('#state').val(component.long_name);
+                        stateName = component.long_name;
+                    }
+                    if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        countyName = component.long_name;
+                    }
+                });
+            });
+
+            // if county empty then remove class disable code
+            if ($("#county").val() === "") {
+                $("#county").removeAttr("readonly");
+            } else if ($("#county").val() !== "") {
+                $("#county").attr("readonly", "readonly");
+            };
+            var getCounties = $('#county').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCounties,
+                data: {
+                    state: stateName,
+                    county: countyName
+                },
+                success: function (response) {
+                    $('#county').prop('disabled',false);
+                    $('#county').children('option').remove();
+                    $('#county').append($('<option value>Select County</option>'));
+                    $.each(response.counties, function (i, item) {
+                        $('#county').append($('<option>', {
+                            value: i,
+                            text : i
+                        }));
+                    });
                 }
             });
-        });
-
-        // if county empty then remove class disable code
-        if ($("#county").val() === "") {
-            $("#county").removeAttr("readonly");
-        } else if ($("#county").val() !== "") {
-            $("#county").attr("readonly", "readonly");
-        };
-        var getCounties = $('#county').attr('data-get_counties');
-        $.ajax({
-            type: "get",
-            url: getCounties,
-            data: {
-                state: stateName,
-                county: countyName
-            },
-            success: function (response) {
-                $('#county').prop('disabled',false);
-                $('#county').children('option').remove();
-                $('#county').append($('<option value>Select County</option>'));
-                $.each(response.counties, function (i, item) {
-                    $('#county').append($('<option>', {
-                        value: i,
-                        text : i
-                    }));
-                });
-            }
-        });
+        }
     });
     $('select').select2();
 });

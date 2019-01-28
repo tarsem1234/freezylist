@@ -92,7 +92,11 @@ $(document).ready(function () {
         $(".property-hidden").val(myarray);
         $(this).parent('.photo_holder').remove();
     });
-
+    $('#postal_code').keyup(function(){
+        $('#county').val('').trigger('change');
+        $('#state').val('');
+        $('#city').val('');
+    });
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
