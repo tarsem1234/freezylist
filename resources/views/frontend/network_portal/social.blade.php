@@ -179,7 +179,7 @@
     </div>
 <?php } elseif(isset($search) && count($search)==0) { ?>
 <div class="container no-network-search">
-    <h3 class="noprop">No Social Found.</h3>
+    <h3 class="noprop">No Social user Found matching your search.</h3>
 </div>
 <?php } ?>
 @endsection

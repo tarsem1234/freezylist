@@ -9,7 +9,6 @@ use App\Models\Network;
 use App\Models\Access\User\User;
 use Auth;
 use App\Models\{
-    ZipCode,
     Message,
     Recommendation
 };
@@ -33,107 +32,68 @@ class NetworkController extends Controller
 
     public function searchedSocialNetwork(Request $request)
     {
-        return $this->_searchedNetwork($request, config('constant.user_type.3'));
+        return $this->_searchedNetwork($request, config('constant.user_type.3'), 'frontend.network_portal.social');
     }
 
     public function searchedSupportNetwork(Request $request)
     {
-        return $this->_searchedNetwork($request, config('constant.user_type.2'));
+        return $this->_searchedNetwork($request, config('constant.user_type.2'), 'frontend.network_portal.support');
     }
 
-    private function _searchedNetwork(Request $request, $userType)
+    private function _searchedNetwork(Request $request, $userType, $viewPage)
     {
-        $states = state::get();
+        $search = $this->_searchNetworkUser($request, $userType);
+
         $haversine = null;
         if ($request->latitude && $request->longitude) {
-            $loggedInLatitude = $request->latitude;
-            $loggedInLongitude = $request->longitude;
 
-            $haversine = "( 3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
-                    * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
+            $haversine = "( 3958 * acos(cos(radians($request->latitude)) * cos(radians(latitude))
+                    * cos(radians(longitude) - radians($request->longitude)) + sin(radians($request->latitude))
                     * sin(radians(latitude))))";
         }
-        $search = User::where('id', '!=', Auth::id())->where('status', 1)->where('confirmed', 1);
 
-        if ($userType == config('constant.user_type.3')) {
-            $search->whereHas('user_profile', function($query1) {
-                $query1->where('share_profile', 1);
-            })->whereHas('roles', function($query) {
-                $query->where('name', config('constant.user_type.3'));
-            })->with(['roles', 'user_profile']);
-        } else if ($userType == config('constant.user_type.2')) {
-            $search->whereHas('business_profile')
-                    ->whereHas('roles', function($query) {
-                        $query->where('name', config('constant.user_type.2'));
-                    })->with(['roles', 'business_profile']);
-        }
-        if ($request->state && !$request->zip && !$request->radius && !$request->name) {
-            $search->where('state_id', $request->state);
-        }
-        if ($request->state && $request->zip && !$request->radius && !$request->name) {
-            $search->where('state_id', $request->state)->where('zip_code', $request->zip);
-        }
-        if ($request->state && !$request->zip && !$request->radius && $request->name) {
-            $search->where('state_id', $request->state);
-            if ($userType == config('constant.user_type.3')) {
-                $search->whereHas('user_profile', function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
-                });
-            } elseif ($userType == config('constant.user_type.2')) {
-                $search->whereHas('business_profile', function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
-                });
-            }
-        }
-        if ($request->state && $request->name && $request->zip && !$request->radius) {
-            $search->where('state_id', $request->state)
-                    ->where('zip_code', $request->zip);
-            if ($userType == config('constant.user_type.3')) {
-                $search->whereHas('user_profile', function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
-                });
-            } elseif ($userType == config('constant.user_type.2')) {
-                $search->whereHas('business_profile', function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
-                });
-            }
-        }
-        if ($request->state && $request->name && $request->zip && $request->radius) {
-            if ($userType == config('constant.user_type.3')) {
-                $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                        ->whereRaw("{$haversine} < ?", [$request->radius]);
-                $search->whereHas('user_profile', function($query) use($request) {
-                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
-                });
-            } elseif ($userType == config('constant.user_type.2')) {
-                $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
-                        ->whereRaw("{$haversine} < ?", [$request->radius]);
-                $search->whereHas('business_profile', function($query) use($request) {
-                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
-                });
-            }
-            $search->orWhere('zip_code', $request->zip);
-        }
-        if ($request->state && !$request->name && $request->zip && $request->radius) {
+        if ($request->zip && $request->radius) {
             $search->selectRaw("id,city,zip_code,county,state_id,image, {$haversine} AS distance")
                     ->whereRaw("{$haversine} < ?", [$request->radius]);
-            $search->orWhere('zip_code', $request->zip);
-        }
-        if ($request->industry) {
-            $search->whereHas('business_profile', function($query) use($request) {
-                $query->where('industry_id', $request->industry);
-            });
-        }
-        if($request->limit){ $searchResult = $search->latest()->paginate($request->limit);
-        } else{
-            $searchResult = $search->latest()->paginate(config('constant.common_pagination'));
-        }
-        if ($userType == config('constant.user_type.3')) {
-            return view('frontend.network_portal.social', compact('states', 'request'))->with(['search' => $searchResult]);
-            ;
+        } else if ($request->state && $request->zip && !$request->radius) {
+            $search->where('state_id', $request->state)->where('zip_code', $request->zip);
         } else {
-            return view('frontend.network_portal.support', compact('states', 'request'))->with(['search' => $searchResult]);
+            $search->where('state_id', $request->state);
         }
+
+        $states = state::get();
+        $searchResult = $search->latest()->paginate($request->limit ? $request->limit : config('constant.common_pagination'));
+
+        return view($viewPage, compact('states', 'request'))->with(['search' => $searchResult]);
+    }
+
+    private function _searchNetworkUser($request, $userType)
+    {
+        $search = User::where('id', '!=', Auth::id())->where('status', 1)->where('confirmed', 1);
+        if ($userType == config('constant.user_type.3')) {
+
+            $search->whereHas('user_profile', function($query) use($request) {
+                $query->where('share_profile', config('constant.inverse_share_profile.Yes'));
+                if ($request->name) {
+                    $query->where('full_name', 'LIKE', '%' . $request->name . '%');
+                }
+            })->whereHas('roles', function($query) {
+                $query->where('name', config('constant.user_type.3'));
+            })->with(['user_profile']);
+        } else {
+
+            $search->whereHas('business_profile', function($query) use($request) {
+                if ($request->name) {
+                    $query->where('company_name', 'LIKE', '%' . $request->name . '%');
+                }
+                if ($request->industry) {
+                    $query->where('industry_id', $request->industry);
+                }
+            })->whereHas('roles', function($query) {
+                $query->where('name', config('constant.user_type.2'));
+            })->with(['business_profile']);
+        }
+        return $search;
     }
 
     public function myNetwork()
@@ -157,18 +117,20 @@ class NetworkController extends Controller
                             ->with(['user_profile' => function($query) {
                                     $query->with('user_interests');
                                 }])->first();
-            $network = Network::where(function($query) use($id) {
-                        $query->where('from_user_id', Auth::id())
-                                ->where('to_user_id', $id);
-                    })->orWhere(function($query) use($id) {
-                        $query->where('from_user_id', $id)
-                                ->where('to_user_id', Auth::id());
-                    })->first();
+            if (!empty($user)) {
+                $network = Network::where(function($query) use($id) {
+                            $query->where('from_user_id', Auth::id())
+                                    ->where('to_user_id', $id);
+                        })->orWhere(function($query) use($id) {
+                            $query->where('from_user_id', $id)
+                                    ->where('to_user_id', Auth::id());
+                        })->first();
 
-            $userRating = $user->ratings()->where('from_user_id', Auth::id())->first();
-            $recommended = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
-            $recommendations = Recommendation::where(['user_id' => $id])->get()->count();
-            return view('frontend.network_portal.user_details', compact('user', 'network', 'allowedToRate', 'userRating', 'recommended', 'recommendations'));
+                $userRating = $user->ratings()->where('from_user_id', Auth::id())->first();
+                $recommended = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
+                $recommendations = Recommendation::where(['user_id' => $id])->get()->count();
+                return view('frontend.network_portal.user_details', compact('user', 'network', 'allowedToRate', 'userRating', 'recommended', 'recommendations'));
+            }
         }
         return redirect()->back();
     }
@@ -191,7 +153,6 @@ class NetworkController extends Controller
 
                     return redirect()->back()->withFlashSuccess('Add request sent successfully.');
                 }
-//        dd($user->toArray());
             }
         }
         return redirect()->back()->withFlashSuccess('Request already sent.');

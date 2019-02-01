@@ -35,7 +35,6 @@ class RegisterController extends Controller
         if (Auth::check()) {
             $user = User::where('id', Auth::id())->with('user_profile',
                     'business_profile')->first();
-//            dump($user->toArray());
 
             return view('frontend.userRegister.profile_view', compact('user'));
         }
@@ -51,7 +50,6 @@ class RegisterController extends Controller
             $user = User::where('confirmation_code', $request->code)->where('created_at',
                     $request->time)->first();
             if ($user) {
-
                 return view('frontend.userRegister.userCreate', compact('user'));
             } else {
 
@@ -66,8 +64,8 @@ class RegisterController extends Controller
 
     public function businessCreate(Request $request)
     {
-        $industries = Industry::get();
-
+        $industries = Industry::whereHas('services')->get(); 
+        
         $business = false;
         if ($request->time && $request->code) {
 
@@ -90,9 +88,6 @@ class RegisterController extends Controller
     public function businessServices(Request $request)
     {
         $services = Service::where('industry_id', $request->industry_id)->pluck('service','id');
-//        $services = view('frontend.userRegister.appendServices',
-//            compact('services'))->render();
-
         return response(['success' => true, 'services' => $services], 200);
     }
 
@@ -120,7 +115,7 @@ class RegisterController extends Controller
                 return redirect()->back()->with('flash_danger','State not found.');
             }
             $user                    = new User();
-            $user->email             = $data['email'];
+            $user->email             = strtolower($data['email']);
             $user->password          = bcrypt($data['password']);
             $user->confirmation_code = md5(uniqid(mt_rand(), true));
             $user->state_id          = $checkState->id;
@@ -209,7 +204,6 @@ class RegisterController extends Controller
     private function _updateExistingUser($existingUser, $data)
     {
         $checkState                 = $this->_checkState($data);   //find if state exists or not
-//        $input['email']             = $data['email'];
         $input['password']          = bcrypt($data['password']);
         $input['state_id']          = $checkState->id;
         $input['confirmation_code'] = $data['code'];

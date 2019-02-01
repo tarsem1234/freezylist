@@ -105,7 +105,7 @@ class UserRepository extends BaseRepository
         $user = new $user;
         $user->first_name = $data['first_name'];
         $user->last_name = $data['last_name'];
-        $user->email = $data['email'];
+        $user->email = strtolower($data['email']);
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
         $user->status = 1;
         $user->password = $provider ? null : bcrypt($data['password']);
@@ -263,7 +263,7 @@ class UserRepository extends BaseRepository
                 // Force the user to re-verify his email address
                 $user->confirmation_code = md5(uniqid(mt_rand(), true));
                 $user->confirmed = 0;
-                $user->email = $input['email'];
+                $user->email = strtolower($input['email']);
                 $updated = $user->save();
 
                 // Send the new confirmation e-mail

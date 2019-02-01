@@ -188,7 +188,7 @@ class UserRepository extends BaseRepository
 
         $user->first_name = $data['first_name'];
         $user->last_name  = $data['last_name'];
-        $user->email      = $data['email'];
+        $user->email      = strtolower($data['email']);
         $user->status     = isset($data['status']) ? 1 : 0;
         $user->city       = $data['city'];
         if (!($user->hasRole(config('constant.inverse_user_type.Business')))) {
@@ -448,7 +448,7 @@ class UserRepository extends BaseRepository
         $user                    = new $user;
         $user->first_name        = $input['first_name'];
         $user->last_name         = $input['last_name'];
-        $user->email             = $input['email'];
+        $user->email             = strtolower($input['email']);
         $user->password          = bcrypt($input['password']);
         $user->status            = isset($input['status']) ? 1 : 0;
         $user->confirmation_code = md5(uniqid(mt_rand(), true));

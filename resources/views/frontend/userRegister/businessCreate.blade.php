@@ -5,9 +5,9 @@
 @endsection 
 @section('content')
 @if (count($errors->get('user_type')) > 0)
-    <div class="alert alert-danger">
-        {{implode('<br>', $errors->get('user_type'))}}
-    </div>
+<div class="alert alert-danger">
+    {{implode('<br>', $errors->get('user_type'))}}
+</div>
 @endif
 <div class="register-page contact-page user login-page">   
     <div class="content-wrapper">
@@ -133,8 +133,8 @@
                             <div class="select formField">
                                 <select class="form-control industry-select" data-rule-required="true" name="industry" id="industry" aria-required="true">
                                     <option value="">Select Industry</option>
-                                    @foreach($industries as $key => $ind)
-                                    <option value="{{ $key +1 }}">{{ $ind->industry }}</option>
+                                    @foreach($industries as $industry)
+                                    <option value="{{ $industry->id }}">{{ $industry->industry }}</option>
                                     @endforeach
                                 </select>
                                 @if(count($errors->get('industry')) > 0)
@@ -199,7 +199,7 @@
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
 $(document).ready(function () {
-    
+
     $("#industry").change(function (e) {
         e.preventDefault();
         var $this = $(this);
@@ -212,10 +212,10 @@ $(document).ready(function () {
             success: function (response) {
                 $('#services').children('option').remove();
                 $.each(response.services, function (i, item) {
-                  $('#services').append($('<option>', {
-                      value: i,
-                      text : item
-                  }));
+                    $('#services').append($('<option>', {
+                        value: i,
+                        text: item
+                    }));
                 });
                 $('#services').select2({
                     placeholder: "Select Services"
@@ -227,13 +227,13 @@ $(document).ready(function () {
     });
 
     $('select').select2();
-    
+
     $('.industry-select').select2({
-       placeholder: "Select Industry" 
+        placeholder: "Select Industry"
     });
-    
+
     $('.miles-select').select2({
-       placeholder: "Area of Service" 
+        placeholder: "Area of Service"
     });
     $('#county').select2({
         placeholder: "Select County",
@@ -241,7 +241,7 @@ $(document).ready(function () {
     $('#services').select2({
         placeholder: "Select Services",
     });
- 
+
     // jquery validation
     $('form').validate({
         rules: {
@@ -318,8 +318,8 @@ $(document).ready(function () {
             $('#captchaError').hide();
         }
     });
-    
-    $('#postal_code').keyup(function(){
+
+    $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
         $('#state').val('');
         $('#city').val('');
@@ -366,7 +366,7 @@ google.maps.event.addDomListener(window, 'load', function () {
             var types = component.types;
             $.each(types, function (index, type) {
 
-                if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
+                if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
                 }
                 if (type == "administrative_area_level_1") {
@@ -398,13 +398,13 @@ google.maps.event.addDomListener(window, 'load', function () {
                 county: countyName
             },
             success: function (response) {
-                $('#county').prop('disabled',false);
+                $('#county').prop('disabled', false);
                 $('#county').children('option').remove();
                 $('#county').append($('<option value>Select County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
                         value: i,
-                        text : i
+                        text: i
                     }));
                 });
             }
