@@ -32,11 +32,6 @@
                         @endif
                         {{ Form::hidden('property_type', config('constant.property_type.3')) }}
 
-                        <?php
-                        if ($errors->any()) {
-                            dump($errors);
-                        }
-                        ?>
                         <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
