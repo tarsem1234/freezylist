@@ -31,8 +31,7 @@ class PropertyRequest extends Request
             'limit' => 'required|integer|between:1,10',
             'price' => 'required',
         ];
-        if ($this->property_type == config('constant.property_type.1') || $this->property_type
-            == config('constant.property_type.2')) {
+        if ($this->property_type == config('constant.property_type.1') || $this->property_type == config('constant.property_type.2')) {
             $rules += [
                 'city' => 'required',
                 'state' => 'required',
@@ -50,8 +49,8 @@ class PropertyRequest extends Request
                 'school.*' => 'required',
                 'agree' => 'required',
             ];
-            if(isset($this->total_rooms) && $this->total_rooms){
-                $rules+= [
+            if (isset($this->total_rooms) && $this->total_rooms) {
+                $rules += [
                     'total_rooms' => 'required|numeric'
                 ];
             }
@@ -75,9 +74,6 @@ class PropertyRequest extends Request
                 'property_description' => 'required',
             ];
         }
-//        dump(count($this->deletedImageIds));
-//        dump($this->storedImageCount);
-//        dd($this->commingImageCount);
         if (((count($this->deletedImageIds) - $this->storedImageCount) == 0) && $this->commingImageCount == 0) {
             $rules += [
                 'images' => 'required',
@@ -112,23 +108,22 @@ class PropertyRequest extends Request
 
     public function all()
     {
-        $data          = parent::all();
-        
+        $data = parent::all();
         $data['limit'] = null;
         $storedImageCount = null;
         $commingImageCount = null;
         $deletedImageIds = null;
         if (isset($data['property_submit']) && $data['property_submit'] == 'Update') {
             if ($data['property_type'] == 'Vacation') {
-                $storedImageCount  = VacationImage::where('vacation_property_id',$data['property_table_id'])->count();
-            } else{
-                $storedImageCount  = PropertyImage::where('property_id',$data['property_table_id'])->count();
+                $storedImageCount = VacationImage::where('vacation_property_id', $data['property_table_id'])->count();
+            } else {
+                $storedImageCount = PropertyImage::where('property_id', $data['property_table_id'])->count();
             }
-            $commingImageCount = count($data['images']??[]);
+            $commingImageCount = count($data['images'] ?? []);
 
             if ($data['image_ids']) {
                 $deletedImageIds = explode(',', $data['image_ids']);
-                $totalImages     = $storedImageCount - count($deletedImageIds) + $commingImageCount;
+                $totalImages = $storedImageCount - count($deletedImageIds) + $commingImageCount;
             }
             $totalImages = $storedImageCount + $commingImageCount;
             if ($totalImages > config('constant.image_count')) {
@@ -136,14 +131,16 @@ class PropertyRequest extends Request
             } else {
                 $data['limit'] = 1;
             }
-            parent::merge(['limit' => $data['limit'],'storedImageCount'=>$storedImageCount,
-                'commingImageCount'=>$commingImageCount,'deletedImageIds'=>$deletedImageIds]);
+            parent::merge(['limit' => $data['limit'], 'storedImageCount' => $storedImageCount,
+                'commingImageCount' => $commingImageCount, 'deletedImageIds' => $deletedImageIds]);
             return parent::all();
         }
-        $data['limit'] = count($data['images']??[]);
+        $data['limit'] = count($data['images'] ?? []);
         $data['storedImageCount'] = $storedImageCount;
-        parent::merge(['limit' => $data['limit'],'storedImageCount'=>$storedImageCount,
-            'commingImageCount'=>$commingImageCount,'deletedImageIds'=>$deletedImageIds]);
+        parent::merge(['limit' => $data['limit'], 'storedImageCount' => $storedImageCount,
+            'commingImageCount' => $commingImageCount, 'deletedImageIds' => $deletedImageIds]);
+
         return parent::all();
     }
+
 }

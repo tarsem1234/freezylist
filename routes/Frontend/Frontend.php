@@ -59,7 +59,7 @@ Route::get('forum-replies/show/{id}', 'ForumController@forumRepliesShow')->name(
 // Vacation search
 Route::get('property/vacation/search', 'PropertyController@vacationSearch')->name('vacationSearch');
 Route::get('property/vacation/details/{id}', 'PropertyController@vacationDetails')->name('vacationDetails');
-Route::get('property/vacaion/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
+Route::get('property/vacation/search/view', 'PropertyController@vacationSearching')->name('vacationSearching');
 Route::get('property/city/search', 'PropertyController@citySearch')->name('citySearch');
 Route::get('property/district/search', 'PropertyController@districtAdvanceSearch')->name('districtAdvanceSearch');
 

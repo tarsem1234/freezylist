@@ -283,7 +283,7 @@
                 <div class="col-sm-12 col-xs-12 adress-home-type">
                     <ul>
                         <div class="left-text">
-                            <li class="address">{{ $srch->price??"NA" }}</li>
+                            <li class="address">$ {{ $srch->price??"NA" }}</li>
                             <li class="address">{{ $srch->property_name??"NA" }}</li>
                             <li class="address"><?php echo findCountry($srch->country_id); ?></li>
                         </div>
@@ -309,10 +309,10 @@
                                     <p>{{!$srch->availableWeeks->isEmpty() ? config('constant.available_weeks.'.$srch->availableWeeks[0]->checkin_day):"NA"}}</p>
                                 </td>
                                 <td class="nested-all-divs bg-black beds">
-                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{$srch->bedrooms??"NA"}}</p>
+                                    <p><i class="fa fa-bed color-green" aria-hidden="true"></i>{{ config('constant.beds.'.$srch->bedrooms)??"NA" }}</p>
                                 </td>
                                 <td class="nested-all-divs bg-green baths">
-                                    <p>{{$srch->bathrooms??"NA"}}</p>
+                                    <p>{{ config('constant.baths.'.$srch->bathrooms)??"NA" }}</p>
                                 </td>
                             </tr>
                         </tbody>
@@ -322,7 +322,7 @@
             @endforeach
             {{ $search->appends($request->all())->links() }}
             <?php } else { ?>
-                <h3 class="noprop">Property not found.</h3>
+                <h4 class="noprop">No Property found matching your search.</h4>
             <?php } ?>
         </div>
     </div>
@@ -400,7 +400,7 @@
                         @endforeach
                         {{ $search->appends($request->all())->links() }}
                         <?php } else { ?>
-                        <h2 class="noprop">Property not found.</h2>
+                          <h4 class="noprop">No Property found matching your search.</h4>
                         <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">

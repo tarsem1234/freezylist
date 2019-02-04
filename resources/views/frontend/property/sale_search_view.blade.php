@@ -382,7 +382,7 @@
             @endforeach
             {{ $search->appends($data)->links() }}
         <?php }  else { ?>
-            <h3 class="noprop">Property not found.</h3>
+              <h4 class="noprop">No Property found matching your search.</h4>
         <?php } ?>
         </div>
     </div>
@@ -442,7 +442,7 @@
                                 </div>
                                 <div class="col-sm-12 col-xs-12  rent-list-price">
                                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 rent">
-                                        <p>For Rent</p>
+                                        <p>For Sale</p>
                                     </div>
                                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
                                         <p>&nbsp;<span>${{$srch->price??"NA"}}</span></p>
@@ -453,7 +453,7 @@
                         @endforeach
                         {{ $search->appends($data)->links() }}
                         <?php } else { ?>
-                        <h2 class="noprop">Property not found.</h2>
+                          <h4 class="noprop">No Property found matching your search.</h4>
                         <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">

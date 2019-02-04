@@ -15,6 +15,7 @@
             </div>
         </div>
     </div>
+
     <div class="container">
         <div class="row">
             <div class="col-md-12">
@@ -30,6 +31,12 @@
                         {{ Form::open(['route' => 'frontend.vacationStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         @endif
                         {{ Form::hidden('property_type', config('constant.property_type.3')) }}
+
+                        <?php
+                        if ($errors->any()) {
+                            dump($errors);
+                        }
+                        ?>
                         <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
@@ -390,12 +397,12 @@
                                     <div  class="contents"></div>
                                     <div class="height10"></div>
                                 </div>
-                                
+
                                 <div class="formField form-group">
                                     <h4 for="propWebLink">Resort/Property Website :  </h4>
                                     <input type="text" class="form-control" id="weblink" name="propWebLink" value="" placeholder="ex: abc.com">
                                 </div>
-                                
+
                                 <div class="row m-t">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="select formField form-group">
@@ -561,20 +568,29 @@
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="lease_price">
                                         <div class="formField form-group">
-                                            <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) </h4>
+                                            <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) <span style="color: Red;"> * </span></h4>
                                             <input type="number" value="{{$property->lease_expire_year??""}}" class="form-control" id="lease_expire_year" name="lease_expire_year">
+                                            @if(count($errors->get('lease_expire_year')) > 0)
+                                            <span class="text text-danger">{{$errors->first('lease_expire_year')}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="points_price">
                                         <div class="formField form-group">
-                                            <h4 for="how_many_points">If Points, How many points  (ex: 1025) : </h4>
+                                            <h4 for="how_many_points">If Points, How many points  (ex: 1025) : <span style="color: Red;"> * </span></h4>
                                             <input type="number" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
+                                            @if(count($errors->get('how_many_points')) > 0)
+                                            <span class="text text-danger">{{ $errors->first('how_many_points')}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                         <div class="formField form-group"> 
-                                            <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ </h4>
+                                            <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ <span style="color: Red;"> * </span></h4>
                                             <input type="number" value="{{$property->annual_maintenance_fees??""}}" class="form-control" id="annual_maintenance_fees" name="annual_maintenance_fees" >
+                                            @if(count($errors->get('resort_name')) > 0)
+                                            <span class="text text-danger">{{ $errors->first('annual_maintenance_fees')}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -620,11 +636,11 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
     $(document).ready(function () {
         // validate image size on form submit
         $("form").submit(function (e) {
-            
+
             var editImgError = $("#stored-photos img").length;
             var length = $('.tmpImage').length;
-            
-            if(editImgError < 1 && length < 1) {
+
+            if (editImgError < 1 && length < 1) {
                 $('.errorEdit').show();
                 e.preventDefault();
                 $('html, body').animate({
@@ -633,9 +649,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             } else {
                 $('.errorEdit').hide();
             }
-            
+
             var imageErrors = 0;
-            
+
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;
                 if (file_size > 1000000) {
@@ -645,9 +661,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     $('#upload_photo' + i).siblings(".file_error").hide();
                 }
             }
-            
+
             var _URL = window.URL || window.webkitURL;
-            for( var j = 0; j < length; j++ ){
+            for (var j = 0; j < length; j++) {
                 var tmpImg = $('#upload_photo' + j).siblings('.testtmp');
                 if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
                     $('#upload_photo' + j).siblings('.dimension_error').show();
@@ -656,35 +672,35 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     $('#upload_photo' + j).siblings('.dimension_error').hide();
                 }
             }
-            
-            if(imageErrors > 0) {
+
+            if (imageErrors > 0) {
                 return false;
             } else {
                 return true;
             }
         });
-        
+
         // validate image size on change
         var _URL = window.URL || window.webkitURL;
-        $(document).on('change', '.files', function(){
+        $(document).on('change', '.files', function () {
             var changeSelector = $(this);
             var checkSize = $(this)[0].files[0].size;
-            if(checkSize < 1000000) {
+            if (checkSize < 1000000) {
                 changeSelector.siblings('.file_error').hide();
-            } else if(checkSize > 1000000) {
-                setTimeout(function(){
+            } else if (checkSize > 1000000) {
+                setTimeout(function () {
                     changeSelector.siblings('.file_error').show();
                 }, 1000);
             }
-            
+
             var file, img;
-            if(file = this.files[0]) {
+            if (file = this.files[0]) {
                 img = new Image();
-                img.onload = function(){
-                    if(this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
+                img.onload = function () {
+                    if (this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
                         changeSelector.siblings('.dimension_error').hide();
-                    } else if(this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
-                        setTimeout(function(){
+                    } else if (this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
+                        setTimeout(function () {
                             changeSelector.siblings('.dimension_error').show();
                         }, 1000);
                     }
@@ -939,16 +955,16 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             });
         });
-        
+
         // available for sale option
-        $('#is_available_for_sale-yes').click(function(){
+        $('#is_available_for_sale-yes').click(function () {
             $("#avail_sale-yes").show();
         });
-        $("#is_available_for_sale-no").click(function(){
+        $("#is_available_for_sale-no").click(function () {
             $("#avail_sale-yes").hide();
             $("#avail_sale-yes input").val('');
         });
-        if($("#is_available_for_sale-yes").is(':checked')) {
+        if ($("#is_available_for_sale-yes").is(':checked')) {
             $("#avail_sale-yes").show();
         }
 
@@ -969,7 +985,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             $("#points_yes").hide();
             $("#points").val('');
         });
-        if($("#timeshare-yes").is(':checked')) {
+        if ($("#timeshare-yes").is(':checked')) {
             $("#points_yes").show();
         }
 
@@ -989,13 +1005,13 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 $("#points_price").show();
             }
         });
-        if($('#ownership_type').val() == 2) {
+        if ($('#ownership_type').val() == 2) {
             $('#lease_price').show();
         }
-        if($('#ownership_type').val() == 3) {
+        if ($('#ownership_type').val() == 3) {
             $('#points_price').show();
         }
-        if($("#owner-vacation_property_type").is(":checked")) {
+        if ($("#owner-vacation_property_type").is(":checked")) {
             $("#vacation-list-zip, #vacation-list-address").show();
         }
         $('select').select2();
@@ -1023,8 +1039,8 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     required: true
                 },
                 owner_zip: {
-                    required: function(element) {
-                        if($("#owner-vacation_property_type").is(":checked")) {
+                    required: function (element) {
+                        if ($("#owner-vacation_property_type").is(":checked")) {
                             return true;
                         } else {
                             return false;
@@ -1032,8 +1048,8 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     }
                 },
                 owner_address: {
-                    required: function(element) {
-                        if($("#owner-vacation_property_type").is(":checked")) {
+                    required: function (element) {
+                        if ($("#owner-vacation_property_type").is(":checked")) {
                             return true;
                         } else {
                             return false;
@@ -1048,6 +1064,10 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                             return false;
                         }
                     }
+                },
+                annual_maintenance_fees: {
+                    required: true,
+                    maxlength: 4
                 },
                 lease_expire_year: {
                     required: function (element) {
@@ -1069,8 +1089,8 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     }
                 },
                 state: {
-                    required: function(element) {
-                        if ($("#country option:selected").text() == "United States"){
+                    required: function (element) {
+                        if ($("#country option:selected").text() == "United States") {
                             return true;
                         } else {
                             return false;
@@ -1079,6 +1099,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             },
             messages: {
+                annual_maintenance_fees: {
+                    required: "Please enter annual maintenance fees"
+                },
                 vacation_property_type: {
                     required: "Please select any option"
                 },

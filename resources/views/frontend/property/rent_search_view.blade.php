@@ -410,7 +410,7 @@
             @endforeach
             {{ $search->appends($data)->links() }}
             <?php }  else { ?>
-            <h3 class="noprop">Property not found.</h3>
+              <h4 class="noprop">No Property found matching your search.</h4>
         <?php } ?>
         </div>
     </div>
@@ -487,7 +487,7 @@
                         @endforeach
                         {{ $search->appends($data)->links() }}
                         <?php }  else { ?>
-                            <h3 class="noprop">Property not found.</h3>
+                              <h4 class="noprop">No Property found matching your search.</h4>
                         <?php } ?>
                     </div>
                     <div class="col-sm-3 col-xs-12 right-div">

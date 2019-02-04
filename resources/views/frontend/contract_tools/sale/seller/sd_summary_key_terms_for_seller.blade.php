@@ -18,39 +18,38 @@
                             <tr>
                                 <td><p><strong>Listing Type :</strong> <span> {{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
-                            <?php
-                            if (isset($offer->sellerQuestionnaire->partners)
-                                && $offer->sellerQuestionnaire->partners) {
-                                $partners = explode(',',
-                                    $offer->sellerQuestionnaire->partners);
-                            }
-                            ?>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
                                         <span> 1. {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}}
-                                        @if(isset($partners))
-                                        @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{$partner}}</span>
-                                        @endforeach
-                                        @endif
+                                            @if(isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners))
+
+                                            @php
+                                            $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners)
+                                            @endphp
+
+                                            @foreach($sellerPartners as $key=>$partner)
+                                            <span class=""> {{$partner}}</span>
+                                            @endforeach
+
+                                            @endif
                                         </span>
                                     </p></td>
                             </tr>
-                            <?php
-                            if (isset($offer->buyerQuestionnaire->partners)
-                                && $offer->buyerQuestionnaire->partners) {
-                                $partners = explode(',',$offer->buyerQuestionnaire->partners);
-                            }
-                            ?>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
                                         <span>1. {{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
-                                        @if(isset($partners))
-                                        @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{$partner}}</span>
-                                        @endforeach
-                                        @endif
+                                            @if(isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners)
+
+                                            @php
+                                            $buyerPartners = explode(',', $offer->buyerQuestionnaire->partners)
+                                            @endphp
+
+                                            @foreach($buyerPartners as $key=>$partner)
+                                            <span class="">{{$partner}}</span>
+                                            @endforeach
+
+                                            @endif
                                         </span>
                                     </p>
                                 </td>
@@ -71,15 +70,12 @@
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>
                             </tr>
                             <tr>
-                                <!--<td><p><strong>Stipulations(A) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->best_knowledge_explain??"NA"--}}</span></p></td>-->
                                 <td><p><strong>Stipulations(A) :</strong><span> {{$offer->percentage_of_price?trans('strings.frontend.property.sale.stipulationPercentageA',['value'=>$offer->percentage_of_price]):($offer->fixed_amount?trans('strings.frontend.property.sale.stipulationFixedA',['value'=>$offer->fixed_amount]):"NA")}}</span></p></td>
                             </tr>
                             <tr>
-                                <!--<td><p><strong>Stipulations(B) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->partb_details??"NA"--}}</span></p></td>-->
                                 <td><p><strong>Stipulations(B) :</strong> {!! $offer->sellerQuestionnaire->property_vacant_date?trans('strings.frontend.property.sale.stipulationB',['value'=>$offer->sellerQuestionnaire->property_vacant_date]):"<span>NA</span>" !!}</p></td>
                             </tr>
                             <tr>
-                                <!--<td><p><strong>Stipulations(C) :</strong><span> {{--$offer->property->propertyConditionDisclaimer->partc_details??"NA"--}}</span></p></td>-->
                                 <td><p><strong>Stipulations(C) :</strong><span> {{$offer->contingencies_explain??"NA"}}</span></p></td>
                             </tr>
                             <tr>
@@ -138,6 +134,6 @@
             }
         });
     });
-    
+
 </script>
 @endsection
