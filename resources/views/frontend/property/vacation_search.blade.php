@@ -952,6 +952,7 @@ $(document).ready(function () {
     $('select').select2();
     $("#booking-datepicker").datepicker({
         format: 'yyyy-mm-dd',
+         autoclose: true,
         startDate: new Date()
     });
     $('.btn-clear-filters').click(function () {
