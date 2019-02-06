@@ -30,7 +30,7 @@
                                         <input type="text" class="form-control" value="{{($offer->property->townhouse_apt? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id)}}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
-                                        <label>state: </label>
+                                        <label>State: </label>
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">
                                     </div>
                                     <div class="form-group"> 

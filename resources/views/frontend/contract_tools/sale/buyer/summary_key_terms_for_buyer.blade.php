@@ -19,33 +19,30 @@
                                 <td><p><strong>Listing Type :</strong> <span> {{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
                             <?php
-                            if (isset($offer->sellerQuestionnaire->joint_cowners)
-                                && !empty($offer->sellerQuestionnaire->joint_cowners)) {
-                                $partners = explode(',',
-                                    $offer->sellerQuestionnaire->partners);
+                            if (isset($offer->sellerQuestionnaire) && $offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes')) {
+                                $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners);
                             }
                             ?>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span> 1. {{getFullName($offer->seller)}}
-                                        @if(isset($partners))
-                                        @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{getPartnersName($partner)}}</span>
-                                        @endforeach
-                                        @endif
+                                        <span>  {{getFullName($offer->seller)}}
+                                            @if(isset($sellerPartners))
+                                            @foreach($sellerPartners as $key=>$partner)
+                                            <span class="">  {{getPartnersName($partner)}}</span>
+                                            @endforeach
+                                            @endif
                                         </span>
                                     </p></td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        <span>1. {{getFullName($offer->buyer)}}
+                                        <span>{{getFullName($offer->buyer)}} </span>
                                         @if(isset($partners))
                                         @foreach($partners as $key=>$partner)
-                                        <span class="">  {{$key+2}}.  {{getPartnersName($partner)}}</span>
+                                        <span class=""> {{getPartnersName($partner)}}</span>
                                         @endforeach
                                         @endif
-                                        </span>
                                     </p>
                                 </td>
                             </tr>
@@ -137,6 +134,6 @@
             }
         });
     });
-    
+
 </script>
 @endsection

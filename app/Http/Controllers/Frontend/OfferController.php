@@ -277,28 +277,43 @@ class OfferController extends Controller
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-        $ifTenantPartnerExists = false;
-        $ifLandlordPartnerExists = false;
-        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
-        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
-        foreach($tenantPartners as $partner){
-            if($partner == Auth::id()){
-                $ifTenantPartnerExists = true;
-            }
-        }
-        foreach($landlordPartners as $lPartner){
-            if($lPartner == Auth::id()){
-                $ifLandlordPartnerExists = true;
-            }
-        }
+                    
+                    
+                    
+//        $ifTenantPartnerExists = false;
+//        $ifLandlordPartnerExists = false;
+//        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
+//        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
+//        foreach($tenantPartners as $partner){
+//            if($partner == Auth::id()){
+//                $ifTenantPartnerExists = true;
+//            }
+//        }
+//        foreach($landlordPartners as $lPartner){
+//            if($lPartner == Auth::id()){
+//                $ifLandlordPartnerExists = true;
+//            }
+//        }
+//        if (empty($offer)) {
+//            return redirect()->back()->withFlashDanger('Invalid Offer.');
+//        }
+//        if ($offer->buyer_id != Auth::id()) {
+//            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
+//                return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+//            }
+//        }
+        
+        
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
+        } elseif ($offer->buyer_id != Auth::id()) {
+            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
         }
-        if ($offer->buyer_id != Auth::id()) {
-            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
-                return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
-            }
-        }
+        
+        
+        
+        
+        
 
         if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
             $message = "Offer Rejected by Landlord";
@@ -577,28 +592,38 @@ class OfferController extends Controller
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-        $ifTenantPartnerExists = false;
-        $ifLandlordPartnerExists = false;
-        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
-        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
-        foreach($tenantPartners as $partner){
-            if($partner == Auth::id()){
-                $ifTenantPartnerExists = true;
-            }
-        }
-        foreach($landlordPartners as $lPartner){
-            if($lPartner == Auth::id()){
-                $ifLandlordPartnerExists = true;
-            }
-        }
-
-        if (empty($offer)) {
+                    
+                    
+//        $ifTenantPartnerExists = false;
+//        $ifLandlordPartnerExists = false;
+//        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
+//        $landlordPartners = explode(',',$offer->landlordQuestionnaire->partners);
+//        foreach($tenantPartners as $partner){
+//            if($partner == Auth::id()){
+//                $ifTenantPartnerExists = true;
+//            }
+//        }
+//        foreach($landlordPartners as $lPartner){
+//            if($lPartner == Auth::id()){
+//                $ifLandlordPartnerExists = true;
+//            }
+//        }
+//
+//        if (empty($offer)) {
+//            return redirect()->back()->withFlashDanger('Invalid Offer.');
+//        } elseif ($offer->owner_id != Auth::id()) {
+//            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
+//                return redirect()->back()->withFlashDanger('Unauthorized.');
+//            }
+//        }
+        
+        
+         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
-            if(!$ifTenantPartnerExists && !$ifLandlordPartnerExists){
-                return redirect()->back()->withFlashDanger('Unauthorized.');
-            }
+            return redirect()->back()->withFlashDanger('Unauthorized.');
         }
+        
 
         if ($offer->status == config('constant.inverse_rent_offer_status.rejected_by_landlord')) {
             if ($offer->owner_id == Auth::id()) {

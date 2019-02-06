@@ -101,10 +101,7 @@
 
                     <a href="{{route('frontend.sent.offers')}}" type="button" class="btn btn-default mar-left">Back</a>
                     <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
-
-                </div>
-
-                <div class="" id="mymessagesviewreply-box date-box">
+                    <div class="" id="mymessagesviewreply-box date-box">
 
                     <table>
                         <tbody>
@@ -179,14 +176,14 @@
                         </tbody>
                     </table>
                 </div>
+                </div>
+
+                
                 </table>
             </div>
         </div>
 
     </div>
-</div>
-</div>
-
 </div>
 @endsection
 

@@ -216,7 +216,7 @@
                                 </div>
                             </div>
 
-                            @include('frontend.contract_tools.include_files.signature_common')
+                            @include('frontend.contract_tools.include_files.post_closing_signature_common')
 
                             <div class="col-sm-12">
                                 <div class="btns-green-blue">

@@ -18,6 +18,7 @@
                     @else
                     {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
                     @endif
+
                     <div id="question-seller-step1">
                         <div class="heading-text">
                             <h2>Step 1 of 6: Seller Questionnaire</h2>
@@ -27,51 +28,51 @@
                                 <h5 class="first-child" id="attorney-div">1. Do you require any earnest money? These funds are not required, and if collected must be deposited to your attorney or a joint trust. </h5>
                                 <div>
                                     <input type="radio" id="attorneyYes" name="earnest_money"<?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) {
-                                            ?>
-                                                   checked="checked"
-                                                   <?php
-                                               }
-                                           }
-                                           ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
+                                    if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.Yes')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.Yes'))) {
+                                        ?>
+                                               checked="checked"
+                                           <?php } ?>  value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
 
                                     <label for="attorneyYes">Yes</label>
                                     <input type="radio" id="attorneyNo" name="earnest_money" <?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) {
-                                            ?>
-                                                   checked="checked"
-                                                   <?php
-                                               }
+                                    if ((!empty($sellerQuestionnaire) && $ssellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
+                                        ?>
+                                               checked="checked"
+                                               <?php
                                            }
                                            ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                                     <label for="attorneyNo">No</label>
                                     <div class="error-validations form-group">
                                         <label class="error" id="earnest_money-error" for="earnest_money"></label>
                                     </div>
-                                    @if(count($errors->get('earnest_money')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('earnest_money'))}}</span>
+                                    @if ($errors->has('earnest_money'))
+                                    <div class="error">{{ $errors->first('earnest_money') }}</div>
                                     @endif
                                 </div>
                             </div>
                             <div id="attorney" style="display: none">
                                 <div>
                                     <p> a.) If Yes, What amount?</p>
-                                    <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??""}}">
+                                    <input type="number" class="form-control amount_for_earnest_money" id="amount_for_earnest_money" required name="amount_for_earnest_money" value="{{$sellerQuestionnaire->amount_for_earnest_money??old('amount_for_earnest_money','')}}">
                                     @if(count($errors->get('amount_for_earnest_money')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('amount_for_earnest_money'))}}</span>
                                     @endif
                                     <p>(Generally $1,000 or &lt;1% of the sales price). </p>
                                     <p> b.)  If Yes, Where will the funds be deposited? <span> If not yet known, leave blank. (Must be a third party attorney, escrow, title, or brokerage)</span></p>
-                                    <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??""}}" placeholder="Where Funds Deposited">
-                                    
-                                    <input type="text" class="form-control amount_for_earnest_money" id="legal-firm-address" name="legal_firm_address" value="{{$sellerQuestionnaire->legal_firm_address??""}}" placeholder="Legal Firm Address">
+                                    <input type="text" class="form-control amount_for_earnest_money" id="where_funds_deposited" name="where_funds_deposited" value="{{$sellerQuestionnaire->where_funds_deposited??old('where_funds_deposited','')}}" placeholder="Where Funds Deposited">
+                                    @if ($errors->has('where_funds_deposited'))
+                                    <span class="text text-danger">{{ $errors->first('where_funds_deposited') }}</span>
+                                    @endif
+
+                                    <input type="text" class="form-control amount_for_earnest_money" id="legal-firm-address" name="legal_firm_address" value="{{$sellerQuestionnaire->legal_firm_address??old('legal_firm_address','')}}"  placeholder="Legal Firm Address">
+                                    @if ($errors->has('legal_firm_address'))
+                                    <span class="text text-danger">{{ $errors->first('legal_firm_address') }}</span>
+                                    @endif
                                 </div>
                             </div>
                             <div>
                                 <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                                <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" placeholder="Enter the household items" required>{{$sellerQuestionnaire->household_items??""}}</textarea>
+                                <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" placeholder="Enter the household items" required>{{$sellerQuestionnaire->household_items??old('household_items','')}}</textarea>
                                 @if(count($errors->get('household_items')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('household_items'))}}</span>
                                 @endif
@@ -80,22 +81,18 @@
                             <div>
                                 <h5>3. Do you have a Real Estate Agent?</h5>
                                 <input type="radio" id="AgentYes" name="real_estate_agent" <?php
-                                if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->real_estate_agent == config('constant.inverse_seller_questionnaire.Yes')) {
-                                        ?>
-                                               checked="checked"
-                                               <?php
-                                           }
+                                if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->real_estate_agent == config('constant.inverse_seller_questionnaire.Yes')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.Yes'))) {
+                                    ?>
+                                           checked="checked"
+                                           <?php
                                        }
                                        ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
                                 <label for="AgentYes">Yes</label>
                                 <input type="radio" id="AgentNo" name="real_estate_agent" <?php
-                                if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->	real_estate_agent == config('constant.inverse_seller_questionnaire.No')) {
-                                        ?>
-                                               checked="checked"
-                                               <?php
-                                           }
+                                if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->real_estate_agent == config('constant.inverse_seller_questionnaire.No')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
+                                    ?>
+                                           checked="checked"
+                                           <?php
                                        }
                                        ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                                 <label for="AgentNo">No</label>
@@ -110,23 +107,23 @@
                             <div id="Agent" style="display: none">
                                 <div>
                                     <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                                    <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??""}}" placeholder="Real Estate Firm's Name">
+                                    <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??old('real_estate_firm_name','')}}" placeholder="Real Estate Firm's Name">
                                     @if(count($errors->get('real_estate_firm_name')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('real_estate_firm_name'))}}</span>
                                     @endif
                                 </div>
                                 <div>
                                     <p class="offer-text">What Percentage of Sales Price/Fixed Commission is owed to the Realtor?</p>
-                                    <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??""}}">
+                                    <input class="form-control real_estate_agent_name" min="0" required id="commission" placeholder="" name="commission" type="number" value="{{$sellerQuestionnaire->commission??old('commission','')}}">
                                     @if(count($errors->get('commission')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('commission'))}}</span>
                                     @endif
                                 </div>
                                 <div>
                                     <p class="offer-text">What is the contact information for the Realtor </p>
-                                    <input class="form-control real_estate_agent_name" id="agentName" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->agent_name??""}}">
+                                    <input class="form-control real_estate_agent_name" id="agentName" placeholder="Full Name" required name="name" type="text" value="{{$sellerQuestionnaire->agent_name??old('name','')}}">
                                     <div class="offer-text">
-                                        <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->agent_phone??""}}">
+                                        <input class="form-control seller_phone real_estate_agent_name" required id="phone" min="0" placeholder="Phone" name="phone" type="number" value="{{$sellerQuestionnaire->agent_phone??old('phone','')}}">
                                         @if(count($errors->get('phone')) > 0)
                                         <span class="text text-danger">{{implode('<br>', $errors->get('phone'))}}</span>
                                         @endif
@@ -139,24 +136,18 @@
                                 <p class="offer-text">OR </p>
                                 <p class="offer-text">Will you (The seller) require additional time AFTER CLOSING to vacate the property?</p>
                                 <input type="radio" id="OccupancyYes" name="houseowners_associations"  <?php
-                                if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->houseowners_associations
-                                        == config('constant.inverse_seller_questionnaire.Yes')) {
-                                        ?>
-                                               checked="checked"
-                                               <?php
-                                           }
+                                if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.Yes')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.Yes'))) {
+                                    ?>
+                                           checked="checked"
+                                           <?php
                                        }
                                        ?> value="{{config('constant.inverse_seller_questionnaire.Yes')}}" required>
                                 <label for="OccupancyYes">Yes</label>
                                 <input type="radio" id="OccupancyNo" name="houseowners_associations"  <?php
-                                if ($sellerQuestionnaire) {
-                                    if ($sellerQuestionnaire->houseowners_associations
-                                        == config('constant.inverse_seller_questionnaire.No')) {
-                                        ?>
-                                               checked="checked"
-                                               <?php
-                                           }
+                                if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->houseowners_associations == config('constant.inverse_seller_questionnaire.No') ) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
+                                    ?>
+                                           checked="checked"
+                                           <?php
                                        }
                                        ?> value="{{config('constant.inverse_seller_questionnaire.No')}}" required>
                                 <label for="OccupancyNo">No</label>
@@ -170,8 +161,8 @@
 
                             <div id="Occupancy" style="display: none">
                                 <div>
-                                    <p>Date seller acquired the property: </p>
-                                    <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??""}}" required>
+                                    <p> When is the Lease Expiration, or when will the property be vacant? </p>
+                                    <input type="text" id="datepicker" class="form-control occupancy" placeholder="" name="property_vacant_date"  value="{{$sellerQuestionnaire->property_vacant_date??old('property_vacant_date','')}}" required>
                                     @if(count($errors->get('property_vacant_date')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('property_vacant_date'))}}</span>
                                     @endif
@@ -194,21 +185,17 @@
                                 <div class="radio-btns">
                                     <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.Yes')}}" id = 'yes-radio-btn'
                                     <?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
-                                            ?>
-                                                   checked="checked" <?php
-                                               }
+                                    if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.Yes'))) {
+                                        ?>
+                                               checked="checked" <?php
                                            }
                                            ?> required>
                                     <label for="yes-radio-btn" class='label-yes'>Yes</label>
                                     <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.No')}}" id='no-radio-btn'
                                     <?php
-                                    if ($sellerQuestionnaire) {
-                                        if ($sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
-                                            ?>
-                                                   checked="checked" <?php
-                                               }
+                                    if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
+                                        ?>
+                                               checked="checked" <?php
                                            }
                                            ?> >
                                     <label for="no-radio-btn" class='label-yes'>No</label>
@@ -233,8 +220,7 @@
                             <?php
                             if (isset($sellerQuestionnaire)) {
                                 if ($sellerQuestionnaire->partners) {
-                                    $selectedEmails = explode(',',
-                                        $sellerQuestionnaire->partners);
+                                    $selectedEmails = explode(',', $sellerQuestionnaire->partners);
                                 }
                             }
                             ?>
@@ -242,11 +228,17 @@
                                 <select name="select-email[]" id="select-email" multiple="multiple" required>
                                     @if( isset($signers))
                                     @foreach($signers as $signer)
-                                    <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
-                                        foreach($selectedEmails as $email) {
-                                            if($email == $signer->invited_users->id){ ?>
-                                            selected="selected"
-                                    <?php }}} ?> >{{ $signer->invited_users->email }}</option>
+                                    <option value="{{ $signer->invited_users->id }}" <?php
+                                    if (isset($selectedEmails)) {
+                                        foreach ($selectedEmails as $email) {
+                                            if ($email == $signer->invited_users->id) {
+                                                ?>
+                                                        selected="selected"
+                                                        <?php
+                                                    }
+                                                }
+                                            }
+                                            ?> >{{ $signer->invited_users->email }}</option>
                                     @endforeach
                                     @elseif( isset($selectedEmails) )
                                     @foreach($selectedEmails as $selectedEmail)
@@ -416,7 +408,7 @@ $(document).ready(function () {
             $('.add-signers-form').hide();
         }
     });
-    if($("#no-radio-btn").is(":checked")) {
+    if ($("#no-radio-btn").is(":checked")) {
         $('#select-email').val('');
         $('#name').val('');
         $('#email').val('');

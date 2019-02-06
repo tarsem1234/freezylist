@@ -7,7 +7,7 @@
 <div class="container">
     <div class="offers-page">
         <div class="col-lg-12">
-            <div class=""> <h4>RECEIVED FROM :: {{ isset($offer->tenant->business_profile->company_name) ? $offer->tenant->business_profile->company_name : (isset($offer->tenant->user_profile->full_name) ? $offer->tenant->user_profile->full_name:"NA") }}</h4></div>
+            <div class=""> <h4>Offer To : {{ isset($offer->landlord->business_profile->company_name) ? $offer->landlord->business_profile->company_name : (isset($offer->landlord->user_profile->full_name) ? $offer->landlord->user_profile->full_name:"NA") }}</h4></div>
             <div class="" id="mymessagesviewreply-box">
                 <table class="summary">
                         <tbody>

@@ -28,7 +28,7 @@
                         <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                         <div class="form-group">
                             <label>Address: </label>
-                           <input type="text" class="form-control" placeholder="Address" value="{{($offer->property->street_address??""). ", ".($offer->property->townhouse_apt??"") }}" readonly="readonly">
+                           <input type="text" class="form-control" placeholder="Address" value="{{    ($offer->property->townhouse_apt?$offer->property->townhouse_apt.' ,':"") . ($offer->property->street_address??"")}}" readonly="readonly">
                         </div>
                         <div class="form-group">
                             <label>City: </label>
@@ -46,13 +46,13 @@
                      </div><!--col-md-12-->
                   </div>
                   <?php
-                  if (isset($offer->saleCounterOffers[0])) {
-                     $purchasePrice = $offer->saleCounterOffers[0]->counter_offer_price;
+                  if (isset($offer->sale_counter_offers)) {
+                     $purchasePrice = $offer->sale_counter_offers->first()->counter_offer_price;
                   }
                   ?>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{isset($purchasePrice)?$purchasePrice:$offer->tentative_offer_price}}" readonly="readonly"></span>
+                        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{ isset($purchasePrice)?$purchasePrice:$offer->tentative_offer_price }}" readonly="readonly"></span>
                            Dollars, to be paid in cash or equivalent good funds at closing.</p>
                      </div><!--col-md-12-->
                   </div>
@@ -206,7 +206,6 @@
                             <input type="checkbox" class="styled-checkbox add_attach" disabled="disabled" <?php if (isset($addendas) && $addendas['0'] != '') {
                               foreach ($addendas as $addenda) {
                                  if ($addenda == config('constant.inverse_update_sale_agreement_by_seller.Lead-Based Paint Disclosure')) {
-                                     dd('in');
                                     ?>
                                            checked="checked"
                                            <?php

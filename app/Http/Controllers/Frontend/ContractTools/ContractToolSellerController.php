@@ -37,27 +37,27 @@ class ContractToolSellerController extends Controller
 
     public function questionsSetForSeller()
     {
-        $offerSession        = Session::get('OFFER');
-        $signers             = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
+        $offerSession = Session::get('OFFER');
+        $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerSession['offer_id'])
-                ->where('user_id', Auth::id())->first();
+                        ->where('user_id', Auth::id())->first();
 
         return view('frontend.contract_tools.questions_set_for_seller', compact('signers', 'sellerQuestionnaire'));
     }
 
     public function thankYouToSellerForAnswer()
     {
-        $propertyData            = Session::get('PROPERTY');
-        $offerData               = Session::get('OFFER');
-        $offer                   = SaleOffer::where('id', $offerData['offer_id'])
-            ->with(['sellerQuestionnaire'])
-            ->first();
-        $property                = Property::where('id', $propertyData)
-            ->where('user_id', Auth::id())
-            ->with('architechture')
-            ->first();
+        $propertyData = Session::get('PROPERTY');
+        $offerData = Session::get('OFFER');
+        $offer = SaleOffer::where('id', $offerData['offer_id'])
+                ->with(['sellerQuestionnaire'])
+                ->first();
+        $property = Property::where('id', $propertyData)
+                ->where('user_id', Auth::id())
+                ->with('architechture')
+                ->first();
         $houseownersAssociations = false;
-        $lead                    = false;
+        $lead = false;
         if ($property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
         }
@@ -82,20 +82,20 @@ class ContractToolSellerController extends Controller
 
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
-                    ->where('user_id', Auth::id())
-                    ->with('architechture', 'disclosure')->first();
+                            ->where('user_id', Auth::id())
+                            ->with('architechture', 'disclosure')->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
-                    ->where('user_id', Auth::id())
-                    ->with('architechture', 'disclosure')->first();
+                            ->where('user_id', Auth::id())
+                            ->with('architechture', 'disclosure')->first();
         }
         $diffInYears = null;
 //        dump($property->toArray());
         if (isset($property)) {
-            $now         = Carbon::now()->year;
-            $from        = $property->architechture->year_built;
+            $now = Carbon::now()->year;
+            $from = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
             return view('frontend.contract_tools.disclosure_by_seller_update', compact('diffInYears', 'property'));
@@ -113,9 +113,9 @@ class ContractToolSellerController extends Controller
 
     public function questionsToSellerProperty()
     {
-        $offerData                 = Session::get('OFFER');
+        $offerData = Session::get('OFFER');
         $questionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                ->where('user_id', Auth::id())->first();
+                        ->where('user_id', Auth::id())->first();
 
         return view('frontend.contract_tools.questions_to_seller_property', compact('questionSellerPostClosing'));
     }
@@ -126,17 +126,17 @@ class ContractToolSellerController extends Controller
         if ($offerData['type'] == config('constant.inverse_property_type.Sale')) {
 
             $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('user_id', Auth::id())
-                    ->where('offer_id', $offerData['offer_id'])
-                    ->with('saleOffer')->first();
+                            ->where('offer_id', $offerData['offer_id'])
+                            ->with('saleOffer')->first();
 
             $sellerQuestionnaire = SellerQuestionnaire::where('user_id', Auth::id())
-                    ->where('offer_id', $offerData['offer_id'])
-                    ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
-                        'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
-                        'saleOffer.property'])->first();
-            $currentDate         = date('Y-m-d');
-            $days                = null;
-            $currentMortgage     = null;
+                            ->where('offer_id', $offerData['offer_id'])
+                            ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                                'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                                'saleOffer.property'])->first();
+            $currentDate = date('Y-m-d');
+            $days = null;
+            $currentMortgage = null;
             if ($sellerQuestionnaire) {
                 $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate)) / (60 * 60 * 24);
                 $days = $days - 30;
@@ -145,8 +145,7 @@ class ContractToolSellerController extends Controller
                 $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
             }
 
-            return view('frontend.contract_tools.post_closing_occupancy_agreement',
-                compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
+            return view('frontend.contract_tools.post_closing_occupancy_agreement', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
         }
         return redirect()->back();
     }
@@ -162,17 +161,16 @@ class ContractToolSellerController extends Controller
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                        }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile', 'business_profile');
-                        }, 'buyer' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'saleAgreement'])->first();
-//        dump($offer->toArray());
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                            ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile');
+                                }, 'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile');
+                                }, 'sale_counter_offers' => function($query) {
+                                    $query->latest();
+                                }, 'saleAgreement'])->first();
             return view('frontend.contract_tools.update_sale_agreement_byseller_contract', compact('offer'));
         }
         return redirect()->back();
@@ -181,22 +179,21 @@ class ContractToolSellerController extends Controller
     public function thankyouPurchaseAgreement()
     {
         $offerArray = Session::get('OFFER');
-        $offer      = SaleOffer::where('id', $offerArray['offer_id'])->first();
+        $offer = SaleOffer::where('id', $offerArray['offer_id'])->first();
 
-        $to           = $offer->buyer->email;
+        $to = $offer->buyer->email;
         $emailSubject = "Freezylist : Submitted the Sale Agreement";
 //        $userName     = getFullName(getPartnerProfile($offer->sender_id));
-        $userName     = getFullName($offer->buyer);
-        $sender       = getFullName($offer->seller);
-        $emailBody    = "Hello".$userName.", ".$sender." submitted the sale agreement for the property which you have offered, Kindly review and Submit your details.";
-        $view         = "frontend.offer.seller_sale_agreement_mail";
-        $emailLinks   = $this->_generateEmailLink($offer);
+        $userName = getFullName($offer->buyer);
+        $sender = getFullName($offer->seller);
+        $emailBody = "Hello" . $userName . ", " . $sender . " submitted the sale agreement for the property which you have offered, Kindly review and Submit your details.";
+        $view = "frontend.offer.seller_sale_agreement_mail";
+        $emailLinks = $this->_generateEmailLink($offer);
 
         Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender, $emailSubject, $emailBody, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view));
 
         $saveLog = new EmailLogService();
-        $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody,
-            config('constant.property_type.'.$offer->property->property_type), url()->previous());
+        $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody, config('constant.property_type.' . $offer->property->property_type), url()->previous());
 
 
         Session::forget('OFFER');
@@ -207,22 +204,21 @@ class ContractToolSellerController extends Controller
 
     private function _generateEmailLink($offer)
     {
-        $viewOfferLink = route('frontend.sent.view.offer',
-            ['offer_id' => $offer->id,
+        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $offer->id,
             'type' => $offer->property->property_type,
             'property_id' => $offer->property->id,
             'owner_id' => $offer->owner_id]);
-        $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+        $propertyLink = route('frontend.propertyDetails', $offer->property->id);
         return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
     public function saveSellerQuestionnaire(SellerQuestionnaireRequest $request, $id = null)
     {
-        $data       = $request->all();
+        $data = $request->all();
         $offerArray = Session::get('OFFER');
 
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerArray['offer_id'])
-                ->where('user_id', Auth::id())->first();
+                        ->where('user_id', Auth::id())->first();
 
         if (!empty($sellerQuestionnaire)) {
             if ($this->_prepareSellerQuestionarieData($sellerQuestionnaire, $data, $offerArray)) {
@@ -248,20 +244,20 @@ class ContractToolSellerController extends Controller
 
     private function _prepareSellerQuestionarieData($sellerQuestionnaire, $data, $offerArray)
     {
-        $sellerQuestionnaire->offer_id                 = $offerArray['offer_id'];
-        $sellerQuestionnaire->household_items          = $data['household_items'];
+        $sellerQuestionnaire->offer_id = $offerArray['offer_id'];
+        $sellerQuestionnaire->household_items = $data['household_items'];
         $sellerQuestionnaire->amount_for_earnest_money = $data['amount_for_earnest_money'];
-        $sellerQuestionnaire->where_funds_deposited    = $data['where_funds_deposited'];
-        $sellerQuestionnaire->legal_firm_address       = $data['legal_firm_address'];
-        $sellerQuestionnaire->real_estate_firm_name    = $data['real_estate_firm_name'];
-        $sellerQuestionnaire->commission               = $data['commission'];
-        $sellerQuestionnaire->agent_name               = $data['name'];
-        $sellerQuestionnaire->agent_phone              = $data['phone'];
-        $sellerQuestionnaire->property_vacant_date     = $data['property_vacant_date'];
+        $sellerQuestionnaire->where_funds_deposited = $data['where_funds_deposited'];
+        $sellerQuestionnaire->legal_firm_address = $data['legal_firm_address'];
+        $sellerQuestionnaire->real_estate_firm_name = $data['real_estate_firm_name'];
+        $sellerQuestionnaire->commission = $data['commission'];
+        $sellerQuestionnaire->agent_name = $data['name'];
+        $sellerQuestionnaire->agent_phone = $data['phone'];
+        $sellerQuestionnaire->property_vacant_date = $data['property_vacant_date'];
 
         if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
             if (isset($data['select-email']) && count($data['select-email']) > 1) {
-                $emailIds                      = implode(",", $data['select-email']);
+                $emailIds = implode(",", $data['select-email']);
                 $sellerQuestionnaire->partners = $emailIds;
             } else {
                 $sellerQuestionnaire->partners = $data['select-email'][0];
@@ -270,10 +266,10 @@ class ContractToolSellerController extends Controller
             $sellerQuestionnaire->partners = null;
         }
 
-        $sellerQuestionnaire->earnest_money            = $data['earnest_money'];
-        $sellerQuestionnaire->real_estate_agent        = $data['real_estate_agent'];
+        $sellerQuestionnaire->earnest_money = $data['earnest_money'];
+        $sellerQuestionnaire->real_estate_agent = $data['real_estate_agent'];
         $sellerQuestionnaire->houseowners_associations = $data['houseowners_associations'];
-        $sellerQuestionnaire->joint_cowners            = $data['add_signer'];
+        $sellerQuestionnaire->joint_cowners = $data['add_signer'];
         if ($sellerQuestionnaire->save()) {
 
             return TRUE;
@@ -286,7 +282,7 @@ class ContractToolSellerController extends Controller
         if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
-        $data      = $request->all();
+        $data = $request->all();
         $offerData = Session::get('OFFER');
 
         $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
@@ -295,8 +291,8 @@ class ContractToolSellerController extends Controller
                 'additional_provisions' => 'required',
             ]);
             if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                    ->where('user_id', Auth::id())
-                    ->update(['additional_provisions' => $data['additional_provisions']])) {
+                            ->where('user_id', Auth::id())
+                            ->update(['additional_provisions' => $data['additional_provisions']])) {
                 if ($property->architechture['year_built'] < config('constant.year_built')) {
                     return redirect()->route('frontend.thankYouLeadBased');
                 }
@@ -310,7 +306,7 @@ class ContractToolSellerController extends Controller
         }
         $postClosing = new QuestionSellerPostClosing();
 
-        $postClosing->user_id  = Auth::id();
+        $postClosing->user_id = Auth::id();
         $postClosing->offer_id = $offerData['offer_id'];
 
         $postClosing->current_mortgage = $data['current_mortgage'];
@@ -374,16 +370,16 @@ class ContractToolSellerController extends Controller
         if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
-        $data                       = $request->all();
-        $centralHeatingType         = null;
-        $propertyIncludes           = null;
+        $data = $request->all();
+        $centralHeatingType = null;
+        $propertyIncludes = null;
         $centralAirConditioningType = null;
-        $waterHeaterType            = null;
-        $waterSupplyType            = null;
-        $sewageDisposalType         = null;
-        $gasSupplyType              = null;
+        $waterHeaterType = null;
+        $waterSupplyType = null;
+        $sewageDisposalType = null;
+        $gasSupplyType = null;
 
-        if (count($data['property_includes']) > 0) {
+        if (isset($data['property_includes']) && count($data['property_includes']) > 0) {
             $propertyIncludes = implode(',', $data['property_includes']);
         }
         if (isset($data['central_heating_type'])) {
@@ -407,8 +403,7 @@ class ContractToolSellerController extends Controller
 
         //update disclosure
         if ($request->submit == "Update") {
-            return $this->_updateSellerPropertyConditionDisclosure($request, $data, $propertyIncludes, $centralHeatingType, $centralAirConditioningType, $waterHeaterType,
-                    $waterSupplyType, $sewageDisposalType, $gasSupplyType);
+            return $this->_updateSellerPropertyConditionDisclosure($request, $data, $propertyIncludes, $centralHeatingType, $centralAirConditioningType, $waterHeaterType, $waterSupplyType, $sewageDisposalType, $gasSupplyType);
         }
 
         if (isset($data['property_id']) && $data['property_id']) {
@@ -418,26 +413,26 @@ class ContractToolSellerController extends Controller
         }
         $propertyConditionDisclaimer = new PropertyConditionDisclaimer();
 
-        $propertyConditionDisclaimer->property_id                  = $propertyId;
-        $propertyConditionDisclaimer->user_id                      = Auth::id();
-        $propertyConditionDisclaimer->property_age                 = $data['propertyage'];
-        $propertyConditionDisclaimer->date_added                   = $data['date_of_occupancy'];
-        $propertyConditionDisclaimer->occupy                       = $data['occupy'];
-        $propertyConditionDisclaimer->how_long                     = $data['howlong'];
-        $propertyConditionDisclaimer->property_is                  = $data['propertyis'];
-        $propertyConditionDisclaimer->roof_type                    = $data['rooftype'];
-        $propertyConditionDisclaimer->roof_age                     = $data['roofage'];
-        $propertyConditionDisclaimer->house_owners_associations    = $data['houseowners_associations'];
-        $propertyConditionDisclaimer->name_address                 = $data['name_address'];
-        $propertyConditionDisclaimer->monthly_dues                 = $data['monthly_dues'];
-        $propertyConditionDisclaimer->transfer_fees                = $data['transfer_fees'];
-        $propertyConditionDisclaimer->special_assessments          = $data['special_assessments'];
-        $propertyConditionDisclaimer->how_many                     = $data['howmany'];
-        $propertyConditionDisclaimer->how_many_remotes             = $data['how_many_remotes'];
-        $propertyConditionDisclaimer->heat_pump_age                = $data['heat_pump_age'];
-        $propertyConditionDisclaimer->central_heating_age          = $data['central_heating_age'];
+        $propertyConditionDisclaimer->property_id = $propertyId;
+        $propertyConditionDisclaimer->user_id = Auth::id();
+        $propertyConditionDisclaimer->property_age = $data['propertyage'];
+        $propertyConditionDisclaimer->date_added = $data['date_of_occupancy'];
+        $propertyConditionDisclaimer->occupy = $data['occupy'];
+        $propertyConditionDisclaimer->how_long = $data['howlong'];
+        $propertyConditionDisclaimer->property_is = $data['propertyis'];
+        $propertyConditionDisclaimer->roof_type = $data['rooftype'];
+        $propertyConditionDisclaimer->roof_age = $data['roofage'];
+        $propertyConditionDisclaimer->house_owners_associations = $data['houseowners_associations'];
+        $propertyConditionDisclaimer->name_address = $data['name_address'];
+        $propertyConditionDisclaimer->monthly_dues = $data['monthly_dues'];
+        $propertyConditionDisclaimer->transfer_fees = $data['transfer_fees'];
+        $propertyConditionDisclaimer->special_assessments = $data['special_assessments'];
+        $propertyConditionDisclaimer->how_many = $data['howmany'];
+        $propertyConditionDisclaimer->how_many_remotes = $data['how_many_remotes'];
+        $propertyConditionDisclaimer->heat_pump_age = $data['heat_pump_age'];
+        $propertyConditionDisclaimer->central_heating_age = $data['central_heating_age'];
         $propertyConditionDisclaimer->central_air_conditioning_age = $data['central_air_conditioning_age'];
-        $propertyConditionDisclaimer->water_heater_age             = $data['water_heater_age'];
+        $propertyConditionDisclaimer->water_heater_age = $data['water_heater_age'];
         if (!empty($propertyIncludes)) {
             $propertyConditionDisclaimer->property_includes = $propertyIncludes;
         }
@@ -465,59 +460,59 @@ class ContractToolSellerController extends Controller
         if (isset($gasSupplyType)) {
             $propertyConditionDisclaimer->gas_supply_type = $gasSupplyType;
         }
-        $propertyConditionDisclaimer->other_items_included           = $data['other_items_included'];
-        $propertyConditionDisclaimer->best_knowledge                 = $data['bsknowledge'];
-        $propertyConditionDisclaimer->best_knowledge_explain         = $data['bsknowledge_explain'];
-        $propertyConditionDisclaimer->interior_walls                 = $data['interior_walls'];
-        $propertyConditionDisclaimer->ceilings                       = $data['ceilings'];
-        $propertyConditionDisclaimer->floors                         = $data['floors'];
-        $propertyConditionDisclaimer->windows                        = $data['windows'];
-        $propertyConditionDisclaimer->doors                          = $data['doors'];
-        $propertyConditionDisclaimer->insulation                     = $data['insulation'];
-        $propertyConditionDisclaimer->plumbing                       = $data['plumbing'];
-        $propertyConditionDisclaimer->sewer                          = $data['sewer'];
-        $propertyConditionDisclaimer->electrical_system              = $data['electrical_system'];
-        $propertyConditionDisclaimer->exterior_walls                 = $data['exterior_walls'];
-        $propertyConditionDisclaimer->roof                           = $data['roof'];
-        $propertyConditionDisclaimer->basement                       = $data['basement'];
-        $propertyConditionDisclaimer->foundation                     = $data['foundation'];
-        $propertyConditionDisclaimer->slab                           = $data['slab'];
-        $propertyConditionDisclaimer->drive_way                      = $data['driveway'];
-        $propertyConditionDisclaimer->side_walks                     = $data['sidewalks'];
-        $propertyConditionDisclaimer->central_heating                = $data['central_heating'];
-        $propertyConditionDisclaimer->heat_pump                      = $data['heat_pump'];
-        $propertyConditionDisclaimer->central_air                    = $data['central_air_conditioning'];
-        $propertyConditionDisclaimer->partb_details                  = $data['partb_details'];
-        $propertyConditionDisclaimer->any_repairs                    = $data['any_repairs'];
-        $propertyConditionDisclaimer->substances                     = $data['substances'];
-        $propertyConditionDisclaimer->features_shared                = $data['features_shared'];
-        $propertyConditionDisclaimer->any_authorized_changes         = $data['any_authorized_changes'];
-        $propertyConditionDisclaimer->most_recent_survey             = $data['most_recent_survey'];
+        $propertyConditionDisclaimer->other_items_included = $data['other_items_included'];
+        $propertyConditionDisclaimer->best_knowledge = $data['bsknowledge'];
+        $propertyConditionDisclaimer->best_knowledge_explain = $data['bsknowledge_explain'];
+        $propertyConditionDisclaimer->interior_walls = $data['interior_walls'];
+        $propertyConditionDisclaimer->ceilings = $data['ceilings'];
+        $propertyConditionDisclaimer->floors = $data['floors'];
+        $propertyConditionDisclaimer->windows = $data['windows'];
+        $propertyConditionDisclaimer->doors = $data['doors'];
+        $propertyConditionDisclaimer->insulation = $data['insulation'];
+        $propertyConditionDisclaimer->plumbing = $data['plumbing'];
+        $propertyConditionDisclaimer->sewer = $data['sewer'];
+        $propertyConditionDisclaimer->electrical_system = $data['electrical_system'];
+        $propertyConditionDisclaimer->exterior_walls = $data['exterior_walls'];
+        $propertyConditionDisclaimer->roof = $data['roof'];
+        $propertyConditionDisclaimer->basement = $data['basement'];
+        $propertyConditionDisclaimer->foundation = $data['foundation'];
+        $propertyConditionDisclaimer->slab = $data['slab'];
+        $propertyConditionDisclaimer->drive_way = $data['driveway'];
+        $propertyConditionDisclaimer->side_walks = $data['sidewalks'];
+        $propertyConditionDisclaimer->central_heating = $data['central_heating'];
+        $propertyConditionDisclaimer->heat_pump = $data['heat_pump'];
+        $propertyConditionDisclaimer->central_air = $data['central_air_conditioning'];
+        $propertyConditionDisclaimer->partb_details = $data['partb_details'];
+        $propertyConditionDisclaimer->any_repairs = $data['any_repairs'];
+        $propertyConditionDisclaimer->substances = $data['substances'];
+        $propertyConditionDisclaimer->features_shared = $data['features_shared'];
+        $propertyConditionDisclaimer->any_authorized_changes = $data['any_authorized_changes'];
+        $propertyConditionDisclaimer->most_recent_survey = $data['most_recent_survey'];
         $propertyConditionDisclaimer->any_change_since_latest_survey = $data['any_change_since_latest_survey'];
-        $propertyConditionDisclaimer->any_encroachments              = $data['any_encroachments'];
-        $propertyConditionDisclaimer->repairs                        = $data['repairs'];
-        $propertyConditionDisclaimer->repairs_with_building_codes    = $data['repairs_with_building_codes'];
-        $propertyConditionDisclaimer->land_fill                      = $data['landfill'];
-        $propertyConditionDisclaimer->any_settling                   = $data['any_settling'];
-        $propertyConditionDisclaimer->problems                       = $data['problems'];
-        $propertyConditionDisclaimer->requirement                    = $data['requirement'];
-        $propertyConditionDisclaimer->location                       = $data['location'];
-        $propertyConditionDisclaimer->interior                       = $data['interior'];
-        $propertyConditionDisclaimer->structural_damage              = $data['structural_damage'];
-        $propertyConditionDisclaimer->any_zoning_violations          = $data['any_zoning_violations'];
-        $propertyConditionDisclaimer->neighborhood_noise             = $data['neighborhood_noise'];
-        $propertyConditionDisclaimer->restrictions                   = $data['restrictions'];
-        $propertyConditionDisclaimer->any_common_area                = $data['any_common_area'];
-        $propertyConditionDisclaimer->any_notices                    = $data['any_notices'];
-        $propertyConditionDisclaimer->any_lawsuit                    = $data['any_lawsuit'];
-        $propertyConditionDisclaimer->any_system                     = $data['any_system'];
-        $propertyConditionDisclaimer->any_exterior                   = $data['any_exterior'];
-        $propertyConditionDisclaimer->any_finished_rooms             = $data['any_finished_rooms'];
-        $propertyConditionDisclaimer->septic_tank_for_bedrooms       = $data['septic_tank_for_bedrooms'];
-        $propertyConditionDisclaimer->any_septic_tank                = $data['any_septic_tank'];
-        $propertyConditionDisclaimer->affected                       = $data['affected'];
-        $propertyConditionDisclaimer->in_an_historical_district      = $data['in_an_historical_district'];
-        $propertyConditionDisclaimer->partc_details                  = $data['partc_details'];
+        $propertyConditionDisclaimer->any_encroachments = $data['any_encroachments'];
+        $propertyConditionDisclaimer->repairs = $data['repairs'];
+        $propertyConditionDisclaimer->repairs_with_building_codes = $data['repairs_with_building_codes'];
+        $propertyConditionDisclaimer->land_fill = $data['landfill'];
+        $propertyConditionDisclaimer->any_settling = $data['any_settling'];
+        $propertyConditionDisclaimer->problems = $data['problems'];
+        $propertyConditionDisclaimer->requirement = $data['requirement'];
+        $propertyConditionDisclaimer->location = $data['location'];
+        $propertyConditionDisclaimer->interior = $data['interior'];
+        $propertyConditionDisclaimer->structural_damage = $data['structural_damage'];
+        $propertyConditionDisclaimer->any_zoning_violations = $data['any_zoning_violations'];
+        $propertyConditionDisclaimer->neighborhood_noise = $data['neighborhood_noise'];
+        $propertyConditionDisclaimer->restrictions = $data['restrictions'];
+        $propertyConditionDisclaimer->any_common_area = $data['any_common_area'];
+        $propertyConditionDisclaimer->any_notices = $data['any_notices'];
+        $propertyConditionDisclaimer->any_lawsuit = $data['any_lawsuit'];
+        $propertyConditionDisclaimer->any_system = $data['any_system'];
+        $propertyConditionDisclaimer->any_exterior = $data['any_exterior'];
+        $propertyConditionDisclaimer->any_finished_rooms = $data['any_finished_rooms'];
+        $propertyConditionDisclaimer->septic_tank_for_bedrooms = $data['septic_tank_for_bedrooms'];
+        $propertyConditionDisclaimer->any_septic_tank = $data['any_septic_tank'];
+        $propertyConditionDisclaimer->affected = $data['affected'];
+        $propertyConditionDisclaimer->in_an_historical_district = $data['in_an_historical_district'];
+        $propertyConditionDisclaimer->partc_details = $data['partc_details'];
 
         if ($propertyConditionDisclaimer->save()) {
             $offerData = Session::get('Offer');
@@ -536,29 +531,28 @@ class ContractToolSellerController extends Controller
         return redirect()->back()->with(['flash_danger' => 'Property Condition Disclosure did not saved']);
     }
 
-    private function _updateSellerPropertyConditionDisclosure($request, $data, $propertyIncludes, $centralHeatingType, $centralAirConditioningType, $waterHeaterType,
-                                                              $waterSupplyType, $sewageDisposalType, $gasSupplyType)
+    private function _updateSellerPropertyConditionDisclosure($request, $data, $propertyIncludes, $centralHeatingType, $centralAirConditioningType, $waterHeaterType, $waterSupplyType, $sewageDisposalType, $gasSupplyType)
     {
-        $input['property_id']                  = $request->id;
-        $input['user_id']                      = Auth::id();
-        $input['property_age']                 = $data['propertyage'];
-        $input['date_added']                   = $data['date_of_occupancy'];
-        $input['occupy']                       = $data['occupy'];
-        $input['how_long']                     = $data['howlong'];
-        $input['property_is']                  = $data['propertyis'];
-        $input['roof_type']                    = $data['rooftype'];
-        $input['roof_age']                     = $data['roofage'];
-        $input['house_owners_associations']    = $data['houseowners_associations'];
-        $input['name_address']                 = $data['name_address'];
-        $input['monthly_dues']                 = $data['monthly_dues'];
-        $input['transfer_fees']                = $data['transfer_fees'];
-        $input['special_assessments']          = $data['special_assessments'];
-        $input['how_many']                     = $data['howmany'];
-        $input['how_many_remotes']             = $data['how_many_remotes'];
-        $input['heat_pump_age']                = $data['heat_pump_age'];
-        $input['central_heating_age']          = $data['central_heating_age'];
+        $input['property_id'] = $request->id;
+        $input['user_id'] = Auth::id();
+        $input['property_age'] = $data['propertyage'];
+        $input['date_added'] = $data['date_of_occupancy'];
+        $input['occupy'] = $data['occupy'];
+        $input['how_long'] = $data['howlong'];
+        $input['property_is'] = $data['propertyis'];
+        $input['roof_type'] = $data['rooftype'];
+        $input['roof_age'] = $data['roofage'];
+        $input['house_owners_associations'] = $data['houseowners_associations'];
+        $input['name_address'] = $data['name_address'];
+        $input['monthly_dues'] = $data['monthly_dues'];
+        $input['transfer_fees'] = $data['transfer_fees'];
+        $input['special_assessments'] = $data['special_assessments'];
+        $input['how_many'] = $data['howmany'];
+        $input['how_many_remotes'] = $data['how_many_remotes'];
+        $input['heat_pump_age'] = $data['heat_pump_age'];
+        $input['central_heating_age'] = $data['central_heating_age'];
         $input['central_air_conditioning_age'] = $data['central_air_conditioning_age'];
-        $input['water_heater_age']             = $data['water_heater_age'];
+        $input['water_heater_age'] = $data['water_heater_age'];
 
         if (!empty($propertyIncludes)) {
             $input['property_includes'] = $propertyIncludes;
@@ -588,63 +582,63 @@ class ContractToolSellerController extends Controller
             $input['gas_supply_type'] = $gasSupplyType;
         }
 
-        $input['other_items_included']           = $data['other_items_included'];
-        $input['best_knowledge']                 = $data['bsknowledge'];
-        $input['best_knowledge_explain']         = $data['bsknowledge_explain'];
-        $input['interior_walls']                 = $data['interior_walls'];
-        $input['ceilings']                       = $data['ceilings'];
-        $input['floors']                         = $data['floors'];
-        $input['windows']                        = $data['windows'];
-        $input['doors']                          = $data['doors'];
-        $input['insulation']                     = $data['insulation'];
-        $input['plumbing']                       = $data['plumbing'];
-        $input['sewer']                          = $data['sewer'];
-        $input['electrical_system']              = $data['electrical_system'];
-        $input['exterior_walls']                 = $data['exterior_walls'];
-        $input['roof']                           = $data['roof'];
-        $input['basement']                       = $data['basement'];
-        $input['foundation']                     = $data['foundation'];
-        $input['slab']                           = $data['slab'];
-        $input['drive_way']                      = $data['driveway'];
-        $input['side_walks']                     = $data['sidewalks'];
-        $input['central_heating']                = $data['central_heating'];
-        $input['heat_pump']                      = $data['heat_pump'];
-        $input['central_air']                    = $data['central_air_conditioning'];
-        $input['partb_details']                  = $data['partb_details'];
-        $input['any_repairs']                    = $data['any_repairs'];
-        $input['substances']                     = $data['substances'];
-        $input['features_shared']                = $data['features_shared'];
-        $input['any_authorized_changes']         = $data['any_authorized_changes'];
-        $input['most_recent_survey']             = $data['most_recent_survey'];
+        $input['other_items_included'] = $data['other_items_included'];
+        $input['best_knowledge'] = $data['bsknowledge'];
+        $input['best_knowledge_explain'] = $data['bsknowledge_explain'];
+        $input['interior_walls'] = $data['interior_walls'];
+        $input['ceilings'] = $data['ceilings'];
+        $input['floors'] = $data['floors'];
+        $input['windows'] = $data['windows'];
+        $input['doors'] = $data['doors'];
+        $input['insulation'] = $data['insulation'];
+        $input['plumbing'] = $data['plumbing'];
+        $input['sewer'] = $data['sewer'];
+        $input['electrical_system'] = $data['electrical_system'];
+        $input['exterior_walls'] = $data['exterior_walls'];
+        $input['roof'] = $data['roof'];
+        $input['basement'] = $data['basement'];
+        $input['foundation'] = $data['foundation'];
+        $input['slab'] = $data['slab'];
+        $input['drive_way'] = $data['driveway'];
+        $input['side_walks'] = $data['sidewalks'];
+        $input['central_heating'] = $data['central_heating'];
+        $input['heat_pump'] = $data['heat_pump'];
+        $input['central_air'] = $data['central_air_conditioning'];
+        $input['partb_details'] = $data['partb_details'];
+        $input['any_repairs'] = $data['any_repairs'];
+        $input['substances'] = $data['substances'];
+        $input['features_shared'] = $data['features_shared'];
+        $input['any_authorized_changes'] = $data['any_authorized_changes'];
+        $input['most_recent_survey'] = $data['most_recent_survey'];
         $input['any_change_since_latest_survey'] = $data['any_change_since_latest_survey'];
-        $input['any_encroachments']              = $data['any_encroachments'];
-        $input['repairs']                        = $data['repairs'];
-        $input['repairs_with_building_codes']    = $data['repairs_with_building_codes'];
-        $input['land_fill']                      = $data['landfill'];
-        $input['any_settling']                   = $data['any_settling'];
-        $input['problems']                       = $data['problems'];
-        $input['requirement']                    = $data['requirement'];
-        $input['location']                       = $data['location'];
-        $input['interior']                       = $data['interior'];
-        $input['structural_damage']              = $data['structural_damage'];
-        $input['any_zoning_violations']          = $data['any_zoning_violations'];
-        $input['neighborhood_noise']             = $data['neighborhood_noise'];
-        $input['restrictions']                   = $data['restrictions'];
-        $input['any_common_area']                = $data['any_common_area'];
-        $input['any_notices']                    = $data['any_notices'];
-        $input['any_lawsuit']                    = $data['any_lawsuit'];
-        $input['any_system']                     = $data['any_system'];
-        $input['any_exterior']                   = $data['any_exterior'];
-        $input['affected']                       = $data['affected'];
-        $input['any_finished_rooms']             = $data['any_finished_rooms'];
-        $input['septic_tank_for_bedrooms']       = $data['septic_tank_for_bedrooms'];
-        $input['any_septic_tank']                = $data['any_septic_tank'];
-        $input['in_an_historical_district']      = $data['in_an_historical_district'];
-        $input['partc_details']                  = $data['partc_details'];
+        $input['any_encroachments'] = $data['any_encroachments'];
+        $input['repairs'] = $data['repairs'];
+        $input['repairs_with_building_codes'] = $data['repairs_with_building_codes'];
+        $input['land_fill'] = $data['landfill'];
+        $input['any_settling'] = $data['any_settling'];
+        $input['problems'] = $data['problems'];
+        $input['requirement'] = $data['requirement'];
+        $input['location'] = $data['location'];
+        $input['interior'] = $data['interior'];
+        $input['structural_damage'] = $data['structural_damage'];
+        $input['any_zoning_violations'] = $data['any_zoning_violations'];
+        $input['neighborhood_noise'] = $data['neighborhood_noise'];
+        $input['restrictions'] = $data['restrictions'];
+        $input['any_common_area'] = $data['any_common_area'];
+        $input['any_notices'] = $data['any_notices'];
+        $input['any_lawsuit'] = $data['any_lawsuit'];
+        $input['any_system'] = $data['any_system'];
+        $input['any_exterior'] = $data['any_exterior'];
+        $input['affected'] = $data['affected'];
+        $input['any_finished_rooms'] = $data['any_finished_rooms'];
+        $input['septic_tank_for_bedrooms'] = $data['septic_tank_for_bedrooms'];
+        $input['any_septic_tank'] = $data['any_septic_tank'];
+        $input['in_an_historical_district'] = $data['in_an_historical_district'];
+        $input['partc_details'] = $data['partc_details'];
 //        dump(Auth::id());
 //        dump($request->id);
         if (PropertyConditionDisclaimer::where('property_id', $request->id)
-                ->where('user_id', Auth::id())->update($input)) {
+                        ->where('user_id', Auth::id())->update($input)) {
             $offerData = Session::get('OFFER');
             if ($offerData['type'] == config('constant.inverse_property_type.Rent')) {
                 if (Session::get('OFFER')) {
@@ -671,17 +665,17 @@ class ContractToolSellerController extends Controller
         $offerData = Session::get('OFFER');
         if ($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type', 1)) {
             $property = true;
-            $offer    = Property::where('id', $id)
-                ->select('id', 'lead_based', 'lead_based_report', 'user_id')
-                ->first();
+            $offer = Property::where('id', $id)
+                    ->select('id', 'lead_based', 'lead_based_report', 'user_id')
+                    ->first();
             return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer', 'property'));
         } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
-                ->where('user_id', Auth::id())
-                ->where('property_type', 2)) {
+                        ->where('user_id', Auth::id())
+                        ->where('property_type', 2)) {
             $offer = SaleOffer::where('id', $offerData['offer_id'])
-                    ->with(['property' => function($query) {
-                            $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                        }])->first();
+                            ->with(['property' => function($query) {
+                                    $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                                }])->first();
             return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer'));
         }
         return redirect()->back()->with(['flash_danger' => 'Something went wrong']);
@@ -700,7 +694,7 @@ class ContractToolSellerController extends Controller
         } else {
             $propertyId = Session::get('PROPERTY');
         }
-        $input['lead_based']        = $data['lead_based'];
+        $input['lead_based'] = $data['lead_based'];
         $input['lead_based_report'] = $data['lead_based_report'];
 
         if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
@@ -717,7 +711,7 @@ class ContractToolSellerController extends Controller
 
     public function saveUpdateSaleAgreementBysellerContract(Request $request)
     {
-        $data      = $request->all();
+        $data = $request->all();
         $offerData = Session::get('OFFER');
 
         if (UpdateSaleAgreementBysellerContract::where('offer_id', $offerData['offer_id'])->exists()) {
@@ -729,10 +723,10 @@ class ContractToolSellerController extends Controller
         if (isset($data['addenda'])) {
             $updateSaleAgreementBysellerContract->addenda = implode(',', $data['addenda']);
         }
-        $updateSaleAgreementBysellerContract->not_included_insale         = $data['not_included_insale'];
-        $updateSaleAgreementBysellerContract->leased_items                = $data['leased_items'];
-        $updateSaleAgreementBysellerContract->other                       = $data['other'];
-        $updateSaleAgreementBysellerContract->offer_expiration            = $data['offer_expiration'];
+        $updateSaleAgreementBysellerContract->not_included_insale = $data['not_included_insale'];
+        $updateSaleAgreementBysellerContract->leased_items = $data['leased_items'];
+        $updateSaleAgreementBysellerContract->other = $data['other'];
+        $updateSaleAgreementBysellerContract->offer_expiration = $data['offer_expiration'];
         $updateSaleAgreementBysellerContract->seller_contract_tool_status = 1;
         if ($updateSaleAgreementBysellerContract->save()) {
 
@@ -747,9 +741,9 @@ class ContractToolSellerController extends Controller
             $updateSaleAgreementBysellerContract['addenda'] = implode(',', $data['addenda']);
         }
         $updateSaleAgreementBysellerContract['not_included_insale'] = $data['not_included_insale'];
-        $updateSaleAgreementBysellerContract['leased_items']        = $data['leased_items'];
-        $updateSaleAgreementBysellerContract['other']               = $data['other'];
-        $updateSaleAgreementBysellerContract['offer_expiration']    = $data['offer_expiration'];
+        $updateSaleAgreementBysellerContract['leased_items'] = $data['leased_items'];
+        $updateSaleAgreementBysellerContract['other'] = $data['other'];
+        $updateSaleAgreementBysellerContract['offer_expiration'] = $data['offer_expiration'];
         if (UpdateSaleAgreementBysellerContract::where('offer_id', $offerData['offer_id'])->update($updateSaleAgreementBysellerContract)) {
             return redirect()->route('frontend.thankyouPurchaseAgreement');
         }
@@ -761,16 +755,16 @@ class ContractToolSellerController extends Controller
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile', 'business_profile');
-                        }, 'buyer' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'saleAgreement'])->first();
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                            ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile');
+                                }, 'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile');
+                                }, 'sale_counter_offers' => function($query) {
+                                    $query->latest();
+                                }, 'saleAgreement'])->first();
         }
         return view('frontend.contract_tools.sale.seller.sd_summary_key_terms_for_seller', compact('offer'));
     }
@@ -778,15 +772,14 @@ class ContractToolSellerController extends Controller
     public function sdAdvisoryToBuyersAndSellersSellers()
     {
         $offerArray = Session::get('OFFER');
-        $offer      = null;
+        $offer = null;
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer.user_profile', 'buyer.signature', 'buyer.business_profile',
-                        'seller.user_profile', 'seller.signature',
-                        'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
-                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type',
-                                config('constant.inverse_signature_type.advisory to buyers and sellers'));
-                        }])->first();
+                            ->with(['buyer.user_profile', 'buyer.signature', 'buyer.business_profile',
+                                'seller.user_profile', 'seller.signature',
+                                'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+                                    $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.advisory to buyers and sellers'));
+                                }])->first();
         }
         return view('frontend.contract_tools.sale.seller.sd_advisory_to_buyers_and_sellers_sellers', compact('offer'));
     }
@@ -799,32 +792,32 @@ class ContractToolSellerController extends Controller
     public function sdDisclosureBySellerUpdate($id = null)
     {
         $propertyData = Session::get('PROPERTY');
-        $offerArray   = Session::get('OFFER');
+        $offerArray = Session::get('OFFER');
 
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
-                    ->with('architechture', 'disclosure')->first();
+                            ->with('architechture', 'disclosure')->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
-                    ->where('user_id', Auth::id())
-                    ->with('architechture', 'disclosure')->first();
+                            ->where('user_id', Auth::id())
+                            ->with('architechture', 'disclosure')->first();
         }
         $diffInYears = null;
 //        dump($property->toArray());
         if (isset($property)) {
-            $now         = Carbon::now()->year;
-            $from        = $property->architechture->year_built;
+            $now = Carbon::now()->year;
+            $from = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
             $offer = null;
             if (!empty($offerArray)) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                        ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                            'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
-                                $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
-                            }])->first();
+                                ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                                    'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+                                        $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
+                                    }])->first();
             }
             return view('frontend.contract_tools.sale.seller.sd_disclosure_by_seller_update', compact('diffInYears', 'property', 'offer'));
         }
@@ -854,14 +847,14 @@ class ContractToolSellerController extends Controller
 
     public function sdLeadBasedPaintHazardsUpdateBySeller()
     {
-        $offerData   = Session::get('OFFER');
-        $offer       = SaleOffer::where('id', $offerData['offer_id'])
-                ->with(['property' => function($query) {
-                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                    }, 'signatures' => function($query) use($offerData) {
-                        $query->where('offer_id', $offerData['offer_id'])
-                        ->where('signature_type', config('constant.inverse_signature_type.lead based'));
-                    }])->first();
+        $offerData = Session::get('OFFER');
+        $offer = SaleOffer::where('id', $offerData['offer_id'])
+                        ->with(['property' => function($query) {
+                                $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                            }, 'signatures' => function($query) use($offerData) {
+                                $query->where('offer_id', $offerData['offer_id'])
+                                ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                            }])->first();
 
         return view('frontend.contract_tools.sale.sign_documents.sd_lead_based_paint_hazards_update_by_seller', compact('offer'));
     }
@@ -879,7 +872,7 @@ class ContractToolSellerController extends Controller
 
     public function sdVaFhaThankYouForSeller()
     {
-        $offerData           = Session::get('OFFER');
+        $offerData = Session::get('OFFER');
         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
 //        $sellerQues = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
         if ($postClosingQuestion) {
@@ -890,7 +883,7 @@ class ContractToolSellerController extends Controller
 
     public function sdCheckSignaturePostClosingSeller()
     {
-        $offerData           = Session::get('OFFER');
+        $offerData = Session::get('OFFER');
         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
         if ($postClosingQuestion) {
             return view('frontend.contract_tools.sale.seller.sd_va_fha_thank_you_for_seller');
@@ -900,22 +893,22 @@ class ContractToolSellerController extends Controller
 
     public function sdPostClosingOccupancyAgreementBySeller()
     {
-        $offerData   = Session::get('OFFER');
-        $offer       = SaleOffer::where('id', $offerData['offer_id'])
-                ->with(['property' => function($query) {
-                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                    }, 'signatures' => function($query) use($offerData) {
-                        $query->where('offer_id', $offerData['offer_id'])
-                        ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
-                    }])->first();
+        $offerData = Session::get('OFFER');
+        $offer = SaleOffer::where('id', $offerData['offer_id'])
+                        ->with(['property' => function($query) {
+                                $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                            }, 'signatures' => function($query) use($offerData) {
+                                $query->where('offer_id', $offerData['offer_id'])
+                                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
+                            }])->first();
         $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                ->with('saleOffer')->first();
-        $sellerQuestionnaire            = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
-                ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
-                    'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
-                    'saleOffer.property'])->first();
-        $currentDate                    = date('Y-m-d');
-        $days                           = $currentMortgage                = null;
+                        ->with('saleOffer')->first();
+        $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
+                        ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                            'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                            'saleOffer.property'])->first();
+        $currentDate = date('Y-m-d');
+        $days = $currentMortgage = null;
         if ($sellerQuestionnaire) {
             $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate)) / (60 * 60 * 24);
             $days = $days - 30;
@@ -923,8 +916,7 @@ class ContractToolSellerController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        return view('frontend.contract_tools.sale.seller.sd_post_closing_occupancy_agreement_by_seller',
-            compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer'));
+        return view('frontend.contract_tools.sale.seller.sd_post_closing_occupancy_agreement_by_seller', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer'));
     }
 
     public function sdVaFhaloanAddendumBySeller()
@@ -932,10 +924,10 @@ class ContractToolSellerController extends Controller
         $offerArray = Session::get('OFFER');
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer', 'seller', 'sellerQuestionnaire', 'buyerQuestionnaire',
-                        'property', 'signatures' => function($query) use($offerArray) {
-                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
-                        }])->first();
+                            ->with(['buyer', 'seller', 'sellerQuestionnaire', 'buyerQuestionnaire',
+                                'property', 'signatures' => function($query) use($offerArray) {
+                                    $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
+                                }])->first();
         }
         if ($offer->buyerQuestionnaire->using_VA_or_FHA == 1) {
             return view('frontend.contract_tools.sale.sign_documents.sd_VA_FHA_loan_addendum_by_seller', compact('offer'));
@@ -956,142 +948,142 @@ class ContractToolSellerController extends Controller
     public function sdUpdateSaleAgreement()
     {
         $offerArray = Session::get('OFFER');
-        $offer      = null;
+        $offer = null;
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                        }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile', 'business_profile');
-                        }, 'buyer' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'saleAgreement', 'signatures' => function($query) use($offerArray) {
-                            $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                        }])->first();
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                            ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile');
+                                }, 'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile');
+                                }, 'sale_counter_offers' => function($query) {
+                                    $query->latest();
+                                }, 'saleAgreement', 'signatures' => function($query) use($offerArray) {
+                                    $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                                }])->first();
         }
         return view('frontend.contract_tools.sale.seller.sd_update_sale_agreement', compact('offer'));
     }
 
-    
     public function sdThankyouPurchaseAgreement()
     {
         $offerData = Session::get('OFFER');
 
         $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
-                'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
+                    'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
 
         $allUsers[getFullName($offer->seller)] = $offer->seller->email;
-        $allUsers[getFullName($offer->buyer)]  = $offer->buyer->email;
+        $allUsers[getFullName($offer->buyer)] = $offer->buyer->email;
 
         if (!empty($offer->sellerQuestionnaire->partners)) {
             $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners);
             foreach ($sellerPartners as $sellerPartner) {
-                $sellerPartnerProfile                         = getPartnerProfile($sellerPartner);
+                $sellerPartnerProfile = getPartnerProfile($sellerPartner);
                 $allUsers[getFullName($sellerPartnerProfile)] = $sellerPartnerProfile->email;
             }
         }
         if (!empty($offer->buyerQuestionnaire->partners)) {
             $buyerPartners = explode(',', $offer->buyerQuestionnaire->partners);
             foreach ($buyerPartners as $buyerPartner) {
-                $buyerPartnerProfile                         = getPartnerProfile($buyerPartner);
+                $buyerPartnerProfile = getPartnerProfile($buyerPartner);
                 $allUsers[getFullName($buyerPartnerProfile)] = $buyerPartnerProfile->email;
             }
         }
 
         $signupLink = null;
-        $sender     = getFullName(Auth::user());
+        $sender = getFullName(Auth::user());
         if (!empty($offer->sellerQuestionnaire->partners)) {
-//            $completed   = $incompleted = 0;
             $partners = explode(',', $offer->sellerQuestionnaire->partners);
 
             $count = 0;
             foreach ($partners as $partner) {
                 $partnerProfile = getPartnerProfile($partner);
-//                $incomplete     = false;
-                $signed         = false;
+                $signed = false;
                 foreach ($offer->signatures as $signature) {
                     if ($signature->user_id == $partner &&
-                        $signature->signature_type == config('constant.inverse_signature_type.sale agreement')) {
+                            $signature->signature_type == config('constant.inverse_signature_type.sale agreement')) {
                         $count++;
                     }
                 }
-                if (count($partners) == $count) $signed = true;
+                if (count($partners) == $count)
+                    $signed = true;
 
                 if (($partnerProfile->user_profile || $partnerProfile->business_profile) && !$signed) {
-                    $to            = $partnerProfile->email;
-                    $userName      = getFullName($partnerProfile);
-                    $emailSubject  = "Freezylist : Seller completed the sign document process";
-                    $emailBody     = "Hello ".$userName.', '.$sender." has signed property sale agreement. Please view and sign the documents. Thank You";
-                    $view          = "frontend.offer.partner_contract_tool_sale_agreement_mail";
+                    $to = $partnerProfile->email;
+                    $userName = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Seller completed the sign document process";
+                    $emailBody = "Hello " . $userName . ', ' . $sender . " has signed property sale agreement. Please view and sign the documents. Thank You";
+                    $view = "frontend.offer.partner_contract_tool_sale_agreement_mail";
 //                    $emailLinks = $this->_generatePartnersEmailLink($offer);
                     $viewOfferLink = route('frontend.signOffersSaleSellerPartner', $offer->sellerQuestionnaire->id);
-                    $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+                    $propertyLink = route('frontend.propertyDetails', $offer->property->id);
                     Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender, $emailSubject, $emailBody, $viewOfferLink, $propertyLink, $view));
 //                } elseif(!$partnerProfile->user_profile || !$partnerProfile->business_profile){
                 } elseif (!$partnerProfile->user_profile) {
                     if ($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
-                        $signupLink = route('frontend.userCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                        $signupLink = route('frontend.userCreate') . '?code=' . $partnerProfile->confirmation_code . '&time=' . $partnerProfile->created_at;
                     } else {
-                        $signupLink = route('frontend.businessCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
+                        $signupLink = route('frontend.businessCreate') . '?code=' . $partnerProfile->confirmation_code . '&time=' . $partnerProfile->created_at;
                     }
-                    $to            = $partnerProfile->email;
-                    $userName      = getFullName($partnerProfile);
-                    $emailSubject  = "Freezylist : Seller completed the sign document process";
-                    $emailBody     = "Hello ".$userName.', '.$sender." has signed property sale agreement. Please complete your signup process and proceed with sign document process. Thank You";
-                    $view          = "frontend.offer.partner_contract_tool_sale_agreement_mail";
+                    $to = $partnerProfile->email;
+                    $userName = getFullName($partnerProfile);
+                    $emailSubject = "Freezylist : Seller completed the sign document process";
+                    $emailBody = "Hello " . $userName . ', ' . $sender . " has signed property sale agreement. Please complete your signup process and proceed with sign document process. Thank You";
+                    $view = "frontend.offer.partner_contract_tool_sale_agreement_mail";
                     $viewOfferLink = route('frontend.signOffersSaleSellerPartner', $offer->sellerQuestionnaire->id);
-                    $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+                    $propertyLink = route('frontend.propertyDetails', $offer->property->id);
 //                    $emailLinks = $this->_generatePartnersEmailLink($offer);
                     Mail::send(new SaleAgreementLandlordMailing($to, $userName, $sender, $emailSubject, $emailBody, $viewOfferLink, $propertyLink, $view, $signupLink));
                 } else {
-                    $viewOfferLink               = route('frontend.recieved.view.offer',
-                        ['offer_id' => $offer->id,
-                        'type' => config('constant.property_type.'.$offer->property->property_type),
+                    $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+                        'type' => config('constant.property_type.' . $offer->property->property_type),
                         'property_id' => $offer->property->id,
                         'owner_id' => $offer->owner_id]);
                     $emailLinks['viewOfferLink'] = $viewOfferLink;
-                    $view                        = "frontend.offer.seller_completed_sale_agreement";
-                    $emailLinks                  = $this->_generatePartnersEmailLink($offer);
-                    $emailSubject                = "Freezylist : Signature Process completed.";
+                    $view = "frontend.offer.seller_completed_sale_agreement";
+                    $emailLinks = $this->_generatePartnersEmailLink($offer);
+                    $emailSubject = "Freezylist : Signature Process completed.";
 
-//                    dispatch((new SendEmailJob($allUsers, $sender, $emailSubject, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view, $offer))->onQueue('high'));
-                   SendEmailJob::dispatch($allUsers, $sender, $emailSubject, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view, $offer)->onQueue('high');
-
+                    SendEmailJob::dispatch($allUsers, $sender, $emailSubject, $emailLinks['viewOfferLink'], $emailLinks['propertyLink'], $view, $offer)->onQueue('high');
                 }
             }
             return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
         } else {
 
+            $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+                'type' => config('constant.property_type.' . $offer->property->property_type),
+                'property_id' => $offer->property->id,
+                'owner_id' => $offer->owner_id]);
+
+            $propertyLink = route('frontend.propertyDetails', $offer->property->id);
+
+
             foreach ($allUsers as $userName => $userEmail) {
                 // mail to tenant for sign
                 $emailSubject = "Freezylist : Signature Process completed.";
-                $emailBody    = "Hello ".$userName."Signature Process completed for sale agreement property and ready to download the documents. Thank You";
-                $view         = "frontend.offer.seller_completed_sale_agreement";
+                $emailBody = "Hello " . $userName . "Signature Process completed for sale agreement property and ready to download the documents. Thank You";
+                $view = "frontend.offer.seller_completed_sale_agreement";
 
 
-                Mail::send(new SaleAgreementLandlordMailing($userEmail, $userName, $sender, $emailSubject, $emailBody, $emailLinks['viewOfferLink'],
-                    $emailLinks['propertyLink'], $view));
+                Mail::send(new SaleAgreementLandlordMailing($userEmail, $userName, $sender, $emailSubject, $emailBody, $viewOfferLink, $propertyLink, $view));
 
                 $saveLog = new EmailLogService();
-                $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody,
-                    config('constant.property_type.'.$offer->property->property_type), url()->previous());
+                $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody, config('constant.property_type.' . $offer->property->property_type), url()->previous());
             }
         }
 
-//            return response(['success'=>true],200);
         return view('frontend.contract_tools.sale.seller.sd_thankyou_purchase_agreement');
     }
 
     private function _generatePartnersEmailLink($offer)
     {
-        $viewOfferLink = route('frontend.sent.view.offer',
-            ['offer_id' => $offer->id,
+        $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $offer->id,
             'type' => $offer->property->property_type,
             'property_id' => $offer->property->id,
             'owner_id' => $offer->owner_id]);
-        $propertyLink  = route('frontend.propertyDetails', $offer->property->id);
+
+        $propertyLink = route('frontend.propertyDetails', $offer->property->id);
         return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
@@ -1108,17 +1100,17 @@ class ContractToolSellerController extends Controller
     public function signOffersSaleSellerPartner($id)
     {
         $sellerDetails = SellerQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('saleOffer')->with(['saleOffer' => function($query) {
-                    $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
-                            $subquery->with(['business_profile', 'user_profile']);
-                        }, 'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'signatures' => function($signQuery) {
-                            $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                        }, 'buyer' => function($sellerQuery) {
-                            $sellerQuery->select('id', 'email')
-                                ->with(['user_profile', 'business_profile']);
-                        }]);
-                }])->first();
+                        $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+                                $subquery->with(['business_profile', 'user_profile']);
+                            }, 'sale_counter_offers' => function($query) {
+                                $query->latest();
+                            }, 'signatures' => function($signQuery) {
+                                $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                            }, 'buyer' => function($sellerQuery) {
+                                $sellerQuery->select('id', 'email')
+                                        ->with(['user_profile', 'business_profile']);
+                            }]);
+                    }])->first();
         if (empty($sellerDetails)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         }
@@ -1128,8 +1120,8 @@ class ContractToolSellerController extends Controller
             return redirect()->back()->withFlashDanger('Unauthorized.');
         }
 
-        $signButton  = FALSE;
-        $message     = NULL;
+        $signButton = FALSE;
+        $message = NULL;
         $downloadBtn = FALSE;
         //if main seller has signed
         if ($sellerDetails->saleOffer->signatures->contains('user_id', $sellerDetails->user_id)) {
@@ -1169,4 +1161,5 @@ class ContractToolSellerController extends Controller
 
         return view('frontend.contract_tools.sale.sign_documents.sign_offers_sale_seller_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $sellerDetails->saleOffer]);
     }
+
 }

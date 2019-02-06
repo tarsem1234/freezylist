@@ -29,7 +29,7 @@
                         <div class="lowercase">
                             <h5 for="" class="col-sm-12 control-label"> 1. Property age <span>(In Years):</span></h5>
                             <div class="col-sm-12">
-                                <input type="number" class="form-control" min="0" name="propertyage" readonly="readonly" required="true" data-msg-required="Please enter the age of property" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}">
+                                <input type="number" class="form-control" min="0" name="propertyage" required="true" data-msg-required="Please enter the age of property" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}">
                                 @if(count($errors->get('propertyage')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('propertyage'))}}</span>
                                 @endif
@@ -3520,7 +3520,7 @@ $(document).ready(function () {
     $('form').validate({
         rules: {
             "property_includes[]": {
-                required: true,
+//                required: true,
                 minlength: 1
             },
             propertyage: {
@@ -3553,22 +3553,22 @@ $(document).ready(function () {
         }
 
         //    property includes item error code on form submit
-        if ($('.prop_inc_check').is(":checked")) {
-            $('.prop_chkbox_error').hide();
-        } else if ($('.prop_inc_check').is(":not(:checked)")) {
-            $('.prop_chkbox_error').show();
-        }
+//        if ($('.prop_inc_check').is(":checked")) {
+//            $('.prop_chkbox_error').hide();
+//        } else if ($('.prop_inc_check').is(":not(:checked)")) {
+//            $('.prop_chkbox_error').show();
+//        }
 
     });
 
     //    property includes item error code
-    $('.prop_inc_check').click(function () {
-        if ($('.prop_inc_check').is(":checked")) {
-            $('.prop_chkbox_error').hide();
-        } else if ($('.prop_inc_check').is(":not(:checked)")) {
-            $('.prop_chkbox_error').show();
-        }
-    });
+//    $('.prop_inc_check').click(function () {
+//        if ($('.prop_inc_check').is(":checked")) {
+//            $('.prop_chkbox_error').hide();
+//        } else if ($('.prop_inc_check').is(":not(:checked)")) {
+//            $('.prop_chkbox_error').show();
+//        }
+//    });
 
     if ($("#chkYes").is(":checked")) {
         $("#house").show();
@@ -3638,11 +3638,9 @@ $(document).ready(function () {
             $("#seller").hide();
         }
     });
-//    $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker({
-        minDate: 0
+         maxDate: new Date(),
     });
-
 
     $("#Fireplace").click(function () {
         $("#main-fireplace").toggle();

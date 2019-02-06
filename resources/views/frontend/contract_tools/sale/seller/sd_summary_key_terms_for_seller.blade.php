@@ -20,7 +20,7 @@
                             </tr>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span> 1. {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}}
+                                        <span> {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}} </span>
                                             @if(isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners))
 
                                             @php
@@ -32,13 +32,13 @@
                                             @endforeach
 
                                             @endif
-                                        </span>
+                                        
                                     </p></td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        <span>1. {{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}
+                                        <span>{{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}</span>
                                             @if(isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners)
 
                                             @php
@@ -50,7 +50,7 @@
                                             @endforeach
 
                                             @endif
-                                        </span>
+                                        
                                     </p>
                                 </td>
                             </tr>

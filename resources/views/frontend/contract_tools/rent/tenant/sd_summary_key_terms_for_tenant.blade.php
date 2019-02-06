@@ -25,11 +25,11 @@
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Landlord Full Name(s) :</strong><span class=""> 1. {{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
+                                        <strong>Landlord Full Name(s) :</strong><span class=""> {{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
 
                                             @if(isset($landlordSigners))
                                             @foreach($landlordSigners as $key=>$sign)
-                                            <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="">{{$sign->user_profile->full_name ?? $sign->business_profile->company_name??""}}</span>
                                             @endforeach
                                             @endif
 
@@ -42,11 +42,11 @@
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Tenant Full Name(s) :</strong><span class=""> 1. {{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
+                                        <strong>Tenant Full Name(s) :</strong><span class=""> {{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
 
                                             @if(isset($tenantSigners))
                                             @foreach($tenantSigners as $key=>$sign)
-                                            <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="">{{$sign->user_profile->full_name ?? $sign->business_profile->company_name??""}}</span>
                                             @endforeach
                                             @endif
 
