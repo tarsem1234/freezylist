@@ -53,32 +53,9 @@
                                             <ul class="nav">
                                                 <li>
                                                     <i class="fa fa-envelope-o pull-left" aria-hidden="true"></i>
-                                                    <p>{{$associate->associate->email}}</p>
+                                                    <p>{{getFullName($associate->associate)}}</p>
                                                 </li>
 
-                                                <li>
-                                                    <i class="fa fa-phone" aria-hidden="true"></i>
-                                                    <p>{{$associate->associate->phone_no}} </p>
-                                                </li>
-
-                                                <li>
-                                                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i>
-                                                    <p>                                                        
-                                                        @if($associate->associate->user_profile)
-                                                        {{$associate->associate->user_profile->address}}
-                                                        @endif
-                                                        @if($associate->associate->business_profile)
-                                                        {{$associate->associate->business_profile->company_address}}
-                                                        @endif
-                                                    </p>
-                                                </li>
-                                                <li>
-                                                    <i class="fa fa-globe"></i>
-                                                    <p>
-                                                        {{$associate->associate->county}}
-
-                                                    </p>
-                                                </li>
                                                 <li>
                                                     <i class="fa fa-user"></i>
                                                     <p>

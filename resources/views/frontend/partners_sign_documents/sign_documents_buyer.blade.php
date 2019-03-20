@@ -36,7 +36,17 @@
                                             <td>{{getFirstLastName($buyer->saleOffer->buyer)}}</td>
                                             <td>{{getFirstLastName($buyer->saleOffer->seller)}}</td>
                                             <td>Sale</td>
-                                            <td class="blue-text"><a href="{{route('frontend.signOffersSaleBuyerPartner',$buyer->id)}}">View &amp; Sign Documents</a></td>
+                                            @if($buyer->saleOffer->sender_id == Auth::id())
+                                                {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal', 'id'=>'contractToolPageForm']) }}
+                                                <input type="hidden" name="offer_id" value="{{ $buyer->saleOffer->id }}">
+                                                <input type="hidden" name="type" value="{{ config('constant.property_type.'.$buyer->saleOffer->property->property_type) }}">
+                                                <input type="hidden" name="property_id" value="{{ $buyer->saleOffer->property->id }}">
+                                                <input type="hidden" name="owner_id" value="{{ $buyer->saleOffer->property_owner_user->id }}">
+                                                <td class="blue-text"><a style="cursor:pointer;" class="" type="submit" onclick="signDocumentPage()">View &amp; Sign Documents</a></td>
+                                                {{ Form::close() }}
+                                            @else
+                                                <td class="blue-text"><a href="{{route('frontend.signOffersSaleBuyerPartner',$buyer->id)}}">View &amp; Sign Documents</a></td>
+                                            @endif
                                         </tr>
                                         <?php } } else { ?>
                                         <tr>
@@ -55,8 +65,10 @@
 @endsection
 @section('after-scripts')
 <script>
+    function signDocumentPage(){
+        $('#contractToolPageForm').submit();
+    };
     $(document).ready(function () {
-
     });
 
 </script>

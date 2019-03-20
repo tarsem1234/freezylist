@@ -96,6 +96,7 @@ $(document).ready(function () {
         $('#county').val('').trigger('change');
         $('#state').val('');
         $('#city').val('');
+        $('#county').find('option').not(':first').remove();
     });
 });
 
@@ -171,7 +172,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state: stateName
                 },
                 success: function (response) {
-                    $('#school_district').children('option').remove();
+                    $('#school_district').children('option').not(':first').remove();
                     $('#school_district').append(response.schoolDistrict);
                 }
             });

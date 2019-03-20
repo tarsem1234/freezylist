@@ -21,23 +21,31 @@
                         </li>
                         @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
-                            <a id="myprofile" href="{{ route('frontend.profile.view') }}">
-                                <span class="icons-dashboard"><i class="fa fa-user-circle"></i></span>My Profile
+                            <a id="learning_center"  href="{{ route('frontend.learning.center') }}">
+                                <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
                             </a>
                         </li>
                         @endif
+
+                        <li class="dropdown">
+                            <a id="rent-pages" href="javascript:void(0);" data-target="#submenu-Listing">
+                                <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listings
+                                <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                            </a>
+                            <ul id="submenu-Listing" class="collapse">
+                                <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
+                                <li><a href="{{route('frontend.property.salesList')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
+                                <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
+                            </ul>
+                        </li>
+                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
                         <li>
-                            <a id="editprofile" href="{{ route('frontend.profile.edit',Auth::id()) }}">
-                                <span class="icons-dashboard"><i class="fa fa-edit"></i></span>Edit Profile
+                            <a id="myfavorites" href="{{ route('frontend.favorites') }}">
+                                <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
                             </a>
                         </li>
-                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
-                        <li>
-                            <a id="mysigner" href="{{ route('frontend.signer.index') }}">
-                                <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
-                            </a>
-                        </li>
-                        @endif
+                        <?php } ?>
+
                         <li class="dropdown">
                             <a id="myassociates" href="javascript:void(0);" data-target="#submenu-network">
                                 <span class="icons-dashboard"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>My Network
@@ -51,17 +59,6 @@
                             </ul>
                         </li>
                         <li class="dropdown">
-                            <a id="rent-pages" href="javascript:void(0);" data-target="#submenu-Listing">
-                                <span class="icons-dashboard"><i class="fa fa-list-alt" aria-hidden="true"></i></span>My Listing
-                                <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                            </a>
-                            <ul id="submenu-Listing" class="collapse">
-                                <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
-                                <li><a href="{{route('frontend.property.salesList')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
-                                <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown">
                             <a id="messages" href="javascript:void(0);" data-target="#submenu-Messages">
                                 <span class="icons-dashboard"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>My Messages
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
@@ -72,27 +69,12 @@
                                 <li><a href="{{route('frontend.messages.new')}}"><i class="fa fa-angle-double-right"></i> Compose New</a></li>
                             </ul>
                         </li>
-                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
-                        <li>
-                            <a id="myfavorites" href="{{ route('frontend.favorites') }}">
-                                <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
-                            </a>
-                        </li>
-                        <li class="dropdown">
-                            <a id="submenu-Documents" href="javascript:void(0);" data-target="#submenu-Documents">
-                                <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
-                                <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
-                            </a>
-                            <ul  class="collapse">
-                                <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
-                                <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
-                            </ul> 
-                        </li>
-                        <?php }?>
+
+
                         <?php $offers = offerCount(); ?>
                         <li class="dropdown">
                             <a id="Offer" href="javascript:void(0);" data-target="#submenu-Offer">
-                                <span class="icons-dashboard"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span>My Offer
+                                <span class="icons-dashboard"><i class="fa fa-cc-diners-club" aria-hidden="true"></i></span>My Offers
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                                 <span class="div-offer">{{$offers['total']}}</span>
                             </a>
@@ -104,16 +86,33 @@
 
                         @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
-                            <a id="learning_center"  href="{{ route('frontend.learning.center') }}">
-                                <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
+                            <a id="mysigner" href="{{ route('frontend.signer.index') }}">
+                                <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                             </a>
                         </li>
+                        @endif
+                        
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="sign-documents"  href="{{ route('frontend.partnersSignDocuments') }}">
                                 <span class="icons-dashboard"><i class="fa fa-pencil" aria-hidden="true"></i></span>Sign Documents
                             </a>
                         </li>
                         @endif
+
+                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
+                        <li class="dropdown">
+                            <a id="submenu-Documents" href="javascript:void(0);" data-target="#submenu-Documents">
+                                <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
+                                <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                            </a>
+                            <ul  class="collapse">
+                                <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
+                                <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
+                            </ul> 
+                        </li>
+                        <?php }?>
+
                         <li>
                             <a id="logout" href="{{ route('frontend.auth.logout') }}" >
                                 <span class="icons-dashboard"><i class="fa fa-sign-out" aria-hidden="true"></i></span>Logout

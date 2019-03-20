@@ -38,8 +38,10 @@
                                                 <td>{{getFullName($request->request_from_user)}}</td>
                                                 <td>{{date("d F Y", strtotime($request->created_at))}}</td>
                                                 <td>@if($request->status==0) Pending @else Approved @endif</td>
-                                                <td><a href="{{ route('frontend.accept.request',$request->from_user_id) }}" type="button" class="btn btn-info btn-lg icon-btn"  title="Accept Request"><i class="fa fa-check" aria-hidden="true"></i></a>
-                                                    <button type="button" class="btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}"  title="Reject Request"><i class="fa fa-times" aria-hidden="true"></i></button>
+                                                <td>
+                                                    <a href="{{ route('frontend.accept.request',$request->from_user_id) }}" type="button" class="btn btn-info btn-lg icon-btn"  title="Accept Request"><i class="fa fa-check" aria-hidden="true"></i></a>
+                                                    <a type="button" class="btn btn-info btn-lg icon-btn" data-toggle="modal" data-target="#myModal-{{$request->id}}"  title="Reject Request"><i class="fa fa-times" aria-hidden="true"></i></a>
+                                                    <a href="{{ route('frontend.network.userDetails',$request->from_user_id) }}" type="button" class="btn btn-info btn-lg icon-btn" title="View"><i class="fa fa-eye" aria-hidden="true"></i></a>
                                                     <!-- Modal -->
                                                     <div class="modal fade" id="myModal-{{$request->id}}" role="dialog">
                                                         <div class="modal-dialog">

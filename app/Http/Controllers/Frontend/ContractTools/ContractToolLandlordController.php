@@ -633,7 +633,7 @@ class ContractToolLandlordController extends Controller
 
     public function signOffersRentLandlordPartner($id)
     {
-        $landlordDetails = LandlordQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('rentOffer')->with(['rentOffer' => function($query) {
+        $landlordDetails = LandlordQuestionnaire::where('id', $id)->whereHas('rentOffer')->with(['rentOffer' => function($query) {
                     $query->with(['property', 'rentAgreement', 'property_owner_user' => function($subquery) {
                             $subquery->with(['business_profile', 'user_profile']);
                         }, 'rent_counter_offers' => function($query) {
@@ -650,7 +650,7 @@ class ContractToolLandlordController extends Controller
         }
         $partners = explode(",", $landlordDetails->partners);
         $partners = array_filter($partners);
-        if (!in_array(Auth::id(), $partners)) {
+        if (!in_array(Auth::id(), $partners) && $landlordDetails->rentOffer->owner_id != Auth::id()) {
             return redirect()->back()->withFlashDanger('Unauthorized.');
         }
 

@@ -281,14 +281,14 @@ class PropertyController extends Controller
             $states = State::get();
             $cities = [];
             $zipCodes = ZipCode::get();
-            $counties = County::get();
 
             if (!$request->id) {
+                $counties = null;
                 $properties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
                         ->with(['user', 'architechture', 'images', 'additional_information'])
                         ->get();
                 $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
-                return view('properties.rent', compact('zipCodes', 'counties', 'states', 'cities'), ['AdditionalInformation' => $AdditionalInformation]);
+                return view('properties.rent', compact('zipCodes','counties', 'states', 'cities'), ['AdditionalInformation' => $AdditionalInformation]);
             }
 
             if ($request->type == config('constant.inverse_property_type.1') && $request->id) {                      //rent
@@ -389,10 +389,11 @@ class PropertyController extends Controller
         if ($request->property_type == config('constant.property_type.1') || $request->property_type == config('constant.property_type.2')) {
 
             $address = $this->_propertyAddress($data);
-
-            $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
-            if (!$isSchoolDistrict) {
-                return redirect()->route('frontend.rentCreate')->with('flash_danger', 'SchoolDistrict not found.');
+            if($request->school_district){
+                $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
+                if (!$isSchoolDistrict) {
+                    return redirect()->route('frontend.rentCreate')->with('flash_danger', 'SchoolDistrict not found.');
+                }
             }
             if ($request->school) {
                 $isSchool = School::whereIn('id', $data['school'])->first();
@@ -433,10 +434,12 @@ class PropertyController extends Controller
             $property->status = config('constant.inverse_property_status.Available');
             if ($property->save()) {
 //end property
+
 // store property images
                 if (isset($request->images)) {
                     foreach ($request->images as $img) {
-                        $imageName = image_store($img, $property->id);
+                        $imageWithRatio = fixImageRatio($img);
+                        $imageName = image_store($img, $imageWithRatio, $property->id);
 
                         $propertyImage = new PropertyImage();
                         $propertyImage->property_id = $property->id;
@@ -447,7 +450,9 @@ class PropertyController extends Controller
 // save property Architecture
                 $propertyArchitecture = new PropertyArchitecture;
                 $propertyArchitecture->property_id = $property->id;
-                $propertyArchitecture->school_district_id = $isSchoolDistrict->id;
+                if ($request->school_district) {
+                    $propertyArchitecture->school_district_id = $isSchoolDistrict->id;
+                }
                 if ($request->school) {
                     $propertyArchitecture->school_id = implode(',', $data['school']);
                 }
@@ -566,7 +571,8 @@ class PropertyController extends Controller
             if ($vacationProperty->save()) {
                 if ($request->images) {                         //store vacation images
                     foreach ($request->images as $img) {
-                        $imageName = image_store($img, $vacationProperty->id);
+                        $imageWithRatio = fixImageRatio($img);
+                        $imageName = image_store($img, $imageWithRatio, $vacationProperty->id);
 
                         $vacationImage = new VacationImage();
                         $vacationImage->vacation_property_id = $vacationProperty->id;
@@ -614,15 +620,16 @@ class PropertyController extends Controller
         if ($data['property_submit'] && $data['property_table_id'] && $data['property_architecture_table_id']) {
 
             $address = $this->_propertyAddress($data);
-
-            $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
-            if (!$isSchoolDistrict) {
-                return redirect()->route('frontend.rentCreate')->with('flash_danger', 'SchoolDistrict not found.');
+            if ($request->school_district) {
+                $isSchoolDistrict = SchoolDistrict::where('id', $data['school_district'])->first();
+                if (!$isSchoolDistrict) {
+                    return redirect()->back()->with('flash_danger', 'SchoolDistrict not found.');
+                }
             }
             if ($request->school) {
                 $isSchool = School::whereIn('id', $data['school'])->first();
                 if (!$isSchool) {
-                    return redirect()->route('frontend.rentCreate')->with('flash_danger', 'School not found.');
+                    return redirect()->back()->with('flash_danger', 'School not found.');
                 }
             }
 
@@ -657,7 +664,7 @@ class PropertyController extends Controller
                     $deletedImageIds = explode(',', $request->image_ids);
                     $deletedImages = PropertyImage::whereIn('id', $deletedImageIds)->where('property_id', $data['property_table_id'])->get();
                     foreach ($deletedImages as $delete) {
-                        if (File::delete(storage_path(config('constant.property_image_path') . $data['property_table_id'] . '/' . $delete->image))) {
+                        if (File::delete(storage_path(config('constant.property_image_path') . '/' . $data['property_table_id'] . '/' . $delete->image))) {
                             PropertyImage::where('id', $delete->id)->forceDelete();
                         }
                     }
@@ -665,7 +672,9 @@ class PropertyController extends Controller
 
                 if ($request->images) {
                     foreach ($request->images as $img) {
-                        $imageName = image_store($img, $data['property_table_id']);
+                        $imageWithRatio = fixImageRatio($img);
+                        $imageName = image_store($img, $imageWithRatio, $data['property_table_id']);
+
                         $propertyImage = new PropertyImage();
                         $propertyImage->property_id = $data['property_table_id'];
                         $propertyImage->image = $imageName;
@@ -673,9 +682,13 @@ class PropertyController extends Controller
                     }
                 }
                 $architectureInput['property_id'] = $data['property_table_id'];
-                $architectureInput['school_district_id'] = $data['school_district'];
+                if ($request->school_district) {
+                    $architectureInput['school_district_id'] = $request->school_district;
+                }
                 if ($request->school) {
                     $architectureInput['school_id'] = implode(',', $data['school']);
+                } else {
+                    $architectureInput['school_id'] = $request->school;
                 }
                 $architectureInput['home_type'] = config('constant.inverse_home_type.' . $data['home_type']);
                 $architectureInput['beds'] = $data['beds'];
@@ -801,7 +814,7 @@ class PropertyController extends Controller
                 return redirect()->back()->with('flash_danger', 'State not found.');
             }
         }
-        if ($data['city']) {
+        if (isset($data['city']) && $data['city']) {
             $isUsCity = City::where('id', $data['city'])->first();
             $isNonUsCity = NonUsCity::where('id', $data['city'])->first();
         }
@@ -812,7 +825,7 @@ class PropertyController extends Controller
             return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
         }
         if (isset($isNonUsCity) && !$isNonUsCity) {
-            return redirect()->route('frontend.vacationCreate')->with('flash_danger', 'City not found.');
+            return redirect()->back()->with('flash_danger', 'City not found.');
         }
         if (!$isCountry) {
             return redirect()->back()->with('flash_danger', 'County not found.');
@@ -832,8 +845,14 @@ class PropertyController extends Controller
             if (isset($isState)) {
                 $input['state_id'] = $isState->id;
             }
+            if (isset($isUsCity)) {
+                $input['city'] = $isUsCity->id;
+            }
+            if (isset($isNonUsCity)) {
+                $input['city'] = $isNonUsCity->id;
+            }
+
             $input['country_id'] = $isCountry->id;
-            $input['city'] = $data['city'];
             $input['property_name'] = $data['resort_name'];
             $input['property_type'] = config('constant.inverse_vacation_property_type.' . $data['vacation_property_type']);
             $input['region_id'] = $isRegion->id;
@@ -865,14 +884,16 @@ class PropertyController extends Controller
                     $deletedImageIds = explode(',', $request->image_ids);
                     $deletedImages = VacationImage::whereIn('id', $deletedImageIds)->where('vacation_property_id', $data['property_table_id'])->get();
                     foreach ($deletedImages as $delete) {
-                        if (File::delete(storage_path(config('constant.property_image_path') . $data['property_table_id'] . '/' . $delete->image))) {
+                        if (File::delete(storage_path(config('constant.property_image_path') . '/' . $data['property_table_id'] . '/' . $delete->image))) {
                             VacationImage::where('id', $delete->id)->forceDelete();
                         }
                     }
                 }
                 if ($request->images) {                         //store vacation images
                     foreach ($request->images as $img) {
-                        $imageName = image_store($img, $request->property_id);
+                        $imageWithRatio = fixImageRatio($img);
+                        $imageName = image_store($img, $imageWithRatio, $request->property_id);
+
                         $vacationImage = new VacationImage();
                         $vacationImage->vacation_property_id = $data['property_id'];
                         $vacationImage->image = $imageName;

@@ -31,17 +31,30 @@
                                     <tbody>
                                         <?php if(isset($tenants) && count($tenants)>0){
                                            foreach($tenants as $tenant){
-                                            $exploded = explode(',',$tenant->partners);
-                                            foreach($exploded as $explode){
-                                            if($explode == Auth::id()){ ?>
+//                                            $exploded = explode(',',$tenant->partners);
+//                                            foreach($exploded as $explode){
+//                                            if($explode == Auth::id()){
+                                               ?>
                                             <tr>
                                                 <td>{{getFullName($tenant->rentOffer->tenant)}}</td>
                                                 <td>{{getFullName($tenant->rentOffer->landlord)}}</td>
                                                 <td>{{config('constant.property_type.'.$tenant->rentOffer->property->property_type)}}</td>
-
+                                                 @if($tenant->rentOffer->buyer_id == Auth::id())
+                                                <td>
+                                                    {{ Form::open(['route' => 'frontend.sent.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal','id'=>'contractToolPageForm']) }}
+                                                    <input type="hidden" name="offer_id" value="{{ $tenant->rentOffer->id }}">
+                                                    <input type="hidden" name="type" value="{{ (isset($tenant->rentOffer->property) && $tenant->rentOffer->property) ? config('constant.property_type.'.$tenant->rentOffer->property->property_type) :"" }}">
+                                                    <input type="hidden" name="property_id" value="{{ $tenant->rentOffer->property->id??"" }}">
+                                                    <input type="hidden" name="owner_id" value="{{ $tenant->rentOffer->property_owner_user->id }}">
+                                                    <a class="" style="cursor:pointer;" type="submit" onclick="signDocumentPage()">View &amp; Sign Documents </a>
+                                                    {{ Form::close() }}
+                                                </td>
+                                                @else
                                                 <td class="blue-text"><a href="{{route('frontend.signOffersRentTenantPartner',$tenant->id)}}">View &amp; Sign Documents</a></td>
+                                                @endif
                                             </tr>
-                                        <?php } }
+                                        <?php
+//                                           } }
                                         } }  else { ?>
                                         <tr>
                                             <td>No Document Found.</td>
@@ -59,6 +72,9 @@
 @endsection
 @section('after-scripts')
 <script>
+    function signDocumentPage(){
+        $('#contractToolPageForm').submit();
+    };
     $(document).ready(function () {
 
     });

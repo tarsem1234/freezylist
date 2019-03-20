@@ -45,8 +45,6 @@ class PropertyRequest extends Request
 //                'plotsize' => 'required',
                 'description' => 'required',
                 'builtyear' => 'required',
-                'school_district' => 'required',
-                'school.*' => 'required',
                 'agree' => 'required',
             ];
             if (isset($this->total_rooms) && $this->total_rooms) {
@@ -82,13 +80,13 @@ class PropertyRequest extends Request
         if ($this->property_submit == 'Update') {
             if (isset($this->images) && !empty($this->images)) {
                 $rules += [
-                    'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
+                    'images.*' => 'image|mimes:jpeg,jpg,png|max:2048',
                 ];
             }
         } else {
             if (isset($this->images) && !empty($this->images)) {
                 $rules += [
-                    'images.*' => 'image|mimes:jpeg,jpg,png|max:1024',
+                    'images.*' => 'image|mimes:jpeg,jpg,png|max:2048',
                 ];
             } else {
                 $rules += [

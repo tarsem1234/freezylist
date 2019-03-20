@@ -20,12 +20,20 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsBuyer()
     {
-        $questions = BuyerQuestionnaire::whereHas('saleOffer')->whereHas('user')->with('saleOffer')->get();
         $authId = Auth::id();
+        $questions = BuyerQuestionnaire::whereHas('saleOffer',function($buyer) use($authId){
+            $buyer->where('closed', 0);
+        })
+            ->whereHas('user')
+            ->with(['saleOffer'])
+            ->get();
         $buyers = [];
         foreach ($questions as $question) {
             $exploded = explode(',', $question->partners);
             if (in_array($authId, $exploded)) {
+                $buyers[] = $question;
+            }
+            if($question->saleOffer->sender_id == Auth::id()){
                 $buyers[] = $question;
             }
         }
@@ -34,11 +42,19 @@ class SignDocumentsController extends Controller
 
     public function signDocumentsSeller()
     {
-        $questions = SellerQuestionnaire::whereHas('saleOffer')->whereHas('user')->with('saleOffer')->get();
+        $questions = SellerQuestionnaire::whereHas('saleOffer',function($buyer){
+            $buyer->where('closed', 0);
+        })
+            ->whereHas('user')
+            ->with('saleOffer')
+            ->get();
         $sellers = [];
         foreach ($questions as $question) {
             $exploded = explode(',', $question->partners);
             if (in_array(Auth::id(), $exploded)) {
+                $sellers[] = $question;
+            }
+            if($question->saleOffer->owner_id == Auth::id()){
                 $sellers[] = $question;
             }
         }
@@ -57,6 +73,9 @@ class SignDocumentsController extends Controller
             if (in_array($authId, $exploded)) {
                 $landlords[] = $question;
             }
+            if($question->rentOffer->owner_id == Auth::id()){
+                $landlords[] = $question;
+            }
         }
         return view('frontend.partners_sign_documents.sign_documents_landlord', compact('landlords'));
     }
@@ -71,6 +90,9 @@ class SignDocumentsController extends Controller
         foreach ($questions as $question) {
             $exploded = explode(',', $question->partners);
             if (in_array($authId, $exploded)) {
+                $tenants[] = $question;
+            }
+            if($question->rentOffer->buyer_id == Auth::id()){
                 $tenants[] = $question;
             }
         }

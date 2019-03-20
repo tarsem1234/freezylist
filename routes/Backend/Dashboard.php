@@ -46,3 +46,12 @@ Route::get('sale/delete/{id}', 'PropertyController@destroySale')->name('destroyS
 Route::get('vacation', 'PropertyController@vacationIndex')->name('vacationIndex');
 Route::get('vacation/details/{id}', 'PropertyController@vacationDetail')->name('vacationDetail');
 Route::get('vacation/delete/{id}', 'PropertyController@destroyVacation')->name('destroyVacation');
+
+//xml feed
+Route::get('xml-feed/create', 'XmlFeedController@create')->name('xmlFeedCreate');
+Route::get('xml-feed/{id}/edit', 'XmlFeedController@edit')->name('xmlFeedEdit');
+Route::post('xml-feed/store', 'XmlFeedController@store')->name('xmlFeedStore');
+Route::post('xml-feed/update', 'XmlFeedController@update')->name('xmlFeedUpdate');
+Route::get('xml-feed/users', 'XmlFeedController@index')->name('xmlFeedIndex');
+Route::get('xml-feed/activation/{id}', 'XmlFeedController@activation')->name('xmlUserActivation');
+Route::get('xmlfeed/delete/{id}', 'XmlFeedController@delete')->name('xmlFeedDelete');

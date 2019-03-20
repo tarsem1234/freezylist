@@ -174,6 +174,7 @@ return [
             'old_password'              => 'Old Password',
             'address'                   => 'Address',
             'comment'                   => 'Comment',
+            'username'                   => 'Username',
         ],
     ],
 

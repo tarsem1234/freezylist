@@ -7,17 +7,6 @@
 @endsection
 @section('content')
 <div class="vacation-rental">
-    <div class="content-wrapper register-page contact-page">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="row">
-                    <div class="contact-banner">
-                        <div class="text">Vacation Rental</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get','id'=>'vacSearch' ]) }}
     <div class="row search-property-row">
         <div class="container nested-div">

@@ -9,17 +9,6 @@
 @section('content')
 
 <div class="sale-listings">
-    <div class="content-wrapper register-page contact-page">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="row">
-                    <div class="contact-banner">
-                        <div class="text">Sale Listings</div>
-                    </div>
-                </div>
-            </div> 
-        </div>
-    </div>
     {{ Form::open(['route' => 'frontend.searchedSale', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
     <div class="row search-property-row">
         <div class="container nested-div">

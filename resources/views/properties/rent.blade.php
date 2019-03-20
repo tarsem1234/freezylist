@@ -56,7 +56,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>State</h4>
-                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true" required>
+                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true" required readonly="readonly">
                                     <input type="hidden" id="district-route-name" data-district_route_name="{{ route('frontend.schoolDistrict') }}" value="">
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
@@ -66,7 +66,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>City</h4>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true"  required>
+                                    <input type="text" id="city" readonly="readonly" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true"  required>
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -186,7 +186,7 @@
                                                         <div class="new-img-area file-upload">
                                                             <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                             <div class="file-upload__input">Browse</div>
-                                                            <span class="file_error error">File size is greater than 1MB</span>
+                                                            <span class="file_error error">File size is greater than 2MB</span>
                                                             <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
                                                         </div>
                                                     </div>
@@ -197,7 +197,7 @@
                                                         <div class="new-img-area file-upload">
                                                             <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                             <div class="file-upload__input">Browse</div>  
-                                                            <span class="file_error error">File size is greater than 1MB</span>
+                                                            <span class="file_error error">File size is greater than 2MB</span>
                                                             <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
                                                         </div>
                                                     </div>
@@ -469,8 +469,8 @@
                                 <div class="">
                                     <div class="col-lg-12">
                                         <div class="select formField form-group">
-                                            <h4>School District <span style="color: Red;"> * </span> </h4>
-                                            <select class="form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                            <h4>School District </h4>
+                                            <select class="form-control" name="school_district" id="school_district">
                                                 <option value="">Select School District</option>
                                             </select>
                                             @if(count($errors->get('school_district')) > 0)
@@ -606,23 +606,23 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;
-                if (file_size > 1000000) {
+                if (file_size >= 2000000) {
                     imageErrors++;
                     $('#upload_photo' + i).siblings(".file_error").show();
                 } else {
                     $('#upload_photo' + i).siblings(".file_error").hide();
                 }
             }
-            var _URL = window.URL || window.webkitURL;
-            for (var j = 0; j < length; j++) {
-                var tmpImg = $('#upload_photo' + j).siblings(".testtmp");
-                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
-                    $('#upload_photo' + j).siblings(".dimension_error").show();
-                    imageErrors++;
-                } else {
-                    $('#upload_photo' + j).siblings(".dimension_error").hide();
-                }
-            }
+//            var _URL = window.URL || window.webkitURL;
+//            for (var j = 0; j < length; j++) {
+//                var tmpImg = $('#upload_photo' + j).siblings(".testtmp");
+//                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
+//                    $('#upload_photo' + j).siblings(".dimension_error").show();
+//                    imageErrors++;
+//                } else {
+//                    $('#upload_photo' + j).siblings(".dimension_error").hide();
+//                }
+//            }
             if (imageErrors > 0)
                 return false;
             else
@@ -634,28 +634,28 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $(document).on('change', '.files', function(){
             var changeSelector = $(this);
             var checkSize = $(this)[0].files[0].size;
-            if(checkSize < 1000000) {
+            if(checkSize <= 2000000) {
                 changeSelector.siblings('.file_error').hide();
-            } else if(checkSize > 1000000) {
+            } else if(checkSize >= 2000000) {
                 setTimeout(function(){
                     changeSelector.siblings('.file_error').show();
                 }, 1000);
             }
             
             var file, img;
-            if(file = this.files[0]) {
-                img = new Image();
-                img.onload = function(){
-                    if(this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
-                        changeSelector.siblings('.dimension_error').hide();
-                    } else if(this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
-                        setTimeout(function(){
-                            changeSelector.siblings('.dimension_error').show();
-                        }, 1000);
-                    }
-                };
-                img.src = _URL.createObjectURL(file);
-            }
+//            if(file = this.files[0]) {
+//                img = new Image();
+//                img.onload = function(){
+//                    if(this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
+//                        changeSelector.siblings('.dimension_error').hide();
+//                    } else if(this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
+//                        setTimeout(function(){
+//                            changeSelector.siblings('.dimension_error').show();
+//                        }, 1000);
+//                    }
+//                };
+//                img.src = _URL.createObjectURL(file);
+//            }
         });
 
         //find and get stored districts.
@@ -668,7 +668,8 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 districtId: districtId,
             },
             success: function (response) {
-                $('#school_district').children('option').remove();
+                console.log(response);
+                $('#school_district').children('option:gt(0)').not(':first').remove();
                 $('#school_district').append(response.schoolDistrict);
             }
         });
@@ -702,7 +703,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 },
                 success: function (response) {
                     $('#school-select').prop("disabled", false);
-                    $('#school-select').children('option').remove();
+                    $('#school-select').children('option').not(':first').remove();
                     $('#school-select').append(response.schools);
                 },
                 error: function (error) {

@@ -96,7 +96,7 @@
 
             <li class="{{ active_class(Active::checkUriPattern('admin/learning-center/*')) }} treeview">
                <a>
-                  <i class="fa fa-picture-o"></i>
+                  <i class="fa fa-graduation-cap"></i>
                   <span>Learning Center</span>
                   <i class="fa fa-angle-left pull-right"></i>
                </a>
@@ -115,6 +115,12 @@
                      </a>
                   </li>
                </ul>
+            </li>
+            <li class="{{ active_class(Active::checkUriPattern('admin/xml-feed*')) }} ">
+               <a href="{{ route('admin.xmlFeedCreate') }}">
+                  <i class="fa fa-shield"></i>
+                  <span>XML Feed</span>
+               </a>
             </li>
             <li class="header">{{ trans('menus.backend.sidebar.system') }}</li>
 

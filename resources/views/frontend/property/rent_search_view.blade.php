@@ -5,17 +5,6 @@
 @endsection
 @section('content') 
 <div class="rent-listings">
-    <div class="content-wrapper register-page contact-page">
-        <div class="row"> 
-            <div class="col-md-12">
-                <div class="row">
-                    <div class="contact-banner">
-                        <div class="text">Rent Listings</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     {{ Form::open(['route' => 'frontend.searchedRent', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
     <div class="row search-property-row">
         <div class="container nested-div">

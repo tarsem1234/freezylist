@@ -52,7 +52,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>State</h4>
-                                    <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" name="state" aria-required="true">
+                                    <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" name="state" aria-required="true" readonly="readonly">
                                     <input type="hidden" id="district-route-name" data-district_route_name="{{ route('frontend.schoolDistrict') }}" value="">
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
@@ -62,7 +62,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>City</h4>
-                                    <input type="text" id="city" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true" required="true" data-msg-required="Please enter city">
+                                    <input type="text" id="city" readonly="readonly" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true" required="true" data-msg-required="Please enter city">
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif
@@ -432,8 +432,8 @@
                         <div class="">
                             <div class="col-lg-12">
                                 <div class="select formField form-group">
-                                    <h4>School District <span style="color: Red;"> * </span> </h4>
-                                    <select class="select form-control" name="school_district" data-rule-required="true" id="school_district" aria-required="true">
+                                    <h4>School District </h4>
+                                    <select class="select form-control" name="school_district" id="school_district">
                                         <option value="">Select School District</option>
                                     </select>
 
@@ -529,15 +529,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         $('form').validate({
             rules: {
-                school: {
-                    required: function () {
-                        if ($("#school_district").val() !== '') {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                }
+                
             },
             messages: {
             },

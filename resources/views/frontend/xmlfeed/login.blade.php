@@ -31,7 +31,13 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <span class="input-icon"><i class="fa fa-lock"></i></span>
-                                {{ Form::password('password', ['class' => 'form-control icon-padding', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.password')]) }}
+                                {{ Form::text('username', null,['class' => 'form-control icon-padding','max-length'=>'191', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.username')]) }}
+                            </div><!--col-md-12-->
+                        </div><!--form-group-->
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <span class="input-icon"><i class="fa fa-lock"></i></span>
+                                {{ Form::password('password', ['class' => 'form-control icon-padding', 'max-length'=>'191', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.password')]) }}
                             </div><!--col-md-12-->
                         </div><!--form-group-->
                         <div class="form-group">

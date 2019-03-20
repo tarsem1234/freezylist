@@ -1099,7 +1099,7 @@ class ContractToolSellerController extends Controller
 
     public function signOffersSaleSellerPartner($id)
     {
-        $sellerDetails = SellerQuestionnaire::where('id', $id)->whereNotNull('partners')->whereHas('saleOffer')->with(['saleOffer' => function($query) {
+        $sellerDetails = SellerQuestionnaire::where('id', $id)->whereHas('saleOffer')->with(['saleOffer' => function($query) {
                         $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
                                 $subquery->with(['business_profile', 'user_profile']);
                             }, 'sale_counter_offers' => function($query) {
@@ -1116,7 +1116,7 @@ class ContractToolSellerController extends Controller
         }
         $partners = explode(",", $sellerDetails->partners);
         $partners = array_filter($partners);
-        if (!in_array(Auth::id(), $partners)) {
+        if (!in_array(Auth::id(), $partners) && $sellerDetails->saleOffer->owner_id != Auth::id()) {
             return redirect()->back()->withFlashDanger('Unauthorized.');
         }
 

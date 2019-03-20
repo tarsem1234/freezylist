@@ -16,7 +16,13 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
 @section('after-styles')
 {{ Html::style(mix('css/dashboard.css')) }}
 {{ Html::style(mix('css/profile-edit.css')) }}
-<style>#editprofile{ font-weight: bold;color: #000;}</style>
+<style>
+    #editprofile{ font-weight: bold;color: #000;}
+        #profile_image {font-size: 11px;padding: 12px 0 0 41px;}
+    @-moz-document url-prefix() {
+        #profile_image {padding: 0 0 0 34px;}
+    }
+</style>
 @endsection 
 @section('content')
 <div class="dashboard-page profile-view edit-rofile-page">
@@ -450,6 +456,7 @@ $(document).ready(function () {
         $('#county').val('').trigger('change');
         $('#state').val('');
         $('#city').val('');
+        $('#county').find('option').not(':first').remove();
     });
 
     $("#industry").change(function (e) {

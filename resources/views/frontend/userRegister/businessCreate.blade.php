@@ -78,7 +78,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State','required'=>true]) }}
+                            {{ Form::text('state_disabled', null, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State','required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -98,7 +99,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true]) }}
+                            {{ Form::text('city_disabled', null, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" value="" id="city">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -321,17 +323,21 @@ $(document).ready(function () {
 
     $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
+        $('#state_disabled').val('');
+        $('#city_disabled').val('');
         $('#state').val('');
         $('#city').val('');
+        $('#county').find('option').not(':first').remove();
     });
+     $('select').select2();
 });
 
 var recaptchaCallback = function () {
-    console.log('recaptcha is ready'); // showing
+//    console.log('recaptcha is ready'); // showing
     grecaptcha.render("recaptcha", {
         sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
         callback: function () {
-            console.log('recaptcha callback');
+//            console.log('recaptcha callback');
         }
     });
 };
@@ -368,9 +374,11 @@ google.maps.event.addDomListener(window, 'load', function () {
 
                 if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
+                    $('#city_disabled').val(component.long_name);
                 }
                 if (type == "administrative_area_level_1") {
                     $('#state').val(component.long_name);
+                    $('#state_disabled').val(component.long_name);
                     stateName = component.long_name;
                 }
                 if (type == 'postal_code') {
@@ -383,10 +391,8 @@ google.maps.event.addDomListener(window, 'load', function () {
         });
         // if county empty then remove class disable code
         if ($("#county").val() === "") {
-            console.log("empty");
             $("#county").removeClass("not-allow");
         } else if ($("#county").val() !== "") {
-            console.log("ne");
             $("#county").addClass("not-allow");
         }
         var getCounties = $('#county').attr('data-get_counties');

@@ -6,23 +6,30 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\XmlfeedUser;
 use App\Models\Property;
+use Hash;
+use Session;
 
 class XmlFeedController extends Controller {
 
     public function index(Request $request) {
         if ($request->isMethod('POST')) {
             $password = $request->get('password', null);
-            $user = XmlfeedUser::where(['password' => md5($password), 'status' => 1])->first();
-            if ($user) {
+            $username = $request->get('username', null);
+
+            $existedXmlUser = XmlfeedUser::where(['username'=> $username,'status'=>1])->first();
+
+            if (Hash::check($password, $existedXmlUser->password)) {
                 session()->put('xmlfeed_user', TRUE);
                 return redirect('xmlfeed');
             } else {
                 return view('frontend.xmlfeed.login')->with('error', 'No Record found with this detail');
             }
         }
+        
         if (!session()->get('xmlfeed_user')) {
             return view('frontend.xmlfeed.login');
         }
+        
         $this->xmlFeed($request);
     }
 

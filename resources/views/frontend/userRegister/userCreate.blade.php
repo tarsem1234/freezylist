@@ -72,7 +72,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state', null, ['id' => 'state', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true]) }}
+                            {{ Form::text('state_disabled', null, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -92,7 +93,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('city', null, ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true]) }}
+                            {{ Form::text('city_disabled', null, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" id="city" value="">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -317,8 +319,11 @@ $(document).ready(function () {
      
     $('#postal_code').keyup(function(){
         $('#county').val('').trigger('change');
+        $('#state_disabled').val('');
+        $('#city_disabled').val('');
         $('#state').val('');
         $('#city').val('');
+        $('#county').find('option').not(':first').remove();
     });
     $('select').select2();
 });
@@ -359,9 +364,11 @@ google.maps.event.addDomListener(window, 'load', function () {
 
                 if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
                     $('#city').val(component.long_name);
+                    $('#city_disabled').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_1') {
                     $('#state').val(component.long_name);
+                    $('#state_disabled').val(component.long_name);
                     stateName = component.long_name;
                 }
                 if (type == 'postal_code') {

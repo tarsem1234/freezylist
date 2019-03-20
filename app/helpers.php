@@ -121,19 +121,45 @@ if (!function_exists('homeRoute')) {
         return 'frontend.index';
     }
 
-    function image_store($image, $proeprtyId)
+    function fixImageRatio($image)
     {
-//        $document  = Storage::disk('public')->put($proeprtyId, $image);
+        list($width, $height) = getimagesize($image);
+        $config_image = array(
+            'source_image' => $image,
+            'new_image' => "target_path",
+            'maintain_ratio' => FALSE,
+            'height' => $height,
+            'width' => $width,
+        );
 
-        $picture         = $image;
+        $ratio_4by3  = 4 / 3; //a float with a value of ~1.33333333
+        $ratio_source = $width / $height;
+        $is_4x3 = round($ratio_source, 2) == round($ratio_4by3, 2);
+
+        if (!$is_4x3) {
+            if ($ratio_source < $ratio_4by3) {
+                $config_image['height'] = (int) round($width / $ratio_4by3);
+            } else {
+                $config_image['width'] = (int) round($height * $ratio_4by3);
+            }
+        }
+
+        $src = imagecreatefromjpeg($image);
+        $dst = imagecreatetruecolor($config_image['width'], $config_image['height']);
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $config_image['width'], $config_image['height'], $width, $height);
+
+        return $dst;
+    }
+    function image_store($image, $imageWithRatio, $proeprtyId)
+    {
         $name            = date('d-m-y-h-i-s-').preg_replace('/\s+/', '-',
-                trim($picture->getClientOriginalName()));
+                trim($image->getClientOriginalName()));
         $destinationPath = storage_path(config('constant.property_image_path').'/'.$proeprtyId);
 
         if (!file_exists($destinationPath)) {
             mkdir($destinationPath, 0777, true);
         }
-        $picture->move($destinationPath, $name);
+        imagejpeg($imageWithRatio, $destinationPath.'/'.$name);
 
         return $name;
     }

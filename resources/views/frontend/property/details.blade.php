@@ -76,7 +76,7 @@
                 <table class="table">
                     <tbody>
                         <tr>
-                            <th class="table-heading">Lot Size(Sq Ft)</th>
+                            <th class="table-heading">Lot Size(Acres)</th>
                             <td>@if($property->architechture->plot_size){{ $property->architechture->plot_size }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                         <tr class="bg-grey">
@@ -183,7 +183,7 @@
             </div>
             @if($property->display_phone == 1)
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
-                <a class="btn">Phone: {{$property->user->phone_no??""}}</a>
+                <a class="btn phone_us">Phone: {{$property->user->phone_no??""}}</a>
             </div>
             @endif
             <div class="fb-share-button" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
@@ -202,7 +202,7 @@
     <div class="row all-details-div bg-white-border">
         <div class="price-property-info-tabs">
             <div class="col-sm-12 price-heading">
-                <h4 class="bld">Price : $&nbsp;<span>@if($property->price){{ $property->price }} @else {{ $notAvailable }} @endif </span></h4>
+                <h4 class="bld">Price : $&nbsp;<span class="money">{{ round($property->price)??$notAvailable }} </span></h4>
                 <div class="btns-price-row">
                     @if(Auth::id() == $property->user->id)
                     <a href="#" class="btn btn-your-own-property">Your Own Property</a>
@@ -707,6 +707,7 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+{{ Html::script("js/jquery.mask.js") }}
 <script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
@@ -797,6 +798,9 @@
             vueEl.$data.events = selectedEvent;
         });
         /*Schedule Meeting Code ends here*/
+
+        $('.phone_us').mask('(000) 000-0000');
+        $('.money').mask('000,000,000,000,000', {reverse: true});
     });
 </script>
 @endsection

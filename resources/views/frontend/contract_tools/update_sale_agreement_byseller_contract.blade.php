@@ -46,7 +46,7 @@
                      </div><!--col-md-12-->
                   </div>
                   <?php
-                  if (isset($offer->sale_counter_offers)) {
+                  if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers)>0) {
                      $purchasePrice = $offer->sale_counter_offers->first()->counter_offer_price;
                   }
                   ?>
