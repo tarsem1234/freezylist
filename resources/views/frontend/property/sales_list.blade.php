@@ -57,7 +57,7 @@
                                                 <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$property->id}}"><i class="fa fa-times-circle"></i></span></div>
                                                 <div class="listing-div">
                                                     <h4>{{$property->street_address??'NA'}}</h4>
-                                                    <p>{{$property->townhouse_apt??'NA'}}</p> 
+                                                    <p>{{(isset($property->townhouse_apt) && !empty($property->townhouse_apt)) ? 'Apt# '. $property->townhouse_apt:''}}</p>
                                                     <p>State : <?php echo findState($property->state_id); ?></p>
                                                     <p>Home Type : {{ config('constant.home_type.'.$property->architechture['home_type'])??'NA' }}</p>
                                                     <p>Built Year : {{ $property->architechture->year_built??'NA' }}</p>

@@ -124,6 +124,8 @@ if (!function_exists('homeRoute')) {
     function fixImageRatio($image)
     {
         list($width, $height) = getimagesize($image);
+
+        $extension = $image->getClientOriginalExtension();
         $config_image = array(
             'source_image' => $image,
             'new_image' => "target_path",
@@ -144,7 +146,15 @@ if (!function_exists('homeRoute')) {
             }
         }
 
-        $src = imagecreatefromjpeg($image);
+//        $src = imagecreatefromjpeg($image);
+
+
+        if($extension=='png'){ $src = imagecreatefrompng($image); }
+        if($extension=='jpg'){ $src = imagecreatefromjpeg($image); }
+        if($extension=='jpeg'){ $src = imagecreatefromjpeg($image); }
+        if($extension=='pjpeg'){ $src = imagecreatefromjpeg($image); }
+//        if($extension=='gif'){ $src = imagecreatefromgif($image); }
+//        if($extension=='tif'){ $src = imagecreatefromtif($image); }
         $dst = imagecreatetruecolor($config_image['width'], $config_image['height']);
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $config_image['width'], $config_image['height'], $width, $height);
 

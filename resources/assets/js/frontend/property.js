@@ -1,5 +1,5 @@
 function hasExtension(imgVal) {
-    exts = [".jpg", ".jpeg", ".bmp", ".gif", ".png"];
+    exts = [".jpg", ".jpeg", ".bmp", ".png", ".pjpeg"];
     return (new RegExp('(' + exts.join('|').replace(/\./g, '\\.') + ')$')).test(imgVal);
 }
 function readURL(input) {
@@ -47,6 +47,19 @@ $(document).on('click', '.more-button', function (e) {
 });
 
 $(document).ready(function () {
+    
+    // for detecting chrome browser of mac
+    if (navigator.userAgent.indexOf('Mac OS X') != -1) {
+        if (/chrome/.test(navigator.userAgent.toLowerCase())) { $('body').addClass('mac-chrome'); }
+    } else if (navigator.appVersion.indexOf("Win") !=-1) {
+        console.log('windows');
+        if( navigator.userAgent.toLowerCase().indexOf('firefox') > -1 ){
+            $('body').addClass('win-mozilla');
+        }
+    } else {
+        $("body").addClass("pc");
+    }
+    
     $('select').select2({
         placeholder: "Please select any option"
     });

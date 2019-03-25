@@ -405,7 +405,7 @@
                             <div class="col-sm-5 col-xs-12 text-div">
                                 <div class="address-townhouse">
                                     <h3 class="street-address">{{ $srch->street_address??"NA" }}</h3>
-                                    <h3 class="townhouse">{{ $srch->townhouse_apt??"NA" }}</h3>
+                                    <h3 class="townhouse">{{ $srch->townhouse_apt??"" }}</h3>
                                 </div>
                                 <div class="state-plot-home">
                                     <p>State :&nbsp;<span><?php echo findState($srch->state_id); ?></span></p>

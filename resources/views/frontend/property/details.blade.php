@@ -87,13 +87,13 @@
                             <th class="table-heading">Zip Code</th>
                             <td class="get_zip">@if($zipCode){{ $zipCode->zipcode }} @else {{ $notAvailable }} @endif</td>
                         </tr>
-                        <tr class="bg-grey">
-                            <th class="table-heading">Townhouse/APT#</th>
-                            <td class="get_house">@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
-                        </tr>
                         <tr>
                             <th class="table-heading">Street Address</th>
                             <td class="get_zip">{{ $property->street_address??"" }}</td>
+                        </tr>
+                        <tr class="bg-grey">
+                            <th class="table-heading">Townhouse/APT#</th>
+                            <td class="get_house">@if($property->townhouse_apt){{ $property->townhouse_apt }} @else {{ $notAvailable }} @endif</td>
                         </tr>
                     </tbody>
                 </table>

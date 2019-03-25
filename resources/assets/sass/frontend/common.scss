@@ -641,6 +641,78 @@ table td.detail-max {
         }
     }
 }
+
+/*css for upload image button here*/
+.upload-img-area {
+    .new-img-area {
+        float: left;
+        width: 23%;
+        position: relative;
+        margin: 0 1.5% 1.5% 0;
+        .file-upload__input {
+            text-align: center;
+            box-shadow: 12px 0 1px -8px #fff;
+        }
+    }
+    .clear {
+        clear: both;
+    }
+    .new-img-area:nth-child(4n+1) {clear: left;}
+    .image-holder-col :nth-child(4n+0).new-img-area {
+        margin-right: 0;
+        clear: right;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    form {
+        .upload-img-area{
+            .new-img-area {
+                width: 100%;
+                input.more-option {
+                    padding-right: 25px;
+                }
+                span.delete-image {
+                    right: 15px;
+                }
+                img.tmpImage {
+                    width: 99%;
+                    margin-bottom: 8px;
+                }
+            }
+        }
+    }
+}
+
+/*firefox css*/
+@-moz-document url-prefix() {
+    .upload-img-area input.files {
+        padding-top: 0 !important;
+        padding-left: 23px !important;
+    }
+}
+
+/*safari css*/
+@media not all and (min-resolution:.001dpcm)
+{ @supports (-webkit-appearance:none) {
+    .upload-img-area input.files {
+         padding-top: 13px !important;
+         padding-left: 38px !important;
+     }
+ }
+}
+
+/*css for chrome at mac only*/
+.mac-chrome .upload-img-area input.files {
+    padding-top: 13px;
+    padding-left: 38px;
+}
+
+/*css for windows firefox*/
+.win-mozilla .upload-img-area input.files {
+    padding-left: 37px !important;
+}
+
 @media screen and (min-width: 768px){
     .mx-0 {
         margin-left: 15px !important;

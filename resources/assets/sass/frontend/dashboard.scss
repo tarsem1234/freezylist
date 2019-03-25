@@ -1368,6 +1368,17 @@ td, tr{
         /*max-width: 1170px;*/
     }
 }
+
+@media screen and (max-width: 1300px) {
+    .add-property{
+        .upload-img-area{
+            .new-img-area { 
+                width: 31%;
+            } 
+        } 
+    }
+}
+
 @media screen and (max-width: 1200px) {
     .detail-page-width{
         max-width: 1170px;
@@ -1383,22 +1394,21 @@ td, tr{
             }
         }
     }
-    .add-property{
-        .upload-img-area{
-            .new-img-area { 
-                width: 31%;
-            } 
-        } 
-    }
+}
 
-} 
 @media screen and (max-width: 850px) {
     .add-property{
         .upload-img-area{
             .new-img-area {
-                width: 31%;
-            } 
-        } 
+                width: 38%;
+            }
+            input.files {
+                padding-right: 20px;
+            }
+            span.delete-image {
+                right: 11px;
+            }
+        }
     }
 
 } 

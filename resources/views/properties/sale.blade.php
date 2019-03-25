@@ -147,7 +147,7 @@
                                                         <input class="form-control more-option files" id="upload_photo0" name="images[0]" data-value="0" type="file" <?php if (isset($property) && !$property) { ?> data-rule-required="true" data-msg-required="Please select the file for upload" <?php } ?> aria-required="true" />
                                                         <div class="file-upload__input">Browse</div>
                                                         <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+                                                        <!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
                                                     </div>
                                                 </div>
                                                 @else
@@ -565,7 +565,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;
-                if (file_size > 1000000) {
+                if (file_size > 2000000) {
                     imageErrors++;
                     $('#upload_photo' + i).siblings(".file_error").show();
                 } else {
@@ -573,15 +573,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             }
             var _URL = window.URL || window.webkitURL;
-            for (var j = 0; j < length; j++) {
-                var tmpImg = $('#upload_photo' + j).siblings(".testtmp");
-                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
-                    $('#upload_photo' + j).siblings(".dimension_error").show();
-                    imageErrors++;
-                } else {
-                    $('#upload_photo' + j).siblings(".dimension_error").hide();
-                }
-            }
+//            for (var j = 0; j < length; j++) {
+//                var tmpImg = $('#upload_photo' + j).siblings(".testtmp");
+//                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
+//                    $('#upload_photo' + j).siblings(".dimension_error").show();
+//                    imageErrors++;
+//                } else {
+//                    $('#upload_photo' + j).siblings(".dimension_error").hide();
+//                }
+//            }
             if (imageErrors > 0)
                 return false;
             else
@@ -593,28 +593,28 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $(document).on('change', '.files', function () {
             var changeSelector = $(this);
             var checkSize = $(this)[0].files[0].size;
-            if (checkSize < 1000000) {
+            if (checkSize < 2000000) {
                 changeSelector.siblings(".file_error").hide();
-            } else if (checkSize > 1000000) {
+            } else if (checkSize > 2000000) {
                 setTimeout(function(){
                     changeSelector.siblings('.file_error').show();
                 }, 1000);
             }
 
             var file, img;
-            if (file = this.files[0]) {
-                img = new Image();
-                img.onload = function () {
-                    if(this.width < 1024 && this.height < 1024 && this.width > 600 && this.height > 315) {
-                        changeSelector.siblings('.dimension_error').hide();
-                    } else if(this.width > 1024 || this.height > 1024 || this.width < 600 || this.height < 315) {
-                        setTimeout(function(){
-                            changeSelector.siblings('.dimension_error').show();
-                        }, 1000);
-                    }
-                };
-                img.src = _URL.createObjectURL(file);
-            }
+//            if (file = this.files[0]) {
+//                img = new Image();
+//                img.onload = function () {
+//                    if(this.width < 1024 && this.height < 1024 && this.width > 600 && this.height > 315) {
+//                        changeSelector.siblings('.dimension_error').hide();
+//                    } else if(this.width > 1024 || this.height > 1024 || this.width < 600 || this.height < 315) {
+//                        setTimeout(function(){
+//                            changeSelector.siblings('.dimension_error').show();
+//                        }, 1000);
+//                    }
+//                };
+//                img.src = _URL.createObjectURL(file);
+//            }
         });
 
         //find and get stored districts.

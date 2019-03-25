@@ -126,29 +126,31 @@ body {
     }
 }
 
+/*.upload-img-area {
+    .new-img-area {
+        float: left;
+        width: 23%;
+        position: relative;
+        margin: 0 1.5% 1.5% 0;
+        .file-upload__input {
+            text-align: center;
+            box-shadow: 12px 0 1px -8px #fff;
+        }
+    }
+    .clear {
+        clear: both;
+    }
+    .new-img-area:nth-child(4n+1) {clear: left;}
+    .image-holder-col :nth-child(4n+0).new-img-area {
+        margin-right: 0;
+        clear: right;
+    }
+}*/
+
 .add-property {
     .select {
         .select__arrow {
             margin-top: -13px;
-        }
-    }
-    .upload-img-area {
-        .new-img-area {
-            float: left;
-            width: 23%;
-            position: relative;
-            margin: 0 1.5% 1.5% 0;
-            .file-upload__input {
-                text-align: center;
-            }
-        }
-        .clear {
-            clear: both;
-        }
-        .new-img-area:nth-child(4n+1) {clear: left;}
-        .image-holder-col :nth-child(4n+0).new-img-area {
-            margin-right: 0;
-            clear: right;
         }
     }
     span.delete-image {
@@ -224,6 +226,40 @@ body {
     width: 100%;
 }
 
+@media screen and (min-width: 1301px) and (max-width: 1400px) {
+    form {
+        .upload-img-area {
+            .new-img-area {
+                width: 22%;
+                margin-right: 3.9%;
+            }
+            span.delete-image {
+                right: -5px;
+            }
+            input.files {
+                padding-right: 35px;
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 850px) and (max-width: 1300px) {
+    body {
+        .upload-img-area {
+            .image-holder-col :nth-child(4n+0).new-img-area {
+                margin-right: 1.5%;
+                clear: none;
+            }
+            .image-holder-col :nth-child(3n+0).new-img-area {
+                margin-right: 0;
+                clear: right;
+            }
+            .new-img-area:nth-child(3n+1) {clear: left !important;}
+            .new-img-area:nth-child(4n+1) {clear: none;}
+        }
+    }
+}
+
 @media screen and (max-width: 767px) {
     .register-page { 
         .register-banner {
@@ -281,3 +317,4 @@ body {
         }
     }
 }
+

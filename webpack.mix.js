@@ -47,6 +47,10 @@ mix
            'resources/assets/js/jquery.nicescroll.min.js',
            'resources/assets/js/plugins.js'
         ], 'public/js/frontend.js')
+        
+        .js([
+           'resources/assets/js/frontend/property.js',
+        ], 'public/js/property.js')
 
         .sass('resources/assets/sass/backend/app.scss', 'public/css/backend.css')
 
