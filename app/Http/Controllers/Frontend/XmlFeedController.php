@@ -15,14 +15,13 @@ class XmlFeedController extends Controller {
         if ($request->isMethod('POST')) {
             $password = $request->get('password', null);
             $username = $request->get('username', null);
-
             $existedXmlUser = XmlfeedUser::where(['username'=> $username,'status'=>1])->first();
 
-            if (Hash::check($password, $existedXmlUser->password)) {
+            if (!empty($existedXmlUser) && Hash::check($password, $existedXmlUser->password)) {
                 session()->put('xmlfeed_user', TRUE);
                 return redirect('xmlfeed');
             } else {
-                return view('frontend.xmlfeed.login')->with('error', 'No Record found with this detail');
+                return view('frontend.xmlfeed.login')->with('error', 'Invalid credential');
             }
         }
         
