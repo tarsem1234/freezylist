@@ -25,7 +25,7 @@
                                 <h4>FOR THE PROPERTY:</h4>
                                 <div class="form-group">
                                     <label>Address:</label>
-                                    <textarea id="formatted_address" class="form-control" name="address" readonly="readonly">{{((isset($offer->property->townhouse_apt)&&$offer->property->townhouse_apt) ? $offer->property->townhouse_apt.', ' :"") . ($offer->property->street_address??"")}}</textarea>
+                                    <textarea id="formatted_address" class="form-control" name="address" readonly="readonly">{{($offer->property->street_address??"") . ((isset($offer->property->townhouse_apt) && $offer->property->townhouse_apt) ? "Apt# ".$offer->property->townhouse_apt.', ' :"")}}</textarea>
                                 </div>
                                 <div class="form-group">
                                     <label>City:</label>

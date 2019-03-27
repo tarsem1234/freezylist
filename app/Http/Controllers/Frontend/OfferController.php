@@ -66,7 +66,8 @@ class OfferController extends Controller
         $data = $request->all();
         if ($data['property_id']) {
             $notOwnProperty = Property::where('id', $data['property_id'])->where('user_id', Auth::id())->first();
-            $existigProperty = Property::where('id', $data['property_id'])->first();
+            $existigProperty = Property::where('id', $data['property_id'])->with('rentOffer','saleOffer')->first();
+            
             $senderData = User::where('id', Auth::id())->with(['user_profile',
                         'business_profile'])->first();                                      //find property sender data
             $ownerData = User::where('id', $existigProperty->user_id)->with([
@@ -77,12 +78,22 @@ class OfferController extends Controller
             }
 
             if ($data['type'] == config('constant.property_type.2') && Auth::id() != $existigProperty->user_id) {
-                if (SaleOffer::where('property_id', $existigProperty->id)->where('owner_id', Auth::id())->exists()) {
+                if (SaleOffer::where('property_id', $existigProperty->id)
+                    ->where('sender_id', Auth::id())
+                    ->where('status',config('constant.inverse_rent_offer_status.accepted'))
+                    ->exists()) {
                     return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
                 }
                 $this->_saveSaleOffer($data, $existigProperty, $senderData, $ownerData);                     // Save Sale Offer.
                 return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id() != $existigProperty->user_id) {
+                if (RentOffer::where('property_id', $existigProperty->id)
+                    ->where('buyer_id', Auth::id())
+                    ->where('status',config('constant.inverse_rent_offer_status.accepted'))
+                    ->exists()) {
+                    
+                    return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
+                }
                 $pets_type = null;
                 if (isset($data['pets_type']) && $data['pets_type'] != config('constant.pets_type.3')) {
                     $pets_type = implode(",", $data['pets_type']);
@@ -699,7 +710,6 @@ class OfferController extends Controller
     public function acceptOffer($id, $propertyType)
     {
         if (!empty($id) && !empty($propertyType)) {
-
             if ($propertyType == config('constant.inverse_property_type.Rent')) {
                 $rentOffer = $this->_getRentOffer($id);
 
@@ -731,6 +741,8 @@ class OfferController extends Controller
                         $saveLog->saveLog($rentOffer->property->id, $rentOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $rentOffer->property->property_type), url()->previous());
 
                         Message::logToDB($rentOffer->tenant->id, $emailSubject);
+                        //update status after the acceptance
+                        Property::where('id',$rentOffer->property->id)->update(['status'=>config('constant.inverse_property_status.In Progress')]);
 
                         if ($rentOffer->property_owner_user->hasRole(config('constant.inverse_user_type.Business'))) {
 
@@ -778,6 +790,8 @@ class OfferController extends Controller
                         $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $saleOffer->property->property_type), url()->previous());
 
                         Message::logToDB($saleOffer->buyer->id, $emailSubject);
+                        //update status after the acceptance
+                        Property::where('id',$saleOffer->property->id)->update(['status'=>config('constant.inverse_property_status.In Progress')]);
 
                         return redirect()->route('frontend.contractTools')->withFlashMessage('Offer has been accepted.');
                     }
@@ -851,6 +865,8 @@ class OfferController extends Controller
                         $saveLog = new EmailLogService();
                         $saveLog->saveLog($rentOffer->property->id, $rentOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $rentOffer->property->property_type), url()->previous());
                         Message::logToDB($rentOffer->tenant->id, $emailSubject);
+                        //update status after rejection
+                        Property::where('id',$rentOffer->property->id)->update(['status'=>config('constant.inverse_property_status.Available')]);
 
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer rejected successfully.');
                     }
@@ -892,7 +908,9 @@ class OfferController extends Controller
                         $saveLog = new EmailLogService();
                         $saveLog->saveLog($saleOffer->property->id, $saleOffer->owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $saleOffer->property->property_type), url()->previous());
                         Message::logToDB($saleOffer->buyer->id, $emailSubject);
-
+                        //update status after rejection
+                        Property::where('id',$saleOffer->property->id)->update(['status'=>config('constant.inverse_property_status.Available')]);
+                        
                         return redirect()->route('frontend.recieved.offers')->withFlashMessage('Offer rejected successfully.');
                     }
                     return redirect()->back()->withFlashDanger('Failed to reject offer. Please try again.');

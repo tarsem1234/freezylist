@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
-<?php list($width, $height) = getimagesize(asset("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)); ?>
+<?php list($width, $height) = getimagesize(public_path("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)); ?>
 <meta property="og:url" content="{{ route('frontend.vacationDetails',$vacation->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />

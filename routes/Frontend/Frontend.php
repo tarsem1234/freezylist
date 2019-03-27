@@ -7,6 +7,7 @@
 //Route::get('test/User/Create', 'TestController@testUserCreate')->name('testUserCreate');
 
 Route::get('/', 'FrontendController@index')->name('index');
+
 Route::get('macros', 'FrontendController@macros')->name('macros');
 Route::get('contact', 'ContactController@index')->name('contact');
 Route::post('contact/send', 'ContactController@send')->name('contact.send');
@@ -406,6 +407,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('sign-documents-landlord', 'ContractTools\SignDocumentsController@signDocumentsLandlord')->name('signDocumentsLandlord');
         Route::get('sign-documents-tenant', 'ContractTools\SignDocumentsController@signDocumentsTenant')->name('signDocumentsTenant');
     });
+    Route::get('back-to-market/{id}', 'PropertyController@backToMarket')->name('backToMarket');
     require_once __DIR__ . '/other.php';
 });
 

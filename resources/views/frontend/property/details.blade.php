@@ -1,6 +1,6 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
-<?php list($width, $height) = getimagesize(asset("storage/property_images/".$property->id.'/'.$property->images->first()->image)); ?>
+<?php list($width, $height) = getimagesize(public_path("storage/property_images/".$property->id.'/'.$property->images->first()->image)); ?>
 <meta property="og:url" content="{{ route('frontend.propertyDetails',$property->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
@@ -109,6 +109,14 @@
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a class="btn" id="direction-btn">Get Directions</a>
             </div>
+            <?php if(isset($property)
+                && $property->status == config('constant.inverse_property_status.In Progress')
+                && Auth::check()
+                && $property->user_id == Auth::id()) { ?>
+                <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
+                    <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn" id="">Back To Market</a>
+                </div>
+            <?php } ?>
             @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
             <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                 @if(!Auth::check())
@@ -117,14 +125,15 @@
                 <a id="view_availabilites" class="btn">Schedule a Viewing</a>
                 @endif
             </div>
+            
             @if(!Auth::check())
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
             @else
-            <?php if ($property->property_type == config('constant.inverse_property_type.Rent')) { ?>
+            <?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                    <a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                    <a href="{{route('frontend.rent.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
                     <?php
 //                        $rentOfferExists = false;
 //                        if(isset($property->rentOffer) && count($property->rentOffer)>0){
@@ -139,10 +148,10 @@
                     <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
                     <?php // }  ?>
                 </div>
-            <?php } else { ?>
+            <?php } else if($property->property_type == config('constant.inverse_property_type.Sale') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                    <a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>
+                    <a href="{{route('frontend.sale.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
                     <?php
 //                        $saleOfferExists = false;
 //                        if(isset($property->saleOffer) && count($property->saleOffer)>0){

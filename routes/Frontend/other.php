@@ -5,6 +5,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+
+
+Route::get('cron-back-to-market', 'CronController@checkBackToMarket')->name('checkBackToMarket');
 Route::middleware('auth')->group(function() {
     Route::group(['middleware' => 'OnlyUsers'], function () {
         /* Learning Center */

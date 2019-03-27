@@ -25,6 +25,8 @@ use App\Models\additionalInformationProperty;
 use App\Models\PropertyArchitecture;
 use App\Models\AdditionalInformation;
 use App\Models\Message;
+use App\Models\SaleOffer;
+use App\Models\RentOffer;
 use Auth;
 use App\Models\PropertyAvailability;
 use App\Mail\AvailabilityConfirmation;
@@ -1512,4 +1514,26 @@ class PropertyController extends Controller
         return redirect()->back();
     }
 
+    public function backToMarket($id){
+        if(!empty($id) && Property::where('id',$id)->where('user_id',Auth::id())->exists()){
+            $property = Property::where('id',$id)->with(['saleOffer'=>function($saleQuery){
+                $saleQuery->where('status',config('constant.inverse_offer_status.accepted'))->first();
+            },'rentOffer'=>function($rentQuery){
+                $rentQuery->where('status',config('constant.inverse_offer_status.accepted'))->first();
+            }])->first();
+
+            if(Property::where('id',$id)->update(['status'=>config('constant.inverse_property_status.Available')])){
+                foreach($property->saleOffer as $saleOffer){
+                    SaleOffer::where('id',$saleOffer->id)->update(['status'=> config('constant.inverse_offer_status.rejected_by_seller')]);
+                }
+                foreach($property->rentOffer as $rentOffer){
+                    RentOffer::where('id',$rentOffer->id)->update(['status'=> config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
+                }
+            }
+
+            return redirect()->back()->withFlashSuccess('Property back to market successfully.');
+        }
+
+        return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');
+    }
 }

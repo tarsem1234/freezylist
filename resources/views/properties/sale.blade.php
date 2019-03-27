@@ -86,7 +86,7 @@
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="townhouse">Townhouse/Apt #</h4>
-                                    <input type="text" class="form-control" id="townhouse" name="townhouse" value="{{$property->townhouse_apt??""}}">
+                                    <input type="text" class="form-control" id="townhouse" name="townhouse" placeholder="Ex: 23-B" value="{{$property->townhouse_apt??""}}">
                                 </div>
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">

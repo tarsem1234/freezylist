@@ -535,7 +535,7 @@ $(document).ready(function () {
                         '</div>' +
                         '<div class="paWrapper">' +
                         '<div class="propTitle">{{$srch->street_address??"NA"}}</div>' +
-                        '<div class="propAddress">{{$srch->townhouse_apt??"NA"}}</div>' +
+                        '<div class="propAddress">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "NA" }}</div>' +
                         '</div>' +
                         '<div class="propRating">' +
                         '</div>' +

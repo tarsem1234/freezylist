@@ -286,7 +286,7 @@
                     <ul>
                         <div class="left-text">
                             <li class="address">{{ $srch->street_address }}</li>
-                            <li class="townhouse">{{ $srch->townhouse_apt }}</li>
+                            <li class="townhouse">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "NA" }}</li>
                         </div>
                         <div class="right-text">
                             <li class="home-type">{{ config('constant.home_type.'.$srch->architechture->home_type)??"" }}</li>
