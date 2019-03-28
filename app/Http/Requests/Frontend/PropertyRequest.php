@@ -80,13 +80,13 @@ class PropertyRequest extends Request
         if ($this->property_submit == 'Update') {
             if (isset($this->images) && !empty($this->images)) {
                 $rules += [
-                    'images.*' => 'image|mimes:jpeg,jpg,png,pjpeg|max:2048',
+                    'images.*' => 'image|mimes:jpeg,jpg,png,pjpeg,gif|max:2048',
                 ];
             }
         } else {
             if (isset($this->images) && !empty($this->images)) {
                 $rules += [
-                    'images.*' => 'image|mimes:jpeg,jpg,png,pjpeg|max:2048',
+                    'images.*' => 'image|mimes:jpeg,jpg,png,pjpeg,gif|max:2048',
                 ];
             } else {
                 $rules += [

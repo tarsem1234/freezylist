@@ -153,7 +153,7 @@ if (!function_exists('homeRoute')) {
         if($extension=='jpg'){ $src = imagecreatefromjpeg($image); }
         if($extension=='jpeg'){ $src = imagecreatefromjpeg($image); }
         if($extension=='pjpeg'){ $src = imagecreatefromjpeg($image); }
-//        if($extension=='gif'){ $src = imagecreatefromgif($image); }
+        if($extension=='gif'){ $src = imagecreatefromgif($image); }
 //        if($extension=='tif'){ $src = imagecreatefromtif($image); }
         $dst = imagecreatetruecolor($config_image['width'], $config_image['height']);
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $config_image['width'], $config_image['height'], $width, $height);

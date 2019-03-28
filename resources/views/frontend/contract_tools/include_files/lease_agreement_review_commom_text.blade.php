@@ -12,7 +12,7 @@
             <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
                 <label>Address:</label>
-                <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->property->street_address??"") . ($offer->property->townhouse_apt ? ", Apt# ". $offer->property->townhouse_apt.', ' :"") }}</textarea>
+                <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->property->street_address??"") . ($offer->property->townhouse_apt ? ", Apt# ". $offer->property->townhouse_apt :"") }}</textarea>
             </div>
             <div class="form-group">
                 <label>City:</label>

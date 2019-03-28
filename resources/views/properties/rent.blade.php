@@ -182,6 +182,7 @@
                                                 <div class="formField form-group upload-img-area">
                                                     @if(isset($property) && !empty($property->images))
                                                     <h6>Upload Photo :It's always a good idea to upload photos</h6>
+                                                    <h6 class="image_info_text"> For best results, we recommend your images to follow the 4:3 ratio and apply an appropriate resolution {960x720} / {1440x1080} / {2048x1536}.</h6>
                                                     <div class="image-holder-col">
                                                         <div class="new-img-area file-upload">
                                                             <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
@@ -193,6 +194,7 @@
                                                     @else
 
                                                     <h6>Upload Photo :It's always a good idea to upload photos <span style="color: Red;"> * </span> </h6>
+                                                    <h6 class="image_info_text"> For best results, we recommend your images to follow the 4:3 ratio and apply an appropriate resolution {960x720} / {1440x1080} / {2048x1536}.</h6>
                                                     <div class="image-holder-col">
                                                         <div class="new-img-area file-upload">
                                                             <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
@@ -564,7 +566,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </style>
 <script>
     $(document).ready(function () {
-
 //        $('.file-upload__input').click(function(){
 //            $(this).siblings('input').trigger('click');
 //        });
@@ -668,7 +669,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 districtId: districtId,
             },
             success: function (response) {
-                console.log(response);
                 $('#school_district').children('option:gt(0)').not(':first').remove();
                 $('#school_district').append(response.schoolDistrict);
             }

@@ -28,7 +28,7 @@
                         <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                         <div class="form-group">
                             <label>Address: </label>
-                            <input type="text" class="form-control" placeholder="Address" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ', Apt# '.$offer->property->townhouse_apt.', ' :"") }}" readonly="readonly">
+                            <input type="text" class="form-control" placeholder="Address" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ', Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
                             <!--<input type="text" class="form-control" placeholder="Address" value="{{ ($offer->property->street_address??"") . ($offer->property->townhouse_apt? ', Apt# '.$offer->property->townhouse_apt.' ,':"")}}" readonly="readonly">-->
                         </div>
                         <div class="form-group">

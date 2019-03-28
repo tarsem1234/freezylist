@@ -1,5 +1,5 @@
 function hasExtension(imgVal) {
-    exts = [".jpg", ".jpeg", ".bmp", ".png", ".pjpeg"];
+    exts = [".jpg", ".jpeg", ".bmp", ".png", ".pjpeg",".gif"];
     return (new RegExp('(' + exts.join('|').replace(/\./g, '\\.') + ')$')).test(imgVal);
 }
 function readURL(input) {
@@ -47,7 +47,6 @@ $(document).on('click', '.more-button', function (e) {
 });
 
 $(document).ready(function () {
-    
     // for detecting chrome browser of mac
     if (navigator.userAgent.indexOf('Mac OS X') != -1) {
         if (/chrome/.test(navigator.userAgent.toLowerCase())) { $('body').addClass('mac-chrome'); }
@@ -145,7 +144,6 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
             $('#street_address').val($('#tmpDiv').find('span.street-address').text());
             $('#tmpDiv').remove();
-            console.log(place);
             var address_components = place.address_components;
             $.each(address_components, function (index, component, e) {
                 var types = component.types;

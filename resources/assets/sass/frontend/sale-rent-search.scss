@@ -553,17 +553,19 @@ body {
                     z-index: 8;
                     ul {
                         list-style: none;
-                        display: inline;
-                        margin-bottom:0;                       
+                        display: inline-block;
+                        margin-bottom:0;
+                        padding: 0;
+                        width: 100%;
                         .left-text {
                             float: left;
                             width: 50%;
                             li{
-                            white-space: nowrap;
-                            width: 182px;
-                            overflow: hidden;
-                            text-overflow: ellipsis;
-                        } 
+                                white-space: nowrap;
+                                width: 100%;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
                         }
                         .right-text { 
                             padding-right:15px;

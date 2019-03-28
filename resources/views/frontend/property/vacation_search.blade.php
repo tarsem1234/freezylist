@@ -284,7 +284,7 @@
                                 } elseif($srch->city) {
                                         echo getNonUsCity($srch->city);
                                     } else { ?>
-                                    NA
+                                    
                                 <?php } ?>
                             </li>
                         </div>
@@ -346,10 +346,10 @@
                                     <h3 class="townhouse">{{ $srch->property_name??"NA" }}</h3>
                                     <p>
                                         <?php if(isset($srch->state_id) && $srch->state_id && $srch->city) {
-                                                echo getCityName($srch->city);
+                                                echo getCityName($srch->city).', ';
                                             } elseif($srch->city) {
                                                 echo getNonUsCity($srch->city) . ', ';
-                                            } echo findCountry($srch->country_id); ?>,<?php echo findRegion($srch->region_id); ?></p>
+                                            } echo findCountry($srch->country_id); ?>,<?php echo ' '. findRegion($srch->region_id); ?></p>
                                 </div>
                                 <div class="state-plot-home">
 <!--                                    <p>Is this a lock-out unit ? : &nbsp;<span>{{config('constant.lock_out_unit.'.$srch->lock_out_unit)??""}}</span></p>
@@ -535,7 +535,7 @@ $(document).ready(function () {
                         '</div>' +
                         '<div class="paWrapper">' +
                         '<div class="propTitle">{{$srch->street_address??"NA"}}</div>' +
-                        '<div class="propAddress">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "NA" }}</div>' +
+                        '<div class="propAddress">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "" }}</div>' +
                         '</div>' +
                         '<div class="propRating">' +
                         '</div>' +

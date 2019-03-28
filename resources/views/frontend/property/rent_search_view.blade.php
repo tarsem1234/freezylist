@@ -370,7 +370,7 @@
                     <ul>
                         <div class="left-text">
                             <li class="address">{{ $srch->street_address??"NA" }}</li>
-                            <li class="townhouse">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "NA" }}</li>
+                            <li class="townhouse">{{ isset($srch->townhouse_apt) && $srch->townhouse_apt ? "Apt# ".$srch->townhouse_apt : "" }}</li>
                         </div>
                         <div class="right-text">
                             <li class="home-type">{{ isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA" }}</li>
@@ -438,7 +438,7 @@
                             <div class="col-sm-5 col-xs-12 text-div">
                                 <div class="address-townhouse">
                                     <h3 class="street-address">{{ $srch->street_address??"NA" }}</h3>
-                                    <h3 class="townhouse">{{ $srch->townhouse_apt??"NA" }}</h3>
+                                    <h3 class="townhouse">{{ (isset($srch->townhouse_apt) && !empty($srch->townhouse_apt)) ?'Apt# '.$srch->townhouse_apt:"" }}</h3>
                                 </div>
                                 <div class="state-plot-home">
                                     <p>State :&nbsp;<span><?php echo findState($srch->state_id); ?></span></p>
@@ -703,7 +703,7 @@ $(document).ready(function () {
                         '</div>' +
                         '<div class="paWrapper">' +
                         '<div class="propTitle">{{$srch->street_address??"NA"}}</div>' +
-                        '<div class="propAddress">{{$srch->townhouse_apt??"NA"}}</div>' +
+                        '<div class="propAddress">{{$srch->townhouse_apt??""}}</div>' +
                         '</div>' +
                         '<div class="propRating">' +
                         '</div>' +
