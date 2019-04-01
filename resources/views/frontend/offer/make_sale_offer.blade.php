@@ -258,6 +258,7 @@ $(document).ready(function () {
     });
 
     $("form").submit(function (e) {
+        $('#inputbutton').prop('disabled');
         if ($('.i_agree').is(":checked")) {
             $('#i_agree-error').hide();
         } else {

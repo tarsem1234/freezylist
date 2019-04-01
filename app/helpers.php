@@ -145,15 +145,14 @@ if (!function_exists('homeRoute')) {
                 $config_image['width'] = (int) round($height * $ratio_4by3);
             }
         }
-
 //        $src = imagecreatefromjpeg($image);
 
-
         if($extension=='png'){ $src = imagecreatefrompng($image); }
-        if($extension=='jpg'){ $src = imagecreatefromjpeg($image); }
-        if($extension=='jpeg'){ $src = imagecreatefromjpeg($image); }
-        if($extension=='pjpeg'){ $src = imagecreatefromjpeg($image); }
-        if($extension=='gif'){ $src = imagecreatefromgif($image); }
+        elseif($extension=='jpg'){ $src = imagecreatefromjpeg($image); }
+        elseif($extension=='jpeg'){ $src = imagecreatefromjpeg($image); }
+        elseif($extension=='pjpeg'){ $src = imagecreatefromjpeg($image); }
+        elseif($extension=='gif'){ $src = imagecreatefromgif($image); }
+//        elseif($extension=='bmp'){ $src = imagecreatefrombmp($image); }
 //        if($extension=='tif'){ $src = imagecreatefromtif($image); }
         $dst = imagecreatetruecolor($config_image['width'], $config_image['height']);
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $config_image['width'], $config_image['height'], $width, $height);

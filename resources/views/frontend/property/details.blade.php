@@ -110,7 +110,8 @@
                 <a class="btn" id="direction-btn">Get Directions</a>
             </div>
             <?php if(isset($property)
-                && $property->status == config('constant.inverse_property_status.In Progress')
+                && ($property->status == config('constant.inverse_property_status.In Progress') ||
+                    $property->status == config('constant.inverse_property_status.Unavailable'))
                 && Auth::check()
                 && $property->user_id == Auth::id()) { ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">

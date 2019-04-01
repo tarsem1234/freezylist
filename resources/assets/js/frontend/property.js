@@ -1,5 +1,5 @@
 function hasExtension(imgVal) {
-    exts = [".jpg", ".jpeg", ".bmp", ".png", ".pjpeg",".gif"];
+    exts = [".jpg", ".jpeg", ".png", ".pjpeg",".gif"];
     return (new RegExp('(' + exts.join('|').replace(/\./g, '\\.') + ')$')).test(imgVal);
 }
 function readURL(input) {

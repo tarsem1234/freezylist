@@ -1522,7 +1522,7 @@ class PropertyController extends Controller
                 $rentQuery->where('status',config('constant.inverse_offer_status.accepted'))->first();
             }])->first();
 
-            if(Property::where('id',$id)->update(['status'=>config('constant.inverse_property_status.Available')])){
+            if(Property::where('id',$id)->update(['status'=>config('constant.inverse_property_status.Available'), 'back_to_market_date'=>\Carbon\Carbon::now()->format('Y-m-d')])){
                 foreach($property->saleOffer as $saleOffer){
                     SaleOffer::where('id',$saleOffer->id)->update(['status'=> config('constant.inverse_offer_status.rejected_by_seller')]);
                 }

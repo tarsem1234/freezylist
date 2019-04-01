@@ -80,7 +80,10 @@ class OfferController extends Controller
             if ($data['type'] == config('constant.property_type.2') && Auth::id() != $existigProperty->user_id) {
                 if (SaleOffer::where('property_id', $existigProperty->id)
                     ->where('sender_id', Auth::id())
-                    ->where('status',config('constant.inverse_rent_offer_status.accepted'))
+                    ->where(function($saleQuery){
+                      $saleQuery->orWhere('status',config('constant.inverse_offer_status.pending'))
+                          ->orWhere('status',config('constant.inverse_offer_status.accepted'));
+                    })
                     ->exists()) {
                     return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
                 }
@@ -89,7 +92,10 @@ class OfferController extends Controller
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id() != $existigProperty->user_id) {
                 if (RentOffer::where('property_id', $existigProperty->id)
                     ->where('buyer_id', Auth::id())
-                    ->where('status',config('constant.inverse_rent_offer_status.accepted'))
+                    ->where(function($saleQuery){
+                        $saleQuery->orWhere('status',config('constant.inverse_rent_offer_status.pending'))
+                            ->orWhere('status',config('constant.inverse_rent_offer_status.accepted'));
+                    })
                     ->exists()) {
                     
                     return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
@@ -124,7 +130,7 @@ class OfferController extends Controller
                             ->subject($emailSubject);
                 });
             } catch (Exception $e) {
-                Log::error('failed yto send email on offer id having error message' . $e->getMessage());
+                Log::error('failed to send email on offer id having error message' . $e->getMessage());
             }
             $saveLog = new EmailLogService();
 
