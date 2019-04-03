@@ -9,7 +9,7 @@
 @section('content')
 <div class="row">
    <div class="terms-conditions-bg-img">
-      <img src="/img/frontend/common_banner.jpg" class="img-responsive" />
+      <img src="{{ asset('/storage/site-images/common_banner.jpg') }}" class="img-responsive" />
       <div class="terms-conditions-text">
          <a>
             <h1>Document Portal</h1>

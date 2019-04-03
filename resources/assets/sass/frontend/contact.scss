@@ -3,7 +3,7 @@ body {
 } 
 .contact-page{ 
     .contact-banner{
-        background-image:url("/img/frontend/contact-bg.jpg"); 
+        background-image:url("/storage/site-images/contact-bg.jpg"); 
         background-repeat:no-repeat;
         background-size: cover;
         margin-bottom: 60px; 
@@ -17,7 +17,7 @@ body {
         }
     }
     .head-img{
-        background-image: url("/img/frontend/home_icon.png");
+        background-image: url("/storage/site-images/home_icon.png");
         background-repeat: no-repeat;
         height: 100%;
         margin-bottom: 10px;
@@ -383,7 +383,7 @@ body {
             width: 110px; 
             margin: 10px; 
             height: 110px;
-            background-image: url("/img/frontend/div.png");
+            background-image: url("/storage/site-images/div.png");
             background-repeat:no-repeat;
             background-size: cover;
             background-position: left top;

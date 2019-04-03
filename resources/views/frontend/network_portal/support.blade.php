@@ -156,7 +156,7 @@
                                 @if($user->image)
                                 <img src="{{asset("storage/profile_images/".$user->id.'/'.$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
                                 @else
-                                <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
+                                <img src="{{asset("storage/site-images/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
                                 @endif
                                 <a href="{{ route('frontend.network.userDetails',$user->id) }}" class="more-info" >MORE INFO...</a>
                             </div>

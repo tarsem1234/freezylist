@@ -60,7 +60,7 @@ trait UserAttribute {
      * @return mixed
      */
     public function getPicture($size = false) {
-        return $this->image ? url('storage/profile_images/'.$this->id.'/'.$this->image) : url("img/frontend/no_image_available.jpg");
+        return $this->image ? url('storage/profile_images/'.$this->id.'/'.$this->image) : url("storage/site-images/no_image_available.jpg");
     }
 
     /**

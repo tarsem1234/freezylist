@@ -9,13 +9,13 @@ body {
    .owl-item {
       float:left;  
       .properties-for-sale-bg-img,.properties-for-rent-bg-img,.properties-for-vacation-bg-img { 
-         background-image: url("/img/frontend/sale.jpg");   
+         background-image: url("/storage/site-images/sale.jpg");   
          background-repeat: no-repeat;
          background-size: 100% 100%;
          position: relative;
          max-height: 80vh;
          img {
-            visibility: hidden;
+            /*visibility: hidden;*/
          }
          .text-heading {
             position: absolute;
@@ -492,7 +492,7 @@ body {
    }
 }
 .realtors-contractors-bg-img {
-   background-image: url(/img/frontend/black-bg.jpg);
+   background-image: url(/storage/site-images/black-bg.jpg);
    background-repeat: no-repeat;
    background-size: 100% 100%;
    position: relative;
@@ -719,7 +719,7 @@ body {
 .owl-carousel {  
    .owl-item {
       .properties-for-rent-bg-img { 
-         background-image: url("/img/frontend/rent.jpg");   
+         background-image: url("/storage/site-images/rent.jpg");   
       }
    } 
 }
@@ -731,7 +731,7 @@ body {
 .owl-carousel {  
    .owl-item {
       .properties-for-vacation-bg-img { 
-         background-image: url("/img/frontend/vacation.jpg");   
+         background-image: url("/storage/site-images/vacation.jpg");   
       }
    } 
 }

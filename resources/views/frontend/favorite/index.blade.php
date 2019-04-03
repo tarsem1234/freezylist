@@ -47,7 +47,7 @@
                                                             <?php
                                                         } else {
                                                             ?>
-                                                            <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" alt="profile photo">
+                                                            <img src="{{asset("storage/site-images/no_image_available.jpg")}}"  class="img-responsive" alt="profile photo">
                                                         <?php } ?>
                                                     </div>
                                                 </div>

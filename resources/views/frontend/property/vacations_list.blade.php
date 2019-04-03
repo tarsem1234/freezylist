@@ -48,7 +48,7 @@
                                                     <?php if ($property->images->count()) { ?>
                                                         <img src="{{asset("storage/property_images/".$property->id .'/'.$property->images->first()->image)}}" class="img-responsive" alt="Property Image">
                                                     <?php } else { ?>
-                                                        <img src="{{asset('img/frontend/no_image_available.jpg')}}" class="img-responsive" alt="photo">
+                                                        <img src="{{asset('storage/site-images/no_image_available.jpg')}}" class="img-responsive" alt="photo">
                                                     <?php } ?>
                                                 </div>
                                             </div>

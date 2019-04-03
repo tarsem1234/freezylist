@@ -139,12 +139,12 @@
                                     @if($user->image)
                                     <img src="{{asset("storage/profile_images/".$user->id.'/'.$user->image)}}"  class="img-responsive" id="userimage" alt="pic">
                                     @else
-                                    <img src="{{asset("img/frontend/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
+                                    <img src="{{asset("storage/site-images/no_image_available.jpg")}}"  class="img-responsive" id="userimage" alt="pic">
                                     @endif                       
                                     <a href="{{ route('frontend.network.userDetails',$user->id) }}" class="more-info" >MORE INFO...</a>
                                 </div>
                                 <div class="bonus-pic">
-                                    <img src="{{asset('img/frontend/Novice.png')}}" width="100%" data-points="0">
+                                    <img src="{{asset('storage/site-images/Novice.png')}}" width="100%" data-points="0">
                                 </div>
                             </div>
                             <div class="col-md-6 col-sm-12 text-user-div">  

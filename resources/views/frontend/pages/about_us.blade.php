@@ -44,7 +44,7 @@
         <div class="col-sm-12 col-xs-12 our-vision-bg-img">
             <div class="col-lg-7 col-sm-12 col-xs-12 our-vision-text">
                 <div class="col-sm-12 col-xs-12 padding">
-                    <img src="../../img/frontend/home_icon.png" class="img-responsive">
+                    <img src="{{ asset('/storage/site-images/home_icon.png') }}" class="img-responsive">
                     <h2>Our vision </h2>
                     <h4>Create an economic shift in how real property is exchanged.</h4>
                     <p>We envision a reality in which property <span>owners are free to choose 
@@ -58,7 +58,7 @@
                             (Marginal Equity/Underwater)</span> property without retaining their <span>mortgage </span>to pay a <span>commission.</span></p>
                 </div>
             </div>
-      <!--      <img src="/img/frontend/about_banner.png" class="img-responsive visibility-hidden"/>-->
+      <!--      <img src="{{ asset('storage/site-images/about_banner.png') }}" class="img-responsive visibility-hidden"/>-->
         </div>
     </div>
     <div class="support-collaboration-row">
@@ -66,7 +66,7 @@
             <div class="subdiv-support-collaboration">
                 <div class="col-md-6 col-md-push-6 support-right-img">
                     <h2>Support & Collaboration</h2>
-                    <img src="../../img/frontend/network_portal.png" class="img-responsive">
+                    <img src="{{ asset('/storage/site-images/network_portal.png') }}" class="img-responsive">
                 </div>
                 <div class="col-md-6 col-md-pull-6 support-left-para">
                     <p>

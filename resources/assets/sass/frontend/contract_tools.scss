@@ -35,7 +35,7 @@
     .nested-div {
         .para-text {
             ul {
-                list-style-image: url("/img/frontend/tick.png");
+                list-style-image: url("/storage/site-images/tick.png");
                 padding-bottom: 30px;
             }
             .last-child {
@@ -57,9 +57,9 @@
         }
         .para-text {
             ul {
-                list-style-image: url("/img/frontend/tick.png");
+                list-style-image: url("/storage/site-images/tick.png");
                 .img-hand {
-                    list-style-image: url("/img/frontend/hand.png");
+                    list-style-image: url("/storage/site-images/hand.png");
                     margin-left: 50px;
                 }
             }

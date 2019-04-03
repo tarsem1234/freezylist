@@ -265,7 +265,7 @@ class PdfController extends Controller
                 ->setOption('footer-html', $footerHtml)
                 ->setOption("footer-right", "Page [page] of [topage]")
                 ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
-
+            
             return $pdf->stream('sale_agreement_signatures.pdf');
         }
         return redirect()->back();

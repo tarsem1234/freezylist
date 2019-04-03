@@ -16,8 +16,8 @@
 </style>
 <div class="row">
     <div class="rent-listings-bg-img">
-       <!--<img src="/img/frontend/common_banner.jpg" class="img-responsive" />-->
-        <img src="{{URL::asset('/img/frontend/common_banner.jpg')}}" alt="common_banner img" class="img-responsive">
+       <!--<img src="/storage/site-images/common_banner.jpg" class="img-responsive" />-->
+        <img src="{{asset('/storage/site-images/common_banner.jpg')}}" alt="common_banner img" class="img-responsive">
         <div class="rent-listings-text">
             @if(isset($search))
             <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
@@ -45,7 +45,7 @@
                 </div>
             </div>  
             <div class="col-sm-12 img-filter">
-                <img src="{{URL::asset('/img/frontend/filter.jpg')}}" alt="filter img" class="img-responsive">
+                <img src="{{asset('/storage/site-images/filter.jpg')}}" alt="filter img" class="img-responsive">
             </div>
             {{ Form::open(['route' => 'frontend.propertySearch', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
             <div class="col-sm-12 form-search-property">
@@ -262,7 +262,7 @@
     </div>
     <div class="col-sm-7 house-images-row"> 
         <div class="col-sm-12 properties-for-sale-heading">
-            <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
+            <img src="{{asset('/storage/site-images/home_icon.png')}}" alt="home_icon img" class="img-responsive">
             <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                 <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
             <?php } else { ?>
@@ -277,7 +277,7 @@
                 <?php if ($srch->images->count()) { ?>
                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                 <?php } else { ?>
-                    <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
+                    <img src="{{ asset("storage/site-images/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
                 <div class="more-info">
                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
@@ -326,7 +326,7 @@
             <div class="row">
                 <div class="col-sm-12  properties-for-rent-div">
                     <div class="col-sm-12 properties-for-rent-text">
-                        <img src="{{URL::asset('/img/frontend/home_icon.png')}}" alt="home_icon img" class="img-responsive">
+                        <img src="{{asset('/storage/site-images/home_icon.png')}}" alt="home_icon img" class="img-responsive">
                         <?php if ($search[0]->property_type == config('constant.inverse_property_type.Sale')) { ?>
                             <h2>Properties For&nbsp;{{ config('constant.property_type.2') }}</h2>
                         <?php } else { ?>
@@ -342,7 +342,7 @@
                                 <?php if ($srch->images->count()) { ?>
                                     <img src="{{ asset("storage".'/'.$srch->images[0]->image) }}" class="img-responsive">
                                 <?php } else { ?>
-                                    <img src="{{ asset("img/frontend/no_image_available.jpg") }}" class="img-responsive">
+                                    <img src="{{ asset("storage/site-images/no_image_available.jpg") }}" class="img-responsive">
                                 <?php } ?>
                                 <div class="more-info">
                                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
@@ -409,7 +409,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 nested-div">
-                            <img src="{{URL::asset('/img/frontend/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
+                            <img src="{{asset('/storage/site-images/banner-1.png')}}" alt="banner-1 img" class="img-responsive">
                             <div class="buyers-div">
                                 <h2>Buyers</h2>
                                 <p>Find your dream home with us</p>
@@ -419,7 +419,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 nested-div p-bottom-0">
-                            <img src="{{URL::asset('/img/frontend/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
+                            <img src="{{asset('/storage/site-images/banner-2.png')}}" alt="banner-2 img" class="img-responsive">
                             <div class="sellers-div">
                                 <h2>Sellers</h2>
                                 <div class="btn-more-info">
@@ -440,7 +440,7 @@
             @include('frontend.common-home-icon.common_home_icon')
             <h2>How it works</h2>
             <h4>Simple Solution - Amazing Results!</h4>
-            <img src="{{URL::asset('/img/frontend/work.jpg')}}" alt="work img" class="img-responsive img-work">
+            <img src="{{asset('/storage/site-images/work.jpg')}}" alt="work img" class="img-responsive img-work">
         </div>
     </div>
 </div>

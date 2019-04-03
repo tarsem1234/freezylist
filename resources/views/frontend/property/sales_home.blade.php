@@ -9,7 +9,7 @@
 <div class="row">
     <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
         <div class="item properties-for-sale-bg-img ">
-            <img src="/img/frontend/sale.jpg" class="img-responsive" />
+            <img src="{{ asset('/storage/site-images/sale.jpg') }}" class="img-responsive" />
             <div class="text-heading">
                 <a>
                     <h1>Properties For Sale</h1>
@@ -19,7 +19,7 @@
         </div>
 
         <div class="item properties-for-sale-bg-img ">
-            <img src="/img/frontend/sale.jpg" class="img-responsive" />
+            <img src="{{ asset('/storage/site-images/sale.jpg') }}" class="img-responsive" />
             <div class="text-heading">
                 <a>
                     <h1>Properties For Sale</h1>
@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="item properties-for-sale-bg-img ">
-            <img src="/img/frontend/sale.jpg" class="img-responsive" />
+            <img src="{{ asset('/storage/site-images/sale.jpg') }}" class="img-responsive" />
             <div class="text-heading">
                 <a>
                     <h1>Properties For Sale</h1>
@@ -66,21 +66,21 @@
         <div class="container">
             <div class="col-sm-12 col-xs-12 home-tools-row">
                 <div class="col-sm-4 col-xs-12 img-div">
-                    <img src="../../img/frontend/icon1.png" class="img-responsive img-tools">
+                    <img src="{{ asset('/storage/site-images/icon1.png') }}" class="img-responsive img-tools">
                     <p>Access to free premium home<br>tools</p>
                     <div class="col-sm-12 col-xs-12 btn-read-more">
                         <a href="{{route('frontend.help')}}" class="btn">Read More</a>
                     </div>
                 </div>
                 <div class="col-sm-4 col-xs-12 img-div">
-                    <img src="../../img/frontend/icon2.png" class="img-responsive">
+                    <img src="{{ asset('/storage/site-images/icon2.png') }}" class="img-responsive">
                     <p>Professional home buying & renting<br>guidance.</p>
                     <div class="col-sm-12 col-xs-12 btn-read-more">
                         <a href="{{ route('frontend.learning.center') }}" class="btn">Read More</a>
                     </div>
                 </div>
                 <div class="col-sm-4 col-xs-12 img-div marketplace-div">
-                    <img src="../../img/frontend/icon3.png" class="img-responsive">
+                    <img src="{{ asset('/storage/site-images/icon3.png') }}" class="img-responsive">
                     <p>Marketplace of trusted service<br>providers.</p>
                     <div class="col-sm-12 col-xs-12 btn-read-more">
                         <a href="{{route('frontend.network.support')}}" class="btn">Read More</a>
@@ -204,7 +204,7 @@
     <p>Need some assistance?<a href="{{ route('frontend.contact') }}" class="btn btn-lg btn-blue">Contact us</a></p>
 </div>
 <div class="row realtors-contractors-bg-img"> 
-    <img src="/img/frontend/contact_image2.png" class="img-responsive" />
+    <img src="{{ asset('/storage/site-images/contact_image2.png') }}" class="img-responsive" />
     <div class="container">
         <div class="col-sm-10 col-xs-10 realtors-contractors-text">
             <div class="heading">

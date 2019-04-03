@@ -45,7 +45,7 @@
                     </button>
                     <div class="left-side navbar-header">
                         <a href="{{route('frontend.index')}}">
-                            <img src="{{url('img/frontend/logo.png')}}" class="img-responsive" alt="logo-img">
+                            <img src="{{asset('/storage/site-images/logo.png')}}" class="img-responsive" alt="logo-img">
                         </a>
                     </div>
                     <div id="navbar-collapse" class="navbar-collapse collapse right-side">

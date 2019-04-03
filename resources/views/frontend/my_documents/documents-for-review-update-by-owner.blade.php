@@ -36,7 +36,7 @@
                                             $propertydisclaimer = false;
                                             $vaFha              = false;
                                             $advisory           = false;
-                                            if (count($sentDocuments->rentSignatures) > 0) {
+                                            if (isset($sentDocuments->rentSignatures) && count($sentDocuments->rentSignatures) > 0) {
                                                 foreach ($sentDocuments->rentSignatures as $document) {
                                                     if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
                                                         $rentAgreement = true;
