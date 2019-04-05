@@ -25,6 +25,7 @@
         "laravel/socialite": "^3.0",
         "laravel/tinker": "~1.0",
         "laravelcollective/html": "5.4.*",
+        "phpoffice/phpspreadsheet": "^1.6",
         "stevebauman/location": "^3.0",
         "yajra/laravel-datatables-oracle": "^7.0"
     },

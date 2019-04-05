@@ -17,7 +17,7 @@
         <h3 class="box-title">All Forum Replies</h3>
         <div>
             <p class="pull-left">
-                <span class="bld">{{ $forumDetails->topic }} : </span><span>{{ $forumDetails->detail}}</span>
+                <span class="bld">{{ $forumDetails->topic }} : </span><span>{{ strip_tags($forumDetails->detail) }}</span>
             </p>
             <a href="{{ route('admin.forums.index') }}" class="btn btn-primary btn-xs pull-right">Back</a>
         </div>

@@ -113,7 +113,7 @@ class PropertyController extends Controller
 
     public function vacationDetail($id)
     {
-        if(!VacationProperty::where('id',$id)->where('property_type', config('constant.inverse_property_type.Sale'))->exists()) {
+        if(!VacationProperty::where('id',$id)->exists()) {
             return redirect()->back()->with('flash_danger', "Property not found.");
         }
         $vacationDetails = VacationProperty::where('id', $id)

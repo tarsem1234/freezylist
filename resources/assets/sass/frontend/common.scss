@@ -277,6 +277,7 @@ ul.pagination {
         }
     }
 }
+
 @media screen and (max-width: 767px) {
     .contract-tools-seller-common {
         .nested-div {
@@ -302,7 +303,18 @@ ul.pagination {
             }
         }
     }
+    .dashboard-page .right-dashboard-div .weekly-bonus-session a {
+        padding: 2px 30px !important;
+    }
 }
+
+@media screen and (max-width: 450px) {
+    .dashboard-page .right-dashboard-div .weekly-bonus-session a {
+        padding: 2px 5px !important;
+        font-size: 13px;
+    }
+}
+
 .m-zero { 
     margin: 0 0 !important;
 }

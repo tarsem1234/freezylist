@@ -34,7 +34,7 @@
             </div>
             <div class="col-sm-5">
                <div class="image-div">
-                  <img src="asset('storage'.'/'.  )" class="img-responsive">
+                  <!--<img src="asset('storage'.'/'.  )" class="img-responsive">-->
                </div>
                {{ Form::file('advertise_image',null, ['class' => 'form-control','required'=>'required']) }}
                @if(count($errors->get('advertise_image')) > 0)

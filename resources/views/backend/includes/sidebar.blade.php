@@ -77,7 +77,7 @@
                 </li>
                 <li class="{{ active_class(Active::checkUriPattern('admin/rent*')) }} ">
                     <a href="{{ route('admin.rentIndex') }}">
-                        <i class="glyphicon glyphicon-home "></i>
+                        <i class="fa fa-hotel"></i>
                         <span>Rent List</span>
                     </a>
                 </li>

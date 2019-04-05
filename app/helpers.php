@@ -172,6 +172,13 @@ if (!function_exists('homeRoute')) {
 
         return $name;
     }
+    function store_advertise_image($image)
+    {
+        $timestamp = str_replace([' ', ':'], '-', \Carbon\Carbon::now()->toDateTimeString());
+        $document  = Storage::disk('public')->put($timestamp, $image);
+
+        return $document;
+    }
     function store_profile_image($image)
     {
 //        $document  = Storage::disk('public')->put($proeprtyId, $image);

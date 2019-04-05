@@ -19,7 +19,6 @@ class ForumController extends Controller
 
     public function details($id)
     {
-        dd($id);
     }
     public function create()
     {

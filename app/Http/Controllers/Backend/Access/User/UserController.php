@@ -181,7 +181,6 @@ class UserController extends Controller
             //create or update business
             if ($role == config('constant.inverse_user_type.Business')) {
 //                if ($userWithBusiness->business_profile) {
-
                 $checkIfIndustry = Industry::where('id', $request->industry)->first();
                 if ($checkIfIndustry) {
                     $input['industry_id'] = $checkIfIndustry->id;

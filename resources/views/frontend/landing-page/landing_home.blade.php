@@ -57,22 +57,6 @@
                         <div class="shadowRight"></div>
                     </div>
                 </div>
-                <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home7.jpg')}}" class="img-responsive"></a>
-                    <div class="shadow">
-                        <div class="shadowLeft"></div>
-                        <div class="shadowMiddle"></div>
-                        <div class="shadowRight"></div>
-                    </div>
-                </div>
-                <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home1.jpg')}}" class="img-responsive"></a>
-                    <div class="shadow">
-                        <div class="shadowLeft"></div>
-                        <div class="shadowMiddle"></div>
-                        <div class="shadowRight"></div>
-                    </div>
-                </div>
             </div> 
         </div>
     </div> 

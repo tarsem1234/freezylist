@@ -23,7 +23,6 @@ use Auth;
 use File;
 use Illuminate\Support\Facades\Input;
 use Hash;
-
 /**
  * Class LanguageController.
  */

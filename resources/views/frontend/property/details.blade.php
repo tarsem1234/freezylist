@@ -34,7 +34,9 @@
             <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
                 <?php if ($property->images) { ?>
                     @foreach($property->images as $image)
-                    <div class="item"><img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive"></div>
+                    <div class="item">
+                        <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive" data-image_width="" data-image_height="">
+                    </div>
                     @endforeach
                 <?php } else { ?>
                     <p>NA</p>
@@ -723,7 +725,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
 <script>
-
 //    $('.fb-share-button').onclick = function() {
 //        FB.ui({
 //            method: 'share',
@@ -739,6 +740,14 @@
         $(window).width() > 1286 ? $('.detail-page-width').addClass('container') : $('.detail-page-width').addClass('');
     }
     $(document).ready(function () {
+
+//        if($(window).width() = ){
+//
+//        }
+
+        $('.item img').attr("data-image_width",$('.item img').width());
+        $('.item img').attr("data-image_height",$('.item img').width());
+
         adjustContainer();
         $(window).on('resize', function () {
             adjustContainer();

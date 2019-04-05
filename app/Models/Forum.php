@@ -10,6 +10,7 @@ class Forum extends Model
 
     use SoftDeletes;
     protected $table = "forums";
+    protected $dates = ['deleted_at'];
 
     public function replies()
     {

@@ -19,7 +19,8 @@
                                 <span class="icons-dashboard"><i class="fa fa-address-card"></i></span><span class="">Dashboard </span>
                             </a>
                         </li>
-                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')) ||
+                        in_array(config('constant.inverse_user_type.Administrator'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="learning_center"  href="{{ route('frontend.learning.center') }}">
                                 <span class="icons-dashboard"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>Learning Center
@@ -38,7 +39,8 @@
                                 <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
                             </ul>
                         </li>
-                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
+                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')) ||
+                        in_array(config('constant.inverse_user_type.Administrator'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
                         <li>
                             <a id="myfavorites" href="{{ route('frontend.favorites') }}">
                                 <span class="icons-dashboard"><i class="fa fa-heart"></i></span>My Favorites
@@ -84,23 +86,19 @@
                             </ul>
                         </li>
 
-                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
+                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')) ||
+                        in_array(config('constant.inverse_user_type.Administrator'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="mysigner" href="{{ route('frontend.signer.index') }}">
                                 <span class="icons-dashboard"><i class="fa fa-venus-double" aria-hidden="true"></i></span>My Signers
                             </a>
                         </li>
-                        @endif
-                        
-                        @if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')))
                         <li>
                             <a id="sign-documents"  href="{{ route('frontend.partnersSignDocuments') }}">
                                 <span class="icons-dashboard"><i class="fa fa-pencil" aria-hidden="true"></i></span>Sign Documents
                             </a>
                         </li>
-                        @endif
 
-                        <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort'))) { ?>
                         <li class="dropdown">
                             <a id="submenu-Documents" href="javascript:void(0);" data-target="#submenu-Documents">
                                 <span class="icons-dashboard"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>My Documents
@@ -111,7 +109,7 @@
                                 <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
                             </ul> 
                         </li>
-                        <?php }?>
+                        @endif
 
                         <li>
                             <a id="logout" href="{{ route('frontend.auth.logout') }}" >

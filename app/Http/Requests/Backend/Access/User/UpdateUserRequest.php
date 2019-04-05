@@ -32,7 +32,7 @@ class UpdateUserRequest extends Request
                 'email' => 'required|email|max:191',
                 'company_name' => 'required|max:191',
                 'industry' => 'required',
-                'city' => 'required|max:15',
+//                'city' => 'required|max:15',
             ];
         }
         if ($this->submit == "Administrator" || $this->submit == "Support") {
@@ -44,7 +44,7 @@ class UpdateUserRequest extends Request
         return [
             'email' => 'required|email|max:191',
             'name' => 'required|max:191',
-            'city' => 'required|max:191',
+//            'city' => 'required|max:191',
             'phone_no' => 'required|numeric|regex:/^([0-9\s\-\+\(\)]*)$/',
         ];
     }

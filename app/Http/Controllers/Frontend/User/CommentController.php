@@ -13,10 +13,9 @@ class CommentController extends Controller
 
     public function storeComment(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
                     'blog_id' => 'required|exists:blogs,id,deleted_at,NULL',
-                    'comment' => 'required|min:100',
+                    'comment' => 'required|min:50',
                         ], [
                     'blog_id' => 'Invalid Blog.',
                     'comment.required' => 'Comment is required.',

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Backend\AdvertiseImage;
+use File;
 
 class AdvertiseImageController extends Controller
 {
@@ -41,15 +42,11 @@ class AdvertiseImageController extends Controller
             'page_link' => 'required',
             'advertise_image' => 'required|image|mimes:jpeg,jpg,png|max:1024',
         ]);
-        if($request->page_link){
-
-        }
 
 // Removing App name
         $reducedLink = str_replace(asset('/'),"",$request->page_link);
 
-        $advImage = image_store($request->advertise_image);
-
+        $advImage = store_advertise_image($request->advertise_image);
         $advertise           = new AdvertiseImage();
         $advertise->page_link = $reducedLink;
         $advertise->image = $advImage;
@@ -104,12 +101,15 @@ class AdvertiseImageController extends Controller
      */
     public function destroy($id)
     {
-        if (AdvertiseImage::where('id', $id)->delete()) {
+        $advertiseImage = AdvertiseImage::where('id', $id)->first();
+        if ($advertiseImage) {
+            if (File::deleteDirectory(storage_path('app/public/'.strstr($advertiseImage->image, '/', true)))) {
+                AdvertiseImage::where('id', $id)->forceDelete();
 
-            return response()->json(['success' => true, 'message' => 'Advertise deleted successfully'],
+                return response()->json(['success' => true, 'message' => 'Advertise deleted successfully'],
                     200);
+            }
         }
-
         return response()->json(['success' => true, 'message' => 'Advertise deletion failed'],
                 500);
     }

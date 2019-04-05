@@ -61,13 +61,7 @@
         });
         $(window).on('load',function(){
             setTimeout(function () {
-                $('.alert-success').fadeOut('fast');
-            }, 4000);
-            setTimeout(function () {
-                $('.alert-danger').fadeOut('fast');
-            }, 4000);
-            setTimeout(function () {
-                $('.alert-warning').fadeOut('fast');
+                $('.alert-success, .alert-danger, .alert-warning').fadeOut('fast');
             }, 4000);
         });
       </script>
