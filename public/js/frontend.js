@@ -43658,7 +43658,7 @@ $(function () {
         $loading.show();
     }).ajaxError(function (event, jqxhr, settings, thrownError) {
         $loading.hide();
-        location.reload();
+//        location.reload();
     }).ajaxStop(function () {
         $loading.hide();
     }).ajaxComplete(function () {
@@ -43678,9 +43678,9 @@ $(function () {
      * Place the CSRF token as a header on all pages for access in AJAX requests
      */
     $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
+//        headers: {
+//            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+//        }
     });
 
     /**

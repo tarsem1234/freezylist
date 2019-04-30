@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Forum;
+use App\Models\ForumReply;
 use Illuminate\Http\Request;
 
 class ForumController extends Controller
@@ -11,10 +12,14 @@ class ForumController extends Controller
 
     public function index()
     {
-        $forums = Forum::all();
+        $forums = Forum::latest()->with('totalViews','replies','user')->get();
+//        dd($forums->toArray());
         return view('backend.forum.index', compact('forums'));
     }
 
+    public function details($id)
+    {
+    }
     public function create()
     {
         //
@@ -27,7 +32,8 @@ class ForumController extends Controller
 
     public function show(Forum $forum)
     {
-        $forumDetails = Forum::where('id', $forum->id)->with('replies')->first();
+        $forumDetails = Forum::where('id', $forum->id)->with('replies','user')->first();
+
         return view('backend.forum.show', compact('forumDetails'));
     }
 
@@ -44,8 +50,18 @@ class ForumController extends Controller
     public function destroy(Forum $forum)
     {
         if(Forum::where('id', $forum->id)->delete()) {
-            return back()->withFlashSucess(trans('alerts.forum.deleted'));
+            return response()->json(['success'=>true, 'message'=>'Forum deleted successfully'],200);
         }
-        return back()->withFlashDanger(trans('alerts.forum.deleteFailed'));
+            return response()->json(['success'=>true, 'message'=>'Forum deletion failed'],500);
+    }
+
+    public function deleteReply($id)
+    {
+        if (ForumReply::where('id', $id)->delete()) {
+            return response()->json(['success' => true,
+                    'message' => 'Reply deleted successfully.'
+                    ], 200);
+        }
+        return response()->json(['success' => false], 500);
     }
 }

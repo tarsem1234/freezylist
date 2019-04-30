@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers\Frontend\ContractTools;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\BuyerQuestionnaire;
+use App\Models\TenantQuestionnaire;
+use App\Models\LandlordQuestionnaire;
+use App\Models\SellerQuestionnaire;
+use Auth;
+
+class SignDocumentsController extends Controller
+{
+
+    public function partnersSignDocuments()
+    {
+        return view('frontend.partners_sign_documents.choose_role');
+    }
+
+    public function signDocumentsBuyer()
+    {
+        $authId = Auth::id();
+        $questions = BuyerQuestionnaire::whereHas('saleOffer',function($buyer) use($authId){
+            $buyer->where('closed', 0);
+        })
+            ->whereHas('user')
+            ->with(['saleOffer'])
+            ->get();
+        $buyers = [];
+        foreach ($questions as $question) {
+            $exploded = explode(',', $question->partners);
+            if (in_array($authId, $exploded)) {
+                $buyers[] = $question;
+            }
+            if($question->saleOffer->sender_id == Auth::id()){
+                $buyers[] = $question;
+            }
+        }
+        return view('frontend.partners_sign_documents.sign_documents_buyer', compact('buyers'));
+    }
+
+    public function signDocumentsSeller()
+    {
+        $questions = SellerQuestionnaire::whereHas('saleOffer',function($buyer){
+            $buyer->where('closed', 0);
+        })
+            ->whereHas('user')
+            ->with('saleOffer')
+            ->get();
+        $sellers = [];
+        foreach ($questions as $question) {
+            $exploded = explode(',', $question->partners);
+            if (in_array(Auth::id(), $exploded)) {
+                $sellers[] = $question;
+            }
+            if($question->saleOffer->owner_id == Auth::id()){
+                $sellers[] = $question;
+            }
+        }
+        return view('frontend.partners_sign_documents.sign_documents_seller', compact('sellers'));
+    }
+
+    public function signDocumentsLandlord()
+    {
+        $questions = LandlordQuestionnaire::whereHas('rentOffer', function($query) {
+                $query->where('closed', 0);
+            })->whereHas('user')->with('rentOffer')->get();
+        $authId    = Auth::id();
+        $landlords = [];
+        foreach ($questions as $question) {
+            $exploded = explode(',', $question->partners);
+            if (in_array($authId, $exploded)) {
+                $landlords[] = $question;
+            }
+            if($question->rentOffer->owner_id == Auth::id()){
+                $landlords[] = $question;
+            }
+        }
+        return view('frontend.partners_sign_documents.sign_documents_landlord', compact('landlords'));
+    }
+
+    public function signDocumentsTenant()
+    {
+        $questions = TenantQuestionnaire::whereHas('rentOffer', function($query) {
+                $query->where('closed', 0);
+            })->whereHas('user')->with('rentOffer')->get();
+        $authId  = Auth::id();
+        $tenants = [];
+        foreach ($questions as $question) {
+            $exploded = explode(',', $question->partners);
+            if (in_array($authId, $exploded)) {
+                $tenants[] = $question;
+            }
+            if($question->rentOffer->buyer_id == Auth::id()){
+                $tenants[] = $question;
+            }
+        }
+        return view('frontend.partners_sign_documents.sign_documents_tenant', compact('tenants'));
+    }
+}

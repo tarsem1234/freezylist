@@ -33,6 +33,7 @@ return [
             'unconfirmed' => 'The user was successfully un-confirmed',
             'updated'             => 'The user was successfully updated.',
             'updated_password'    => "The user's password was successfully updated.",
+            'updated_password_not'    => "The user's password was not updated.",
         ],
     ],
     

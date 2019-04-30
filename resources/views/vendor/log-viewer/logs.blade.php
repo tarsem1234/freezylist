@@ -93,7 +93,7 @@
                     <div class="modal-body">
                         <p></p>
                     </div>
-                    <div class="modal-footer">
+                    <div class="text-center">
                         <button type="button" class="btn btn-sm btn-default pull-left" data-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-sm btn-danger" data-loading-text="Loading&hellip;">DELETE FILE</button>
                     </div>

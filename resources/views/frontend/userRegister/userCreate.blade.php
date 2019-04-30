@@ -1,0 +1,421 @@
+@extends('frontend.layouts.app')
+@section('title', app_name() . ' | User')
+@section('after-styles')
+{{ Html::style(mix('css/profile-edit.css')) }}
+{{ Html::style(mix('css/login.css')) }}
+@endsection 
+@section('content')
+<div class="login-page">    
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="login-banner">
+                        <div class="text">User</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-default">
+                <!--<div class="panel-heading">User</div>-->
+                <div class="">
+                    {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
+                    {{ Form::hidden('user_type', config('constant.user_type.3')) }}
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            @if(count($errors->get('name')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('name'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <?php if (isset($user)) { ?>
+                                <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
+                                <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                                {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } else { ?>
+                                {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                            <?php } ?>
+                            @if(count($errors->get('email')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->               
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password', ['class' => 'form-control', 'id' => 'user_password' , 'autofocus' => 'autofocus', 'placeholder' => 'Password', 'required'=>true ]) }}
+                            @if(count($errors->get('password')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->               
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::password('password_confirmation', ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Verify Password', 'required'=>true]) }}
+                            @if(count($errors->get('password_confirmation')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('password_confirmation'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->                                             
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'maxlength="6"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                            @if(count($errors->get('zip_code')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('state_disabled', null, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="" id="state">
+                            @if(count($errors->get('state')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="select formField">
+                                <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
+                                    <option value="" >Select County</option>
+                                </select>
+                                @if(count($errors->get('county')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
+                                @endif
+                            </div>
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::text('city_disabled', null, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" id="city" value="">
+                            @if(count($errors->get('city')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' , 'required'=>true]) }}
+                            @if(count($errors->get('address')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('address'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            {{ Form::number('phone_no',  '',['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true]) }}
+                            @if(count($errors->get('phone_no')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
+                            @endif
+                        </div><!--col-md-6-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="checkbox"> 
+                                <h4>Interests</h4>
+                                @foreach(config('constant.interests') as $key=>$interest)
+                                <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">
+                                <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
+                                @endforeach
+                            </div>
+                        </div><!--col-md-12-->
+                    </div><!--form-group-->
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <h4>Share Profile </h4>
+                            @foreach(config('constant.share_profile') as $key=>$share)
+                            <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}">
+                            <label for="share{{$key+1}}">{{$share}}</label>
+                            @endforeach
+                        </div><!--col-md-12-->
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <h4>Loan Status </h4>
+                            @foreach(config('constant.loan_status') as $key=>$status)
+                            <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}">
+                            <label for="status{{$key+1}}">{{$status}}</label>
+                            @endforeach
+                        </div><!--col-md-12-->
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <p style="padding-top: 0px;">(Please enter your full name as it appears on your drivers license - will be used in Official Contracts)</p                                                                                                                                      >
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row col-md-12 "> 
+                            <div class="col-sm-12 col-xs-12">
+                                <h4 class="">Full (Legal) Name:</h4>
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value=""  aria-required="true" required="true" placeholder="First Name">
+                                @if(count($errors->get('first_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
+                                @endif
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="" placeholder="Middle Name" >
+                                @if(count($errors->get('middle_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
+                                @endif
+                            </div>
+                            <div class="col-sm-4 col-xs-12">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true" placeholder="Last Name">
+                                @if(count($errors->get('last_name')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="latitude" id="latitude" value="">
+                    <input type="hidden" name="longitude" id="longitude" value="">
+                    <div class="form-group col-md-12">
+                        <h4>Signature:</h4>
+                        <div class="">
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="" aria-invalid="false">
+                        </div>
+                    </div>
+                    @if (config('access.captcha.registration'))
+                    <div class="form-group user-captcha">
+                        <div class="col-md-4 col-md-offset-0">
+                            {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
+                            {{ Form::hidden('captcha_status', 'true') }}
+                        </div><!--col-md-6-->
+                        <div id="captchaError"></div>
+                    </div><!--form-group--> 
+                    @endif
+                    <div class="form-group btns-green-blue">
+                        <div class="text-center">
+                            <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Create">
+                        </div>
+                    </div>
+                    {{ Form::close() }}
+                </div><!-- panel body -->
+
+            </div><!-- panel -->
+
+        </div><!-- col-md-8 -->
+    </div>
+</div><!-- row -->
+@endsection
+
+@section('after-scripts')
+<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
+<script>
+
+$(document).ready(function () {
+
+    //  numbers and special characters not allowed in first, middle and last name code
+    function testInput(event) {
+        var value = String.fromCharCode(event.which);
+        var pattern = new RegExp(/[a-zåäö ]/i);
+        return pattern.test(value);
+    }
+    $('#fname, #lname, #mname').bind('keypress', testInput);
+
+    $(document).on('click', '.rc-anchor-center-container', function () {
+        var attr = $(this).attr('aria-disabled');
+        if (attr == false) {
+        } else {
+
+        }
+    });
+    $('#county').select2({
+        placeholder: "Select County",
+    });
+    $('form').validate({
+        rules: {
+            email: {
+                email: true
+            },
+            password: {
+                minlength: 6
+            },
+            password_confirmation: {
+                minlength: 6,
+                equalTo: "#user_password"
+            },
+            share_profile: {
+                required: true
+            },
+            loan_status: {
+                required: true
+            },
+            phone_no: {
+                minlength: 10,
+                maxlength: 10
+            }
+        },
+        messages: {
+            name: "Please enter your name",
+            email: "Please enter valid email address",
+            city: "Please enter city",
+            state: "Please enter state",
+            county: "Please select county",
+            password: {
+                required: "Please provide a password",
+                minlength: "Your password must be at least 6 characters long"
+            },
+            password_confirmation: {
+                required: "Please provide a password",
+                minlength: "Your password must be at least 6 characters long",
+                equalTo: "Please enter the same password as above"
+            },
+            address: {
+                required: "Please enter your address",
+            },
+            phone_no: {
+                required: "Please enter your phone number",
+                minlength: "Please enter valid phone number",
+                maxlength: "Please enter valid phone number"
+            },
+            zip_code: "Please fill zip code",
+            share_profile: {
+                required: "Please select profile status"
+            },
+            loan_status: {
+                required: "Please select loan status"
+            }
+        },
+        errorPlacement: function (error, element)
+        {
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.form-group'));
+                error.css("padding-left", "15px");
+            } else
+            { // This is the default behavior 
+                error.insertAfter(element);
+            }
+        }
+    });
+
+
+    $('form').on('submit', function (e) {
+        if (grecaptcha.getResponse() == "") {
+            e.preventDefault();
+            $('#captchaError').html('<label class="error">Please prove you are not a Robot</label>');
+        } else {
+            $('#captchaError').hide();
+        }
+    });
+
+    $('.g-recaptcha').on('keyup', function (e) {
+        if (grecaptcha.getResponse() == "") {
+            e.preventDefault();
+            $('#captchaError').html('<label class="error">You have to check this</label>');
+        } else {
+            $('#captchaError').hide();
+        }
+    });
+     
+    $('#postal_code').keyup(function(){
+        $('#county').val('').trigger('change');
+        $('#state_disabled').val('');
+        $('#city_disabled').val('');
+        $('#state').val('');
+        $('#city').val('');
+        $('#county').find('option').not(':first').remove();
+    });
+    $('select').select2();
+});
+
+$(document).on("change", "#fname, #mname, #lname", function () {
+    var fname = $("#fname").val();
+    var mname = $("#mname").val();
+    var lname = $("#lname").val();
+    $('#signature').val(fname + ' ' + mname + ' ' + lname);
+});
+
+google.maps.event.addDomListener(window, 'load', function () {
+    var place_loc = document.getElementById('postal_code');
+    var options = {
+        componentRestrictions: {'country': 'us'},
+        types: ['(regions)'] // (cities)
+    };
+     var countyName = null;
+     var stateName = null;
+    var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
+    google.maps.event.addListener(places, 'place_changed', function () {
+        $('#county').val('');
+        $('#postal_code').val('');
+        $('#state').val('');
+        $('#city').val('');
+        var place = places.getPlace();
+        var address = place.formatted_address;
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        $('#latitude').val(latitude);
+        $('#longitude').val(longitude);
+        var mesg = "Address: " + address;
+//        $('#formatted_address').val(address);
+        var address_components = place.address_components;
+        $.each(address_components, function (index, component, e) {
+            var types = component.types;
+            $.each(types, function (index, type) {
+
+                if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
+                    $('#city').val(component.long_name);
+                    $('#city_disabled').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_1') {
+                    $('#state').val(component.long_name);
+                    $('#state_disabled').val(component.long_name);
+                    stateName = component.long_name;
+                }
+                if (type == 'postal_code') {
+                    $('#postal_code').val(component.long_name);
+                }
+                if (type == 'administrative_area_level_2') {
+                    countyName = component.long_name;
+                }
+            });
+        });
+
+        // if county empty then remove class disable code
+        if ($("#county").val() === "") {
+            $("#county").removeClass("not-allow");
+        } else if ($("#county").val() !== "") {
+            $("#county").addClass("not-allow");
+        }
+        var getCounties = $('#county').attr('data-get_counties');
+        $.ajax({
+            type: "get",
+            url: getCounties,
+            data: {
+                state: stateName,
+                county: countyName
+            },
+            success: function (response) {
+                $('#county').prop('disabled',false);
+                $('#county').children('option').remove();
+                $('#county').append($('<option value>Select County</option>'));
+                $.each(response.counties, function (i, item) {
+                    $('#county').append($('<option>', {
+                        value: i,
+                        text : i
+                    }));
+                });
+            }
+        });
+    });
+    $('select').select2();
+});
+</script>
+@if (config('access.captcha.registration'))
+{!! Captcha::script() !!}
+<script>
+    function recaptcha_callback() {
+        $('#captchaError').hide();
+    }
+</script>
+@endif
+@endsection

@@ -4,58 +4,31 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
-use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    
+
     public function index()
     {
-        $blogs = Blog::all()->take(10);
-        $count = 10;
-        return view('frontend.blog.index', compact('blogs','count'));
+        $blogs = Blog::latest()->paginate(8);
+
+        return view('frontend.blog.index', compact('blogs'));
     }
 
-    public function loadMoreBlogs($count) {
-        
-        $count = $count+10;
-        $blogs = Blog::all()->take($count);
-        return response()->json($blogs, $count);
-        
-    }
-    public function create()
-    {
-        //
-    }
-
-   
-    public function store(Request $request)
-    {
-        //
-    }
-
-    
     public function show($slug)
     {
-        $blog = Blog::where('slug',$slug)->with('comments')->first();
-        return view('frontend.blog.show', compact('blog'));
+        if ($slug) {
+            $blog = Blog::where('slug', $slug)->with(['comments' => function($query) {
+                            $query->
+                                    where('status', config('constant.blog_comment.approved'))->latest()->with(['user' => function($subQuery) {
+                                    $subQuery->with('user_profile', 'business_profile');
+                                }]);
+                        }])->first();
+            if ($blog) {
+                return view('frontend.blog.single', compact('blog'));
+            }
+            return redirect()->back()->withFlashDanger('Invalid Blog');
+        }
     }
 
-    
-    public function edit(Blog $blog)
-    {
-        //
-    }
-
-    
-    public function update(Request $request, Blog $blog)
-    {
-        //
-    }
-
-    
-    public function destroy(Blog $blog)
-    {
-        //
-    }
 }

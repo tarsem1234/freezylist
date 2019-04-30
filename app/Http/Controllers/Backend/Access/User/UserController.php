@@ -9,12 +9,16 @@ use App\Repositories\Backend\Access\User\UserRepository;
 use App\Http\Requests\Backend\Access\User\StoreUserRequest;
 use App\Http\Requests\Backend\Access\User\ManageUserRequest;
 use App\Http\Requests\Backend\Access\User\UpdateUserRequest;
+use App\Models\UserProfile;
+use App\Models\BusinessProfile;
+use App\Models\Industry;
 
 /**
  * Class UserController.
  */
 class UserController extends Controller
 {
+
     /**
      * @var UserRepository
      */
@@ -42,8 +46,16 @@ class UserController extends Controller
      */
     public function index(ManageUserRequest $request)
     {
-        return view('backend.access.index');
+        $users = User::whereHas('roles', function($query) {
+                    $query->where('name', 'User');
+                })->with('user_profile')->where('status', 1)->get();
+        return view('backend.access.index', compact('users'));
     }
+
+//    public function index(ManageUserRequest $request)
+//    {
+//        return view('backend.access.index');
+//    }
 
     /**
      * @param ManageUserRequest $request
@@ -53,7 +65,7 @@ class UserController extends Controller
     public function create(ManageUserRequest $request)
     {
         return view('backend.access.create')
-            ->withRoles($this->roles->getAll());
+                        ->withRoles($this->roles->getAll());
     }
 
     /**
@@ -64,19 +76,20 @@ class UserController extends Controller
     public function store(StoreUserRequest $request)
     {
         $this->users->create(
-            [
-                'data' => $request->only(
-                    'first_name',
-                    'last_name',
-                    'email',
-                    'password',
-                    'status',
-                    'confirmed',
-                    'confirmation_email'
-                ),
-                'roles' => $request->only('assignees_roles'),
-            ]);
+                [
+                    'data' => $request->only(
+                            'first_name', 'last_name', 'email', 'password', 'status', 'confirmed', 'confirmation_email'
+                    ),
+                    'roles' => $request->only('assignees_roles'),
+        ]);
+        if ($request->submit == "Administrator") {
 
+            return redirect()->route('admin.access.admin.index')->withFlashSuccess(trans('alerts.backend.users.created'));
+        }
+        if ($request->submit == "Support") {
+
+            return redirect()->route('admin.access.support.index')->withFlashSuccess("Support user created.");
+        }
         return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.created'));
     }
 
@@ -88,8 +101,24 @@ class UserController extends Controller
      */
     public function show(User $user, ManageUserRequest $request)
     {
-        return view('backend.access.show')
-            ->withUser($user);
+        $admin = false;
+        $business = false;
+        $support = false;
+        if ($user->hasRole(config('constant.user_type.4'))) {
+            $support = true;
+        }
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+            
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            $business = true;
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
+            $admin = true;
+        }
+        $user = User::where('id',$user->id)->with('user_profile','user_profile.user_interests','business_profile.industry.services')->first();
+        return view('backend.access.show', compact('admin', 'support', 'business'))
+                        ->withUser($user);
     }
 
     /**
@@ -100,10 +129,41 @@ class UserController extends Controller
      */
     public function edit(User $user, ManageUserRequest $request)
     {
-        return view('backend.access.edit')
-            ->withUser($user)
-            ->withUserRoles($user->roles->pluck('id')->all())
-            ->withRoles($this->roles->getAll());
+        $userFullData = $user->where('id', $user->id)->whereHas('user_profile')->with('user_profile')->first();
+        $userWithBusiness = $user->where('id', $user->id)->whereHas('business_profile')->with('business_profile')->first();
+
+        $userWithUser = '';
+        $businessIndustry = '';
+        if ($userFullData) {
+            $userWithUser = $userFullData;
+        }
+        if ($userWithBusiness) {
+            $userWithUser = $userWithBusiness;
+//            dd($userWithBusiness);
+            $businessIndustry = Industry::where('id', $userWithBusiness->business_profile['industry_id'])->first();
+        }
+        $industries = Industry::get();
+//        dd($user->hasRole(config('constant.user_type.2')));
+        $admin = false;
+        $business = false;
+        $support = false;
+        if ($user->hasRole(config('constant.user_type.4'))) {
+            $support = true;
+        }
+        if ($user->hasRole(config('constant.user_type.3')) && !($user->hasRole(config('constant.user_type.2')))) {
+            
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && !$user->hasRole(config('constant.user_type.3'))) {
+            $business = true;
+        }
+        if ($user->hasRole(config('constant.user_type.2')) && $user->hasRole(config('constant.user_type.3'))) {
+            $admin = true;
+        }
+        return view('backend.access.edit', ['userWithUser' => $userWithUser, 'industries' => $industries,
+                            'businessIndustry' => $businessIndustry, 'business' => $business, 'admin' => $admin, 'support' => $support])
+                        ->withUser($user)
+                        ->withUserRoles($user->roles->pluck('id')->all())
+                        ->withRoles($this->roles->getAll());
     }
 
     /**
@@ -114,17 +174,61 @@ class UserController extends Controller
      */
     public function update(User $user, UpdateUserRequest $request)
     {
-        $this->users->update($user,
-            [
+        $userWithBusiness = $user->where('id', $user->id)->with('business_profile')->first();
+        $userFullData = $user->where('id', $user->id)->with('user_profile')->first();
+
+        foreach ($request->assignees_roles as $role) {
+            //create or update business
+            if ($role == config('constant.inverse_user_type.Business')) {
+//                if ($userWithBusiness->business_profile) {
+                $checkIfIndustry = Industry::where('id', $request->industry)->first();
+                if ($checkIfIndustry) {
+                    $input['industry_id'] = $checkIfIndustry->id;
+                }
+
+                $input['company_name'] = $request->company_name;
+                $input['user_id'] = $user->id;
+
+                if (BusinessProfile::updateOrCreate(['id' => $userWithBusiness->business_profile->id ?? 0], $input)) {
+                    $this->users->update($user, ['data' => $request->only(
+                                'first_name', 'last_name', 'email', 'city', 'status', 'confirmed'
+                        ),
+                        'roles' => $request->only('assignees_roles'),
+                    ]);
+                    return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.updated'));
+                }
+                return redirect()->back()->withFlashDanger('User is not updated.');
+            }
+
+            //create or update user/admin
+            if ($role == config('constant.inverse_user_type.User')) {
+                $input['full_name'] = $request->name;
+                $input['user_id'] = $user->id;
+                UserProfile::updateOrCreate(['id' => $userFullData->user_profile->id ?? 0], $input);
+            }
+
+            $this->users->update($user, [
                 'data' => $request->only(
-                    'first_name',
-                    'last_name',
-                    'email',
-                    'status',
-                    'confirmed'
+                        'first_name', 'last_name', 'email', 'city', 'phone_no', 'status', 'confirmed'
                 ),
                 'roles' => $request->only('assignees_roles'),
             ]);
+            if ($request->submit == "Administrator") {
+                $admin = true;
+                return redirect()->route('admin.access.admin.index')->with(compact("admin"))->withFlashSuccess(trans('alerts.backend.users.updated'));
+            } elseif ($request->submit == "Support") {
+                $support = true;
+                return redirect()->route('admin.access.support.index')->with(compact("support"))->withFlashSuccess(trans('alerts.backend.users.updated'));
+            }
+            return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated'));
+        }
+
+        $this->users->update($user, [
+            'data' => $request->only(
+                    'first_name', 'last_name', 'email', 'status', 'confirmed'
+            ),
+            'roles' => $request->only('assignees_roles'),
+        ]);
 
         return redirect()->route('admin.access.user.index')->withFlashSuccess(trans('alerts.backend.users.updated'));
     }
@@ -139,6 +243,7 @@ class UserController extends Controller
     {
         $this->users->delete($user);
 
-        return redirect()->route('admin.access.user.deleted')->withFlashSuccess(trans('alerts.backend.users.deleted'));
+        return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.deleted'));
     }
+
 }

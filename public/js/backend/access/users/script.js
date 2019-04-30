@@ -8,7 +8,7 @@ $(function() {
         var showText = $this.find('.show-text');
         // console.log(permissions); // for debugging
 
-        // show permission list
+        // show permission list 
         permissions.toggleClass('hidden');
 
         // toggle the text Show/Hide for the link

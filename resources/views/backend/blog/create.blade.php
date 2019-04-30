@@ -1,68 +1,120 @@
-
 @extends('backend.layouts.app')
 
+@if( isset($blog) )
+@section ('title', ('Edit Blog'))
+@else
+@section ('title', ('Create Blog'))
+@endif
+
 @section('page-header')
-<h1>
-        {{ app_name() }}
-        <small>{{ trans('strings.backend.dashboard.title') }}</small>
-    </h1>
-    <div class="row">
+<h1>Blog Management</h1>    
+@endsection
 
-        <div class="col-md-8 col-md-offset-2">
+@section('content')
+<div class="box box-success" id="edit-add-pages">
+   <div class="box-header with-border"> 
+      @if( isset($blog) )
+      <h3 class="box-title">Edit Blog</h3>
+      @else
+      <h3 class="box-title">Create Blog</h3> 
+      @endif
+      <div class="box-tools pull-right">
 
-            <div class="panel panel-default">
-                <div class="panel-heading">{{ 'Add Blog' }}</div>
+      </div>  
+   </div>
+   <div class="box-body">
+      <div class="container">
+         @if( isset($blog) )
+         {{ Form::open(['url' => route('admin.blogs.update', $blog['id']) ,'method' => 'PUT','id'=>'create-edit-blog','class' => 'form-horizontal','files' => 'true']) }}
+         @else
+         {{ Form::open(['route' => 'admin.blogs.store' ,'method' => 'POST','id'=>'create-edit-blog','class' => 'form-horizontal','files' => 'true']) }}
+         @endif
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_title', 'Title:') }}
+            </div> 
+            <div class="col-sm-8">
+               {{ Form::text('blog_title', isset($blog)? $blog['title']:null,  ['class' => 'form-control title-input', 'maxlength' => '191', 'placeholder' => 'Title','required'=>'required']) }}
+               @if(count($errors->get('blog_title')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_title') }}</span>
+               @endif
+            </div>
+         </div>   
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_description', 'Description:') }}
+            </div>
+            <div class="col-sm-8">
+               {{ Form::textarea('blog_description', isset($blog)? $blog['description']:null,['class' => 'form-control textarea','required'=>'required', 'maxlength' => '191', 'placeholder' => 'Description']) }}
+               @if(count($errors->get('blog_description')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_description') }}</span>
+               @endif
+            </div>
+         </div>
+         <div class="row form-group">  
+            <div class="col-sm-2">
+               {{ Form::label('blog_content', 'Content:') }}
+            </div>
+            <div class="col-sm-8">
+               {{ Form::textarea('blog_content', isset($blog)? $blog['content']:null,['class' => 'form-control ', 'id' => 'ckeditor' , 'required' => 'required']) }}
+               @if(count($errors->get('blog_content')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_content') }}</span>
+               @endif
+            </div>
+         </div>
+         <div class="row form-group">
+            <div class="col-sm-2">
+               {{ Form::label('blog_image', 'Image:') }}
+            </div>
+            <div class="col-sm-5">
+               @if( isset($blog) )
+               <div class="image-div">
+                  <img src="{{ asset('storage'.'/'. $blog->image )}}" class="img-responsive">
+               </div>
+               {{ Form::file('blog_image',null, ['class' => 'form-control','required' => 'required']) }}
+               @else
+               {{ Form::file('blog_image',null, ['class' => 'form-control','required' => 'required']) }}
+               @endif
+               @if(count($errors->get('blog_image')) > 0)
+               <span class="backend-errors alert-danger">{{ $errors->first('blog_image') }}</span>
+               @endif
+            </div>
+         </div>
+      </div>
+   </div>    
+</div>
+<div class="box box-info  create-edit-cancel-btn">
+   @if( isset($blog) )
+   {{ Form::submit('Update', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @else
+   {{ Form::submit('Create', ['class' => 'btn btn-primary edit-create-btn']) }}
+   @endif
+   <a href="{{route("admin.blogs.index")}}" class="btn btn-primary cancel-btn">Cancel</a>
+</div>
+{{ Form::close() }}    
 
-                <div class="panel-body">
+@endsection
 
-                    {{ Form::open(['route' => 'admin.blogs.store', 'class' => 'form-horizontal','files' => 'true']) }}
+@section('after-scripts')
+{{ Html::script("https://cdn.ckeditor.com/4.9.2/standard/ckeditor.js") }}
+<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js"></script>-->
+<script>
+   $(document).ready(function () {
+      CKEDITOR.replace('ckeditor');
+//      $(document).on('click', '.edit-create-btn', function () {
+//       form = $('#question-signer-rent-action input, textarea,select');
+//      form.validate();
+////         $(".backend-errors").show();
+//
+//      });
+//         e.preventDefault();
+//      $(".error").hide();
+//        $(document).on('click', '.edit-create-btn', function () {
+//       
+//      });
 
-                    <div class="form-group">
-                        {{ Form::label('blog_title', 'Blog Title',
-                        ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_title', null,
-                            ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
+   });
+</script>
+@endsection
 
-                    <div class="form-group">
-                        {{ Form::label('blog_description', 'Blog Description',
-                        ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_description', null,
-                            ['class' => 'form-control', 'maxlength' => '191', 'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-
-                    <div class="form-group">
-                        {{ Form::label('blog_content', 'Blog Content', ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::text('blog_content', null, ['class' => 'form-control',  'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-                    
-                    <div class="form-group">
-                        {{ Form::label('blog_image', 'Blog Image', ['class' => 'col-md-4 control-label']) }}
-                        <div class="col-md-6">
-                            {{ Form::file('blog_image', null, ['class' => 'form-control',  'required' => 'required']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-
-                    <div class="form-group">
-                        <div class="col-md-6 col-md-offset-4">
-                            {{ Form::submit('Add', ['class' => 'btn btn-primary']) }}
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-
-                    {{ Form::close() }}
-
-                </div><!-- panel body -->
-
-            </div><!-- panel -->
-
-        </div><!-- col-md-8 -->
-
-    </div><!-- row -->
-    @endsection
 

@@ -20,6 +20,8 @@ use App\Notifications\Backend\Access\UserAccountActive;
 use App\Repositories\Backend\Access\Role\RoleRepository;
 use App\Events\Backend\Access\User\UserPermanentlyDeleted;
 use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
+use App\Notifications\Frontend\Auth\SenderNeedsRegistration;
+use App\Notifications\Frontend\Auth\BusinessNeedsRegistration;
 
 /**
  * Class UserRepository.
@@ -52,13 +54,14 @@ class UserRepository extends BaseRepository
      */
     public function getByPermission($permissions, $by = 'name')
     {
-        if (! is_array($permissions)) {
+        if (!is_array($permissions)) {
             $permissions = [$permissions];
         }
 
-        return $this->query()->whereHas('roles.permissions', function ($query) use ($permissions, $by) {
-            $query->whereIn('permissions.'.$by, $permissions);
-        })->get();
+        return $this->query()->whereHas('roles.permissions',
+                function ($query) use ($permissions, $by) {
+                $query->whereIn('permissions.'.$by, $permissions);
+            })->get();
     }
 
     /**
@@ -69,13 +72,14 @@ class UserRepository extends BaseRepository
      */
     public function getByRole($roles, $by = 'name')
     {
-        if (! is_array($roles)) {
+        if (!is_array($roles)) {
             $roles = [$roles];
         }
 
-        return $this->query()->whereHas('roles', function ($query) use ($roles, $by) {
-            $query->whereIn('roles.'.$by, $roles);
-        })->get();
+        return $this->query()->whereHas('roles',
+                function ($query) use ($roles, $by) {
+                $query->whereIn('roles.'.$by, $roles);
+            })->get();
     }
 
     /**
@@ -91,18 +95,18 @@ class UserRepository extends BaseRepository
          * be able to differentiate what buttons to show for each row.
          */
         $dataTableQuery = $this->query()
-            ->with('roles')
+            ->with('roles', 'business_profile')
             ->select([
-                config('access.users_table').'.id',
-                config('access.users_table').'.first_name',
-                config('access.users_table').'.last_name',
-                config('access.users_table').'.email',
-                config('access.users_table').'.status',
-                config('access.users_table').'.confirmed',
-                config('access.users_table').'.created_at',
-                config('access.users_table').'.updated_at',
-                config('access.users_table').'.deleted_at',
-            ]);
+            config('access.users_table').'.id',
+            config('access.users_table').'.first_name',
+            config('access.users_table').'.last_name',
+            config('access.users_table').'.email',
+            config('access.users_table').'.status',
+            config('access.users_table').'.confirmed',
+            config('access.users_table').'.created_at',
+            config('access.users_table').'.updated_at',
+            config('access.users_table').'.deleted_at',
+        ]);
 
         if ($trashed == 'true') {
             return $dataTableQuery->onlyTrashed();
@@ -125,7 +129,7 @@ class UserRepository extends BaseRepository
      */
     public function create($input)
     {
-        $data = $input['data'];
+        $data  = $input['data'];
         $roles = $input['roles'];
 
         $user = $this->createUserStub($data);
@@ -133,7 +137,7 @@ class UserRepository extends BaseRepository
         DB::transaction(function () use ($user, $data, $roles) {
             if ($user->save()) {
                 //User Created, Validate Roles
-                if (! count($roles['assignees_roles'])) {
+                if (!count($roles['assignees_roles'])) {
                     throw new GeneralException(trans('exceptions.backend.access.users.role_needed_create'));
                 }
 
@@ -141,13 +145,27 @@ class UserRepository extends BaseRepository
                 $user->attachRoles($roles['assignees_roles']);
 
                 //Send confirmation email if requested and account approval is off
-                if (isset($data['confirmation_email']) && $user->confirmed == 0 && ! config('access.users.requires_approval')) {
-                    $user->notify(new UserNeedsConfirmation($user->confirmation_code));
-                }
+//                if (isset($data['confirmation_email']) && $user->confirmed == 0 && ! config('access.users.requires_approval')) {
+//                    $user->notify(new UserNeedsConfirmation($user->confirmation_code));
+//                }
 
                 event(new UserCreated($user));
+                //send registration email
+                if ($user && $roles) {
+//                    foreach ($roles as $role) {
+//                        $givenRole = $role;
+//                    }
+                    if (isset($roles['assignees_roles'][3]) && $roles['assignees_roles'][3]
+                        == config('constant.inverse_user_type.User')) {
+                        $user->notify(new SenderNeedsRegistration($user));
+                    }
+                    if (isset($roles['assignees_roles'][2]) && $roles['assignees_roles'][2]
+                        == config('constant.inverse_user_type.Business')) {
+                        $user->notify(new BusinessNeedsRegistration($user));
+                    }
+                }
 
-                return true;
+                return $user;
             }
 
             throw new GeneralException(trans('exceptions.backend.access.users.create_error'));
@@ -163,16 +181,18 @@ class UserRepository extends BaseRepository
      */
     public function update(Model $user, array $input)
     {
-        $data = $input['data'];
+        $data  = $input['data'];
         $roles = $input['roles'];
 
         $this->checkUserByEmail($data, $user);
-
         $user->first_name = $data['first_name'];
-        $user->last_name = $data['last_name'];
-        $user->email = $data['email'];
-        $user->status = isset($data['status']) ? 1 : 0;
-
+        $user->last_name  = $data['last_name'];
+        $user->email      = strtolower($data['email']);
+        $user->status     = isset($data['status']) ? 1 : 0;
+        $user->city       = $data['city'] ?? null;
+        if (!($user->hasRole(config('constant.inverse_user_type.Business')))) {
+            $user->phone_no = $data['phone_no'];
+        }
         DB::transaction(function () use ($user, $data, $roles) {
             if ($user->save()) {
                 $this->checkUserRolesCount($roles);
@@ -297,11 +317,11 @@ class UserRepository extends BaseRepository
         switch ($status) {
             case 0:
                 event(new UserDeactivated($user));
-            break;
+                break;
 
             case 1:
                 event(new UserReactivated($user));
-            break;
+                break;
         }
 
         if ($user->save()) {
@@ -324,7 +344,7 @@ class UserRepository extends BaseRepository
         }
 
         $user->confirmed = 1;
-        $confirmed = $user->save();
+        $confirmed       = $user->save();
 
         if ($confirmed) {
             event(new UserConfirmed($user));
@@ -363,7 +383,7 @@ class UserRepository extends BaseRepository
         }
 
         $user->confirmed = 0;
-        $unconfirmed = $user->save();
+        $unconfirmed     = $user->save();
 
         if ($unconfirmed) {
             event(new UserUnconfirmed($user));
@@ -423,15 +443,15 @@ class UserRepository extends BaseRepository
      */
     protected function createUserStub($input)
     {
-        $user = self::MODEL;
-        $user = new $user;
-        $user->first_name = $input['first_name'];
-        $user->last_name = $input['last_name'];
-        $user->email = $input['email'];
-        $user->password = bcrypt($input['password']);
-        $user->status = isset($input['status']) ? 1 : 0;
+        $user                    = self::MODEL;
+        $user                    = new $user;
+        $user->first_name        = $input['first_name'];
+        $user->last_name         = $input['last_name'];
+        $user->email             = strtolower($input['email']);
+        $user->password          = bcrypt($input['password']);
+        $user->status            = isset($input['status']) ? 1 : 0;
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
-        $user->confirmed = isset($input['confirmed']) ? 1 : 0;
+        $user->confirmed         = 1;
 
         return $user;
     }

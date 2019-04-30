@@ -151,6 +151,7 @@ return [
                     'name'                    => 'Name',
                     'last_name'               => 'Last Name',
                     'first_name'              => 'First Name',
+                    'middle_name'             => 'Middle Name',
                     'other_permissions'       => 'Other Permissions',
                     'password'                => 'Password',
                     'password_confirmation'   => 'Password Confirmation',
@@ -173,6 +174,7 @@ return [
             'old_password'              => 'Old Password',
             'address'                   => 'Address',
             'comment'                   => 'Comment',
+            'username'                   => 'Username',
         ],
     ],
 

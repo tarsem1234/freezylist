@@ -20,7 +20,7 @@ Route::group([
              * For DataTables
              */
             Route::post('user/get', 'UserTableController')->name('user.get');
-
+            
             /*
              * User Status'
              */
@@ -31,6 +31,29 @@ Route::group([
              * User CRUD
              */
             Route::resource('user', 'UserController');
+            
+            Route::get('business', 'BusinessController@index')->name('business.index');
+            Route::get('business/create', 'BusinessController@create')->name('business.create');
+            Route::post('business/store', 'BusinessController@store')->name('business.store');
+            Route::get('business/show/{user}', 'UserController@show')->name('business.show');
+            Route::get('business/{user}/edit', 'UserController@edit')->name('business.edit');
+            Route::post('business/update', 'BusinessController@update')->name('business.update');
+            Route::get('business/deactivated', 'BusinessController@deactivated')->name('business.deactivated');
+            Route::get('business/deleted', 'BusinessController@deleted')->name('business.deleted');
+
+            Route::get('admin/show/{user}', 'UserController@show')->name('admin.show');
+            Route::get('admin/{user}/edit', 'UserController@edit')->name('admin.edit');
+            Route::get('admin', 'AdminController@index')->name('admin.index');
+            Route::get('admin/create', 'AdminController@create')->name('admin.create');
+            Route::get('admin/deactivated', 'AdminController@deactivated')->name('admin.deactivated');
+            Route::get('admin/deleted', 'AdminController@deleted')->name('admin.deleted');
+
+            Route::get('support/show/{user}', 'UserController@show')->name('support.show');
+            Route::get('support/{user}/edit', 'UserController@edit')->name('support.edit');
+            Route::get('support', 'SupportController@index')->name('support.index');
+            Route::get('support/create', 'SupportController@create')->name('support.create');
+            Route::get('support/deactivated', 'SupportController@deactivated')->name('support.deactivated');
+            Route::get('support/deleted', 'SupportController@deleted')->name('support.deleted');
 
             /*
              * Specific User

@@ -1,5 +1,5 @@
 // Body
-$body-bg: #f5f8fa;
+$body-bg: #f6f6f6;
 
 // Borders
 $laravel-border-color: darken($body-bg, 10%);
@@ -16,7 +16,7 @@ $brand-warning: #cbb956;
 $brand-danger: #bf5329;
 
 // Typography
-$fa-font-path: "~font-awesome/fonts/";
+$fa-font-path: "../fonts/vendor/font-awesome";
 $icon-font-path: "~bootstrap-sass/assets/fonts/bootstrap/";
 $font-family-sans-serif: "Raleway", sans-serif;
 $font-size-base: 14px;

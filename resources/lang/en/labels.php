@@ -53,10 +53,22 @@ return [
                 'change_password'     => 'Change Password',
                 'change_password_for' => 'Change Password for :user',
                 'create'              => 'Create User',
+                'business_create'     => 'Create Business User',
+                'admin_create'        => 'Create Admin User',
                 'deactivated'         => 'Deactivated Users',
+                'business_deactivated'=> 'Deactivated Business Users',
+                'admin_deactivated'   => 'Deactivated Admin Users',
                 'deleted'             => 'Deleted Users',
+                'business_deleted'    => 'Deleted Business Users',
+                'admin_deleted'       => 'Deleted Admin Users',
                 'edit'                => 'Edit User',
+                'edit_user'           => 'Edit User',
+                'edit_business'       => 'Edit Business',
+                'edit_admin'          => 'Edit Admin',
                 'management'          => 'User Management',
+                'user_management'     => 'User Management',
+                'business_management' => 'Business Management',
+                'admin_management'    => 'Admin Management',
                 'no_permissions'      => 'No Permissions',
                 'no_roles'            => 'No Roles to set.',
                 'permissions'         => 'Permissions',
@@ -69,6 +81,7 @@ return [
                     'last_updated'   => 'Last Updated',
                     'name'           => 'Name',
                     'first_name'     => 'First Name',
+                    'middle_name'    => 'Middle Name',
                     'last_name'      => 'Last Name',
                     'no_deactivated' => 'No Deactivated Users',
                     'no_deleted'     => 'No Deleted Users',
@@ -100,6 +113,8 @@ return [
                 ],
 
                 'view' => 'View User',
+                'business_view' => 'View Business',
+                'admin_view' => 'View Business',
             ],
         ],
     ],
@@ -117,7 +132,7 @@ return [
 
         'contact' => [
             'box_title' => 'Contact Us',
-            'button' => 'Send Information',
+            'button' => 'Send',
         ],
 
         'passwords' => [

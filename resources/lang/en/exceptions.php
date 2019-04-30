@@ -58,6 +58,8 @@ return [
         'auth' => [
             'confirmation' => [
                 'already_confirmed' => 'Your account is already confirmed.',
+                'login'             => 'You can now login.',
+                'registraion'             => 'You can now register your account',
                 'confirm'           => 'Confirm your account!',
                 'created_confirm'   => 'Your account was successfully created. We have sent you an e-mail to confirm your account.',
                 'created_pending'   => 'Your account was successfully created and is pending approval. An e-mail will be sent when your account is approved.',

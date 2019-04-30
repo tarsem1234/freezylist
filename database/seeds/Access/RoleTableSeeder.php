@@ -32,7 +32,7 @@ class RoleTableSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ],
             [
-                'name'       => 'Executive',
+                'name'       => 'Business',
                 'all'        => false,
                 'sort'       => 2,
                 'created_at' => Carbon::now(),
@@ -42,6 +42,13 @@ class RoleTableSeeder extends Seeder
                 'name'       => 'User',
                 'all'        => false,
                 'sort'       => 3,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'name'       => 'Support',
+                'all'        => false,
+                'sort'       => 4,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ],
