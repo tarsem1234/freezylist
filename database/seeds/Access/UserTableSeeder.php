@@ -26,20 +26,20 @@ class UserTableSeeder extends Seeder
         //Add the master administrator, user id of 1
         $users = [
             [
-                'first_name'        => 'Admin',
-                'last_name'         => 'Istrator',
-                'email'             => 'admin@admin.com',
-                'password'          => bcrypt('1234'),
+                'first_name'        => 'Administrator',
+                'last_name'         => NULL,
+                'email'             => 'admin@freezylist.com',
+                'password'          => bcrypt('secret@admin'),
                 'confirmation_code' => md5(uniqid(mt_rand(), true)),
                 'confirmed'         => true,
                 'created_at'        => Carbon::now(),
                 'updated_at'        => Carbon::now(),
             ],
             [
-                'first_name'        => 'Backend',
+                'first_name'        => 'Buisness',
                 'last_name'         => 'User',
-                'email'             => 'executive@executive.com',
-                'password'          => bcrypt('1234'),
+                'email'             => 'buisness@freezylist.com',
+                'password'          => bcrypt('123456'),
                 'confirmation_code' => md5(uniqid(mt_rand(), true)),
                 'confirmed'         => true,
                 'created_at'        => Carbon::now(),
@@ -48,8 +48,8 @@ class UserTableSeeder extends Seeder
             [
                 'first_name'        => 'Default',
                 'last_name'         => 'User',
-                'email'             => 'user@user.com',
-                'password'          => bcrypt('1234'),
+                'email'             => 'user@freezylist.com',
+                'password'          => bcrypt('123456'),
                 'confirmation_code' => md5(uniqid(mt_rand(), true)),
                 'confirmed'         => true,
                 'created_at'        => Carbon::now(),

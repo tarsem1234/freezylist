@@ -25,7 +25,7 @@ class PermissionRoleSeeder extends Seeder
         /*
          * Assign view backend to executive role as example
          */
-        Role::find(2)->permissions()->sync([1]);
+        Role::find(4)->permissions()->sync([2]);
 
         $this->enableForeignKeys();
     }
