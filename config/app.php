@@ -177,9 +177,9 @@ return [
         App\Providers\RouteServiceProvider::class,
         Stevebauman\Location\LocationServiceProvider::class,
         Barryvdh\Snappy\ServiceProvider::class,
-        Way\Generators\GeneratorsServiceProvider::class,
-        Xethron\MigrationsGenerator\MigrationsGeneratorServiceProvider::class,
-        Orangehill\Iseed\IseedServiceProvider::class,
+//        Way\Generators\GeneratorsServiceProvider::class,
+//        Xethron\MigrationsGenerator\MigrationsGeneratorServiceProvider::class,
+//        Orangehill\Iseed\IseedServiceProvider::class,
 //        Barryvdh\DomPDF\ServiceProvider::class,
     ],
     /*
