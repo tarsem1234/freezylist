@@ -27,8 +27,8 @@ class DatabaseSeeder extends Seeder
         $this->call(AdditionalInformationTableSeeder::class);
         $this->call(CategoriesTableSeeder::class);
         $this->call(PagesTableSeeder::class);
-        $this->call(ServicesTableSeeder::class);
         $this->call(IndustriesTableSeeder::class);
+        $this->call(ServicesTableSeeder::class);
         $this->call(RegionsTableSeeder::class);
         $this->call(SubRegionsTableSeeder::class);
         $this->call(CountriesTableSeeder::class);
