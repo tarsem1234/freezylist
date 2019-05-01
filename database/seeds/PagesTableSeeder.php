@@ -16,19 +16,19 @@ class PagesTableSeeder extends Seeder
 
         \DB::table('pages')->insert(array(
             [
-                'name' => 'About Us',
+                'title' => 'About Us',
                 'slug' => 'about-us',
                 'content' => NULL,
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'Advertise',
+                'title' => 'Advertise',
                 'slug' => 'advertise',
                 'content' => NULL,
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'Help',
+                'title' => 'Help',
                 'slug' => 'help',
                 'content' => '<h3><strong>ll help pages, whatever their individual characteristics, have some common features.</strong></h3><hr />
                     <p>The pages must be clear and illustrative.</p>
@@ -37,7 +37,7 @@ class PagesTableSeeder extends Seeder
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'Privacy Policy',
+                'title' => 'Privacy Policy',
                 'slug' => 'privacy-policy',
                 'content' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM] PRIVACY POLICY</strong></h3>
                     <p>Narwhal Realty, Inc. [Operating as Freezylist.com] (the &ldquo;Company&rdquo;) is committed to maintaining robust privacy protections for its users.&nbsp; Our Privacy Policy (&ldquo;Privacy Policy&rdquo;) is designed to help you understand how we collect, use and safeguard the information you provide to us and to assist you in making informed decisions when using our Service.&nbsp;</p>
@@ -103,7 +103,7 @@ class PagesTableSeeder extends Seeder
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'Term of Use & Limited Liability',
+                'title' => 'Term of Use & Limited Liability',
                 'slug' => 'term-of-use-&-limited-liability',
                 'content' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM]&nbsp;(THE &quot;COMPANY&quot;)&nbsp;TERMS OF USE</strong></h3>
 
@@ -394,7 +394,7 @@ class PagesTableSeeder extends Seeder
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'E-Sign Act Disclosure',
+                'title' => 'E-Sign Act Disclosure',
                 'slug' => 'e-sign-act-disclosure',
                 'content' => '<h3><strong>E-SIGN ACT DISCLOSURE</strong></h3>
 
@@ -402,7 +402,7 @@ class PagesTableSeeder extends Seeder
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
-                'name' => 'Corporate',
+                'title' => 'Corporate',
                 'slug' => 'corporate',
                 'content' => '<h3><strong>ON THE OTHER HAND</strong></h3>
 
