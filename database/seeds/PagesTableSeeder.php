@@ -18,19 +18,19 @@ class PagesTableSeeder extends Seeder
             [
                 'name' => 'About Us',
                 'slug' => 'about-us',
-                'description' => NULL,
+                'content' => NULL,
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
                 'name' => 'Advertise',
                 'slug' => 'advertise',
-                'description' => NULL,
+                'content' => NULL,
                 'created_at' =>  '2018-09-07 12:44:23',
             ],
             [
                 'name' => 'Help',
                 'slug' => 'help',
-                'description' => '<h3><strong>ll help pages, whatever their individual characteristics, have some common features.</strong></h3><hr />
+                'content' => '<h3><strong>ll help pages, whatever their individual characteristics, have some common features.</strong></h3><hr />
                     <p>The pages must be clear and illustrative.</p>
                     <p>They should have a short, descriptive explanation of each topic that can be read quickly. Users who come to help pages are usually already confused, so they aren&rsquo;t inclined to read long blocks of text.</p>
                     <p>Following good scanning aids (such as bolding keywords) can increase readability.</p>',
@@ -39,7 +39,7 @@ class PagesTableSeeder extends Seeder
             [
                 'name' => 'Privacy Policy',
                 'slug' => 'privacy-policy',
-                'description' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM] PRIVACY POLICY</strong></h3>
+                'content' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM] PRIVACY POLICY</strong></h3>
                     <p>Narwhal Realty, Inc. [Operating as Freezylist.com] (the &ldquo;Company&rdquo;) is committed to maintaining robust privacy protections for its users.&nbsp; Our Privacy Policy (&ldquo;Privacy Policy&rdquo;) is designed to help you understand how we collect, use and safeguard the information you provide to us and to assist you in making informed decisions when using our Service.&nbsp;</p>
                     <p>For purposes of this Agreement, &ldquo;Service&rdquo; refers to the Company&rsquo;s services which can be accessed via our website at&nbsp;<a href="http://freezylist.lusites.xyz/">freezylist.lusites.xyz</a>. The terms &ldquo;we,&rdquo; &ldquo;us,&rdquo; and &ldquo;our&rdquo; refer to the Company. &ldquo;You&rdquo; refers to you, as a user of Service. By accepting our Privacy Policy and Terms of Use (found here:<a href="http://freezylist.lusites.xyz/term-of-use-&amp;-limited-liability">freezylist.lusites.xyz/term-of-use-&amp;-limited-liability</a>), you consent to our collection, storage, use and disclosure of your personal information as described in this Privacy Policy.</p>
                     <hr />
@@ -105,7 +105,7 @@ class PagesTableSeeder extends Seeder
             [
                 'name' => 'Term of Use & Limited Liability',
                 'slug' => 'term-of-use-&-limited-liability',
-                'description' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM]&nbsp;(THE &quot;COMPANY&quot;)&nbsp;TERMS OF USE</strong></h3>
+                'content' => '<h3><strong>NARWHAL REALTY, INC. [OPERATING AS FREEZYLIST.COM]&nbsp;(THE &quot;COMPANY&quot;)&nbsp;TERMS OF USE</strong></h3>
 
                         <hr />
                         <h3><strong>(Effective as of 15-March-2016)</strong></h3>
@@ -396,7 +396,7 @@ class PagesTableSeeder extends Seeder
             [
                 'name' => 'E-Sign Act Disclosure',
                 'slug' => 'e-sign-act-disclosure',
-                'description' => '<h3><strong>E-SIGN ACT DISCLOSURE</strong></h3>
+                'content' => '<h3><strong>E-SIGN ACT DISCLOSURE</strong></h3>
 
                         <p>The Electronic Signatures in Global and National Commerce Act (ESIGN, Pub.L. 106-229, 14 Stat. 464, enacted June 30, 2000, 15 U.S.C. ch.96) is a United States federal law passed by the U.S. Congress to facilitate the use of electronic records and signatures in interstate and foreign commerce by ensuring the validity and legal effect of contracts entered into electronically.</p>',
                 'created_at' =>  '2018-09-07 12:44:23',
@@ -404,7 +404,7 @@ class PagesTableSeeder extends Seeder
             [
                 'name' => 'Corporate',
                 'slug' => 'corporate',
-                'description' => '<h3><strong>ON THE OTHER HAND</strong></h3>
+                'content' => '<h3><strong>ON THE OTHER HAND</strong></h3>
 
                             <hr />
                             <p>we denounce with righteous indignation and dislike men who are so beguiled and demoralized by the charms of pleasure of the moment, so blinded by desire, that they cannot foresee the pain and trouble that are bound to ensue; and equal blame belongs to those who fail in their duty through weakness of will, which is the same as saying through shrinking from toil and pain. These cases are perfectly simple and easy to distinguish. In a free hour, when our power of choice is <em>untrammeled </em>and when nothing prevents our being able to do what we like best, every pleasure is to be welcomed and every pain avoided. But in certain circumstances and owing to the claims of duty or the obligations of business it will frequently occur that pleasures have to be repudiated and annoyances accepted. The wise man therefore always holds in these matters to this principle of selection: he rejects pleasures to secure other greater pleasures, or else he endures <strong><em>pains to avoid worse pains</em></strong>.&quot;</p>
