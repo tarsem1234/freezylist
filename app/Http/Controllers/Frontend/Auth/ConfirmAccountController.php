@@ -12,6 +12,7 @@ use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
  */
 class ConfirmAccountController extends Controller
 {
+
     /**
      * @var UserRepository
      */
@@ -46,8 +47,15 @@ class ConfirmAccountController extends Controller
      */
     public function sendConfirmationEmail(User $user)
     {
-        $user->notify(new UserNeedsConfirmation($user->confirmation_code));
+        $username = '';
+        if ($user->user_profile()->exists()) {
+            $username = $user->user_profile()->first_name . ' ' . $user->user_profile()->last_name;
+        } else if ($user->business_profile()->exists()) {
+            $username = $user->business_profile()->company_name;
+        }
+        $user->notify(new UserNeedsConfirmation($user->confirmation_code, $username));
 
         return redirect()->route('frontend.auth.login')->withFlashSuccess(trans('exceptions.frontend.auth.confirmation.resent'));
     }
+
 }
