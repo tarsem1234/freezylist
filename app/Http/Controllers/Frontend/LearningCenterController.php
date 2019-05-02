@@ -11,21 +11,24 @@ use App\Models\Backend\UserLearningPoint;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
-class LearningCenterController extends Controller {
+class LearningCenterController extends Controller
+{
 
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index() {
+    public function index()
+    {
         $data['categories'] = Category::where('status', 1)->latest()->get();
         $data['level'] = UserLearningSession::getUserLevel(Auth::user());
         $data['bonusSession'] = $this->getBonusSession();
         return view('frontend.learning_center.learning_center', $data);
     }
 
-    public function learningTopic($id) {
+    public function learningTopic($id)
+    {
         $category = Category::where(['id' => $id, 'status' => 1])->first();
         if ($category) {
             $sessions = CategorySession::where('category_id', $id)->where('status', 1)
@@ -40,7 +43,8 @@ class LearningCenterController extends Controller {
         return redirect()->back()->with('flash_success', 'Sessions not found.');
     }
 
-    public function learningSession(Request $request, $id) {
+    public function learningSession(Request $request, $id)
+    {
         $isBonusSession = $request->route()->getName() === "frontend.learning.bonus_session" ? TRUE : FALSE;
         $session = CategorySession::find($id);
         if ($session) {
@@ -60,7 +64,8 @@ class LearningCenterController extends Controller {
         return redirect()->back()->with('flash_success', 'Session not found.');
     }
 
-    public function submitAnswer(Request $request) {
+    public function submitAnswer(Request $request)
+    {
         $session = CategorySession::find($request->get('s_id'));
         $isBonus = $request->get('isBonus') == '1' ? TRUE : FALSE;
         if ($session) {
@@ -74,7 +79,7 @@ class LearningCenterController extends Controller {
                 $points->category_session_id = $session->id;
                 if ($isBonus) {
                     $bonusSession = $this->getBonusSession();
-                    $points->points = $bonusSession->status == 0 ? config('lc_config.bonus_points') : 0;
+                    $points->points = !empty($bonusSession)?($bonusSession->status == 0 ? config('lc_config.bonus_points') : 0):0;
                 } else {
                     $points->points = $learningPoints == 0 ? $session->points : config('lc_config.next_attempt_points');
                 }
@@ -88,7 +93,8 @@ class LearningCenterController extends Controller {
         }
     }
 
-    function getBonusSession() {
+    function getBonusSession()
+    {
         $startDayOfweek = Carbon::now()->startOfWeek();
         $endDayOfweek = Carbon::now()->endOfWeek();
         $emptyWhere = ['user_id' => Auth::id(), 'type' => 2];
@@ -103,10 +109,12 @@ class LearningCenterController extends Controller {
         $session = CategorySession::whereIn('id', $existingSessions)->where('status', 1)->inRandomOrder()->first();
         if (!$session)
             $session = CategorySession::where('status', 1)->inRandomOrder()->first();
-        $emptyWhere['category_session_id'] = $session->id;
-        $newSession = new UserLearningSession($emptyWhere);
-        $newSession->save();
-        return $newSession;
+        if (!empty($emptyWhere)) {
+            $emptyWhere['category_session_id'] = $session->id;
+            $newSession = new UserLearningSession($emptyWhere);
+            $newSession->save();
+            return $newSession;
+        }return NULL;
     }
 
 }

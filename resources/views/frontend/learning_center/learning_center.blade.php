@@ -62,9 +62,15 @@
                         </div>
                     </div>
                     <div class="weekly-bonus-session">
+                        @if(!empty($bonusSession))
                         <a href="{{route('frontend.learning.bonus_session', $bonusSession->category_session_id)}}" >
                             Weekly Bonus Session (Click Here!)
                         </a>
+                        @else
+                        <a href="#" >
+                            Weekly Bonus Session (Click Here!)
+                        </a>
+                        @endif
                     </div>
                     <div class="learning-topics">
                         <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
