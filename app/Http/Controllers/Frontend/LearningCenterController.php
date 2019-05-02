@@ -109,7 +109,7 @@ class LearningCenterController extends Controller
         $session = CategorySession::whereIn('id', $existingSessions)->where('status', 1)->inRandomOrder()->first();
         if (!$session)
             $session = CategorySession::where('status', 1)->inRandomOrder()->first();
-        if (!empty($emptyWhere)) {
+        if (!empty($emptyWhere) && !empty($session)) {
             $emptyWhere['category_session_id'] = $session->id;
             $newSession = new UserLearningSession($emptyWhere);
             $newSession->save();
