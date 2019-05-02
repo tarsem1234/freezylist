@@ -41,7 +41,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                                         @if($user->image)
                                         <img src="{{ asset('storage/profile_images/'. Auth::id() . '/' . $user->image )}}" class='img-responsive'alt="profile photo" class="preview">
                                         @else
-                                        <img src="http://www.freezylist.com/img/nophoto.jpg" class='img-responsive' alt="profile photo" class="preview">
+                                        <img src="{{ asset('storage/site-images/no_profile_image.png') }}" class='img-responsive' alt="profile photo" class="preview">
                                         @endif
                                         <div class="change-pic-button">
                                             @if($user->image)

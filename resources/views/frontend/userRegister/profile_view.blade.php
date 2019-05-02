@@ -19,7 +19,7 @@
                                 @if($user->image)
                                 <img src="{{ asset('storage/profile_images/'.$user->id.'/'. $user->image )}}" style="height: 100%; width: 100%" class='img-responsive'alt="profile photo" class="preview">
                                 @else
-                                <img src="http://www.freezylist.com/img/nophoto.jpg" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
+                                <img src="{{ asset('storage/site-images/no_profile_image.png') }}" style="height: 100%; width: 100%" class='img-responsive' alt="profile photo" class="preview">
                                 @endif
                             </div>                           
                             <div class="profile-usermenu">
