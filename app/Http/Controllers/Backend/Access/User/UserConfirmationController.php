@@ -13,6 +13,7 @@ use App\Http\Requests\Backend\Access\User\ManageUserRequest;
  */
 class UserConfirmationController extends Controller
 {
+
     /**
      * @var UserRepository
      */
@@ -38,8 +39,13 @@ class UserConfirmationController extends Controller
         if (config('access.users.requires_approval')) {
             return redirect()->back()->withFlashDanger(trans('alerts.backend.users.cant_resend_confirmation'));
         }
-
-        $user->notify(new UserNeedsConfirmation($user->confirmation_code));
+        $username = '';
+        if ($user->user_profile()->exists()) {
+            $username = $user->user_profile()->first_name . ' ' . $user->user_profile()->last_name;
+        } else if ($user->business_profile()->exists()) {
+            $username = $user->business_profile()->company_name;
+        }
+        $user->notify(new UserNeedsConfirmation($user->confirmation_code, $username));
 
         return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.confirmation_email'));
     }
@@ -69,4 +75,5 @@ class UserConfirmationController extends Controller
 
         return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.unconfirmed'));
     }
+
 }

@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
- * Class UserNeedsConfirmation.
+ * Class BusinessNeedsRegistration.
  */
 class BusinessNeedsRegistration extends Notification
 {
@@ -19,15 +19,17 @@ class BusinessNeedsRegistration extends Notification
      * @var
      */
     protected $confirmation_code;
+    protected $username;
 
     /**
-     * UserNeedsConfirmation constructor.
+     * BusinessNeedsRegistration constructor.
      *
      * @param $confirmation_code
      */
-    public function __construct($confirmation_code)
+    public function __construct($confirmation_code,$username)
     {
         $this->confirmation_code = $confirmation_code;
+        $this->username = $username;
     }
 
     /**
@@ -53,6 +55,7 @@ class BusinessNeedsRegistration extends Notification
     {
             return (new MailMessage())
                     ->subject(app_name().': '.trans('exceptions.frontend.auth.confirmation.registraion'))
+                    ->greeting('Hello! '.$this->username)
                     ->line(trans('strings.emails.auth.click_to_register'))
                     ->action(trans('buttons.emails.auth.Register'),
                         route('frontend.businessCreate').'?code='.$notifiable->confirmation_code.'&time='.$notifiable->created_at)
