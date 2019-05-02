@@ -1,6 +1,9 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
 <?php list($width, $height) = getimagesize(public_path("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)); ?>
+<?php $fbAppId = env('FB_APP_ID');
+      $fbAppVersion = env('FB_APP_VERSION');
+?>
 <meta property="og:url" content="{{ route('frontend.vacationDetails',$vacation->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
@@ -8,7 +11,7 @@
 <meta property="og:image" content="<?php if(isset($vacation->images[0]->image)){ ?> {{asset("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)}}" <?php } ?> />
 <meta property="og:image:width" content="<?php echo $width; ?>">
 <meta property="og:image:height" content="<?php echo $height; ?>">
-<meta property="fb:app_id" content="251462508896938" />
+<meta property="fb:app_id" content="{{ $fbAppId }}" />
 @section('after-styles')
 {{ Html::style(mix('css/vacation-search.css')) }}
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
@@ -23,7 +26,7 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1&appId=251462508896938';
+        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=<?php echo $fbAppVersion ?>&appId=<?php echo $fbAppId ?>';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
 </script>

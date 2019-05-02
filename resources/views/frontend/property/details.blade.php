@@ -1,6 +1,9 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
-<?php list($width, $height) = getimagesize(public_path("storage/property_images/".$property->id.'/'.$property->images->first()->image)); ?>
+<?php list($width, $height) = getimagesize(public_path("storage/property_images/" . $property->id . '/' . $property->images->first()->image)); ?>
+<?php $fbAppId = env('FB_APP_ID');
+$fbAppVersion = env('FB_APP_VERSION');
+?>
 <meta property="og:url" content="{{ route('frontend.propertyDetails',$property->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
@@ -8,12 +11,13 @@
 <meta property="og:image" content="<?php if (isset($property->images[0]->image)) { ?> {{asset("storage/property_images/".$property->id .'/'.$property->images->first()->image)}}" <?php } ?> />
 <meta property="og:image:width" content="<?php echo $width; ?>">
 <meta property="og:image:height" content="<?php echo $height; ?>">
-<meta property="fb:app_id" content="251462508896938" />
+<meta property="fb:app_id" content="{{ $fbAppId }}" />
 @section('after-styles')
 {{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
 {{ Html::style(mix('css/sale-rent-search.css')) }}
 @endsection
 @section('content')
+
 <div id="fb-root"></div>
 <script>
     (function (d, s, id) {
@@ -22,17 +26,17 @@
             return;
         js = d.createElement(s);
         js.id = id;
-        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v3.1&appId=251462508896938';
+        js.src = '//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=<?php echo $fbAppVersion ?>&appId=<?php echo $fbAppId ?>';
         fjs.parentNode.insertBefore(js, fjs);
     }(document, 'script', 'facebook-jssdk'));
 </script>
 <div class="detail-page-width">  
     <div class="row img-slider-row bg-white-border">
-        <?php $notAvailable = "NA" ?>
+<?php $notAvailable = "NA" ?>
         <!--<div class="row">-->
         <div class="col-sm-4 col-xs-12 left-div-img">
             <div id="owl-carousel" class="owl-carousel owl-theme owl-loaded owl-drag" >
-                <?php if ($property->images) { ?>
+<?php if ($property->images) { ?>
                     @foreach($property->images as $image)
                     <div class="item">
                         <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive" data-image_width="" data-image_height="">
@@ -40,7 +44,7 @@
                     @endforeach
                 <?php } else { ?>
                     <p>NA</p>
-                <?php } ?>
+<?php } ?>
             </div>
         </div>
         <div class="col-sm-8 col-xs-12 right-div-data">
@@ -111,15 +115,14 @@
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a class="btn" id="direction-btn">Get Directions</a>
             </div>
-            <?php if(isset($property)
-                && ($property->status == config('constant.inverse_property_status.In Progress') ||
-                    $property->status == config('constant.inverse_property_status.Unavailable'))
-                && Auth::check()
-                && $property->user_id == Auth::id()) { ?>
+            <?php
+            if (isset($property) && ($property->status == config('constant.inverse_property_status.In Progress') ||
+                    $property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
+                ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                     <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn" id="">Back To Market</a>
                 </div>
-            <?php } ?>
+<?php } ?>
             @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
             <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                 @if(!Auth::check())
@@ -128,13 +131,13 @@
                 <a id="view_availabilites" class="btn">Schedule a Viewing</a>
                 @endif
             </div>
-            
+
             @if(!Auth::check())
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
             @else
-            <?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
+<?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                     <a href="{{route('frontend.rent.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
                     <?php
@@ -147,11 +150,11 @@
 //                        if($rentOfferExists) {
                     ?>
                     <!--<a class="btn" id="direction-btn">Make an Offer</a>-->
-                    <?php // } else {  ?>
+                    <?php // } else {    ?>
                     <!--<a href="{{route('frontend.rent.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
-                    <?php // }  ?>
+                <?php // }    ?>
                 </div>
-            <?php } else if($property->property_type == config('constant.inverse_property_type.Sale') && $property->status == config('constant.inverse_property_status.Available')) { ?>
+<?php } else if ($property->property_type == config('constant.inverse_property_type.Sale') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                     <a href="{{route('frontend.sale.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
@@ -165,12 +168,12 @@
 //                        if($saleOfferExists) {
                     ?>
                     <!--<a class="btn" id="direction-btn" data-toggle="modal" data-target="#existedSaleOffer">Make an Offer</a>-->
-                    <?php // } else { ?>
+                    <?php // } else {   ?>
                     <!--<a href="{{route('frontend.sale.offer',$property->id)}}" id="direction-btn" class="btn">Make an Offer</a>-->
-                    <?php // }  ?>
+    <?php // }    ?>
                 </div>
                 @endif
-            <?php } ?>
+<?php } ?>
             @endif
             @endif
             <div class="modal fade" id="existedSaleOffer" role="dialog">
@@ -280,7 +283,7 @@
                                                 <td>{{ $allRooms }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr class="bg-grey">
                                             <th class="table-heading">Heating Type</th>
@@ -295,7 +298,7 @@
                                                 <td>{{ $type }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Total Rooms</th>
@@ -314,7 +317,7 @@
                                                 <td>{{ $outdoorAme }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Capacity of Garage</th>
@@ -333,7 +336,7 @@
                                                 <td>{{ $viewAll }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Rooms</th>
@@ -348,7 +351,7 @@
                                                 <td>{{ $allRooms }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr class="bg-grey">
                                             <th class="table-heading">Virtual Tour</th>
@@ -398,7 +401,7 @@
                                                 <td>{{ $floorCovering }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Heating Fuel</th>
@@ -413,7 +416,7 @@
                                                 <td>{{ $heatingFuel }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr class="bg-grey">
                                             <th class="table-heading">Building/Development Amenities</th>
@@ -428,7 +431,7 @@
                                                 <td>{{ $buildingAme }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Architectural Style</th>
@@ -443,7 +446,7 @@
                                                 <td>{{ $architecturalStyle }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <tr class="bg-grey">
                                             <th class="table-heading">Number of Stories</th>
@@ -466,7 +469,7 @@
                                                 <td>{{ $roofType }}</td>
                                             <?php } else { ?>
                                                 <td>{{ $notAvailable }}</td>
-                                            <?php } ?>
+<?php } ?>
                                         </tr>
                                         <!-- only for rent-->
                                         @if($property->property_type == config('constant.inverse_property_type.Rent'))
@@ -496,7 +499,7 @@
                                 <p>{{ $interiorFeatures }}</p>
                             <?php } else { ?>
                                 <p>{{ $notAvailable }}</p>
-                            <?php } ?>
+<?php } ?>
                         </span>
                     </div>
                 </div>
@@ -516,7 +519,7 @@
                                 <p>{{ $exteriorFea }}</p>
                             <?php } else { ?>
                                 <p>{{ $notAvailable }}</p>
-                            <?php } ?>
+<?php } ?>
                         </span>
                     </div>
                 </div>
@@ -535,7 +538,7 @@
                                 <p>{{ $appliancesAll }}</p>
                             <?php } else { ?>
                                 <p>{{ $notAvailable }}</p>
-                            <?php } ?>
+<?php } ?>
                         </span>
                     </div>
                 </div>
@@ -554,7 +557,7 @@
                                 <p>{{ $parkingsAvail }}</p>
                             <?php } else { ?>
                                 <p>{{ $notAvailable }}</p>
-                            <?php } ?>
+<?php } ?>
                         </span>
                     </div>
                 </div>
@@ -565,16 +568,16 @@
                     </div>
                 </div>
                 <!--<div class="row">-->
-                <?php if ($property->favorites->count() == 0) { ?>
+<?php if ($property->favorites->count() == 0) { ?>
                     <div class="btn-favorite">
                         <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Add To Favorites</a>
                     </div>
                 <?php } ?>
-                <?php if ($property->architechture->year_built <= 1978) { ?>
+<?php if ($property->architechture->year_built <= 1978) { ?>
                     <div class="btn-favorite">
                         <a href="{{ route("frontend.leadBasedPaintHazardsPdf",$property->id) }}" target="_blank" class="btn">View Lead Based Paint Disclosure</a>
                     </div>
-                <?php } ?>
+<?php } ?>
                 <div class="btn-favorite">
                     <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure</a>
                 </div>
@@ -591,14 +594,14 @@
                             ?>
                         <?php } else { ?>
                             {{ $notAvailable }}
-                        <?php } ?>
+<?php } ?>
                     </p>
                 </div>
             </div>
             <div id="photos-details">
                 <div class="col-sm-12 all-headings-values p-right-0">
                     <h2>Photo Gallery</h2>
-                    <?php if ($property->images) { ?>
+<?php if ($property->images) { ?>
                         @foreach($property->images as $image)
                         <div class="col-sm-4 img-photo-gallery">
                             <img src="{{asset("storage/property_images/".$property->id .'/'.$image->image)}}" alt="" class="img-responsive">
@@ -606,7 +609,7 @@
                         @endforeach
                     <?php } else { ?>
                         <p>NA</p>
-                    <?php } ?>
+<?php } ?>
                 </div>
             </div>
         </div>
@@ -745,8 +748,8 @@
 //
 //        }
 
-        $('.item img').attr("data-image_width",$('.item img').width());
-        $('.item img').attr("data-image_height",$('.item img').width());
+        $('.item img').attr("data-image_width", $('.item img').width());
+        $('.item img').attr("data-image_height", $('.item img').width());
 
         adjustContainer();
         $(window).on('resize', function () {
