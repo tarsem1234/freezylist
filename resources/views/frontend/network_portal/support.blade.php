@@ -10,7 +10,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="contact-banner">
-                        <div class="text">Support Network</div>
+                        <div class="text">Pro Services Network</div>
                     </div>
                 </div>
             </div>
@@ -24,7 +24,7 @@
                         <div class="head-img">
                         </div>
                     </div>
-                    <h2>WELCOME TO YOUR FREEZYLIST SUPPORT NETWORK!</h2>
+                    <h2>WELCOME TO THE FREEZYLIST PRO SERVICES NETWORK</h2>
                     <p class="m-zero mr-top"> As a part of<span class="blue-text"> Freezylist’s </span> comprehensive solutions, we have developed a platform to <span class="blue-text">connect</span> local businesses and consumers, to
                         help<span class="blue-text"> facilitate </span> the real estate process.
                     </p> 

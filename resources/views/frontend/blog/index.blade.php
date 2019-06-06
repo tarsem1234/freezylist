@@ -10,7 +10,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="contact-banner">
-                        <div class="text">Blog</div>
+                        <div class="text">Freezylist Blog</div>
                     </div><!--content-banner-->
                 </div>
             </div><!--coi-12-->
@@ -43,7 +43,7 @@
                         </div><!--col-6-->
                         @endforeach
                     <?php } else { ?>
-                        <h2>No Blog Found.</h2>
+                        <h2> We are drafting some new ideas. Check back in shortly. </h2>
                     <?php } ?>
                     <div class="col-md-12" id="blog-pagination">
                         {{ $blogs->links() }}

@@ -56,8 +56,8 @@
                             <li class="dropdown-{{ (Request::is('Listings') ? 'active' : '') }} main_li">
                                 <a href="{{ url('') }}" class="dropdown-toggle common" data-toggle="dropdown" role="button" aria-expanded="false">Listings<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                                 <ul class="dropdown-menu" role="menu">
-                                    <li><a href="{{route('frontend.sales-home')}}">For sale</a></li>
-                                    <li><a href="{{route('frontend.rents-home')}}">For rent</a></li>
+                                    <li><a href="{{route('frontend.sales-home')}}">For Sale</a></li>
+                                    <li><a href="{{route('frontend.rents-home')}}">For Rent</a></li>
                                     <li class="last-li"><a href="{{route('frontend.vacations-home')}}">Timeshares/VRBO</a></li>
                                 </ul>
                             </li>
@@ -73,8 +73,8 @@
                             <li class="dropdown-{{ (Request::is('Network Portal') ? 'active' : '') }} main_li">
                                 <a href="{{ url('') }}" class="dropdown-toggle common" data-toggle="dropdown" role="button" aria-expanded="false">Network Portal<i class="fa fa-angle-down" aria-hidden="true"></i></a>
                                 <ul class="dropdown-menu" role="menu">
-                                    <li><a href="{{route('frontend.network.support')}}">Support network</a></li>
-                                    <li class="last-li"><a href="{{route('frontend.network.social')}}">Social network</a></li>
+                                    <li><a href="{{route('frontend.network.support')}}">Pro Services</a></li>
+                                    <li class="last-li"><a href="{{route('frontend.network.social')}}">Social Network</a></li>
                                 </ul>
                             </li>
                         </ul>

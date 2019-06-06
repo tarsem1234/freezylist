@@ -12,14 +12,23 @@
         <div class="item properties-for-rent-bg-img ">
             <img src="{{ asset('/storage/site-images/rent.jpg') }}" class="img-responsive" />
             <div class="text-heading">
-                <a>
-                    <h1>Properties For Rent</h1>
-                    <p>Listings Will Help You <span>Relax!</span></p>
-                </a>
+               <!-- <a>
+                    <h1>Listings For Rent</h1>
+                    <p>By Real Property Owners</p>
+                </a> -->
             </div>
         </div>
 
-        <div class="item properties-for-rent-bg-img ">
+       <div class="item properties-for-rent-bg-img ">
+            <img src="{{ asset('/storage/site-images/rent.jpg') }}" class="img-responsive" />
+            <div class="text-heading">
+                <!-- <a>
+                    <h1>Properties For Rent</h1>
+                    <p>Listings Will Help You <span>Relax!</span></p>
+                </a> -->
+            </div>
+        </div>
+       <!-- <div class="item properties-for-rent-bg-img ">
             <img src="{{ asset('/storage/site-images/rent.jpg') }}" class="img-responsive" />
             <div class="text-heading">
                 <a>
@@ -27,16 +36,7 @@
                     <p>Listings Will Help You <span>Relax!</span></p>
                 </a>
             </div>
-        </div>
-        <div class="item properties-for-rent-bg-img ">
-            <img src="{{ asset('/storage/site-images/rent.jpg') }}" class="img-responsive" />
-            <div class="text-heading">
-                <a>
-                    <h1>Properties For Rent</h1>
-                    <p>Listings Will Help You <span>Relax!</span></p>
-                </a>
-            </div>
-        </div>
+        </div>-->
     </div>
 </div>
 
@@ -52,8 +52,8 @@
     <div class="row owner-sol-offers-row">
         <div class="container">
             <div class="col-sm-12 col-xs-12  owner-sol-offers">
-                <h3>Our Owner Solutions Offer</h3>
-                <p>Powerful Simplicity, Confidence, and Complete Control</p>
+                <h3>List & Relax - Our Platform is designed for homeowners & their needs</h3>
+                <p>Our Owner Solutions Offer Powerful Simplicity, Confidence, and Complete Control</p>
                 <div class="container bottom-para">
                     <p class="col-sm-12 col-xs-12">We give homeowners all the resources they need to sell or rent their home for money and zero out-of-pocket fees.  We give buyers and
                         renters the negotiation power they need to get the best deal on their future home. Because when a homeowner saves on commission, so do

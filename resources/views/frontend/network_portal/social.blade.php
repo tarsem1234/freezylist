@@ -23,7 +23,7 @@
                         <div class="head-img">
                         </div>
                     </div>
-                    <h2>WELCOME TO YOUR FREEZYLIST SOCIAL NETWORK!</h2>
+                    <h2>WELCOME TO YOUR FREEZYLIST SOCIAL NETWORK</h2>
                     <p class="m-zero mr-top"> Real estate decisions often correlate lifestyle preferences with the economics of local communities and surrounding amenities.
                         Use this network to <span class="blue-text">interact</span> with prospective new neighbors and <span class="blue-text">connect</span> with experienced <span class="blue-text">Freezylist members.</span> 
                     </p> 
@@ -179,7 +179,7 @@
     </div>
 <?php } elseif(isset($search) && count($search)==0) { ?>
 <div class="container no-network-search">
-    <h3 class="noprop">No Social user Found matching your search.</h3>
+    <h3 class="noprop">No members are currently registered in your search area.</h3>
 </div>
 <?php } ?>
 @endsection

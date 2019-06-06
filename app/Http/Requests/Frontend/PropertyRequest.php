@@ -107,23 +107,25 @@ class PropertyRequest extends Request
     public function all()
     {
         $data = parent::all();
-        $data['limit'] = null;
-        $storedImageCount = null;
-        $commingImageCount = null;
-        $deletedImageIds = null;
+        $data['limit'] = 0;
+        $storedImageCount = 0;
+        $commingImageCount = 0;
+        $deletedImageIds = [];
         if (isset($data['property_submit']) && $data['property_submit'] == 'Update') {
             if ($data['property_type'] == 'Vacation') {
                 $storedImageCount = VacationImage::where('vacation_property_id', $data['property_table_id'])->count();
             } else {
                 $storedImageCount = PropertyImage::where('property_id', $data['property_table_id'])->count();
             }
-            $commingImageCount = count($data['images'] ?? []);
+            $commingImageCount = count($data['images'] ?? 0);
 
             if ($data['image_ids']) {
                 $deletedImageIds = explode(',', $data['image_ids']);
                 $totalImages = $storedImageCount - count($deletedImageIds) + $commingImageCount;
+            } else {
+
+                $totalImages = $storedImageCount + $commingImageCount;
             }
-            $totalImages = $storedImageCount + $commingImageCount;
             if ($totalImages > config('constant.image_count')) {
                 $data['limit'] = 11;
             } else {
@@ -133,7 +135,7 @@ class PropertyRequest extends Request
                 'commingImageCount' => $commingImageCount, 'deletedImageIds' => $deletedImageIds]);
             return parent::all();
         }
-        $data['limit'] = count($data['images'] ?? []);
+        $data['limit'] = count($data['images'] ?? 0);
         $data['storedImageCount'] = $storedImageCount;
         parent::merge(['limit' => $data['limit'], 'storedImageCount' => $storedImageCount,
             'commingImageCount' => $commingImageCount, 'deletedImageIds' => $deletedImageIds]);

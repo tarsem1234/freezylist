@@ -37,7 +37,7 @@
                             </div>
                             <p><?php echo $blog->content; ?></p>
 
-                            <p>After going through the underwater issue ourselves, and using Owners.com with no success (and a mountain of paperwork...), we built a platform that addresses ALL the needs of real people, with common sense solutions.</p>
+                            
                             <div class="blog-button-div">                                  
                                 <a class="member-button">Member Comments</a>
                                 <?php if ($blog->comments->count()) { ?>

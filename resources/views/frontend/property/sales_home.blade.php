@@ -11,14 +11,14 @@
         <div class="item properties-for-sale-bg-img ">
             <img src="{{ asset('/storage/site-images/sale.jpg') }}" class="img-responsive" />
             <div class="text-heading">
-                <a>
-                    <h1>Properties For Sale</h1>
-                    <p>Listings Will Help You <span>Relax!</span></p>
-                </a>
+                <!-- <a>
+                    <h1>Listings For Sale</h1>
+                    <p> By Real Property Owners </p>
+                </a> -->
             </div>
         </div>
 
-        <div class="item properties-for-sale-bg-img ">
+        <!--<div class="item properties-for-sale-bg-img ">
             <img src="{{ asset('/storage/site-images/sale.jpg') }}" class="img-responsive" />
             <div class="text-heading">
                 <a>
@@ -35,7 +35,7 @@
                     <p>Listings Will Help You <span>Relax!</span></p>
                 </a>
             </div>
-        </div>
+        </div>-->
     </div>
 </div>
 

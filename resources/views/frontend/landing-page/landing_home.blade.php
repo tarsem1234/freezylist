@@ -4,13 +4,14 @@
 {{ Html::style(mix('css/landing-page.css')) }} 
 @endsection 
 @section('content')
+
 <div class="bg-img">
     <img src="{{ asset('/storage/site-images/landing-page.jpg')}}" class="img-responsive img-landing-page" />
-    <div class="jquery-carousel">
+    <!--<div class="jquery-carousel">
         <div class="carousel" id="jquery-carousel">
             <div class="slides">
                 <div class="slideItem"> 
-                    <a href="#"><img src="{{asset('storage/home/home8.jpg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Listings For Sale.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div> 
@@ -18,7 +19,7 @@
                     </div>
                 </div>
                 <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home2.jpeg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Listings For Rent.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div>
@@ -26,7 +27,7 @@
                     </div>
                 </div>
                 <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home3.jpeg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Pro Network.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div>
@@ -34,7 +35,7 @@
                     </div>
                 </div>
                 <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home4.jpeg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Other Features.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div>
@@ -42,7 +43,7 @@
                     </div>
                 </div>
                 <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home5.jpeg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Education Portal.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div>
@@ -50,7 +51,7 @@
                     </div>
                 </div>
                 <div class="slideItem">
-                    <a href="#"><img src="{{asset('storage/home/home6.jpg')}}" class="img-responsive"></a>
+                    <a href="#"><img src="{{asset('storage/home/Timeshare Exchange.jpg')}}" class="img-responsive"></a>
                     <div class="shadow">
                         <div class="shadowLeft"></div>
                         <div class="shadowMiddle"></div>
@@ -58,8 +59,9 @@
                     </div>
                 </div>
             </div> 
-        </div>
-    </div> 
+        </div>-->
+    
+    </div>
 </div> 
 <div class="row welcome-freezylist-row">
     <div class="container">
@@ -68,12 +70,16 @@
         </div>
         <div class="col-sm-12 welcome-freezylist">
             <div class="col-sm-12  col-xs-12 heading-para">
-                <h3><span>For</span> By Owner Marketplace & integrated software suite</h3>
-                <p>A FREE &vert; 'BY OWNER' FOCUSED &vert; TECHNOLOGY PLATFORM FEATURING EXPANSIVE REAL ESTATE SOLUTONS</p>
+                <h3>We created a true 'By Owner' application - unlike every other FSBO site...</h3>
+                <p>OUR PLATFORM FEATURES COMPLETE SOLUTIONS FOR <span class="para-green">SELLING, RENTING,</span> OR <span class="para-green">EXCHANGING</span> RESIDENTIAL & VACATION PROPERTIES - IT'S NOW FREE & EASY!</p>
+                
+                
+                
                 <div class="container bottom-para">
-                    <p>
+                    <!--<p>
                         We created a 'By Owner' Suite of cloud services, featuring full listing options to <span class="para-green">Sell, Rent,</span> or <span class="para-green">Exchange</span> Residential & Vacation properties.
                     </p>
+                    
                     <ul class="para-blue">
                         <li>Selling & Leasing Contract Automation</li>
                         <li>Electronic Signatures</li>
@@ -85,17 +91,26 @@
                         <li>Integrated Search Functions (Google Maps)</li>
                         <li>Free Contract Templates</li>
                     </ul>
+                    
+                    -->
+                    
                     <?php if (!Auth::check()) { ?>
+                        
+                        <!--
+                        
                         <p>
                             The results... sign-up and try it yourself
                         </p>
+                        
+                        -->
+                        
                         <div class="col-sm-12 col-xs-12 btn-sign-up">
                             <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Consumer Sign-Up</a>
                             <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Business Sign-Up</a>
                         </div>
                     <?php } ?>
                     <p>
-                        <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? - Why? ... See our Blog for more details.</span>
+                        <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? Why? See our blog to learn more.</span>
                     </p>
                 </div>
             </div>
@@ -108,14 +123,14 @@
             <div class="img-home-icon">
                 @include('frontend.common-home-icon.common_home_icon')
             </div>
-            <h3 class="heading-para">Real Estate Suite Navigation</h3>
+            <h3 class="heading-para">Navigation Links</h3>
             <div class="bs-example bs-example-tabs" role="tabpanel" data-example-id="togglable-tabs">
                 <ul id="myTab" class="nav nav-tabs nav-tabs-responsive text-center" role="tablist">       
                     <a class="btn btn-sm btn-main active" href="#home" role="presentation" id="home-tab" role="tab" data-toggle="tab" aria-controls="home" aria-expanded="true">
-                        <span class="tab-text">Signature Listing Products</span>
+                        <span class="tab-text">Listings & Learnings</span>
                     </a>           
                     <a href="#profile" class="btn btn-sm btn-main btn-support" role="tab" id="profile-tab" data-toggle="tab" aria-controls="profile">
-                        <span class="tab-text">Supporting Services</span>
+                        <span class="tab-text">Social & Supporting</span>
                     </a>     
                 </ul>
                 <div id="myTabContent" class="tab-content">
@@ -124,7 +139,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.sales-home')}}" target="_blank">    
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/sale-list.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/For Sale Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">For Sale</button>
@@ -136,7 +151,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.rents-home')}}"  target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/rent-list.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/For Rent Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">For Rent</button> 
@@ -148,7 +163,7 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.vacations-home')}}" target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/vacation.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Timeshare Exchange Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
                                                 <button class="text-button">VRBO/Timeshare</button>
@@ -160,10 +175,10 @@
                             <div class="col-sm-3 col-xs-6 image-div"  target="_blank">
                                 <a href="#">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/blog.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Learning Center Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Coming Soon</button>
+                                                <button class="text-button">Learning Center</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -176,10 +191,10 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ route('frontend.learning.center') }}" target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/learning-center.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Social Network Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Learning Center</button>
+                                                <button class="text-button">Social Network</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -188,10 +203,10 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ url('/forums') }}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/forum.jpg')}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Member Forum Link.jpg')}}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Forum</button> 
+                                                <button class="text-button">Member Forum</button> 
                                             </div>
                                         </div>
                                     </div>                              
@@ -200,10 +215,10 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{ route('frontend.blogs') }}"  target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/blog.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Freezylist Blog Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Blog</button>
+                                                <button class="text-button">Freezylist Blog</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -212,10 +227,10 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/support.jpg')}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Pro Network Link.jpg')}}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay"> 
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Support network</button>
+                                                <button class="text-button">Pro Network</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -225,10 +240,10 @@
                             <div class="col-sm-3 col-xs-6 image-div">
                                 <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/social.jpg')}}" class="img-responsive image" alt="property_image"/>
+                                        <img src="{{ asset('/storage/site-images/Contract Templates Link.jpg')}}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay"> 
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Social network</button>
+                                                <button class="text-button">Free Contract Templates</button>
                                             </div>
                                         </div>
                                     </div>                             
