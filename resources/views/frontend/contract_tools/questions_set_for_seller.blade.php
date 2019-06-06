@@ -35,7 +35,7 @@
 
                                     <label for="attorneyYes">Yes</label>
                                     <input type="radio" id="attorneyNo" name="earnest_money" <?php
-                                    if ((!empty($sellerQuestionnaire) && $sellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
+                                    if ((!empty($sellerQuestionnaire) && $ssellerQuestionnaire->earnest_money == config('constant.inverse_seller_questionnaire.No')) || ( old('earnest_money') == config('constant.inverse_seller_questionnaire.No'))) {
                                         ?>
                                                checked="checked"
                                                <?php
