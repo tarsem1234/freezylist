@@ -52,7 +52,6 @@
                             <hr style="margin-top:30px;margin-bottom:30px;">
                             <?php
                         }
-                       
                         ?>
                         <div class="form-group" style=" padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                             <label>BUYER NAME:</label>
@@ -148,13 +147,12 @@
                 <hr style="margin-top:30px;margin-bottom:30px;">
                 <?php
             }
-            
             ?>
             <div class="form-group">
                 <label>SELLER NAME:</label>
                 <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control margin-bottom" value="<?php
                 if (isset($sellerPartnerProfile->user_profile) && $sellerPartnerProfile->user_profile) {
-                    echo $sellerPartnerProfile->user_profile->electronic_signature;
+                    echo $partnerProfile->user_profile->electronic_signature;
                 } else {
                     echo getFullName($sellerPartnerProfile);
                 }
