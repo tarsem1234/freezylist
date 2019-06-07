@@ -24,9 +24,17 @@
                 <div class="">
                     {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                     {{ Form::hidden('user_type', config('constant.user_type.3')) }}
+                         <?php if(isset($user)) { ?>
+                                <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
+                                <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                         <?php } ?>
                     <div class="form-group">
                         <div class="col-md-12">
+                            <?php if(!empty($user->name)) {?>
+                             {{ Form::text('name', $user->name, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            <?php } else {?>
                             {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            <?php }?>
                             @if(count($errors->get('name')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('name'))}}</span>
                             @endif
@@ -34,9 +42,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            <?php if (isset($user)) { ?>
-                                <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
-                                <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                        <?php if(!empty($user->email)) {?>
                                 {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                             <?php } else { ?>
                                 {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
