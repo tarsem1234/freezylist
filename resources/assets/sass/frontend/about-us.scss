@@ -1,7 +1,6 @@
 @import "contact.scss";
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #fff; 
+    font-family: 'Poppins', sans-serif; 
 }
 .about-style{
     .img-home-icon img {
@@ -480,21 +479,25 @@ body {
         }
     }
 } 
+.signup-join-banner h2 span {
+            color:  #25bbe2;
+    }
 .signup-join-banner {
     background-image: url(/storage/site-images/black-bg.jpg);
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: 100% 100%;
     padding: 50px 80px 80px;   
     background-position: right top;
+    position: relative;
+    float: left;
+    width: 100%
     h2 { 
         color:  #ffffff;
         font-size: 38px; 
         font-weight: 400;
         line-height: 60px;
         margin:30px 0px; 
-        span {
-            color:  #25bbe2;
-        }
+        
     }
     a {
         border-radius: 20px;
@@ -526,7 +529,7 @@ body {
 }  
 @media screen and (max-width: 767px) {
     .signup-join-banner {
-        padding: 40px 0px 40px;
+        padding: 40px 0px;
         h2 {
             font-size: 28px;
             line-height: 48px;
@@ -546,3 +549,28 @@ body {
         }
     }
 }
+
+
+/*static CSS start*/
+.contact-page .head-img {
+	background-position: 50%;
+}
+.contact-page #form_text_main h2{
+    font-weight: 700;
+}
+.contact-page h3 {	
+        padding-top: auto;
+}
+.contact-page h2 {
+	padding-bottom:5px;
+        line-height:normal;
+}
+.network-search-div #left-col .bonus-pic {
+	background-position: 0 0;
+}
+.our-vision-div .our-vision-bg-img {
+    background-position: 100% 0;
+}
+
+
+/*static CSS end*/
