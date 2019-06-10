@@ -24,4 +24,16 @@
     .form-group label {
         margin-bottom: 10px;
     }
-} 
+}
+
+/*Static CSS Start*/
+@media screen and (max-width: 1200px) {
+	.detail-page-width {
+		max-width: 1170px;
+	}
+}
+
+.register-page .text-bottom {
+	margin: 10px 20px 20px
+}
+/*Static CSS End*/

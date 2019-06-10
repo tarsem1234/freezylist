@@ -186,6 +186,7 @@ h3 {
     }
 }
 @media screen and (max-width: 767px) {
+    .search-property-row .nested-div .bg-white .form-search-property .nested-div .formItem {z-index: 99;}
     .table-responsive {
         border: 0px solid #ddd  ! important;
     }
@@ -253,3 +254,15 @@ h3 {
 form .select2-container .select2-selection{
     min-width: 0 !important;
 }
+
+/*Static CSS Start*/
+.register-page .register-banner {
+	background-position: 100%;
+}
+.register-page .text-bottom {
+	margin: 10px 20px 20px;
+}
+.login-page .panel .text-bottom {
+	margin: 10px 20px 20px
+}
+/*Static CSS End*/
