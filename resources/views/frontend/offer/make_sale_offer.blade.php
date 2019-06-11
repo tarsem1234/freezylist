@@ -142,7 +142,7 @@
                             <p class="col-sm-12 offer-text"><b>Helpful Hint! –</b>If you require bank financing and are not currently pre-qualified for a loan, you should speak with a lender before entering any contracts for real estate!</p>
                         </div>
                         <div class="form-group">
-                            <h5 class="col-sm-12">Optional Message to Seller/Buyer:</h5>
+                            <h5 class="col-sm-12">Optional Message to Seller:</h5>
                             <div class="col-sm-12">
                                 <textarea type="text" rows="4" id="optional_message" class="form-control text-height" name="optional_message"></textarea>
                             </div>

@@ -72,7 +72,7 @@
                             <td colspan="2" class="child_spacing {{ (isset($offer->source_of_cash) && $offer->source_of_cash) ? '' : 'na_prop' }}"><p><strong>Source of cash :</strong>  <span>@if( $offer->source_of_cash) {{  $offer->source_of_cash }} @else NA @endif</span> </p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Optional Message to Seller/Buyer :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
+                            <td><p><strong>Optional Message to Seller :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>

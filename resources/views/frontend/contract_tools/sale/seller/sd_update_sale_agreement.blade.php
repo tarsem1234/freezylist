@@ -21,20 +21,20 @@
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->buyer->user_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->buyer->user_profile->full_name }}" readonly="readonly">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
                                     <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(b) SELLER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->seller->user_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->seller->user_profile->full_name }}" readonly="readonly">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
                                     <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{(isset($offer)&&$offer->property->street_address??"") . ", " . getCityName($offer->property->city_id) . ((isset($offer) && $offer->property->townhouse_apt) ? ", Apt# ".$offer->property->townhouse_apt :"") }}" readonly="readonly">
+                                      <input type="text" class="form-control" value="{{($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id) . ($offer->property->townhouse_apt? ', Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                         
                                         <input id="state" class="form-control" value="<?php echo findState($offer->property->state_id); ?>" type="text" readonly="readonly">

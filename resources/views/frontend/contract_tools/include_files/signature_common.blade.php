@@ -12,7 +12,7 @@
                         <label>BUYER NAME:</label>
                         <input id="main-buyer-name" class="form-control" value="<?php
                         if (isset($offer->buyer->user_profile) && $offer->buyer->user_profile) {
-                            echo $offer->buyer->user_profile->first_name . " " . $offer->buyer->user_profile->middle_name??"" . " " . $offer->buyer->user_profile->last_name;
+                            echo $offer->buyer->user_profile->first_name . " " . $offer->buyer->user_profile->middle_name . " " . $offer->buyer->user_profile->last_name;
                         } else {
                             echo getFullName($offer->buyer);
                         }
@@ -57,6 +57,7 @@
                         <input class="form-control" id="sd-buyer-ip-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ $matchedBuyerSignature->ip??"" }}">
                     </div>
                     <?php
+//                    dd($offer->buyerQuestionnaire->partners);
                     if (isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
                         $allPartners = explode(',', $offer->buyerQuestionnaire->partners);
                         foreach ($allPartners as $partner) {
@@ -66,7 +67,7 @@
                                 <label>BUYER NAME:</label>
                                 <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
                                 if (isset($partnerProfile->user_profile) && $partnerProfile->user_profile) {
-                                    echo $partnerProfile->user_profile->first_name . " " . $partnerProfile->user_profile->middle_name??"" . " " . $partnerProfile->user_profile->last_name;
+                                    echo $partnerProfile->user_profile->first_name . " " . $partnerProfile->user_profile->middle_name . " " . $partnerProfile->user_profile->last_name;
                                 } else {
                                     echo getFullName($partnerProfile);
                                 }
@@ -130,7 +131,7 @@
                     <label>SELLER NAME:</label>
                     <input class="form-control" id="main-seller-name" value="<?php
                     if (isset($offer->seller->user_profile) && $offer->seller->user_profile) {
-                        echo $offer->seller->user_profile->first_name . " " . $offer->seller->user_profile->middle_name??"" . " " . $offer->seller->user_profile->last_name;
+                        echo $offer->seller->user_profile->first_name . " " . $offer->seller->user_profile->middle_name. " " . $offer->seller->user_profile->last_name;
                     } else {
                         echo getFullName($offer->seller);
                     }
@@ -188,7 +189,7 @@
                 <label>SELLER NAME:</label>
                 <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control" value="<?php
                 if (isset($sellerPartnerProfile->user_profile) && $sellerPartnerProfile->user_profile) {
-                    echo $sellerPartnerProfile->user_profile->first_name . " " . $sellerPartnerProfile->user_profile->middle_name??"" . " " . $sellerPartnerProfile->user_profile->last_name;
+                    echo $sellerPartnerProfile->user_profile->first_name . " " . $sellerPartnerProfile->user_profile->middle_name . " " . $sellerPartnerProfile->user_profile->last_name;
                 } else {
                     echo getFullName($sellerPartnerProfile);
                 }

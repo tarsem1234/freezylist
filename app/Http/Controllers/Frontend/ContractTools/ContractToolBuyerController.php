@@ -664,6 +664,7 @@ class ContractToolBuyerController extends Controller
                                 'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
                                     $query->where('offer_id', $offerArray['offer_id'])->where('signature_type', config('constant.inverse_signature_type.advisory to buyers and sellers'));
                                 }])->first();
+//                                echo'<pre>';print_R($offer);die;
             if (!empty($offer)) {
                 return view('frontend.contract_tools.sale.sign_documents.sd_advisory_to_buyers_and_sellers', compact('offer'));
             }

@@ -21,17 +21,7 @@
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
                                         <span> {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}} </span>
-                                            @if(isset($offer->sellerQuestionnaire->partners) && !empty($offer->sellerQuestionnaire->partners))
-
-                                            @php
-                                            $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners)
-                                            @endphp
-
-                                            @foreach($sellerPartners as $key=>$partner)
-                                            <span class=""> {{$partner}}</span>
-                                            @endforeach
-
-                                            @endif
+                                            <span class="">{{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ?  getPartnersName($offer->sellerQuestionnaire->partners) :" " }} </span>
                                         
                                     </p></td>
                             </tr>
@@ -39,18 +29,7 @@
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
                                         <span>{{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}</span>
-                                            @if(isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners)
-
-                                            @php
-                                            $buyerPartners = explode(',', $offer->buyerQuestionnaire->partners)
-                                            @endphp
-
-                                            @foreach($buyerPartners as $key=>$partner)
-                                            <span class="">{{$partner}}</span>
-                                            @endforeach
-
-                                            @endif
-                                        
+                                            <span class="">{{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? getPartnersName($offer->buyerQuestionnaire->partners) :" " }}</span>
                                     </p>
                                 </td>
                             </tr>

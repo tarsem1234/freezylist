@@ -20,7 +20,7 @@
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
-                                    <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address}}" readonly="readonly">
+                                       <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->property->street_address .", Apt#".$offer->property->townhouse_apt}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">                                           
                                     <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" type="text" readonly="readonly">
@@ -32,8 +32,8 @@
                                 <div class="form-group">               
                                     <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" readonly="readonly">
                                 </div>
-                                <input type="text" class="form-control" value="{{getFullName($offer->buyer)}}" readonly="readonly" placeholder="freezylist buyer name">
-                                <input type="text" class="form-control" value="{{getFullName($offer->seller)}}" readonly="readonly" placeholder="freezylist seller name">
+                                <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
+                                <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist seller name">
                                 <h5>**It is strongly recommended that Buyers and Sellers include appropriate contingency or other clauses in all Purchase and Sale Agreement offers with respect to these or any other items of concern, and that all such contingencies should include enough time to get a professional evaluation of these items.**</h5>
                             </div><!--col-md-12-->
                             <div class="include-text">

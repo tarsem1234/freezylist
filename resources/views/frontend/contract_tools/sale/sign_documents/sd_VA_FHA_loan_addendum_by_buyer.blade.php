@@ -21,7 +21,8 @@
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
                                 <label>Address</label>
-                                    <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->property->street_address??""}}" readonly="readonly">
+                                <?php //echo'<pre>';print_r($offer);die;?>
+                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->property->street_address .", Apt#".$offer->property->townhouse_apt}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
                                 <label>City</label>

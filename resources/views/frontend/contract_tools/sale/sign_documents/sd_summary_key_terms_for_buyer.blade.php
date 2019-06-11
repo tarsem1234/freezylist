@@ -43,7 +43,7 @@
                                     <p><strong>Buyer Full Name(s) :</strong>
                                         <span>{{getFullName($offer->buyer)}} </span>
                                         @if(isset($buyerPartners))
-                                        @foreach($partners as $key=>$partner)
+                                        @foreach($buyerPartners as $key=>$partner)
                                         <span class=""> {{getPartnersName($partner)}}</span>
                                         @endforeach
                                         @endif
