@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/forum.css')) }} 
 @endsection 
 @section('content')
-<div class="contact-page body-color search network-portal">
+<div class="contact-page body-color search network-portal network-portal-forum">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">

@@ -107,6 +107,7 @@ class PropertyRequest extends Request
     public function all()
     {
         $data = parent::all();
+//        echo'<pre>';print_r($data);die;
         $data['limit'] = 0;
         $storedImageCount = 0;
         $commingImageCount = 0;
@@ -117,7 +118,8 @@ class PropertyRequest extends Request
             } else {
                 $storedImageCount = PropertyImage::where('property_id', $data['property_table_id'])->count();
             }
-            $commingImageCount = count($data['images'] ?? 0);
+            $commingImageCount = !empty($data['images'])? count($data['images']):0; 
+//                    count($data['images'] ?? 0);
 
             if ($data['image_ids']) {
                 $deletedImageIds = explode(',', $data['image_ids']);

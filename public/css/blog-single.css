@@ -3,7 +3,6 @@ body {
 }
 
 .contact-page .contact-banner {
-  background-image: url("/storage/site-images/contact-bg.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   margin-bottom: 60px;
@@ -470,7 +469,6 @@ body {
 }
 
 .contact-page .contact-banner {
-  background-image: url("/storage/site-images/contact-bg.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   margin-bottom: 60px;
@@ -1057,6 +1055,21 @@ body {
 }
 
 /*Static CSS End*/
+/*top banner for forum page*/
+.contact-page.forum-page .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
+/*top banner for social network page*/
+.contact-page.social-network-forum .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
+/*top banner for support network page*/
+.contact-page.network-portal-forum .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
 .forum-page .pagination .disabled span, .forum-page .pagination .disabled span:hover {
   color: #f0f0f0;
   background-color: transparent;
@@ -1101,6 +1114,7 @@ body {
   margin-bottom: 15px;
   border-bottom: 0px solid #ddd;
   text-align: center;
+  width: 100%;
 }
 
 .forum-page .table tbody th tr td {
