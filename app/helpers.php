@@ -147,11 +147,30 @@ if (!function_exists('homeRoute')) {
         }
 //        $src = imagecreatefromjpeg($image);
 
-        if($extension=='png'){ $src = imagecreatefrompng($image); }
-        elseif($extension=='jpg'){ $src = imagecreatefromjpeg($image); }
+          if($extension=='png'){ $src = imagecreatefrompng($image); }
+        elseif($extension=='PNG'){ $src = imagecreatefrompng($image); }
+        elseif($extension=='jpg'){ $src = imagecreatefromjpeg($image); }          
+        elseif($extension=='JPG'){ $src = imagecreatefromjpeg($image); }       
         elseif($extension=='jpeg'){ $src = imagecreatefromjpeg($image); }
-        elseif($extension=='pjpeg'){ $src = imagecreatefromjpeg($image); }
+        elseif($extension=='JPEG'){ $src = imagecreatefromjpeg($image); } 
+        elseif($extension=='pjpeg'){ $src = imagecreatefrompjpeg($image); }  
         elseif($extension=='gif'){ $src = imagecreatefromgif($image); }
+        elseif($extension=='GIF'){ $src = imagecreatefromgif($image); }   
+        elseif($extension=='pdf'){ $src = imagecreatefrompdf($image); }        
+        elseif($extension=='PDF'){ $src = imagecreatefrompdf($image); } 
+        elseif($extension=='tif'){ $src = imagecreatefromtif($image); }        
+        elseif($extension=='tiff'){ $src = imagecreatefromtiff($image); }
+        elseif($extension=='TIF'){ $src = imagecreatefromtif($image); }        
+        elseif($extension=='TIFF'){ $src = imagecreatefromtiff($image); }        
+        elseif($extension=='bmp'){ $src = imagecreatefrombmp($image); }        
+        elseif($extension=='BMP'){ $src = imagecreatefrombmp($image); }        
+        elseif($extension=='eps'){ $src = imagecreatefromeps($image); }        
+        elseif($extension=='EPS'){ $src = imagecreatefromeps($image); }        
+        elseif($extension=='raw'){ $src = imagecreatefromraw($image); }        
+        elseif($extension=='cr2'){ $src = imagecreatefromcr2($image); }        
+        elseif($extension=='nef'){ $src = imagecreatefromnef($image); }         
+        elseif($extension=='orf'){ $src = imagecreatefromorf($image); }          
+        elseif($extension=='sr2'){ $src = imagecreatefromsr2($image); }
 //        elseif($extension=='bmp'){ $src = imagecreatefrombmp($image); }
 //        if($extension=='tif'){ $src = imagecreatefromtif($image); }
         $dst = imagecreatetruecolor($config_image['width'], $config_image['height']);

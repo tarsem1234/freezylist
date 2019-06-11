@@ -2014,3 +2014,14 @@ body {
 }
 /*end*/
 
+/*Static CSS Start*/
+
+.network-search-div #left-col .bonus-pic {
+	background-position: 0 0;
+}
+.infoW .propImg .propBg {
+	background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(rgba(0, 0, 0, .7)));
+	background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .7));
+}
+
+/*Static CSS End*/

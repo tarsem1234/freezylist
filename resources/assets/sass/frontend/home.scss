@@ -95,7 +95,7 @@ body {
 
 .property-higlight a{
     color: white;
-    font-weight: bold;
+    font-weight: 700;
     text-shadow: 2px 2px 4px #000000;
     }
     
@@ -736,3 +736,25 @@ body {
    } 
 }
 /*ends*/
+
+/*Static CSS start*/
+.owl-carousel .owl-stage-outer {
+	-webkit-transform: translateZ(0)
+}
+.owl-carousel .owl-item,
+.owl-carousel .owl-wrapper {
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	-ms-backface-visibility: hidden;
+	-webkit-transform: translateZ(0);
+	-moz-transform: translateZ(0);
+	-ms-transform: translateZ(0);
+}
+.owl-carousel .owl-video-tn{
+	background-position: 50%;
+}
+.explore-our-listings a {
+	border: 1px solid #1ac0ec;
+}
+
+/*Static CSS end*/

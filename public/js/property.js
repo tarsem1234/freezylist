@@ -1,1 +1,296 @@
-!function(e){var t={};function o(a){if(t[a])return t[a].exports;var n=t[a]={i:a,l:!1,exports:{}};return e[a].call(n.exports,n,n.exports,o),n.l=!0,n.exports}o.m=e,o.c=t,o.d=function(e,t,a){o.o(e,t)||Object.defineProperty(e,t,{configurable:!1,enumerable:!0,get:a})},o.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return o.d(t,"a",t),t},o.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},o.p="",o(o.s=1)}({1:function(e,t,o){e.exports=o("qgik")},qgik:function(e,t){function o(e){if(e.files&&e.files[0]){var t=new FileReader;t.onload=function(t){var o,a=$(e);a.parent().find(".tmpImage").remove(),a.parent().find(".testtmp").remove(),o=a.val(),exts=[".jpg",".jpeg",".png",".pjpeg",".gif"],new RegExp("("+exts.join("|").replace(/\./g,"\\.")+")$").test(o)?(a.parent().append('<img class="tmpImage" src="'+t.target.result+'" />'),a.parent().append('<img class="testtmp" src="'+t.target.result+'" />'),$(".errorEdit").hide(),a.parent().find("label.error").remove()):a.parent().append('<span class="tmpImage text text-danger">Image file is not valid</span>')},t.readAsDataURL(e.files[0])}}$(document).on("change",".files",function(){o(this)}),$(document).on("click",".file-upload__input",function(){$(this).parent().find(".files").trigger("click")}),$(document).on("click",".more-button",function(e){if($(this).next(".warningText").remove(),totalImages=$("#stored-photos img").length+$(".new-img-area").length,totalImages==imagesLimit)$(this).after('<span class="warningText text text-danger">You can upload only '+imagesLimit+" images</span>");else{var t=parseInt($(".more-option:last").attr("data-value"))+1,o=$("#more_image").html();html1=_.template(o),$(".image-holder-col").append(html1({copynum:t})),t++,$(".delete-image").on("click",function(e){$(this).parent(".new-img-area").remove()})}}),$(document).ready(function(){-1!=navigator.userAgent.indexOf("Mac OS X")?/chrome/.test(navigator.userAgent.toLowerCase())&&$("body").addClass("mac-chrome"):-1!=navigator.appVersion.indexOf("Win")?(console.log("windows"),navigator.userAgent.toLowerCase().indexOf("firefox")>-1&&$("body").addClass("win-mozilla")):$("body").addClass("pc"),$("select").select2({placeholder:"Please select any option"}),$("#home_type").change(function(){$("#home_type-error").hide()}),$("#beds").change(function(){$("#beds-error").hide()}),$("#baths").change(function(){$("#baths-error").hide()}),$("#lotsize").change(function(){$("#lotsize-error").hide()}),$("#school_district").change(function(){$("#school_district-error").hide()}),$("form").submit(function(e){$(".for_agree").length>0&&($(".for_agree").is(":checked")?$("#agree-error").hide():($("#agree-error").css("display","block"),e.preventDefault()))}),$("#agree_label").mouseup(function(){1==$(".for_agree").prop("checked")?$("#agree-error").css("display","block"):0==$(".for_agree").prop("checked")&&$("#agree-error").hide()});var e=[];$(".photo-store-btn").click(function(){e.push($(this).attr("data-image-id")),$(".property-hidden").val(e),$(this).parent(".photo_holder").remove()}),$("#postal_code").keyup(function(){$("#county").val("").trigger("change"),$("#state").val(""),$("#city").val(""),$("#county").find("option").not(":first").remove()})}),google.maps.event.addDomListener(window,"load",function(){if($("#postal_code").length>0){var e=document.getElementById("postal_code"),t=null,o=null,a=new google.maps.places.Autocomplete(e,{componentRestrictions:{country:"us"},types:["(regions)"]},t,o);google.maps.event.addListener(a,"place_changed",function(){$("#county").val(""),$("#postal_code").val(""),$("#state").val(""),$("#city").val(""),$("#townhouse").val("");var e=a.getPlace(),n=(e.formatted_address,e.geometry.location.lat()),r=e.geometry.location.lng();$("#latitude").val(n),$("#longitude").val(r),$("body").append("<div id='tmpDiv'>"+e.adr_address+"</div>"),$("#street_address").val($("#tmpDiv").find("span.street-address").text()),$("#tmpDiv").remove();var i=e.address_components;$.each(i,function(e,a,n){var r=a.types;$.each(r,function(e,n){"locality"!=n&&"sublocality_level_1"!=n&&"administrative_area_level_3"!=n||$("#city").val(a.long_name),"administrative_area_level_1"==n&&($("#state").val(a.long_name),t=a.long_name,$("#state_short").val(a.short_name)),"postal_code"==n&&$("#postal_code").val(a.long_name),"administrative_area_level_2"==n&&(o=a.long_name),"street_number"==n&&$("#townhouse").val(a.long_name)})}),""===$("#county").val()?$("#county").removeClass("not-allow"):""!==$("#county").val()&&$("#county").addClass("not-allow");var s=$("#district-route-name").attr("data-district_route_name");$.ajax({type:"get",url:s,data:{state:t},success:function(e){$("#school_district").children("option").not(":first").remove(),$("#school_district").append(e.schoolDistrict)}});var l=$("#county").attr("data-get_counties");$.ajax({type:"get",url:l,data:{state:t,county:o},success:function(e){$("#county").prop("disabled",!1),$("#county").children("option").remove(),$("#county").append($("<option value>Select County</option>")),$.each(e.counties,function(e,t){$("#county").append($("<option>",{value:t,text:e}))})}})})}})}});
+/******/ (function(modules) { // webpackBootstrap
+/******/ 	// The module cache
+/******/ 	var installedModules = {};
+/******/
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/
+/******/ 		// Check if module is in cache
+/******/ 		if(installedModules[moduleId]) {
+/******/ 			return installedModules[moduleId].exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = installedModules[moduleId] = {
+/******/ 			i: moduleId,
+/******/ 			l: false,
+/******/ 			exports: {}
+/******/ 		};
+/******/
+/******/ 		// Execute the module function
+/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
+/******/
+/******/ 		// Flag the module as loaded
+/******/ 		module.l = true;
+/******/
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/
+/******/
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = modules;
+/******/
+/******/ 	// expose the module cache
+/******/ 	__webpack_require__.c = installedModules;
+/******/
+/******/ 	// define getter function for harmony exports
+/******/ 	__webpack_require__.d = function(exports, name, getter) {
+/******/ 		if(!__webpack_require__.o(exports, name)) {
+/******/ 			Object.defineProperty(exports, name, {
+/******/ 				configurable: false,
+/******/ 				enumerable: true,
+/******/ 				get: getter
+/******/ 			});
+/******/ 		}
+/******/ 	};
+/******/
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = function(module) {
+/******/ 		var getter = module && module.__esModule ?
+/******/ 			function getDefault() { return module['default']; } :
+/******/ 			function getModuleExports() { return module; };
+/******/ 		__webpack_require__.d(getter, 'a', getter);
+/******/ 		return getter;
+/******/ 	};
+/******/
+/******/ 	// Object.prototype.hasOwnProperty.call
+/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
+/******/
+/******/ 	// __webpack_public_path__
+/******/ 	__webpack_require__.p = "";
+/******/
+/******/ 	// Load entry module and return exports
+/******/ 	return __webpack_require__(__webpack_require__.s = 1);
+/******/ })
+/************************************************************************/
+/******/ ({
+
+/***/ "./resources/assets/js/frontend/property.js":
+/***/ (function(module, exports) {
+
+function hasExtension(imgVal) {
+    exts = [".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG", ".pjpeg", ".gif", ".GIF", ".pdf", ".PDF", ".tif", ".tiff", ".TIF", ".TIFF", ".bmp", ".BMP", ".eps", ".EPS", ".raw", ".cr2", " .nef", ".orf", ".sr2"];
+    return new RegExp('(' + exts.join('|').replace(/\./g, '\\.') + ')$').test(imgVal);
+}
+function readURL(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            var imgObject = $(input);
+            imgObject.parent().find('.tmpImage').remove();
+            imgObject.parent().find('.testtmp').remove();
+            if (hasExtension(imgObject.val())) {
+                imgObject.parent().append('<img class="tmpImage" src="' + e.target.result + '" />');
+                imgObject.parent().append('<img class="testtmp" src="' + e.target.result + '" />');
+                $('.errorEdit').hide();
+                imgObject.parent().find('label.error').remove();
+            } else {
+                imgObject.parent().append('<span class="tmpImage text text-danger">Image file is not valid</span>');
+            }
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+$(document).on('change', '.files', function () {
+    readURL(this);
+});
+$(document).on('click', '.file-upload__input', function () {
+    $(this).parent().find('.files').trigger('click');
+});
+$(document).on('click', '.more-button', function (e) {
+    $(this).next('.warningText').remove();
+    totalImages = $('#stored-photos img').length + $('.new-img-area').length;
+    if (totalImages == imagesLimit) {
+        $(this).after('<span class="warningText text text-danger">You can upload only ' + imagesLimit + ' images</span>');
+    } else {
+        var value = parseInt($(".more-option:last").attr('data-value'));
+        var copynumber = value + 1;
+        var duplic_div = $('#more_image').html();
+        html1 = _.template(duplic_div);
+        $('.image-holder-col').append(html1({ copynum: copynumber }));
+        copynumber++;
+
+        $('.delete-image').on('click', function (event) {
+            $(this).parent('.new-img-area').remove();
+        });
+    }
+});
+
+$(document).ready(function () {
+    // for detecting chrome browser of mac
+    if (navigator.userAgent.indexOf('Mac OS X') != -1) {
+        if (/chrome/.test(navigator.userAgent.toLowerCase())) {
+            $('body').addClass('mac-chrome');
+        }
+    } else if (navigator.appVersion.indexOf("Win") != -1) {
+        console.log('windows');
+        if (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) {
+            $('body').addClass('win-mozilla');
+        }
+    } else {
+        $("body").addClass("pc");
+    }
+
+    $('select').select2({
+        placeholder: "Please select any option"
+    });
+
+    $('#home_type').change(function () {
+        $('#home_type-error').hide();
+    });
+    $('#beds').change(function () {
+        $('#beds-error').hide();
+    });
+    $('#baths').change(function () {
+        $('#baths-error').hide();
+    });
+    $('#lotsize').change(function () {
+        $('#lotsize-error').hide();
+    });
+    $('#school_district').change(function () {
+        $('#school_district-error').hide();
+    });
+
+    $("form").submit(function (e) {
+        if ($('.for_agree').length > 0) {
+            if ($('.for_agree').is(':checked')) {
+                $('#agree-error').hide();
+            } else {
+                $('#agree-error').css("display", "block");
+                e.preventDefault();
+            }
+        }
+    });
+
+    $('#agree_label').mouseup(function () {
+        if ($('.for_agree').prop("checked") == true) {
+            $('#agree-error').css("display", "block");
+        } else if ($('.for_agree').prop("checked") == false) {
+            $('#agree-error').hide();
+        }
+    });
+
+    var myarray = [];
+    $('.photo-store-btn').click(function () {
+        myarray.push($(this).attr("data-image-id"));
+        $(".property-hidden").val(myarray);
+        $(this).parent('.photo_holder').remove();
+    });
+    $('#postal_code').keyup(function () {
+        $('#county').val('').trigger('change');
+        $('#state').val('');
+        $('#city').val('');
+        $('#county').find('option').not(':first').remove();
+    });
+});
+
+google.maps.event.addDomListener(window, 'load', function () {
+
+    if ($('#postal_code').length > 0) {
+        var place_loc = document.getElementById('postal_code');
+        var options = {
+            componentRestrictions: { 'country': 'us' },
+            types: ['(regions)'] // (cities)
+        };
+        var stateName = null;
+        var countyName = null;
+        var places = new google.maps.places.Autocomplete(place_loc, options, stateName, countyName);
+
+        //    places.setComponentRestrictions({'country': ['us']});
+
+        google.maps.event.addListener(places, 'place_changed', function () {
+            $('#county').val('');
+            $('#postal_code').val('');
+            $('#state').val('');
+            $('#city').val('');
+            $('#townhouse').val('');
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            var mesg = "Address: " + address;
+            mesg += "\nLatitude: " + latitude;
+            mesg += "\nLongitude: " + longitude;
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            $('body').append("<div id='tmpDiv'>" + place.adr_address + "</div>");
+            $('#street_address').val($('#tmpDiv').find('span.street-address').text());
+            $('#tmpDiv').remove();
+            var address_components = place.address_components;
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
+                    if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
+                        $('#city').val(component.long_name);
+                    }
+                    if (type == "administrative_area_level_1") {
+                        $('#state').val(component.long_name);
+                        stateName = component.long_name;
+                        $('#state_short').val(component.short_name);
+                    }
+                    if (type == 'postal_code') {
+                        $('#postal_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        countyName = component.long_name;
+                        //                        $('#county').val(component.long_name);
+                    }
+                    if (type == 'street_number') {
+                        $('#townhouse').val(component.long_name);
+                    }
+                });
+            });
+            // if county empty then remove class disable code
+            if ($("#county").val() === "") {
+                $("#county").removeClass("not-allow");
+            } else if ($("#county").val() !== "") {
+                $("#county").addClass("not-allow");
+            }
+
+            var schoolDistrict = $('#district-route-name').attr('data-district_route_name');
+            $.ajax({
+                type: "get",
+                url: schoolDistrict,
+                data: {
+                    state: stateName
+                },
+                success: function success(response) {
+                    $('#school_district').children('option').not(':first').remove();
+                    $('#school_district').append(response.schoolDistrict);
+                }
+            });
+            var getCounties = $('#county').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCounties,
+                data: {
+                    state: stateName,
+                    county: countyName
+                },
+                success: function success(response) {
+                    $('#county').prop('disabled', false);
+                    $('#county').children('option').remove();
+                    $('#county').append($('<option value>Select County</option>'));
+                    $.each(response.counties, function (i, item) {
+                        $('#county').append($('<option>', {
+                            value: item,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        });
+    }
+});
+
+/***/ }),
+
+/***/ 1:
+/***/ (function(module, exports, __webpack_require__) {
+
+module.exports = __webpack_require__("./resources/assets/js/frontend/property.js");
+
+
+/***/ })
+
+/******/ });

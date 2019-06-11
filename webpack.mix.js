@@ -33,9 +33,21 @@ mix
         .sass('resources/assets/sass/frontend/contract_tools.scss', 'public/css/contract_tools.css')
         .sass('resources/assets/sass/frontend/contract-tools-buyer.scss', 'public/css/contract-tools-buyer.css')
 
+        .sass('resources/assets/sass/frontend/croppic.scss', 'public/css/croppic.css')       
+        .sass('resources/assets/sass/frontend/custom.scss', 'public/css/custom.css')       
+        .sass('resources/assets/sass/frontend/Pro-Service.scss', 'public/css/Pro-Service.css')
+        .sass('resources/assets/sass/frontend/landing-page-original.scss', 'public/css/landing-page-original.css')       
+        
+
         .js([
            'resources/assets/js/frontend/app.js',
-           'resources/assets/js/frontend/commonFrontend.js',
+           'resources/assets/js/frontend/commonFrontend.js', 
+           
+           'resources/assets/js/frontend/croppic.min.js', 
+           'resources/assets/js/frontend/jquery.mask.js',           
+           'resources/assets/js/frontend/moment.min.js',  
+           'resources/assets/js/frontend/starr.min.js',
+                      
            'resources/assets/js/plugin/sweetalert/sweetalert.min.js',
            'resources/assets/js/plugin/owl-carousel/owl-carousel.min.js',
            'resources/assets/js/plugin/isotope/isotope.min.js',

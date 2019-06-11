@@ -731,3 +731,33 @@ table td.detail-max {
         margin-right: 15px !important;
     }
 }
+
+/*Static CSS Start*/
+.table {
+    width: auto;	
+}
+label {
+	font-weight: 700
+}
+.btn-info.active,
+.btn-info:active,
+.btn-info:hover,
+.open>.btn-info.dropdown-toggle {
+	color: #fff;
+	background-color: #6b9dbb;
+	border-color: #538db0;
+}
+.btn-info.active.focus,
+.btn-info.active:focus,
+.btn-info.active:hover,
+.btn-info:active.focus,
+.btn-info:active:focus,
+.btn-info:active:hover,
+.open>.btn-info.dropdown-toggle.focus,
+.open>.btn-info.dropdown-toggle:focus,
+.open>.btn-info.dropdown-toggle:hover {
+	color: #fff;
+	background-color: #538db0;
+	border-color: #3d6983;
+}
+/*Static CSS End*/

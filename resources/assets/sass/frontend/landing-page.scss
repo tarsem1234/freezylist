@@ -63,8 +63,8 @@ body {
     } 
 } 
 @media screen and (max-width: 1200px) {
-    .bg-img { 
-        padding:50px 0px 50px;   
+     .bg-img { 
+        padding:50px 0px;   
         .jquery-carousel {
             .carousel {
                 .nextButton,.prevButton { 
@@ -89,7 +89,7 @@ body {
             top: 47%;
             .carousel {
                 .slides {
-                    transform: scale(0.8);
+                    transform: scale(0.9);
                 }
                 .nextButton {
                     right: 9%;  
@@ -705,4 +705,39 @@ body {
             }
         }
     }  
-}     */   
+}*/
+
+/*Static CSS Start*/
+.carousel {
+	margin: auto;
+}
+.carousel .prevButton {
+	left: -5%;
+}
+.carousel .buttonNav {
+	visibility: hidden;
+}
+.main_container {	
+	border-top: 3px solid silver
+}
+.bg-img {	
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	margin-bottom:auto;
+        padding-top:auto;	
+}
+.bg-img .jquery-carousel {
+	padding: 80px
+}
+.bg-img .jquery-carousel .carousel .nextButton,
+.bg-img .jquery-carousel .carousel .prevButton {
+	top: 176px;
+}
+.welcome-freezylist-row {
+	background-color: #505050;
+}
+
+
+
+
+/*Static CSS end*/
