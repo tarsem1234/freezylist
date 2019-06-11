@@ -131,6 +131,7 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   margin-bottom: 60px;
+  background-image: url(/storage/site-images/contact-bg.jpg);
 }
 
 .contact-page .contact-banner .text {
