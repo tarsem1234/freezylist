@@ -3,10 +3,10 @@ body {
 }
 
 .contact-page .contact-banner {
-  background-image: url("/storage/site-images/contact-bg.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   margin-bottom: 60px;
+  background-image: url(/storage/site-images/contact-bg.jpg);
 }
 
 .contact-page .contact-banner .text {
@@ -590,6 +590,21 @@ body {
 }
 
 /*Static CSS End*/
+/*top banner for forum page*/
+.contact-page.forum-page .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
+/*top banner for social network page*/
+.contact-page.social-network-forum .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
+/*top banner for support network page*/
+.contact-page.network-portal-forum .contact-banner {
+  background-image: url("/storage/site-images/contact-bg.jpg");
+}
+
 .forum-page .pagination .disabled span, .forum-page .pagination .disabled span:hover {
   color: #f0f0f0;
   background-color: transparent;
@@ -634,6 +649,7 @@ body {
   margin-bottom: 15px;
   border-bottom: 0px solid #ddd;
   text-align: center;
+  width: 100%;
 }
 
 .forum-page .table tbody th tr td {
@@ -1298,6 +1314,7 @@ body {
   .dashboard-page .right-dashboard-div .weekly-bonus-session {
     font-size: 17px;
     padding: 2px 10px;
+    max-width: 100%;
   }
 }
 
@@ -1305,6 +1322,7 @@ body {
   .dashboard-page .right-dashboard-div .weekly-bonus-session {
     font-size: 15px;
     padding: 2px 10px;
+    max-width: 100%;
   }
 }
 
@@ -1989,6 +2007,7 @@ td.active {
 
 .signer-page .table {
   margin-top: 20px;
+  width: 100%;
 }
 
 @media screen and (max-width: 480px) {
@@ -2344,6 +2363,7 @@ td.active {
 
 #tabs .table {
   margin-top: 0px;
+  width: 100%;
 }
 
 /*************************** common-classes ****************************/
@@ -2695,6 +2715,7 @@ td, tr {
   border: 1px solid #ccc !important;
   margin-top: 30px !important;
   font-weight: 600;
+  width: 100%;
 }
 
 .availability-div .table-bordered > thead > tr > th {

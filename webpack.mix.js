@@ -32,12 +32,12 @@ mix
         .sass('resources/assets/sass/frontend/property.scss', 'public/css/property.css')
         .sass('resources/assets/sass/frontend/contract_tools.scss', 'public/css/contract_tools.css')
         .sass('resources/assets/sass/frontend/contract-tools-buyer.scss', 'public/css/contract-tools-buyer.css')
-
         .sass('resources/assets/sass/frontend/croppic.scss', 'public/css/croppic.css')       
         .sass('resources/assets/sass/frontend/custom.scss', 'public/css/custom.css')       
         .sass('resources/assets/sass/frontend/Pro-Service.scss', 'public/css/Pro-Service.css')
-        .sass('resources/assets/sass/frontend/landing-page-original.scss', 'public/css/landing-page-original.css')       
-        
+        .sass('resources/assets/sass/frontend/landing-page-original.scss', 'public/css/landing-page-original.css')        
+        .sass('resources/assets/sass/frontend/banner.scss', 'public/css/banner.css')
+               
 
         .js([
            'resources/assets/js/frontend/app.js',

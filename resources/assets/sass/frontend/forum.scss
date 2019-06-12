@@ -1,5 +1,6 @@
 @import "contact.scss";
 @import "register.scss";
+@import "banner.scss";
 .forum-page {
     .pagination  .disabled  span, .pagination  .disabled  span:hover{
         color: #f0f0f0;
@@ -40,6 +41,7 @@
         margin-bottom: 15px;
         border-bottom: 0px solid #ddd;
         text-align: center;
+        width:100%;
         tbody {
             th{        
                 tr {                    
@@ -98,6 +100,7 @@
             }
         }
     }
+    
     .icon-one, .icon-two, .icon-three{
         background-image: url(/storage/site-images/icon-1.png);
         background-repeat: no-repeat;
@@ -113,6 +116,10 @@
     .icon-three{
         background-image: url(/storage/site-images/icon-3.png);
     }
+    
+    
+    
+    
     .black-div {
         background: #000;
         display: inline-block;

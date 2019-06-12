@@ -3,10 +3,10 @@ body {
 }
 
 .contact-page .contact-banner {
-  background-image: url("/storage/site-images/contact-bg.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   margin-bottom: 60px;
+  background-image: url(/storage/site-images/contact-bg.jpg);
 }
 
 .contact-page .contact-banner .text {
@@ -599,6 +599,10 @@ body {
           transform: scaleX(1.0009);
 }
 
+.contact-page .contact-banner {
+  background-image: url(/storage/site-images/contact-bg.jpg);
+}
+
 @media screen and (max-width: 1198px) {
   .our-vision-div .our-vision-bg-img {
     background-image: none;
@@ -909,10 +913,6 @@ body {
   }
 }
 
-.signup-join-banner h2 span {
-  color: #25bbe2;
-}
-
 .signup-join-banner {
   background-image: url(/storage/site-images/black-bg.jpg);
   background-repeat: no-repeat;
@@ -921,12 +921,19 @@ body {
   background-position: right top;
   position: relative;
   float: left;
-  width: 100% h2;
-  width-color: #ffffff;
-  width-font-size: 38px;
-  width-font-weight: 400;
-  width-line-height: 60px;
-  width-margin: 30px 0px;
+  width: 100%;
+}
+
+.signup-join-banner h2 {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 60px;
+  margin: 30px 0px;
+}
+
+.signup-join-banner h2 span {
+  color: #25bbe2;
 }
 
 .signup-join-banner a {

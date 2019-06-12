@@ -4,7 +4,7 @@
 {{ Html::style(mix('css/forum.css')) }} 
 @endsection 
 @section('content')
-<div class="contact-page body-color search network-portal">
+<div class="contact-page body-color search network-portal network-portal-forum">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
@@ -180,7 +180,7 @@
             @endforeach
             {{ $search->appends($request->toArray())->links() }}
         </div>
-    </div>
+    </div>s
 <?php } elseif (isset($search) && count($search) == 0) { ?>
     <div class="container no-network-search">
         <h3 class="noprop">No Support user Found matching your search.</h3>
