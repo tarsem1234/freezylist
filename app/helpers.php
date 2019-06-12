@@ -147,7 +147,7 @@ if (!function_exists('homeRoute')) {
         }
 //        $src = imagecreatefromjpeg($image);
 
-          if($extension=='png'){ $src = imagecreatefrompng($image); }
+        if($extension=='png'  ){ $src = imagecreatefrompng($image); }
         elseif($extension=='PNG'){ $src = imagecreatefrompng($image); }
         elseif($extension=='jpg'){ $src = imagecreatefromjpeg($image); }          
         elseif($extension=='JPG'){ $src = imagecreatefromjpeg($image); }       

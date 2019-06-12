@@ -180,7 +180,7 @@
             @endforeach
             {{ $search->appends($request->toArray())->links() }}
         </div>
-    </div>s
+    </div>
 <?php } elseif (isset($search) && count($search) == 0) { ?>
     <div class="container no-network-search">
         <h3 class="noprop">No Support user Found matching your search.</h3>

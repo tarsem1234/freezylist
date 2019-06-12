@@ -83,7 +83,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
-                                    <option value>Miles of zip</option>
+                                    <option value="">Miles of zip</option>
                                     <option value="10">10 Miles</option>
                                     <option value="25">25 Miles</option>
                                     <option value="50">50 Miles</option>
@@ -350,7 +350,7 @@
             <?php } ?>
             <h4>Search your House</h4>
         </div>
-     
+     <?php //echo'<pre>';print_r($search);die;?>
         <div class="col-sm-12 nested-divs first-img-row">
             <?php if(count($search)>0) { ?>
             @foreach($search as $srch)

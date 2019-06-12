@@ -95,7 +95,15 @@
                                                 <div class="text-center"> 
                                                     <a href="{{route('frontend.rentEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-
+                                                    <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
+                                                        <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Deactivate</a>
+                                                    <?php
+                                                    }
+                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.In Progress') ||
+                                                            $property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
+                                                        ?>
+                                                            <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default link-button5" id="">Back To Market</a>
+                                                    <?php } ?>
                                                     <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && $property->propertyConditionDisclaimer &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0){ ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>

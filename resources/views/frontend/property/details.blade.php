@@ -122,7 +122,13 @@ $fbAppVersion = env('FB_APP_VERSION');
                 <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                     <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn" id="">Back To Market</a>
                 </div>
-<?php } ?>
+            <?php } ?>
+             <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
+               <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">  
+               <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Deactivate</a>
+               </div>           
+ <?php }
+            ?>
             @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
             <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
                 @if(!Auth::check())

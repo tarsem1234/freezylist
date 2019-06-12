@@ -736,32 +736,28 @@ class PropertyController extends Controller
             }
         }
     }
+    /*
+     * Function Name:_propertyAddress
+     * Updated by: Charu Anand 12-june-2019
+     * Desc:- Remove saving state,city,county as client has updated the database so no need to save the new onces entries    
+     */
 
     private function _propertyAddress($data)
     {
+        
         $state = State::where('state', $data['state'])->first();
-        if (empty($state)) {
-            $state = new State();
-            $state->state = $data['state'];
-            $state->postal = $data['state_short'];
-            $state->save();
-        }
-
-        $city = City::where('city', $data['city'])->where('state_id', $state->id)->first();
-        if (empty($city)) {
-            $city = new City;
-            $city->state_id = $state->id;
-            $city->city = $data['city'];
-            $city->save();
-        }
+        //Patterns are created as we face problem with the city while getting from google api some cities exist in database with minor changes like -,_ etc in name so we have created the pattern for matching
+        $cityPattern1  = str_replace(' ', '_', $data['city']).'<br>';
+        $cityPattern2  = str_replace(' ', '-', $data['city']).'<br>';
+        $cityPattern3  = str_replace('', '-',strtolower($data['city']));
+        $city  = City::where('city', $data['city'])
+                      ->orWhere('city', '=', $cityPattern1)  
+                      ->orWhere('city', '=', $cityPattern2)  
+                      ->orWhere('city', '=', $cityPattern3)  
+                      ->where('state_id', $state->id)->first();
+        
 
         $county = County::where('id', $data['county'])->where('state_id', $state->id)->first();
-        if (empty($county)) {
-            $county = new County;
-            $county->state_id = $state->id;
-            $county->county = $data['county'];
-            $county->save();
-        }
 
         $zipCode = ZipCode::where('zipcode', $data['zip'])->where('city_id', $city->id)->first();
 
@@ -776,7 +772,7 @@ class PropertyController extends Controller
                 $zipCode = new ZipCode;
                 $zipCode->city_id = $city->id;
                 $zipCode->zipcode = $data['zip'];
-                $zipCode->type_id = 2;
+                $zipCode->type = 'PO BOX';
             } else {
                 //updating zip code in DB which actually start with 0 in real but not the same case in present database for us cities
                 $zipCode->zipcode = $data['zip'];
@@ -784,7 +780,7 @@ class PropertyController extends Controller
             $zipCode->latitude = $data['latitude'];
             $zipCode->longitude = $data['longitude'];
             $zipCode->save();
-        } else if (!empty($zipCode) && $zipCode->updated_at == NULL) {
+        } else if (!empty($zipCode) && $zipCode->updated_at == "0000-00-00 00:00:00") {
             //updating lat long in DB to make sure they are correct in preent DB
             $zipCode->latitude = $data['latitude'];
             $zipCode->longitude = $data['longitude'];
@@ -925,11 +921,13 @@ class PropertyController extends Controller
     public function salesHome()
     {
         $saleProperties = Property::where('property_type', config('constant.inverse_property_type.Sale'))
+                ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
                 ->get();
         $rentProperties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
+                ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
@@ -944,11 +942,13 @@ class PropertyController extends Controller
     public function rentsHome()
     {
         $saleProperties = Property::where('property_type', config('constant.inverse_property_type.Sale'))
+               ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
                 ->get();
         $rentProperties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
+               ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
@@ -1283,7 +1283,7 @@ class PropertyController extends Controller
 
     public function propertyDetails($id, $type = "")
     {
-        if (Property::where('id', $id)->whereHas('user')->exists()) {
+        if (Property::where('id', $id)->where('status','!=',config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
             $property = Property::where('id', $id)
                             ->whereHas('user')
                             ->with(['user', 'saleOffer', 'rentOffer', 'favorites', 'architechture',
@@ -1536,4 +1536,17 @@ class PropertyController extends Controller
 
         return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');
     }
+    /*
+     * Function Name:ChangePropertyStatus 
+     * Created By: Charu Anand 11-june-2019
+     * Desc: Change the property status to availabel and not available     
+     */
+    public function changePropertyStatus($id) {
+        if (!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
+              if(Property::where('id',$id)->update(['status'=>config('constant.inverse_property_status.Unavailable')])){
+               return redirect()->back()->withFlashSuccess('Property Deactivated successfully.');
+            }
+        }
+        return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');
+        }
 }
