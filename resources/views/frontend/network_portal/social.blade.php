@@ -114,7 +114,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <div class="formField form-group btns-green-blue text-center mr-top">
+                                <div class="formField btns-green-blue text-center mr-top">
                                     <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
                                 </div>
                             </div>

@@ -413,6 +413,19 @@ body {
             }
         }
     }
+    
+    .support-collaboration-row {
+    .container{
+   .subdiv-support-collaboration {         
+            .support-left-para {
+                padding-right:15px; 
+            }
+   }
+    }
+    }
+    
+    
+    
 }
 @media screen and (max-width: 905px) {
     .upper-footer-row { 
@@ -507,8 +520,7 @@ body {
         span{
         color:  #25bbe2;    
         }
-    }
-    
+    }    
     a {
         border-radius: 20px;
         background-color:  #25bbe2;
@@ -519,7 +531,7 @@ body {
         transform: scaleY(1.0001);
         cursor: pointer;
         padding: 15px 27px; 
-        margin-right: 20px;
+        margin: 0 10px;
     }
     .btn-business{
         color: #fff;
@@ -558,6 +570,13 @@ body {
             font-size: 22px;
         }
     }
+    .signup-join-banner{
+        a{
+            margin-right:0;
+        }
+    }
+    
+    
 }
 
 

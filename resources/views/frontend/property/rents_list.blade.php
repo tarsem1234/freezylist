@@ -5,6 +5,7 @@
 <style>#rent-pages{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
+<?php //die('sfdadf');?>
 <div class="dashboard-page associates profile-view listing signer-page">    
     <div class="container">
         <div class="content"> 
@@ -33,14 +34,16 @@
                                                 <div class="modal-content text-center">
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to delete this property?</p>
-                                                    </div>
-                                                    <div class="text-center btns-green-blue text-center">
+                                                        <div class="text-center btns-green-blue text-center">
                                                         <a href="{{route('frontend.propertyDelete',$property->id)}}" class="btn btn-green">Confirm</a>
                                                         <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                        </div>
                                                     </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
+                                        
                                         <!-- SIDEBAR USERPIC -->
                                         <div class="listing-box">
                                             <div class="col-md-6 col-sm-12 no-padding">

@@ -114,7 +114,7 @@ header {
                     padding-left:0;
                     .open {
                         a {
-                            background-color: transparent;
+                            /*background-color: transparent;*/
                         }
                     }
                     .dropdown- {
@@ -357,4 +357,7 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li .dropdown-menu li a
     margin-bottom: 0;
 }
 
+.navbar-collapse.in {
+    overflow-y: initial !important;
+}
 

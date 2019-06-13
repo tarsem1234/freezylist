@@ -44,7 +44,7 @@
                                         </select>
                                     </div>
                                     <div class="col-lg-12">
-                                        <div class="col-md-12 text-center btns-green-blue">
+                                        <div class="text-center btns-green-blue">
                                             <button class="btn button btn-green mar-top" type="submit">Add </button> 
                                         </div>
                                         <div class="availability-div"> 
@@ -136,6 +136,8 @@ $(function () {
             right: 'prev,next'
         },
         selectable: true,
+        selectLongPressDelay: 1,
+        longPressDelay: 1,
         select: function (start, end, jsEvent) {
             $('.fc-day-top').removeClass('selectedEvent');
             if (moment().diff(start, 'days') > 0) {

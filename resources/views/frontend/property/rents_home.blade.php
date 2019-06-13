@@ -40,8 +40,8 @@
     </div>
 </div>
 
-<div class="row explore-our-listings">
-    <div class="btns-green-blue">
+<div class="container explore-our-listings">
+    <div class="col-md-12 btns-green-blue">   
         <a href="{{route('frontend.rentSearch')}}" class="btn btn-lg btn-green">Explore our Listings</a>
         <a href="{{route('frontend.rentCreate')}}" class="btn btn-lg btn-blue">List Your Property</a>
     </div>

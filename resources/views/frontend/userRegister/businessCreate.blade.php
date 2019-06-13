@@ -183,7 +183,7 @@
                         <div id="captchaError"></div>
                     </div><!--form-group-->
                     @endif
-                    <div class="form-group btns-green-blue">
+                    <div class="form-group btns-green-blue col-md-12">
                         <div class="text-center">
                             <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Sign Up">
                         </div>

@@ -766,6 +766,9 @@ body {
   .bg-img .jquery-carousel .carousel .buttonNav .bullet {
     margin-bottom: 0px;
   }
+  .listing .heading-para {
+    line-height: 30px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -1063,9 +1066,12 @@ body {
   }
 }
 
-@media screen and (max-width: 435px) {
+@media screen and (max-width: 470px) {
   .btn-main-support-div .btn-main-support-row a {
     padding: 1vw 7vw;
+  }
+  .btn-sign-up .btn-business {
+    margin-left: 0px !important;
   }
 }
 
