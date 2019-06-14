@@ -256,8 +256,8 @@
                                 <div id="usersignup-form">
                                     <div class="form-group">
                                         <div class="col-sm-12">
-                                            <label for="inputEmail3" class="control-label">Name</label>
-                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
+                                            <label for="inputEmail3" class="control-label">Full Name</label>
+                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the Full name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
                                         </div>
                                     </div>
                                     <div class="form-group">

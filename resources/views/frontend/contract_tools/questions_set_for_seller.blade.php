@@ -72,7 +72,7 @@
                             </div>
                             <div>
                                 <h5>2.  Are there any household items included in the sale (ie: Refrigerator, Furniture, Range Oven, Dish-Washer, Microwave, TV Console, Living Room Sofa, Etc. etc)?</h5>
-                                <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" placeholder="Enter the household items" required>{{$sellerQuestionnaire->household_items??old('household_items','')}}</textarea>
+                                <textarea rows="4" id="optional_message" class="form-control text-height" id="text-form-input" name="household_items" placeholder="Enter the household items">{{$sellerQuestionnaire->household_items??old('household_items','')}}</textarea>
                                 @if(count($errors->get('household_items')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('household_items'))}}</span>
                                 @endif
@@ -267,8 +267,8 @@
                                 <div id="usersignup-form">
                                     <div class="form-group">
                                         <div class="col-sm-12">
-                                            <label for="inputEmail3" class="control-label">Name</label>
-                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
+                                            <label for="inputEmail3" class="control-label">Full Name</label>
+                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the Full name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -312,7 +312,7 @@ $(document).ready(function () {
     $('form').validate({
         messages: {
             earnest_money: "Please select anyone option",
-            household_items: "Household item field is required",
+//            household_items: "Household item field is required",
             amount_for_earnest_money: "Please fill the amount",
             where_funds_deposited: "Please fill where funds will be deposited",
             real_estate_agent: "Please select anyone option",

@@ -15,7 +15,7 @@
                         <div class="row">  
                             <div class="col-md-12">
                                 <h4 class="pull-left">My Signer</h4>                          
-                                <a href="{{ route('frontend.signer.create') }}"><button id="addlisting-btn"> Add New Signers </button></a>
+                                <a href="{{ route('frontend.signer.create') }}"><button id="addlisting-btn"> Add New Signers1 </button></a>
                             </div>
                         </div>
                         <div class="">

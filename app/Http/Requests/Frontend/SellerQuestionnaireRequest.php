@@ -27,7 +27,7 @@ class SellerQuestionnaireRequest extends Request
     {
         $yesNoCount = [1, 2];
         $rules = [
-            'household_items' => 'required',
+//            'household_items' => 'required',
             'houseowners_associations' => [
                 'required',
                 Rule::in($yesNoCount),

@@ -36,9 +36,9 @@
                                         <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" readonly="readonly">
                                     </div>
                                         <label>Buyer Name</label>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist buyer name">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ?  !empty(getPartnersName($offer->buyerQuestionnaire->partners))?', ' .getPartnersName($offer->buyerQuestionnaire->partners) :" ":'' }}" readonly="readonly" placeholder="freezylist buyer name">
                                         <label>Seller Name</label>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly" placeholder="freezylist seller name">
+                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? !empty(getPartnersName($offer->sellerQuestionnaire->partners)) ? ',' .getPartnersName($offer->sellerQuestionnaire->partners):'' :" " }}" readonly="readonly" placeholder="freezylist seller name">
                                     <h5>**It is strongly recommended that Buyers and Sellers include appropriate contingency or other clauses in all Purchase and Sale Agreement offers with respect to these or any other items of concern, and that all such contingencies should include enough time to get a professional evaluation of these items.**</h5>
                             </div><!--col-md-12-->
                             <div class="include-text">

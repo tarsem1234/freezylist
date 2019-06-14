@@ -25,13 +25,13 @@
                             ?>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span>  {{getFullName($offer->seller)}}
+                                        <span>  {{getFullName($offer->seller)}}</span>
                                             @if(isset($sellerPartners))
                                             @foreach($sellerPartners as $key=>$partner)
                                             <span class="">  {{getPartnersName($partner)}}</span>
                                             @endforeach
                                             @endif
-                                        </span>
+                                        
                                     </p></td>
                             </tr>
                             <tr>

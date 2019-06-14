@@ -412,8 +412,6 @@ class OfferController extends Controller
                         $sellerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-
-
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->sender_id != Auth::id()) {
@@ -440,7 +438,6 @@ class OfferController extends Controller
                 $message = "Please wait for seller's to sign the contract documents.";
             } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement)) {
                 //if sale agrement exists and all buyers has not signed the documents
-
                 if ($offer->signatures->isNotEmpty()) {
                     //if logged in buyer has signed the document but not his parties
                     $message = "Please wait for your co-singer's to sign the documents.";
@@ -453,22 +450,30 @@ class OfferController extends Controller
                             //if main seller has signed document show sign button to co-signer
                             $signButton = TRUE;
                         } else {
+                 
                             // if main buyer has not signed the document yet
                             $message = 'Please wait until property contract documents are prepared';
                         }
                     } else if ($offer->sender_id == Auth::id()) {
 //                         if logged in user have not signed and is main buyer
-
                         if ($offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
-
+                            $signature = Signature::where('offer_id', $offer->id)->where('user_id',$offer->sender_id)->first();
+//                            dd($signature);
+                            if(!empty($signature)){
+                              $showContractToolsButton = FALSE;  
+                            }
+                            else{
+                                $showContractToolsButton = TRUE;   
+                            }
                             $signButton = TRUE;
-                        } elseif ($offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
+                        }
+                        elseif ($offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
                             $showContractToolsButton = TRUE;
                         }
                     }
                 }
             } else {
-
+//           $showContractToolsButton = TRUE;
                 $message = 'Please wait until property contract documents are prepared';
             }
         } else {
@@ -543,7 +548,7 @@ class OfferController extends Controller
 
                 if ($offer->signatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    $message = "Please wait for your co-singer's to sign the documents.";
+                    $message = "Please wait for your co-signer's to sign the documents.";
                 } else {
 //                    if logged in user have not signed
                     if ($offer->signatures->isEmpty() && $offer->owner_id != Auth::id()) {
@@ -556,18 +561,20 @@ class OfferController extends Controller
                 }
             } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
                 //if sale agrement exists and all buyers has not signed the documents
-
-                $message = "Please wait for buyer's to review & sign the contract documents.";
+                                $showContractToolsButton = TRUE;
+//                $message = "Please wait for buyer's to review & sign the contract documents.";
             } else {
 
                 if ($offer->owner_id == Auth::id() && (empty($offer->saleAgreement) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.False')) || (!empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->saleAgreement->buyer_contract_tool_status == config('constant.contract_tool_status_inverse.False') && empty($offer->buyerQuestionnaire)))) {
                     //agrement does not exist show contrat Tools button to seller
                     $showContractToolsButton = TRUE;
                 } else {
-                    $message = 'Please wait until property contract documents are prepared';
+                     $showContractToolsButton = TRUE;
+//                    $message = 'Please wait until property contract documents are prepared';
                 }
             }
         } else {
+               
             if ($offer->owner_id == Auth::id() && $offer->status == config('constant.inverse_offer_status.pending') && $offer->sale_counter_offers->isEmpty()) {
                 //shoW offer accept reject negotiation
                 $showOfferAceeptRejectButton = TRUE;

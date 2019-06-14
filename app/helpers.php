@@ -345,6 +345,7 @@ if (!function_exists('homeRoute')) {
         if ($partners) {
             $partners    = explode(',', $partners);
             $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->get();
+//        echo'<pre>';print_r($allPartners);die;
             foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
             }
@@ -429,10 +430,29 @@ function offerCount()
     return ['sent' => $sent, 'received' => $received, 'total' => $total];
 }
 
+//function getFullName($user = null)
+//{
+//    $user = $user ?? Auth::User();
+//    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name??"NA";
+//    return ucfirst($name);
+//}
+
+/*
+ * Function Name: getFullName
+ * Updated by:Charu Anand 13-6-2019
+ * Modification:- Client required everywhere full name like firstname,middlename,lastname
+ *
+ */
+
+ 
 function getFullName($user = null)
 {
+    $firstName = !empty($user->user_profile->first_name)? $user->user_profile->first_name :'';
+    $middleName = !empty($user->user_profile->middle_name) ? ' '.$user->user_profile->middle_name:'';
+    $lastName = !empty($user->user_profile->last_name) ? ' '.$user->user_profile->last_name:'';
+    $fullName = $firstName.$middleName.$lastName;
     $user = $user ?? Auth::User();
-    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name??"NA";
+    $name = $fullName ?? $user->business_profile->company_name ?? $user->full_name??"NA";
     return ucfirst($name);
 }
 

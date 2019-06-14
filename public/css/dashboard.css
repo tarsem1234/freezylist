@@ -2097,7 +2097,7 @@ td.active {
 
 .offers-page h4 {
   background: #222;
-  color: #FFF;
+  /*color: #FFF;*/
   padding: 13px;
   margin: 0;
   font-size: 16px;

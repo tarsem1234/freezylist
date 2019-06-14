@@ -893,14 +893,34 @@ class ContractToolBuyerController extends Controller
 
     private function _savesignature($request, $offerArray, $ip, $signature, $type, $agrementSigned = FALSE)
     {
-        $signatureNew = new Signature;
-        $signatureNew->offer_id = $offerArray['offer_id'];
-        $signatureNew->user_id = Auth::id();
-        $signatureNew->signature_type = $type;
-        $signatureNew->ip = $ip;
-        $signatureNew->signature = $signature;
+        $offer = SaleOffer::where('id',$offerArray['offer_id'])
+                        ->whereHas('property', function($query) {
+                            $query->where('property_type', config('constant.inverse_property_type.Sale'));
+                        })->with(['property', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                        $query->latest();
+                    }, 'signatures' => function($signQuery) {
+                        $signQuery->where('user_id', Auth::id())
+                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                    }, 'seller' => function($sellerQuery) {
+                        $sellerQuery->select('id', 'email')
+                                ->with(['user_profile', 'business_profile']);
+                    }])->first();
+//dd($offer);
+//        $signatureNew = new Signature;
+//        $signatureNew->offer_id = $offerArray['offer_id'];
+//        $signatureNew->user_id = Auth::id();
+//        $signatureNew->signature_type = $type;
+//        $signatureNew->ip = $ip;
+//        $signatureNew->signature = $signature;
 
         if ($signatureNew->save()) {
+        $signature = new \App\Models\UsersConditionalData();
+        $signature->offer_id = $offerArray['offer_id'];
+        $signature->user_id = Auth::id();
+//        $signatureNew->signature_type = $type;
+//        $signatureNew->ip = $ip;
+        $signature->signature = $signature;
+        $signature->save();
             if ($agrementSigned == TRUE) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                 ->where('buyer_signature', config('constant.offer_signature.false'))
@@ -911,7 +931,7 @@ class ContractToolBuyerController extends Controller
                             }, 'signatures' => function($signQuery) {
                                 $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
                             }])->first(['id', 'property_id', 'sender_id', 'owner_id', 'buyer_signature']);
-
+dd($offer);
                 if (!empty($offer)) {
                     if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.No')) {
                         $this->_updateAgrementStatus($offer->id);
