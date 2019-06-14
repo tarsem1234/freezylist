@@ -606,8 +606,11 @@ body {
     margin-bottom: 10px;
   }
   .recent-listings .bs-example.bs-example-tabs .tab-content .image-div:nth-of-type(2n) {
-    padding-left: 5px;
-    padding-right: 15px;
+    /*padding-left: 5px;*/
+    /*padding-right: 15px;*/
+  }
+  .recent-listings .bs-example.bs-example-tabs .tab-content .image-div .caption.main_single {
+    width: calc(100% - 20px);
   }
 }
 
@@ -681,6 +684,9 @@ body {
 
 .recent-listings .bs-example.bs-example-tabs .image-div img {
   width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 @media screen and (max-width: 1200px) {

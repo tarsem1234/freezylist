@@ -136,7 +136,7 @@
                 <div id="myTabContent" class="tab-content">
                     <div role="tabpanel" class="tab-pane fade in active" id="home" aria-labelledby="home-tab">
                         <div class="row">
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{route('frontend.sales-home')}}" target="_blank">    
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/For Sale Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -148,7 +148,7 @@
                                     </div>                              
                                 </a>
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{route('frontend.rents-home')}}"  target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/For Rent Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -160,7 +160,7 @@
                                     </div>                             
                                 </a>
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{route('frontend.vacations-home')}}" target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Timeshare Exchange Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -172,7 +172,7 @@
                                     </div>                             
                                 </a>
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div"  target="_blank">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div"  target="_blank">
                                 <a href="#">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Learning Center Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -188,7 +188,7 @@
                     </div>
                     <div role="tabpanel" class="tab-pane fade" id="profile" aria-labelledby="profile-tab">
                         <div class="row">
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{ route('frontend.learning.center') }}" target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Social Network Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -200,7 +200,7 @@
                                     </div>                             
                                 </a>
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{ url('/forums') }}"  target="_blank">   
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Member Forum Link.jpg')}}" class="img-responsive image" alt="property_image"/>
@@ -212,7 +212,7 @@
                                     </div>                              
                                 </a>
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{ route('frontend.blogs') }}"  target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Freezylist Blog Link.jpg') }}" class="img-responsive image" alt="property_image"/>
@@ -224,7 +224,7 @@
                                     </div>                             
                                 </a> 
                             </div> 
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Pro Network Link.jpg')}}" class="img-responsive image" alt="property_image"/>
@@ -237,7 +237,7 @@
                                 </a>
                             </div> 
                             
-                            <div class="col-sm-3 col-xs-6 image-div">
+                            <div class="col-md-3 col-sm-4 col-xs-12 image-div">
                                 <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Contract Templates Link.jpg')}}" class="img-responsive image" alt="property_image"/>

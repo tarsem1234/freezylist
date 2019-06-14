@@ -67,7 +67,7 @@
                 <div class="col-lg-12">
                     {{ Form::open(['route' => 'frontend.searched.supportnetwork', 'method'=>'get', 'class' => 'form-horizontal']) }}
                     <div class="row">                                    
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                        <div class="col-md-3 col-sm-3 col-xs-12">
                             <div class="select formField">
                                 <label>State</label>
                                 <select class="form-control orderby" name="state" id="state" required="required">
@@ -80,13 +80,13 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                        <div class="col-md-3 col-sm-3 col-xs-12">
                             <div class="formField">
                                 <label>Name</label>
                                 <input type="text" class="form-control" name="name" id="name" value="{{$request->name??""}}" placeholder="Name">
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                        <div class="col-md-3 col-sm-3 col-xs-12">
                             <div class="formField">
                                 <label>Zip Code</label>
                                 <select class="form-control" name="zip" value="" id="zip-code" >
@@ -96,7 +96,7 @@
                         </div>
                         <input type="hidden" name="latitude" id="latitude" value="">
                         <input type="hidden" name="longitude" id="longitude" value="">
-                        <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                        <div class="col-md-3 col-sm-3 col-xs-12">
                             <div class="select formField">
                                 <label>Radius of search</label>
                                 <select id="radius" name="radius" class="form-control orderby">
@@ -108,7 +108,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" id="limit">
+                        <div class="col-md-3 col-sm-3 col-xs-12" id="limit">
                             <div class="select formField">
                                 <label>Results per page</label>
                                 <select class="form-control orderby" name="limit" id="page-limit">
@@ -119,7 +119,7 @@
                                 </select>
                             </div> 
                         </div>
-                        <div class="col-lg-9 col-md-9 col-sm-6 col-xs-12" id="serve">
+                        <div class="col-md-3 col-sm-3 col-xs-12" id="serve">
                             <div class="select formField">
                                 <label>Industry</label>
                                 <select class="form-control orderby" name="industry" id="industry">
@@ -131,9 +131,9 @@
                                 <input type="hidden" id="industry_selected" value="0">
                             </div>
                         </div>
-                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mr-top">
-                            <div class="formField btns-green-blue text-center mr-top">
-                                <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
+                        <div class="col-md-3 col-sm-3 col-xs-12">
+                            <div class="formField btns-green-blue mr-top">
+                                <input type="submit" class="btn btn-primary button btn-blue w-100" name="submit" id="inputbutton" value="Search">
                             </div>
                         </div>
 

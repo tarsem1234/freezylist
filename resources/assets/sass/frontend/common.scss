@@ -57,7 +57,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         font-size: 15px;  
         font-weight: 400; 
         line-height: 10px;
-        padding: 15px 45px;   
+        padding: 16px 45px;   
         cursor: pointer;
         text-transform: uppercase ! important;
         letter-spacing: 2px;
@@ -747,12 +747,17 @@ table td.detail-max {
     }
 }
 
+
 /*Static CSS Start*/
+.w-100{width:100%;}
+.formField.mr-top {
+    margin-top: 27px;
+}
 .table {
     width: auto;	
 }
 label {
-	font-weight: 700
+	font-weight: 700;
 }
 .btn-info.active,
 .btn-info:active,

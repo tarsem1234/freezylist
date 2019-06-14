@@ -243,7 +243,17 @@
             padding:15px !important;  
         }
     }     
-}   
+}  
+
+@media screen and (min-width: 991px) { 
+    .create-topic{
+        .panel {
+            height: auto;
+            padding-bottom: 60px !important;
+        }  
+    } 
+}
+
 /*Static CSS start*/
 .login-page .panel {
     margin: 0 auto !important;

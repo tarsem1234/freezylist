@@ -451,7 +451,7 @@ body {
   color: #424242;
   font-size: 18px;
   font-weight: 600;
-  line-height: 23px;
+  line-height: 30px;
   padding-bottom: 5px;
   margin-top: 10px;
 }
@@ -2471,7 +2471,7 @@ body {
     width: 50%;
   }
   .img-slider-row .all-buttons .get-directions {
-    padding-right: 15px;
+    padding-right: 0;
   }
   .img-slider-row .all-buttons .schedule-a-viewing {
     padding-left: 15px;
@@ -2709,6 +2709,8 @@ body {
   min-height: 298px;
   max-height: 298px;
   width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .all-details-div .overview-schools-photos #photos-details .all-headings-values .all-headings-values:last-child {

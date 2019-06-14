@@ -10865,10 +10865,10 @@ p {
 }
 
 .container {
-  padding-left: 0;
-  padding-right: 0;
-  width: 85%;
-  max-width: 100%;
+  /*padding-left: 0;*/
+  /*padding-right: 0;*/
+  /*width: 85%;*/
+  /*max-width: 100%;*/
 }
 
 .mar-left {
@@ -12934,6 +12934,7 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li ul .last-li a {
   }
   header .navbar .navbar-row .navbar-collapse .navbar-right li {
     padding-left: 30px;
+    margin-left: 15px !important;
   }
 }
 
@@ -14222,7 +14223,7 @@ input:-moz-placeholder, textarea:-moz-placeholder {
   font-size: 15px;
   font-weight: 400;
   line-height: 10px;
-  padding: 15px 45px;
+  padding: 16px 45px;
   cursor: pointer;
   text-transform: uppercase !important;
   letter-spacing: 2px;
@@ -14933,6 +14934,14 @@ table td.detail-max {
 }
 
 /*Static CSS Start*/
+.w-100 {
+  width: 100%;
+}
+
+.formField.mr-top {
+  margin-top: 27px;
+}
+
 .table {
   width: auto;
 }

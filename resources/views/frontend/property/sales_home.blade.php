@@ -119,12 +119,12 @@
                         if (isset($rentProperties) && count($rentProperties) > 0) {
                             foreach ($rentProperties as $rentProperty) {
                                 ?>
-                                <div class="col-sm-3 col-xs-6 image-div">
+                                <div class="col-md-3 col-sm-6 col-xs-12 image-div">
                                     
                                         <div class="listing-image-div">
                                             <img src="{{asset("storage/property_images/".$rentProperty->id .'/'.$rentProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                         </div>
-                                    <div class="col-sm-3 col-xs-6 caption main_single">
+                                    <div class="col-sm-3 col-md-4 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $rentProperty->price }}</h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($rentProperty->state_id) }}</p>
@@ -146,13 +146,13 @@
                         if (isset($saleProperties) && count($saleProperties) > 0) {
                             foreach ($saleProperties as $saleProperty) {
                                 ?>
-                                <div class="col-sm-3 col-xs-6 image-div">
+                                <div class="col-md-3 col-sm-6 col-xs-12 image-div">
                                     <a href="{{route('frontend.propertyDetails',$saleProperty->id)}}">
                                         <div class="listing-image-div">
                                             <img src="{{asset("storage/property_images/".$saleProperty->id .'/'.$saleProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                         </div>
                                     </a>
-                                    <div class="col-sm-3 col-xs-6 caption main_single">
+                                    <div class="col-sm-3 col-md-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $saleProperty->price??"" }}</h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($saleProperty->state_id) }}</p>
@@ -174,13 +174,13 @@
                         if (isset($vacationProperties) && count($vacationProperties) > 0) {
                             foreach ($vacationProperties as $vacationProperty) {
                                 ?>
-                                <div class="col-sm-3 col-xs-6 image-div">
+                                <div class="col-md-3 col-sm-6 col-xs-12 image-div">
                                     <a href="{{route('frontend.propertyDetails',$vacationProperty->id)}}">
                                         <div class="listing-image-div">
                                             <img src="{{asset("storage/property_images/".$vacationProperty->id .'/'.$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                         </div>
                                     </a>
-                                    <div class="col-sm-3 col-xs-6 caption main_single">
+                                    <div class="col-sm-3 col-md-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
                                             <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $vacationProperty->price }}</h4>
                                             <p><b>Resort Name:</b> {{ $vacationProperty->property_name }}</p>
