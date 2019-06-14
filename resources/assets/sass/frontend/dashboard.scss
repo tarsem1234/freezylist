@@ -933,7 +933,8 @@ td.active {
         height: 243px;
         img {
             height: 100%;
-            width: 100%;
+            width: 100%;            
+            object-fit: cover;
         }
     }
     .icon-listing-div {
@@ -1153,18 +1154,15 @@ td.active {
                     display: block;
                     vertical-align: middle;
                     white-space: normal;
-                    line-height: 25px !important; 
+                    line-height: 33px !important;
                     white-space: normal;
                     height: 72px;
-                    padding: 25px 5px 25px 5px;
+                    padding: 20px 5px 20px 5px;
 
                     .heading_text {
-                        height: 100%;
                         white-space: normal;
-                        height: 72px;
                         line-height: 17px;
                         display: inline-block;
-                        vertical-align: middle;
                     }
                 }
             } 
@@ -1354,7 +1352,8 @@ td, tr{
         margin-right: 10px ! important;
     }
     .no-data {
-        padding: 40px 0px;
+        padding: 10px 0px;
+        margin-top:80px;
     } 
     .cross-div { 
         margin: 10px ;
@@ -1472,10 +1471,13 @@ td, tr{
             padding: 0 ! important; 
             margin: 0 ! important; 
             margin: 20px auto ! important; 
-
             h4{
                 text-align: left ! important; 
             } 
+            a.btn {
+                border-color: transparent;
+                margin: 10px 2px 0 2px;
+            }            
         }
     }
     .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning_topic_single .learning-topics .l-topic-btns .all-buttons a {
@@ -1544,7 +1546,6 @@ td, tr{
         } 
     }
 }
-
 /*Static CSS Start*/
 .login-page .panel .text-bottom {
 	margin: 10px 20px 20px

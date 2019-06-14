@@ -88,10 +88,10 @@ body {
 }
 
 .contact-page .location .left-div .icon-text i, .contact-page .location .right-div .icon-text i {
-  font-size: 40px;
+  font-size: 35px;
   margin: 20px 0px;
   color: #25bbe2;
-  padding: 20px;
+  padding: 20px 15px;
   border: 2px solid #25bbe2;
   border-radius: 100%;
   width: 80px;
@@ -163,7 +163,7 @@ body {
   color: #424242;
   font-size: 18px;
   font-weight: 600;
-  line-height: 23px;
+  line-height: 30px;
   padding-bottom: 5px;
   margin-top: 10px;
 }
@@ -224,6 +224,7 @@ body {
   }
   .contact-page h3 {
     margin-top: 20px;
+    line-height: 30px;
   }
   .contact-page .contact-button {
     margin: 20px auto;
@@ -264,6 +265,12 @@ body {
     margin-left: 15px;
     float: left;
     margin-top: 10px;
+  }
+  .contact-page .form-field-input .formField {
+    margin-bottom: 15px !important;
+  }
+  .contact-page .network-portal .form-field-input .select {
+    margin-bottom: 0;
   }
 }
 
@@ -435,6 +442,9 @@ body {
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   .network-portal #form_text_main h2 {
     line-height: 1.2;
+  }
+  .contact-page h3 {
+    line-height: 30px;
   }
 }
 
@@ -854,6 +864,9 @@ body {
   .upper-footer-row .nested-div .particular-div {
     height: 268px;
   }
+  .support-collaboration-row .container .subdiv-support-collaboration .support-left-para {
+    padding-right: 15px;
+  }
 }
 
 @media screen and (max-width: 905px) {
@@ -947,7 +960,7 @@ body {
           transform: scaleY(1.0001);
   cursor: pointer;
   padding: 15px 27px;
-  margin-right: 20px;
+  margin: 0 10px;
 }
 
 .signup-join-banner .btn-business {
@@ -987,6 +1000,9 @@ body {
 @media screen and (max-width: 480px) {
   .signup-join-banner h2 {
     font-size: 22px;
+  }
+  .signup-join-banner a {
+    margin-right: 0;
   }
 }
 

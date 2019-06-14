@@ -541,6 +541,7 @@ body {
                     position: relative;
                     height: 256px;
                     width: 100%;
+                    object-fit: cover;
                 }
                 .adress-home-type {
                     bottom:20%;
@@ -1594,7 +1595,7 @@ body {
                 width:50%;
             }
             .get-directions {
-                padding-right: 15px;
+                padding-right: 0;
             }
             .make-an-offer {
 
@@ -1830,6 +1831,7 @@ body {
                         min-height: 298px;
                         max-height: 298px;
                         width:100%;
+                        object-fit:cover;
                     }
                 }
                 .all-headings-values:last-child {

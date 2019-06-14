@@ -1378,7 +1378,7 @@ th {
 
 html {
   font-size: 10px;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
 body {
@@ -7276,7 +7276,7 @@ button.close {
   color: #fff;
   text-align: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  background-color: transparent;
+  background-color: rgba(0, 0, 0, 0);
 }
 
 .carousel-control.left {
@@ -7364,7 +7364,7 @@ button.close {
   border-radius: 10px;
   cursor: pointer;
   background-color: #000 \9;
-  background-color: transparent;
+  background-color: rgba(0, 0, 0, 0);
 }
 
 .carousel-indicators .active {
@@ -10865,10 +10865,10 @@ p {
 }
 
 .container {
-  padding-left: 0;
-  padding-right: 0;
-  width: 85%;
-  max-width: 100%;
+  /*padding-left: 0;*/
+  /*padding-right: 0;*/
+  /*width: 85%;*/
+  /*max-width: 100%;*/
 }
 
 .mar-left {
@@ -11185,8 +11185,8 @@ input[type="number"]::-webkit-outer-spin-button {
   background: white;
   width: 3px;
   height: 3px;
-  -webkit-box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
-          box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
+  -webkit-box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
+          box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
   -webkit-transform: rotate(45deg);
           transform: rotate(45deg);
 }
@@ -12859,7 +12859,7 @@ header .navbar .navbar-row .navbar-collapse .navbar-right {
 }
 
 header .navbar .navbar-row .navbar-collapse .navbar-right .open a {
-  background-color: transparent;
+  /*background-color: transparent;*/
 }
 
 header .navbar .navbar-row .navbar-collapse .navbar-right .dropdown- .dropdown-menu {
@@ -12934,6 +12934,7 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li ul .last-li a {
   }
   header .navbar .navbar-row .navbar-collapse .navbar-right li {
     padding-left: 30px;
+    margin-left: 15px !important;
   }
 }
 
@@ -13065,6 +13066,10 @@ header .navbar .navbar-row .navbar-collapse .navbar-right li .dropdown-menu li a
   float: left;
   margin-top: 0;
   margin-bottom: 0;
+}
+
+.navbar-collapse.in {
+  overflow-y: initial !important;
 }
 
 footer {
@@ -14218,7 +14223,7 @@ input:-moz-placeholder, textarea:-moz-placeholder {
   font-size: 15px;
   font-weight: 400;
   line-height: 10px;
-  padding: 15px 45px;
+  padding: 16px 45px;
   cursor: pointer;
   text-transform: uppercase !important;
   letter-spacing: 2px;
@@ -14292,6 +14297,9 @@ ul.pagination li {
 }
 
 @media screen and (max-width: 767px) {
+  #less-more {
+    padding: 10px 0;
+  }
   form .form-group label.error,
   form label.error {
     padding-left: 6px;
@@ -14448,7 +14456,14 @@ ul.pagination li {
   font-weight: 400 !important;
 }
 
+#userSignUp {
+  display: inline-block;
+}
+
 @media screen and (max-width: 767px) {
+  label {
+    margin-top: 5px;
+  }
   .contract-tools-seller-common .nested-div {
     margin-bottom: 30px;
     margin-top: 0;
@@ -14523,7 +14538,6 @@ form .select2-container .select2-selection {
   padding: 7px 7px;
   border-color: #f0f0f0;
   font-size: 12px;
-  min-width: 150px;
   font-weight: 700;
   width: 100% !important;
 }
@@ -14878,6 +14892,9 @@ table td.detail-max {
     width: 99%;
     margin-bottom: 8px;
   }
+  .modal-dialog .btn-green, .modal-dialog .btn-blue {
+    margin-top: 15px !important;
+  }
 }
 
 /*firefox css*/
@@ -14917,6 +14934,14 @@ table td.detail-max {
 }
 
 /*Static CSS Start*/
+.w-100 {
+  width: 100%;
+}
+
+.formField.mr-top {
+  margin-top: 27px;
+}
+
 .table {
   width: auto;
 }

@@ -57,7 +57,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         font-size: 15px;  
         font-weight: 400; 
         line-height: 10px;
-        padding: 15px 45px;   
+        padding: 16px 45px;   
         cursor: pointer;
         text-transform: uppercase ! important;
         letter-spacing: 2px;
@@ -122,6 +122,9 @@ ul.pagination {
 }
 
 @media screen and (max-width: 767px) {
+    #less-more{
+        padding:10px 0;
+    }
     form .form-group label.error,
     form label.error{
         padding-left: 6px;
@@ -278,7 +281,14 @@ ul.pagination {
     }
 }
 
+#userSignUp {
+    display: inline-block;
+}
+
 @media screen and (max-width: 767px) {
+    label {
+        margin-top: 5px;
+    }    
     .contract-tools-seller-common {
         .nested-div {
             margin-bottom: 30px;
@@ -359,7 +369,7 @@ form .select2-container .select2-selection {
     padding: 7px 7px;
     border-color: #f0f0f0;
     font-size: 12px;
-    min-width: 150px;
+   // min-width: 150px;
     font-weight: 700;
     width: 100% ! important;
 }
@@ -694,6 +704,11 @@ table td.detail-max {
             }
         }
     }
+    .modal-dialog {
+       .btn-green, .btn-blue {
+        margin-top: 15px !important;
+    } 
+    }
 }
 
 /*firefox css*/
@@ -732,12 +747,17 @@ table td.detail-max {
     }
 }
 
+
 /*Static CSS Start*/
+.w-100{width:100%;}
+.formField.mr-top {
+    margin-top: 27px;
+}
 .table {
     width: auto;	
 }
 label {
-	font-weight: 700
+	font-weight: 700;
 }
 .btn-info.active,
 .btn-info:active,

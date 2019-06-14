@@ -202,6 +202,12 @@ body {
             }
         }
     }
+    
+    .listing {    
+        .heading-para {
+            line-height: 30px;
+        }  
+    }   
 }
 @media screen and (max-width: 767px) {
     .bg-img { 
@@ -499,7 +505,7 @@ body {
         }
     }
 }
-@media screen and (max-width: 435px) {
+@media screen and (max-width: 470px) {
     .btn-main-support-div{ 
         .btn-main-support-row { 
             a {
@@ -507,7 +513,15 @@ body {
             }
         }
     }
+    
+    .btn-sign-up {
+        .btn-business {                       
+            margin-left: 0px !important;
+            }                     
+         }
 } 
+
+
 .need-some-assistance {
     text-align: center;
     text-transform: uppercase;

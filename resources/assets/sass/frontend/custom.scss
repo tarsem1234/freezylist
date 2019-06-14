@@ -55,7 +55,7 @@ ul.q_options {
 }
 
 #calender-page{
-    padding: 20px;
+    /*padding: 20px;*/
 }
 
 #calendar .fc-widget-header th {
@@ -97,8 +97,8 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
 .tmpImage{    
     width: 95%;
     height: 150px;
+    object-fit: scale-down;
 }
-
 /*Upload Images Style*/
 .upload-img-area input.files {
     margin-bottom: 5px;

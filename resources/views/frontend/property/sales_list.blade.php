@@ -34,11 +34,12 @@
                                                 <div class="modal-content text-center">
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to delete this property?</p> 
-                                                    </div>
-                                                    <div class="text-center btns-green-blue text-center">
+                                                        <div class="text-center btns-green-blue text-center">
                                                         <a href="{{route('frontend.propertyDelete',$property->id)}}" class="btn btn-green">Confirm</a>
                                                         <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                        </div>
                                                     </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>

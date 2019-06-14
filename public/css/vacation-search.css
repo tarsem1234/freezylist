@@ -88,10 +88,10 @@ body {
 }
 
 .contact-page .location .left-div .icon-text i, .contact-page .location .right-div .icon-text i {
-  font-size: 40px;
+  font-size: 35px;
   margin: 20px 0px;
   color: #25bbe2;
-  padding: 20px;
+  padding: 20px 15px;
   border: 2px solid #25bbe2;
   border-radius: 100%;
   width: 80px;
@@ -163,7 +163,7 @@ body {
   color: #424242;
   font-size: 18px;
   font-weight: 600;
-  line-height: 23px;
+  line-height: 30px;
   padding-bottom: 5px;
   margin-top: 10px;
 }
@@ -224,6 +224,7 @@ body {
   }
   .contact-page h3 {
     margin-top: 20px;
+    line-height: 30px;
   }
   .contact-page .contact-button {
     margin: 20px auto;
@@ -264,6 +265,12 @@ body {
     margin-left: 15px;
     float: left;
     margin-top: 10px;
+  }
+  .contact-page .form-field-input .formField {
+    margin-bottom: 15px !important;
+  }
+  .contact-page .network-portal .form-field-input .select {
+    margin-bottom: 0;
   }
 }
 
@@ -435,6 +442,9 @@ body {
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   .network-portal #form_text_main h2 {
     line-height: 1.2;
+  }
+  .contact-page h3 {
+    line-height: 30px;
   }
 }
 
@@ -555,10 +565,10 @@ body {
 }
 
 .contact-page .location .left-div .icon-text i, .contact-page .location .right-div .icon-text i {
-  font-size: 40px;
+  font-size: 35px;
   margin: 20px 0px;
   color: #25bbe2;
-  padding: 20px;
+  padding: 20px 15px;
   border: 2px solid #25bbe2;
   border-radius: 100%;
   width: 80px;
@@ -630,7 +640,7 @@ body {
   color: #424242;
   font-size: 18px;
   font-weight: 600;
-  line-height: 23px;
+  line-height: 30px;
   padding-bottom: 5px;
   margin-top: 10px;
 }
@@ -691,6 +701,7 @@ body {
   }
   .contact-page h3 {
     margin-top: 20px;
+    line-height: 30px;
   }
   .contact-page .contact-button {
     margin: 20px auto;
@@ -731,6 +742,12 @@ body {
     margin-left: 15px;
     float: left;
     margin-top: 10px;
+  }
+  .contact-page .form-field-input .formField {
+    margin-bottom: 15px !important;
+  }
+  .contact-page .network-portal .form-field-input .select {
+    margin-bottom: 0;
   }
 }
 
@@ -902,6 +919,9 @@ body {
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   .network-portal #form_text_main h2 {
     line-height: 1.2;
+  }
+  .contact-page h3 {
+    line-height: 30px;
   }
 }
 
@@ -1298,6 +1318,9 @@ body {
   }
   .blog-single-page .member-button {
     margin: 20px auto;
+  }
+  .network-portal .form-list .formField {
+    margin-bottom: 15px;
   }
 }
 
@@ -1699,6 +1722,13 @@ body {
 @media screen and (max-device-width: 767px) {
   .login-page .panel {
     padding: 15px !important;
+  }
+}
+
+@media screen and (min-width: 991px) {
+  .create-topic .panel {
+    height: auto;
+    padding-bottom: 60px !important;
   }
 }
 
@@ -2766,6 +2796,8 @@ td.active {
 .listing .listing-div-img img {
   height: 100%;
   width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .listing .icon-listing-div {
@@ -2988,19 +3020,16 @@ td.active {
   display: block;
   vertical-align: middle;
   white-space: normal;
-  line-height: 25px !important;
+  line-height: 33px !important;
   white-space: normal;
   height: 72px;
-  padding: 25px 5px 25px 5px;
+  padding: 20px 5px 20px 5px;
 }
 
 .learning-center .learning-topics .l-topic-btns .all-buttons a .heading_text, .learning-center .learning-topics .l-topic-btns .btns-green-blue a .heading_text {
-  height: 100%;
   white-space: normal;
-  height: 72px;
   line-height: 17px;
   display: inline-block;
-  vertical-align: middle;
 }
 
 .learning-center .learning-topics .l-topic-btns a:nth-of-type(3n) {
@@ -3208,7 +3237,8 @@ td, tr {
     margin-right: 10px !important;
   }
   .no-data {
-    padding: 40px 0px;
+    padding: 10px 0px;
+    margin-top: 80px;
   }
   .cross-div {
     margin: 10px;
@@ -3314,6 +3344,10 @@ td, tr {
   }
   .listing .listing-box h4 {
     text-align: left !important;
+  }
+  .listing .listing-box a.btn {
+    border-color: transparent;
+    margin: 10px 2px 0 2px;
   }
   .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning_topic_single .learning-topics .l-topic-btns .all-buttons a {
     max-width: 130px;
@@ -3762,10 +3796,10 @@ body {
 }
 
 .contact-page .location .left-div .icon-text i, .contact-page .location .right-div .icon-text i {
-  font-size: 40px;
+  font-size: 35px;
   margin: 20px 0px;
   color: #25bbe2;
-  padding: 20px;
+  padding: 20px 15px;
   border: 2px solid #25bbe2;
   border-radius: 100%;
   width: 80px;
@@ -3837,7 +3871,7 @@ body {
   color: #424242;
   font-size: 18px;
   font-weight: 600;
-  line-height: 23px;
+  line-height: 30px;
   padding-bottom: 5px;
   margin-top: 10px;
 }
@@ -3898,6 +3932,7 @@ body {
   }
   .contact-page h3 {
     margin-top: 20px;
+    line-height: 30px;
   }
   .contact-page .contact-button {
     margin: 20px auto;
@@ -3938,6 +3973,12 @@ body {
     margin-left: 15px;
     float: left;
     margin-top: 10px;
+  }
+  .contact-page .form-field-input .formField {
+    margin-bottom: 15px !important;
+  }
+  .contact-page .network-portal .form-field-input .select {
+    margin-bottom: 0;
   }
 }
 
@@ -4110,6 +4151,9 @@ body {
   .network-portal #form_text_main h2 {
     line-height: 1.2;
   }
+  .contact-page h3 {
+    line-height: 30px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -4247,8 +4291,8 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(rgba(0, 0, 0, 0.7)));
-  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0)), to(rgba(0, 0, 0, 0.7)));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .infoW .propImg .propBg .propPrice {
@@ -4747,6 +4791,8 @@ body {
   position: relative;
   height: 256px;
   width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .map-view .house-images-row .nested-divs .images .adress-home-type {
@@ -5845,7 +5891,7 @@ body {
     width: 50%;
   }
   .img-slider-row .all-buttons .get-directions {
-    padding-right: 15px;
+    padding-right: 0;
   }
   .img-slider-row .all-buttons .schedule-a-viewing {
     padding-left: 15px;
@@ -6083,6 +6129,8 @@ body {
   min-height: 298px;
   max-height: 298px;
   width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .all-details-div .overview-schools-photos #photos-details .all-headings-values .all-headings-values:last-child {
@@ -6281,7 +6329,7 @@ h3 {
     font-size: 13px;
   }
   #less-more {
-    margin: 10px 0;
+    /*margin: 10px 0;*/
   }
 }
 

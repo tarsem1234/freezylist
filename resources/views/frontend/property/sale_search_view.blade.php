@@ -517,7 +517,8 @@ $(document).ready(function () {
     
     <?php if (isset($search)) { ?>
         var map = new google.maps.Map(document.getElementById("map"), {
-            center: new google.maps.LatLng(42.73, -70.34),
+            center: new google.maps.LatLng(<?php echo !empty($search[0]->latitude)?$search[0]->latitude: 42.73 ?>, <?php echo !empty($search[0]->longitude)?$search[0]->longitude: -70.34?>),
+//            center: new google.maps.LatLng(42.73, -70.34),
             zoom: 6,
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
