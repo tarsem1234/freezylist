@@ -43327,6 +43327,7 @@ $(document).ready(function () {
             $(this).closest('.main_li').addClass("active-menu");
         }
     });
+    $('.money').mask('000,000,000,000,000', { reverse: true });
 });
 
 /***/ }),

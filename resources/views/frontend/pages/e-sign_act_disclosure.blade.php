@@ -19,10 +19,12 @@
     </div>
 @include('frontend.common-home-icon.common_home_icon')
     <div class="container margin-bottom">
+        <div class="row">
         <div class="col-lg-12">
             <?php echo $page->content; ?>
-      </div><!--  container   -->
-    </div><!--  col-lg-12   --> 
+        </div>
+        </div>
+    </div>
 </div>
 @endsection
 @section('after-scripts')

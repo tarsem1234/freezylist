@@ -593,6 +593,8 @@ body {
 /*Static CSS Start*/
 .register-page .register-banner {
   background-position: 100%;
+  padding-left: 30px;
+  padding-right: 30px;
 }
 
 .register-page .text-bottom {
@@ -2117,7 +2119,7 @@ td.active {
 
 .offers-page h4 {
   background: #222;
-  /*color: #FFF;*/
+  color: #FFF;
   padding: 13px;
   margin: 0;
   font-size: 16px;
@@ -2792,7 +2794,7 @@ td, tr {
     max-width: 1170px;
   }
   .learning-center.learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(3n) {
-    margin-right: 0;
+    /*margin-right: 0;*/
   }
 }
 
@@ -2873,9 +2875,9 @@ td, tr {
     margin: 10px 2px 0 2px;
   }
   .learning-center .learning-topics .l-topic-btns .all-buttons a, .learning_topic_single .learning-topics .l-topic-btns .all-buttons a {
-    max-width: 130px;
-    min-width: 130px;
-    width: 130px;
+    max-width: 122px;
+    min-width: 122px;
+    width: 122px;
   }
   .learning-center .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n), .learning_topic_single .learning-topics .l-topic-btns .btns-green-blue a:nth-of-type(4n) {
     margin-right: 10px;
