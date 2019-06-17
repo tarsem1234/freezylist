@@ -166,7 +166,7 @@
                                         <img src="{{ asset('/storage/site-images/Timeshare Exchange Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">VRBO/Timeshare</button>
+                                                <button class="text-button">VRBO/ Timeshare</button>
                                             </div>
                                         </div>
                                     </div>                             

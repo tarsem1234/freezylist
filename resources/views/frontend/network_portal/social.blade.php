@@ -17,6 +17,7 @@
         </div>
     </div>
         <div class="container">
+            <div class="row">
             <div class="col-md-12">
                 <div id="form_text_main">
                     <div class="row">
@@ -131,6 +132,7 @@
 
                 </div><!-- col-md-12 -->
             </div><!-- row -->
+        </div>
         </div>
 </div>
 <?php if (isset($search) && count($search)>0) { ?>

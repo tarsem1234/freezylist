@@ -589,10 +589,7 @@ body {
   background-image: url("/storage/site-images/landing-page.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-  position: relative;
-  overflow: hidden;
-  padding-top: 50px;
-  margin-bottom: -2px;
+  background-color: #262626;
 }
 
 .bg-img .img-landing-page {
@@ -651,7 +648,7 @@ body {
 
 @media screen and (max-width: 1200px) {
   .bg-img {
-    padding: 50px 0px;
+    /*padding:50px 0px;*/
   }
   .bg-img .jquery-carousel .carousel .slides {
     -webkit-transform: scale(0.9);
@@ -1192,7 +1189,7 @@ body {
 .listing .container .text-button {
   background: #25bbe2;
   color: #fff;
-  padding: 5px 20px !important;
+  padding: 5px 15px !important;
   font-size: 14px;
   border: 1px solid #25bbe2;
   border-radius: 5px;
@@ -1303,10 +1300,10 @@ body {
 }
 
 .bg-img {
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  margin-bottom: auto;
-  padding-top: auto;
+  /*	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	margin-bottom:auto;
+        padding-top:auto;	*/
 }
 
 .bg-img .jquery-carousel {

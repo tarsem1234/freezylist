@@ -285,6 +285,7 @@ ul.pagination {
     display: inline-block;
 }
 
+
 @media screen and (max-width: 767px) {
     label {
         margin-top: 5px;
@@ -687,6 +688,10 @@ table td.detail-max {
 }
 
 @media screen and (max-width: 767px) {
+    #form_text_main {
+        padding-bottom: 15px;
+    }
+    
     form {
         .upload-img-area{
             .new-img-area {
@@ -747,6 +752,12 @@ table td.detail-max {
     }
 }
 
+@media(width: 768px){
+    .sidebar{
+      .navbar-default{.navbar-toggle-dashboard{display:none !important;}}   
+    } 
+}
+
 
 /*Static CSS Start*/
 .w-100{width:100%;}
@@ -779,5 +790,9 @@ label {
 	color: #fff;
 	background-color: #538db0;
 	border-color: #3d6983;
+}
+
+.btn-search:hover {
+    color: #636b6f !important;
 }
 /*Static CSS End*/

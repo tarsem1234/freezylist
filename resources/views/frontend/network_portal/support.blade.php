@@ -18,6 +18,7 @@
     </div>
     <div class="">
         <div class="container">
+            <div class="row">
             <div class="col-md-12">
                 <div id="form_text_main">
                     <div class="row">
@@ -63,6 +64,7 @@
                     </div>                
                 </div><!-- panel -->
             </div><!-- col-md-12 -->
+        </div>
             <div class="form-field-input">
                 <div class="col-lg-12">
                     {{ Form::open(['route' => 'frontend.searched.supportnetwork', 'method'=>'get', 'class' => 'form-horizontal']) }}
