@@ -906,21 +906,32 @@ class ContractToolBuyerController extends Controller
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
 //dd($offer);
-//        $signatureNew = new Signature;
-//        $signatureNew->offer_id = $offerArray['offer_id'];
-//        $signatureNew->user_id = Auth::id();
-//        $signatureNew->signature_type = $type;
-//        $signatureNew->ip = $ip;
-//        $signatureNew->signature = $signature;
+
+        $signatureNew = new Signature;
+        $signatureNew->offer_id = $offerArray['offer_id'];
+        $signatureNew->user_id = Auth::id();
+        $signatureNew->signature_type = $type;
+        $signatureNew->ip = $ip;
+        $signatureNew->signature = $signature;
 
         if ($signatureNew->save()) {
-        $signature = new \App\Models\UsersConditionalData();
-        $signature->offer_id = $offerArray['offer_id'];
-        $signature->user_id = Auth::id();
-//        $signatureNew->signature_type = $type;
+//        echo $firstName= $offer->user_profile->first_name;die;
+//        $middleName= $offer->user_profile->middle_name;
+//        $lastName = $offer->user_profile->last_name;
+//        $fullName = $firstName.''.$middleName.''.$lastName;
+        $customsignature = new \App\Models\UsersConditionalData();
+        $customsignature->offer_id = $offerArray['offer_id'];
+        $customsignature->sender_id = Auth::id();
+        $customsignature->owner_id = $offer->owner_id;
+        $customsignature->buyer_fullname = $signature;
+        $customsignature->seller_fullname = $offer->seller->user_profile->electronic_signature;
 //        $signatureNew->ip = $ip;
-        $signature->signature = $signature;
-        $signature->save();
+        $customsignature->buyer_signature = $signature;
+        $customsignature->seller_signature = $offer->seller->user_profile->electronic_signature;
+        $customsignature->save();
+//        if($customsignature->save()){
+//            
+//        }
             if ($agrementSigned == TRUE) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                 ->where('buyer_signature', config('constant.offer_signature.false'))
@@ -931,7 +942,7 @@ class ContractToolBuyerController extends Controller
                             }, 'signatures' => function($signQuery) {
                                 $signQuery->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
                             }])->first(['id', 'property_id', 'sender_id', 'owner_id', 'buyer_signature']);
-dd($offer);
+//dd($offer);
                 if (!empty($offer)) {
                     if ($offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.No')) {
                         $this->_updateAgrementStatus($offer->id);

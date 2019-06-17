@@ -14,53 +14,46 @@ use App\Notifications\Frontend\Auth\RecieverNeedsLogin;
 use App\Notifications\Frontend\Auth\SenderNeedsRegistration;
 use Auth;
 
-class SignerController extends Controller
-{
+class SignerController extends Controller {
 
-    public function index()
-    {
+    public function index() {
         $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with([
-                'invited_users' => function($query) {
-                    $query->with('user_profile', 'business_profile');
-                }])->paginate(config('constant.common_pagination'));
+                    'invited_users' => function($query) {
+                        $query->with('user_profile', 'business_profile');
+                    }])->paginate(config('constant.common_pagination'));
 
 //        dd($signers);
         return view('frontend.signer.index', compact('signers'));
     }
 
-    public function create()
-    {
+    public function create() {
 
         return view('frontend.signer.create');
     }
 
-    public function signStore(Request $request)
-    {
+    public function signStore(Request $request) {
 //        dd($request->all());
-        $this->validate($request,
-            [
+        $this->validate($request, [
             'name' => 'required',
             'email' => 'required|email',
         ]);
-        $exists         = User::where('email', $request->email)->with('roles')->first();
-        $ifNewUser      = true;
+        $exists = User::where('email', $request->email)->with('roles')->first();
+        $ifNewUser = true;
         $ifSignerExists = null;
         if ($exists) {
-            $ifNewUser      = false;
-            $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id',
-                    $exists->id)->first();
+            $ifNewUser = false;
+            $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id', $exists->id)->first();
         }
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
         }
 //        dd($exists->toArray());
-        if ($exists && $exists->id != Auth::id() && Auth::check() && $exists->roles[0]->name
-            == 'User') {
+        if ($exists && $exists->id != Auth::id() && Auth::check() && $exists->roles[0]->name == 'User') {
             $this->_storeSigner($exists);
-            $newUser                    = new User();
-            $newUser->email             = $exists->email;
+            $newUser = new User();
+            $newUser->email = $exists->email;
             $newUser->confirmation_code = $exists->confirmation_code;
-            $newUser->created_at        = $exists->created_at;
+            $newUser->created_at = $exists->created_at;
 //                $newUser->email = $request->email;
             if ($exists->status == 0) {
                 $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
@@ -68,66 +61,69 @@ class SignerController extends Controller
                 $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
             }
 
-            return redirect()->route('frontend.signer.index')->with('flash_success',
-                    'Signer saved successfully.');
+            return redirect()->route('frontend.signer.index')->with('flash_success', 'Signer saved successfully.');
         }
 
-        return redirect()->route('frontend.signer.index')->with('flash_success',
-                'Already sent.');
+        return redirect()->route('frontend.signer.index')->with('flash_success', 'Already sent.');
     }
 
     //    create Signer
-    private function _createUser($request, $ifNewUser)
-    {
-        $user                    = new User();
-        $user->first_name        = $request->name;
-        $user->status            = config('constant.inverse_signer_status.Inactive');
-        $user->email             = $request->email;
+    private function _createUser($request, $ifNewUser) {
+        $user = new User();
+        $user->first_name = $request->name;
+        $user->status = config('constant.inverse_signer_status.Inactive');
+        $user->email = $request->email;
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
-        $user->save();
-        $user->attachRole(config('constant.inverse_user_type.User'));   //assign user role
+        if ($user->save()) {
+            $userProfile = new UserProfile;
+                $userProfile->user_id = $user->id;
+                $userProfile->full_name = $request->name;
+                $userProfile->first_name = $request->first_name;
+                $userProfile->middle_name = $request->middle_name;
+                $userProfile->last_name =  $request->last_name;
+                $userProfile->electronic_signature = $request->first_name .' '.$request->middle_name .' '.$request->last_name;
+//                    $user->secure_code = $data['phone_no'];
+                if ($userProfile->save()) {
+                    $user->attachRole(config('constant.inverse_user_type.User'));   //assign user role
+                }
+            }
+
 //        if ($ifNewUser) {
 //            $user->notify(new SenderNeedsRegistration($user->confirmation_code));
 //        }
-        return $user;
-    }
+            return $user;
+        }
 
-    private function _storeSigner($exists)
-    {
-        $signer                  = new Signer();
-        $signer->from_user_id    = Auth::id();
+    private function _storeSigner($exists) {
+        $signer = new Signer();
+        $signer->from_user_id = Auth::id();
         $signer->invited_user_id = $exists->id;
         $signer->save();
 
         return $signer;
     }
 
-    public function resendActivation($id)
-    {
+    public function resendActivation($id) {
         if (Auth::check() && $id) {
             $ifExists = User::find($id);
 
             if ($ifExists) {
                 $input['confirmation_code'] = md5(uniqid(mt_rand(), true));
                 User::where('id', $id)->update($input);
-                $user                       = new User();
-                $user->email                = $ifExists->email;
+                $user = new User();
+                $user->email = $ifExists->email;
                 $user->notify(new SenderNeedsConfirmation($input['confirmation_code']));
 
-                return redirect()->route('frontend.signer.index')->with('flash_success',
-                        'The activation email send successfully.');
+                return redirect()->route('frontend.signer.index')->with('flash_success', 'The activation email send successfully.');
             }
 
-            return redirect()->route('frontend.signer.index')->with('flash_success',
-                    'The activation email failed.');
+            return redirect()->route('frontend.signer.index')->with('flash_success', 'The activation email failed.');
         }
 
-        return redirect()->route('frontend.index')->with('flash_success',
-                'Something went wrong, please try later.');
+        return redirect()->route('frontend.index')->with('flash_success', 'Something went wrong, please try later.');
     }
 
-    public function accountConfirm($token)
-    {
+    public function accountConfirm($token) {
         if ($token) {
             $isConfirmed = User::where('confirmation_code', $token)->first();
 
@@ -137,80 +133,70 @@ class SignerController extends Controller
             }
 
             if ($isConfirmed) {
-                $input['status']    = config('constant.inverse_signer_status.Active');
+                $input['status'] = config('constant.inverse_signer_status.Active');
                 $input['confirmed'] = 1;
                 User::where('id', $isConfirmed->id)->update($input);
 
-                return redirect()->route('frontend.auth.login')->with('flash_success',
-                        'Signer activation successfully.');
+                return redirect()->route('frontend.auth.login')->with('flash_success', 'Signer activation successfully.');
             }
 
-            return redirect()->route('frontend.signer.index')->with('flash_success',
-                    'Signer activation failed.');
+            return redirect()->route('frontend.signer.index')->with('flash_success', 'Signer activation failed.');
         }
-        return redirect()->route('frontend.index')->with('flash_success',
-                'Token missing, please try later.');
+        return redirect()->route('frontend.index')->with('flash_success', 'Token missing, please try later.');
     }
 
-    public function signerView($id)
-    {
+    public function signerView($id) {
         if (Auth::check() && $id) {
 
             $user = User::where('id', $id)->with('lerning_points')
-                    ->with(['user_profile' => function($query) {
-                            $query->with('user_interests');
-                        }, 'business_profile'])->first();
-            $network = Network::where('from_user_id', Auth::id())->where('to_user_id',
-                    $id)->first();
+                            ->with(['user_profile' => function($query) {
+                                    $query->with('user_interests');
+                                }, 'business_profile'])->first();
+            $network = Network::where('from_user_id', Auth::id())->where('to_user_id', $id)->first();
 
 //            dump($user->toArray());
 //            dd($network->toArray());
-            return view('frontend.signer.user_details',
-                compact('user', 'network'));
+            return view('frontend.signer.user_details', compact('user', 'network'));
         }
-        return redirect()->route('frontend.index')->with('flash_success',
-                'Something went wrong, please try later.');
+        return redirect()->route('frontend.index')->with('flash_success', 'Something went wrong, please try later.');
     }
 
-    public function deleteSigner($id)
-    {
+    public function deleteSigner($id) {
         if ($id && Auth::check()) {
             if (Signer::where('id', $id)->delete()) {
 
-                return redirect()->route('frontend.signer.index')->with('flash_success',
-                        'Signer deleted successfully.');
+                return redirect()->route('frontend.signer.index')->with('flash_success', 'Signer deleted successfully.');
 //            return response()->json(['success' => true, 'message' => 'Signer deleted successfully'],
 //                    200);
             }
         }
 
-        return redirect()->route('frontend.signer.index')->with('flash_success',
-                'Signer Deletion Failed.');
+        return redirect()->route('frontend.signer.index')->with('flash_success', 'Signer Deletion Failed.');
 //        return response()->json(['success' => true, 'message' => 'Signer Deletion Failed'],
 //                500);
     }
 
-    public function contractToolSigner(Request $request)
-    {
-        $this->validate($request,
-            [
+    public function contractToolSigner(Request $request) {
+//        dd($request);
+        $this->validate($request, [
             'name' => 'required',
             'email' => 'required|email',
+            'first_name' => 'required',
+            'middle_name' => 'required',
+            'last_name' => 'required',
         ]);
-        $exists         = User::where('email', $request->email)->with('roles',
-                'user_profile', 'business_profile')->first();
-        $ifNewUser      = true;
+        $exists = User::where('email', $request->email)->with('roles', 'user_profile', 'business_profile')->first();
+        $ifNewUser = true;
         $ifSignerExists = null;
         if ($exists) {
-            $ifNewUser      = false;
-            $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id',
-                    $exists->id)->first();
+            $ifNewUser = false;
+            $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id', $exists->id)->first();
         }
         if ($ifSignerExists) {
             $exists->notify(new SenderNeedsRegistration($exists->confirmation_code));
 
             return response()->json(['message' => 'You already added the signer. Plese use other email.',
-                    'success' => false], 500);
+                        'success' => false], 500);
         }
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
@@ -218,10 +204,10 @@ class SignerController extends Controller
 //        dd($exists->toArray());
         if ($exists && $exists->id != Auth::id() && $exists->roles[0]->name == 'User') {
             $this->_storeSigner($exists);
-            $newUser                    = new User();
-            $newUser->email             = $exists->email;
+            $newUser = new User();
+            $newUser->email = $exists->email;
             $newUser->confirmation_code = $exists->confirmation_code;
-            $newUser->created_at        = $exists->created_at;
+            $newUser->created_at = $exists->created_at;
 //                $newUser->email = $request->email;
             if ($exists->status == 0) {
                 $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
@@ -230,12 +216,12 @@ class SignerController extends Controller
             }
 
             $signers = Signer::where('from_user_id', Auth::id())->has('invited_users')->with(['invited_users' => function($query) {
-                        $query->with('user_profile', 'business_profile');
-                    }])->get();
-            return response()->json(['success' => true, 'signers' => $signers],
-                    200);
+                            $query->with('user_profile', 'business_profile');
+                        }])->get();
+            return response()->json(['success' => true, 'signers' => $signers], 200);
         }
 
         return response()->json(['signers' => ''], 500);
     }
+
 }
