@@ -893,10 +893,11 @@ class ContractToolBuyerController extends Controller
 
     private function _savesignature($request, $offerArray, $ip, $signature, $type, $agrementSigned = FALSE)
     {
+       
         $offer = SaleOffer::where('id',$offerArray['offer_id'])
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property', 'saleAgreement', 'sale_counter_offers' => function($query) {
+                        })->with(['property', 'saleAgreement', 'sellerQuestionnaire','sale_counter_offers' => function($query) {
                         $query->latest();
                     }, 'signatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
@@ -904,9 +905,24 @@ class ContractToolBuyerController extends Controller
                     }, 'seller' => function($sellerQuery) {
                         $sellerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile']);
-                    }])->first();
-//dd($offer);
+                    }
+//                                            ->where('user_id', Auth::id())
+//                                             ->where('offfer_id', $offerArray['offer_id']);
+                    ])->first();
+                    dd($offer);
+//              $getPartners = DB::table('SellerQuestionnaire')->select('id', 'partners')->where('user_id', Auth::id())->where('offfer_id',$offerArray['offer_id'])->first();
+      
 
+              //get architecture data and images using property id for taking the backup
+              $getPropertyData = Property::with(array('architechture'=>function($query)
+                                {
+                                $query->select('property_id','school_district_id','school_id','home_type','beds','baths','plot_size','home_size','describe_your_home','year_built','HOA_dues','total_rooms','stories','garage_capacity','additional_features','basement');
+                                },'images'=>function($query)
+                                {
+                                 $query->select('property_id','image');
+                                },'additional_information','saleOffer'
+                                ))->where(['id'=>$offer->property->id])->first();
+               dd($getPropertyData);
         $signatureNew = new Signature;
         $signatureNew->offer_id = $offerArray['offer_id'];
         $signatureNew->user_id = Auth::id();
@@ -915,23 +931,81 @@ class ContractToolBuyerController extends Controller
         $signatureNew->signature = $signature;
 
         if ($signatureNew->save()) {
-//        echo $firstName= $offer->user_profile->first_name;die;
-//        $middleName= $offer->user_profile->middle_name;
-//        $lastName = $offer->user_profile->last_name;
-//        $fullName = $firstName.''.$middleName.''.$lastName;
+//        dd($SignatureExist);
+         // check if property id already exist in backup tables then no need to take backups.
+        if(!(UsersConditionalData()::where('offer_id', '=', $offerArray['offer_id'])->exists())){
         $customsignature = new \App\Models\UsersConditionalData();
         $customsignature->offer_id = $offerArray['offer_id'];
         $customsignature->sender_id = Auth::id();
         $customsignature->owner_id = $offer->owner_id;
         $customsignature->buyer_fullname = $signature;
         $customsignature->seller_fullname = $offer->seller->user_profile->electronic_signature;
-//        $signatureNew->ip = $ip;
         $customsignature->buyer_signature = $signature;
         $customsignature->seller_signature = $offer->seller->user_profile->electronic_signature;
-        $customsignature->save();
-//        if($customsignature->save()){
-//            
-//        }
+        
+        if($customsignature->save()){
+//            save data in property conditional data table for backup purpose
+            $propertyData = new \App\Models\PropertyConditionalData();
+            $propertyData->user_id = $offer->property->user_id;
+            $propertyData->property_id = $offer->property->id;
+            $propertyData->state_id = $offer->property->state_id;
+            $propertyData->property_name = $offer->property->property_name;
+            $propertyData->property_type= $offer->property->property_type;
+            $propertyData->street_address = $offer->property->street_address;
+            $propertyData->city_id = $offer->property->city_id;
+            $propertyData->county_id = $offer->property->county_id;
+            $propertyData->zip_code_id = $offer->property->zip_code_id;
+            $propertyData->townhouse_apt = $offer->property->townhouse_apt;
+            $propertyData->latitude = $offer->property->latitude;
+            $propertyData->longitude = $offer->property->longitude;
+            $propertyData->price = $offer->property->price;
+            $propertyData->virtual_tour_url = $offer->property->virtual_tour_url;
+            $propertyData->pets = $offer->property->pets;
+            $propertyData->lease_term = $offer->property->lease_term;
+            $propertyData->display_phone = $offer->property->display_phone;
+            $propertyData->agree = $offer->property->agree;
+            $propertyData->status = $offer->property->status;
+            $propertyData->lead_based = $offer->property->lead_based;
+            $propertyData->lead_based_report = $offer->property->lead_based_report;
+            $propertyData->back_to_market_date = $offer->property->back_to_market_date;
+            if($propertyData->save()){
+            $getArchitectureData = $getPropertyData->architechture;
+//            dd($getArchitectureData['school_district_id']);
+            $getImagesData=$getPropertyData->images;
+            $getAdditionalData=$getPropertyData->additional_information;
+          
+            // save data in property architecture and property images conditional data table for backup purpose
+                $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
+                $propertyArchitecture->property_id = $offer->property->id;
+                $propertyArchitecture->school_district_id = $getArchitectureData['school_district_id']; 
+                $propertyArchitecture->school_id = $getArchitectureData['school_id'];
+                $propertyArchitecture->home_type = $getArchitectureData['home_type'];
+                $propertyArchitecture->beds = $getArchitectureData['beds'];
+                $propertyArchitecture->baths = $getArchitectureData['baths'];
+                $propertyArchitecture->plot_size = $getArchitectureData['plot_size'];
+                $propertyArchitecture->home_size = $getArchitectureData['home_size'];
+                $propertyArchitecture->describe_your_home = $getArchitectureData['describe_your_home'];
+                $propertyArchitecture->year_built = $getArchitectureData['year_built'];
+                $propertyArchitecture->year_updated = $getArchitectureData['year_updated'];
+                $propertyArchitecture->HOA_dues = $getArchitectureData['HOA_dues'];
+                $propertyArchitecture->total_rooms = $getArchitectureData['total_rooms'];
+                $propertyArchitecture->stories = $getArchitectureData['stories'];
+                $propertyArchitecture->basement = $getArchitectureData['basement'];
+                $propertyArchitecture->garage_capacity = $getArchitectureData['garage_capacity'];
+                $propertyArchitecture->additional_features = $getArchitectureData['additional_features'];
+                if($propertyArchitecture->save()){
+                   if (isset($getAdditionalData)) {
+                        foreach ($getAdditionalData as $information) {
+                            //Save additional information into property additional conditional table for backup
+                            $additionalInfo = new \App\Models\PropertyAdditionalConditionalData();
+                            $additionalInfo->additional_information_id = $information['pivot']['additional_information_id'];
+                            $additionalInfo->property_id = $offer->property->id;
+                            $additionalInfo->save();
+                        }
+                    }
+                }
+            }
+        }
             if ($agrementSigned == TRUE) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                 ->where('buyer_signature', config('constant.offer_signature.false'))
@@ -962,6 +1036,7 @@ class ContractToolBuyerController extends Controller
         }
 
         return response(['success' => false], 500);
+    }
     }
 
     private function _updateAgrementStatus($offerId)
