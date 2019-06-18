@@ -194,6 +194,15 @@ body {
                 margin-top: 10px;
             }
         }
+        .contact-page {
+            .location{
+                .left-div, .contact-page .location {
+                    .right-div {
+                        padding: 20px;
+                     }
+                }
+            }
+        } 
     }
 
     @media screen and (max-width: 767px) {

@@ -20,6 +20,7 @@
         </div>
     </div>
     <div class="container location">
+        <div class="row">
             <div class="col-sm-6 col-md-6">
                 <div class="left-div">             
                     <div class="icon-text">
@@ -37,9 +38,11 @@
                         <p>info@freezylist.com</p>                       
                     </div>
                 </div>
-            </div>       
+            </div>    
+        </div>
     </div>
         <div class="container">
+            <div class="row">
             <div class="col-md-12">
                 <div id="form_text_main">
                     <div class="row">
@@ -90,6 +93,7 @@
                     </div><!-- panel body -->
                 </div><!-- panel -->
             </div><!-- col-md-12 -->
+        </div>
         </div><!-- con-md-12 -->
 </div>
 @endsection
