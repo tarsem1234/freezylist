@@ -80,7 +80,7 @@
                         <label>3. Interested In Extending Your Search Area? <span class="search-diff-color">(Not Available When Searching By County)</span></label>
                     </div>
                     <div class="col-sm-12 col-xs-12 nested-div">
-                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 formItem">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
                                     <option value="">Miles of zip</option>
@@ -92,6 +92,7 @@
                             </div>
                         </div>
                     </div>
+                    
                     <div class="col-sm-12 col-xs-12 nested-div formItem less-filter">
                         <label>Advanced Filters (Optional)</label>
                     </div>
@@ -144,7 +145,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-5 col-sm-6 formItem less-filter">
+                        <div class="col-lg-3 col-md-3 col-sm-4 formItem less-filter">
                             <div class="form-content">
                                 <input type="text" name="street_address" id="street_address" class="form-control" placeholder="Search By Street Address">
                             </div>
@@ -255,9 +256,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
-                        <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
+                        
+                         <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                             <div class="col-sm-12">
                                 <div class="row">
                                     <label class="search-diff-color">Property Age</label>
@@ -274,6 +274,10 @@
                                 </div>
                             </div>
                         </div>
+                        
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
+                       
                         <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                             <div class="col-sm-12">
                                 <div class="row">

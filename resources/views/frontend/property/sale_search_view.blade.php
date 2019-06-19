@@ -84,7 +84,7 @@
                         <label>3. Interested In Extending Your Search Area? <span class="search-diff-color">(Not Available When Searching By County)</span></label>
                     </div>
                     <div class="col-sm-12 col-xs-12 nested-div">
-                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 formItem">
+                        <div class="col-lg-3 col-md-3 col-sm-3 col-xs-6 formItem">
                             <div class="formField">
                                 <select class="form-control" name="radius" id="radius">
                                     <option value>Miles of zip</option>
@@ -148,7 +148,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-3 col-md-5 col-sm-6 formItem less-filter">
+                        <div class="col-lg-3 col-md-3 col-sm-4 formItem less-filter">
                             <div class="form-content">
                                 <input type="text" name="street_address" id="street_address" class="form-control" placeholder="Search By Street Address">
                             </div>
@@ -258,15 +258,15 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-12 col-xs-12 nested-div less-filter">
+                      </div>
+                                               
+                      <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                         <div class="col-sm-12">
                             <div class="row">
                                 <label class="search-diff-color">Property Age</label>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
+                        <div class="formItem less-filter">
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem less-filter built-year-from">
                                 <div class="form-content formField">
                                     <input type="text" pattern="\d*" maxlength="4" class="form-control" id="builtYear" name="builtYear" value="{{$data['builtYear']??""}}" placeholder="Year Built (From)">
@@ -279,6 +279,13 @@
                             </div>
                         </div>
                     </div>
+                        
+                        
+                        
+                        
+                          
+                    </div>
+                  
                     <div class="col-sm-12 col-md-12 btn-search">
                         <button type="submit" class="btn" id="search_loc">Search</button>
                     </div>
