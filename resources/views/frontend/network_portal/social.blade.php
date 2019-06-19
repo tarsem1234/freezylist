@@ -121,11 +121,12 @@
                                 </div>
                             </div>
                             
-                            <div class="col-md-3 col-sm-3 col-xs-12">
+                            <div class="col-sm-12 col-md-12 btn-search">
                                 <div class="formField btns-green-blue mr-top">
-                                    <input type="submit" class="btn btn-primary button btn-blue w-100" name="submit" id="inputbutton" value="Search">
+                                    <input type="submit" class="btn btn-primary button btn-blue" name="submit" id="inputbutton" value="Search">
                                 </div>
                             </div>
+                            
                         </div>
                         {{ Form::close() }}
                     </div>

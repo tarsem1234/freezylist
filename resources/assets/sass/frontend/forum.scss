@@ -278,7 +278,7 @@
         padding: 25px;
         background: #FFFF;
         width: 100%;
-        display: inline-block;  
+        display: inline-block !important;  
     }
     .form-control {
         resize: none;
@@ -395,6 +395,7 @@
 @media screen and (max-width: 767px) { 
     .form-field-input {
         margin: 30px 0px;
+        padding-bottom: 50px;
     }
     .user-div {
         h1 {

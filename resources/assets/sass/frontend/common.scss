@@ -152,6 +152,7 @@ ul.pagination {
             
         }
     }
+    
 }
 .small-buttons, .modal-dialog{
     .btns-green-blue{
@@ -689,9 +690,8 @@ table td.detail-max {
 
 @media screen and (max-width: 767px) {
     #form_text_main {
-        padding-bottom: 15px;
+        padding-bottom: 60px;
     }
-    
     form {
         .upload-img-area{
             .new-img-area {
@@ -749,7 +749,7 @@ table td.detail-max {
     .mx-0 {
         margin-left: 15px !important;
         margin-right: 15px !important;
-    }
+    } 
 }
 
 @media(width: 768px){
@@ -795,4 +795,24 @@ label {
 .btn-search:hover {
     color: #636b6f !important;
 }
+.network-portal .btn-search .btn {
+    margin: 0 auto;
+    display: block;
+    padding: 14px 91px;
+    font-size: 13px;
+}
+   .search-property-row{
+        .nested-div{
+          .col-lg-4.formItem.less-filter {
+                padding-right: 0;
+            }  
+        }
+    }
+    .vacation-rental {
+        .nested-div{
+          .col-lg-4.formItem.less-filter {
+                padding-right: 15px;
+            }  
+        }
+    }
 /*Static CSS End*/
