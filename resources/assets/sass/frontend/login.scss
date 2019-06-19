@@ -195,6 +195,13 @@
         }
     }   
 } 
+
+@media(min-width:991px) and (max-width:1200px){
+    .login-page .panel {
+        min-width: 100%;
+    }
+}
+
 @media screen and (max-width: 580px) {    
     .login-page{ 
         .panel {

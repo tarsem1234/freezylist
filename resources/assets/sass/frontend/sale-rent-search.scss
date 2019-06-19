@@ -452,7 +452,7 @@ body {
                     clear:both;
                     .nested-div {
                         .built-year-from,.booking-date {
-                            padding-bottom: 21px;
+                            /*padding-bottom: 21px;*/
                         }
                     }
                     .btn-search {
@@ -788,6 +788,7 @@ body {
                             img {
                                 width: 100%;
                                 height: 300.16px;
+                                object-fit: cover;
                             }
                         }
                         .image-div.images:hover:after {

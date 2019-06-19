@@ -152,6 +152,7 @@ ul.pagination {
             
         }
     }
+    
 }
 .small-buttons, .modal-dialog{
     .btns-green-blue{
@@ -691,7 +692,6 @@ table td.detail-max {
     #form_text_main {
         padding-bottom: 60px;
     }
-    
     form {
         .upload-img-area{
             .new-img-area {
@@ -749,7 +749,7 @@ table td.detail-max {
     .mx-0 {
         margin-left: 15px !important;
         margin-right: 15px !important;
-    }
+    } 
 }
 
 @media(width: 768px){
@@ -801,4 +801,18 @@ label {
     padding: 14px 91px;
     font-size: 13px;
 }
+   .search-property-row{
+        .nested-div{
+          .col-lg-4.formItem.less-filter {
+                padding-right: 0;
+            }  
+        }
+    }
+    .vacation-rental {
+        .nested-div{
+          .col-lg-4.formItem.less-filter {
+                padding-right: 15px;
+            }  
+        }
+    }
 /*Static CSS End*/

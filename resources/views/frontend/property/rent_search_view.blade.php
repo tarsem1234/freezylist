@@ -97,6 +97,7 @@
                         <label>Advanced Filters (Optional)</label>
                     </div>
                     <div class="col-sm-12 col-xs-12 nested-div">
+                       
                         <div class="col-lg-2 col-md-3 col-sm-4 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="beds" id="beds">
@@ -150,7 +151,8 @@
                                 <input type="text" name="street_address" id="street_address" class="form-control" placeholder="Search By Street Address">
                             </div>
                         </div>
-                    </div>
+                    
+                </div>
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
                         <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
                         <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">
@@ -262,7 +264,7 @@
                                 <div class="row">
                                     <label class="search-diff-color">Property Age</label>
                                 </div>
-                            </div>
+                            </div>                             
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem less-filter built-year-from">
                                 <div class="form-content formField">
                                     <input type="text" pattern="\d*" maxlength="4" class="form-control" name="builtYear" value="{{$data['builtYear']??""}}" placeholder="Year Built (From)">
@@ -273,8 +275,7 @@
                                     <input type="text" pattern="\d*" maxlength="4" class="form-control" name="builtmax" value="{{$data['builtmax']??""}}" placeholder="Year Built (To)">
                                 </div>
                             </div>
-                        </div>
-                        
+                        </div>                        
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
                        

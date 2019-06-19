@@ -103,7 +103,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-5 col-md-6 col-sm-6 col-xs-6 formItem">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem">
                                     <div class="select formField">
                                         <label>
                                             (Optional). Narrow Your US Vacation Search Results
@@ -118,7 +118,7 @@
 
                         
                         
-                        <div class="col-lg-6 col-md-6 col-sm-8">
+                        <div class="col-lg-6 col-md-6 col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12 less-filter">
                                     <label>Advanced Filters (Optional)</label>
@@ -158,12 +158,12 @@
                             </div>
                         </div>
 
-                        <div class="col-lg-6 col-md-6 col-sm-4">
+                        <div class="col-lg-2 col-md-2 col-sm-4 col-xs-12">
                             <div class="row">
                                 <div class="col-sm-12 less-filter">
                                     <label class="search-diff-color">Availability</label>
                                 </div>
-                                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 formItem less-filter booking-date">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 formItem less-filter booking-date">
                                     <div class="select formField">
                                         <input type="text" class="form-control" name="book" id="booking-datepicker" value="" placeholder="Beginning Travel Date">
                                     </div>
@@ -171,6 +171,8 @@
                             </div>
                         </div>
 
+                        <div class="col-lg-4 col-md-4 col-sm-8 col-xs-12">
+                            <div class="row">
                         <div class="col-sm-12 less-filter">
                             <label class="search-diff-color">
                                 Price Range
@@ -178,7 +180,7 @@
                         </div>
                         <div class="col-sm-12">
                             <div class="row">
-                                <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 formItem less-filter">
                                     <div class="select formField">
                                         <select class="form-control" name="pricefrom" id="pricefrom">
                                             <option value selected ="selected">Min Price</option>
@@ -193,7 +195,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 formItem less-filter">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 formItem less-filter">
                                     <div class="select formField">
                                         <select class="form-control" name="priceto" id="priceto">
                                             <option value selected ="selected">Max Price</option>
@@ -211,6 +213,10 @@
                                 </div>
                             </div>
                         </div>
+                        </div>
+                        </div>
+                        
+                        
                     </div>
                     <div class="col-sm-12 col-xs-12 btn-search">
                         <button type="submit" class="btn">Search</button>
