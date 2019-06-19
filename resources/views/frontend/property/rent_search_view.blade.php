@@ -366,7 +366,7 @@
                     <img src="{{ asset("storage/site-images/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
                 <div class="price">
-                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$srch->price??"NA"}}</p>
+                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$srch->price??"NA"}}</span></p>
                 </div>
                 <div class="more-info">
                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
@@ -936,6 +936,7 @@ function hideInfoBox(id){
     $('#infobox-'+id).hide();
     $('#infobox-'+id).parent('.infoBox').hide();
 }
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 
 @endsection
