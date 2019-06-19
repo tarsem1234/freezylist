@@ -83,14 +83,14 @@
                                                         <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$property->bathrooms)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$property->price??'NA'}}</span></p>
                                                     </span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         <tr>
                                                         <td class="green">
-                                                            List Price : {{$property->price??'NA'}}
+                                                            List Price : <span class="money">{{$property->price??'NA'}}</span>
                                                         </td>
                                                         <td class="black">
                                                             <a href="{{ route('frontend.vacationDetails',$property->id) }}">PREVIEW LISTING</a>
@@ -131,6 +131,9 @@
 </div><!--dashboard-->
 @endsection
 @section('after-scripts')
+</script>
+<script>
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection
 

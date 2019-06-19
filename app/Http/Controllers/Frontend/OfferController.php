@@ -568,6 +568,7 @@ class OfferController extends Controller
             } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement) && $offer->saleAgreement->seller_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
                 //if sale agrement exists and all buyers has not signed the documents
                       if($offer->userConditionalData->count()>0){
+                              $message = "Please wait for your co-signer's to sign the documents.";
                       $showContractToolsButton = FALSE; 
                    }
                    else{

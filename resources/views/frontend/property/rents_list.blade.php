@@ -76,14 +76,14 @@
                                                         <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$property->architechture->baths??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i>{{$property->price??'NA'}}</p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$property->price??'NA'}}</span></p>
                                                     </span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         <tr>
                                                         <td class="green">
-                                                            List Price : {{$property->price??'NA'}}
+                                                           List Price : <span class="money">{{$property->price??'NA'}}</span>
                                                         </td>
                                                         <td class="black">
                                                             <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>
@@ -99,22 +99,19 @@
                                                     <a href="{{route('frontend.rentEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
                                                     <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
-                                                        <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Deactivate</a>
+                                                        <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Suspend Listing</a>
                                                     <?php
                                                     }
-                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.In Progress') ||
-                                                            $property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
+                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
                                                         ?>
-                                                            <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default link-button5" id="">Back To Market</a>
+                                                            <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default link-button5" id="">Activate Listing</a>
                                                     <?php } ?>
-                                                    <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && $property->propertyConditionDisclaimer &&
+                                                    <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && !empty($property->propertyConditionDisclaimer) &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0){ ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
                                                     <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && empty($property->propertyConditionDisclaimer)  &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
-                                                    <?php }elseif(isset($property->rentOffer) && $property->status == config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
-                                                        <!-- no button shown -->
                                                     <?php } ?>
 
 
@@ -156,6 +153,9 @@
 </div><!--dashboard-->
 @endsection
 @section('after-scripts')
+</script>
+<script>
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection
 

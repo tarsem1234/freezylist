@@ -383,7 +383,7 @@
                                         <p>For Rent</p>
                                     </div>
                                     <div class="col-sm-6 list-price">
-                                        <p>List Price :&nbsp;<span>${{$srch->price}}</span></p>
+                                        <p>List Price :&nbsp;<span class="money">${{$srch->price}}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -520,7 +520,7 @@
         <?php } ?>
 
     });
-
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 
 </script>
 
