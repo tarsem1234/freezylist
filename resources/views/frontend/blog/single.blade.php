@@ -18,7 +18,7 @@
     </div><!--content-wrapper-->
     <div class="blog-pics comment-page">
         <div class="container">
-            <div class="">                
+            <div class="row">                
                 <div class="col-lg-12"> 
                     <div class="">                        
                         <div class="blog-pic">

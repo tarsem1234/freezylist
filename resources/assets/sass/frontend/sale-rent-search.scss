@@ -1524,8 +1524,8 @@ body {
         .left-div-img {
             #owl-carousel {
                 img {
-                    height: auto;
-                    width: auto;
+                    /*height: auto;*/
+                    /*width: auto;*/
                 }
             }
         }
@@ -1606,8 +1606,9 @@ body {
             }
             .back-to-listings,.schedule-a-viewing {
                 padding-right: 0;
-
+                padding-left:0;
             }
+            
         }  
     }
 }
@@ -1630,7 +1631,8 @@ body {
                 width:100%;
             }
             .make-an-offer,.get-directions,.phone {
-                padding-right: 0
+                padding-right: 0;
+                padding-left:0;
             }
         }  
     }
