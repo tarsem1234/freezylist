@@ -759,24 +759,18 @@ class PropertyController extends Controller
 
         $county = County::where('id', $data['county'])->where('state_id', $state->id)->first();
 
-        $zipCode = ZipCode::where('zipcode', $data['zip'])->where('city_id', $city->id)->first();
+        $zipCode = ZipCode::where('zipcode', $data['zip'])->where('state_id', $state->id)->first();
 
         if (empty($zipCode)) {
 
-            if ($data['zip'][0] == 0) {
-                $tempZip = substr($data['zip'], 1);
-                $zipCode = ZipCode::where('zipcode', $tempZip)->where('city_id', $city->id)->first();
-            }
-
-            if (empty($zipCode)) {
                 $zipCode = new ZipCode;
                 $zipCode->city_id = $city->id;
+                $zipCode->state_id = $state->id;
+                
                 $zipCode->zipcode = $data['zip'];
                 $zipCode->type = 'PO BOX';
-            } else {
                 //updating zip code in DB which actually start with 0 in real but not the same case in present database for us cities
                 $zipCode->zipcode = $data['zip'];
-            }
             $zipCode->latitude = $data['latitude'];
             $zipCode->longitude = $data['longitude'];
             $zipCode->save();
@@ -1008,11 +1002,21 @@ class PropertyController extends Controller
         ]);
         return $this->_searchedProperty($request);
     }
-
+    /*
+     *  Function Name:-_searchedProperty
+     *  Updated Desc:- show defualt lat and long if property not exist but if should focus on that particualar state
+     *  Updated by: Charu Anand 20-6-2019
+     */
+  
     private function _searchedProperty($request)
     {
+//        dd($request);
         $data = $request->all();
         $states = State::get();
+//        get latitude and longitude for displaying 
+        $getLatLong = State::where('id',$data['state'])->first();
+        $latitude = $getLatLong->latitude;
+        $longitude = $getLatLong->longitude;
 
         $rent = false;
         $sale = false;
@@ -1183,9 +1187,9 @@ class PropertyController extends Controller
             $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(config('constant.common_pagination'));
         }
         if ($rent) {
-            return view('frontend.property.rent_search_view', compact('states', 'data'))->with(['search' => $searchResult]);
+            return view('frontend.property.rent_search_view', compact('states', 'data','latitude','longitude'))->with(['search' => $searchResult]);
         }
-        return view('frontend.property.sale_search_view', compact('states', 'data'))->with(['search' => $searchResult]);
+        return view('frontend.property.sale_search_view', compact('states', 'data','latitude','longitude'))->with(['search' => $searchResult]);
     }
 
     public function vacationSearch()
