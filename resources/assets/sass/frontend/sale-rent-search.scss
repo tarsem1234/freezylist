@@ -2026,5 +2026,11 @@ body {
 	background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(rgba(0, 0, 0, .7)));
 	background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .7));
 }
+.owl-carousel{
+    .owl-item img {
+        height: 260px;
+        object-fit: cover;
+    }   
+}
 
 /*Static CSS End*/
