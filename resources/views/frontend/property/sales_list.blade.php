@@ -15,7 +15,7 @@
                     <div class="right-dashboard-div-text">
                         <div class=""> 
                             <div class="col-md-6 col-xs-12 col-sm-6 col-lg-6 no-padding">
-                                <h4>My Sale Listings 1</h4>
+                                <h4>My Sale Listings </h4>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-12 col-lg-6 no-padding">
                                 <a href="{{route('frontend.saleCreate')}}"><button class="btn btn-primary btn-lg" id="addlisting-btn"> Add New Listing </button></a>

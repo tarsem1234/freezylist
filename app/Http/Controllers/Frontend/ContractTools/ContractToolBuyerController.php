@@ -25,6 +25,7 @@ use Session;
 use Auth;
 use Mail;
 use Carbon\Carbon;
+use App\Models\PropertyConditionalData;
 use Illuminate\Validation\Rule;
 
 class ContractToolBuyerController extends Controller
@@ -656,9 +657,11 @@ class ContractToolBuyerController extends Controller
 
     public function sdAdvisoryToBuyersAndSellers()
     {
+//        die('test');   
         $offerArray = Session::get('OFFER');
         Session::forget('lead');
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
+            
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
                                 'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
@@ -697,7 +700,15 @@ class ContractToolBuyerController extends Controller
 
             $propertyData = Session::get('PROPERTY');
             $offerArray = Session::get('OFFER');
-
+            
+            $signature = Signature::where('offer_id', $offerArray['offer_id'])->first();   
+//            check is signature exist then get the data from backup tables
+            if(!empty($signature)){
+                    $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+                                ->with('architechture', 'disclosure')->first();
+            }
+            
+            else{
             if (isset($propertyData) && $propertyData) {
                 $property = Property::where('id', $propertyData)
                                 ->with('architechture', 'disclosure')->first();
@@ -708,6 +719,7 @@ class ContractToolBuyerController extends Controller
                                 ->where('user_id', Auth::id())
                                 ->with('architechture', 'disclosure')->first();
             }
+            }
             $diffInYears = null;
             if (isset($property)) {
                 $now = Carbon::now()->year;
@@ -716,13 +728,27 @@ class ContractToolBuyerController extends Controller
 
                 $offer = null;
                 if (!empty($offerArray)) {
-                    $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                    
+                    if(!empty($signature)){
+                          $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                     ->with(['buyer.user_profile', 'buyer.business_profile',
                                         'seller.user_profile',
                                         'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
                                             $query->where('offer_id', $offerArray['offer_id'])
                                             ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
                                         }])->first();
+                                        dd($offer);
+                    }
+                    else{
+                         $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                                    ->with(['buyer.user_profile', 'buyer.business_profile',
+                                        'seller.user_profile',
+                                        'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+                                            $query->where('offer_id', $offerArray['offer_id'])
+                                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
+                                        }])->first();
+                    }
+                  
                 }
                 return view('frontend.contract_tools.sale.sign_documents.sd_disclosure_by_buyer_update', compact('diffInYears', 'property', 'offer'));
             }
@@ -903,6 +929,7 @@ class ContractToolBuyerController extends Controller
         $cobuyerArray = array();
         $coseller = array();
         $cobuyer = array();
+        $customArray2 =array();
 
         $offer = SaleOffer::where('id', $offerArray['offer_id'])
                         ->whereHas('property', function($query) {
@@ -950,7 +977,7 @@ class ContractToolBuyerController extends Controller
                 $user = User::where('id', $seller)
                                 ->with('user_profile')->first();
                 $fullName = getFullName($user);
-                $customArray2[] = array('id' => $seller, 'signature' => $user->user_profile['electronic_signature'], 'full_name' => strtolower($fullName), 'type' => $type);
+                $customArray2 = array('id' => $seller, 'signature' => $user->user_profile['electronic_signature'], 'full_name' => strtolower($fullName), 'type' => $type);
             }
         }
         //combine buyer,seller,cobuyer,coseller for saving in users conditional table
@@ -991,7 +1018,8 @@ class ContractToolBuyerController extends Controller
 
 //                 save data in property conditional data table for backup purpose
                 $propertyData = new \App\Models\PropertyConditionalData();
-                $propertyData->user_id = $offer->property->user_id;
+                $propertyData->user_id  = $offer->property->user_id;
+                $propertyData->offer_id = $offerArray['offer_id'];
                 $propertyData->property_id = $offer->property->id;
                 $propertyData->state_id = $offer->property->state_id;
                 $propertyData->property_name = $offer->property->property_name;
@@ -1022,7 +1050,7 @@ class ContractToolBuyerController extends Controller
 
                     // save data in property architecture and property images conditional data table for backup purpose
                     $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
-                    $propertyArchitecture->property_id = $offer->property->id;
+                    $propertyArchitecture->property_id = $propertyData->id;
                     $propertyArchitecture->school_district_id = $getArchitectureData['school_district_id'];
                     $propertyArchitecture->school_id = $getArchitectureData['school_id'];
                     $propertyArchitecture->home_type = $getArchitectureData['home_type'];
@@ -1042,7 +1070,7 @@ class ContractToolBuyerController extends Controller
                     if ($propertyArchitecture->save()) {
                         $propertyConditionDisclaimer = new \App\Models\PropertyDisclaimerConditionalData();
 
-                       $propertyConditionDisclaimer->property_id = $disclosureData['property_id'];
+                       $propertyConditionDisclaimer->property_id = $propertyData->id;
                         $propertyConditionDisclaimer->user_id = $disclosureData['user_id'];
                         $propertyConditionDisclaimer->property_age = $disclosureData['property_age'];
                         $propertyConditionDisclaimer->date_added = $disclosureData['date_added'];
@@ -1131,7 +1159,7 @@ class ContractToolBuyerController extends Controller
                                     //Save additional information into property additional conditional table for backup
                                     $additionalInfo = new \App\Models\PropertyAdditionalConditionalData();
                                     $additionalInfo->additional_information_id = $information['pivot']['additional_information_id'];
-                                    $additionalInfo->property_id = $offer->property->id;
+                                    $additionalInfo->property_id = $propertyData->id;
                                     $additionalInfo->save();
                                 }
                             }
