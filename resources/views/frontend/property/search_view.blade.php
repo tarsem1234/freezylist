@@ -383,7 +383,7 @@
                                         <p>For Rent</p>
                                     </div>
                                     <div class="col-sm-6 list-price">
-                                        <p>List Price :&nbsp;<span class="money">${{$srch->price}}</span></p>
+                                        <p>List Price :&nbsp;<span class="money">${{round($srch->price)??"NA"}}</span></p>
                                     </div>
                                 </div>
                             </div>

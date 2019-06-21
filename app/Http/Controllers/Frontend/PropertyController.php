@@ -763,23 +763,23 @@ class PropertyController extends Controller
 
         if (empty($zipCode)) {
 
-                $zipCode = new ZipCode;
-                $zipCode->city_id = $city->id;
-                $zipCode->state_id = $state->id;
-                
-                $zipCode->zipcode = $data['zip'];
-                $zipCode->type = 'PO BOX';
-                //updating zip code in DB which actually start with 0 in real but not the same case in present database for us cities
-                $zipCode->zipcode = $data['zip'];
+            $zipCode = new ZipCode;
+            $zipCode->city_id = $city->id;
+            $zipCode->state_id = $state->id;
+
+            $zipCode->zipcode = $data['zip'];
+            $zipCode->type = 'PO BOX';
+            //updating zip code in DB which actually start with 0 in real but not the same case in present database for us cities
             $zipCode->latitude = $data['latitude'];
             $zipCode->longitude = $data['longitude'];
             $zipCode->save();
-        } else if (!empty($zipCode) && $zipCode->updated_at == "0000-00-00 00:00:00") {
-            //updating lat long in DB to make sure they are correct in preent DB
-            $zipCode->latitude = $data['latitude'];
-            $zipCode->longitude = $data['longitude'];
-            $zipCode->save();
-        }
+        } 
+//        else if (!empty($zipCode) && $zipCode->updated_at == "0000-00-00 00:00:00") {
+//            //updating lat long in DB to make sure they are correct in preent DB
+//            $zipCode->latitude = $data['latitude'];
+//            $zipCode->longitude = $data['longitude'];
+//            $zipCode->save();
+//        }
 
         return [
             'state_id' => $state->id,
@@ -1004,20 +1004,21 @@ class PropertyController extends Controller
     }
     /*
      *  Function Name:-_searchedProperty
-     *  Updated Desc:- show defualt lat and long if property not exist but if should focus on that particualar state
+     *  Updated Desc:- show default lat and long if property not exist but if should focus on that particualar state
      *  Updated by: Charu Anand 20-6-2019
      */
   
     private function _searchedProperty($request)
     {
-//        dd($request);
         $data = $request->all();
         $states = State::get();
+//        dd($data);      
 //        get latitude and longitude for displaying 
         $getLatLong = State::where('id',$data['state'])->first();
-        $latitude = $getLatLong->latitude;
-        $longitude = $getLatLong->longitude;
-
+        if (!empty($request->state) && empty($request->zip) && empty($request->city) && empty($request->military_location) && empty($request->county) ) {
+         $latitude = $getLatLong->latitude;
+         $longitude = $getLatLong->longitude;
+        }
         $rent = false;
         $sale = false;
 
@@ -1041,30 +1042,37 @@ class PropertyController extends Controller
         $search->where('status', config('constant.inverse_property_status.Available'))->whereHas('user');
 
         if ($request->state) {
+           
             $search->where('state_id', $request->state);
         }
         if ($request->zip && !$request->radius) {
+            $getLatLong = ZipCode::where('id', $request->zip)->select('id','latitude','longitude')->first();
+            $latitude = $getLatLong->latitude;
+            $longitude = $getLatLong->longitude;
             $search->where('zip_code_id', $request->zip);
         } else if ($request->zip && $request->radius) {
-            $isZip = ZipCode::where('id', $request->zip)->select('id')->first();
+            $isZip = ZipCode::where('id', $request->zip)->select('id','latitude','longitude')->first();
             if (!$isZip) {
                 if ($rent) {
-                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$isZip->latitude,'longitude'=>$isZip->longitude]);
                 }
-                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$isZip->latitude,'longitude'=>$isZip->longitude]);
             }
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                     ->whereRaw("{$haversine} < ?", [$request->radius]);
         }
         if ($request->city && !$request->radius) {
+            $getLatLong = City::where('id', $request->city)->select('id','Lat','Lng')->first();
+            $latitude = $getLatLong->Lat;
+            $longitude = $getLatLong->Lng;
             $search->where('city_id', $request->city);
         } else if ($request->city && $request->radius) {
-            $isCity = City::where('id', $request->city)->select('id')->first();
+            $isCity = City::where('id', $request->city)->select('id','Lat','Lng')->first();
             if (!$isCity) {
                 if ($rent) {
-                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$isCity->Lat,'longitude'=>$isCity->Lng]);
                 }
-                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$isCity->Lat,'longitude'=>$isCity->Lng]);
             }
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                     ->whereRaw("{$haversine} < ?", [$request->radius]);
@@ -1072,24 +1080,18 @@ class PropertyController extends Controller
 
         if ($request->military_location && !$request->radius) {
             $militaryBase = MilitaryLocation::where('id', $request->military_location)->first();
+            $latitude = $militaryBase->lat;
+            $longitude = $militaryBase->lng;
             $search->where('zip_code_id', $militaryBase->zipcode_id);
         } else if ($request->military_location && $request->radius) {
             $militaryBase = MilitaryLocation::where('id', $request->military_location)->with('zipCode')->first();
             //find lat long
-            $url = "https://maps.googleapis.com/maps/api/geocode/xml?address=" . $militaryBase->zipCode->zipcode . "&key=" . env('GOOGLE_MAP_API_KEY') . "";
-            $details = file_get_contents($url);
-            $fileContents = str_replace(array("\n", "\r", "\t"), '', $details);
-            $fileContents = trim(str_replace('"', "'", $fileContents));
-            $simpleXml = simplexml_load_string($fileContents);
-            if ($simpleXml->status == 'REQUEST_DENIED') {
                 if ($rent) {
-                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                    return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$militaryBase->lat,'longitude'=>$militaryBase->lng]);
                 }
-                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
-            }
-
-            $loggedInLongitude = $simpleXml->result->geometry->location->lng;
-            $loggedInLatitude = $simpleXml->result->geometry->location->lat;
+                return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$militaryBase->lat,'longitude'=>$militaryBase->lng]);
+            $loggedInLongitude = $militaryBase->lat;
+            $loggedInLatitude  = $militaryBase->lng;
             $haversine = "(3958 * acos(cos(radians($loggedInLatitude)) * cos(radians(latitude))
                     * cos(radians(longitude) - radians($loggedInLongitude)) + sin(radians($loggedInLatitude))
                     * sin(radians(latitude))))";
@@ -1098,12 +1100,18 @@ class PropertyController extends Controller
         }
 
         if ($request->county && !$request->radius) {
+            $county= County::where('id', $request->county)->first();
+            $latitude = $county->lat;
+            $longitude = $county->lng;
             $search->where('county_id', $request->county);
         } else if ($request->county && $request->radius) {
+            $county= County::where('id', $request->county)->first();
+            $latitude = $county->latitude;
+            $longitude = $county->longitude;
             if ($rent) {
-                return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+                return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$county->lat,'longitude'=>$county->lng]);
             }
-            return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
+            return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data,'latitude'=>$county->lat,'longitude'=>$county->lng]);
         }
         if ($request->street_address) {
             $search->where('street_address', 'LIKE', '%' . $request->street_address . '%');
@@ -1186,6 +1194,7 @@ class PropertyController extends Controller
         } else {
             $searchResult = $search->whereHas('architechture')->with('architechture', 'images')->latest()->paginate(config('constant.common_pagination'));
         }
+//        dd($search);
         if ($rent) {
             return view('frontend.property.rent_search_view', compact('states', 'data','latitude','longitude'))->with(['search' => $searchResult]);
         }
@@ -1202,6 +1211,7 @@ class PropertyController extends Controller
 
     public function vacationSearching(Request $request)
     {
+//        dd( $request->all());
         $regions = Region::get();
         $subRegions = SubRegion::get();
         $search = null;

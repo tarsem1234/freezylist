@@ -83,7 +83,7 @@
                                                         <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{config('constant.baths.'.$property->bathrooms)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$property->price??'NA'}}</span></p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{round($property->price)??'NA'}}</span></p>
                                                     </span>
                                                 </div>
                                                 <table>

@@ -76,14 +76,14 @@
                                                         <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{$property->architechture->baths??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$property->price??'NA'}}</span></p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{round($property->price)??'NA'}}</span></p>
                                                     </span>
                                                 </div>
                                                 <table>
                                                     <tbody>
                                                         <tr>
                                                         <td class="green">
-                                                           List Price : <span class="money">{{$property->price??'NA'}}</span>
+                                                           List Price : $ <span class="money">{{round($property->price)??'NA'}}</span>
                                                         </td>
                                                         <td class="black">
                                                             <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>

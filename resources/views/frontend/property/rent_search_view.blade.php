@@ -154,8 +154,8 @@
                     
                 </div>
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
-                        <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
-                        <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">
+<!--                        <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
+                        <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">-->
                         <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                             <div class="col-sm-12">
                                 <div class="row">
@@ -366,7 +366,7 @@
                     <img src="{{ asset("storage/site-images/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
                 <div class="price">
-                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{$srch->price??"NA"}}</span></p>
+                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{round($srch->price)??"NA"}}</span></p>
                 </div>
                 <div class="more-info">
                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
@@ -554,7 +554,7 @@ $(document).ready(function () {
         var map = new google.maps.Map(document.getElementById("map"), {
             center: new google.maps.LatLng(<?php echo !empty($search[0]->latitude)?$search[0]->latitude: $latitude ?>, <?php echo !empty($search[0]->longitude)?$search[0]->longitude: $longitude?>),
 //            center: new google.maps.LatLng(42.73, -70.34),
-            zoom: 6,
+            zoom: 7,
             mapTypeId: google.maps.MapTypeId.ROADMAP,
             streetViewControl: false, 
         });
@@ -704,7 +704,7 @@ $(document).ready(function () {
                             '<img src="{{ asset("storage/site-images/no_image_available.jpg") }}">' +
                         <?php } ?>
                         '<div class="propBg">' +
-                        '<div class="propPrice"> $ ' + {{ $srch->price??"" }} + '</div>' +
+                        '<div class="propPrice"> $ {{number_format(round($srch->price))??"NA"}}</div>' +
                         '<div class="propType">{{isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA"}}</div>'+
                         '</div>' +
                         '</div>' +
@@ -899,38 +899,38 @@ $(document).ready(function () {
         }); 
     });
 
-    function getLatLngByZipcode(zipcode){
-        var geocoder = new google.maps.Geocoder();
-        var address = zipcode;
-        geocoder.geocode({ 'address': address }, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                var latitude = results[0].geometry.location.lat();
-                var longitude = results[0].geometry.location.lng();
-                $('#latitude').val(latitude);
-                $('#longitude').val(longitude);
-            } 
-        });
-        return [latitude, longitude];
-    }
-    function getLatLngByCity(city,state){
-        var geocoder = new google.maps.Geocoder();
-        var address = city;
-        geocoder.geocode({ 'address': address + ',' + state}, function (results, status) {
-            if (status == google.maps.GeocoderStatus.OK) {
-                var latitude = results[0].geometry.location.lat();
-                var longitude = results[0].geometry.location.lng();
-                $('#latitude').val(latitude);
-                $('#longitude').val(longitude);
-            }
-        });
-        return [latitude, longitude];
-    }
-    $('#zip-code').on('select2:select', function (e) {
-        getLatLngByZipcode($('#zip-code option:selected').text());
-    });
-    $('#city').on('select2:select', function (e) {
-        getLatLngByCity($('#city option:selected').text(), $('#state option:selected').text());
-    });
+//    function getLatLngByZipcode(zipcode){
+//        var geocoder = new google.maps.Geocoder();
+//        var address = zipcode;
+//        geocoder.geocode({ 'address': address }, function (results, status) {
+//            if (status == google.maps.GeocoderStatus.OK) {
+//                var latitude = results[0].geometry.location.lat();
+//                var longitude = results[0].geometry.location.lng();
+//                $('#latitude').val(latitude);
+//                $('#longitude').val(longitude);
+//            } 
+//        });
+//        return [latitude, longitude];
+//    }
+//    function getLatLngByCity(city,state){
+//        var geocoder = new google.maps.Geocoder();
+//        var address = city;
+//        geocoder.geocode({ 'address': address + ',' + state}, function (results, status) {
+//            if (status == google.maps.GeocoderStatus.OK) {
+//                var latitude = results[0].geometry.location.lat();
+//                var longitude = results[0].geometry.location.lng();
+//                $('#latitude').val(latitude);
+//                $('#longitude').val(longitude);
+//            }
+//        });
+//        return [latitude, longitude];
+//    }
+//    $('#zip-code').on('select2:select', function (e) {
+//        getLatLngByZipcode($('#zip-code option:selected').text());
+//    });
+//    $('#city').on('select2:select', function (e) {
+//        getLatLngByCity($('#city option:selected').text(), $('#state option:selected').text());
+//    });
 });
 
 function hideInfoBox(id){
