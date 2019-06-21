@@ -155,8 +155,6 @@
                         </div>
                     </div>
                     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 nested-div less-filter">
-<!--                        <input type="hidden" name="latitude" id="latitude" value="{{$data['latitude']??""}}">
-                        <input type="hidden" name="longitude" id="longitude" value="{{$data['longitude']??""}}">-->
                         <div class="col-lg-4 col-md-5 col-sm-6 formItem less-filter">
                             <div class="col-sm-12">
                                 <div class="row">
@@ -524,8 +522,7 @@ $(document).ready(function () {
      $('.money').mask('000,000,000,000,000', {reverse: true});
     <?php if (isset($search)) { ?>
         var map = new google.maps.Map(document.getElementById("map"), {
-            center: new google.maps.LatLng(<?php echo !empty($search[0]->latitude)?$search[0]->latitude: $latitude ?>, <?php echo !empty($search[0]->longitude)?$search[0]->longitude: $longitude?>),
-//            center: new google.maps.LatLng(42.73, -70.34),
+            center: new google.maps.LatLng(<?php echo !empty($latitude)?$latitude: '42.73' ?>, <?php echo !empty($longitude)?$longitude: '-70.34'?>),
             zoom: 7,
             mapTypeId: google.maps.MapTypeId.ROADMAP,
             streetViewControl: false, 
