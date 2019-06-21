@@ -81,7 +81,7 @@ body {
 /*infobox css of google map starts here*/
 .infoW {
     background-color: #fff;
-    height: 100%;
+    height: 100%;   
     .propImg {
         position: relative;
         img {
@@ -158,9 +158,10 @@ body {
     }
     .infoButtons {
         padding: 10px;
+        text-align:center;
         a.btn {
             font-size: 10px;
-            padding: 10px 24px;
+            padding: 10px 20px;
         }
         a.viewInfo {
             margin-right: 0 !important;
@@ -469,6 +470,18 @@ body {
             }
         }
     }
+    
+    .infoW {
+        .infoButtons{
+            a.btn {
+                width: 46% !important;
+                max-width: 46% !important;
+                min-width: 46% !important;
+                margin: 1% !important;
+            }
+        }
+    } 
+    
 }
 @media screen and (max-width: 500px) {
     .search-property-row { 
@@ -539,7 +552,7 @@ body {
                 transition: all 0.3s ease-in-out;
                 img {
                     position: relative;
-                    height: 256px;
+                    height: auto;
                     width: 100%;
                     object-fit: cover;
                 }
@@ -787,7 +800,8 @@ body {
                         .image-div {
                             img {
                                 width: 100%;
-                                height: 300.16px;
+                                /*height: 300.16px;*/  
+                                height: auto !important;
                                 object-fit: cover;
                             }
                         }
