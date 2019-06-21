@@ -737,7 +737,7 @@ class ContractToolBuyerController extends Controller
                                             $query->where('offer_id', $offerArray['offer_id'])
                                             ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
                                         }])->first();
-                                        dd($offer);
+//                                        dd($offer);
                     }
                     else{
                          $offer = SaleOffer::where('id', $offerArray['offer_id'])
