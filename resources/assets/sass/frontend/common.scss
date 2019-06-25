@@ -121,6 +121,13 @@ ul.pagination {
     }
 }
 
+.login-page.create-topic{
+    .panel {
+      display: block;
+  } 
+} 
+
+
 @media screen and (max-width: 767px) {
     #less-more{
         padding:10px 0;

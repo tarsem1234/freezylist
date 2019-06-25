@@ -235,6 +235,13 @@ h3 {
             }
         }
     }
+    .vacation-rental{
+        #property-options {
+            .formItem#property-options {
+                padding: 0;
+            }
+        }
+    }
 }
 @media screen and (min-width: 768px) and (max-width: 1280px) {
     .first-img-row{
