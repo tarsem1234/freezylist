@@ -1257,6 +1257,15 @@ body {
                 }
             }
         }
+        .properties-for-rent-div {
+            .right-div{
+                .nested-div {
+                    .img-responsive {
+                        width: 100%;
+                    }
+                }
+            }
+        }
     }
     @media screen and (max-width:508px) {
         .properties-for-rent-row {
