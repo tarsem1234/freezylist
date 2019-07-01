@@ -5,7 +5,7 @@
 @section('content')
 <div class="register-page comment-page contract-tools-seller-common nested-div">
     <div class="container"> 
-        <div class="col-lg-12">
+        <div class="row">
             <div class="col-lg-12 panel panel-default">
                 <div class=""> 
                     <div class="user-div"style="text-align: left;">

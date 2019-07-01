@@ -5,7 +5,7 @@ if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers)>0) 
 ?>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="{{isset($purchasePrice)?$purchasePrice:$offer->tentative_offer_price}}" readonly="readonly"></span>
+        <h5>(d) PURCHASE PRICE:</h5> <p>$ <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" value="{{isset($purchasePrice)?round($purchasePrice):round($offer->tentative_offer_price)}}" readonly="readonly"></span>
             Dollars, to be paid in cash or equivalent good funds at closing.</p>
     </div><!--col-md-12-->
 </div>
@@ -19,7 +19,7 @@ if ($offer->sellerQuestionnaire->real_estate_agent == config('constant.inverse_c
 ?>
 <div class="form-group">
     <div class="col-md-12">
-        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values">{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}</span>
+        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values money">{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}</span>
             valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}</span>
             whose address is:<span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->legal_firm_address }}</span>
             will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>

@@ -6,9 +6,9 @@
 @endsection
 @section('content')
 <div class="container-fluid purchase-sale-agreement-review contract-tools-seller-common register-page">
-    <div class="row">
+    <div class="">
         <div class="container">
-            <div class="content">
+            <div class="row content">
                 @include('frontend.includes.sidebar')
                 <div class="col-md-9 col-sm-8">
                     <div class="nested-div">

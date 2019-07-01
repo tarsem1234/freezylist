@@ -11,7 +11,7 @@
         <table>
             <tbody>
                 <tr>
-                    <td><p><strong>Offer Price :</strong>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </p></td>
+                    <td><p><strong>Offer Price :</strong><span class="money"> @if($offer->tentative_offer_price) {{  round($offer->tentative_offer_price) }} @else NA @endif </span></p></td>
                     <td><p><strong>Listing Type :</strong> @if( $offer->type) {{ config('constant.property_type.'. $offer->type) }} @endif</p>
                     </td>
                 </tr>
@@ -91,7 +91,7 @@
                     <tbody>
                         @foreach($offer->counter_offers as $offer)
                         <tr style="border-top: 1px solid;">
-                            <td><p><strong>Counter Offer Price :</strong> {{ $offer->counter_offer_price }}</p></td>
+                            <td><p><strong>Counter Offer Price :</strong><span class="money">{{round($offer->counter_offer_price)}}</span></p></td>
                             <td><p><strong>Date :</strong> {{ $offer->created_at }}</p></td>
                             <td><p> <strong>Sent By You </strong>
                                 </p></td>
@@ -216,6 +216,6 @@
 
     });
 
-
+  $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

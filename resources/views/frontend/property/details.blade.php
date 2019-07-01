@@ -142,7 +142,7 @@ $fbAppVersion = env('FB_APP_VERSION');
                 <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
             </div>
             @else
-<?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
+            <?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
                     <a href="{{route('frontend.rent.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
                     <?php

@@ -6,7 +6,7 @@
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
    <div class="row">
-      <div class="col-sm-12"> 
+      <div class=""> 
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>

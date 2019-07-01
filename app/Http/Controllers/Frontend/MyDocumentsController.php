@@ -15,62 +15,53 @@ use App\Models\{
 };
 use Carbon\Carbon;
 
-class MyDocumentsController extends Controller
-{
+class MyDocumentsController extends Controller {
 
-    public function receivedDocuments()
-    {
-        $saleOffers = SaleOffer::where('sender_id', Auth::id())->whereHas('property',
-                function($type) {
-                $type->where('property_type', config('constant.inverse_property_type.Sale'));
-            })->where('buyer_signature', 1)->where('seller_signature', 1)
-            ->with(['property'])
-            ->get();
-        $rentOffers = RentOffer::where('buyer_id', Auth::id())->whereHas('property',
-                function($type) {
-                $type->where('property_type', config('constant.inverse_property_type.Sale'));
-            })->where('landlord_signature', 1)->where('tenant_signature', 1)
-            ->with(['property'])
-            ->get();
+    public function receivedDocuments() {
+        $saleOffers = SaleOffer::where('sender_id', Auth::id())->whereHas('property', function($type) {
+                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                })->where('buyer_signature', 1)->where('seller_signature', 1)
+                ->with(['property'])
+                ->get();
+        $rentOffers = RentOffer::where('buyer_id', Auth::id())->whereHas('property', function($type) {
+                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                })->where('landlord_signature', 1)->where('tenant_signature', 1)
+                ->with(['property'])
+                ->get();
 //            dump($saleOffers);
 //            dd($rentOffers);
         return view('frontend.my_documents.my-received-document', compact('saleOffers', 'rentOffers'));
     }
 
-    public function sentDocuments()
-    {
-        $saleOffers = SaleOffer::where('owner_id', Auth::id())->whereHas('property',
-                function($type) {
-                $type->where('property_type', config('constant.inverse_property_type.Sale'));
-            })->where('buyer_signature', 1)->where('seller_signature', 1)
-            ->with(['property'])
-            ->get();
+    public function sentDocuments() {
+        $saleOffers = SaleOffer::where('owner_id', Auth::id())->whereHas('property', function($type) {
+                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                })->where('buyer_signature', 1)->where('seller_signature', 1)
+                ->with(['property'])
+                ->get();
         $rentOffers = RentOffer::where(function($query) {
-                $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
-            })->whereHas('property', function($type) {
-                $type->where('property_type', config('constant.inverse_property_type.Sale'));
-            })->where('landlord_signature', 1)->where('tenant_signature', 1)
-            ->with(['property'])
-            ->get();
+                    $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
+                })->whereHas('property', function($type) {
+                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                })->where('landlord_signature', 1)->where('tenant_signature', 1)
+                ->with(['property'])
+                ->get();
 
         return view('frontend.my_documents.my-send-document', compact('saleOffers', 'rentOffers'));
     }
 
-    public function sentDocumentDetailsSale(Request $request)
-    {
+    public function sentDocumentDetailsSale(Request $request) {
         if ($request->type && $request->offer_id &&
-            SaleOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                SaleOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
 
             return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
         }
-        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('sellerQuestionnaire')->first();
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('sellerQuestionnaire')->first();
 
 
 
@@ -78,12 +69,11 @@ class MyDocumentsController extends Controller
             $partners = explode(',', $offer->sellerQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = SaleOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['signatures' => function($saleSignatures) {
-                            $saleSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['signatures' => function($saleSignatures) {
+                                $saleSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
 
                 return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
             }
@@ -93,14 +83,11 @@ class MyDocumentsController extends Controller
 //        return view('frontend.my_documents.documents-for-download-by-owner', compact('sentDocuments'));
     }
 
-
-    public function receivedDocumentDetailsSale(Request $request)
-    {
+    public function receivedDocumentDetailsSale(Request $request) {
         if ($request->type && $request->offer_id &&
-            SaleOffer::where('id', $request->offer_id)->where('sender_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                SaleOffer::where('id', $request->offer_id)->where('sender_id', Auth::id())->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
 
             $this->_setSession($sentDocuments);
@@ -108,10 +95,9 @@ class MyDocumentsController extends Controller
             return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
         }
 
-        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('buyerQuestionnaire')->first();
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('buyerQuestionnaire')->first();
 
 
 
@@ -119,12 +105,11 @@ class MyDocumentsController extends Controller
             $partners = explode(',', $offer->buyerQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = SaleOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['signatures' => function($saleSignatures) {
-                            $saleSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['signatures' => function($saleSignatures) {
+                                $saleSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
 
                 return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
             }
@@ -132,43 +117,38 @@ class MyDocumentsController extends Controller
         return redirect()->back();
     }
 
-    public function sentDocumentDetailsRent(Request $request)
-    {
+    public function sentDocumentDetailsRent(Request $request) {
         if ($request->type && $request->offer_id &&
-            RentOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                RentOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
-            $rent          = true;
+            $rent = true;
 
-            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
         }
-        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('landlordQuestionnaire')->first();
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('landlordQuestionnaire')->first();
 
         if ($offer->landlordQuestionnaire->partners) {
             $partners = explode(',', $offer->landlordQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = RentOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['rentSignatures' => function($rentSignatures) {
-                            $rentSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
-            $rent          = true;
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['rentSignatures' => function($rentSignatures) {
+                                $rentSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
+                $rent = true;
 
-                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
             }
         }
         return redirect()->back();
     }
 
-    private function _setSession($sentDocuments)
-    {
+    private function _setSession($sentDocuments) {
         $offerArray = [
             'offer_id' => $sentDocuments->id,
             'type' => $sentDocuments->property->property_type
@@ -177,35 +157,31 @@ class MyDocumentsController extends Controller
         Session::put('PROPERTY', $sentDocuments->property_id);
     }
 
-    public function receivedDocumentDetailsRent(Request $request)
-    {
+    public function receivedDocumentDetailsRent(Request $request) {
         if ($request->type && $request->offer_id &&
-            RentOffer::where('id', $request->offer_id)->where('buyer_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                RentOffer::where('id', $request->offer_id)->where('buyer_id', Auth::id())->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
             $this->_setSession($sentDocuments);
-            $rent          = true;
+            $rent = true;
             return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
         }
 
-        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('tenantQuestionnaire','landlordQuestionnaire')->first();
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('tenantQuestionnaire', 'landlordQuestionnaire')->first();
 
         if ($offer->tenantQuestionnaire->partners) {
             $partners = explode(',', $offer->tenantQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = RentOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['rentSignatures' => function($rentSignatures) {
-                            $rentSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
-            $rent          = true;
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['rentSignatures' => function($rentSignatures) {
+                                $rentSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
+                $rent = true;
 
                 return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
             }
@@ -214,27 +190,24 @@ class MyDocumentsController extends Controller
             $partners = explode(',', $offer->landlordQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = RentOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['rentSignatures' => function($rentSignatures) {
-                            $rentSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
-            $rent          = true;
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['rentSignatures' => function($rentSignatures) {
+                                $rentSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
+                $rent = true;
 
-                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments','rent'));
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
             }
         }
         return redirect()->back();
     }
 
-    public function sentDocumentDetails(Request $request)
-    {
+    public function sentDocumentDetails(Request $request) {
         if ($request->type && $request->offer_id &&
-            SaleOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                SaleOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
 
             return view('frontend.my_documents.documents-for-download-by-owner', compact('sentDocuments'));
@@ -242,34 +215,31 @@ class MyDocumentsController extends Controller
         return redirect()->back();
     }
 
-    public function downloadDocumentsSale(Request $request)
-    {
+    public function downloadDocumentsSale(Request $request) {
         if ($request->type && $request->offer_id &&
-            SaleOffer::where('id', $request->offer_id)->where(function($query) use($request) {
-                $query->orWhere('sender_id', Auth::id())->orWhere('owner_id', Auth::id());
-            })->whereHas('property', function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                SaleOffer::where('id', $request->offer_id)->where(function($query) use($request) {
+                    $query->orWhere('sender_id', Auth::id())->orWhere('owner_id', Auth::id());
+                })->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
 
             return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
         }
 
-        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('buyerQuestionnaire','sellerQuestionnaire')->first();
+        $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('buyerQuestionnaire', 'sellerQuestionnaire')->first();
 
         if ($offer->sellerQuestionnaire->partners) {
             $partners = explode(',', $offer->sellerQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = SaleOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['signatures' => function($saleSignatures) {
-                            $saleSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['signatures' => function($saleSignatures) {
+                                $saleSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
 
                 return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
             }
@@ -278,12 +248,11 @@ class MyDocumentsController extends Controller
             $partners = explode(',', $offer->buyerQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = SaleOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['signatures' => function($saleSignatures) {
-                            $saleSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['signatures' => function($saleSignatures) {
+                                $saleSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
 
                 return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments'));
             }
@@ -292,8 +261,7 @@ class MyDocumentsController extends Controller
         return redirect()->back();
     }
 
-    public function downloadDocumentsRent(Request $request)
-    {
+    public function downloadDocumentsRent(Request $request) {
 //        if ($request->type && $request->offer_id &&
 //            RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
 //                $type->where('property_type', $request->type);
@@ -306,148 +274,142 @@ class MyDocumentsController extends Controller
 //        return redirect()->back();
 
         if ($request->type && $request->offer_id &&
-            RentOffer::where('id', $request->offer_id)->where(function($query) use($request) {
-                $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
-            })->whereHas('property', function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->exists()) {
+                RentOffer::where('id', $request->offer_id)->where(function($query) use($request) {
+                    $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
+                })->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
-            $rent          = true;
+            $rent = true;
 
-            return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
+            return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments', 'rent'));
         }
 
-        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',
-                function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with('tenantQuestionnaire','landlordQuestionnaire')->first();
+        $offer = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with('tenantQuestionnaire', 'landlordQuestionnaire')->first();
 
         if ($offer->landlordQuestionnaire->partners) {
             $partners = explode(',', $offer->landlordQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = RentOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['rentSignatures' => function($rentSignatures) {
-                            $rentSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
-            $rent          = true;
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['rentSignatures' => function($rentSignatures) {
+                                $rentSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
+                $rent = true;
 
-                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments', 'rent'));
             }
         }
         if ($offer->tenantQuestionnaire->partners) {
             $partners = explode(',', $offer->tenantQuestionnaire->partners);
             if (in_array(Auth::id(), $partners)) {
                 $sentDocuments = RentOffer::where('id', $request->offer_id)
-                        ->whereHas('property',
-                            function($type) use($request) {
-                            $type->where('property_type', $request->type);
-                        })->with(['rentSignatures' => function($rentSignatures) {
-                            $rentSignatures->where('user_id', Auth::id());
-                        }, 'property'])->first();
-            $rent          = true;
+                                ->whereHas('property', function($type) use($request) {
+                                    $type->where('property_type', $request->type);
+                                })->with(['rentSignatures' => function($rentSignatures) {
+                                $rentSignatures->where('user_id', Auth::id());
+                            }, 'property'])->first();
+                $rent = true;
 
-                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments','rent'));
+                return view('frontend.my_documents.documents-for-review-update-by-owner', compact('sentDocuments', 'rent'));
             }
         }
 
         return redirect()->back();
     }
 
-    public function myDocuments()
-    {
+    public function myDocuments() {
         return view('frontend.my_documents.documents-for-review-update-by-owner');
     }
 
-    private function _getSaleDocuments($request)
-    {
+    private function _getSaleDocuments($request) {
         $sentDocuments = SaleOffer::where('id', $request->offer_id)->where(function($query) {
-                $query->orWhere('sender_id', Auth::id())->orWhere('owner_id', Auth::id());
-            })->whereHas('property', function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with(['signatures' => function($saleSignatures) {
-                    $saleSignatures->where('user_id', Auth::id());
-                }, 'property'])->first();
+                    $query->orWhere('sender_id', Auth::id())->orWhere('owner_id', Auth::id());
+                })->whereHas('property', function($type) use($request) {
+                    $type->where('property_type', $request->type);
+                })->with(['signatures' => function($saleSignatures) {
+                        $saleSignatures->where('user_id', Auth::id());
+                    }, 'property'])->first();
 
         return $sentDocuments;
     }
 
-    private function _getRentDocuments($request)
-    {
+    private function _getRentDocuments($request) {
         $sentDocuments = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
-                $type->where('property_type', $request->type);
-            })->with(['rentSignatures' => function($rentSignatures) {
-                    $rentSignatures->where('user_id', Auth::id());
-                }])->first();
+                    $type->where('property_type', $request->type);
+                })->with(['rentSignatures' => function($rentSignatures) {
+                        $rentSignatures->where('user_id', Auth::id());
+                    }])->first();
 
         return $sentDocuments;
     }
 
-    public function documentLeadBasedPaintHazards()
-    {
-        $offerData   = Session::get('OFFER');
-        $offer       = SaleOffer::where('id', $offerData['offer_id'])
-                ->with(['property' => function($query) {
-                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                    }, 'signatures' => function($query) use($offerData) {
-                        $query->where('offer_id', $offerData['offer_id'])
-                        ->where('signature_type', config('constant.inverse_signature_type.lead based'));
-                    }])->first();
+    public function documentLeadBasedPaintHazards() {
+        $offerData = Session::get('OFFER');
+        $offer = SaleOffer::where('id', $offerData['offer_id'])
+                        ->with(['property' => function($query) {
+                                $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                            }, 'signatures' => function($query) use($offerData) {
+                                $query->where('offer_id', $offerData['offer_id']);
+//                                ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                            }])->first();
 
         return view('frontend.contract_tools.document.document_lead_based_paint_hazards', compact('offer'));
     }
 
-    public function documentSaleAgreement()
-    {
+    public function documentSaleAgreement() {
         Session::forget('leadBased');
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
-            $offer   = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
-                        }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile', 'business_profile');
-                        }, 'buyer' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'sale_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'saleAgreement'])->first();
+            $offer = SaleOffer::where('id', $offerArray['offer_id'])
+                            ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                }, 'sellerQuestionnaire', 'buyerQuestionnaire',
+//                                'seller' => function($sellerQuery) {
+//                                    $sellerQuery->with('user_profile', 'business_profile');
+//                                },
+//                                'buyer' => function($buyerQuery) {
+//                                    $buyerQuery->with('user_profile', 'business_profile');
+//                                },
+                                'sale_counter_offers' => function($query) {
+                                    $query->latest();
+                                }, 'saleAgreement'])->first();
             return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
         }
         return redirect()->back();
     }
-    public function documentLeadBasedPaintHazardsRent()
-    {
-        $offerData   = Session::get('OFFER');
-        $offer       = RentOffer::where('id', $offerData['offer_id'])
-                ->with(['property' => function($query) {
-                        $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-                    }, 'rentSignatures' => function($query) use($offerData) {
-                        $query->where('offer_id', $offerData['offer_id'])
-                        ->where('signature_type', config('constant.inverse_signature_type.lead based'));
-                    }])->first();
+
+    public function documentLeadBasedPaintHazardsRent() {
+        $offerData = Session::get('OFFER');
+        $offer = RentOffer::where('id', $offerData['offer_id'])
+                        ->with(['propertyConditional' => function($query) {
+                                $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+                            }, 'rentSignatures' => function($query) use($offerData) {
+                                $query->where('offer_id', $offerData['offer_id']);
+//                                ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                            }])->first();
 
         return view('frontend.contract_tools.document.document_lead_based_paint_hazards', compact('offer'));
     }
 
-    public function documentDisclosure()
-    {
+    public function documentDisclosure() {
         $propertyData = Session::get('PROPERTY');
 
         if (!$propertyData) {
             return redirect()->back();
         }
-        $property = Property::where('id', $propertyData)
-                ->with('architechture', 'disclosure')->first();
+        $property = PropertyConditional::where('id', $propertyData)
+                        ->with('architechture', 'disclosure')->first();
 
 
         $diffInYears = null;
         if (isset($property)) {
-            $now         = Carbon::now()->year;
-            $from        = $property->architechture->year_built;
+            $now = Carbon::now()->year;
+            $from = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
             return view('frontend.contract_tools.document.document_disclosure_by_seller_buyer_update', compact('diffInYears', 'property'));
@@ -455,47 +417,45 @@ class MyDocumentsController extends Controller
         return redirect()->back();
     }
 
-    public function documentAdvisoryToBuyersAndSellers()
-    {
+    public function documentAdvisoryToBuyersAndSellers() {
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                        'seller.business_profile', 'property'])->first();
+                            ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
+                                'seller.business_profile', 'propertyConditional'])->first();
         }
         return view('frontend.contract_tools.document.document_advisory_to_buyers_and_sellers', compact('offer'));
     }
 
-    public function documentVaFhaloanAddendumByBuyer()
-    {
+    public function documentVaFhaloanAddendumByBuyer() {
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                    ->with(['buyer', 'seller', 'buyerQuestionnaire',
-                        'property', 'signatures' => function($query) use($offerArray) {
-                            $query->where('offer_id', $offerArray['offer_id'])
-                            ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
-                        }])->first();
+                            ->with([
+                                'buyerQuestionnaire',
+                                'propertyConditional', 'signatures' => function($query) use($offerArray) {
+                                    $query->where('offer_id', $offerArray['offer_id']);
+//                                    ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
+                                }])->first();
         }
 
         return view('frontend.contract_tools.document.document_VA_FHA_loan_addendum_by_seller_buyer', compact('offer'));
     }
 
-    public function documentPostClosing()
-    {
-        $offerData                      = Session::get('OFFER');
+    public function documentPostClosing() {
+        $offerData = Session::get('OFFER');
         $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                ->with('saleOffer')->first();
+                        ->with('saleOffer')->first();
 
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
-                ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
-                    'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
-                    'saleOffer.property'])->first();
-        $currentDate         = date('Y-m-d');
-        $days                = null;
-        $currentMortgage     = null;
+                        ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
+                            'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                            'saleOffer.propertyConditional'])->first();
+        $currentDate = date('Y-m-d');
+        $days = null;
+        $currentMortgage = null;
         if ($sellerQuestionnaire) {
             $days = (strtotime($sellerQuestionnaire->property_vacant_date) - strtotime($currentDate)) / (60 * 60 * 24);
             $days = $days - 30;
@@ -503,31 +463,26 @@ class MyDocumentsController extends Controller
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer',
-            compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
+        return view('frontend.contract_tools.document.document_post_closing_occupancy_agreement_by_seller_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'));
     }
 
-    public function documentRentAgreement()
-    {
+    public function documentRentAgreement() {
         $offerArray = Session::get('OFFER');
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
-            $offer     = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id',
-                                'best_knowledge_explain', 'partb_details',
-                                'partc_details');
-                        }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
-                            $sellerQuery->with('user_profile',
-                                'business_profile');
-                        }, 'tenant' => function($buyerQuery) {
-                            $buyerQuery->with('user_profile', 'business_profile');
-                        }, 'rent_counter_offers' => function($query) {
-                            $query->latest();
-                        }, 'rentAgreement'])->first();
-            return view('frontend.contract_tools.document.document_rent_agreement',
-                compact('offer'));
+            $offer = RentOffer::where('id', $offerArray['offer_id'])
+                            ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile');
+                                }, 'tenant' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile');
+                                }, 'rent_counter_offers' => function($query) {
+                                    $query->latest();
+                                }, 'rentAgreement'])->first();
+            return view('frontend.contract_tools.document.document_rent_agreement', compact('offer'));
         }
 
         return view('frontend.contract_tools.document.document_rent_agreement');
     }
+
 }

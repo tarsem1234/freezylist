@@ -5,8 +5,8 @@
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">   
-    <div class="container">
-        <div class="content">
+    <div class="">
+        <div class="row content">
             @include('frontend.includes.sidebar')           
             <div class="col-md-9 col-sm-8"> 
                 <div class="nested-div">

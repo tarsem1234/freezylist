@@ -16,4 +16,7 @@ class PropertyConditionalData extends Model
      public function disclosure() {
         return $this->hasOne('App\Models\PropertyDisclaimerConditionalData','property_id');
     }
+//     public function propertyConditionDisclaimer() {
+//        return $this->hasOne('App\Models\PropertyDisclaimerConditionalData', 'property_id');
+//    }
 }

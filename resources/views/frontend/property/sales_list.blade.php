@@ -82,7 +82,7 @@
                                                     <div>
                                                         <div>
                                                         <div class="green">
-                                                            List Price : <span class="money">{{$property->price??'NA'}}</span>
+                                                            List Price : <span class="money">{{round($property->price)??'NA'}}</span>
                                                         </div>
                                                         <div class="black">
                                                             <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>

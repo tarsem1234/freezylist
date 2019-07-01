@@ -13,14 +13,14 @@
                     <table>
                         <tbody>
                             <tr>
-                                <td> <p><strong>Price  :</strong> <span> {{$offer->sale_counter_offers->count()?$offer->sale_counter_offers[0]->counter_offer_price:$offer->tentative_offer_price}} </span></p></td>
+                                <td> <p><strong>Price  :</strong> <span class="money">{{$offer->sale_counter_offers->count()?round($offer->sale_counter_offers[0]->counter_offer_price):round($offer->tentative_offer_price)}} </span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Listing Type :</strong> <span> {{config('constant.property_type.'.$offer->property->property_type)}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span> {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}} </span>
+                                            <span> {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}} </span>
                                             <span class="">{{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ?  getPartnersName($offer->sellerQuestionnaire->partners) :" " }} </span>
                                         
                                     </p></td>
@@ -43,7 +43,7 @@
                                 <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Earnest Money Required :</strong> <span>{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?('$'.$offer->sellerQuestionnaire->amount_for_earnest_money):"NA"}}</span></p></td>
+                                <td><p><strong>Earnest Money Required :</strong> <span class="money">{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?(round($offer->sellerQuestionnaire->amount_for_earnest_money)):"NA"}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>
@@ -67,7 +67,7 @@
                                 <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->sellerQuestionnaire->commission??"NA"}}% </span></p></td>
                             </tr>
                             <tr> 
-                                <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->sellerQuestionnaire->offer_expiration??$offer->created_at->addMonth()}}</span></p></td>
+                                <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->sellerQuestionnaire->offer_expiration??date("d F Y", strtotime($offer->created_at->addMonth()))}}</span></p></td>
                             </tr>
                         </tbody>
                     </table>                    
@@ -113,6 +113,6 @@
             }
         });
     });
-
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

@@ -532,6 +532,7 @@ return[
         'sale agreement' => 4,
         'VA FHA loan addendum' => 5,
         'post closing occupancy agreement' => 6,
+        'default'=>7,
     ],
     'signature_type_rent' => [
         1 => 'lead based',
@@ -649,4 +650,3 @@ return[
         'No' => 2
     ],
 ];
-

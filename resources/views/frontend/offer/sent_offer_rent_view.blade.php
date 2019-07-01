@@ -127,7 +127,7 @@
                                 ?>
                                 <tr>
                                     <td>
-                                        <p><strong>COUNTER OFFER PRICE :</strong> {{ $off->counter_offer_price??"" }}
+                                        <p><strong>COUNTER OFFER PRICE :</strong><span class="money">{{ $off->counter_offer_price??"" }}</span>
                                             <span class="date">
                                                 {{ date("H:i:s", strtotime($off->created_at)) }} / {{date("d F Y", strtotime($off->created_at))}}
                                             </span>
@@ -173,7 +173,7 @@
                             ?>
                             <tr>
                                 <td>
-                                    <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }}
+                                    <p><strong>COUNTER OFFER PRICE :</strong><span class="money">{{round($offer->tentative_offer_price??"")}}</span>
                                         <span class="date">
                                             {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
                                         </span>
@@ -212,6 +212,6 @@
     });
 
 
-
+    $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

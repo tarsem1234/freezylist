@@ -6,7 +6,7 @@
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
-        <div class="col-sm-12"> 
+        <div class=""> 
             <div class="sidebar">
                 @include('frontend.includes.sidebar')
             </div>
@@ -17,6 +17,55 @@
                     </div>
                     <div class="para-text row">
                         <form>
+                            @if($offer->propertyConditional)
+                            <div class="form-group">
+                                <div class="col-md-12"> 
+                                     <!--combine buyer,cobuyer and seller,coselller--> 
+                                    <?php
+                                    $buyersArray = array();
+                                    $sellersArray = array();
+                                    if(!empty($offer->signatures)){
+//                                        echo'<pre>';print_R(array_unique($offer->signatures));die;
+                                    foreach ($offer->signatures as $signature) {
+//                                    echo'<pre>';print_r((array_unique($signature->toArray())));
+                                        if (in_array($signature['type'], array(1, 3))) {
+                                            $buyersArray[] = $signature['fullname'];
+                                        } else {
+                                            $sellersArray[] = $signature['fullname'];
+                                        }
+//                                           
+                                    }
+                                    }
+                                    
+                                    $buyerDetails = implode(',', array_unique($buyersArray));
+                                    $sellerDetails = implode(',',array_unique($sellersArray));
+//                                    
+                                    ?>                                    
+                                    <h5  class="first-child">(a) BUYER NAME(s):  </h5>
+                                    <!--{{$offer->signatures}}-->
+
+                                    <!--{{$offer->signatures}}-->
+                                    <input type="text" class="form-control" value="{{$buyerDetails}}" readonly="readonly">
+                                    <h5>(b) SELLER NAME(s):  </h5>
+                                    <input type="text" class="form-control" value="{{$sellerDetails}}" readonly="readonly">
+
+                                    <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
+                                    <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
+                                    <div class="form-group">
+                                        <label>Address & City: </label>
+                                        <input type="text" class="form-control" value="{{($offer->propertyConditional->street_address??"") . ", " . getCityName($offer->propertyConditional->city_id) . ($offer->propertyConditional->townhouse_apt? ', Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>state: </label>
+                                        <input id="state" class="form-control" value="<?php echo findState($offer->propertyConditional->state_id); ?>" readonly="readonly">
+                                    </div>
+                                    <div class="form-group"> 
+                                        <label>Zip code: </label> 
+                                        <input id="postal_code" class="form-control" value="<?php echo findZipCode($offer->propertyConditional->zip_code_id); ?>" readonly="readonly">
+                                    </div>
+                                </div><!--col-md-12-->
+                            </div>
+                            @else
                             <div class="form-group">
                                 <div class="col-md-12">                                      
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
@@ -40,6 +89,7 @@
                                     </div>
                                 </div><!--col-md-12-->
                             </div>
+                            @endif
                             <div class="include-text">
                                 @include('frontend.contract_tools.include_files.update_sale_agreement_by_buyer_common_text')
                             </div>
@@ -58,10 +108,10 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
-    
-    $(document).ready(function(){
-        $("#ad_buyer_update").click(function(e){
-            if( $('.buyer-frst-sign').val() == "" ){
+
+    $(document).ready(function () {
+        $("#ad_buyer_update").click(function (e) {
+            if ($('.buyer-frst-sign').val() == "") {
                 e.preventDefault();
                 $('.buyer-sign-error').show();
                 $('html, body').animate({
@@ -72,8 +122,8 @@
             }
         });
     });
-    
-    function addSignature(id){
+
+    function addSignature(id) {
         $.ajax({
             type: "post",
             url: "{{ route('frontend.saleAgreementSignature') }}",
@@ -84,11 +134,11 @@
                 if (response.signature) {
                     var date = moment(response.signature.created_at).format('YYYY-MM-DD');
                     var time = moment(response.signature.created_at).format('hh:mm a');
-                    $('#sd-buyer-ip-'+(id+7)).val(response.signature.ip);
-                    $('#sd-buyer-time-'+(id+7)).val(time);
-                    $('#sd-buyer-date-'+(id+7)).val(date);
+                    $('#sd-buyer-ip-' + (id + 7)).val(response.signature.ip);
+                    $('#sd-buyer-time-' + (id + 7)).val(time);
+                    $('#sd-buyer-date-' + (id + 7)).val(date);
                 }
-                $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                $('#sd-buyer-signature-' + (id + 7)).val(response.signature.signature).css('color', '#ff0000');
                 $('.buyer-sign-error').hide();
                 $('.signature-button').remove();
             },

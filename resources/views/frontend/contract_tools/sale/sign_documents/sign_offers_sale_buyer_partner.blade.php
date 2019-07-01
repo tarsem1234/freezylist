@@ -12,7 +12,7 @@
                 <table class="summary">
                     <tbody>
                         <tr>
-                            <td><p><strong>Offer Price :</strong> <span>@if($offer->tentative_offer_price) {{  $offer->tentative_offer_price }} @else NA @endif </span></p></td>
+                            <td><p><strong>Offer Price :</strong> <span class="money">@if($offer->tentative_offer_price){{round($offer->tentative_offer_price) }} @else NA @endif </span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Listing Type :</strong> <span> {{ config('constant.property_type.'. $offer->property->property_type)??"NA" }} </span> </p>
@@ -79,4 +79,7 @@
         </div>
     </div>
 </div>
+<script>
+     $('.money').mask('000,000,000,000,000', {reverse: true});
+</script>
 @endsection

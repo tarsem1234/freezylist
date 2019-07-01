@@ -6,7 +6,7 @@
 @section('content')
 <div class="container post-closing-occupancy-agreement-review contract-tools-seller-common">
    <div class="row ">
-      <div class="col-sm-12">  
+      <div class="">  
          <div class="sidebar">
             @include('frontend.includes.sidebar')
          </div>

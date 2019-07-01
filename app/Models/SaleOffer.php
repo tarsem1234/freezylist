@@ -16,6 +16,11 @@ class SaleOffer extends Model
         return $this->belongsTo('App\Models\Property');
     }
 
+    public function propertyConditional()
+    {
+        return $this->hasOne('App\Models\PropertyConditionalData','offer_id','id');
+    }
+
     public function property_owner_user()
     {
         return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
@@ -64,9 +69,21 @@ class SaleOffer extends Model
     {
         return $this->hasOne('App\Models\QuestionSellerPostClosing','offer_id');
     }
+     public function Userdata()
+    {
+        return $this->hasMany('App\Models\Signature','offer_id');
+    }
     
      public function userConditionalData()
     {
         return $this->hasMany('App\Models\UsersConditionalData','offer_id');
+    }
+     public function userbuyerConditionalData()
+    {
+        return $this->hasMany('App\Models\UsersConditionalData','user_id','sender_id');
+    }
+     public function usersenderConditionalData()
+    {
+        return $this->hasMany('App\Models\UsersConditionalData','user_id','owner_id');
     }
 }

@@ -370,6 +370,18 @@ if (!function_exists('homeRoute')) {
 
         return $partner;
     }
+//    Used in signature common file as we have the condition that user has changed the signatures so will pass the offer id
+    function getOfferPartnerProfile($partner = null,$offer_id)
+    {
+        
+        $offerPartner = App\Models\Access\User\User::where('id', $partner)->with(['user_profile', 'business_profile', 'signatures' => function($query) use($offer_id,$partner) {
+                                        $query->where('offer_id', $offer_id);
+                                        $query->where('user_id', $partner)->first();//Not working again the signature in array format 
+//                                        $query->where('offer_id', $offer_id);
+//                                    $query->groupBy('type');
+                                    }])->first();
+        return $offerPartner;
+    }
     function getRentPartnerProfile($partner = null)
     {
         $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'rentSignature')->first();
@@ -433,6 +445,7 @@ function offerCount()
 //function getFullName($user = null)
 //{
 //    $user = $user ?? Auth::User();
+//    dd($user);
 //    $name = $user->user_profile->full_name ?? $user->business_profile->company_name ?? $user->full_name??"NA";
 //    return ucfirst($name);
 //}

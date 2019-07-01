@@ -76,6 +76,10 @@ class User extends Authenticatable {
     public function signature() {
         return $this->hasOne('App\Models\Signature');
     }
+    
+    public function signatures() {
+        return $this->hasMany('App\Models\Signature');
+    }
     public function rentSignature() {
         return $this->hasOne('App\Models\RentSignature');
     }
@@ -117,6 +121,9 @@ class User extends Authenticatable {
     }
     public function subscribeServices() {
         return $this->hasMany(\App\Models\SubscribeServices::class);
+    }
+    public function userConditional() {
+        return $this->hasMany('App\Models\UsersConditionalData');
     }
 
 }

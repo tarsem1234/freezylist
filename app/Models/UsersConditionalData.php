@@ -11,8 +11,8 @@ class UsersConditionalData extends Model
     use SoftDeletes;
     protected $table = "users_conditional_data";
 
-//    public function signer_user()
-//    {
-//        return $this->belongsTo('App\Models\Access\User\User','from_user_id');
-//    }
+    public function user()
+    {
+        return $this->belongsTo('App\Models\Access\User\User');
+    }
 }
