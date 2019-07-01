@@ -6,7 +6,7 @@
 @section('content') 
 <div class="rent-listings">
     {{ Form::open(['route' => 'frontend.searchedRent', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
-    <div class="row search-property-row">
+    <div class="search-property-row">
         <div class="container nested-div">
             <div class="row bg-white">
                 <div class="col-sm-12 bg-black">

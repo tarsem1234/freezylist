@@ -1,6 +1,7 @@
 <footer>
     <div class="bg-info">
         <div class="container">
+            <div class="row">
             <div class="col-sm-3 col-xs-6">  
                 <ul>
                     <li><h5>Company Information</h5></li>
@@ -42,6 +43,7 @@
                 </ul>
             </div>
         </div>
+    </div>
     </div>
     <div class="bg-black">
         <div class="container">

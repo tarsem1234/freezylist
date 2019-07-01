@@ -887,6 +887,7 @@ td.active {
     }
     .main-listing-div{
         margin-top: 20px;
+        clear:both;
     }
     .green,.black {
         float: left;
@@ -958,6 +959,7 @@ td.active {
             }
         }
     }
+    
     @media screen and (max-width: 480px) {
         .listing{
             .green, .black {
@@ -1547,6 +1549,19 @@ td, tr{
         } 
     }
 }
+
+ .offers-page{
+             #mymessagesviewreply-box{
+                p {
+                  float: left;
+               }
+               td{
+                .bottom_btns {
+                    text-align: left;
+                }
+               }
+           }
+        }
 /*Static CSS Start*/
 .login-page .panel .text-bottom {
 	margin: 10px 20px 20px

@@ -2,6 +2,7 @@
     <header class="frontpanel-header">
         <div class="row top-of-nav ">
             <div class="container">
+                <div class="row">
                 <div class=" left-side">
                     <ul>
                         <li><a href="https://www.facebook.com/freezylist" target="_blank"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
@@ -33,10 +34,11 @@
                     <?php } ?>
                 </div>
             </div>
+            </div>
         </div>
         <nav role="navigation" class="row navbar navbar-default">
             <div class="container">
-                <div class="navbar-row">
+                <div class="row navbar-row">                    
                     <button data-target="#navbar-collapse" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
                         <span class="sr-only">Toggle navigation</span>
                         <span class="icon-bar"></span>

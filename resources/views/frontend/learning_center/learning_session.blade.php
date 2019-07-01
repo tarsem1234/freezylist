@@ -8,7 +8,7 @@
 @section('content')
 <div class="forum-page signer-page dashboard-page associates profile-view learning-center">    
     <div class="container">
-        <div class="content">
+        <div class="row content">
             @include('frontend.includes.sidebar')
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div" id="quiz-box">

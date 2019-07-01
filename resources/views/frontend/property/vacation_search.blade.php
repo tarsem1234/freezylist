@@ -8,7 +8,7 @@
 @section('content')
 <div class="vacation-rental">
     {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get','id'=>'vacSearch' ]) }}
-    <div class="row search-property-row">
+    <div class="search-property-row">
         <div class="container nested-div">
             <div class="row bg-white">
                 <div class="col-sm-12 bg-black">

@@ -28,7 +28,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
 @section('content')
 <div class="dashboard-page profile-view edit-rofile-page">
     <div class="container">
-        <div class="content">
+        <div class="row content">
             @include('frontend.includes.sidebar')
             <div class="col-md-9 col-sm-8">
                 <div class="right-dashboard-div">
