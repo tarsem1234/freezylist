@@ -135,8 +135,8 @@
                             <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                                 <label>BUYER NAME:</label>
                                 <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
-                                if (!empty($partnerProfile->signatures->isNotEmpty())) {
-                                   echo $partnerProfile->signatures[0]->fullname;
+                                if (!empty($partnerProfile->signature['fullname'])) {
+                                   echo $partnerProfile->signature['fullname'];
                                 } else {
                                     echo getFullName($partnerProfile);
                                 }
@@ -265,9 +265,8 @@
             <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
                 <label>SELLER NAME:</label>
                 <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control" value="<?php
-                if ($sellerPartnerProfile->signatures->isNotEmpty()) {
-         
-                    echo $sellerPartnerProfile->signatures[0]->fullname;
+                if (!empty($sellerPartnerProfile->signature['fullname'])) {
+                    echo $sellerPartnerProfile->signature['fullname'];
                 } else {
                     echo getFullName($sellerPartnerProfile); 
                 }
