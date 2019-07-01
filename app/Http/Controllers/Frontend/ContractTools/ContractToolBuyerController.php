@@ -285,15 +285,29 @@ class ContractToolBuyerController extends Controller {
     public function thankyouPurchaseAgreementByBuyer() {
         $input['buyer_contract_tool_status'] = 1;
         UpdateSaleAgreementBysellerContract::where('offer_id', Session::get('OFFER.offer_id'))->update($input);
-
+        
 
         $offerArray = Session::get('OFFER');
         $offer = SaleOffer::where('id', $offerArray['offer_id'])->first();
+        $signature = Signature::where('user_id', Auth::id())
+                    ->where('offer_id', $offerArray['offer_id'])
+                    ->where('affix_status',1)
+                    ->first();
+        if(!empty($signature)){
+            $UserProfile = getOfferPartnerProfile($offer->seller,$offerArray['offer_id']);
+            $userName = $UserProfile->signature['fullname'];
+            
+            $senderProfile = getOfferPartnerProfile($offer->buyer,$offerArray['offer_id']);
+            $sender        = $senderProfile->signature['fullname'];
+        }
+        else{
+            $userName = getFullName($offer->seller);
+            $sender = getFullName($offer->buyer);
+        }
 
         $to = $offer->seller->email;
         $emailSubject = "Freezylist : Submitted the Sale Agreement by buyer";
-        $userName = getFullName($offer->seller);
-        $sender = getFullName($offer->buyer);
+        
         $emailBody = "Hello" . $userName . ", " . $sender . " submitted the sale agreement. Contracts are completed and ready to sign.";
         $view = "frontend.offer.buyer_sale_agreement_mail";
         $emailLinks = $this->_generateEmailLink($offer);
@@ -526,17 +540,39 @@ class ContractToolBuyerController extends Controller {
 
     public function sdThankyouPurchaseAgreementByBuyer() {
         $offerData = Session::get('OFFER');
-
+        
+//        check any user has done the signature , then pick the fullname from signature table
+        
+        $signature = Signature::where('user_id', Auth::id())
+                    ->where('offer_id', $offerData['offer_id'])
+                    ->where('affix_status',1)
+                    ->first();
+        
         $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
                     'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
-        $sender = getFullName(Auth::user());
+//        echo'<pre>';print_R($offer->toArray());die;
+        if(!empty($signature)){
+             $senderProfile = getOfferPartnerProfile(Auth::id(),$offerData['offer_id']);
+//             dd($senderProfile);
+             $sender = $senderProfile->signature['fullname'];
+        }
+        else{
+              $sender = getFullName(Auth::user());
+        }
+
         if (!empty($offer->buyerQuestionnaire->partners)) {
 //            $completed   = $incompleted = 0;
             $partners = explode(',', $offer->buyerQuestionnaire->partners);
 
             $count = 0;
             foreach ($partners as $partner) {
-                $partnerProfile = getPartnerProfile($partner);
+                if($signature){
+                      $partnerProfile = getOfferPartnerProfile($partner,$offerData['offer_id']);
+                }
+                else{
+                  $partnerProfile = getPartnerProfile($partner);
+                }
+              
 //                $incomplete     = false;
                 $signed = false;
                 foreach ($offer->signatures as $signature) {
@@ -549,7 +585,7 @@ class ContractToolBuyerController extends Controller {
 
                 if (($partnerProfile->user_profile || $partnerProfile->business_profile) && !$signed) {
                     $to = $partnerProfile->email;
-                    $userName = getFullName($partnerProfile);
+                    $userName = !empty($partnerProfile->signature['fullname'])?$partnerProfile->signature['fullname']:getFullName($partnerProfile);
                     $emailSubject = "Freezylist : Buyer completed the sign document process";
                     $emailBody = "Hello " . $userName . ', ' . $sender . " has signed property sale agreement. Please view and sign the documents. Thank You";
                     $view = "frontend.offer.partner_contract_tool_sale_agreement_mail";
@@ -562,7 +598,7 @@ class ContractToolBuyerController extends Controller {
                         $signupLink = route('frontend.businessCreate') . '?code=' . $partnerProfile->confirmation_code . '&time=' . $partnerProfile->created_at;
                     }
                     $to = $partnerProfile->email;
-                    $userName = getFullName($partnerProfile);
+                    $userName = !empty($partnerProfile->signature['fullname'])?$partnerProfile->signature['fullname']:getFullName($partnerProfile);
                     $emailSubject = "Freezylist : Buyer completed the sign document process";
                     $emailBody = "Hello " . $userName . ', ' . $sender . " has signed property sale agreement. Please complete your signup process and proceed with sign document process. Thank You";
                     $view = "frontend.offer.partner_contract_tool_sale_agreement_mail";
@@ -575,8 +611,7 @@ class ContractToolBuyerController extends Controller {
 
                 if ($count == count($partners)) {
                     //mail send to landlord.
-                    $to = $offer->seller->email;
-                    $userName = getFullName($offer->seller);
+                    $userName = $partnerProfile->signature['fullname'];
                     $emailSubject = "Freezylist : Buyer's completed the sign document process";
                     $emailBody = "Hello " . $userName . ', ' . $sender . " and their partner signed property sale agreement. Thank You";
                     $view = "frontend.offer.buyer_completed_sale_agreement";
@@ -598,7 +633,9 @@ class ContractToolBuyerController extends Controller {
         } else {
             // mail to tenant for sign
             $to = $offer->seller->email;
-            $userName = getFullName($offer->seller);
+            $userName = !empty($partnerProfile->signature['fullname'])?$partnerProfile->signature['fullname']:getFullName($offer->seller);
+            
+//            $userName = getFullName($offer->seller);
             $emailSubject = "Freezylist : Buyer completed the sign document process";
             $emailBody = "Hello " . $userName . ', ' . $sender . " has signed property sale agreement. Thank You";
             $view = "frontend.offer.buyer_completed_sale_agreement";
@@ -609,6 +646,8 @@ class ContractToolBuyerController extends Controller {
             $saveLog = new EmailLogService();
             $saveLog->saveLog($offer->property->id, $offer->sender_id, $offer->owner_id, $emailSubject, $emailBody, config('constant.property_type.' . $offer->property->property_type), url()->previous());
         }
+//        }
+       
 
         return view('frontend.contract_tools.sale.sign_documents.sd-thankyou_purchase_agreement_by_buyer');
     }
