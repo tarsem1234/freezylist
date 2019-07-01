@@ -20,6 +20,7 @@
 @section('content')
 <div class="container"> 
     <div class="offers-page">
+         <div class="row">
         <div class="col-lg-12">
 
             <div> <h4>Offer To : {{ isset($offer->seller->business_profile->company_name) ? $offer->seller->business_profile->company_name : (isset($offer->seller->user_profile->full_name) ? $offer->seller->user_profile->full_name:"N.A.")  }}</h4></div>
@@ -136,9 +137,9 @@
                                                 <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
                                                 <div class="form-group">
                                                     <label for="" class="control-label">Counter Offer Price</label>
-                                                    <div class="">
+                                                    <div class="col-md-12">
                                                         <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
-                                                        <div class="bottom_btns">
+                                                        <div class="bottom_btns col-md-12">
                                                             <div class="form-group">
                                                                 <div class="pull-right">
                                                                     <input type="submit" class="btn btn-default" name="submit" id="inputbutton" value="counter">
@@ -182,7 +183,7 @@
                 </table>
             </div>
         </div>
-
+         </div>
     </div>
 </div>
 @endsection

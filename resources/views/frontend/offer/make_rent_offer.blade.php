@@ -5,7 +5,7 @@
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
 @endsection
 @section('content')
-<div class="container-fluid purchase-sale-agreement-review contract-tools-seller-common register-page">
+<div class="purchase-sale-agreement-review contract-tools-seller-common register-page">
     <div class="">
         <div class="container">
             <div class="row content">

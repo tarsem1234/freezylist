@@ -20,6 +20,7 @@
 @section('content')
 <div class="offers-page"> 
     <div class="container">
+         <div class="row">
         <div class="col-lg-12">
             <div> <h4>Received From : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->full_name:"N.A.") }}</h4></div>
             <div id="mymessagesviewreply-box">
@@ -305,6 +306,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div><!--</row>-->
     </div><!--</container>-->
 </div><!--</offers-page>-->

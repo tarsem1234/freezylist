@@ -5,7 +5,8 @@
 @endsection
 @section('content')
 <div class="offers-page summary"> 
-    <div class="container">
+    <div class="container">        
+        <div class="row">
         <div class="col-lg-12">
             <div> <h4>Summary of Terms</h4></div>
             <div id="mymessagesviewreply-box">
@@ -121,6 +122,7 @@
                 </div>
             </div>
         </div><!--</row>-->
+    </div>
     </div><!--</container>-->
 </div><!--</offers-page>-->
 @endsection
