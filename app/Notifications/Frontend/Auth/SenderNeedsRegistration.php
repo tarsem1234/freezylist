@@ -25,9 +25,13 @@ class SenderNeedsRegistration extends Notification
      *
      * @param $confirmation_code
      */
-    public function __construct($confirmation_code)
+     public function __construct($confirmation_code,$username=null,$property_id=null)
     {
+         
         $this->confirmation_code = $confirmation_code;
+        $this->username = $username;
+        $this->property_id = $property_id;
+
     }
 
     /**
@@ -51,11 +55,20 @@ class SenderNeedsRegistration extends Notification
      */
     public function toMail($notifiable)
     {
+//        dump($this->property_id);
+//        dd($this->username);
             return (new MailMessage())
                     ->subject(app_name().': '.trans('exceptions.frontend.auth.confirmation.registraion'))
+                    ->greeting('Hello! '.$this->username)
+//                    ->line($this->property_id?trans('strings.emails.auth.click_to_register'):'test')
                     ->line(trans('strings.emails.auth.click_to_register'))
                     ->action(trans('buttons.emails.auth.Register'),
                         route('frontend.userCreate').'?code='.$notifiable->confirmation_code.'&time='.$notifiable->created_at)
-                    ->line(trans('strings.emails.auth.thank_you_for_using_app'));
+                    ->line(trans('strings.emails.auth.thank_you_for_using_app'))
+                    ->markdown('frontend.mail.registration', ['actionView' => [
+                        'url' => route('frontend.propertyDetails',$this->property_id),
+                        'name' => trans('buttons.emails.auth.View'),
+                        'property_id'=> !empty($this->property_id)?$this->property_id:''
+                    ]]);
     }
 }

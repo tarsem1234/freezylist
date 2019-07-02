@@ -407,6 +407,7 @@ $(document).ready(function () {
             },
             url: "{{route('frontend.contractToolSigner')}}",
             success: function (data) {
+                 swal("Success", 'Signer added successfully!', "success");
                 var option = '';
                 $.each(data.signers, function (i, invited) {
                     option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';

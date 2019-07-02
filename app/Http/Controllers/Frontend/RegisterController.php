@@ -41,7 +41,7 @@ class RegisterController extends Controller
         $user = false;
         if ($request->time && $request->code) {
 
-            $user = User::where('confirmation_code', $request->code)->where('created_at', $request->time)->first();
+            $user = User::where('confirmation_code', $request->code)->where('created_at', $request->time)->with('user_profile', 'business_profile')->first();
             if ($user) {
                 return view('frontend.userRegister.userCreate', compact('user'));
             } else {
@@ -82,11 +82,13 @@ class RegisterController extends Controller
 
     public function userstore(RegisterRequest $request)
     {
+        
         $data = $request->all();
+//        dd($data);
 
         // update new signer User
         if (isset($data['savedTime'])) {
-            $existingUser = User::where('email', $data['email'])->where('created_at', $data['savedTime'])->first();
+            $existingUser = User::where('email', $data['email'])->where('created_at', $data['savedTime'])->with('user_profile', 'business_profile')->first();
             if ($existingUser) {
                 $this->_updateExistingUser($existingUser, $data);
 
@@ -209,20 +211,24 @@ class RegisterController extends Controller
 
         if (User::where('email', $data['email'])->where('created_at', $data['savedTime'])->update($input)) {
             if (in_array(config('constant.inverse_user_type.User'), array_column($existingUser->roles->toArray(), 'id'))) {
-                $userProfile = new UserProfile();
-                $userProfile->user_id = $existingUser->id;
-                $userProfile->full_name = $data['name'];
-                $userProfile->address = $data['address'];
-                $userProfile->share_profile = config('constant.inverse_share_profile.' . $data['share_profile']);
-                $userProfile->loan_status = config('constant.inverse_loan_status.' . $data['loan_status']);
-                $userProfile->first_name = $data['first_name'];
-                $userProfile->middle_name = $data['middle_name'];
-                $userProfile->last_name = $data['last_name'];
-                $userProfile->electronic_signature = $data['electronic_signature'];
-                if ($userProfile->save()) {
+//                $userProfile = new UserProfile();
+                $userProfile['user_id'] = $existingUser->id;
+                $userProfile['full_name'] = $data['name'];
+                $userProfile['address'] =  $data['address'];
+                $userProfile['share_profile'] = config('constant.inverse_share_profile.' . $data['share_profile']);
+                $userProfile['loan_status']  = config('constant.inverse_loan_status.' . $data['loan_status']);
+                $userProfile['first_name']  = $data['first_name'];
+                $userProfile['middle_name']  = $data['middle_name'];
+                $userProfile['last_name']  = $data['last_name'];
+                $userProfile['electronic_signature']  = $data['electronic_signature'];
+                
+                //check userProfile exist and get that id 
+                UserProfile::where('user_id', $existingUser->id)->update($userProfile);
+                $getUserProfileId = UserProfile::where('user_id', $existingUser->id)->first();
+                if($getUserProfileId) {
                     foreach ($data['interest'] as $interest) {
                         $userInterest = new UserInterest();
-                        $userInterest->user_profile_id = $userProfile->id;
+                        $userInterest->user_profile_id = $getUserProfileId->id;
                         $userInterest->interest_type = config('constant.inverse_interests.' . $interest);
                         $userInterest->save();
                     }

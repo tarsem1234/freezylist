@@ -372,17 +372,21 @@ if (!function_exists('homeRoute')) {
     }
     
 //    Used in signature common file as we have the condition that user has changed the signatures so will pass the offer id
-    function getOfferPartnerProfile($partner = null,$offer_id)
+    function getOfferPartnerProfile($partner = null,$offer_id,$getName='')
     {
         
         $offerPartner = App\Models\Access\User\User::where('id', $partner)->with(['user_profile', 'business_profile', 'signature' => function($query) use($offer_id,$partner) {
                                         $query->where('offer_id', $offer_id)
-                                               ->where('user_id', $partner)->first();//Not working again the signature in array format 
-//                                        $query->where('offer_id', $offer_id);
-//                                    $query->groupBy('type');
+                                               ->where('user_id', $partner)->first();
                                     }])->first();
-//                                    dd($offerPartner);
-        return $offerPartner;
+                                    //getname is sending while getting only fullname form signature table
+                                    if(!empty($getName)){
+                                      return $offerPartner->signature->fullname;
+                                    }
+                                    else{
+                                          return $offerPartner;
+                                    }
+  
     }
     
     

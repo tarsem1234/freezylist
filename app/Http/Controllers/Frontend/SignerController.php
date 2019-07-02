@@ -56,7 +56,7 @@ class SignerController extends Controller {
             $newUser->created_at = $exists->created_at;
 //                $newUser->email = $request->email;
             if ($exists->status == 0) {
-                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
+                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name));
             } else {
                 $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
             }
@@ -184,6 +184,7 @@ class SignerController extends Controller {
             'first_name' => 'required',
             'middle_name' => 'required',
             'last_name' => 'required',
+            'property_id' => 'required',
         ]);
         $exists = User::where('email', $request->email)->with('roles', 'user_profile', 'business_profile')->first();
         $ifNewUser = true;
@@ -193,7 +194,7 @@ class SignerController extends Controller {
             $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id', $exists->id)->first();
         }
         if ($ifSignerExists) {
-            $exists->notify(new SenderNeedsRegistration($exists->confirmation_code));
+            $exists->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
 
             return response()->json(['message' => 'You already added the signer. Plese use other email.',
                         'success' => false], 500);
@@ -203,16 +204,17 @@ class SignerController extends Controller {
         }
 //        dd($exists->toArray());
         if ($exists && $exists->id != Auth::id() && $exists->roles[0]->name == 'User') {
+//            dd($exists);
             $this->_storeSigner($exists);
             $newUser = new User();
             $newUser->email = $exists->email;
             $newUser->confirmation_code = $exists->confirmation_code;
             $newUser->created_at = $exists->created_at;
-//                $newUser->email = $request->email;
+//               $newUser->email = $request->email;
             if ($exists->status == 0) {
-                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code));
+                $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
             } else {
-                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
+                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code,$exists->first_name));
             }
 
             $signers = Signer::where('from_user_id', Auth::id())->has('invited_users')->with(['invited_users' => function($query) {

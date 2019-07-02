@@ -25,9 +25,10 @@ class RecieverNeedsLogin extends Notification
      *
      * @param $confirmation_code
      */
-    public function __construct($confirmation_code)
+    public function __construct($confirmation_code,$username)
     {
         $this->confirmation_code = $confirmation_code;
+        $this->username = $username;
     }
 
     /**

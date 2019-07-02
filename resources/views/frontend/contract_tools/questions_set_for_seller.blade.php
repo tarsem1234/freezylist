@@ -18,7 +18,6 @@
                     @else
                     {{ Form::open(['route' => 'frontend.saveSellerQuestionnaire','id'=>'question-signer-action','class'=>'seller-que-signer-form', 'role' => 'form', 'method' => 'post']) }}
                     @endif
-
                     <div id="question-seller-step1">
                         <div class="heading-text">
                             <h2>Step 1 of 6: Seller Questionnaire</h2>
@@ -458,10 +457,12 @@ $(document).ready(function () {
                 email: email,
                 first_name: firstname,
                 middle_name: middlename,
-                last_name: lastname
+                last_name: lastname,
+                property_id:<?php echo $getProperty->property_id?>
             },
             url: "{{route('frontend.contractToolSigner')}}",
             success: function (data) {
+                swal("Success", 'Signer added successfully!', "success");
                 $('#newSigner').prop('disabled', false);
                 var option = '';
                 $.each(data.signers, function (i, invited) {

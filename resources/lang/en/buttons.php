@@ -36,6 +36,7 @@ return [
             'confirm_account' => 'Confirm Account',
             'Login' => 'Login Account',
             'Register' => 'Register Account',
+            'View'=> 'View Property',
             'reset_password'  => 'Reset Password',
         ],
     ],

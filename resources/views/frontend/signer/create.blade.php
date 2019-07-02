@@ -26,6 +26,20 @@
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
+			        <div class="row col-md-12 "> 
+                                        <div class="col-sm-12 col-xs-12">
+                                            <h4 class="">Full (Legal) Name:</h4>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="" aria-required="true" required="true" placeholder="First Name">
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="mname" name="middle_name" value="" placeholder="Middle Name">
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true" placeholder="Last Name">
+                                        </div>
+                                    </div>
                             <div class="small-buttons mr-top">
                                 <div class="btns-green-blue text-center margin-bottom"> 
                                     <input type="submit" class="button btn btn-blue" name="submit" value="Submit">
@@ -36,6 +50,7 @@
                             <div class="mar-top"></div>
                         </div>
                         {{ Form::close() }}
+
                     </div>
                 </div>
             </div>

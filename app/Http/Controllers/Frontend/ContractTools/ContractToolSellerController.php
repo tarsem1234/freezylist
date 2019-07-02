@@ -43,8 +43,10 @@ class ContractToolSellerController extends Controller
         $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with('invited_users')->get();
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerSession['offer_id'])
                         ->where('user_id', Auth::id())->first();
-
-        return view('frontend.contract_tools.questions_set_for_seller', compact('signers', 'sellerQuestionnaire'));
+        // Used while sending the property id in email for new user.
+        $getProperty = SaleOffer::select('property_id')->where('id', $offerSession['offer_id'])
+                ->first();
+        return view('frontend.contract_tools.questions_set_for_seller', compact('signers', 'sellerQuestionnaire','getProperty'));
     }
 
     public function thankYouToSellerForAnswer()
@@ -997,22 +999,27 @@ class ContractToolSellerController extends Controller
 
         $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
                     'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
-   
-        $allUsers[getOfferPartnerProfile($offer->seller,$offerData['offer_id'])] = $offer->seller->email;
-        $allUsers[getOfferPartnerProfile($offer->buyer,$offerData['offer_id'])] = $offer->buyer->email;
-
+//        dd($offer);
+//        $allUsers[getFullName($offer->seller)] = $offer->seller->email;
+//        $allUsers[getFullName($offer->buyer)] = $offer->buyer->email;
+//        dd(getOfferPartnerProfile($offer->seller->id,$offerData['offer_id']));
+        
+        $allUsers[getOfferPartnerProfile($offer->seller->id,$offer->id,'getname')] = $offer->seller->email;
+        $allUsers[getOfferPartnerProfile($offer->buyer->id,$offer->id,'getname')] = $offer->buyer->email;
+//dd($allUsers);
         if (!empty($offer->sellerQuestionnaire->partners)) {
             $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners);
             foreach ($sellerPartners as $sellerPartner) {
-                $sellerPartnerProfile = getPartnerProfile($sellerPartner);
-                $allUsers[getOfferPartnerProfile($sellerPartner,$offer->id)] = $sellerPartnerProfile->email;
+                $sellerPartnerProfile = getOfferPartnerProfile($sellerPartner,$offer->id);
+//                dd($sellerPartnerProfile);
+                $allUsers[getOfferPartnerProfile($offer->buyer->id,$offer->id,'getname')] = $sellerPartnerProfile->email;
             }
         }
         if (!empty($offer->buyerQuestionnaire->partners)) {
             $buyerPartners = explode(',', $offer->buyerQuestionnaire->partners);
             foreach ($buyerPartners as $buyerPartner) {
-                $buyerPartnerProfile = getPartnerProfile($buyerPartner);
-                $allUsers[getOfferPartnerProfile($buyerPartner,$offer->id)] = $buyerPartnerProfile->email;
+                $buyerPartnerProfile = getOfferPartnerProfile($buyerPartner,$offer->id);
+                $allUsers[getOfferPartnerProfile($buyerPartner,$offer->id,'getname')] = $buyerPartnerProfile->email;
             }
         }
 
