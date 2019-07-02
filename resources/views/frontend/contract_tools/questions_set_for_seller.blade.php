@@ -107,7 +107,7 @@
                             <div id="Agent" style="display: none">
                                 <div>
                                     <p class="offer-text">If Yes, What is the Real Estate Firm's Name:</p>
-                                    <input type="text" autofocus="autofocus" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??old('real_estate_firm_name','')}}" placeholder="Real Estate Firm's Name">
+                                    <input type="text" required class="form-control real_estate_agent_name" id="real_estate_firm_name"  name="real_estate_firm_name" value="{{$sellerQuestionnaire->real_estate_firm_name??old('real_estate_firm_name','')}}" placeholder="Real Estate Firm's Name">
                                     @if(count($errors->get('real_estate_firm_name')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('real_estate_firm_name'))}}</span>
                                     @endif

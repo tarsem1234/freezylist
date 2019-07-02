@@ -674,6 +674,23 @@ body {
          }
       }
    }
+   
+   .recent-listings {       
+    .bs-example.bs-example-tabs{
+         .tab-content{
+                 .image-div {
+                   padding-right: 0;
+                   padding-left: 0;
+                   margin-top:0 !important;
+                        .caption.main_single {
+                         width: 100%;
+                         left: 0;
+                    }
+                }  
+            }   
+        } 
+   }
+  
 }
 @media screen and (max-width: 418px) {
    .realtors-contractors-bg-img { 
