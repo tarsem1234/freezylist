@@ -302,7 +302,6 @@
                                 </tbody>
                             </table>
                         </div>
-                        </table>
                     </div>
                 </div>
             </div>
@@ -316,7 +315,9 @@
     $(document).ready(function () {
         $('#counter-offer').click(function () {
             $('#flip_counter-offer').toggle();
-        });
+            if($('#flip_counter-offer').is(":visible")){
+ $('html,body').animate({scrollTop: $('#flip_counter-offer').offset().top});
+           }});
         $('#buyer_decline_counter').click(function () {
             $('#buyer_counter-offer').toggle();
         });

@@ -264,7 +264,7 @@ $(document).ready(function () {
             "services[]": "required",
         },
         messages: {
-            company_name: "Please enter comapny name",
+            company_name: "Please enter company name",
             email: "Please enter valid email address",
             city: "Please enter city",
             state: "Please enter state",

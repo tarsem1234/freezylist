@@ -189,8 +189,10 @@
                                                         <div class="form-group text-center">
                                                             <div>
                                                                 <p>Are you sure you want to reject this offer?</p>
+                                                                <div class="sure-rejected-offer">
                                                                 <a href="{{route('frontend.reject.offer',[$offer->id,$offer->property->property_type])}}" class="btn btn-default"">Confirm</a>
                                                                 <input type="button" class="btn btn-default" name="cancel" id="inputbutton" data-dismiss="modal" value="Cancel">
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -316,7 +318,9 @@
     $(document).ready(function () {
         $('#counter-offer').click(function () {
             $('#flip_counter-offer').toggle();
-        });
+            if($('#flip_counter-offer').is(":visible")){
+ $('html,body').animate({scrollTop: $('#flip_counter-offer').offset().top});
+           }});
         $('#buyer_decline_counter').click(function () {
             $('#buyer_counter-offer').toggle();
         });
@@ -326,4 +330,13 @@
     });
      $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
+<script>
+$('#counter-offer').click(function () {
+   if(location.hash == "#Who-We-Are"){
+    $('html, body').animate({
+    scrollTop: $("#flip_counter-offer").offset().top
+}, 1000);
+}
+});
+</script>>
 @endsection   
