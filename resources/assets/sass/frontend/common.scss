@@ -127,6 +127,11 @@ ul.pagination {
   } 
 } 
 
+@media screen and (max-width: 991px) {
+.btns-green-blue a, .btns-green-blue .button {   
+    margin-bottom: 5px !important;
+}
+}
 
 @media screen and (max-width: 767px) {
     #less-more{
