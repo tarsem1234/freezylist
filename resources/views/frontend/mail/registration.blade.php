@@ -56,7 +56,7 @@ $style = [
 
     'button--green' => 'background-color: #22BC66;',
     'button--red' => 'background-color: #dc4d2f;',
-    'button--blue' => 'background-color: #3869D4;',
+    'button--blue' => 'background-color: ##25bbe2;',
 ];
 ?>
 
@@ -103,9 +103,8 @@ $style = [
                                         @endforeach
                                         @if(isset($actionView)|| isset($actionText))
                                             <table style="{{ $style['body_action'] }}" align="center" width="100%" cellpadding="0" cellspacing="0">
-                                                 @if (isset($actionView) && !empty($actionView['property_id']))
-                                                <tr>
-                                                    <td align="center">
+                                                <tr> 
+                                                    <td align="left">
                                                         <?php
                                                             switch ($level) {
                                                                 case 'success':
@@ -118,42 +117,24 @@ $style = [
                                                                     $actionColor = 'button--blue';
                                                             }
                                                         ?>
-
+                                                    @if (isset($actionView) && !empty($actionView['property_id']))
                                                         <a href="{{ $actionView['url'] }}"
-                                                            style="{{ $fontFamily }} {{ $style['button'] }} {{ $style[$actionColor] }}"
+                                                            style="{{ $fontFamily }} {{ $style['button'] }} background-color:#92c800; margin-right:10px;"
                                                             class="button"
                                                             target="_blank">
                                                             {{ $actionView['name'] }}
                                                         </a>
-                                                    </td>
-                                                </tr>
-                                                @endif
-                                                @if(isset($actionText))
-                                               <tr>
-                                                    <td align="center">
-                                                        <?php
-                                                            switch ($level) {
-                                                                case 'success':
-                                                                    $actionColor = 'button--green';
-                                                                    break;
-                                                                case 'error':
-                                                                    $actionColor = 'button--red';
-                                                                    break;
-                                                                default:
-                                                                    $actionColor = 'button--blue';
-                                                            }
-                                                        ?>
-
+                                                      @endif
+                                                         @if(isset($actionText))
                                                         <a href="{{ $actionUrl }}"
                                                             style="{{ $fontFamily }} {{ $style['button'] }} {{ $style[$actionColor] }}"
                                                             class="button"
                                                             target="_blank">
                                                             {{ $actionText }}
                                                         </a>
-                                                    </td>
+                                                         @endif
+                                                    </td>                                                
                                                 </tr>
-                                                @endif
-                                                
                                             </table>
                                         @endif
 

@@ -280,7 +280,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                                     <input type="radio" id="status{{$key+1}}" name="loan_status" <?php
                                     if (isset($user->user_profile) && $user->user_profile && $key == $user->user_profile->loan_status) {
                                         ?> checked="checked" <?php } ?>   value="{{$status}}">
-                                    <label for="status{{$key+1}}">Not approved</label>
+                                    <label for="status{{$key+1}}">{{$status}}</label>
                                     @endforeach
                                 </div><!--col-md-12-->
                             </div>

@@ -182,7 +182,6 @@ class SignerController extends Controller {
             'name' => 'required',
             'email' => 'required|email',
             'first_name' => 'required',
-            'middle_name' => 'required',
             'last_name' => 'required',
             'property_id' => 'required',
         ]);
@@ -196,7 +195,7 @@ class SignerController extends Controller {
         if ($ifSignerExists) {
             $exists->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
 
-            return response()->json(['message' => 'You already added the signer. Plese use other email.',
+            return response()->json(['message' => 'The signer has already added.',
                         'success' => false], 500);
         }
         if (!$exists && !$ifSignerExists) {

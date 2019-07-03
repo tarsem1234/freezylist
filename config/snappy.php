@@ -5,14 +5,14 @@ return array(
 
     'pdf' => array(
         'enabled' => true,
-        'binary'  => '/public_html/Freezylist_New/snappy/wkhtmltopdf',
+        'binary'  => '/usr/local/bin/wkhtmltopdf-amd64',
         'timeout' => false,
         'options' => array(),
         'env'     => array(),
     ),
     'image' => array(
         'enabled' => true,
-        'binary'  => '/public_html/Freezylist_New/snappy/wkhtmltoimage',
+        'binary'  => '/usr/local/bin/wkhtmltoimage-amd64',
         'timeout' => false,
         'options' => array(),
         'env'     => array(),

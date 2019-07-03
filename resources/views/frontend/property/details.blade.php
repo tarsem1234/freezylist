@@ -272,8 +272,9 @@ $fbAppVersion = env('FB_APP_VERSION');
                                             <td>@if($property->architechture->baths){{ config('constant.baths.'.$property->architechture->baths) }} @else {{ $notAvailable }}  @endif</td>
                                         </tr>
                                         <tr class="bg-grey">
+                                           
                                             <th class="table-heading">Size of Home (Sq Ft)</th>
-                                            <td>@if($property->architechture->home_size){{ $property->architechture->home_size }} @else {{ $notAvailable }}  @endif</td>
+                                            <td>@if($property->architechture->home_size){{ config('constant.home_size')[$property->architechture->home_size] }} @else {{ $notAvailable }}  @endif</td>
                                         </tr>
                                         <tr>
                                             <th class="table-heading">Cooling Type</th>
@@ -573,7 +574,7 @@ $fbAppVersion = env('FB_APP_VERSION');
                     </div>
                 </div>
                 <!--<div class="row">-->
-<?php if ($property->favorites->count() == 0) { ?>
+<?php if ($property->favorites->count() == 0 && Auth::id() != $property->user->id) { ?>
                     <div class="btn-favorite">
                         <a href="{{ route("frontend.favorite.store",$property->id) }}" class="btn">Add To Favorites</a>
                     </div>
@@ -583,9 +584,11 @@ $fbAppVersion = env('FB_APP_VERSION');
                         <a href="{{ route("frontend.leadBasedPaintHazardsPdf",$property->id) }}" target="_blank" class="btn">View Lead Based Paint Disclosure</a>
                     </div>
 <?php } ?>
+                  <?php  if(!empty($property->propertyConditionDisclaimer)) { ?>
                 <div class="btn-favorite">
-                    <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure</a>
+                    <a href="{{ route("frontend.propertyDisclaimerPdf",$property->id) }}" target="_blank" class="btn">View Property Condition Disclosure </a>
                 </div>
+                  <?php }?>
             </div>
             <div id="schools-details">
                 <div class="col-sm-12 all-headings-values">

@@ -275,7 +275,7 @@
                             </div>
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="select formField form-group">
-                                    <label for="lotsize">Size of Home (Sq Ft) <span style="color: Red;"> * </span>  </label>
+                                    <label for="lotsize">Size of Home  (Sq Ft) <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
                                         @foreach(config('constant.home_size') as $key=>$homeSize)
                                         <option <?php

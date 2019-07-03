@@ -36,7 +36,7 @@
                                                                 <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
-                                                                <th>Status</th>
+                                                                <th>Status 1</th>
                                                                 <th>Action</th>
                                                             </tr>
                                                         </thead>
@@ -50,7 +50,7 @@
                                                                 <td>{{ $offer->rent_price??"NA" }}</td>
                                                                 <?php } ?>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                                <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
+                                                                <td>{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                     <input type="hidden" name="offer_id" value="{{ $offer->id }}">
@@ -83,7 +83,7 @@
                                                                 <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
-                                                                <th>Status</th>
+                                                                <th>Status 1</th>
                                                                 <th>Action</th>
                                                             </tr>
                                                         </thead>
@@ -98,7 +98,7 @@
                                                                 <?php } ?>
 
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                                <td>{{ config('constant.offer_status.'.$offer->status)}}</td>
+                                                                <td>{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                                 <td>
                                                                     {{ Form::open(['route' => 'frontend.recieved.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                     <input type="hidden" name="offer_id" value="{{ $offer->id }}">

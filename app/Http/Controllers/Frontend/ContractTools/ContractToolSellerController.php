@@ -855,6 +855,7 @@ class ContractToolSellerController extends Controller
     public function sdLeadBasedPaintHazardsUpdateBySeller()
     {
         $offerData = Session::get('OFFER');
+        $type = config('constant.inverse_signature_type.lead based');
         $offer = SaleOffer::where('id', $offerData['offer_id'])
                         ->with(['property' => function($query) {
                                 $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
@@ -863,7 +864,7 @@ class ContractToolSellerController extends Controller
                                 ->where('signature_type', config('constant.inverse_signature_type.lead based'));
                             }])->first();
 
-        return view('frontend.contract_tools.sale.sign_documents.sd_lead_based_paint_hazards_update_by_seller', compact('offer'));
+        return view('frontend.contract_tools.sale.sign_documents.sd_lead_based_paint_hazards_update_by_seller', compact('offer','type'));
     }
 
     public function sdThankYouSellerNecessaryForms()
