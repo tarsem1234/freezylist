@@ -176,7 +176,7 @@
                                 <p class="first-child">Do you intend to own this property jointly (With Spouse/Co-Owners?) [Optional]</p>
                                 <p><i>(The adage for married users is "One to Buy; Two to Sell)</i></p>
                                 <div class="radio-btns">   
-                                    <input type="radio" name='add_signer' value="{{config('constant.inverse_common_yes_no.Yes')}}" id = 'yes-radio-btn'
+                                    <input type="radio" autofocus="" name='add_signer' value="{{config('constant.inverse_common_yes_no.Yes')}}" id = 'yes-radio-btn'
                                     <?php
                                     if ($buyerQuestionnaire) {
                                         if ($buyerQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
@@ -269,9 +269,9 @@
                                             <div id="emailInfo" align="left"></div>
                                         </div>
                                     </div>
-                                    <div class="row col-md-12 "> 
+                                    <div class="form-group"> 
                                         <div class="col-sm-12 col-xs-12">
-                                            <h4 class="">Full (Legal) Name:</h4>
+                                             <label class="control-label">Full (Legal) Name:</label>
                                         </div>
                                         <div class="col-sm-4 col-xs-12">
                                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="" aria-required="true" required="true" placeholder="First Name">

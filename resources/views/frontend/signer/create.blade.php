@@ -26,9 +26,9 @@
                                     <div id="emailInfo" align="left"></div>
                                 </div>
                             </div>
-			        <div class="row col-md-12 "> 
+			        <div class="form-group"> 
                                         <div class="col-sm-12 col-xs-12">
-                                            <h4 class="">Full (Legal) Name:</h4>
+                                            <h4 class="control-labe">Full (Legal) Name:</h4>
                                         </div>
                                         <div class="col-sm-4 col-xs-12">
                                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="" aria-required="true" required="true" placeholder="First Name">

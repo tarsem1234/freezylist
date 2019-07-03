@@ -971,8 +971,8 @@ class ContractToolBuyerController extends Controller {
         $customArray1 = array();
         $cosellerArray = array();
         $cobuyerArray = array();
-//        $coseller = array();
-//        $cobuyer = array();
+        $coseller = array();
+        $cobuyer = array();
         $customArray2 = array();
 
         $offer = SaleOffer::where('id', $offerArray['offer_id'])
