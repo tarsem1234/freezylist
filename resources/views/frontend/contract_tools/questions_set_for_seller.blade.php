@@ -492,7 +492,7 @@ $(document).ready(function () {
     });
     /*end*/
     $('#btn-next').click(function () {
-    $('html,body').animate({scrollTop: $('#question-signer-action').offset().top});
+    $('html,body').animate({scrollTop: $('#question-signer-action').offset().top - 100});
     }); 
 });
 </script>

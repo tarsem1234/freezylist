@@ -435,6 +435,14 @@ td.fc-day-top.selectedEvent {
   margin-top: 20px;
 }
 
+.custom_alert ul li {
+  color: #a94442;
+  list-style: none;
+  line-height: 21px;
+  font-weight: 100;
+  font-size: 14px;
+}
+
 @media screen and (max-width: 992px) {
   .conversation-page .chat-widget .message .message-text, .chat-widget .message.message-right .message-text {
     width: 100%;
@@ -454,6 +462,10 @@ td.fc-day-top.selectedEvent {
 @media screen and (max-width: 767px) {
   .rating-div {
     margin: 30px 0px 10px;
+  }
+  .signer-page .modal-dialog .btns-green-blue a, .signer-page .modal-dialog .btns-green-blue .button {
+    min-width: auto !important;
+    width: auto !important;
   }
 }
 
