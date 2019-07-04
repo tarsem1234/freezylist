@@ -107,7 +107,9 @@
                                 <div id="files" style="display: none;"  class="form-group">
                                     <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
                                     <div class="col-sm-12">
-                                        <input class="files form-control" id="userfile-doc" type="file" name="userfile">
+                                        <div class="form-control">
+                                        <input class="files" id="userfile-doc" type="file" name="userfile">
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group">

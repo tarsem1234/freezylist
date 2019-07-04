@@ -36,7 +36,7 @@
                                                     <tr>
                                                         <th>Sr. No.</th>
                                                         <th>Offer Price</th>
-                                                        <th>Documents Recieved From</th>
+                                                        <th>Documents Received From</th>
                                                         <th>Property ID</th>
                                                         <th>Action</th>
                                                     </tr>

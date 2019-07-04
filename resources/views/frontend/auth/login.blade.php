@@ -24,11 +24,12 @@
                     <div class="">
                         {{ Form::open(['route' => 'frontend.auth.login.post', 'class' => 'form-horizontal']) }}
                         <div class="form-group">
+                            <span class="col-md-12 text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
                             <div class="col-md-12">
                                 <span class="input-icon"><i class="fa fa-user" aria-hidden="true"></i></span>
                                 {{ Form::email('email', null, ['class' => 'form-control icon-padding', 'maxlength' => '191', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
                                 @if(count($errors->get('email')) > 0)
-                                <span class="text text-danger">{{implode('<br>', $errors->get('email'))}}</span>
+                                
                                 @endif
                             </div><!--col-md-12-->
                         </div><!--form-group-->
