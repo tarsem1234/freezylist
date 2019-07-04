@@ -1522,9 +1522,10 @@ class PropertyController extends Controller {
      */
 
     public function changePropertyStatus($id) {
+    
         if (!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
             if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Unavailable')])) {
-                return redirect()->back()->withFlashSuccess('Property Deactivated successfully.');
+                           return redirect()->route('frontend.property.salesList')->with('flash_success', 'Property Deactivated successfully.');
             }
         }
         return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');

@@ -53,7 +53,7 @@
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">
                                         <label>Address & City: </label>
-                                        <input type="text" class="form-control" value="{{($offer->propertyConditional->street_address??"") . ", " . getCityName($offer->propertyConditional->city_id) . ($offer->propertyConditional->townhouse_apt? ', Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
+                                        <input type="text" class="form-control" value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ', Apt# '.$offer->propertyConditional->townhouse_apt :"") . ", " . getCityName($offer->propertyConditional->city_id) }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
                                         <label>state: </label>

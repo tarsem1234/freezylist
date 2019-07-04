@@ -37,7 +37,7 @@
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->propertyConditional->street_address .", Apt#".$offer->property->townhouse_apt}}" readonly="readonly">
+                                    <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->propertyConditional->street_address .", Apt#".$offer->propertyConditional->townhouse_apt}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
                                     <input id="city" class="form-control" placeholder="City" name="city" type="text" value="{{ getCityName($offer->propertyConditional->city_id) }}" readonly="readonly">

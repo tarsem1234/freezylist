@@ -415,8 +415,27 @@ $(document).ready(function () {
                 $('#select-email').html(option);
                 $('#addSigner')[0].reset();
             },
-            error: function (data) {
-                swal("Oops", "We couldn't connect to the server!", "error");
+              error: function (data) {
+                var errors = data.responseJSON; //this will get the errors response data.
+                errorsHtml = '<div class="custom_alert"><ul>';
+
+                $.each(errors, function (key, value) {
+                    errorsHtml += '<li>' + value[0] + '</li>'; //showing only the first error.
+                });
+                errorsHtml += '</ul></div>';
+                console.log(data);
+                $('#newSigner').prop('disabled', false);
+
+                if (data.responseJSON.message) {
+                    swal("Oops", data.responseJSON.message, "error");
+                } else {
+                       swal({
+                        html: true,
+                        type: 'error',
+                        title: 'Oops...',
+                        text: errorsHtml,
+                    });
+                }
             }
         });
     });

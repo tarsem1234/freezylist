@@ -30,16 +30,16 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page">
                     <div class="heading-text">
-                        <h2>VA-FHA Loan Addendum</h2>
+                        <h2>VA-FHA Loan Addendum 1</h2>
                     </div>
                     <div class="para-text row mar-top">
                         <div class="form-group">
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">
-                                <label>Address</label>
+                                <label>Street Address</label>
                                 <?php //echo'<pre>';print_r($offer);die;?>
-                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->propertyConditional->street_address .", Apt#".$offer->property->townhouse_apt}}" readonly="readonly">
+                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->propertyConditional->street_address .", Apt#".$offer->propertyConditional->townhouse_apt}}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
                                 <label>City</label>

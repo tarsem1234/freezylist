@@ -35,7 +35,7 @@
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
                                     <label>Street Address</label>
-                                    <input type="text" class="form-control" id="inputPassword3" value="{{$offer->propertyConditional->street_address}}" readonly="readonly">
+                                    <input type="text" class="form-control" id="inputPassword3" value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ' , Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
                                         <label>City</label>

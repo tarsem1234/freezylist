@@ -262,10 +262,11 @@
                         <div class="add-signers-form" style="display:none;">
                             <div class="panel panel-default panel-body">
                                 <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                                <div class="custom_errors"></div>
                                 <span>Be advised, it is recommended that the 'Co-signers confirm their account & information as soon as possible, to prevent inaccurate contract information.</span>
                                 {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
                                 <div id="usersignup-form">
-                                    
+
                                     <div class="form-group">
                                         <div class="col-sm-12">
                                             <label for="inputEmail3" class="control-label">Name</label>
@@ -281,7 +282,7 @@
                                     </div>
                                     <div class="form-group"> 
                                         <div class="col-sm-12 col-xs-12">
-                                              <label class="control-label">Full (Legal) Name:</label>
+                                            <label class="control-label">Full (Legal) Name:</label>
                                         </div>
                                         <div class="col-sm-4 col-xs-12">
                                             <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="" aria-required="true" required="true" placeholder="First Name">
@@ -458,7 +459,7 @@ $(document).ready(function () {
                 first_name: firstname,
                 middle_name: middlename,
                 last_name: lastname,
-                property_id:<?php echo $getProperty->property_id?>
+                property_id:<?php echo $getProperty->property_id ?>
             },
             url: "{{route('frontend.contractToolSigner')}}",
             success: function (data) {
@@ -472,12 +473,25 @@ $(document).ready(function () {
                 $('#addSigner')[0].reset();
             },
             error: function (data) {
+                var errors = data.responseJSON; //this will get the errors response data.
+                errorsHtml = '<div class="custom_alert"><ul>';
+
+                $.each(errors, function (key, value) {
+                    errorsHtml += '<li>' + value[0] + '</li>'; //showing only the first error.
+                });
+                errorsHtml += '</ul></div>';
                 console.log(data);
                 $('#newSigner').prop('disabled', false);
+
                 if (data.responseJSON.message) {
                     swal("Oops", data.responseJSON.message, "error");
                 } else {
-                    swal("Oops", "We couldn't connect to the server!", "error");
+                       swal({
+                        html: true,
+                        type: 'error',
+                        title: 'Oops...',
+                        text: errorsHtml,
+                    });
                 }
             }
         });

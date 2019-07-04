@@ -95,7 +95,7 @@
                                                             <td>{{ $offer->tentative_offer_price??"NA" }}</td>
                                                             <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                            <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
+                                                            <td class="approved">{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">

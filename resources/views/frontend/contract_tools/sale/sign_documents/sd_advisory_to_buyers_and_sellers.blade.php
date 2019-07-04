@@ -37,10 +37,10 @@
                            
                             ?>
                             <div class="col-md-12">
-                                <h4 class="first-child">PROPERTY ADDRESS:</h4>
+                                <h4 class="first-child">PROPERTY ADDRESS :</h4>
                                     <div class="form-group">
                                         <label>Street Address</label>
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->propertyConditional->street_address}}" readonly="readonly">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ' , Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
                                         <label>City</label>
@@ -63,10 +63,10 @@
                             <!--col-md-12-->
                             @else
                             <div class="col-md-12">
-                                <h4 class="first-child">PROPERTY ADDRESS:</h4>
+                                <h4 class="first-child">PROPERTY ADDRESS :</h4>
                                     <div class="form-group">
                                         <label>Street Address</label>
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{$offer->property->street_address}}" readonly="readonly">
+                                       <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ' , Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
                                         <label>City</label>

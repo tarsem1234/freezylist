@@ -21,7 +21,7 @@
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
                                         <label>Street Address</label>
-                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->street_address??"") . ", " . getCityName($offer->property->city_id) . ($offer->property->townhouse_apt? ', Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ' , Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">                                           
                                         <label>City</label>
