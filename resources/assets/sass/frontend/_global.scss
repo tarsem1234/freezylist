@@ -133,11 +133,11 @@ input[type=number]::-webkit-outer-spin-button {
     color:#000  !important;
 }
 ::placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea { /* Recent browsers */ 
-    color:#000  !important;  
+    color:#636b6f  !important;  
 } 
 .edit-rofile-page{
     ::placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea { /* Recent browsers */ 
-        color:#8c8c8b  !important; 
+        color:#636b6f !important; 
         text-transform: uppercase;
     } 
 }
@@ -207,6 +207,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .form-group {
     margin-bottom: 0  ! important;
+    clear:both;
 }
 /***************************   select-style  ****************************/
 .select {

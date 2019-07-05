@@ -60,7 +60,7 @@ input:-moz-placeholder,textarea:-moz-placeholder { /* Firefox 18- */
         padding: 16px 45px;   
         cursor: pointer;
         text-transform: uppercase ! important;
-        letter-spacing: 2px;
+        /*letter-spacing: 2px;*/
     }
     .btn-green {
         background-color: #92c800; 
@@ -256,7 +256,7 @@ ul.pagination {
         }
         /*input,textarea*/
         input,textarea {
-            color: #000;
+            color: #636b6f;
         }
         input:active,input:focus{
             border-color: #28bbe3;
@@ -845,4 +845,9 @@ label {
             margin: 0 !important;
         }
    }
+   form{
+       label {
+            color: #000000;
+        }
+   } 
 /*Static CSS End*/
