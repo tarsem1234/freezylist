@@ -631,7 +631,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             success: function (response) {
                 $('#school_district').children('option').remove();
                 $('#school_district').append(response.schoolDistrict);
-                $('#school-select').children('option').remove();
+//                $('#school-select').children('option').remove();
             }
         });
         var schools = "{{isset($property)?$property->architechture->school_id:''}}";

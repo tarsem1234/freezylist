@@ -128,8 +128,7 @@
 
                                 <input type="radio" id="chkYes" <?php
                                 if (isset($property->disclosure)) {
-                                    if ($property->disclosure->house_owners_associations
-                                        == config('constant.inverse_common_yes_no.Yes')) {
+                                    if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.Yes')) {
                                         ?>
                                                checked="checked"
                                                <?php
@@ -139,15 +138,14 @@
                                 <label for="chkYes">Yes</label>
 
                                 <input type="radio" id="chkNo" <?php
-                                if (isset($property->disclosure)) {
-                                    if ($property->disclosure->house_owners_associations
-                                        == config('constant.inverse_common_yes_no.No')) {
-                                        ?>
+                                       if (isset($property->disclosure)) {
+                                           if ($property->disclosure->house_owners_associations == config('constant.inverse_common_yes_no.No')) {
+                                               ?>
                                                checked="checked"
-                                               <?php
-                                           }
-                                       }
-                                       ?>  name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.No')}}" required="true" >
+                                        <?php
+                                    }
+                                }
+                                ?>  name="houseowners_associations" value="{{config('constant.inverse_common_yes_no.No')}}" required="true" >
                                 <label for="chkNo">No</label>
                                 @if(count($errors->get('houseowners_associations')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('houseowners_associations'))}}</span>
@@ -192,12 +190,11 @@
                                 </div>
                             </div>
                         </div>
-                        <?php
-                        if (isset($property->disclosure)) {
-                            $propertyIncludes = explode(',',
-                                $property->disclosure->property_includes);
-                        }
-                        ?>
+<?php
+if (isset($property->disclosure)) {
+    $propertyIncludes = explode(',', $property->disclosure->property_includes);
+}
+?>
                         <div class="property-checkbox">
                             <div class="form-group">
                                 <div class="col-md-12 col-sm-12 col-xs-12">
@@ -208,16 +205,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Range") {
-                                                    ?>
+                        if (isset($property->disclosure)) {
+                            foreach ($propertyIncludes as $propertyInclude) {
+                                if ($propertyInclude == "Range") {
+            ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Range" value="Range">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="Range" value="Range">
                                         <label for="Range">Range </label>
 
                                     </div>
@@ -227,16 +224,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Spa/Whirlpool Tub") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Spa/Whirlpool Tub") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Spa" value="Spa/Whirlpool Tub">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="Spa" value="Spa/Whirlpool Tub">
                                         <label for="Spa">Spa/Whirlpool Tub  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -245,16 +242,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Access to Public Streets") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Access to Public Streets") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Streets" value="Access to Public Streets">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Streets" value="Access to Public Streets">
                                         <label for="Streets">Access to Public Streets </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -263,16 +260,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Microwave") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Microwave") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Microwave" value="Microwave">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Microwave" value="Microwave">
                                         <label for="Microwave">Microwave</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -281,16 +278,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Hot Tub") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Hot Tub") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Tub" value="Hot Tub">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Tub" value="Hot Tub">
                                         <label for="Tub"> Hot Tub </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -299,16 +296,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Current Termite Contract") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Current Termite Contract") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Termite" value="Current Termite Contract">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Termite" value="Current Termite Contract">
                                         <label for="Termite"> Current Termite Contract </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -317,16 +314,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Garbage Disposal") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Garbage Disposal") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Disposal" value="Garbage Disposal">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Disposal" value="Garbage Disposal">
                                         <label for="Disposal"> Garbage Disposal  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -335,16 +332,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" id="Sauna" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Sauna") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Sauna") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" value="Sauna">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" value="Sauna">
                                         <label for="Sauna"> Sauna </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -353,16 +350,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Trash Compactor") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Trash Compactor") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Compactor" value="Trash Compactor">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Compactor" value="Trash Compactor">
                                         <label for="Compactor"> Trash Compactor</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -371,16 +368,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Water Softener") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Water Softener") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Water" value="Water Softener">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Water" value="Water Softener">
                                         <label for="Water"> Water Softener</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -389,16 +386,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "220 Volt Wiring") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "220 Volt Wiring") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Wiring" value="220 Volt Wiring">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Wiring" value="220 Volt Wiring">
                                         <label for="Wiring"> 220 Volt Wiring </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -407,16 +404,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Washer/Dryer Hookups") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Washer/Dryer Hookups") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Hookups" value="Washer/Dryer Hookups">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Hookups" value="Washer/Dryer Hookups">
                                         <label for="Hookups"> Washer/Dryer Hookups</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -425,16 +422,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Window Screens") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Window Screens") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Window" value="Window Screens">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="Window" value="Window Screens">
                                         <label for="Window"> Window Screens</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -443,16 +440,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Fireplace") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Fireplace") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>   name="property_includes[]" id="Fireplace" value="Fireplace">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>   name="property_includes[]" id="Fireplace" value="Fireplace">
                                         <label for="Fireplace"> Fireplace  <span id='main-fireplace' style="display: none">
                                                 (How many? <input type="number" min="0" class="readonly" id="text-form-input" name="howmany" value="{{$property->disclosure->how_many??""}}">
                                                 )</span>
@@ -464,16 +461,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Gas Starter for Fireplace") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Gas Starter for Fireplace") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>   name="property_includes[]" id="Starter-Fireplace" value="Gas Starter for Fireplace">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>   name="property_includes[]" id="Starter-Fireplace" value="Gas Starter for Fireplace">
                                         <label for="Starter-Fireplace"> Gas Starter for Fireplace</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -482,16 +479,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Gas Fireplace Logs") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Gas Fireplace Logs") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Logs" value="Gas Fireplace Logs">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Logs" value="Gas Fireplace Logs">
                                         <label for="Logs"> Gas Fireplace Logs</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -500,16 +497,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Patio/Decking/Gazebo") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Patio/Decking/Gazebo") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Decking" value="Patio/Decking/Gazebo">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Decking" value="Patio/Decking/Gazebo">
                                         <label for="Decking"> Patio/Decking/Gazebo </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -518,16 +515,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Irrigation System") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Irrigation System") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Irrigation" value="Irrigation System">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Irrigation" value="Irrigation System">
                                         <label for="Irrigation"> Irrigation System </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -536,16 +533,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Installed Outdoor Cooking Grill") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Installed Outdoor Cooking Grill") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Cooking" value="Installed Outdoor Cooking Grill">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Cooking" value="Installed Outdoor Cooking Grill">
                                         <label for="Cooking"> Installed Outdoor Cooking Grill  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -554,16 +551,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Intercom") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Intercom") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Intercom" value="Intercom">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Intercom" value="Intercom">
                                         <label for="Intercom"> Intercom </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -572,16 +569,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Rain Gutters") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Rain Gutters") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Rain" value="Rain Gutters">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Rain" value="Rain Gutters">
                                         <label for="Rain">  Rain Gutters  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -590,16 +587,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Sump Pump") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Sump Pump") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Sump" value="Sump Pump">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="Sump" value="Sump Pump">
                                         <label for="Sump"> Sump Pump </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -608,16 +605,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "A key to all exterior doors") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "A key to all exterior doors") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="key" value="A key to all exterior doors">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="key" value="A key to all exterior doors">
                                         <label for="key">A key to all exterior doors  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -626,16 +623,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Carport") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Carport") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>   name="property_includes[]" id="Carport" value="Carport">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>   name="property_includes[]" id="Carport" value="Carport">
                                         <label for="Carport">Carport </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -644,16 +641,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Smoke Detector") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Smoke Detector") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Smoke" value="Smoke Detector">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Smoke" value="Smoke Detector">
                                         <label for="Smoke">Smoke Detector/Fire Alarm </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -662,16 +659,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Wall/Window Air Conditioning") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Wall/Window Air Conditioning") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Wall/Window" value="Wall/Window Air Conditioning">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Wall/Window" value="Wall/Window Air Conditioning">
                                         <label for="Wall/Window">Wall/Window Air Conditioning</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -680,16 +677,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check"  <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Central Heating") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Central Heating") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Central-Heating" value="Central Heating">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?> name="property_includes[]" id="Central-Heating" value="Central Heating">
                                         <label for="Central-Heating"> Central Heating</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -698,16 +695,16 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "All Landscaping and Outdoor Lighting") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "All Landscaping and Outdoor Lighting") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Landscaping" value="All Landscaping and Outdoor Lighting">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Landscaping" value="All Landscaping and Outdoor Lighting">
                                         <label for="Landscaping"> All Landscaping and Outdoor Lighting</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -716,40 +713,38 @@
                                 <div class="col-md-6 col-sm-12 col-xs-12">
                                     <div class="checkbox">
                                         <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                        if (isset($property->disclosure)) {
-                                            foreach ($propertyIncludes as $propertyInclude) {
-                                                if ($propertyInclude == "Pool") {
+                                               if (isset($property->disclosure)) {
+                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                       if ($propertyInclude == "Pool") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Pool" value="Pool">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Pool" value="Pool">
                                         <label for="Pool">Pool </label>
                                     </div>
                                     <div id="Pool-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12 btn-radio">
                                         <input type="radio" name="pool" id="In-ground" <?php
-                                        if (isset($property->disclosure)) {
-                                            if ($property->disclosure->pool_type
-                                                == config('constant.inverse_property_disclaimer_pool.In-ground')) {
-                                                ?>
+                                               if (isset($property->disclosure)) {
+                                                   if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.In-ground')) {
+                                                       ?>
                                                        checked="checked"
-                                                       <?php
-                                                   }
-                                               }
-                                               ?> value="{{config('constant.inverse_property_disclaimer_pool.In-ground')}}">
+                                                <?php
+                                            }
+                                        }
+                                        ?> value="{{config('constant.inverse_property_disclaimer_pool.In-ground')}}">
                                         <label for="In-ground">In-ground</label>
                                         <input type="radio" name="pool" id="Above-ground" <?php
-                                        if (isset($property->disclosure)) {
-                                            if ($property->disclosure->pool_type
-                                                == config('constant.inverse_property_disclaimer_pool.Above-ground')) {
-                                                ?>
+                                               if (isset($property->disclosure)) {
+                                                   if ($property->disclosure->pool_type == config('constant.inverse_property_disclaimer_pool.Above-ground')) {
+                                                       ?>
                                                        checked="checked"
-                                                       <?php
-                                                   }
-                                               }
-                                               ?>  value="{{config('constant.inverse_property_disclaimer_pool.Above-ground')}}">
+                                                <?php
+                                            }
+                                        }
+                                        ?>  value="{{config('constant.inverse_property_disclaimer_pool.Above-ground')}}">
                                         <label for="Above-ground">Above-ground</label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -763,36 +758,34 @@
                                                 if ($propertyInclude == "Garage") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Garage" value="Garage">
+                                                    <?php
+                                                }
+                                            }
+                                        }
+                                        ?>  name="property_includes[]" id="Garage" value="Garage">
                                         <label for="Garage">Garage</label>
                                     </div>
                                     <div id="Garage-option" style="display: none" class="col-md-12 col-sm-12 col-xs-12 btn-radio">
                                         <input type="radio" name="garage" id="Attached" <?php
-                                        if (isset($property->disclosure)) {
-                                            if ($property->disclosure->garage_type
-                                                == config('constant.inverse_property_disclaimer_garage.Attached')) {
-                                                ?>
+                                               if (isset($property->disclosure)) {
+                                                   if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Attached')) {
+                                                       ?>
                                                        checked="checked"
-                                                       <?php
-                                                   }
-                                               }
-                                               ?> value="{{config('constant.inverse_property_disclaimer_garage.Attached')}}">
+                                                <?php
+                                            }
+                                        }
+                                        ?> value="{{config('constant.inverse_property_disclaimer_garage.Attached')}}">
                                         <label for="Attached">Attached</label>
 
                                         <input type="radio" name="garage" id="Not-Attached" <?php
-                                        if (isset($property->disclosure)) {
-                                            if ($property->disclosure->garage_type
-                                                == config('constant.inverse_property_disclaimer_garage.Not Attached')) {
-                                                ?>
+                                               if (isset($property->disclosure)) {
+                                                   if ($property->disclosure->garage_type == config('constant.inverse_property_disclaimer_garage.Not Attached')) {
+                                                       ?>
                                                        checked="checked"
-                                                       <?php
-                                                   }
-                                               }
-                                               ?> value="{{config('constant.inverse_property_disclaimer_garage.Not Attached')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_disclaimer_garage.Not Attached')}}">
                                         <label for="Not-Attached"> Not Attached </label>
                                     </div>
                                 </div>
@@ -806,11 +799,11 @@
                                                 if ($propertyInclude == "Garage Door Opener") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Opener" value="Garage Door Opener">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="Opener" value="Garage Door Opener">
                                         <label for="Opener"> Garage Door Opener(s) and remotes.  <span id='remotes' style="display: none">
                                                 (How many remotes?<input type="number" min="0" class="readonly" id="text-form-input" name="how_many_remotes"  value="{{$property->disclosure->how_many_remotes??""}}">
                                                 )</span></label>
@@ -826,11 +819,11 @@
                                                 if ($propertyInclude == "Burglar Alarm/Security System") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?> name="property_includes[]" id="Alarm" value="Burglar Alarm/Security System">
+            <?php
+        }
+    }
+}
+?> name="property_includes[]" id="Alarm" value="Burglar Alarm/Security System">
                                         <label for="Alarm">Burglar Alarm/Security System including components and controls </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -844,11 +837,11 @@
                                                 if ($propertyInclude == "TV Antenna/Satellite Dish") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Antenna" value="TV Antenna/Satellite Dish">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="Antenna" value="TV Antenna/Satellite Dish">
                                         <label for="Antenna"> TV Antenna/Satellite Dish excluding components  </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -862,11 +855,11 @@
                                                 if ($propertyInclude == "Central Vacuum System and attachments") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Vacuum" value="Central Vacuum System and attachments">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="Vacuum" value="Central Vacuum System and attachments">
                                         <label for="Vacuum"> Central Vacuum System and attachments </label>
                                     </div>
                                 </div><!--col-md-12-->
@@ -880,64 +873,61 @@
                                                 if ($propertyInclude == "Heat Pump") {
                                                     ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                               }
-                                               ?>  name="property_includes[]" id="Heat-Pump" value="Heat Pump">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="Heat-Pump" value="Heat Pump">
                                         <label for="Heat-Pump">Heat Pump <span id='Heat-Pump-many' style="display: none"> (Approx. age:
                                                 <input type="number" class="readonly" min="0"  name="heat_pump_age" value="{{$property->disclosure->heat_pump_age??""}}">)</span></label>
                                     </div>
                                 </div><!--col-md-12-->
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->central_heating_type) {
-                                    $waterHeaterTypes = explode(',',
-                                        $property->disclosure->central_heating_type);
-                                }
-                            }
-                            ?>
+                                               <?php
+                                               if (isset($property->disclosure)) {
+                                                   if ($property->disclosure->central_heating_type) {
+                                                       $waterHeaterTypes = explode(',', $property->disclosure->central_heating_type);
+                                                   }
+                                               }
+                                               ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Central Heating") {
-                                                        ?>
+                            if (isset($propertyIncludes)) {
+                                foreach ($propertyIncludes as $propertyInclude) {
+                                    if ($propertyInclude == "Central Heating") {
+                                        ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?>  name="property_includes[]" id="CH" value="Central Heating">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="CH" value="Central Heating">
                                             <label for="CH">Central Heating <span id='CH-many' style="display: none">(Age:
                                                     <input type="number" min="0" class="readonly" id="text-form-input"  name="central_heating_age" value="{{$property->disclosure->central_heating_age??""}}">)
                                                     <span class="pull-right-div margin-left">
                                                         <input type="checkbox" class="styled-checkbox" id="Electric" <?php
-                                                        if (isset($waterHeaterTypes)) {
-                                                            if (isset($waterHeaterTypes)) {
-                                                                foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "CHElectric") {
-                                                                        ?>
+                                                   if (isset($waterHeaterTypes)) {
+                                                       if (isset($waterHeaterTypes)) {
+                                                           foreach ($waterHeaterTypes as $waterHeaterType) {
+                                                               if ($waterHeaterType == "CHElectric") {
+                                                                   ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="central_heating_type[]" value="CHElectric">
+                <?php
+            }
+        }
+    }
+}
+?> name="central_heating_type[]" value="CHElectric">
                                                         <label for="Electric">Electric</label>
                                                         <input type="checkbox" class="styled-checkbox" id="Gas" <?php
                                                         if (isset($waterHeaterTypes)) {
                                                             if (isset($waterHeaterTypes)) {
                                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "CHGas") {
-                                                                        ?>
+                                                                    if ($waterHeaterType == "CHGas") {
+                ?>
                                                                                checked="checked"
                                                                                <?php
                                                                            }
@@ -950,8 +940,7 @@
                                                         if (isset($waterHeaterTypes)) {
                                                             if (isset($waterHeaterTypes)) {
                                                                 foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "CHOther") {
+                                                                    if ($waterHeaterType == "CHOther") {
                                                                         ?>
                                                                                checked="checked"
                                                                                <?php
@@ -967,53 +956,50 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->central_air_conditioning_type) {
-                                    $centralAirConditioningTypes = explode(',',
-                                        $property->disclosure->central_air_conditioning_type);
-                                }
-                            }
-                            ?>
+                                                               <?php
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->central_air_conditioning_type) {
+                                                                       $centralAirConditioningTypes = explode(',', $property->disclosure->central_air_conditioning_type);
+                                                                   }
+                                                               }
+                                                               ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Central Air Conditioning") {
-                                                        ?>
+                            if (isset($propertyIncludes)) {
+                                foreach ($propertyIncludes as $propertyInclude) {
+                                    if ($propertyInclude == "Central Air Conditioning") {
+                                        ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?>  name="property_includes[]" id="CA" value="Central Air Conditioning">
+                                        <?php
+                                    }
+                                }
+                            }
+                            ?>  name="property_includes[]" id="CA" value="Central Air Conditioning">
                                             <label for="CA">Central Air Conditioning <span id='CA-many' style="display: none">(Age:
                                                     <input type="number" class="readonly" min="0" id="text-form-input" name="central_air_conditioning_age" value="{{$property->disclosure->heat_pump_age??""}}">)
                                                     <span class="pull-right-div margin-left">
                                                         <input type="checkbox" class="styled-checkbox" id="AirElectric"  <?php
-                                                        if (isset($centralAirConditioningTypes)) {
-                                                            if (isset($centralAirConditioningTypes)) {
-                                                                foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
-                                                                    if ($centralAirConditioningType
-                                                                        == "CACElectric") {
-                                                                        ?>
+                                            if (isset($centralAirConditioningTypes)) {
+                                                if (isset($centralAirConditioningTypes)) {
+                                                    foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
+                                                        if ($centralAirConditioningType == "CACElectric") {
+                                                            ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> name="central_air_conditioning_type[]" value="CACElectric">
+                                                           }
+                                                       }
+                                                   }
+                                                   ?> name="central_air_conditioning_type[]" value="CACElectric">
                                                         <label for="AirElectric">Electric</label>
                                                         <input type="checkbox" class="styled-checkbox" id="AirGas" <?php
                                                         if (isset($centralAirConditioningTypes)) {
                                                             if (isset($centralAirConditioningTypes)) {
                                                                 foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
-                                                                    if ($centralAirConditioningType
-                                                                        == "CACGas") {
+                                                                    if ($centralAirConditioningType == "CACGas") {
                                                                         ?>
                                                                                checked="checked"
                                                                                <?php
@@ -1027,8 +1013,7 @@
                                                         if (isset($centralAirConditioningTypes)) {
                                                             if (isset($centralAirConditioningTypes)) {
                                                                 foreach ($centralAirConditioningTypes as $centralAirConditioningType) {
-                                                                    if ($centralAirConditioningType
-                                                                        == "CACOther") {
+                                                                    if ($centralAirConditioningType == "CACOther") {
                                                                         ?>
                                                                                checked="checked"
                                                                                <?php
@@ -1045,76 +1030,72 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->water_heater_type) {
-                                    $waterHeaterTypes = explode(',',
-                                        $property->disclosure->water_heater_type);
-                                }
-                            }
-                            ?>
+                                                               <?php
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->water_heater_type) {
+                                                                       $waterHeaterTypes = explode(',', $property->disclosure->water_heater_type);
+                                                                   }
+                                                               }
+                                                               ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check"  <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Water Heater") {
-                                                        ?>
+                                                               if (isset($propertyIncludes)) {
+                                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                                       if ($propertyInclude == "Water Heater") {
+                                                                           ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?> name="property_includes[]" id="WH" value="Water Heater">
+                                        <?php
+                                    }
+                                }
+                            }
+                            ?> name="property_includes[]" id="WH" value="Water Heater">
                                             <label for="WH"> Water Heater<span id='WH-many' style="display: none">  (Age:
                                                     <input type="number" min="0" class="readonly" id="text-form-input" name="water_heater_age" value="{{$property->disclosure->water_heater_age??""}}">)
                                                     <span class="pull-right-div margin-left">
                                                         <input type="checkbox" class="styled-checkbox" id="WHElectric"  <?php
-                                                        if (isset($waterHeaterTypes)) {
-                                                            if (isset($waterHeaterTypes)) {
-                                                                foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "WHElectric") {
-                                                                        ?>
+                            if (isset($waterHeaterTypes)) {
+                                if (isset($waterHeaterTypes)) {
+                                    foreach ($waterHeaterTypes as $waterHeaterType) {
+                                        if ($waterHeaterType == "WHElectric") {
+                                            ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> name="water_heater_type[]" value="WHElectric">
+                                                           }
+                                                       }
+                                                   }
+                                                   ?> name="water_heater_type[]" value="WHElectric">
                                                         <label for="WHElectric">Electric</label>
                                                         <input type="checkbox" class="styled-checkbox" id="WHGas" <?php
-                                                        if (isset($waterHeaterTypes)) {
-                                                            if (isset($waterHeaterTypes)) {
-                                                                foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "WHGas") {
-                                                                        ?>
+                                                   if (isset($waterHeaterTypes)) {
+                                                       if (isset($waterHeaterTypes)) {
+                                                           foreach ($waterHeaterTypes as $waterHeaterType) {
+                                                               if ($waterHeaterType == "WHGas") {
+                                                                   ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="water_heater_type[]" value="WHGas">
+                                                                        <?php
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        ?> name="water_heater_type[]" value="WHGas">
                                                         <label for="WHGas">Gas</label>
                                                         <input type="checkbox" class="styled-checkbox" id="WHOther" <?php
-                                                        if (isset($waterHeaterTypes)) {
-                                                            if (isset($waterHeaterTypes)) {
-                                                                foreach ($waterHeaterTypes as $waterHeaterType) {
-                                                                    if ($waterHeaterType
-                                                                        == "WHOther") {
-                                                                        ?>
+                                                               if (isset($waterHeaterTypes)) {
+                                                                   if (isset($waterHeaterTypes)) {
+                                                                       foreach ($waterHeaterTypes as $waterHeaterType) {
+                                                                           if ($waterHeaterType == "WHOther") {
+                                                                               ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="water_heater_type[]" value="WHOther">
+                                                                        <?php
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        ?> name="water_heater_type[]" value="WHOther">
                                                         <label for="WHOther">Other:(solar, tankless, etc): </label>
                                                     </span>
                                                 </span></label>
@@ -1122,62 +1103,58 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->water_supply_type) {
-                                    $waterSupplyTypes = explode(',',
-                                        $property->disclosure->water_supply_type);
-                                }
-                            }
-                            ?>
+                                                        <?php
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->water_supply_type) {
+                                                                $waterSupplyTypes = explode(',', $property->disclosure->water_supply_type);
+                                                            }
+                                                        }
+                                                        ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check"  <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Water Supply") {
-                                                        ?>
+                                                               if (isset($propertyIncludes)) {
+                                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                                       if ($propertyInclude == "Water Supply") {
+                                                                           ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?> name="property_includes[]" id="WSupply" value="Water Supply">
+            <?php
+        }
+    }
+}
+?> name="property_includes[]" id="WSupply" value="Water Supply">
                                             <label for="WSupply">Water Supply<span id='WSupply-many' style="display: none">
                                                     <div class="margin-left">
                                                         <input type="checkbox" class="styled-checkbox" id="City-Water" <?php
-                                                        if (isset($waterSupplyTypes)) {
-                                                            foreach ($waterSupplyTypes as $waterSupplyType) {
-                                                                if ($waterSupplyType
-                                                                    == "City Water") {
-                                                                    ?>
+                            if (isset($waterSupplyTypes)) {
+                                foreach ($waterSupplyTypes as $waterSupplyType) {
+                                    if ($waterSupplyType == "City Water") {
+                                        ?>
                                                                            checked="checked"
-                                                                           <?php
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="water_supply_type[]" value="City Water">
+            <?php
+        }
+    }
+}
+?> name="water_supply_type[]" value="City Water">
                                                         <label for="City-Water">City Water </label>
                                                         <input type="checkbox" class="styled-checkbox" id="Privatew"<?php
-                                                        if (isset($waterSupplyTypes)) {
-                                                            foreach ($waterSupplyTypes as $waterSupplyType) {
-                                                                if ($waterSupplyType
-                                                                    == "Private Well") {
-                                                                    ?>
+                                                   if (isset($waterSupplyTypes)) {
+                                                       foreach ($waterSupplyTypes as $waterSupplyType) {
+                                                           if ($waterSupplyType == "Private Well") {
+                                                               ?>
                                                                            checked="checked"
-                                                                           <?php
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?>  name="water_supply_type[]" value="Private Well">
+            <?php
+        }
+    }
+}
+?>  name="water_supply_type[]" value="Private Well">
                                                         <label for="Privatew"> Private Well</label>
                                                         <input type="checkbox" class="styled-checkbox" id="Shared"<?php
                                                         if (isset($waterSupplyTypes)) {
                                                             foreach ($waterSupplyTypes as $waterSupplyType) {
-                                                                if ($waterSupplyType
-                                                                    == "Shared Well") {
+                                                                if ($waterSupplyType == "Shared Well") {
                                                                     ?>
                                                                            checked="checked"
                                                                            <?php
@@ -1189,8 +1166,7 @@
                                                         <input type="checkbox" class="styled-checkbox" id="oWater" <?php
                                                         if (isset($waterSupplyTypes)) {
                                                             foreach ($waterSupplyTypes as $waterSupplyType) {
-                                                                if ($waterSupplyType
-                                                                    == "WSOther") {
+                                                                if ($waterSupplyType == "WSOther") {
                                                                     ?>
                                                                            checked="checked"
                                                                            <?php
@@ -1205,83 +1181,78 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->water_supply_type) {
-                                    $sewageDisposalTypes = explode(',',
-                                        $property->disclosure->sewage_disposal_type);
-                                }
-                            }
-                            ?>
+                                                               <?php
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->water_supply_type) {
+                                                                       $sewageDisposalTypes = explode(',', $property->disclosure->sewage_disposal_type);
+                                                                   }
+                                                               }
+                                                               ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check" <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Sewage Disposal") {
-                                                        ?>
+                                                               if (isset($propertyIncludes)) {
+                                                                   foreach ($propertyIncludes as $propertyInclude) {
+                                                                       if ($propertyInclude == "Sewage Disposal") {
+                                                                           ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?>  name="property_includes[]" id="Sewer-Disposal"  name="property_includes[]"  value="Sewage Disposal">
+            <?php
+        }
+    }
+}
+?>  name="property_includes[]" id="Sewer-Disposal"  name="property_includes[]"  value="Sewage Disposal">
                                             <label for="Sewer-Disposal">Sewage Disposal<span id='Sewer-Disposal-option' style="display: none">
                                                     <span>
                                                         <div class="margin-left">
                                                             <input type="checkbox" class="styled-checkbox" id="Sewer" <?php
-                                                            if (isset($sewageDisposalTypes)) {
-                                                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
-                                                                    if ($sewageDisposalType
-                                                                        == "City Sewer") {
-                                                                        ?>
+                            if (isset($sewageDisposalTypes)) {
+                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
+                                    if ($sewageDisposalType == "City Sewer") {
+                                        ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                                   ?> name="sewage_disposal_type[]" value="City Sewer">
+                                        <?php
+                                    }
+                                }
+                            }
+                            ?> name="sewage_disposal_type[]" value="City Sewer">
                                                             <label for="Sewer">City Sewer</label>
                                                             <input type="checkbox" class="styled-checkbox" id="Septic" <?php
-                                                            if (isset($sewageDisposalTypes)) {
-                                                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
-                                                                    if ($sewageDisposalType
-                                                                        == "Septic Tank") {
-                                                                        ?>
+                                            if (isset($sewageDisposalTypes)) {
+                                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
+                                                    if ($sewageDisposalType == "Septic Tank") {
+                                                        ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                                   ?> name="sewage_disposal_type[]" value="Septic Tank">
+                                                               <?php
+                                                           }
+                                                       }
+                                                   }
+                                                   ?> name="sewage_disposal_type[]" value="Septic Tank">
                                                             <label for="Septic">Septic Tank</label>
                                                             <input type="checkbox" class="styled-checkbox" id="STEP" <?php
-                                                            if (isset($sewageDisposalTypes)) {
-                                                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
-                                                                    if ($sewageDisposalType
-                                                                        == "STEP System") {
-                                                                        ?>
+                                                   if (isset($sewageDisposalTypes)) {
+                                                       foreach ($sewageDisposalTypes as $sewageDisposalType) {
+                                                           if ($sewageDisposalType == "STEP System") {
+                                                               ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                                   ?> name="sewage_disposal_type[]" value="STEP System">
+                                                                        <?php
+                                                                    }
+                                                                }
+                                                            }
+                                                            ?> name="sewage_disposal_type[]" value="STEP System">
                                                             <label for="STEP">STEP System  </label>
                                                             <input type="checkbox" class="styled-checkbox" id="SDOther" <?php
-                                                            if (isset($sewageDisposalTypes)) {
-                                                                foreach ($sewageDisposalTypes as $sewageDisposalType) {
-                                                                    if ($sewageDisposalType
-                                                                        == "SDOther") {
+                                                                   if (isset($sewageDisposalTypes)) {
+                                                                       foreach ($sewageDisposalTypes as $sewageDisposalType) {
+                                                                           if ($sewageDisposalType == "SDOther") {
                                                                         ?>
                                                                                checked="checked"
-                                                                               <?php
-                                                                           }
-                                                                       }
-                                                                   }
-                                                                   ?> name="sewage_disposal_type[]" value="SDOther">
+                                                                        <?php
+                                                                    }
+                                                                }
+                                                            }
+                                                            ?> name="sewage_disposal_type[]" value="SDOther">
                                                             <label for="SDOther">Other</label>
                                                         </div>
                                                     </span>
@@ -1292,69 +1263,65 @@
                                     </div>
                                 </div>
                             </div>
-                            <?php
-                            if (isset($property->disclosure)) {
-                                if ($property->disclosure->water_supply_type) {
-                                    $gasSupplyTypes = explode(',',
-                                        $property->disclosure->gas_supply_type);
-                                }
-                            }
-                            ?>
+                                                                   <?php
+                                                                   if (isset($property->disclosure)) {
+                                                                       if ($property->disclosure->water_supply_type) {
+                                                                           $gasSupplyTypes = explode(',', $property->disclosure->gas_supply_type);
+                                                                       }
+                                                                   }
+                                                                   ?>
                             <div class="col-lg-12">
                                 <div class="form-group row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                         <div class="checkbox">
                                             <input type="checkbox" class="styled-checkbox prop_inc_check"  <?php
-                                            if (isset($propertyIncludes)) {
-                                                foreach ($propertyIncludes as $propertyInclude) {
-                                                    if ($propertyInclude == "Gas Supply") {
-                                                        ?>
+                                                            if (isset($propertyIncludes)) {
+                                                                foreach ($propertyIncludes as $propertyInclude) {
+                                                                    if ($propertyInclude == "Gas Supply") {
+                                                                        ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                   }
-                                                   ?> name="property_includes[]" id="Gas-Supply"  value="Gas Supply">
+                                                                               <?php
+                                                                           }
+                                                                       }
+                                                                   }
+                                                                   ?> name="property_includes[]" id="Gas-Supply"  value="Gas Supply">
                                             <label for="Gas-Supply">Gas Supply<span id='Gas-Supply-many' style="display: none">
                                                     <div class="margin-left">
                                                         <input type="checkbox" class="styled-checkbox" id="Utility" <?php
-                                                        if (isset($gasSupplyTypes)) {
-                                                            foreach ($gasSupplyTypes as $gasSupplyType) {
-                                                                if ($gasSupplyType
-                                                                    == "Utility") {
-                                                                    ?>
+                                                                   if (isset($gasSupplyTypes)) {
+                                                                       foreach ($gasSupplyTypes as $gasSupplyType) {
+                                                                           if ($gasSupplyType == "Utility") {
+                                                                               ?>
                                                                            checked="checked"
-                                                                           <?php
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="gas_supply_type[]" value="Utility">
+                                        <?php
+                                    }
+                                }
+                            }
+                            ?> name="gas_supply_type[]" value="Utility">
                                                         <label for="Utility">Utility</label>
                                                         <input type="checkbox" class="styled-checkbox" id="Propane-Tank" <?php
-                                                        if (isset($gasSupplyTypes)) {
-                                                            foreach ($gasSupplyTypes as $gasSupplyType) {
-                                                                if ($gasSupplyType
-                                                                    == "Propane Tank") {
-                                                                    ?>
+                            if (isset($gasSupplyTypes)) {
+                                foreach ($gasSupplyTypes as $gasSupplyType) {
+                                    if ($gasSupplyType == "Propane Tank") {
+                                        ?>
                                                                            checked="checked"
-                                                                           <?php
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?>name="gas_supply_type[]" value="Propane Tank">
+                                                        <?php
+                                                    }
+                                                }
+                                            }
+                                            ?>name="gas_supply_type[]" value="Propane Tank">
                                                         <label for="Propane-Tank"> Propane Tank</label>
                                                         <input type="checkbox" class="styled-checkbox" id="GSOther" <?php
-                                                        if (isset($gasSupplyTypes)) {
-                                                            foreach ($gasSupplyTypes as $gasSupplyType) {
-                                                                if ($gasSupplyType
-                                                                    == "GSOther") {
-                                                                    ?>
+                                                   if (isset($gasSupplyTypes)) {
+                                                       foreach ($gasSupplyTypes as $gasSupplyType) {
+                                                           if ($gasSupplyType == "GSOther") {
+                                                               ?>
                                                                            checked="checked"
-                                                                           <?php
-                                                                       }
-                                                                   }
-                                                               }
-                                                               ?> name="gas_supply_type[]" value="GSOther">
+                                                                    <?php
+                                                                }
+                                                            }
+                                                        }
+                                                        ?> name="gas_supply_type[]" value="GSOther">
                                                         <label for="GSOther">Other:</label>
                                                     </div>
                                                 </span>
@@ -1380,24 +1347,24 @@
                             <div class="col-md-12">
                                 <h5>To the best of seller's knowledge, are any in Part A above NOT in operating condition:</h5>
                                 <input type="radio" class="makeofferradio" id="selleryes" name="bsknowledge" <?php
-                                if (isset($property->disclosure)) {
-                                    if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.Yes')) {
-                                        ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.Yes')) {
+                                                                ?>
                                                checked="checked"
-                                               <?php
-                                           }
-                                       }
-                                       ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" required="true">
+                                                                       <?php
+                                                                   }
+                                                               }
+                                                               ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" required="true">
                                 <label for="selleryes">Yes</label>
                                 <input type="radio" class="makeofferradio" id="sellerNo" name="bsknowledge" <?php
-                                if (isset($property->disclosure)) {
-                                    if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.No')) {
-                                        ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->best_knowledge == config('constant.inverse_common_yes_no.No')) {
+                                                                       ?>
                                                checked="checked"
-                                               <?php
-                                           }
-                                       }
-                                       ?>  value="{{config('constant.inverse_common_yes_no.No')}}" required="true">
+        <?php
+    }
+}
+?>  value="{{config('constant.inverse_common_yes_no.No')}}" required="true">
                                 <label for="sellerNo">No</label>
                                 @if(count($errors->get('bsknowledge')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('bsknowledge'))}}</span>
@@ -1437,42 +1404,39 @@
                                                 <td>Interior Walls</td>
                                                 <td>
                                                     <input type="radio" name="interior_walls" id="interior_wallsyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->interior_walls
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->interior_walls == config('constant.inverse_property_condition_disclaimer.Yes')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="interior_wallsyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="interior_walls" id="interior_wallsNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->interior_walls
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->interior_walls == config('constant.inverse_property_condition_disclaimer.No')) {
+        ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="interior_wallsNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="interior_walls" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->interior_walls
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->interior_walls == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="interior_wallsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="interior_wallsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="interior_wallsNA"></label>
                                                     </label>
                                                 </td>
@@ -1481,42 +1445,39 @@
                                                 <td>Ceilings</td>
                                                 <td>
                                                     <input type="radio" name="ceilings" id="Ceilingsyes"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->ceilings
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->ceilings == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Ceilingsyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="ceilings" id="CeilingsNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->ceilings
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->ceilings == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="CeilingsNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="ceilings" id="CeilingsNA" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->ceilings
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->ceilings == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?>value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="CeilingsNA"></label>
                                                     </label>
                                                 </td>
@@ -1525,23 +1486,21 @@
                                                 <td>Floors</td>
                                                 <td>
                                                     <input type="radio" name="floors" id="Floorsyes"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->floors
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->floors == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Floorsyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="floors" id="FloorsNo" class="radio-btn-active" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->floors
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->floors == config('constant.inverse_property_condition_disclaimer.No')) {
+        ?>
                                                                        checked="checked"
                                                                        <?php
                                                                    }
@@ -1553,8 +1512,7 @@
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active"  name="floors" id="FloorsNA" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->floors
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            if ($property->disclosure->floors == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -1570,8 +1528,7 @@
                                                 <td>
                                                     <input type="radio" name="windows" id="Windowsyes"<?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->windows
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                        if ($property->disclosure->windows == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -1583,8 +1540,7 @@
                                                 <td><label class="">
                                                         <input type="radio" name="windows" id="WindowsNo" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->windows
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            if ($property->disclosure->windows == config('constant.inverse_property_condition_disclaimer.No')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -1597,8 +1553,7 @@
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active"  name="windows" id="WindowsNA" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->windows
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            if ($property->disclosure->windows == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -1613,43 +1568,40 @@
                                                 <td>Doors</td>
                                                 <td>
                                                     <input type="radio" name="doors" id="Doorsyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->doors
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->doors == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Doorsyes"></label>
                                                 </td>
 
                                                 <td><label class="">
                                                         <input type="radio" name="doors" id="DoorsNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->doors
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->doors == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="DoorsNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="doors" id="DoorsNA" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->doors
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->doors == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="DoorsNA"></label>
                                                     </label>
                                                 </td>
@@ -1658,42 +1610,39 @@
                                                 <td>Insulation</td>
                                                 <td>
                                                     <input type="radio" name="insulation" id="Insulationyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->insulation
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->insulation == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Insulationyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="insulation" id="InsulationNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->insulation
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->insulation == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="InsulationNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="insulation" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->insulation
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->insulation == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="InsulationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="InsulationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="InsulationNA"></label>
                                                     </label>
                                                 </td>
@@ -1702,42 +1651,39 @@
                                                 <td>Plumbing</td>
                                                 <td>
                                                     <input type="radio" name="plumbing" id="Plumbingyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->plumbing
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->plumbing == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Plumbingyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="plumbing" id="PlumbingNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->plumbing
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->plumbing == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="PlumbingNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->plumbing
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->plumbing == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> name="plumbing" id="PlumbingNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> name="plumbing" id="PlumbingNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="PlumbingNA"></label>
                                                     </label>
                                                 </td>
@@ -1746,37 +1692,34 @@
                                                 <td>Sewer/Septic</td>
                                                 <td>
                                                     <input type="radio" name="sewer" id="SewerSepticyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->sewer
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->sewer == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="SewerSepticyes"></label>
                                                 </td>
 
                                                 <td><label class="">
                                                         <input type="radio" name="sewer" id="SewerSepticNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->sewer
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->sewer == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                           }
+                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="SewerSepticNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="sewer" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->sewer
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            if ($property->disclosure->sewer == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -1791,42 +1734,39 @@
                                                 <td>Electrical System</td>
                                                 <td>
                                                     <input type="radio" name="electrical_system" id="Electricalyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->electrical_system
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->electrical_system == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Electricalyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="electrical_system" id="ElectricalNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->electrical_system
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->electrical_system == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                           }
+                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="ElectricalNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="electrical_system" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->electrical_system
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->electrical_system == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="ElectricalNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> id="ElectricalNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="ElectricalNA"></label>
                                                     </label>
                                                 </td>
@@ -1835,42 +1775,39 @@
                                                 <td>Exterior Walls</td>
                                                 <td>
                                                     <input type="radio" name="exterior_walls" id="Exterioryes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->exterior_walls
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->exterior_walls == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
+                                                                       <?php
+                                                                   }
                                                                }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Exterioryes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="exterior_walls" id="ExteriorNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->exterior_walls
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->exterior_walls == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="ExteriorNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="exterior_walls" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->exterior_walls
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->exterior_walls == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="ExteriorNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> id="ExteriorNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="ExteriorNA"></label>
                                                     </label>
                                                 </td>
@@ -1879,42 +1816,39 @@
                                                 <td>Roof</td>
                                                 <td>
                                                     <input type="radio" name="roof" id="Roofyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->roof
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->roof == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Roofyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="roof" id="RoofNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->roof
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->roof == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="RoofNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="roof" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->roof
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->roof == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="RoofNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="RoofNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="RoofNA"></label>
                                                     </label>
                                                 </td>
@@ -1923,42 +1857,39 @@
                                                 <td>Basement</td>
                                                 <td>
                                                     <input type="radio" name="basement" id="Basementyes"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->basement
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->basement == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Basementyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="basement" id="BasementNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->basement
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->basement == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="BasementNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="basement" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->basement
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->basement == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> id="BasementNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                           }
+                                                           ?> id="BasementNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="BasementNA"></label>
                                                     </label>
                                                 </td>
@@ -1967,23 +1898,21 @@
                                                 <td>Foundation</td>
                                                 <td>
                                                     <input type="radio" name="foundation" id="Foundationyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->foundation
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->foundation == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Foundationyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="foundation" id="FoundationNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->foundation
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->foundation == config('constant.inverse_property_condition_disclaimer.No')) {
+        ?>
                                                                        checked="checked"
                                                                        <?php
                                                                    }
@@ -1994,15 +1923,14 @@
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="foundation" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->foundation
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->foundation == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?> id="FoundationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                           }
+                                                           ?> id="FoundationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="FoundationNA"></label>
                                                     </label>
                                                 </td>
@@ -2011,22 +1939,20 @@
                                                 <td>Slab</td>
                                                 <td>
                                                     <input type="radio" name="slab" id="Slabyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->slab
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->slab == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
+                                                                       <?php
+                                                                   }
                                                                }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Slabyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="slab" id="SlabNo" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->slab
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            if ($property->disclosure->slab == config('constant.inverse_property_condition_disclaimer.No')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -2038,15 +1964,14 @@
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="slab" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->slab
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->slab == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?>id="SlabNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>id="SlabNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="SlabNA"></label>
                                                     </label>
                                                 </td>
@@ -2055,42 +1980,39 @@
                                                 <td>Driveway</td>
                                                 <td>
                                                     <input type="radio" name="driveway" id="Drivewayyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->drive_way
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->drive_way == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
+                                                                       <?php
+                                                                   }
                                                                }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Drivewayyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="driveway" id="DrivewayNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->drive_way
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->drive_way == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="DrivewayNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="driveway" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->drive_way
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->drive_way == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="DrivewayNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="DrivewayNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="DrivewayNA"></label>
                                                     </label>
                                                 </td>
@@ -2100,41 +2022,38 @@
                                                 <td>
                                                     <input type="radio" name="sidewalks" id="Sidewalksyes"<?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->side_walks
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                        if ($property->disclosure->side_walks == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                             ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?>  value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Sidewalksyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="sidewalks" id="SidewalksNo" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->side_walks
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            if ($property->disclosure->side_walks == config('constant.inverse_property_condition_disclaimer.No')) {
                                                                 ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="SidewalksNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="sidewalks" id="SidewalksNA" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->side_walks
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->side_walks == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="SidewalksNA"></label>
                                                     </label>
                                                 </td>
@@ -2143,42 +2062,39 @@
                                                 <td>Central Heating</td>
                                                 <td>
                                                     <input type="radio" name="central_heating" id="Heatingyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->central_heating
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->central_heating == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="Heatingyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="central_heating" id="HeatingNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->central_heating
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->central_heating == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="HeatingNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="central_heating" id="HeatingNA" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->central_heating
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->central_heating == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="HeatingNA"></label>
                                                     </label>
                                                 </td>
@@ -2187,10 +2103,9 @@
                                                 <td>Heat Pump</td>
                                                 <td>
                                                     <input type="radio" name="heat_pump" id="Pumpyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->heat_pump
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->heat_pump == config('constant.inverse_property_condition_disclaimer.Yes')) {
+        ?>
                                                                    checked="checked"
                                                                    <?php
                                                                }
@@ -2201,8 +2116,7 @@
                                                 <td><label class="">
                                                         <input type="radio" name="heat_pump" id="PumpNo" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->heat_pump
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            if ($property->disclosure->heat_pump == config('constant.inverse_property_condition_disclaimer.No')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -2215,8 +2129,7 @@
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="heat_pump" id="PumpNA" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->heat_pump
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            if ($property->disclosure->heat_pump == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -2232,8 +2145,7 @@
                                                 <td>
                                                     <input type="radio" name="central_air_conditioning" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->central_air
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                        if ($property->disclosure->central_air == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -2245,8 +2157,7 @@
                                                 <td><label class="">
                                                         <input type="radio" name="central_air_conditioning" id="AirNo" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->central_air
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            if ($property->disclosure->central_air == config('constant.inverse_property_condition_disclaimer.No')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -2258,15 +2169,14 @@
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="central_air_conditioning" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->central_air
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->central_air == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="AirNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?> id="AirNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="AirNA"></label>
                                                     </label>
                                                 </td>
@@ -2314,42 +2224,39 @@
                                                 </td>
                                                 <td>
                                                     <input type="radio" name="substances" id="substancesyes"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->substances
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->substances == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="substancesyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="substances" id="substancesNo"<?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->substances
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->substances == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="substancesNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="substances"<?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->substances
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->substances == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="substancesNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="substancesNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="substancesNA"></label>
                                                     </label>
                                                 </td>
@@ -2359,43 +2266,40 @@
                                                     (e.g. - driveways, private roads, walls, fences, wells, septic systems, etc)? </td>
                                                 <td>
                                                     <input type="radio" name="features_shared" id="features_sharedyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->features_shared
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->features_shared == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="features_sharedyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="features_shared" id="features_sharedNo"<?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->features_shared
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->features_shared == config('constant.inverse_property_condition_disclaimer.No')) {
+        ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="features_sharedNo"></label>
                                                     </label>
                                                 </td>
 
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="features_shared" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->features_shared
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->features_shared == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?>id="features_sharedNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="features_sharedNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="features_sharedNA"></label>
                                                     </label>
                                                 </td>
@@ -2404,43 +2308,40 @@
                                                 <td>3. Any authorized changes in roads, drainage or utilities affecting the property, or contiguous to the property?</td>
                                                 <td>
                                                     <input type="radio" name="any_authorized_changes" id="any_authorized_changesyes"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_authorized_changes
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->any_authorized_changes == config('constant.inverse_property_condition_disclaimer.Yes')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="any_authorized_changesyes"></label>
                                                 </td>
 
                                                 <td><label class="">
                                                         <input type="radio" name="any_authorized_changes" id="any_authorized_changesNo"<?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_authorized_changes
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_authorized_changes == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="any_authorized_changesNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="any_authorized_changes" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_authorized_changes
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->any_authorized_changes == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?>id="any_authorized_changesNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="any_authorized_changesNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="any_authorized_changesNA"></label>
                                                     </label>
                                                 </td>
@@ -2452,42 +2353,39 @@
                                                     )</td>
                                                 <td>
                                                     <input type="radio" name="any_change_since_latest_survey" id="surveyyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_change_since_latest_survey
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->any_change_since_latest_survey == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="surveyyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="any_change_since_latest_survey" id="surveyNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_change_since_latest_survey
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_change_since_latest_survey == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="surveyNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="any_change_since_latest_survey"<?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_change_since_latest_survey
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                                ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->any_change_since_latest_survey == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                       ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
-                                                               }
-                                                               ?> id="surveyNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="surveyNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                         <label for="surveyNA"></label>
                                                     </label>
                                                 </td>
@@ -2496,36 +2394,33 @@
                                                 <td>5. Any encroachments, easements, or similar items that may affect your ownership interest in the property?</td>
                                                 <td>
                                                     <input type="radio" name="any_encroachments" id="any_encroachmentsyes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_encroachments
-                                                            == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->any_encroachments == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                     <label for="any_encroachmentsyes"></label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" name="any_encroachments" id="any_encroachmentsNo" <?php
-                                                        if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_encroachments
-                                                                == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                                ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_encroachments == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                            ?>
                                                                        checked="checked"
-                                                                       <?php
-                                                                   }
+                                                                   <?php
                                                                }
-                                                               ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                           }
+                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                         <label for="any_encroachmentsNo"></label>
                                                     </label>
                                                 </td>
                                                 <td><label class="">
                                                         <input type="radio" class="radio-btn-active" name="any_encroachments" <?php
                                                         if (isset($property->disclosure)) {
-                                                            if ($property->disclosure->any_encroachments
-                                                                == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                            if ($property->disclosure->any_encroachments == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                                 ?>
                                                                        checked="checked"
                                                                        <?php
@@ -2539,42 +2434,39 @@
                                         <td>6. Room additions, structural modifications or other alterations or repairs made without necessary permits?</td>
                                         <td>
                                             <input type="radio" name="repairs" id="repairsyes" <?php
-                                            if (isset($property->disclosure)) {
-                                                if ($property->disclosure->repairs
-                                                    == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                    ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->repairs == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                            checked="checked"
-                                                           <?php
-                                                       }
-                                                   }
-                                                   ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                       <?php
+                                                                   }
+                                                               }
+                                                               ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                             <label for="repairsyes"></label>
                                         </td>
                                         <td><label class="">
                                                 <input type="radio" name="repairs" id="repairsNo" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->repairs
-                                                        == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                        ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->repairs == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                 <label for="repairsNo"></label>
                                             </label>
                                         </td>
                                         <td><label class="">
                                                 <input type="radio" class="radio-btn-active" name="repairs" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->repairs
-                                                        == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                        ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->repairs == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>id="repairsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="repairsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                 <label for="repairsNA"></label>
                                             </label>
                                         </td>
@@ -2583,37 +2475,34 @@
                                             <td>7. Room additions, structural modifications, other alterations or repairs not in compliance with building codes?</td>
                                             <td>
                                                 <input type="radio" name="repairs_with_building_codes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->repairs_with_building_codes
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                        if (isset($property->disclosure)) {
+                                                            if ($property->disclosure->repairs_with_building_codes == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>id="buildingyes" value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                                <?php
+                                                            }
+                                                        }
+                                                        ?>id="buildingyes" value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="buildingyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="repairs_with_building_codes" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->repairs_with_building_codes
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->repairs_with_building_codes == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="buildingNo" value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>id="buildingNo" value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="buildingNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->repairs_with_building_codes
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->repairs_with_building_codes == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                    checked="checked"
                                                                    <?php
                                                                }
@@ -2627,42 +2516,39 @@
                                             <td>8. Landfill (compacted or otherwise) on the property or any portion thereof?</td>
                                             <td>
                                                 <input type="radio" name="landfill" id="landfillyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->land_fill
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->land_fill == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                       ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="landfillyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="landfill" id="landfillNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->land_fill
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                               if (isset($property->disclosure)) {
+                                                                   if ($property->disclosure->land_fill == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                       ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="landfillNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="landfill" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->land_fill
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                            if (isset($property->disclosure)) {
+                                                if ($property->disclosure->land_fill == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                    ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="landfillNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                           <?php
+                                                       }
+                                                   }
+                                                   ?>id="landfillNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="landfillNA"></label>
                                                 </label>
                                             </td>
@@ -2671,42 +2557,39 @@
                                             <td>9. Any settling from any cause, or slippage, sliding or other soil problems?</td>
                                             <td>
                                                 <input type="radio" name="any_settling" id="settlingyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_settling
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_settling == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                               ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="settlingyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_settling" id="settlingNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_settling
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                if (isset($property->disclosure)) {
+                                                    if ($property->disclosure->any_settling == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
+                                                               <?php
                                                            }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                       }
+                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="settlingNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_settling" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_settling
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_settling == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                               ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="settlingNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>id="settlingNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="settlingNA"></label>
                                                 </label>
                                             </td>
@@ -2715,22 +2598,20 @@
                                             <td>10. Flooding, drainage or grading problems?</td>
                                             <td>
                                                 <input type="radio" name="problems" id="problemsyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->problems
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->problems == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
+                                                                   <?php
+                                                               }
                                                            }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="problemsyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="problems" id="problemsNo" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->problems
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        if ($property->disclosure->problems == config('constant.inverse_property_condition_disclaimer.No')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -2742,15 +2623,14 @@
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->problems
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->problems == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>name="problems" id="problemsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>name="problems" id="problemsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="problemsNA"></label>
                                                 </label>
                                             </td>
@@ -2760,41 +2640,38 @@
                                             <td>
                                                 <input type="radio" name="requirement" id="requirementyes" <?php
                                                 if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->requirement
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                    if ($property->disclosure->requirement == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                         ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="requirementyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="requirement" id="requirementNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->requirement
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->requirement == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="requirementNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="requirement" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->requirement
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                        if ($property->disclosure->requirement == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                             ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="requirementNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="requirementNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="requirementNA"></label>
                                                 </label>
                                             </td>
@@ -2804,41 +2681,38 @@
                                             <td>
                                                 <input type="radio" name="location" id="locationyes"<?php
                                                 if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->location
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                    if ($property->disclosure->location == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                         ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="locationyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="location" id="locationNo"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->location
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->location == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="locationNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="location"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->location
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->location == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> id="locationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?> id="locationNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="locationNA"></label>
                                                 </label>
                                             </td>
@@ -2847,37 +2721,34 @@
                                             <td>13. Any past or present interior water intrusions(s), standing water within foundation and/or basement?</td>
                                             <td>
                                                 <input type="radio" name="interior" id="interioryes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->interior
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->interior == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                               ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?> value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="interioryes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="interior" id="interiorNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->interior
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->interior == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="interiorNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="interior" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->interior
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->interior == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                    checked="checked"
                                                                    <?php
                                                                }
@@ -2892,10 +2763,9 @@
                                                 destroying organisms (such as termites, mold, etc.)?</td>
                                             <td>
                                                 <input type="radio" name="structural_damage" id="structural_damageyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->structural_damage
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->structural_damage == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                checked="checked"
                                                                <?php
                                                            }
@@ -2906,8 +2776,7 @@
                                             <td><label class="">
                                                     <input type="radio" name="structural_damage" id="structural_damageNo"<?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->structural_damage
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        if ($property->disclosure->structural_damage == config('constant.inverse_property_condition_disclaimer.No')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -2920,8 +2789,7 @@
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="structural_damage" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->structural_damage
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                        if ($property->disclosure->structural_damage == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -2937,8 +2805,7 @@
                                             <td>
                                                 <input type="radio" name="any_zoning_violations" id="any_zoning_violationsyes" <?php
                                                 if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_zoning_violations
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                    if ($property->disclosure->any_zoning_violations == config('constant.inverse_property_condition_disclaimer.Yes')) {
                                                         ?>
                                                                checked="checked"
                                                                <?php
@@ -2950,8 +2817,7 @@
                                             <td><label class="">
                                                     <input type="radio" name="any_zoning_violations" id="any_zoning_violationsNo" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_zoning_violations
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        if ($property->disclosure->any_zoning_violations == config('constant.inverse_property_condition_disclaimer.No')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -2963,15 +2829,14 @@
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_zoning_violations" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_zoning_violations
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_zoning_violations == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="any_zoning_violationsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>id="any_zoning_violationsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_zoning_violationsNA"></label>
                                                 </label>
                                             </td>
@@ -2980,42 +2845,39 @@
                                             <td>16. Neighborhood noise problems or other nuisances?</td>
                                             <td>
                                                 <input type="radio" name="neighborhood_noise" id="neighborhood_noiseyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->neighborhood_noise
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->neighborhood_noise == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="neighborhood_noiseyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="neighborhood_noise" id="neighborhood_noiseNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->neighborhood_noise
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->neighborhood_noise == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                               ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="neighborhood_noiseNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="neighborhood_noise"<?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->neighborhood_noise
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                        if ($property->disclosure->neighborhood_noise == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                             ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?> id="neighborhood_noiseNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?> id="neighborhood_noiseNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="neighborhood_noiseNA"></label>
                                                 </label>
                                             </td>
@@ -3024,43 +2886,40 @@
                                             <td>17. Subdivision and/or deed restrictions or obligations?</td>
                                             <td>
                                                 <input type="radio" name="restrictions" id="restrictionsyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->restrictions
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->restrictions == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="restrictionsyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="restrictions" id="restrictionsNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->restrictions
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->restrictions == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                               ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="restrictionsNo"></label>
                                                 </label>
                                             </td>
 
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="restrictions" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->restrictions
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->restrictions == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="restrictionsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="restrictionsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="restrictionsNA"></label>
                                                 </label>
                                             </td>
@@ -3069,37 +2928,34 @@
                                             <td>18. Any "common area" (pools, tennis courts, walkways, etc), co-owned in undivided interest with others?</td>
                                             <td>
                                                 <input type="radio" name="any_common_area" id="any_common_areayes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_common_area
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_common_area == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_common_areayes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_common_area" id="any_common_areaNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_common_area
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->any_common_area == config('constant.inverse_property_condition_disclaimer.No')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
+                                                               <?php
                                                            }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                       }
+                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_common_areaNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_common_area"<?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_common_area
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_common_area == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                               ?>
                                                                    checked="checked"
                                                                    <?php
                                                                }
@@ -3113,36 +2969,33 @@
                                             <td>19. Any notices of abatement or citations against the property?</td>
                                             <td>
                                                 <input type="radio" name="any_notices" id="any_noticesyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_notices
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_notices == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_noticesyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_notices" id="any_noticesNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_notices
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                if (isset($property->disclosure)) {
+                                                    if ($property->disclosure->any_notices == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
+                                                               <?php
                                                            }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                       }
+                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_noticesNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_notices" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_notices
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                        if ($property->disclosure->any_notices == config('constant.inverse_property_condition_disclaimer.NA')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -3157,42 +3010,39 @@
                                             <td>20. Any lawsuit(s) or proposed lawsuit(s) by or against the seller which affects or will affect the property?</td>
                                             <td>
                                                 <input type="radio" name="any_lawsuit" id="any_lawsuityes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_lawsuit
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_lawsuit == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
+                                                                   <?php
+                                                               }
                                                            }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_lawsuityes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_lawsuit" id="any_lawsuitNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_lawsuit
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_lawsuit == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_lawsuitNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_lawsuit" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_lawsuit
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_lawsuit == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="any_lawsuitNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>id="any_lawsuitNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_lawsuitNA"></label>
                                                 </label>
                                             </td>
@@ -3202,42 +3052,39 @@
                                                 satellite dish, etc.) Lease payoffs or assumptions should be addressed in the purchase contract.</td>
                                             <td>
                                                 <input type="radio" name="any_system" id="any_systemyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_system
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_system == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
+                                                                   <?php
+                                                               }
                                                            }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_systemyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_system" id="any_systemNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_system
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_system == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_systemNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_system" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_system
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_system == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                               ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="any_systemNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>id="any_systemNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_systemNA"></label>
                                                 </label>
                                             </td>
@@ -3248,42 +3095,39 @@
                                                 accumulation and/or moisture related damage?  [explain below]</td>
                                             <td>
                                                 <input type="radio" name="any_exterior" id="any_exterioryes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_exterior
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_exterior == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_exterioryes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_exterior" id="any_exteriorNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_exterior
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_exterior == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_exteriorNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_exterior" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_exterior
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_exterior == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                               ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="any_exteriorNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+        <?php
+    }
+}
+?>id="any_exteriorNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_exteriorNA"></label>
                                                 </label>
                                             </td>
@@ -3292,42 +3136,39 @@
                                             <td>23. Any finished rooms that are not supplied with heating and air conditioning?</td>
                                             <td>
                                                 <input type="radio" name="any_finished_rooms" id="any_finished_roomsyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_finished_rooms
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->any_finished_rooms == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_finished_roomsyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_finished_rooms" id="any_finished_roomsNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_finished_rooms
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->any_finished_rooms == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_finished_roomsNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_finished_rooms" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_finished_rooms
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->any_finished_rooms == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
+                                                               <?php
                                                            }
-                                                           ?>id="any_finished_roomsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                       }
+                                                       ?>id="any_finished_roomsNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_finished_roomsNA"></label>
                                                 </label>
                                             </td>
@@ -3340,42 +3181,39 @@
                                                 number of bedrooms.</td>
                                             <td>
                                                 <input type="radio" name="any_septic_tank" id="any_septic_tankyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->any_septic_tank
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                       if (isset($property->disclosure)) {
+                                                           if ($property->disclosure->any_septic_tank == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                               ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                            <?php
+                                                        }
+                                                    }
+                                                    ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="any_septic_tankyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="any_septic_tank" id="any_septic_tankNo" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_septic_tank
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        if ($property->disclosure->any_septic_tank == config('constant.inverse_property_condition_disclaimer.No')) {
                                                             ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="any_septic_tankNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="any_septic_tank" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->any_septic_tank
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->any_septic_tank == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
+                                                               <?php
                                                            }
-                                                           ?>id="any_septic_tankNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                       }
+                                                       ?>id="any_septic_tankNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="any_septic_tankNA"></label>
                                                 </label>
                                             </td>
@@ -3384,42 +3222,39 @@
                                             <td>25. The property is affected by covenants, conditions, restrictions (CCR's), or Home Owner Association by-laws requiring approval for changes, use, or alterations to the property?</td>
                                             <td>
                                                 <input type="radio" name="affected" id="affectedyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->affected
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->affected == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                                   ?>
                                                                checked="checked"
-                                                               <?php
-                                                           }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="affectedyes"></label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" name="affected" id="affectedNo" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->affected
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->affected == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
+        <?php
+    }
+}
+?>value="{{config('constant.inverse_property_condition_disclaimer.No')}}">
                                                     <label for="affectedNo"></label>
                                                 </label>
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="affected" id="affectedNA" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->affected
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+if (isset($property->disclosure)) {
+    if ($property->disclosure->affected == config('constant.inverse_property_condition_disclaimer.NA')) {
+        ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="affectedNA"></label>
                                                 </label>
                                             </td>
@@ -3429,23 +3264,21 @@
                                                 permission must be obtained before certain improvements or aesthetic changes to the property are made?</td>
                                             <td>
                                                 <input type="radio" name="in_an_historical_district"  id="in_an_historical_districtyes" <?php
-                                                if (isset($property->disclosure)) {
-                                                    if ($property->disclosure->in_an_historical_district
-                                                        == config('constant.inverse_property_condition_disclaimer.Yes')) {
-                                                        ?>
+                                                    if (isset($property->disclosure)) {
+                                                        if ($property->disclosure->in_an_historical_district == config('constant.inverse_property_condition_disclaimer.Yes')) {
+                                                            ?>
                                                                checked="checked"
-                                                               <?php
+                                                                   <?php
+                                                               }
                                                            }
-                                                       }
-                                                       ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
+                                                           ?>value="{{config('constant.inverse_property_condition_disclaimer.Yes')}}">
                                                 <label for="in_an_historical_districtyes"></label>
                                             </td>
 
                                             <td><label class="">
                                                     <input type="radio" name="in_an_historical_district" id="in_an_historical_districtNo" <?php
                                                     if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->in_an_historical_district
-                                                            == config('constant.inverse_property_condition_disclaimer.No')) {
+                                                        if ($property->disclosure->in_an_historical_district == config('constant.inverse_property_condition_disclaimer.No')) {
                                                             ?>
                                                                    checked="checked"
                                                                    <?php
@@ -3457,15 +3290,14 @@
                                             </td>
                                             <td><label class="">
                                                     <input type="radio" class="radio-btn-active" name="in_an_historical_district" <?php
-                                                    if (isset($property->disclosure)) {
-                                                        if ($property->disclosure->in_an_historical_district
-                                                            == config('constant.inverse_property_condition_disclaimer.NA')) {
-                                                            ?>
+                                                           if (isset($property->disclosure)) {
+                                                               if ($property->disclosure->in_an_historical_district == config('constant.inverse_property_condition_disclaimer.NA')) {
+                                                                   ?>
                                                                    checked="checked"
-                                                                   <?php
-                                                               }
-                                                           }
-                                                           ?>id="in_an_historical_districtNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
+                                                        <?php
+                                                    }
+                                                }
+                                                ?>id="in_an_historical_districtNA" value="{{config('constant.inverse_property_condition_disclaimer.NA')}}">
                                                     <label for="in_an_historical_districtNA"></label>
                                                 </label>
                                             </td>
@@ -3639,7 +3471,10 @@ $(document).ready(function () {
         }
     });
 //    $.datetimepicker.setLocale('pt-BR');
-    $('#datetimepicker').datetimepicker();
+    $('#datetimepicker').datetimepicker({
+        format: 'Y-m-d',
+        timepicker: false,
+    });
 
 
     $("#Fireplace").click(function () {
@@ -3670,9 +3505,9 @@ $(document).ready(function () {
     $("#Gas-Supply").click(function () {
         $("#Gas-Supply-many").toggle();
     });
-    <?php if(!isset($property->disclosure)) { ?>
-    $('.radio-btn-active').attr('checked', true);
-    <?php } ?>
+<?php if (!isset($property->disclosure)) { ?>
+        $('.radio-btn-active').attr('checked', true);
+<?php } ?>
 });
 </script> 
 @endsection
