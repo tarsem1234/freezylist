@@ -714,6 +714,7 @@ td.active {
                     padding: 15px 0px 0px;
                     .form-group  {
                         margin-bottom:0;
+                        clear:both;
                         .modal-body-content {
                             h4 {
                                 background: transparent;
@@ -1515,6 +1516,9 @@ td, tr{
             padding: 15px 15px;
             font-size: 12px;  
         } 
+    }
+    .btns-green-blue a, .btns-green-blue .button {
+      font-size: 12px;
     }
 
 }

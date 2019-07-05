@@ -32,7 +32,7 @@
                         {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         @endif
                         {{ Form::hidden('property_type', config('constant.property_type.1')) }}
-                        <div class="">
+                        <div class="row">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="property_id">Property ID </h4>

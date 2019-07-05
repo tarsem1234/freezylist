@@ -172,8 +172,8 @@
                                     </table><!--table-->
                                 </div>
 
-                                <div class="btns-green-blue btns-text-align-right text-right">
-                                    <div class="col-sm-12">
+                                <div class="btns-green-blue btns-text-align-right text-right mr-top">
+                                    <div class="">
                                         <a class="btn button btn-blue" href="{{ URL::previous() }}">Back</a>
                                     </div>
                                 </div>

@@ -365,13 +365,25 @@ td.fc-day-top.selectedEvent{background: #bbf0f7 !important;}
     width: 100%;
     margin-top: 20px; 
 }
-.custom_alert ul li {
-    color: #a94442;
-    list-style: none;
-    line-height: 21px;
-    font-weight: 100;
-    font-size: 14px;
+.custom_alert{
+     ul {
+        margin: 0;
+        padding: 0;
+        li {
+           color: #a94442;
+           list-style: none;
+           line-height: 21px;
+           font-weight: 400;
+           font-size: 14px;
+        }   
+    }
 }
+
+.custom_alert ul {
+   
+}
+
+
 
 @media screen and (max-width:992px) {
     .conversation-page .chat-widget .message .message-text, .chat-widget .message.message-right .message-text { 
