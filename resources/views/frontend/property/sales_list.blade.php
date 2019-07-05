@@ -106,11 +106,11 @@
                                                             <?php } 
                                                             ?>
                                                     <?php  if(!empty($property->propertyConditionDisclaimer)) { 
-                                                            ?>
-                                                            <a href ="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                        ?>
+                                                            <a href ="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'sale_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
                                                         <?php }
                                                     else{ ?>
-                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
+                                                        <a href="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'sale_list'])}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
                                                     <?php } ?>
 
 

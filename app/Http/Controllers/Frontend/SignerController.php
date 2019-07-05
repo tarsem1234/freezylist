@@ -183,7 +183,7 @@ class SignerController extends Controller {
             'email' => 'required|email',
             'first_name' => 'required',
             'last_name' => 'required',
-            'property_id' => 'required',
+//            'property_id' => 'required',
         ]);
         $exists = User::where('email', $request->email)->with('roles', 'user_profile', 'business_profile')->first();
         $ifNewUser = true;

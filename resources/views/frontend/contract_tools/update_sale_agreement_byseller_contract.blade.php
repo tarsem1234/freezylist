@@ -58,6 +58,7 @@
                      </div><!--col-md-12-->
                   </div>
                   <?php
+//                  echo'<pre>';print_r($offer->sellerQuestionnaire);die;
                   if ($offer->sellerQuestionnaire->earnest_money == config('constant.inverse_common_yes_no.No')) {
                      $noEarnestMoney = "";
                   }
@@ -67,9 +68,9 @@
                   ?>
                   <div class="form-group">
                      <div class="col-md-12">
-                        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values">{{ isset($noEarnestMoney)?$noEarnestMoney:$offer->sellerQuestionnaire->amount_for_earnest_money }}</span>
-                           valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->where_funds_deposited }}</span>
-                           whose address is:<span class="text-readonly span_with_values">{{ isset($norealEstateAgent)?$norealEstateAgent:$offer->sellerQuestionnaire->legal_firm_address }}</span>
+                        <h5>(e) EARNEST MONEY:</h5><p> $<span class="text-readonly span_with_values">{{ isset($offer->sellerQuestionnaire->amount_for_earnest_money)?$offer->sellerQuestionnaire->amount_for_earnest_money:'NA' }}</span>
+                           valid check or money order payable to Escrow Agent:  <span class="text-readonly span_with_values">{{ isset($offer->sellerQuestionnaire->where_funds_deposited)?$offer->sellerQuestionnaire->where_funds_deposited:'NA'}}</span>
+                           whose address is:<span class="text-readonly span_with_values">{{ isset($offer->sellerQuestionnaire->legal_firm_address)?$offer->sellerQuestionnaire->legal_firm_address:'NA' }}</span>
                            will be promptly delivered to Escrow Agent <b>no later than 5:00 PM, three (3) calendar days after the Acceptance Date</b></p>
                      </div><!--col-md-12-->
                   </div>

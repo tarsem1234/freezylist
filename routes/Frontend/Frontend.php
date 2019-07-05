@@ -172,7 +172,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::get('document-rent-agreement', 'MyDocumentsController@documentRentAgreement')->name('documentRentAgreement');
     Route::group(['namespace' => 'ContractTools'], function () {
         // independent from contract tools
-        Route::get('disclosure-by-seller-update/{id?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
+        Route::get('disclosure-by-seller-update/{id?}/{page?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
         Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
         Route::get('lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@leadBasedPaintHazardsBuyer')->name('leadBasedPaintHazardsBuyer');
         Route::post('save-lead-based-paint-hazards/{id?}', 'ContractToolSellerController@saveLeadBasedPaintHazards')->name('saveLeadBasedPaintHazards');
@@ -184,6 +184,8 @@ Route::group(['middleware' => 'auth'], function () {
     });
     Route::group(['middleware' => 'OnlyUsers'], function () {
         Route::group(['namespace' => 'ContractTools'], function () {
+            
+            Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
 
             // Contract Tools Sale    //Seller
             //check Property session through (middleware)
@@ -196,7 +198,6 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('sd-thank-you-seller-for-pd', 'ContractToolSellerController@sdThankYouSellerForPd')->name('sdThankYouSellerForPd');
 
                 Route::post('save-seller-questionnaire/{id?}', 'ContractToolSellerController@saveSellerQuestionnaire')->name('saveSellerQuestionnaire');
-                Route::post('save-seller-property-condition-disclosure/{id?}', 'ContractToolSellerController@saveSellerPropertyConditionDisclosure')->name('saveSellerPropertyConditionDisclosure');
 
                 Route::get('disclosures-rent-contract-tool-review-tenant', 'ContractToolTenantController@disclosuresRentContractToolReviewTenant')->name('disclosuresRentContractToolReviewTenant');
                 Route::post('thank-you-for-review-summary-key-terms', 'ContractToolTenantController@thankYouForReviewSummaryKeyTerms')->name('thankYouForReviewSummaryKeyTerms');

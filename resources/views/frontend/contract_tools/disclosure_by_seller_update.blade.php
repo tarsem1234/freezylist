@@ -13,7 +13,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div">
                     <div class="heading-text">
-                        <h2>Step 5 of 6: Property Condition Disclosure</h2>
+                        <h2>{{!empty($page) && $page=="sale_list"?' Property Condition Disclosure':'Step 5 of 6: Property Condition Disclosure'}}</h2>
                     </div>
                     <div class="para-text row mar-top">
                         <?php if (isset($property)) { ?>
@@ -22,6 +22,7 @@
                         <?php } else { ?>
                             {{ Form::open(['route' => 'frontend.saveSellerPropertyConditionDisclosure','role' => 'form', 'method' => 'post']) }}
                         <?php } ?>
+                            <input type="hidden" name="previous_url" value="{{ url()->previous()}}">
                         <div class="col-sm-12">
                             <h4 class="first-child">INSTRUCTIONS TO THE SELLER</h4>
                             <p class="offer-text">Complete this form yourself and answer each question to the best of your knowledge. If an answer is an estimate, clearly label it as such. Explain any YES answers and describe the  AWARE ture and extent of any defects or repairs. If more space is needed, attach additional sheets. You may also attach any documents pertaining to repairs or corrections. The Seller hereby authorizes any real estate licensee involved in this transaction to provide a copy of this statement to any person or entity in connection with any actual or anticipated sale of the subject property.</p>
