@@ -131,6 +131,16 @@ ul.pagination {
 .btns-green-blue a, .btns-green-blue .button {   
     margin-bottom: 5px !important;
 }
+
+.forum-page{
+  .right-dashboard-div{
+    .btns-green-blue {
+        .btn-green {
+                margin-right: 0px !important;
+        }  
+    } 
+ }  
+} 
 }
 
 @media screen and (max-width: 767px) {

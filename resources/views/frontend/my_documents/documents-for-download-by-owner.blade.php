@@ -117,7 +117,7 @@
                             </tbody>
                         </table><!--table-->
                         <div class="btns-green-blue btns-text-align-right text-right mr-top">
-                            <div class="col-sm-12">
+                            <div class="">
                                 <a class="btn button btn-blue" href="{{ route('frontend.receivedDocumentDetailsRent') }}">Back</a>
                             </div>
                         </div>                        

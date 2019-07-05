@@ -278,7 +278,7 @@
 <body>
     <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page ">
         <div class="row">
-            <div class="col-sm-12">
+            <div class="">
                 <div class="sidebar">
                 </div>
                 <div class="col-md-9 col-sm-8">
