@@ -83,7 +83,7 @@
                                                                 <th>Offer From</th>
                                                                 <th>Offer Price</th>
                                                                 <th>Offer Date</th>
-                                                                <th>Status 1</th>
+                                                                <th>Status</th>
                                                                 <th>Action</th>
                                                             </tr>
                                                         </thead>

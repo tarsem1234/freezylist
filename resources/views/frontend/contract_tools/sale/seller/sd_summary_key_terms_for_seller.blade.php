@@ -7,6 +7,23 @@
 <div class="offers-page summary">
     <div class="container">
         <div class="col-lg-12">
+            <?php 
+//                             echo'<pre>';print_r($type);die;
+                            $buyersArray = [];
+                            $sellersArray = [];
+                            foreach ($offer->signatures as $sign) {
+                                if(in_array($sign['type'],array(1,3))){
+                                    $buyersArray[] = $sign['fullname'];
+                                }
+                                else{
+                                       $sellersArray[] = $sign['fullname'];
+                                }
+                                
+                            }
+                            $allbuyers = implode(',', array_unique($buyersArray));
+                            $allsellers = implode(',', array_unique($sellersArray));
+                           
+                            ?>
             <div> <h4>Summary of Terms</h4></div>
             <div id="mymessagesviewreply-box">
                 <div>
@@ -20,27 +37,24 @@
                             </tr>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                            <span> {{$offer->seller->user_profile->full_name ?? $offer->seller->business_profile->company_name ?? $offer->seller->full_name}} </span>
-                                            <span class="">{{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ?  getPartnersName($offer->sellerQuestionnaire->partners) :" " }} </span>
-                                        
+                                        <span>{{!empty($allsellers)?$allsellers:''}}</span>
                                     </p></td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        <span>{{$offer->buyer->user_profile->full_name ?? $offer->buyer->business_profile->company_name ?? $offer->buyer->full_name}}</span>
-                                            <span class="">{{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? getPartnersName($offer->buyerQuestionnaire->partners) :" " }}</span>
+                                          <span>{{!empty($allbuyers)?$allbuyers:''}}</span>
                                     </p>
                                 </td>
                             </tr>
                             <tr>
-                                <td><p><strong>Property Information  :</strong> {{$offer->property->architechture->describe_your_home??"NA"}}</p></td>
+                                <td><p><strong>Property Information  :</strong> {{$offer->propertyConditional->architechture->describe_your_home??"NA"}}</p></td>
                             </tr> 
                             <tr>
-                                <td><p><strong>Street Address :</strong><span> {{$offer->property->street_address??"NA"}}</span></p></td>
+                                <td><p><strong>Street Address :</strong><span> {{$offer->propertyConditional->street_address??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
+                                <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->propertyConditional->city_id)}}, {{findState($offer->propertyConditional->state_id)}}, {{findZipCode($offer->propertyConditional->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Earnest Money Required :</strong> <span class="money">{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?(round($offer->sellerQuestionnaire->amount_for_earnest_money)):"NA"}}</span></p></td>

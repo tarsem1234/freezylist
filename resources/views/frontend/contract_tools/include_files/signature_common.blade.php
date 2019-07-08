@@ -155,7 +155,7 @@
                                 }
                                 
                                 ?>"  style="color:#ff0000;">
-                                <span class="error buyer-sign-error">Please fill this field</span>
+                                <!--<span class="error buyer-sign-error">Please fill this field</span>-->
                                 <!-- signature-modal -->
                                  @if(empty($matchedPartnerSignature) && Auth::id()==$partner)   
                                 <div class="signature">

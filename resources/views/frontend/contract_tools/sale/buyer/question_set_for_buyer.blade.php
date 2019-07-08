@@ -239,13 +239,12 @@
                                 <div class="error-validations form-group para-text">
                                     <label class="error first-child" id="select-email-error" for="select-email"></label>
                                 </div>
-                                <div class="btns-green-blue add-submit-signers">
+                                <div class="btns-green-blue">
                                     <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
-                                    <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
                                 </div>
                             </div>
                             <div class="btns-green-blue">
-                                
+                                <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Next</button>
                             </div>
                         </div>
                     </div>

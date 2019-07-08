@@ -30,7 +30,7 @@
             <div class="col-md-9 col-sm-8">
                 <div class="nested-div register-page">
                     <div class="heading-text">
-                        <h2>VA-FHA Loan Addendum 1</h2>
+                        <h2>VA-FHA Loan Addendum</h2>
                     </div>
                     <div class="para-text row mar-top">
                         <div class="form-group">
@@ -63,8 +63,13 @@
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
+                                 <?php
+                  if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers)>0) {
+                     $purchasePrice = $offer->sale_counter_offers->first()->counter_offer_price;
+                  }
+                  ?>
                                 <h4> AMENDATORY CLAUSE:</h4> <p> "An amendatory clause must be included in the sales contract when the borrower has not been informed of the appraised value… The amendatory clause must contain the following language:" "It is expressly agreed that notwithstanding any other provisions of this contract, the purchaser shall not be obligated to complete the purchase of the property described herein or to incur any penalty by forfeiture of earnest money deposits or otherwise unless the purchaser has been given in accordance with HUD/FHA or VA requirements a written statement by the Federal Housing Commissioner, Department of Veterans Affairs, or a Direct Endorsement lender setting forth the appraised value of the property of not less than $
-                                    <input type="text" class="readonly" id="text-form-input" name="appraised_value" value="{{$offer->tentative_offer_price}}" readonly="readonly">
+                                    <input type="text" class="readonly" id="text-form-input" name="appraised_value" value="{{ isset($purchasePrice)?$purchasePrice:$offer->tentative_offer_price }}" readonly="readonly">
                                     [sales price as stated in the contract]. The purchaser shall have the privilege and option of proceeding with consummation of the contract without regard to the amount of the appraised valuation. The appraised valuation is arrived at to determine the maximum mortgage the Department of Housing and Urban Development will insure. HUD does not warrant the value or the condition of the property. The purchaser should satisfy himself/herself that the price and condition of the property are acceptable." (HUD Handbook 4155.1 Chapter 3-4)</p>
                             </div><!--col-md-12-->
                         </div>
@@ -87,7 +92,7 @@
                     </div>
                      @include('frontend.contract_tools.include_files.signature_common')
                     <div class="btns-green-blue col-lg-12">
-                        <a href="{{route('frontend.sdSaleAgreementReviewByBuyer')}}" class="btn btn-blue">Next</a>
+                        <a href="{{route('frontend.sdSaleAgreementReviewByBuyer')}}" class="btn btn-blue" id="ad_loan_update">Next</a>
                     </div><!--</btns-green-blue>-->
                 </div>
             </div>
@@ -98,6 +103,23 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
+     $(document).ready(function () {
+        $("#ad_loan_update").click(function (e) {
+             if ($(".signature .signature-button").length > 0) {
+              // Do some code here
+              if($(".signature .signature-button").before(  $('.buyer-frst-sign').val() == "")){
+                      e.preventDefault();
+                $(".signature .signature-button").before($('.buyer-sign-error').show());
+                $('html, body').animate({
+                    scrollTop: $(".buyer-sign-error").offset().top
+                });
+              }
+            }
+            else {
+                $('.buyer-sign-error').hide();
+            }
+        });
+    });
     function addSignature(id){
             $.ajax({
                 type: "post",
@@ -114,7 +136,9 @@
                         $('#sd-buyer-date-'+(id+7)).val(date);
                     }
                     $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $('.signature-button').remove();
+                    $(".signature .signature-button").before($('.buyer-sign-error').remove());
+                    $('.buyer-sign-error').remove();
+                    $('.signature .signature-button').remove();
                 },
                 error: function (error) {
                 }

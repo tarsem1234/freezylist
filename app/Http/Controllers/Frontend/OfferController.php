@@ -517,7 +517,7 @@ class OfferController extends Controller {
                                         $buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);
                                     }]);
                     }
-                    ])->first();
+                ])->first();
 //dd($offer);
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
@@ -940,6 +940,7 @@ class OfferController extends Controller {
             }
         }
         if ($request->property_type == config('constant.inverse_property_type.Sale')) {
+
             $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property')->first();
             if ($offer) {
 
@@ -951,12 +952,27 @@ class OfferController extends Controller {
     }
 
     private function _counterOfferData($counterOffer, $request, $propertyId) {
+//        dd($request->all());
+        $this->validate($request, [
+            'offer_price' => 'required',
+        ]);
         $counterOffer->property_id = $propertyId;
         $counterOffer->counter_offer_price = $request->offer_price;
         $counterOffer->user_id = Auth::id();
         $counterOffer->status = config('constant.inverse_counter_offer_status.counter');
         if ($counterOffer->save()) {
-
+            $propertyType = config('constant.inverse_property_type.Sale');
+            $saleOffer = $this->_findSaleCounterOffer($request->offer_id);
+            if (!empty($saleOffer)) {
+//                dd($saleOffer);
+//                if ($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id) {
+//                    $profile = getPartnerProfile($saleOffer->owner_id);
+//                } else {
+//                    $profile = getPartnerProfile($saleOffer->sender_id);
+//                }
+                $profile = getPartnerProfile($saleOffer->sender_id);
+                $this->_offerCounterEmail($saleOffer, $profile, $propertyType,$counterOffer->counter_offer_price);
+            }
             return redirect()->back()->withFlashMessage('Your offer has been sent.');
         }
         return redirect()->back()->withFlashMessage('Failed to send your offer.');
@@ -1154,6 +1170,39 @@ class OfferController extends Controller {
                                 $query->orderBy('created_at', 'desc')->first();
                             }])
                         ->first();
+    }
+
+    private function _offerCounterEmail($offer, $profile, $propertyType,$counterPrice) {
+//        dd($offer);
+        $sender = getFullName(Auth::user());
+        $to = $profile->email;
+        $ownerName = getFullName($profile);
+        $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+            'type' => $propertyType,
+            'property_id' => $offer->property_id,
+            'owner_id' => $offer->owner_id]);
+        $propertyLink = route('frontend.propertyDetails', $offer->property_id);
+
+        $emailBody = "Hello " . $ownerName .','. $sender. "! has counter the offer price $$counterPrice on sale property " . $propertyLink . " To view offer click here." . $viewOfferLink;
+  
+        $emailSubject = "Freezylist : Send Counter Offer";
+
+        try {
+            Mail::send('frontend.offer.send_counter_offer_mail', ['viewOfferLink' => $viewOfferLink,
+                'propertyLink' => $propertyLink,
+                'ownerName' => $ownerName,
+                'counterPrice'=>$counterPrice,
+                'sender' => $sender], function($mg) use($to, $emailSubject) {
+                $mg->to($to)->subject($emailSubject);
+            });
+        } catch (Exception $e) {
+            Log::error('Failed to send email on offer id ' . $offer->id . ' having error message' . $e->getMessage());
+        }
+        $saveLog = new EmailLogService();
+
+        $saveLog->saveLog($offer->property_id, $offer->owner_id, Auth::id(), $emailSubject, $emailBody, $propertyType, url()->previous());
+        Message::logToDB($profile->id, $emailSubject);
+        return true;
     }
 
 }

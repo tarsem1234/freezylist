@@ -20,25 +20,25 @@
                             @if($offer->propertyConditional)
                             <div class="form-group">
                                 <div class="col-md-12"> 
-                                     <!--combine buyer,cobuyer and seller,coselller--> 
+                                    <!--combine buyer,cobuyer and seller,coselller--> 
                                     <?php
                                     $buyersArray = array();
                                     $sellersArray = array();
-                                    if(!empty($offer->signatures)){
+                                    if (!empty($offer->signatures)) {
 //                                        echo'<pre>';print_R(array_unique($offer->signatures));die;
-                                    foreach ($offer->signatures as $signature) {
+                                        foreach ($offer->signatures as $signature) {
 //                                    echo'<pre>';print_r((array_unique($signature->toArray())));
-                                        if (in_array($signature['type'], array(1, 3))) {
-                                            $buyersArray[] = $signature['fullname'];
-                                        } else {
-                                            $sellersArray[] = $signature['fullname'];
-                                        }
+                                            if (in_array($signature['type'], array(1, 3))) {
+                                                $buyersArray[] = $signature['fullname'];
+                                            } else {
+                                                $sellersArray[] = $signature['fullname'];
+                                            }
 //                                           
+                                        }
                                     }
-                                    }
-                                    
+
                                     $buyerDetails = implode(',', array_unique($buyersArray));
-                                    $sellerDetails = implode(',',array_unique($sellersArray));
+                                    $sellerDetails = implode(',', array_unique($sellersArray));
 //                                    
                                     ?>                                    
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
@@ -111,13 +111,17 @@
 
     $(document).ready(function () {
         $("#ad_buyer_update").click(function (e) {
-            if ($('.buyer-frst-sign').val() == "") {
-                e.preventDefault();
-                $('.buyer-sign-error').show();
+             if ($(".signature .signature-button").length > 0) {
+              // Do some code here
+              if($(".signature .signature-button").before(  $('.buyer-frst-sign').val() == "")){
+                      e.preventDefault();
+                $(".signature .signature-button").before($('.buyer-sign-error').show());
                 $('html, body').animate({
                     scrollTop: $(".buyer-sign-error").offset().top
                 });
-            } else {
+              }
+            } 
+            else {
                 $('.buyer-sign-error').hide();
             }
         });
@@ -139,8 +143,10 @@
                     $('#sd-buyer-date-' + (id + 7)).val(date);
                 }
                 $('#sd-buyer-signature-' + (id + 7)).val(response.signature.signature).css('color', '#ff0000');
-                $('.buyer-sign-error').hide();
-                $('.signature-button').remove();
+                $(".signature .signature-button").before($('.buyer-sign-error').remove());
+                $('.buyer-sign-error').remove();
+                $('.signature .signature-button').remove();
+//                $('.signature').remove();
             },
             error: function (error) {
             }
