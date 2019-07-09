@@ -59,7 +59,10 @@ img.testtmp{display:none}
 @media screen and (max-width: 420px) {
     .listing .green::before {
         display: none;
-    } 
+    }
+    .formItem {        
+        clear:both;      
+    }
 }  
 p{
     word-wrap: break-word;
@@ -199,6 +202,15 @@ input[type=number]::-webkit-outer-spin-button {
     p { 
         line-height: 28px  ! important;  
     }
+    .search .btn-search {
+        clear: both;
+    }
+    .property-checkbox{ 
+        .col-lg-12 {
+            clear: both;
+        }
+    }
+       
 }
 .network-portal{
     .select2-container {

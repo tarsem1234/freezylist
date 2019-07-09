@@ -849,5 +849,10 @@ label {
        label {
             color: #000000;
         }
-   } 
+   }
+   #rent{
+       .approved {
+            text-transform: capitalize;
+        }
+   }
 /*Static CSS End*/
