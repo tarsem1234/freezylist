@@ -372,8 +372,9 @@ body {
         #message {
             border-radius: 0;
             background: #fff;
-            color: #000 !important;
+            color: #8c8c83 !important;
             text-transform: capitalize;
+            padding-right: 66px;
         }
         p {
             font-size: 15px;
@@ -1346,7 +1347,7 @@ td, tr{
     .offers-page {
         margin-top: 30px;
         .bottom_btns {
-            text-align: center;
+            text-align: center !important
         } 
     }
     .summary {
