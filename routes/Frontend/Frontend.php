@@ -211,13 +211,15 @@ Route::group(['middleware' => 'auth'], function () {
 
                 Route::get('thankyou-pd', 'ContractToolSellerController@thankyouPd')->name('thankyouPd');
                 Route::get('update-sale-agreement-byseller-contract', 'ContractToolSellerController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');
-                Route::get('questions-to-seller-property', 'ContractToolSellerController@questionsToSellerProperty')->name('questionsToSellerProperty');
+                Route::get('questions-to-seller-property/{value?}', 'ContractToolSellerController@questionsToSellerProperty')->name('questionsToSellerProperty');
                 Route::get('post-closing-questions-thankyou', 'ContractToolSellerController@postClosingQuestionsThankyou')->name('postClosingQuestionsThankyou');
                 Route::get('seller-property-condition-disclosure', 'ContractToolSellerController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
                 Route::get('questions-set-for-seller/{id?}', 'ContractToolSellerController@questionsSetForSeller')->name('questionsSetForSeller');
                 Route::get('contract-tools', 'ContractToolSellerController@contractTools')->name('contractTools');
                 Route::get('post-closing-occupancy-agreement', 'ContractToolSellerController@postClosingOccupancyAgreement')->name('postClosingOccupancyAgreement');
-                Route::get('thank-you-lead-based', 'ContractToolSellerController@thankYouLeadBased')->name('thankYouLeadBased');
+                Route::get('thank-you-lead-based/{value?}', 'ContractToolSellerController@thankYouLeadBased')->name('thankYouLeadBase'
+                        . ''
+                        . 'd');
                 Route::get('thankyou-purchase-agreement', 'ContractToolSellerController@thankyouPurchaseAgreement')->name('thankyouPurchaseAgreement');
 
                 Route::post('save-update-sale-agreement-byseller-contract', 'ContractToolSellerController@saveUpdateSaleAgreementBysellerContract')->name('saveUpdateSaleAgreementBysellerContract');

@@ -222,7 +222,7 @@
                         }
                     }
                     ?>"  style="color:#ff0000;">
-                    <span class="error seller-sign-error">Please fill this field</span>
+                    <!--<span class="error seller-sign-error">Please fill this field</span>-->
                     @if(empty($matchedSellerSignature) && Auth::id() == $offer->owner_id)
                     <div class="signature">
                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->owner_id+7 }}">Affix Signature</button>
@@ -272,7 +272,7 @@
                 }
                 ?> " readonly="readonly">
                 <label>SELLER SIGNATURE:</label>
-                <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value=" <?php
+                <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value="<?php
                 if (isset($offer->signatures) && count($offer->signatures) > 0) {
                     foreach ($offer->signatures as $sellerPartnerSigns) {
                         if ($sellerPartnerProfile->id == $sellerPartnerSigns->user_id && $sellerPartnerSigns->signature_type == $type) {

@@ -22,6 +22,9 @@
                             if (isset($offer->sellerQuestionnaire) && $offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes')) {
                                 $sellerPartners = explode(',', $offer->sellerQuestionnaire->partners);
                             }
+                            if (isset($offer->buyerQuestionnaire) && $offer->buyerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes')) {
+                                $partners = explode(',', $offer->buyerQuestionnaire->partners);
+                            }
                             ?>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
@@ -47,13 +50,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><p><strong>Property Information :</strong> {{$offer->property->architechture->describe_your_home??"NA"}}</p></td>
+                                <td><p><strong>Property Information :</strong> {{$offer->propertyConditional->architechture->describe_your_home??"NA"}}</p></td>
                             </tr> 
                             <tr>
-                                <td><p><strong>Street Address :</strong><span> {{$offer->property->street_address??"NA"}}</span></p></td>
+                                <td><p><strong>Street Address :</strong><span> {{$offer->propertyConditional->street_address??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>City, State, Zip :</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
+                                <td><p><strong>City, State, Zip :</strong> <span>{{getCityName($offer->propertyConditional->city_id)}}, {{findState($offer->propertyConditional->state_id)}}, {{findZipCode($offer->propertyConditional->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Earnest Money Required :</strong> <span class="money">{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?(round($offer->sellerQuestionnaire->amount_for_earnest_money)):"NA"}}</span></p></td>

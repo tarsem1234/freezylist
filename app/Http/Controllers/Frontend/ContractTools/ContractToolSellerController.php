@@ -109,10 +109,15 @@ class ContractToolSellerController extends Controller {
         return view('frontend.contract_tools.thankyou_pd');
     }
 
-    public function questionsToSellerProperty() {
+    public function questionsToSellerProperty($value='') {
         $offerData = Session::get('OFFER');
         $questionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
                         ->where('user_id', Auth::id())->first();
+       if ($questionSellerPostClosing && !empty($value)) {
+            QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
+                            ->where('user_id', Auth::id())
+                            ->update(['show_post_closing'=> $value]) ;
+        }
 
         return view('frontend.contract_tools.questions_to_seller_property', compact('questionSellerPostClosing'));
     }
@@ -644,9 +649,22 @@ class ContractToolSellerController extends Controller {
         }
         return redirect()->back()->withFlashDanger('Oops!! Something went wrong.');
     }
+    
+//    update as client want when click on yes button form will not show on buyer end 
+      public function thankYouLeadBased($value='') {
+        $offerData = Session::get('OFFER');
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+        if ($postClosingQuestion && !empty($value)) {
+            QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
+                            ->where('user_id', Auth::id())
+                            ->update(['show_post_closing'=> $value]) ;
+        }
+        return view('frontend.contract_tools.thank_you_lead_based_seller');
+    }
 
-    public function thankYouLeadBased() {
+    public function thankYouLeadBasedOld() {
 //        return view('frontend.contract_tools.thank_you_lead_based');
+        
         return view('frontend.contract_tools.thank_you_lead_based_seller');
     }
 
@@ -856,7 +874,8 @@ class ContractToolSellerController extends Controller {
         $offerData = Session::get('OFFER');
         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
 //        $sellerQues = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
-        if ($postClosingQuestion) {
+//        dd($postClosingQuestion);
+         if ($postClosingQuestion->show_post_closing == config('constant.show_post_closing_form.No')) {
             return view('frontend.contract_tools.sale.seller.sd_va_fha_thank_you_for_seller');
         }
         return view('frontend.contract_tools.sale.seller.sd_post_closing_thankyou_by_seller');

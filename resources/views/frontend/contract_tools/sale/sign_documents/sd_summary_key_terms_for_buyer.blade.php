@@ -7,6 +7,23 @@
 <div class="offers-page summary">
     <div class="container">
         <div class="col-lg-12">
+             <?php 
+//                             echo'<pre>';print_r($type);die;
+                            $buyersArray = [];
+                            $sellersArray = [];
+                            foreach ($offer->signatures as $sign) {
+                                if(in_array($sign['type'],array(1,3))){
+                                    $buyersArray[] = $sign['fullname'];
+                                }
+                                else{
+                                       $sellersArray[] = $sign['fullname'];
+                                }
+                                
+                            }
+                            $allbuyers = implode(',', array_unique($buyersArray));
+                            $allsellers = implode(',', array_unique($sellersArray));
+                           
+                            ?>
             <div> <h4>Summary of Terms</h4></div>
             <div id="mymessagesviewreply-box">
                 <div>
@@ -29,23 +46,16 @@
                             
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span>  {{getFullName($offer->seller)}}
-                                            @if(isset($sellerPartners))
-                                            @foreach($sellerPartners as $key=>$partner)
-                                            <span class="">  {{getPartnersName($partner)}}</span>
-                                            @endforeach
-                                            @endif
-                                        </span>
+                                       @if(isset($allsellers))
+                                        <span class=""> {{$allsellers}}</span>
+                                        @endif
                                     </p></td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        <span>{{getFullName($offer->buyer)}} </span>
-                                        @if(isset($buyerPartners))
-                                        @foreach($buyerPartners as $key=>$partner)
-                                        <span class=""> {{getPartnersName($partner)}}</span>
-                                        @endforeach
+                                        @if(isset($allbuyers))
+                                        <span class=""> {{$allbuyers}}</span>
                                         @endif
                                     </p>
                                 </td>

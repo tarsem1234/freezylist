@@ -55,11 +55,11 @@
                </div>
                <div class="btns-green-blue">
                    @if(isset($lead) && $lead)
-                     <a href="{{route('frontend.thankYouLeadBased')}}" class="btn btn-green">Yes</a>
+                     <a href="{{route('frontend.thankYouLeadBased',1)}}" class="btn btn-green">Yes</a>
                    @else
                   <a href="{{route('frontend.sellerPropertyConditionDisclosure')}}" class="btn btn-green">Yes</a>
                    @endif
-                  <a href="{{route('frontend.questionsToSellerProperty')}}" class="btn btn-blue">No</a>
+                  <a href="{{route('frontend.questionsToSellerProperty',2)}}" class="btn btn-blue">No</a>
                </div>
                <div class="para-text">
                   <p>If your property is subject to a lease, you may need to present a copy of the lease to the buyer.</p>

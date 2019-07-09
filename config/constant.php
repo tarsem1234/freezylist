@@ -649,4 +649,8 @@ return[
         'Yes' => 1,
         'No' => 2
     ],
+     'show_post_closing_form' => [
+        'Yes' => 1,
+        'No' => 2
+    ],
 ];
