@@ -1927,9 +1927,11 @@ body {
                     padding: 10px 0px 10px 0;
                     width:100%;
                     a {
-                        font-size : 10px;
+                        font-size : 13px;
                         padding: 12.5px 10px;
                         width:100%;
+                        white-space: pre-wrap;
+                        line-height: 13px;
                     }
                 }
             }
