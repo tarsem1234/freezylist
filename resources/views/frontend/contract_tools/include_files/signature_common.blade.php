@@ -132,7 +132,7 @@
                             
                             
                             ?>
-                            <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
+                            <div class="col-md-12 form-group" style="padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                                 <label>BUYER NAME:</label>
                                 <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
                                 if (!empty($partnerProfile->signature['fullname'])) {
@@ -262,7 +262,8 @@
 //            dd($sellerPartnerProfile);
 //                   {{dd($sellerPartnerProfile->signature)}}
             ?>
-            <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
+            <div class="col-md-12 form-group">
+                <hr>
                 <label>SELLER NAME:</label>
                 <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control" value="<?php
                 if (!empty($sellerPartnerProfile->signature['fullname'])) {
