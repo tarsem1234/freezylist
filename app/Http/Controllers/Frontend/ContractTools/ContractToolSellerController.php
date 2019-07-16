@@ -875,7 +875,7 @@ class ContractToolSellerController extends Controller {
         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
 //        $sellerQues = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
 //        dd($postClosingQuestion);
-         if ($postClosingQuestion->show_post_closing == config('constant.show_post_closing_form.No')) {
+         if (!empty($postClosingQuestion->show_post_closing) && $postClosingQuestion->show_post_closing == config('constant.show_post_closing_form.No')) {
             return view('frontend.contract_tools.sale.seller.sd_va_fha_thank_you_for_seller');
         }
         return view('frontend.contract_tools.sale.seller.sd_post_closing_thankyou_by_seller');
@@ -1133,7 +1133,7 @@ class ContractToolSellerController extends Controller {
         $partners = explode(",", $sellerDetails->partners);
         $partners = array_filter($partners);
         if (!in_array(Auth::id(), $partners) && $sellerDetails->saleOffer->owner_id != Auth::id()) {
-            return redirect()->back()->withFlashDanger('Unauthorized.');
+            return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 
         $signButton = FALSE;

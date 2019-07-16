@@ -25,8 +25,8 @@
                             $sellersArray[] = $sign['fullname'];
                         }
                     }
-                    $allbuyers = implode(',', array_unique($buyersArray));
-                    $allsellers = implode(',', array_unique($sellersArray));
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
                     ?>
                     <div class="para-text row mar-top">
                         <form>

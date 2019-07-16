@@ -142,9 +142,9 @@ class RegisterController extends Controller
                             $userInterest->user_profile_id = $userProfile->id;
                             $userInterest->interest_type = config('constant.inverse_interests.' . $interest);
                             $userInterest->save();
-                            $user->notify(new UserNeedsConfirmation($user->confirmation_code, $userProfile->first_name . ' ' . $userProfile->last_name));
+                         
                         }
-
+                         $user->notify(new UserNeedsConfirmation($user->confirmation_code, $userProfile->first_name . ' ' . $userProfile->last_name));
                         return redirect()->route('frontend.index')->with('flash_success', 'Your account was successfully created. We have sent you an e-mail to confirm your account.');
                     }
                 }

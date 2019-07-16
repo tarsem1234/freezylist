@@ -336,6 +336,7 @@
             $('#buyer_counter-offer').toggle();
         });
         $('#toggleclose').click(function () {
+            $('#offer_price').val('');
             $('#flip_counter-offer').hide();
         });
     });

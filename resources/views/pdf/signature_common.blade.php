@@ -1,3 +1,14 @@
+ <?php
+                    $signatureArray = [];
+                    $sellersArray = [];
+                    if(!empty($offer->signatures)){
+                    foreach ($offer->signatures as $sign) {
+                        $signatureArray[$sign['type']][] = $sign['fullname'];
+                        $signatureArray['signature'][$sign['type']] = $sign['signature'];
+                    }
+                    }
+//                    echo'<pre>';print_R($signatureArray);die;
+                    ?>
 <div class="lease-agreement-inner-box" style="page-break-before:always;">
     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
         <div class="heading-text-buyer">
@@ -9,16 +20,7 @@
             <div class="buyer-details-div">
                 <div class="form-group">
                     <label>BUYER NAME:</label>
-                    <input id="main-buyer-name" class="form-control" value="<?php
-                    if (isset($offer->buyer->user_profile) && $offer->buyer->user_profile) {
-                        $firstName = $offer->buyer->user_profile->first_name;
-                        $middleName = $offer->buyer->user_profile->middle_name ?? "";
-                        $lastName = $offer->buyer->user_profile->last_name;
-                        echo $firstName . " " . $middleName . " " . $lastName;
-                    } else {
-                        echo getFullName($offer->buyer);
-                    }
-                    ?>" readonly="readonly">
+                    <input id="main-buyer-name" class="form-control" value="{{!empty($signatureArray[1][0])?$signatureArray[1][0]:''}}" readonly="readonly">
                     <label>BUYER SIGNATURE:</label>
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0) {
@@ -41,7 +43,7 @@
                 if (isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
                     $allPartners = explode(',', $offer->buyerQuestionnaire->partners);
                     foreach ($allPartners as $index => $partner) {
-                        $partnerProfile = getPartnerProfile($partner);
+                          $partnerProfile = getOfferPartnerProfile($partner,$offer->id);
                         ?>
                         <?php if ($index % 2 != 0 && $index !== 0) {
                             ?>
@@ -57,15 +59,13 @@
                         <div class="form-group" style=" padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                             <label>BUYER NAME:</label>
                             <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
-                            if (isset($partnerProfile->user_profile) && $partnerProfile->user_profile) {
-                                $firstName = $partnerProfile->user_profile->first_name;
-                                $middleName = $partnerProfile->user_profile->middle_name ?? "";
-                                $lastName = $partnerProfile->user_profile->last_name;
-                                echo $firstName . " " . $middleName . " " . $lastName;
-                            } else {
-                                echo getFullName($partnerProfile);
-                            }
-                            ?> " readonly="readonly">
+                                if (!empty($partnerProfile->signature['fullname'])) {
+                                   echo $partnerProfile->signature['fullname'];
+                                } else {
+                                    echo getFullName($partnerProfile);
+                                }
+                                ?> 
+                            " readonly="readonly">
 
 
                             <label>BUYER SIGNATURE:</label>
@@ -102,16 +102,7 @@
             <div class="seller-details-div">
                 <div class="form-group">
                     <label>SELLER NAME:</label>
-                    <input class="form-control" id="main-seller-name" value="<?php
-                    if (isset($offer->seller->user_profile) && $offer->seller->user_profile) {
-                        $firstName = $offer->seller->user_profile->first_name;
-                        $middleName = $offer->seller->user_profile->middle_name ?? "";
-                        $lastName = $offer->seller->user_profile->last_name;
-                        echo $firstName . " " . $middleName . " " . $lastName;
-                    } else {
-                        echo getFullName($offer->seller);
-                    }
-                    ?>" readonly="readonly">
+                    <input class="form-control" id="main-seller-name" value="{{ $signatureArray[2][0]}}" readonly="readonly">
                     <label>SELLER SIGNATURE:</label>
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0) {
@@ -137,7 +128,7 @@
     if (isset($offer->sellerQuestionnaire->partners) && count($offer->sellerQuestionnaire->partners) > 0) {
         $allPartners = explode(',', $offer->sellerQuestionnaire->partners);
         foreach ($allPartners as $index => $partner) {
-            $sellerPartnerProfile = getPartnerProfile($partner);
+           $sellerPartnerProfile = getOfferPartnerProfile($partner,$offer->id);
             ?>
             <?php if ($index % 2 != 0 && $index !== 0) {
                 ?>

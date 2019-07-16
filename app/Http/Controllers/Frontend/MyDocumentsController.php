@@ -13,6 +13,7 @@ use App\Models\{
     QuestionSellerPostClosing,
     SellerQuestionnaire
 };
+use App\Models\PropertyConditionalData;
 use Carbon\Carbon;
 
 class MyDocumentsController extends Controller {
@@ -398,14 +399,10 @@ class MyDocumentsController extends Controller {
 
     public function documentDisclosure() {
         $propertyData = Session::get('PROPERTY');
-
         if (!$propertyData) {
             return redirect()->back();
         }
-        $property = PropertyConditional::where('id', $propertyData)
-                        ->with('architechture', 'disclosure')->first();
-
-
+        $property = PropertyConditionalData::where('property_id', $propertyData)->with('architechture', 'disclosure')->first();
         $diffInYears = null;
         if (isset($property)) {
             $now = Carbon::now()->year;

@@ -37,17 +37,17 @@
                                         }
                                     }
 
-                                    $buyerDetails = implode(',', array_unique($buyersArray));
-                                    $sellerDetails = implode(',', array_unique($sellersArray));
+                                    $buyerDetails = implode(' , ', array_unique($buyersArray));
+                                    $sellerDetails = implode(' , ', array_unique($sellersArray));
 //                                    
                                     ?>                                    
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
                                     <!--{{$offer->signatures}}-->
 
                                     <!--{{$offer->signatures}}-->
-                                    <input type="text" class="form-control" value="{{$buyerDetails}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{$buyerDetails}}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{$sellerDetails}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{$sellerDetails}}" readonly="readonly">
 
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
@@ -69,9 +69,9 @@
                             <div class="form-group">
                                 <div class="col-md-12">                                      
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
 
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
@@ -111,16 +111,13 @@
 
     $(document).ready(function () {
         $("#ad_buyer_update").click(function (e) {
-             if ($(".signature .signature-button").length > 0) {
-              // Do some code here
-              if($(".signature .signature-button").before(  $('.buyer-frst-sign').val() == "")){
-                      e.preventDefault();
-                $(".signature .signature-button").before($('.buyer-sign-error').show());
-                $('html, body').animate({
-                    scrollTop: $(".buyer-sign-error").offset().top
-                });
-              }
-            } 
+           if($(".signature-button").parent().parent().find('.buyer-frst-sign').val() === ""){
+                    e.preventDefault();
+                    $(".signature-button").parent().parent().find('.buyer-sign-error').show();
+                    $('html, body').animate({
+                        scrollTop: $(".signature-button").parent().parent().find('.buyer-sign-error').offset().top
+                    });
+                }
             else {
                 $('.buyer-sign-error').hide();
             }
@@ -143,7 +140,7 @@
                     $('#sd-buyer-date-' + (id + 7)).val(date);
                 }
                 $('#sd-buyer-signature-' + (id + 7)).val(response.signature.signature).css('color', '#ff0000');
-                $(".signature .signature-button").before($('.buyer-sign-error').remove());
+                $(".signature .signature-button").parent().parent().find('.buyer-sign-error').remove();
                 $('.buyer-sign-error').remove();
                 $('.signature .signature-button').remove();
 //                $('.signature').remove();

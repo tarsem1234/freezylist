@@ -8,7 +8,6 @@
     <div class="container">
         <div class="col-lg-12">
              <?php 
-//                             echo'<pre>';print_r($type);die;
                             $buyersArray = [];
                             $sellersArray = [];
                             foreach ($offer->signatures as $sign) {
@@ -20,8 +19,8 @@
                                 }
                                 
                             }
-                            $allbuyers = implode(',', array_unique($buyersArray));
-                            $allsellers = implode(',', array_unique($sellersArray));
+                            $allbuyers = implode(' , ', array_unique($buyersArray));
+                            $allsellers = implode(' , ', array_unique($sellersArray));
                            
                             ?>
             <div> <h4>Summary of Terms</h4></div>
@@ -46,22 +45,64 @@
                             
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                       @if(isset($allsellers))
-                                        <span class=""> {{$allsellers}}</span>
+                                        @if(!empty($allsellers))
+                                        @php 
+                                        $sellers = explode(',', $allsellers);
+                                        if(!empty($sellers)){
+                                             foreach($sellers as $seller){
+                                              echo "<span class=''>$seller</span>";
+                                             }
+                                        }
+                                        @endphp
+                                       
+                                        @else
+                                            <span>{{getFullName($offer->seller)}}</span>
+                                            @if(isset($sellerPartners))
+                                            @foreach($sellerPartners as $key=>$partner)
+                                            <span class="">{{getPartnersName($partner)}}</span>
+                                            @endforeach
                                         @endif
-                                    </p></td>
+                                        @endif
+                                   
+                                    </p>
+                                </td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                        @if(isset($allbuyers))
-                                        <span class=""> {{$allbuyers}}</span>
+                                        @if(!empty($allbuyers))
+                                        @php 
+                                        $buyers = explode(',', $allbuyers);
+                                        if(!empty($buyers)){
+                                             foreach($buyers as $buyer){
+                                              echo "<span class=''>$buyer</span>";
+                                             }
+                                        }
+                                        @endphp
+                                        @else
+                                        <span>{{getFullName($offer->buyer)}} </span>
+                                        @if(isset($buyerPartners))
+                                        @foreach($buyerPartners as $key=>$partner)
+                                        <span class=""> {{getPartnersName($partner)}}</span>
+                                        @endforeach
+                                        @endif
                                         @endif
                                     </p>
                                 </td>
                             </tr>
                             
+                           @if(!empty($signature))
                             <tr>
+                                <td><p><strong>Property Information  :</strong> {{$offer->propertyConditional->architechture->describe_your_home??"NA"}} </p></td>
+                            </tr> 
+                            <tr>
+                                <td><p><strong>Street Address :</strong><span> {{$offer->propertyConditional->street_address??"NA"}}</span></p></td>
+                            </tr>
+                            <tr>
+                                <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->propertyConditional->city_id)}}, {{findState($offer->propertyConditional->state_id)}}, {{findZipCode($offer->propertyConditional->zip_code_id)}}</span></p></td>
+                            </tr>
+                            @else
+                                 <tr>
                                 <td><p><strong>Property Information  :</strong> {{$offer->property->architechture->describe_your_home??"NA"}} </p></td>
                             </tr> 
                             <tr>
@@ -70,8 +111,10 @@
                             <tr>
                                 <td><p><strong>City, State, Zip:</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
+                            
+                            @endif
                             <tr>
-                                <td><p><strong>Earnest Money Required :</strong> <span class="money">{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?(round($offer->sellerQuestionnaire->amount_for_earnest_money)):"NA"}}</span></p></td>
+                                <td><p><strong>Earnest Money Required :</strong> @if(!empty($offer->sellerQuestionnaire->amount_for_earnest_money))<span class="money">{{round($offer->sellerQuestionnaire->amount_for_earnest_money)}}</span>@else <span>{{'NA'}}</span>@endif</p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>

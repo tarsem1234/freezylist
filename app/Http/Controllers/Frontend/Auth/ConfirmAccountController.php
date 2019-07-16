@@ -49,7 +49,10 @@ class ConfirmAccountController extends Controller
     {
         $username = '';
         if ($user->user_profile()->exists()) {
-            $username = $user->user_profile()->first_name . ' ' . $user->user_profile()->last_name;
+            //firstname and last name not getting directly
+            $userProfile = \App\Models\UserProfile::where('user_id',$user->id)->first();
+           
+            $username = $userProfile->first_name . ' ' .$userProfile->last_name;
         } else if ($user->business_profile()->exists()) {
             $username = $user->business_profile()->company_name;
         }

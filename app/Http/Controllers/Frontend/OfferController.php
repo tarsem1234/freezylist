@@ -48,6 +48,7 @@ class OfferController extends Controller {
     }
 
     public function makeSaleOffer($id) {
+//        dd('here');
         return view('frontend.offer.make_sale_offer', compact('id'));
     }
 
@@ -57,6 +58,7 @@ class OfferController extends Controller {
 
     public function saveOffer(OfferRequest $request) {
         $data = $request->all();
+//        dd($data);
         if ($data['property_id']) {
             $notOwnProperty = Property::where('id', $data['property_id'])->where('user_id', Auth::id())->first();
             $existigProperty = Property::where('id', $data['property_id'])->with('rentOffer', 'saleOffer')->first();
@@ -71,7 +73,7 @@ class OfferController extends Controller {
             }
 
             if ($data['type'] == config('constant.property_type.2') && Auth::id() != $existigProperty->user_id) {
-                if (SaleOffer::where('property_id', $existigProperty->id)
+                if(SaleOffer::where('property_id', $existigProperty->id)
                                 ->where('sender_id', Auth::id())
                                 ->where(function($saleQuery) {
                                     $saleQuery->orWhere('status', config('constant.inverse_offer_status.pending'))
@@ -161,8 +163,8 @@ class OfferController extends Controller {
             $offer->qualification_document = config('constant.inverse_qualification_documents.' . $data['qualification_documents']);
         }
         if ($data['qualification_documents'] == "Pre Qualified" || $data['qualification_documents'] == "Pre-Approved") {
-            if (isset($data['userfile'])) {
-                $docPath = document_store($data['userfile']);
+            if (!empty($data['userfile1'])) {
+                $docPath = document_store($data['userfile1']);
                 $offer->doc_path = $docPath;
             }
         }
@@ -312,7 +314,7 @@ class OfferController extends Controller {
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->buyer_id != Auth::id()) {
-            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+            return redirect()->route('frontend.sent.offers')->withFlashDanger('You are not authorized to perform this action.');
         }
 
 
@@ -403,7 +405,7 @@ class OfferController extends Controller {
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->sender_id != Auth::id()) {
-            return redirect()->route('frontend.sent.offers')->withFlashDanger('Unauthorized.');
+            return redirect()->route('frontend.sent.offers')->withFlashDanger('You are not authorized to perform this action.');
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
@@ -522,7 +524,7 @@ class OfferController extends Controller {
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
-            return redirect()->back()->withFlashDanger('Unauthorized.');
+            return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 
         if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
@@ -645,7 +647,7 @@ class OfferController extends Controller {
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
-            return redirect()->back()->withFlashDanger('Unauthorized.');
+            return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 
 
@@ -965,13 +967,16 @@ class OfferController extends Controller {
             $saleOffer = $this->_findSaleCounterOffer($request->offer_id);
             if (!empty($saleOffer)) {
 //                dd($saleOffer);
-//                if ($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id) {
-//                    $profile = getPartnerProfile($saleOffer->owner_id);
-//                } else {
-//                    $profile = getPartnerProfile($saleOffer->sender_id);
-//                }
-                $profile = getPartnerProfile($saleOffer->sender_id);
-                $this->_offerCounterEmail($saleOffer, $profile, $propertyType,$counterOffer->counter_offer_price);
+                if ($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id) {
+                    $type ='sent';
+                   
+                    $profile = getPartnerProfile($saleOffer->sender_id);
+                } else {
+                    $type ='recieved';
+                    $profile = getPartnerProfile($saleOffer->owner_id);
+                }
+//                dd($profile);
+                $this->_offerCounterEmail($saleOffer, $profile, $propertyType,$counterOffer->counter_offer_price,$type);
             }
             return redirect()->back()->withFlashMessage('Your offer has been sent.');
         }
@@ -1038,7 +1043,7 @@ class OfferController extends Controller {
             'owner_id' => $offer->owner_id]);
         $propertyLink = route('frontend.propertyDetails', $offer->property_id);
 
-        $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
+    $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
         $emailSubject = "Freezylist : Counter Offer Acceptance.";
 
         try {
@@ -1172,12 +1177,12 @@ class OfferController extends Controller {
                         ->first();
     }
 
-    private function _offerCounterEmail($offer, $profile, $propertyType,$counterPrice) {
+    private function _offerCounterEmail($offer, $profile, $propertyType,$counterPrice,$type) {
 //        dd($offer);
         $sender = getFullName(Auth::user());
         $to = $profile->email;
         $ownerName = getFullName($profile);
-        $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+        $viewOfferLink = route('frontend.'.$type.'.view.offer', ['offer_id' => $offer->id,
             'type' => $propertyType,
             'property_id' => $offer->property_id,
             'owner_id' => $offer->owner_id]);

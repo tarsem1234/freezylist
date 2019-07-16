@@ -651,7 +651,7 @@ class ContractToolLandlordController extends Controller
         $partners = explode(",", $landlordDetails->partners);
         $partners = array_filter($partners);
         if (!in_array(Auth::id(), $partners) && $landlordDetails->rentOffer->owner_id != Auth::id()) {
-            return redirect()->back()->withFlashDanger('Unauthorized.');
+            return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 
         $signButton  = FALSE;

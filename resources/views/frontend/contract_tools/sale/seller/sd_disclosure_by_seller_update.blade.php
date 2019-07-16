@@ -92,13 +92,14 @@
         }
         
         $("#ad_seller_update").click(function(e){
-            if( $('.seller-frst-sign').val() == "" ){
-                e.preventDefault();
-                $('.seller-sign-error').show();
-                $('html, body').animate({
-                    scrollTop: $(".seller-sign-error").offset().top
-                });
-            } else {
+              if($(".signature-button").parent().parent().find('.seller-frst-sign').val() === ''){
+                    e.preventDefault();
+                    $(".signature-button").parent().parent().find('.seller-sign-error').show();
+                    $('html, body').animate({
+                        scrollTop: $(".signature-button").parent().parent().find('.seller-sign-error').offset().top
+                    });
+                }  
+            else {
                 $('.seller-sign-error').hide();
             }
         });
@@ -120,6 +121,7 @@
                     $('#sd-buyer-date-'+(id+7)).val(date);
                 }
                 $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
+                $(".signature .signature-button").parent().parent().find('.seller-sign-error').remove();
                 $('.seller-sign-error').hide();
                 $('.signature-button').remove();
             },

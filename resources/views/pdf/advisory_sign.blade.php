@@ -285,31 +285,45 @@
                         <div class="heading-text">
                             <h2>Advisory to Buyers and Sellers</h2>
                         </div>
+                           <?php
+                    $buyersArray = [];
+                    $sellersArray = [];
+                    foreach ($offer->signatures as $sign) {
+                        if (in_array($sign['type'], array(1, 3))) {
+                            $buyersArray[] = $sign['fullname'];
+                        } else {
+                            $sellersArray[] = $sign['fullname'];
+                        }
+                    }
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
+//                    dd($offer->propertyConditional);
+                    ?>
                         <div class="para-text row">   
                             <form>
                                 <div class="col-md-12">
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                         <div class="form-group">
-                                            <label>Address </label>
-                                            <input type="text" class="form-control"  value="{{$offer->property->street_address??""}}" readonly="readonly">
+                                            <label>Street Address </label>
+                                            <input type="text" class="form-control"  value="{{$offer->propertyConditional->street_address .' , Apt#'.$offer->propertyConditional->townhouse_apt}}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>City: </label>
-                                            <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
+                                            <input id="city" class="form-control" value="{{ getCityName($offer->propertyConditional->city_id) }}" readonly="readonly">
                                         </div>
 
                                         <div class="form-group">
                                             <label>state: </label>
-                                            <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
+                                            <input id="state" class="form-control" value="{{ findState($offer->propertyConditional->state_id) }}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Zip code: </label>
-                                            <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}"  readonly="readonly">
+                                            <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->propertyConditional->zip_code_id) }}"  readonly="readonly">
                                         </div>
                                         <label>Buyer(s):  </label>
-                                        <input type="text" class="form-control" readonly="readonly" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}">
+                                        <input type="text" class="form-control" readonly="readonly" value="{{!empty($allbuyers)?$allbuyers:''}}">
                                         <label>Seller(s):  </label>
-                                        <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                        <input type="text" class="form-control" value="{{!empty($allsellers)?$allsellers:''}}" readonly="readonly">
                                         <h5>**It is strongly recommended that Buyers and Sellers include appropriate contingency or other clauses in all Purchase and Sale Agreement offers with respect to these or any other items of concern, and that all such contingencies should include enough time to get a professional evaluation of these items.**</h5>
                                 </div><!--col-md-12-->
                                 <div class="include-text">

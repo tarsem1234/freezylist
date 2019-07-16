@@ -15,6 +15,7 @@
                     </div>
                     <div class="row para-text">
                         {{ Form::open(['route' => 'frontend.make.offer.save', 'class' => 'form','enctype'=>'multipart/form-data']) }}
+                        
                         <input type="hidden" value="{{$id}}" name="property_id">
                         <input type="hidden" value="Sale" name="type">
                         <div class="form-group">
@@ -108,7 +109,7 @@
                                     <label  class="col-sm-12 offer-text">Attach your Qualification Document received from your Loan Officer:</label>
                                     <div class="col-sm-12">
                                         <div class="form-control">
-                                        <input class="files" id="userfile-doc" type="file" name="userfile">
+                                        <input class="files" id="userfile-doc" type="file" name="userfile1">
                                         </div>
                                     </div>
                                 </div>

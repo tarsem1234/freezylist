@@ -13,7 +13,7 @@
             <div class="col-sm-9">
                 <div class="nested-div register-page"> 
                     <div class="heading-text">
-                        <h2>Advisory to Buyers and Sellers</h2>
+                        <h2>Advisory to Buyers and Sellers </h2>
                     </div>
                     <div class="para-text row">   
                         <form>  
@@ -30,8 +30,8 @@
                                     $sellersArray[] = $sign['fullname'];
                                 }
                             }
-                            $allbuyers = implode(',', array_unique($buyersArray));
-                            $allsellers = implode(',', array_unique($sellersArray));
+                            $allbuyers = implode(' , ', array_unique($buyersArray));
+                            $allsellers = implode(' , ', array_unique($sellersArray));
                             ?>
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS :</h4>
@@ -105,16 +105,13 @@
 
     $(document).ready(function () {
         $("#ad_buyer_submit").click(function (e) {
-            if ($(".signature .signature-button").length > 0) {
-                // Do some code here
-                if ($(".signature .signature-button").before($('.buyer-frst-sign').val() == "")) {
+              if($(".signature-button").parent().parent().find('.buyer-frst-sign').val() === ""){
                     e.preventDefault();
-                    $(".signature .signature-button").before($('.buyer-sign-error').show());
+                    $(".signature-button").parent().parent().find('.buyer-sign-error').show();
                     $('html, body').animate({
-                        scrollTop: $(".buyer-sign-error").offset().top
+                        scrollTop: $(".signature-button").parent().parent().find('.buyer-sign-error').offset().top
                     });
                 }
-            }
             else {
                 $('.buyer-sign-error').hide();
             }
@@ -137,7 +134,7 @@
                     $('#sd-buyer-date-' + (id + 7)).val(date);
                 }
                 $('#sd-buyer-signature-' + (id + 7)).val(response.signature.signature).css('color', '#ff0000');
-                 $(".signature .signature-button").before($('.buyer-sign-error').remove());
+                 $(".signature .signature-button").parent().parent().find('.buyer-sign-error').remove();
                  $('.buyer-sign-error').remove();
                 $('.signature .signature-button').remove();
             },

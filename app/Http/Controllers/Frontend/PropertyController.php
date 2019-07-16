@@ -723,18 +723,22 @@ class PropertyController extends Controller {
      */
 
     private function _propertyAddress($data) {
-
-        $state = State::where('state', $data['state'])->first();
+        
+        $state = State::where('state', $data['state'])->first(['id']);
+       
         //Patterns are created as we face problem with the city while getting from google api some cities exist in database with minor changes like -,_ etc in name so we have created the pattern for matching
-        $cityPattern1 = str_replace(' ', '_', $data['city']) . '<br>';
-        $cityPattern2 = str_replace(' ', '-', $data['city']) . '<br>';
+        
+        $cityPattern1 = str_replace(' ', '_', $data['city']);
+        $cityPattern2 = str_replace(' ', '-', $data['city']);
         $cityPattern3 = str_replace('', '-', strtolower($data['city']));
-        $city = City::where('city', $data['city'])
-                        ->orWhere('city', '=', $cityPattern1)
-                        ->orWhere('city', '=', $cityPattern2)
-                        ->orWhere('city', '=', $cityPattern3)
-                        ->where('state_id', $state->id)->first();
 
+        $city = City::where('state_id', $state->id)
+                ->where(function($query) use($data,$cityPattern1,$cityPattern2,$cityPattern3){
+                   $query->where('city', $data['city'])
+                        ->orWhere('city', $cityPattern1)
+                        ->orWhere('city', $cityPattern2)
+                        ->orWhere('city', $cityPattern3);
+                })->first();
 
         $county = County::where('id', $data['county'])->where('state_id', $state->id)->first();
 

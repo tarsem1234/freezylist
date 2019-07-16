@@ -25,8 +25,8 @@
                             $sellersArray[] = $sign['fullname'];
                         }
                     }
-                    $allbuyers = implode(',', array_unique($buyersArray));
-                    $allsellers = implode(',', array_unique($sellersArray));
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
                     ?>
                     <div class="para-text row">  
                         <form>
@@ -35,15 +35,15 @@
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->buyer->user_profile)
-                                    <input type="text" class="form-control" value="{{!empty($allbuyers) ? $allbuyers:''}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{!empty($allbuyers) ? $allbuyers:''}}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(b) SELLER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->seller->user_profile)
-                                    <input type="text" class="form-control" value="{{!empty($allsellers) ? $allsellers:''}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{!empty($allsellers) ? $allsellers:''}}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
@@ -62,9 +62,9 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ?  !empty(getPartnersName($offer->buyerQuestionnaire->partners))?', ' .getPartnersName($offer->buyerQuestionnaire->partners) :" ":'' }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ?  !empty(getPartnersName($offer->buyerQuestionnaire->partners))?', ' .getPartnersName($offer->buyerQuestionnaire->partners) :" ":'' }}" readonly="readonly">
                                     <h5>(b) SELLER NAME(s):  </h5>
-                                    <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? !empty(getPartnersName($offer->sellerQuestionnaire->partners)) ? ','.getPartnersName($offer->sellerQuestionnaire->partners):'' :" " }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? !empty(getPartnersName($offer->sellerQuestionnaire->partners)) ? ', '.getPartnersName($offer->sellerQuestionnaire->partners):'' :" " }}" readonly="readonly">
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
                                     <div class="form-group">

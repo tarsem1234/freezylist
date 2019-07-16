@@ -22,8 +22,8 @@
                                 }
                                 
                             }
-                            $allbuyers = implode(',', array_unique($buyersArray));
-                            $allsellers = implode(',', array_unique($sellersArray));
+                            $allbuyers = implode(' , ', array_unique($buyersArray));
+                            $allsellers = implode(' , ', array_unique($sellersArray));
                            
                             ?>
             </div>
@@ -105,16 +105,13 @@
 <script>
      $(document).ready(function () {
         $("#ad_loan_update").click(function (e) {
-             if ($(".signature .signature-button").length > 0) {
-              // Do some code here
-              if($(".signature .signature-button").before(  $('.buyer-frst-sign').val() == "")){
-                      e.preventDefault();
-                $(".signature .signature-button").before($('.buyer-sign-error').show());
-                $('html, body').animate({
-                    scrollTop: $(".buyer-sign-error").offset().top
-                });
-              }
-            }
+        if($(".signature-button").parent().parent().find('.buyer-frst-sign').val() === ""){
+                    e.preventDefault();
+                    $(".signature-button").parent().parent().find('.buyer-sign-error').show();
+                    $('html, body').animate({
+                        scrollTop: $(".signature-button").parent().parent().find('.buyer-sign-error').offset().top
+                    });
+                }
             else {
                 $('.buyer-sign-error').hide();
             }
@@ -136,7 +133,7 @@
                         $('#sd-buyer-date-'+(id+7)).val(date);
                     }
                     $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $(".signature .signature-button").before($('.buyer-sign-error').remove());
+                    $(".signature .signature-button").parent().parent().find('.buyer-sign-error').remove();
                     $('.buyer-sign-error').remove();
                     $('.signature .signature-button').remove();
                 },

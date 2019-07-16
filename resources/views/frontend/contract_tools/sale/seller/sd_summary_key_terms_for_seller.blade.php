@@ -20,8 +20,8 @@
                                 }
                                 
                             }
-                            $allbuyers = implode(',', array_unique($buyersArray));
-                            $allsellers = implode(',', array_unique($sellersArray));
+                            $allbuyers = implode(' , ', array_unique($buyersArray));
+                            $allsellers = implode(' , ', array_unique($sellersArray));
                            
                             ?>
             <div> <h4>Summary of Terms</h4></div>
@@ -37,13 +37,33 @@
                             </tr>
                             <tr>
                                 <td><p><strong>Seller Full Name(s) :</strong>
-                                        <span>{{!empty($allsellers)?$allsellers:''}}</span>
-                                    </p></td>
+                                        @if(!empty($allsellers))
+                                        @php 
+                                        $sellers = explode(',', $allsellers);
+                                        if(!empty($sellers)){
+                                             foreach($sellers as $seller){
+                                              echo "<span class=''>$seller</span>";
+                                             }
+                                        }
+                                        @endphp
+                                        @endif
+                                   
+                                    </p>
+                                </td>
                             </tr>
                             <tr>
                                 <td>
                                     <p><strong>Buyer Full Name(s) :</strong>
-                                          <span>{{!empty($allbuyers)?$allbuyers:''}}</span>
+                                        @if(!empty($allbuyers))
+                                        @php 
+                                        $buyers = explode(',', $allbuyers);
+                                        if(!empty($buyers)){
+                                             foreach($buyers as $buyer){
+                                              echo "<span class=''>$buyer</span>";
+                                             }
+                                        }
+                                        @endphp
+                                        @endif
                                     </p>
                                 </td>
                             </tr>

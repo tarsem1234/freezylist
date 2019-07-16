@@ -14,6 +14,7 @@ use Auth;
 use View;
 use Carbon\Carbon;
 use PDF;
+use App\Models\PropertyConditionalData;
 
 class PdfController extends Controller
 {
@@ -46,12 +47,15 @@ class PdfController extends Controller
     public function propertyDisclaimerPdf($id = null)
     {
         if ($id && Property::where('id', $id)->exists()) {
-            $property = Property::where('id', $id)
-                    ->with('architechture', 'disclosure', 'images')->first();
-        } else {
+            $property = PropertyConditionalData::where('property_id', $id)
+                    ->with('architechture', 'disclosure')->first();
+        } else {    
             return redirect()->back();
         }
-
+            $now         = Carbon::now()->year;
+            $from        = $property->architechture->year_built;
+            $diffInYears = $now - $from;
+//            dd($diffInYears);
         $headerHtml = view()->make('pdf.header', compact('property', 'diffInYears'))->render();
         $footerHtml = view()->make('pdf.footer')->render();
 
@@ -74,15 +78,17 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property    = Property::where('id', $request->property_id)
-                    ->with('architechture', 'disclosure', 'images')->first();
+            $property    = PropertyConditionalData::where('property_id', $request->property_id)
+                    ->with('architechture', 'disclosure')->first();
+//            dd($property);
             $now         = Carbon::now()->year;
             $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;
 
             $offer = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
+                        $query->where('offer_id', $request->offer_id);
+                        $query->groupBy('type');
+//                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
                     }])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
@@ -109,12 +115,12 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = Property::where('id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)
                     ->select('lead_based', 'lead_based_report')->first();
 
             $offer = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                                 $query->where('offer_id', $request->offer_id);
+                        $query->groupBy('type');
                     }])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
@@ -140,16 +146,15 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = Property::where('id', $request->property_id)
-                    ->with('architechture', 'disclosure', 'images')->first();
+            $property = PropertyConditionalData::where('property_id', $request->property_id)
+                    ->with('architechture', 'disclosure')->first();
             $offer    = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.advisory to buyers and sellers'));
+                        $query->where('offer_id', $request->offer_id);
+                        $query->groupBy('type');
                     }])->first();
-
+//dd($offer);
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
-
             $pdf = PDF::loadView('pdf.advisory_sign', compact('property', 'offer'))
                 ->setOption('margin-top', '40mm')
                 ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
@@ -158,7 +163,6 @@ class PdfController extends Controller
                 ->setOption('footer-html', $footerHtml)
                 ->setOption("footer-right", "Page [page] of [topage]")
                 ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
-
             return $pdf->stream('advisory_signatures.pdf');
         }
         return redirect()->back();
@@ -213,14 +217,15 @@ class PdfController extends Controller
 
     public function VaFhsSignPdf(Request $request)
     {
-        if ($request->property_id && $request->offer_id &&
+        if($request->property_id && $request->offer_id &&
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
-            $property = Property::where('id', $request->property_id)
-                    ->with('architechture', 'disclosure', 'images')->first();
+            $property = PropertyConditionalData::where('property_id', $request->property_id)
+                    ->with('architechture', 'disclosure')->first();
             $offer    = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
+                        $query->where('offer_id', $request->offer_id);
+                        $query->groupBy('type');
+//                            ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
                     }])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
@@ -246,14 +251,14 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = Property::where('id', $request->property_id)
-                    ->with('architechture', 'disclosure', 'images')->first();
-            $offer    = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('user_id', Auth::id())
-                            ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+            $property = PropertyConditionalData::where('property_id', $request->property_id)
+                    ->with('architechture', 'disclosure')->first();
+            $offer = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
+                        $query->where('offer_id', $request->offer_id);
+                        $query->groupBy('type');
+//                            ->where('user_id', Auth::id());
+//                            ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
                     }])->first();
-
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
@@ -302,7 +307,7 @@ class PdfController extends Controller
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
             $property    = Property::where('id', $request->property_id)
-                    ->with('architechture', 'disclosure', 'images')->first();
+                    ->with('architechture', 'disclosure')->first();
             $now         = Carbon::now()->year;
             $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;

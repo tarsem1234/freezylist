@@ -237,7 +237,6 @@
                 <input type="text" class="form-control" disabled="disabled" value="{{(isset($diffInYears) && $diffInYears >=1) ? $diffInYears : ''}}">
             </div>
         </div>
-
         <div class="form-group">                                    
             <div class="">
                 <h5>2. Date seller acquired the property: </h5>

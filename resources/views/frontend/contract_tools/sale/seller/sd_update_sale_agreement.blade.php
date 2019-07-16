@@ -25,8 +25,8 @@
                             $sellersArray[] = $sign['fullname'];
                         }
                     }
-                    $allbuyers = implode(',', array_unique($buyersArray));
-                    $allsellers = implode(',', array_unique($sellersArray));
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
                     ?>
                     <div class="para-text row">  
                         <form>
@@ -35,15 +35,15 @@
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->buyer->user_profile)
-                                    <input type="text" class="form-control" value="{{!empty($allbuyers) ? $allbuyers:''}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{!empty($allbuyers) ? $allbuyers:''}}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{ $offer->buyer->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(b) SELLER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->seller->user_profile)
-                                    <input type="text" class="form-control" value="{{!empty($allsellers) ? $allsellers:''}}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{!empty($allsellers) ? $allsellers:''}}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
-                                    <input type="text" class="form-control" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
+                                    <input type="text" class="form-control custom_bs_name" value="{{ $offer->seller->business_profile->company_name }}" readonly="readonly">
                                     @endif
                                     <h5>(c) PROPERTY ADDRESS and/or DESCRIPTION:</h5>
                                     <p>Buyer agrees to purchase and Seller agrees to sell the real property identified as:</p>
@@ -108,13 +108,14 @@
 
     $(document).ready(function () {
         $("#ad_seller_update").click(function (e) {
-            if ($('.seller-frst-sign').val() == "") {
-                e.preventDefault();
-                $('.seller-sign-error').show();
-                $('html, body').animate({
-                    scrollTop: $(".seller-sign-error").offset().top
-                });
-            } else {
+             if($(".signature-button").parent().parent().find('.seller-frst-sign').val() === ''){
+                    e.preventDefault();
+                    $(".signature-button").parent().parent().find('.seller-sign-error').show();
+                    $('html, body').animate({
+                        scrollTop: $(".signature-button").parent().parent().find('.seller-sign-error').offset().top
+                    });
+                }   
+            else {
                 $('.seller-sign-error').hide();
             }
         });
@@ -137,6 +138,7 @@
                     $('#sd-buyer-date-' + (id + 7)).val(date);
                 }
                 $('#sd-buyer-signature-' + (id + 7)).val(response.signature.signature).css('color', '#ff0000');
+                $(".signature .signature-button").parent().parent().find('.seller-sign-error').remove();
                 $('.seller-sign-error').hide();
                 $('.signature-button').remove();
             },

@@ -59,7 +59,7 @@
                                 <td><p><strong>City, State, Zip :</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Earnest Money Required :</strong> <span class="money">{{isset($offer->sellerQuestionnaire->amount_for_earnest_money)?(round($offer->sellerQuestionnaire->amount_for_earnest_money)):"NA"}}</span></p></td>
+                                <td><p><strong>Earnest Money Required :</strong> @if(!empty($offer->sellerQuestionnaire->amount_for_earnest_money))<span class="money">{{round($offer->sellerQuestionnaire->amount_for_earnest_money)}}</span>@else <span>{{'NA'}}</span>@endif</p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Special Stipulations  :</strong> <span>NA</span></p></td>

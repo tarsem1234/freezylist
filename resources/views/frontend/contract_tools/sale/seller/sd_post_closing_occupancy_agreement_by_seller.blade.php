@@ -22,8 +22,8 @@
             }
 
             }
-            $allbuyers = implode(',', array_unique($buyersArray));
-            $allsellers = implode(',', array_unique($sellersArray));
+            $allbuyers = implode(' , ', array_unique($buyersArray));
+            $allsellers = implode(' , ', array_unique($sellersArray));
 //            echo'<pre>';print_r($allbuyers);
             ?>
             <div class="col-md-9 col-sm-8">

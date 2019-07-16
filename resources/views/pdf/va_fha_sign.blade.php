@@ -281,6 +281,19 @@
             <div class="col-sm-12">
                 <div class="col-md-9 col-sm-8">
                     <div class="nested-div register-page">
+                         <?php
+                    $buyersArray = [];
+                    $sellersArray = [];
+                    foreach ($offer->signatures as $sign) {
+                        if (in_array($sign['type'], array(1, 3))) {
+                            $buyersArray[] = $sign['fullname'];
+                        } else {
+                            $sellersArray[] = $sign['fullname'];
+                        }
+                    }
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
+                    ?>
                         <div class="heading-text">
                             <h2>VA-FHA Loan Addendum</h2>
                         </div>
@@ -290,25 +303,25 @@
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                         <div class="form-group">
                                             <label>Street Address </label>
-                                            <input type="text" class="form-control"  value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ' , Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
+                                            <input type="text" class="form-control"  value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ' , Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>City: </label>
-                                            <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" readonly="readonly">
+                                            <input id="city" class="form-control" value="{{ getCityName($offer->propertyConditional->city_id) }}" readonly="readonly">
                                         </div>
 
                                         <div class="form-group">
                                             <label>state: </label>
-                                            <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
+                                            <input id="state" class="form-control" value="{{ findState($offer->propertyConditional->state_id) }}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Zip code: </label>
-                                            <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}"  readonly="readonly">
+                                            <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->propertyConditional->zip_code_id) }}"  readonly="readonly">
                                         </div>
                                         <label>Buyer(s):  </label>
-                                        <input type="text" class="form-control" readonly="readonly" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}">
+                                        <input type="text" class="form-control" readonly="readonly" value="{{!empty($allbuyers) ? $allbuyers:''}}">
                                         <label>Seller(s):  </label>
-                                        <input type="text" class="form-control" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                        <input type="text" class="form-control" value="{{!empty($allsellers) ? $allsellers:''}}" readonly="readonly">
                                         <h5>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</h5>
                                 </div><!--col-md-12-->
                             </div>
