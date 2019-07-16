@@ -157,7 +157,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <div class="row col-md-12 "> 
+                        <div class=""> 
                             <div class="col-sm-12 col-xs-12">
                                 <h4 class="">Full (Legal) Name:</h4>
                             </div>
@@ -183,9 +183,9 @@
                     </div>
                     <input type="hidden" name="latitude" id="latitude" value="">
                     <input type="hidden" name="longitude" id="longitude" value="">
-                    <div class="form-group col-md-12">
-                        <h4>Signature:</h4>
-                        <div class="">
+                    <div class="form-group">
+                        <h4 class="col-md-12">Signature:</h4>
+                        <div class="col-md-12">
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo  !empty($user->user_profile->electronic_signature)?$user->user_profile->electronic_signature:''?>" aria-invalid="false">
                         </div>
                     </div>

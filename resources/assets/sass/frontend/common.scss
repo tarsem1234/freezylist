@@ -165,7 +165,7 @@ ul.pagination {
             } 
         }  
         a,.button {
-            padding: 15px 30px;
+            padding: 15px 7px;
             margin-bottom: 20px !important;   width:100%!important;   max-width:100%!important;
     min-width:100%!important;  
             margin-left: 0  !important;
@@ -346,6 +346,9 @@ ul.pagination {
     .dashboard-page .right-dashboard-div .weekly-bonus-session a {
         padding: 2px 5px !important;
         font-size: 13px;
+    }
+    #userSignUp {
+        display: block;
     }
 }
 
@@ -767,11 +770,23 @@ table td.detail-max {
     padding-left: 37px !important;
 }
 
+@media screen and (min-width: 1199px){
+   .map-view{
+        .house-images-row{
+            .nested-divs{
+                .images img {
+                    height: 300px !important;
+                }    
+            }
+        } 
+    }   
+}
+
 @media screen and (min-width: 768px){
     .mx-0 {
         margin-left: 15px !important;
         margin-right: 15px !important;
-    } 
+    }   
 }
 
 @media(width: 768px){
@@ -855,4 +870,8 @@ label {
             text-transform: capitalize;
         }
    }
+   
+   .custom_bs_name {
+        text-transform: capitalize !important;
+    }
 /*Static CSS End*/
