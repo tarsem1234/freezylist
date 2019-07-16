@@ -347,6 +347,9 @@ ul.pagination {
         padding: 2px 5px !important;
         font-size: 13px;
     }
+    #userSignUp {
+        display: block;
+    }
 }
 
 .m-zero { 
@@ -767,11 +770,23 @@ table td.detail-max {
     padding-left: 37px !important;
 }
 
+@media screen and (min-width: 1199px){
+   .map-view{
+        .house-images-row{
+            .nested-divs{
+                .images img {
+                    height: 300px !important;
+                }    
+            }
+        } 
+    }   
+}
+
 @media screen and (min-width: 768px){
     .mx-0 {
         margin-left: 15px !important;
         margin-right: 15px !important;
-    } 
+    }   
 }
 
 @media(width: 768px){
@@ -855,4 +870,8 @@ label {
             text-transform: capitalize;
         }
    }
+   
+   .custom_bs_name {
+        text-transform: capitalize !important;
+    }
 /*Static CSS End*/
