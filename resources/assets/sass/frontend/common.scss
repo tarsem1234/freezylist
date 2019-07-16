@@ -739,6 +739,15 @@ table td.detail-max {
         margin-top: 15px !important;
     } 
     }
+    #Seller-checkbox-table{
+        tr {
+            td {
+            label {
+                margin-top: 0px;
+            }     
+            }   
+        }
+    } 
 }
 
 /*firefox css*/
@@ -871,7 +880,11 @@ label {
         }
    }
    
-   .custom_bs_name {
-        text-transform: capitalize !important;
-    }
+/*   body{
+       form{
+          input[type="text"].custom_bs_name {
+            text-transform: capitalize !important;
+        } 
+       }
+   }*/
 /*Static CSS End*/

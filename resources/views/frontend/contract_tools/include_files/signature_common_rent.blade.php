@@ -61,7 +61,7 @@
                     foreach($allPartners as $partner){
                         $partnerProfile = getPartnerProfile($partner);
                     ?>
-                <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
+                <div class="col-md-12 form-group" style="padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                         <label>TENANT NAME:</label>
                         <input id="sd-tenant-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
                         if (isset($partnerProfile->user_profile) && $partnerProfile->user_profile) {
@@ -183,7 +183,8 @@
             $landlordPartnerProfile = getRentPartnerProfile($partner);
         ?>
     <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
-        <div class="form-group" style="border-top: 1px solid #F2F4F4;  padding-top: 15px;">
+        <div class="form-group">
+            <hr>
                 <label>LANDLORD NAME:</label>
                 <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
                 if (isset($landlordPartnerProfile->user_profile) && $landlordPartnerProfile->user_profile) {

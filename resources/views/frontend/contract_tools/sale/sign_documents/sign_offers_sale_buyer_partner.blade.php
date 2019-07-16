@@ -5,7 +5,7 @@
 @endsection
 @section('content')
 <div class="container">
-    <div class="offers-page">
+    <div class="row offers-page">
         <div class="col-lg-12">
             <div class=""> <h4>Offer To : {{ isset($offer->seller->business_profile->company_name) ? $offer->seller->business_profile->company_name : (isset($offer->seller->user_profile->full_name) ? $offer->seller->user_profile->full_name:"N.A.") }}</h4></div>
             <div class="" id="mymessagesviewreply-box">
