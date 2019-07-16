@@ -28,7 +28,7 @@
                             <div class="tab-content clearfix">
                                 <div class="tab-pane active" id="Rent">
                                     <div class="">
-                                        <?php if ($rentOffers->count()) { ?>
+                                        <?php if($rentOffers->count()){ ?>
                                             <div class="table-responsive">
                                                 <table class="table table-striped ">
                                                     <thead>
@@ -86,23 +86,27 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                     
                                                         @foreach($saleOffers as $offer)
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
                                                             <?php if(count($offer->sale_counter_offers) > 0) { ?>
                                                             <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                               
                                                             <?php } else { ?>
                                                             <td>{{ $offer->tentative_offer_price??"NA" }}</td>
                                                             <?php } ?>
+                                                           
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                             <td class="approved">{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                                <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
-                                                                <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
+                                                                <input type="hidden" name="type" value="{{ isset($offer->property) ? $offer->property->property_type : '' }}">
+                                                                <input type="hidden" name="property_id" value="{{ isset($offer->property) ? $offer->property->id : '' }}">
                                                                 <input type="hidden" name="owner_id" value="{{ $offer->property_owner_user->id }}">
                                                                 <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
+                                                                 
                                                                 {{ Form::close() }}
                                                             </td>
                                                         </tr>

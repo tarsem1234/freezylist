@@ -134,7 +134,7 @@
                         @include('frontend.contract_tools.include_files.signature_common')
 
                         <div class="btns-green-blue col-lg-12">
-                            <a href="{{ route('frontend.sdThankYouBuyerNecessaryForms') }}" class="button btn btn-green">Submit</a>
+                            <a href="{{ route('frontend.sdThankYouBuyerNecessaryForms') }}" class="button btn btn-green" id="ad_seller_submit">Submit</a>
                         </div><!--</btns-green-blue>-->
                     </div>
                 </div>
@@ -146,6 +146,18 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
+      $("#ad_seller_submit").click(function(e){
+         if($(".signature-button").parent().parent().find('.buyer-frst-sign').val() === ''){
+                    e.preventDefault();
+                    $(".signature-button").parent().parent().find('.buyer-sign-error').show();
+                    $('html, body').animate({
+                        scrollTop: $(".signature-button").parent().parent().find('.buyer-sign-error').offset().top
+                    });
+                }    
+        else {
+                $('.buyer-sign-error').hide();
+            }
+        });
     function addSignature(id){
             $.ajax({
                 type: "post",
@@ -162,7 +174,9 @@
                         $('#sd-buyer-date-'+(id+7)).val(date);
                     }
                     $('#sd-buyer-signature-'+(id+7)).val(response.signature.signature).css('color', '#ff0000');
-                    $('.signature-button').remove();
+                    $(".signature .signature-button").parent().parent().find('.buyer-sign-error').remove();
+                $('.buyer-sign-error').hide();
+                $('.signature-button').remove();
                 },
                 error: function (error) {
                 }

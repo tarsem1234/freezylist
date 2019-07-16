@@ -15,7 +15,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="container">
         <div class="row">
             <div class="">
@@ -73,10 +73,14 @@
                                     <h4>County <span style="color: Red;"> * </span></h4>
                                     <select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
                                         <option value="" >Select County</option>
-                                        <?php if(isset($counties) && count($counties) > 0){
-                                            foreach($counties as $count){ ?>
-                                            <option value="{{$count->id}}" <?=(isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
-                                        <?php } } ?>
+                                        <?php
+                                        if (isset($counties) && count($counties) > 0) {
+                                            foreach ($counties as $count) {
+                                                ?>
+                                                <option value="{{$count->id}}" <?= (isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" : "" ?>>{{$count->county}}</option>
+                                            <?php }
+                                        }
+                                        ?>
                                     </select>
                                     @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
@@ -208,9 +212,9 @@
                                         <option value="">Select</option>
                                         @foreach(config('constant.home_type') as $key=>$home)
                                         <option  <?php
-                                        if (isset($property)) {
-                                            if ($key == $property->architechture->home_type) {
-                                                ?> selected="selected" <?php
+                                            if (isset($property)) {
+                                                if ($key == $property->architechture->home_type) {
+                                                    ?> selected="selected" <?php
                                                 }
                                             }
                                             ?>  value="{{ $home }}">{{ $home }}</option>
@@ -226,23 +230,25 @@
                                     <label for="beds">Beds <span style="color: Red;"> * </span>  </label>
                                     <select class="form-control" name="beds" data-rule-required="true" data-msg-required="Please select beds" id="beds" aria-required="true">
                                         <option value="">Select</option>
-                                            <?php
-                                            $i;
-                                            for ($i = 1; $i <= 10; $i++) {
-                                                ?>
-                                                <option <?php
+                                        <?php
+                                        $i;
+                                        for ($i = 1; $i <= 10; $i++) {
+                                            ?>
+                                            <option <?php
                                                 if (isset($property)) {
                                                     if ($i == $property->architechture->beds) {
                                                         ?> selected="selected" <?php
-                                                        }
                                                     }
-                                                    ?> value="<?php echo $i; ?>"> {{$i}}</option>
-                                                <?php } ?>
-                                                <option <?php if (isset($property)) {
-                                                    if ($property->architechture->beds == 11 ) {
-                                                        ?> selected="selected" <?php
-                                                        }
-                                                    } ?>value = "11"> 10+</option>
+                                                }
+                                                ?> value="<?php echo $i; ?>"> {{$i}}</option>
+                                        <?php } ?>
+                                        <option <?php
+                                            if (isset($property)) {
+                                                if ($property->architechture->beds == 11) {
+                                                    ?> selected="selected" <?php
+                                                }
+                                            }
+                                            ?>value = "11"> 10+</option>
                                     </select>
                                     @if(count($errors->get('beds')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('beds'))}}</span>
@@ -260,9 +266,9 @@
                                     <select class="form-control" name="baths" data-rule-required="true" data-msg-required="Please select baths" id="baths" aria-required="true">
                                         @foreach(config('constant.baths') as $key=>$bath)
                                         <option <?php
-                                        if (isset($property)) {
-                                            if ($key == $property->architechture->baths) {
-                                                ?> selected="selected" <?php
+                                            if (isset($property)) {
+                                                if ($key == $property->architechture->baths) {
+                                                    ?> selected="selected" <?php
                                                 }
                                             }
                                             ?> value="{{$key}}">{{$bath}}</option>
@@ -279,9 +285,9 @@
                                     <select class="form-control" name="home_size" data-rule-required="true" data-msg-required="Please select size of home" id="lotsize" aria-required="true">
                                         @foreach(config('constant.home_size') as $key=>$homeSize)
                                         <option <?php
-                                        if (isset($property)) {
-                                            if ($key == $property->architechture->home_size) {
-                                                ?> selected="selected" <?php
+                                            if (isset($property)) {
+                                                if ($key == $property->architechture->home_size) {
+                                                    ?> selected="selected" <?php
                                                 }
                                             }
                                             ?> value="{{$key}}">{{$homeSize}}</option>
@@ -528,10 +534,18 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 {{ Html::script('js/property.js') }}
 <script>
     $(document).ready(function () {
+        $("#total_rooms").keypress(function (e) {
+            //if the letter is not digit then display error and don't type anything
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                $(this).val($(this).val().replace(/[^\d].+/, ""));
+                $('.total_message').remove();
+                return false;
+            }
 
+        });
         $('form').validate({
             rules: {
-                
+
             },
             messages: {
             },
@@ -551,18 +565,23 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // validate image size on form submit
         $("form").submit(function (e) {
+            var total_rooms = $("#total_rooms").val();
             var editImgError = $("#stored-photos img").length;
             var length = $('.tmpImage').length;
-            
-            if(editImgError < 1 && length < 1) {
-                $('.errorEdit').show();
-                e.preventDefault();
-                $('html, body').animate({
-                    scrollTop: $(".errorEdit").offset().top
-                }, 2000);
-            } else {
-                $('.errorEdit').hide();
+            if (!$.isNumeric(total_rooms) && total_rooms!='') {
+                $('.total_message').remove();
+                $("#total_rooms").after('<span class="text text-danger total_message">The total rooms must be a number.</span>');
+                return false;
             }
+                if (editImgError < 1 && length < 1) {
+                    $('.errorEdit').show();
+                    e.preventDefault();
+                    $('html, body').animate({
+                        scrollTop: $(".errorEdit").offset().top
+                    }, 2000);
+                } else {
+                    $('.errorEdit').hide();
+                }
 
             var imageErrors = 0;
             for (var i = 0; i < length; i++) {
@@ -598,7 +617,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             if (checkSize < 2000000) {
                 changeSelector.siblings(".file_error").hide();
             } else if (checkSize > 2000000) {
-                setTimeout(function(){
+                setTimeout(function () {
                     changeSelector.siblings('.file_error').show();
                 }, 1000);
             }
