@@ -184,11 +184,12 @@
                                     <label class="error first-child" id="select-email-error" for="select-email"></label>
                                 </div>
                                 <div class="btns-green-blue add-submit-signers">
-                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
-                                    <button id="question-signer-landlord-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>                                   
                                 </div>
                             </div>
-                            
+                            <div class="btns-green-blue">                                    
+                                <button id="question-signer-landlord-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                            </div>
                         </div>
                     </div>
                     

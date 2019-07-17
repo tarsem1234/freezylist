@@ -132,7 +132,7 @@
                             
                             
                             ?>
-                            <div class="col-md-12 form-group" style="padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
+                            <div class="form-group" style="padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                                 <label>BUYER NAME:</label>
                                 <input id="sd-buyer-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
                                 if (!empty($partnerProfile->signature['fullname'])) {

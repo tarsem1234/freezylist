@@ -141,7 +141,7 @@
             }
             
             ?>
-            <div class="form-group">
+            <div class="col-md-12 form-group">
                 <label>SELLER NAME:</label>
                 <input id="sd-seller-name-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control margin-bottom" value="<?php
                 if (isset($sellerPartnerProfile->user_profile) && $sellerPartnerProfile->user_profile) {
