@@ -509,7 +509,7 @@ form.contact-page {
     position: relative;
     padding-left: 22px;
     cursor: pointer;
-    line-height: 20px;
+    line-height: 18px;
     display: inline-block;
     color: #222222;
     margin-bottom: 20px;
@@ -753,7 +753,13 @@ table td.detail-max {
         clear: both;
         margin-bottom: 60px !important;
     }      
-  } 
+  }
+  #photos-details{
+      .img-photo-gallery {
+            padding-right: 0;
+        }
+  }
+
 }
 
 /*firefox css*/
@@ -808,6 +814,11 @@ table td.detail-max {
             margin-bottom: 0px !important;
         }   
       } 
+  }
+  #photos-details{
+      .img-photo-gallery {
+            margin-bottom: 15px;
+        }
   }
 }
 
