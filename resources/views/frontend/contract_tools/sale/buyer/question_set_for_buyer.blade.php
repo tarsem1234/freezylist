@@ -241,9 +241,11 @@
                                 </div>
                                 <div class="btns-green-blue add-submit-signers">
                                     <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
-                                    <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Next</button>
                                 </div>
-                            </div>                           
+                            </div>
+                            <div class="btns-green-blue">
+                                <button type="button" id="question-signer-submit" class="btn btn-blue button btn-nxt-submit">Next</button>
+                            </div>
                         </div>
                     </div>
                     {{Form::close()}}

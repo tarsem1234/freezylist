@@ -69,7 +69,7 @@ class RegisterRequest extends Request
                 'area_of_service' => 'required',
             ];
         }
-
+//dd($rules);
         return $rules;
     }
 

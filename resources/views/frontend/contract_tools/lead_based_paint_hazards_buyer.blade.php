@@ -72,10 +72,10 @@
              @if(isset($offer) && $offer->sender_id == Auth::id())
             {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsBuyer','role' => 'form', 'method' => 'post']) }}
             @endif
-                  <div class="form-group">
+                  <div class="form-group custom_message">
                      <div class="col-md-12">
                         <h5>3.Purchaser's/Lessee's Acknowledgment (initial) </h5>
-                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead-Based-Paint-brochure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
+                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{storage_path('app/public/pdf/Lead-Based-Paint-brochure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
                         <p class="mar-zero"> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                      </div><!--col-md-12--> 
                      <div class="col-md-12 clearfix">
@@ -106,7 +106,7 @@
                         </div>
                      </div><!--col-md-12-->
                   </div>
-                  <div class="form-group clearfix">
+                  <div class="form-group clearfix custom_checkbox_message">
                      <div class="col-md-12">
                         <h5 class="first-child">d. Purchaser has check below:</h5>
                         <input type="radio" name="opportunity" id="opportunityDay" <?php
@@ -149,8 +149,34 @@
 @section('after-scripts')
 <script>
 $(document).ready(function () {
-    $('form').validate({
-        
+     $('form').validate({
+        rules: {
+            opportunity: {
+                required: true,
+            },
+            epa[]: {
+                  required: true,
+            }
+        },
+        messages: {
+            opportunity: "Please select anyone option",
+            epa: "Please select anyone option"
+        },
+        errorPlacement: function (error, element) {
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.custom_message'));
+                error.css("padding-left", "15px");
+            } 
+            else if (element.is(":checkbox")) {
+                error.appendTo(element.parents('.custom_checkbox_message'));
+                error.css("padding-left", "15px");
+            } 
+            else
+            {
+                error.insertAfter(element);
+            }
+        }
     });
 });
 </script>

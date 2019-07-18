@@ -78,8 +78,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state_disabled', null, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="state" value="" id="state">
+                            {{ Form::text('state_disabled', old('state') ? old('state') : '', ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="{{old('state') ? old('state'):''}}" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -88,9 +88,15 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
+                                <input type="hidden" id="custom_county" value="{{old('county')?old('county'):''}}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
+                                @if(!empty(old('county')))
+                                   <option value="{{old('county')}}"></option>
+                                @else
                                     <option value="" >Select County</option>
+                                @endif
                                 </select>
+                                
                                 @if(count($errors->get('county')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                                 @endif
@@ -99,8 +105,8 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('city_disabled', null, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="city" id="city" value="">
+                            {{ Form::text('city_disabled', old('city') ? old('city') : '', ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" id="city" value="{{old('city') ? old('city'):''}}">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -127,7 +133,10 @@
                             <div class="checkbox"> 
                                 <h4>Interests</h4>
                                 @foreach(config('constant.interests') as $key=>$interest)
-                                <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" type="checkbox" value="{{$interest}}">
+                                @php 
+                                    $checked = (!empty(old('interest')) && in_array($interest,old('interest'))) ? 'checked':'';
+                                @endphp
+                                <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" {{$checked}} type="checkbox" value="{{$interest}}" >
                                 <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
                                 @endforeach
                             </div>
@@ -137,7 +146,10 @@
                         <div class="col-md-12">
                             <h4>Share Profile </h4>
                             @foreach(config('constant.share_profile') as $key=>$share)
-                            <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}">
+                            @php 
+                                  $checked = (!empty(old('share_profile')) && $share==old('share_profile')) ? 'checked':'';
+                            @endphp
+                            <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}" {{$checked}}>
                             <label for="share{{$key+1}}">{{$share}}</label>
                             @endforeach
                         </div><!--col-md-12-->
@@ -146,7 +158,10 @@
                         <div class="col-md-12">
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
-                            <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}">
+                            @php 
+                                  $checked = (!empty(old('loan_status')) && $status==old('loan_status')) ? 'checked':'';
+                            @endphp
+                            <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}" {{$checked}}>
                             <label for="status{{$key+1}}">{{$status}}</label>
                             @endforeach
                         </div><!--col-md-12-->
@@ -162,19 +177,19 @@
                                 <h4 class="">Full (Legal) Name:</h4>
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo !empty($user->user_profile->first_name)?$user->user_profile->first_name:''?>"  aria-required="true" required="true" placeholder="First Name">
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo !empty($user->user_profile->first_name)?$user->user_profile->first_name:old('first_name') ? old('first_name') : ''?>"  aria-required="true" required="true" placeholder="First Name">
                                 @if(count($errors->get('first_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo !empty($user->user_profile->middle_name)?$user->user_profile->middle_name:''?>" placeholder="Middle Name" >
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo !empty($user->user_profile->middle_name)?$user->user_profile->middle_name:old('middle_name') ? old('middle_name') : ''?>" placeholder="Middle Name" >
                                 @if(count($errors->get('middle_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo !empty($user->user_profile->last_name)?$user->user_profile->last_name:''?>" aria-required="true" required="true" placeholder="Last Name">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo !empty($user->user_profile->last_name)?$user->user_profile->last_name:old('last_name') ? old('last_name') : ''?>" aria-required="true" required="true" placeholder="Last Name">
                                 @if(count($errors->get('last_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
                                 @endif
@@ -186,7 +201,7 @@
                     <div class="form-group">
                         <h4 class="col-md-12">Signature:</h4>
                         <div class="col-md-12">
-                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo  !empty($user->user_profile->electronic_signature)?$user->user_profile->electronic_signature:''?>" aria-invalid="false">
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo  !empty($user->user_profile->electronic_signature)?$user->user_profile->electronic_signature:old('electronic_signature') ? old('electronic_signature') : ''?>" aria-invalid="false">
                         </div>
                     </div>
                     @if (config('access.captcha.registration'))
@@ -414,6 +429,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         });
     });
     $('select').select2();
+    var custom_county = $('#custom_county').val();
+$('#select2-county-container').prop('title', custom_county);
+$('#select2-county-container').html(custom_county);
 });
 </script>
 @if (config('access.captcha.registration'))

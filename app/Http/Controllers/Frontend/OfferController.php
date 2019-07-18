@@ -139,6 +139,7 @@ class OfferController extends Controller {
     }
 
     private function _saveSaleOffer($data, $existigProperty, $senderData, $ownerData) {
+        
         $offer = new SaleOffer();
 
         $offer->tentative_offer_price = $data['tentative_offer_price'];
@@ -162,7 +163,7 @@ class OfferController extends Controller {
         if (isset($data['qualification_documents'])) {
             $offer->qualification_document = config('constant.inverse_qualification_documents.' . $data['qualification_documents']);
         }
-        if ($data['qualification_documents'] == "Pre Qualified" || $data['qualification_documents'] == "Pre-Approved") {
+        if ($data['qualification_documents'] == "Pre Qualified" || $data['qualification_documents'] == "Pre Approved") {
             if (!empty($data['userfile1'])) {
                 $docPath = document_store($data['userfile1']);
                 $offer->doc_path = $docPath;
