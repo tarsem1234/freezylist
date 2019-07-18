@@ -748,6 +748,12 @@ table td.detail-max {
             }   
         }
     } 
+    .btns-green-blue.add-submit-signers{
+    .btn {
+        clear: both;
+        margin-bottom: 60px !important;
+    }      
+  } 
 }
 
 /*firefox css*/
@@ -795,7 +801,14 @@ table td.detail-max {
     .mx-0 {
         margin-left: 15px !important;
         margin-right: 15px !important;
-    }   
+    }  
+     #add-signer-step2 {
+      .btns-green-blue{
+       .button {
+            margin-bottom: 0px !important;
+        }   
+      } 
+  }
 }
 
 @media(width: 768px){
