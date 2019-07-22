@@ -1029,7 +1029,7 @@ class ContractToolBuyerController extends Controller {
                 $getsignature = $user->user_profile['electronic_signature'];
             }
 
-            $customArray1[] = array('id' => (int) $val, 'signature' => $getsignature, 'full_name' => strtolower($fullName), 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
+            $customArray1[] = array('id' => (int) $val, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
         }
 
         if ($offer->sellerQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->sellerQuestionnaire->partners)) {
@@ -1062,7 +1062,7 @@ class ContractToolBuyerController extends Controller {
                     $fullName = getFullName($user);
                     $getsignature = $user->user_profile['electronic_signature'];
                 }
-                $customArray2[] = array('id' => (int) $seller, 'signature' => $getsignature, 'full_name' => strtolower($fullName), 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
+                $customArray2[] = array('id' => (int) $seller, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
             }
         }
         //combine buyer,seller,cobuyer,coseller for saving in users conditional table

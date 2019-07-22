@@ -474,7 +474,8 @@ function getFullName($user = null)
     $fullName = $firstName.$middleName.$lastName;
     $user = $user ?? Auth::User();
     $name = $fullName ?? $user->business_profile->company_name ?? $user->full_name??"NA";
-    return ucfirst($name);
+    return $name;
+//    return ucfirst($name);
 }
 
 function getFirstLastName($user = null)

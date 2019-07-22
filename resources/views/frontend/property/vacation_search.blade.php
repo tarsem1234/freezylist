@@ -581,7 +581,7 @@ $(document).ready(function () {
         }
         
         markerClusterer = new MarkerClusterer(map, markerArray, {
-            maxZoom: 12,
+            maxZoom: 6,
             imagePath: 'https://googlemaps.github.io/js-marker-clusterer/images/m'
         });
         

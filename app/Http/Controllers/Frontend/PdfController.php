@@ -55,11 +55,10 @@ class PdfController extends Controller
             $now         = Carbon::now()->year;
             $from        = $property->architechture->year_built;
             $diffInYears = $now - $from;
-//            dd($diffInYears);
         $headerHtml = view()->make('pdf.header', compact('property', 'diffInYears'))->render();
         $footerHtml = view()->make('pdf.footer')->render();
 
-        $pdf = PDF::loadView('pdf.property_disclosure', compact('property'))
+        $pdf = PDF::loadView('pdf.property_disclosure', compact('property','diffInYears'))
             ->setOption('margin-top', '40mm')
             ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
             ->setPaper('A4', 'landscape')
@@ -67,7 +66,6 @@ class PdfController extends Controller
             ->setOption('footer-html', $footerHtml)
             ->setOption("footer-right", "Page [page] of [topage]")
             ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
-
         return $pdf->stream('property_disclosure.pdf');
     }
 

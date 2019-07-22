@@ -32,7 +32,7 @@
                   <div class="form-group para-text">
                       @if(isset($property) && $property)
                      <div class="col-md-12">
-                         <div class="form-group custom_message">
+                        <div class="form-group custom_message">
                         <h5>2.Seller's/Lessor's Disclosure </h5>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
                         <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->lead_based) && ($offer->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
@@ -88,7 +88,7 @@
                   <div class="form-group">
                      <div class="col-md-12">
                         <h5>3.Purchaser's/Lessee's Acknowledgment (initial) </h5>
-                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead-Based-Paint-brochure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
+                        <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead_Based_Paint_Disclosure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
                         <p class="mar-zero"> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                      </div><!--col-md-12--> 
                      <div class="col-md-12 clearfix">
