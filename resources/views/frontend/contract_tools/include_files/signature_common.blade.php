@@ -141,11 +141,11 @@
                                     echo getFullName($partnerProfile);
                                 }
                                 ?> " readonly="readonly">
-
-
                                 <label>BUYER SIGNATURE:</label>
                                 <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value="<?php
-                                if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                                $matchedPartnerSignature='';
+                                if (!empty($offer->signatures) && count($offer->signatures) > 0) {
+//                                    dd($offer->signatures);die;
                                     foreach ($offer->signatures as $partnerSigns) {
                                         if ($partnerProfile->id == $partnerSigns->user_id && $partnerSigns->signature_type == $type) {
                                             echo $partnerSigns->signature;
@@ -153,12 +153,13 @@
                                         }
                                     }
                                 }
-                                
+//                                echo $matchedPartnerSignature;
                                 ?>"  style="color:#ff0000;">
                                 <span class="error buyer-sign-error">Please fill this field</span>
                                 <!-- signature-modal -->
                                  @if(empty($matchedPartnerSignature) && Auth::id()==$partner)   
                                 <div class="signature">
+                                    
                                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $partnerProfile->id + 7 ?>">Affix Signature</button>
                                     <!-- Modal -->
                                     <div id="myModal-<?= $partnerProfile->id + 7 ?>" class="modal fade dashboard-page" role="dialog">
@@ -177,6 +178,7 @@
                                 </div>
                                 @endif
                                 <label>Date:</label>
+                                <?php //die('dd');?>
                                 <input class="form-control" id="sd-buyer-date-<?= $partnerProfile->id + 7 ?>" readonly="readonly" value="{{ (isset($matchedPartnerSignature) && $matchedPartnerSignature) ? date_format($matchedPartnerSignature->created_at,'Y-m-d'):"" }}">
                                 <label>Time:</label>
                                 <input class="form-control" id="sd-buyer-time-<?= $partnerProfile->id + 7 ?>" readonly="readonly" value="{{ (isset($matchedPartnerSignature) && $matchedPartnerSignature) ? date_format($matchedPartnerSignature->created_at,'H:i a'):"" }}">
@@ -213,6 +215,7 @@
                     <label>SELLER SIGNATURE:</label>
                     <input class="form-control intro seller-frst-sign" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                        $matchedSellerSignature='';
                         foreach ($offer->signatures as $sellerSignature) {
 //                            echo'<pre>';print_R($offer->signatures);die;
                             if ($sellerSignature->user_id == $offer->owner_id &&  $sellerSignature->signature_type == $type) {

@@ -146,7 +146,8 @@
                   </div>
                   <div class="btns-green-blue col-lg-12">
                      <button type="submit" class="button btn btn-green">Submit</button>
-                     <a id="lead-based-reset-btn" class="button btn btn-blue">Reset</a>
+                     <button type="sumit" id="lead-based-reset-btn" class="btn btn-blue button">Reset</button>
+<!--                     <a id="lead-based-reset-btn" class="button btn btn-blue">Reset</a>-->
                   </div><!--</btns-green-blue>-->
                </div>
             </div>
@@ -183,6 +184,10 @@ $(document).ready(function () {
                 error.insertAfter(element);
             }
         }
+    });
+    $('#lead-based-reset-btn').on('click',function(e){
+        e.preventDefault();
+        $('form')[0].reset();
     });
 });
 </script>
