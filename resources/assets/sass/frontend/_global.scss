@@ -315,6 +315,7 @@ input[type=number]::-webkit-outer-spin-button {
             color: #222222;
             max-height: inherit;
             margin-right: 0px ! important;
+            line-height: 18px;
         }
         & + label:before {
             content: '';
