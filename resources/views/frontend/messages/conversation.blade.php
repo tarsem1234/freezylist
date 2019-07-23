@@ -44,7 +44,7 @@
                                     <div class="panel-footer">
                                         <div class="">
                                             <div class="text-box">
-                                                <textarea class="form-control" name="message" id="message" placeholder="Type A Mesage" required></textarea>                                           
+                                                <textarea class="form-control" name="message" id="message" placeholder="Type A Message" required></textarea>                                           
                                                 <div class="send-button"><span type="submit" class="btn btn-info btn-lg icon-btn"><i class="fa fa-send"></i> </span></div>
                                             </div>
                                         </div>

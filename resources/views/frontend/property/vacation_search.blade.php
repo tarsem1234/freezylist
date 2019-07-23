@@ -251,11 +251,12 @@
     {{ Form::close() }}
 </div>
 <?php if(isset($search)){ ?>
+<div class="container">
 <div class="row map-view">
-    <div class="col-sm-5 img-map">
+    <div class="col-sm-6 img-map">
         <div id="map"></div>
     </div>
-    <div class="col-sm-7 house-images-row">
+    <div class="col-sm-6 house-images-row">
         <div class="col-sm-12 properties-for-sale-heading">
             <img src="{{asset('/storage/site-images/home_icon.png')}}" alt="home_icon img" class="img-responsive">
             <h2>Available Vacation Properties</h2>
@@ -321,6 +322,7 @@
             <?php } ?>
         </div>
     </div>
+</div>
 </div>
 <?php } ?>
 <?php if( isset($search) ) { ?>

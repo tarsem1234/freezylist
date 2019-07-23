@@ -1483,6 +1483,7 @@ td, tr{
     .listing{
         .listing-div-img { 
             padding: 0;
+            height:auto;
         }
         .listing-box {
             padding: 0 ! important; 
@@ -1511,12 +1512,16 @@ td, tr{
 @media screen and (max-width: 420px) {
     .listing{
         .green, .black {
-            position: inherit;
             width: 100%;
-            float: right;   
+            float: right;
+            z-index: 99;
+            position: relative;  
             .green::before {
                 display: none ! important; 
                 position: inherit  ! important;   
+            }
+            a{
+                display: block;
             }
         }  
     }
@@ -1530,6 +1535,13 @@ td, tr{
       font-size: 12px;
     }
 
+    .listing{
+        .listing-div-img{
+         img{
+            height:auto !important;
+        }   
+        }   
+    } 
 }
 .choose-role{
     .button {
