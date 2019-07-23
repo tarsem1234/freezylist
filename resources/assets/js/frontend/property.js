@@ -113,27 +113,29 @@ $(document).ready(function () {
 });
 
 google.maps.event.addDomListener(window, 'load', function () {
-    
+
     if ($('#postal_code').length > 0) {
         var place_loc = document.getElementById('postal_code');
         var options = {
-            componentRestrictions: {'country': 'us'},
-            types: ['(regions)'] // (cities)
+            componentRestrictions: { 'country': 'us' },
+//            types: ['(geocode)'] // (cities)
         };
         var stateName = null;
         var countyName = null;
-        var places = new google.maps.places.Autocomplete(place_loc, options, stateName, countyName);
+        var places = new google.maps.places.Autocomplete(place_loc, options);
 
-//    places.setComponentRestrictions({'country': ['us']});
+        //    places.setComponentRestrictions({'country': ['us']});
 
         google.maps.event.addListener(places, 'place_changed', function () {
             $('#county').val('');
-            $('#postal_code').val('');
+//            $('#postal_code').val('');
+            $('#zip_code').val('');
             $('#state').val('');
             $('#city').val('');
             $('#townhouse').val('');
             var place = places.getPlace();
             var address = place.formatted_address;
+            console.log('get'+address);
             var latitude = place.geometry.location.lat();
             var longitude = place.geometry.location.lng();
             var mesg = "Address: " + address;
@@ -148,7 +150,7 @@ google.maps.event.addDomListener(window, 'load', function () {
             $.each(address_components, function (index, component, e) {
                 var types = component.types;
                 $.each(types, function (index, type) {
-                    if (type == 'locality' || type == 'sublocality_level_1'|| type == "administrative_area_level_3") {
+                    if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
                         $('#city').val(component.long_name);
                     }
                     if (type == "administrative_area_level_1") {
@@ -157,23 +159,54 @@ google.maps.event.addDomListener(window, 'load', function () {
                         $('#state_short').val(component.short_name);
                     }
                     if (type == 'postal_code') {
-                        $('#postal_code').val(component.long_name);
+                        var test = $('#zip_code').val(component.long_name);
+                        
                     }
                     if (type == 'administrative_area_level_2') {
                         countyName = component.long_name;
-//                        $('#county').val(component.long_name);
+                        //                        $('#county').val(component.long_name);
                     }
-                    if (type == 'street_number') {
-                        $('#townhouse').val(component.long_name);
-                    }
+//                    if (type == 'street_number') {
+//                        $('#townhouse').val(component.long_name);
+//                    }
                 });
             });
+            
+            
+            if($('#zip_code').val()===""){
+                  $(".custom_zipcode").show();
+//                  $("#custom_zip").removeAttr('disabled');
+                  $('.old_zipcode').hide();
+//                  $("#zip_code").attr('disabled','disabled');
+            }
+            else{
+                $(".custom_zipcode").hide();
+//                $("#custom_zip").attr('disabled','disabled');
+                $('.old_zipcode').show();
+//                $("#zip_code").removeAttr('disabled');
+            }
+            
+             
+            if($('#city').val()===""){
+                  $(".custom_city").show();
+//                  $("#custom_city").removeAttr('disabled');
+                  $('.old_city').hide();
+//                  $("#city").attr('disabled','disabled');
+            }
+            else{
+                $(".custom_city").hide();
+//                $("#city").removeAttr('disabled');
+//                $("#custom_city").attr('disabled','disabled');
+                $('.old_city').show();
+            }
+            
             // if county empty then remove class disable code
             if ($("#county").val() === "") {
                 $("#county").removeClass("not-allow");
             } else if ($("#county").val() !== "") {
                 $("#county").addClass("not-allow");
             }
+          
 
             var schoolDistrict = $('#district-route-name').attr('data-district_route_name');
             $.ajax({
@@ -182,11 +215,12 @@ google.maps.event.addDomListener(window, 'load', function () {
                 data: {
                     state: stateName
                 },
-                success: function (response) {
+                success: function success(response) {
                     $('#school_district').children('option').not(':first').remove();
                     $('#school_district').append(response.schoolDistrict);
                 }
             });
+            
             var getCounties = $('#county').attr('data-get_counties');
             $.ajax({
                 type: "get",
@@ -195,79 +229,63 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state: stateName,
                     county: countyName
                 },
-                success: function (response) {
-                    $('#county').prop('disabled',false);
+                success: function success(response) {
+                    $('#county').prop('disabled', false);
                     $('#county').children('option').remove();
                     $('#county').append($('<option value>Select County</option>'));
                     $.each(response.counties, function (i, item) {
                         $('#county').append($('<option>', {
                             value: item,
-                            text : i
+                            text: i
                         }));
                     });
                 }
             });
+            if($('#zip_code').val()===""){
+           var getZipcode = $('#custom_zip').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getZipcode,
+                data: {
+                    state: stateName,
+                },
+                success: function success(response) {
+                    $("#zip_code").prop('disabled',true);
+                    $('#custom_zip').prop('disabled', false);
+                    $('#custom_zip').children('option').remove();
+                    $('#custom_zip').append($('<option value>Select Zipcode</option>'));
+                    $.each(response.zipcodes, function (i, item) {
+                        $('#custom_zip').append($('<option>', {
+                            value: i,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        }
+          if($('#city').val()===""){
+                var getCity = $('#custom_city').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCity,
+                data: {
+                    state: stateName,
+                },
+                success: function success(response) {
+                    $("#city").prop('disabled',true);
+                    $('#custom_city').prop('disabled', false);
+                    $('#custom_city').children('option').remove();
+                    $('#custom_city').append($('<option value>Select City</option>'));
+                    $.each(response.cities, function (i, item) {
+                        $('#custom_city').append($('<option>', {
+                            value: item,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        }
         });
     }
 });
-//var placeSearch, autocomplete;
-//
-//var componentForm = {
-//  street_number: 'short_name',
-//  route: 'long_name',
-//  locality: 'long_name',
-//  administrative_area_level_1: 'short_name',
-//  country: 'long_name',
-//  postal_code: 'short_name'
-//};
-//
-//function initAutocomplete() {
-//  // Create the autocomplete object, restricting the search predictions to
-//  // geographical location types.
-//  autocomplete = new google.maps.places.Autocomplete(
-//      document.getElementById('autocomplete'), {types: ['geocode']});
-//
-//  // Avoid paying for data that you don't need by restricting the set of
-//  // place fields that are returned to just the address components.
-//  autocomplete.setFields(['address_component']);
-//
-//  // When the user selects an address from the drop-down, populate the
-//  // address fields in the form.
-//  autocomplete.addListener('place_changed', fillInAddress);
-//}
-//
-//function fillInAddress() {
-//  // Get the place details from the autocomplete object.
-//  var place = autocomplete.getPlace();
-//
-//  for (var component in componentForm) {
-//    document.getElementById(component).value = '';
-//    document.getElementById(component).disabled = false;
-//  }
-//
-//  // Get each component of the address from the place details,
-//  // and then fill-in the corresponding field on the form.
-//  for (var i = 0; i < place.address_components.length; i++) {
-//    var addressType = place.address_components[i].types[0];
-//    if (componentForm[addressType]) {
-//      var val = place.address_components[i][componentForm[addressType]];
-//      document.getElementById(addressType).value = val;
-//    }
-//  }
-//}
-//
-//// Bias the autocomplete object to the user's geographical location,
-//// as supplied by the browser's 'navigator.geolocation' object.
-//function geolocate() {
-//  if (navigator.geolocation) {
-//    navigator.geolocation.getCurrentPosition(function(position) {
-//      var geolocation = {
-//        lat: position.coords.latitude,
-//        lng: position.coords.longitude
-//      };
-//      var circle = new google.maps.Circle(
-//          {center: geolocation, radius: position.coords.accuracy});
-//      autocomplete.setBounds(circle.getBounds());
-//    });
-//  }
-//}
+

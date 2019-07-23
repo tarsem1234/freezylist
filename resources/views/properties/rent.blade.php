@@ -43,30 +43,75 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                            <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <h4 for="postal_code">Zip Code <span style="color: Red;"> * </span></h4>
-                                    <input type="number" id="postal_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
-                                    @if(count($errors->get('zip')) > 0)
+                                    <h4 for="postal_code">Search Address</h4>
+                                    <input type="text" id="postal_code" class="form-control">
+                                </div>                  
+                            </div>
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12 custom_zipcode" style="display:none">
+                                <div class="formField form-group">
+                                    <h4>Zipcode <span style="color: Red;"> * </span></h4>
+                                    <select id="custom_zip" class="form-control not-allow" name="zip" aria-required="true" data-get_counties="{{route('frontend.getZipCodes')}}" required>
+                                        <option value="" >Select Zipcode</option>
+                                        <?php
+                                        if(isset($zipcodes) && count($zipcodes) > 0) {
+                                            foreach ($zipcodes as $zip) {
+                                                ?>
+                                                <option value="{{$zip->id}}" <?= (isset($zip->county_id) and $zip->county_id == $count->id) ? "selected='selected'" : "" ?>>{{$zip->zipcode}}</option>
+                                            <?php }
+                                        }
+                                        ?>
+                                    </select>
+                                    @if(count($errors->get('county')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
                                     @endif
                                 </div>
                             </div>
-
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12 old_zipcode">
+                                <div class="formField form-group">
+                                    <h4 for="postal_code">Zip Code <span style="color: Red;"> * </span></h4>
+                                    <input type="number"  readonly="readonly" id="zip_code" class="form-control" value="{{ isset($property)?findZipCode($property->zip_code_id):"" }}" data-msg-required="Please fill zip code" data-rule-required="true" name="zip" aria-required="true" required="true">
+<!--                                    @if(count($errors->get('zip')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
+                                    @endif-->
+                                </div>                  
+                            </div>
+                            </div>
+                        </div>
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
-                                    <h4>State</h4>
-                                    <input type="text" id="state" class="form-control not-allow" name="state" value="{{ isset($property)?findState($property->state_id):"" }}" aria-required="true" required readonly="readonly">
+                                    <h4>State <span style="color: Red;"> * </span></h4>
+                                    <input type="text" id="state" value="{{ isset($property)?findState($property->state_id):"" }}" class="form-control not-allow" data-msg-required="Please fill state" data-rule-required="true" name="state" aria-required="true" readonly="readonly">
                                     <input type="hidden" id="district-route-name" data-district_route_name="{{ route('frontend.schoolDistrict') }}" value="">
                                     @if(count($errors->get('state')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                                     @endif
                                 </div>
                             </div>
-                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
+                               <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12 custom_city" style="display:none">
                                 <div class="formField form-group">
-                                    <h4>City</h4>
-                                    <input type="text" id="city" readonly="readonly" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true"  required>
+                                    <h4>City <span style="color: Red;"> * </span></h4>
+                                    <select id="custom_city" class="form-control not-allow" name="city" aria-required="true" data-get_counties="{{route('frontend.getCities')}}" required>
+                                        <option value="" >Select City</option>
+                                        <?php
+                                        if(isset($cities) && count($cities) > 0) {
+                                            foreach ($cities as $city) {
+                                                ?>
+                                                <option value="{{$city->id}}" <?= (isset($city->county_id) and $city->county_id == $count->id) ? "selected='selected'" : "" ?>>{{$city->city}}</option>
+                                            <?php }
+                                        }
+                                        ?>
+                                    </select>
+                                    @if(count($errors->get('county')) > 0)
+                                    <span class="text text-danger">{{implode('<br>', $errors->get('zip'))}}</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12 old_city">
+                                <div class="formField form-group">
+                                    <h4>City <span style="color: Red;"> * </span></h4>
+                                    <input type="text" id="city" readonly="readonly" class="form-control not-allow" value="{{ isset($property)?getCityName($property->city_id):"" }}" name="city" aria-required="true" required="true" data-msg-required="Please enter city">
                                     @if(count($errors->get('city')) > 0)
                                     <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                     @endif

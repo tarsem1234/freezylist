@@ -225,6 +225,38 @@ class PropertyController extends Controller {
         }
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
     }
+    //get zipcode using state id
+      public function getZipCodes(Request $request) {
+        if ($request->state) {
+            $state = State::where('state', $request->state)->first();
+//            if ($request->county && !County::where('county', $request->county)->exists() && $state) {
+//                $newCounty = new County();
+//                $newCounty->state_id = $state->id;
+//                $newCounty->county = $request->county;
+//                $newCounty->save();
+//            }
+            $zipcodes = ZipCode::where('state_id', $state->id)->orderBy('zipcode', 'asc')->pluck('id', 'zipcode');
+            return response(['zipcodes' => $zipcodes, 'success' => true], 200);
+        }
+        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+    }
+    
+    //get cities using state id
+       public function getCities(Request $request) {
+        if ($request->state) {
+            $state = State::where('state', $request->state)->first();
+//            if ($request->county && !County::where('county', $request->county)->exists() && $state) {
+//                $newCounty = new County();
+//                $newCounty->state_id = $state->id;
+//                $newCounty->county = $request->county;
+//                $newCounty->save();
+//            }
+            $cities = City::where('state_id', $state->id)->orderBy('id', 'asc')->pluck('id', 'city');
+            return response(['cities' => $cities, 'success' => true], 200);
+        }
+        return response(['message' => 'Something went wrong.', 'success' => false], 500);
+    }
+    
 
     public function stateRelatedDataSearch(Request $request) {
         if ($request->state_id) {
@@ -723,7 +755,7 @@ class PropertyController extends Controller {
      */
 
     private function _propertyAddress($data) {
-        
+        dd($data);
         $state = State::where('state', $data['state'])->first(['id']);
        
         //Patterns are created as we face problem with the city while getting from google api some cities exist in database with minor changes like -,_ etc in name so we have created the pattern for matching
@@ -731,15 +763,14 @@ class PropertyController extends Controller {
         $cityPattern1 = str_replace(' ', '_', $data['city']);
         $cityPattern2 = str_replace(' ', '-', $data['city']);
         $cityPattern3 = str_replace('', '-', strtolower($data['city']));
-
         $city = City::where('state_id', $state->id)
                 ->where(function($query) use($data,$cityPattern1,$cityPattern2,$cityPattern3){
                    $query->where('city', $data['city'])
+                         ->orWhere('id',$data['city'])  
                         ->orWhere('city', $cityPattern1)
                         ->orWhere('city', $cityPattern2)
                         ->orWhere('city', $cityPattern3);
                 })->first();
-
         $county = County::where('id', $data['county'])->where('state_id', $state->id)->first();
 
         $zipCode = ZipCode::where('zipcode', $data['zip'])->where('state_id', $state->id)->first();

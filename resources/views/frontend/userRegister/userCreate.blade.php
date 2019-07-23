@@ -67,15 +67,37 @@
                             <span class="text text-danger">{{implode('<br>', $errors->get('password_confirmation'))}}</span>
                             @endif
                         </div><!--col-md-6-->
-                    </div><!--form-group-->                                             
-                    <div class="form-group">
+                    </div><!--form-group-->  
+                      <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('zip_code', '', ['id' => 'postal_code', 'class' => 'form-control', 'maxlength="6"', 'placeholder' => 'Zip Code', 'required'=>true ]) }}
+                            {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Select Address' ]) }}
+                          
+                        </div><!--col-md-6-->
+                    </div>
+                    <div class="form-group old_zipcode">
+                        <div class="col-md-12">
+                            {{ Form::text('zip_code', '', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
+                    <div class="form-group custom_zipcode" style="display: none">
+                        <div class="col-md-12">
+                       <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
+                                <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
+                                @if(!empty(old('zip_code')))
+                                   <option value="{{old('zip_code')}}"></option>
+                                @else
+                                    <option value="">Select zip</option>
+                                @endif
+                                </select>
+                                
+                                @if(count($errors->get('zip_code')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                                @endif
+                        </div><!--col-md-6-->
+                    </div>
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('state_disabled', old('state') ? old('state') : '', ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
@@ -103,7 +125,7 @@
                             </div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
-                    <div class="form-group">
+                    <div class="form-group old_city">
                         <div class="col-md-12">
                             {{ Form::text('city_disabled', old('city') ? old('city') : '', ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
                             <input type="hidden" name="city" id="city" value="{{old('city') ? old('city'):''}}">
@@ -111,7 +133,27 @@
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
                         </div><!--col-md-6-->
-                    </div><!--form-group-->
+                    </div>
+                    <div class="form-group custom_city" style="display: none">
+                        <div class="col-md-12">
+                            <div class="select formField">
+                                <input type="hidden" value="{{old('city')?old('city'):''}}">
+                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
+                                @if(!empty(old('city')))
+                                   <option value="{{old('city')}}"></option>
+                                @else
+                                    <option value="" >Select City</option>
+                                @endif
+                                </select>
+                                
+                                @if(count($errors->get('city')) > 0)
+                                <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
+                                @endif
+                            </div>
+                        </div><!--col-md-6-->
+                    </div>
+                    
+                    <!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' , 'required'=>true]) }}
@@ -360,14 +402,14 @@ google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
         componentRestrictions: {'country': 'us'},
-        types: ['(regions)'] // (cities)
+//        types: ['(regions)'] // (cities)
     };
      var countyName = null;
      var stateName = null;
     var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
-        $('#postal_code').val('');
+        $('#zip_code').val('');
         $('#state').val('');
         $('#city').val('');
         var place = places.getPlace();
@@ -393,7 +435,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     stateName = component.long_name;
                 }
                 if (type == 'postal_code') {
-                    $('#postal_code').val(component.long_name);
+                    $('#zip_code').val(component.long_name);
                 }
                 if (type == 'administrative_area_level_2') {
                     countyName = component.long_name;
@@ -407,6 +449,26 @@ google.maps.event.addDomListener(window, 'load', function () {
         } else if ($("#county").val() !== "") {
             $("#county").addClass("not-allow");
         }
+        
+            if($('#zip_code').val()===""){
+                  $(".custom_zipcode").show();
+                  $('.old_zipcode').hide();
+            }
+            else{
+                $(".custom_zipcode").hide();
+                $('.old_zipcode').show();
+            }
+            
+             
+            if($('#city').val()===""){
+                  $(".custom_city").show();
+                  $('.old_city').hide();
+            }
+            else{
+                $(".custom_city").hide();
+                $('.old_city').show();
+            }
+            
         var getCounties = $('#county').attr('data-get_counties');
         $.ajax({
             type: "get",
@@ -427,6 +489,49 @@ google.maps.event.addDomListener(window, 'load', function () {
                 });
             }
         });
+        if($('#zip_code').val()===""){
+           var getZipcode = $('#custom_zipcode').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getZipcode,
+                data: {
+                    state: stateName,
+                },
+                success: function success(response) {
+                    $('#custom_zipcode').prop('disabled', false);
+                    $('#custom_zipcode').children('option').remove();
+                    $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
+                    $.each(response.zipcodes, function (i, item) {
+                        $('#custom_zipcode').append($('<option>', {
+                            value: item,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        }
+          if($('#city').val()===""){
+                var getCity = $('#custom_city').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCity,
+                data: {
+                    state: stateName,
+                },
+                success: function success(response) {
+                    $('#custom_city').prop('disabled', false);
+                    $('#custom_city').children('option').remove();
+                    $('#custom_city').append($('<option value>Select City</option>'));
+                    $.each(response.cities, function (i, item) {
+                        $('#custom_city').append($('<option>', {
+                            value: i,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        }
+        
     });
     $('select').select2();
     var custom_county = $('#custom_county').val();

@@ -74,6 +74,8 @@ Route::get('property/state-related-data/search', 'PropertyController@stateRelate
 Route::get('property/city-county/search', 'PropertyController@cityCountySearch')->name('cityCountySearch');
 Route::get('property/school-district/search', 'PropertyController@schoolDistrict')->name('schoolDistrict');
 Route::get('property/get-counties', 'PropertyController@getCounties')->name('getCounties');
+Route::get('property/get-zipcodes', 'PropertyController@getZipCodes')->name('getZipCodes');
+Route::get('property/get-cities', 'PropertyController@getCities')->name('getCities');
 /*
  * These frontend controllers require the user to be logged in
  * All route names are prefixed with 'frontend.'

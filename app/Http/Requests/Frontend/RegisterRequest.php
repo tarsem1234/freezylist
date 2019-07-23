@@ -35,7 +35,7 @@ class RegisterRequest extends Request
             'state' => 'required',
             'county' => 'required',
             'city' => 'required',
-            'zip_code' => 'required|max:6',
+            'zip_code' => 'required',
             'phone_no' => 'required',
         ];
         if ($this->savedTime && $this->code) {
