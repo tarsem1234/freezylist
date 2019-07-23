@@ -795,12 +795,27 @@ table td.detail-max {
    .map-view{
         .house-images-row{
             .nested-divs{
-                .images img {
-                    height: 300px !important;
+                    display: table;
+                .images {
+                    float: none;
+                    display: inline-block;
+                    vertical-align: top;
                 }    
             }
         } 
     }   
+    .map-view {
+        .house-images-row {
+            .nested-divs{
+                .images {
+                    .adress-home-type {
+                    font-size: 13px;
+                }   
+                }
+            } 
+        }
+    }
+    
 }
 
 @media screen and (min-width: 768px){
