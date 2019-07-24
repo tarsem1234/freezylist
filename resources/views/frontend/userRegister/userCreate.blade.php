@@ -24,17 +24,17 @@
                 <div class="">
                     {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                     {{ Form::hidden('user_type', config('constant.user_type.3')) }}
-                         <?php if(isset($user)) { ?>
-                                <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
-                                <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
-                         <?php } ?>
+                    <?php if (isset($user)) { ?>
+                        <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
+                        <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                    <?php } ?>
                     <div class="form-group">
                         <div class="col-md-12">
-                            <?php if(!empty($user->name)) {?>
-                             {{ Form::text('name', $user->name, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
-                            <?php } else {?>
-                            {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
-                            <?php }?>
+                            <?php if (!empty($user->name)) { ?>
+                                {{ Form::text('name', $user->name, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            <?php } else { ?>
+                                {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                            <?php } ?>
                             @if(count($errors->get('name')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('name'))}}</span>
                             @endif
@@ -42,7 +42,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                        <?php if(!empty($user->email)) {?>
+                            <?php if (!empty($user->email)) { ?>
                                 {{ Form::email('email', $user->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
                             <?php } else { ?>
                                 {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
@@ -68,10 +68,10 @@
                             @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->  
-                      <div class="form-group">
+                    <div class="form-group">
                         <div class="col-md-12">
                             {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Select Address' ]) }}
-                          
+
                         </div><!--col-md-6-->
                     </div>
                     <div class="form-group old_zipcode">
@@ -84,18 +84,18 @@
                     </div><!--form-group-->
                     <div class="form-group custom_zipcode" style="display: none">
                         <div class="col-md-12">
-                       <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
-                                <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
+                            <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
+                            <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
                                 @if(!empty(old('zip_code')))
-                                   <option value="{{old('zip_code')}}"></option>
+                                <option value="{{old('zip_code')}}"></option>
                                 @else
-                                    <option value="">Select zip</option>
+                                <option value="">Select zip</option>
                                 @endif
-                                </select>
-                                
-                                @if(count($errors->get('zip_code')) > 0)
-                                <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
-                                @endif
+                            </select>
+
+                            @if(count($errors->get('zip_code')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div>
                     <div class="form-group">
@@ -112,13 +112,13 @@
                             <div class="select formField">
                                 <input type="hidden" id="custom_county" value="{{old('county')?old('county'):''}}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
-                                @if(!empty(old('county')))
-                                   <option value="{{old('county')}}"></option>
-                                @else
+                                    @if(!empty(old('county')))
+                                    <option value="{{old('county')}}"></option>
+                                    @else
                                     <option value="" >Select County</option>
-                                @endif
+                                    @endif
                                 </select>
-                                
+
                                 @if(count($errors->get('county')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                                 @endif
@@ -139,20 +139,20 @@
                             <div class="select formField">
                                 <input type="hidden" value="{{old('city')?old('city'):''}}">
                                 <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
-                                @if(!empty(old('city')))
-                                   <option value="{{old('city')}}"></option>
-                                @else
+                                    @if(!empty(old('city')))
+                                    <option value="{{old('city')}}"></option>
+                                    @else
                                     <option value="" >Select City</option>
-                                @endif
+                                    @endif
                                 </select>
-                                
+
                                 @if(count($errors->get('city')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                 @endif
                             </div>
                         </div><!--col-md-6-->
                     </div>
-                    
+
                     <!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
@@ -176,7 +176,7 @@
                                 <h4>Interests</h4>
                                 @foreach(config('constant.interests') as $key=>$interest)
                                 @php 
-                                    $checked = (!empty(old('interest')) && in_array($interest,old('interest'))) ? 'checked':'';
+                                $checked = (!empty(old('interest')) && in_array($interest,old('interest'))) ? 'checked':'';
                                 @endphp
                                 <input class="styled-checkbox" name="interest[]" id="styled-checkbox{{$key+1}}" {{$checked}} type="checkbox" value="{{$interest}}" >
                                 <label for="styled-checkbox{{$key+1}}">{{$interest}}</label>
@@ -189,7 +189,7 @@
                             <h4>Share Profile </h4>
                             @foreach(config('constant.share_profile') as $key=>$share)
                             @php 
-                                  $checked = (!empty(old('share_profile')) && $share==old('share_profile')) ? 'checked':'';
+                            $checked = (!empty(old('share_profile')) && $share==old('share_profile')) ? 'checked':'';
                             @endphp
                             <input type="radio" id="share{{$key+1}}" name="share_profile" value="{{$share}}" {{$checked}}>
                             <label for="share{{$key+1}}">{{$share}}</label>
@@ -201,7 +201,7 @@
                             <h4>Loan Status </h4>
                             @foreach(config('constant.loan_status') as $key=>$status)
                             @php 
-                                  $checked = (!empty(old('loan_status')) && $status==old('loan_status')) ? 'checked':'';
+                            $checked = (!empty(old('loan_status')) && $status==old('loan_status')) ? 'checked':'';
                             @endphp
                             <input type="radio" id="status{{$key+1}}" name="loan_status" value="{{$status}}" {{$checked}}>
                             <label for="status{{$key+1}}">{{$status}}</label>
@@ -219,19 +219,19 @@
                                 <h4 class="">Full (Legal) Name:</h4>
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo !empty($user->user_profile->first_name)?$user->user_profile->first_name:old('first_name') ? old('first_name') : ''?>"  aria-required="true" required="true" placeholder="First Name">
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo!empty($user->user_profile->first_name) ? $user->user_profile->first_name : old('first_name') ? old('first_name') : '' ?>"  aria-required="true" required="true" placeholder="First Name">
                                 @if(count($errors->get('first_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo !empty($user->user_profile->middle_name)?$user->user_profile->middle_name:old('middle_name') ? old('middle_name') : ''?>" placeholder="Middle Name" >
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo!empty($user->user_profile->middle_name) ? $user->user_profile->middle_name : old('middle_name') ? old('middle_name') : '' ?>" placeholder="Middle Name" >
                                 @if(count($errors->get('middle_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
                                 @endif
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo !empty($user->user_profile->last_name)?$user->user_profile->last_name:old('last_name') ? old('last_name') : ''?>" aria-required="true" required="true" placeholder="Last Name">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo!empty($user->user_profile->last_name) ? $user->user_profile->last_name : old('last_name') ? old('last_name') : '' ?>" aria-required="true" required="true" placeholder="Last Name">
                                 @if(count($errors->get('last_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
                                 @endif
@@ -243,7 +243,7 @@
                     <div class="form-group">
                         <h4 class="col-md-12">Signature:</h4>
                         <div class="col-md-12">
-                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo  !empty($user->user_profile->electronic_signature)?$user->user_profile->electronic_signature:old('electronic_signature') ? old('electronic_signature') : ''?>" aria-invalid="false">
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo!empty($user->user_profile->electronic_signature) ? $user->user_profile->electronic_signature : old('electronic_signature') ? old('electronic_signature') : '' ?>" aria-invalid="false">
                         </div>
                     </div>
                     @if (config('access.captcha.registration'))
@@ -379,8 +379,8 @@ $(document).ready(function () {
             $('#captchaError').hide();
         }
     });
-     
-    $('#postal_code').keyup(function(){
+
+    $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
         $('#state_disabled').val('');
         $('#city_disabled').val('');
@@ -402,10 +402,10 @@ google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
         componentRestrictions: {'country': 'us'},
-//        types: ['(regions)'] // (cities)
+        'types': ['(regions)'] // (cities)
     };
-     var countyName = null;
-     var stateName = null;
+    var countyName = null;
+    var stateName = null;
     var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
     google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
@@ -449,26 +449,24 @@ google.maps.event.addDomListener(window, 'load', function () {
         } else if ($("#county").val() !== "") {
             $("#county").addClass("not-allow");
         }
-        
-            if($('#zip_code').val()===""){
-                  $(".custom_zipcode").show();
-                  $('.old_zipcode').hide();
-            }
-            else{
-                $(".custom_zipcode").hide();
-                $('.old_zipcode').show();
-            }
-            
-             
-            if($('#city').val()===""){
-                  $(".custom_city").show();
-                  $('.old_city').hide();
-            }
-            else{
-                $(".custom_city").hide();
-                $('.old_city').show();
-            }
-            
+
+        if ($('#zip_code').val() === "") {
+            $(".custom_zipcode").show();
+            $('.old_zipcode').hide();
+        } else {
+            $(".custom_zipcode").hide();
+            $('.old_zipcode').show();
+        }
+
+
+        if ($('#city').val() === "") {
+            $(".custom_city").show();
+            $('.old_city').hide();
+        } else {
+            $(".custom_city").hide();
+            $('.old_city').show();
+        }
+
         var getCounties = $('#county').attr('data-get_counties');
         $.ajax({
             type: "get",
@@ -478,19 +476,19 @@ google.maps.event.addDomListener(window, 'load', function () {
                 county: countyName
             },
             success: function (response) {
-                $('#county').prop('disabled',false);
+                $('#county').prop('disabled', false);
                 $('#county').children('option').remove();
                 $('#county').append($('<option value>Select County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
                         value: i,
-                        text : i
+                        text: i
                     }));
                 });
             }
         });
-        if($('#zip_code').val()===""){
-           var getZipcode = $('#custom_zipcode').attr('data-get_counties');
+        if ($('#zip_code').val() === "") {
+            var getZipcode = $('#custom_zipcode').attr('data-get_counties');
             $.ajax({
                 type: "get",
                 url: getZipcode,
@@ -510,8 +508,8 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         }
-          if($('#city').val()===""){
-                var getCity = $('#custom_city').attr('data-get_counties');
+        if ($('#city').val() === "") {
+            var getCity = $('#custom_city').attr('data-get_counties');
             $.ajax({
                 type: "get",
                 url: getCity,
@@ -531,12 +529,12 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         }
-        
+
     });
     $('select').select2();
     var custom_county = $('#custom_county').val();
-$('#select2-county-container').prop('title', custom_county);
-$('#select2-county-container').html(custom_county);
+    $('#select2-county-container').prop('title', custom_county);
+    $('#select2-county-container').html(custom_county);
 });
 </script>
 @if (config('access.captcha.registration'))

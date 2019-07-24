@@ -385,7 +385,7 @@ google.maps.event.addDomListener(window, 'load', function () {
     var place_loc = document.getElementById('postal_code');
     var options = {
         componentRestrictions: {'country': 'us'},
-//        types: ['(regions)'] // (cities)
+        types: ['(regions)'] // (cities)
     };
      var countyName = null;
      var stateName = null;
