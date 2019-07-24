@@ -755,7 +755,6 @@ class PropertyController extends Controller {
      */
 
     private function _propertyAddress($data) {
-        dd($data);
         $state = State::where('state', $data['state'])->first(['id']);
        
         //Patterns are created as we face problem with the city while getting from google api some cities exist in database with minor changes like -,_ etc in name so we have created the pattern for matching
