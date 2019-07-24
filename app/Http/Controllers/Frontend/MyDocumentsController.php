@@ -57,6 +57,7 @@ class MyDocumentsController extends Controller {
                     $type->where('property_type', $request->type);
                 })->exists()) {
             $sentDocuments = $this->_getSaleDocuments($request);
+            $this->_setSession($sentDocuments);
 
             return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
         }
@@ -75,7 +76,7 @@ class MyDocumentsController extends Controller {
                                 })->with(['signatures' => function($saleSignatures) {
                                 $saleSignatures->where('user_id', Auth::id());
                             }, 'property'])->first();
-
+                $this->_setSession($sentDocuments);
                 return view('frontend.my_documents.sent-documents-for-review-update', compact('sentDocuments'));
             }
         }
@@ -124,6 +125,7 @@ class MyDocumentsController extends Controller {
                     $type->where('property_type', $request->type);
                 })->exists()) {
             $sentDocuments = $this->_getRentDocuments($request);
+            $this->_setSession($sentDocuments);
             $rent = true;
 
             return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
@@ -142,7 +144,7 @@ class MyDocumentsController extends Controller {
                                 $rentSignatures->where('user_id', Auth::id());
                             }, 'property'])->first();
                 $rent = true;
-
+$this->_setSession($sentDocuments);
                 return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
             }
         }

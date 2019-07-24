@@ -940,7 +940,6 @@ class PropertyController extends Controller {
         $vacationProperties = VacationProperty::latest()
                 ->limit(4)
                 ->get();
-
         return view('frontend.property.sales_home', compact('vacationProperties', 'rentProperties', 'saleProperties'));
     }
 

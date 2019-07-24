@@ -22,7 +22,7 @@
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                     <div class="form-group">
                                         <label>Street Address: </label>
-                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ' , Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
+                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ' , Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
                                     </div>
                                     <div class="form-group">
                                         <label>City: </label>
