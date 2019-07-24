@@ -24,6 +24,7 @@
                     <label>BUYER SIGNATURE:</label>
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                        $matchedBuyerSignature='';
                         foreach ($offer->signatures as $buyerSignature) {
                             if ($buyerSignature->user_id == $offer->sender_id) {
                                 echo $buyerSignature->signature;
@@ -106,6 +107,7 @@
                     <label>SELLER SIGNATURE:</label>
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                        $matchedSellerSignature='';
                         foreach ($offer->signatures as $sellerSignature) {
                             if ($sellerSignature->user_id == $offer->owner_id) {
                                 echo $sellerSignature->signature;

@@ -32,6 +32,7 @@
                         {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
                         @endif
                         {{ Form::hidden('property_type', config('constant.property_type.1')) }}
+                        <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
@@ -79,6 +80,8 @@
                             </div>
                             </div>
                         </div>
+                        <div class="col-md-12">
+                        <div class="row">
                             <div class="col-md-3 col-lg-3 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4>State <span style="color: Red;"> * </span></h4>
@@ -139,6 +142,8 @@
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" placeholder="Ex: 23-B" value="{{$property->townhouse_apt??""}}">
                                 </div>
                             </div>
+                    </div></div>
+                        
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="street_address">Street Address <span style="color:red"> * (without city/state/zip)</span></h4>
@@ -150,7 +155,7 @@
                             </div>
                             <input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
                             <input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
-                        </div>
+                        
 
                         <!----------------------------------------->
 
@@ -162,7 +167,7 @@
                                 <input type="radio" value="{{ config('constant.pets_welcome.0') }}" <?php if (isset($property)) { ?>  checked="{{ $property->pets == 0 ??true }}" <?php } ?> id="pets-{{ config('constant.pets_welcome.0') }}"  name="pets_welcome" checked>
                                 <label for="pets-{{ config('constant.pets_welcome.0') }}">No</label>
                             </div><!--col-md-12-->
-
+                        </div>
                             <div class="form-group">
                                 <div class="col-md-12 rent-radio">
                                     <h4 class="heading">LEASE TERMS AVAILABLE</h4>

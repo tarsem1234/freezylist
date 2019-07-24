@@ -81,13 +81,13 @@
                                 <td><p><strong>Stipulations(C) :</strong><span> {{$offer->contingencies_explain??"NA"}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Real Estate Commisions:  <span>NA</span></strong></p></td>
+                                <td><p><strong>Real Estate Commisions:</strong></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Seller's Realtor :</strong><span> {{$offer->sellerQuestionnaire->agent_name??"NA"}}</span></p></td>
+                                <td class="child_spacing na_prop"><p><strong>Seller's Realtor :</strong><span> {{$offer->sellerQuestionnaire->agent_name??"NA"}}</span></p></td>
                             </tr>
-                            <tr>
-                                <td><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->sellerQuestionnaire->commission??"0"}}% </span></p></td>
+                            <tr class="parent_last_child">
+                                <td class="child_spacing na_prop"><p><strong>Commision Due (To be paid by the seller) :</strong><span> {{$offer->sellerQuestionnaire->commission??"0"}}% </span></p></td>
                             </tr>
                             <tr> 
                                 <td><p><strong>Estimated Closing Date:</strong><span> {{$offer->sellerQuestionnaire->offer_expiration??date("d F Y", strtotime($offer->created_at->addMonth()))}}</span></p></td>

@@ -39,7 +39,7 @@
                                 <div class="form-group">
                                 <label>Street Address</label>
                                 <?php //echo'<pre>';print_r($offer);die;?>
-                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{$offer->propertyConditional->street_address .", Apt#".$offer->propertyConditional->townhouse_apt}}" readonly="readonly">
+                                        <input type="text" class="form-control" placeholder="Address" name="street_address" value="{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt? ' , Apt# '.$offer->propertyConditional->townhouse_apt :"") }}" readonly="readonly">
                                 </div>
                                 <div class="form-group">
                                 <label>City</label>

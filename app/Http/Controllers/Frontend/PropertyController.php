@@ -927,13 +927,13 @@ class PropertyController extends Controller {
 
     public function salesHome() {
         $saleProperties = Property::where('property_type', config('constant.inverse_property_type.Sale'))
-                ->where('status', '!=', config('constant.inverse_property_status.Unavailable'))
+                ->where('status', '=', config('constant.inverse_property_status.Available'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
                 ->get();
         $rentProperties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
-                ->where('status', '!=', config('constant.inverse_property_status.Unavailable'))
+                ->where('status', '=', config('constant.inverse_property_status.Available'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
@@ -947,13 +947,13 @@ class PropertyController extends Controller {
 
     public function rentsHome() {
         $saleProperties = Property::where('property_type', config('constant.inverse_property_type.Sale'))
-                ->where('status', '!=', config('constant.inverse_property_status.Unavailable'))
+                ->where('status', '=', config('constant.inverse_property_status.Available'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
                 ->get();
         $rentProperties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
-                ->where('status', '!=', config('constant.inverse_property_status.Unavailable'))
+                ->where('status', '=', config('constant.inverse_property_status.Available'))
                 ->with('architechture', 'images')
                 ->latest()
                 ->limit(4)
@@ -1333,7 +1333,12 @@ class PropertyController extends Controller {
             return view("frontend.property.details", ['property' => $property, 'schools' => $schools, 'state' => $state, 'schoolDistrict' => $schoolDistrict,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
         } else {
-            return redirect()->back()->withFlashDanger('Property not found.');
+             if (Property::where('user_id',Auth::id())->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->exists()){
+                return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view'); 
+             }
+             else{
+                  return redirect()->back()->withFlashDanger('Property not found.');
+             }
         }
     }
 
