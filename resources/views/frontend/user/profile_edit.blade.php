@@ -110,21 +110,22 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                                 </div>
                             </div>
                                <div class="form-group">
-                        <div class="col-md-12">
+                        <div class="">
                             {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Select Address' ]) }}
                           
                         </div><!--col-md-6-->
                     </div>
                              <div class="form-group old_zipcode">
-                        <div class="col-md-12">
-                            {{ Form::text('zip_code', '', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
+                        <div class="">
+                            <input type="hidden" id="cutom_zopcode" value="{{old('zip_code')}}">
+                            {{ Form::text('zip_code', $user->zip_code??"", ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
                     <div class="form-group custom_zipcode" style="display: none">
-                        <div class="col-md-12">
+                        <div class="">
                        <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
                                 <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
                                 @if(!empty(old('zip_code')))
@@ -140,45 +141,36 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                         </div><!--col-md-6-->
                     </div>
                     <div class="form-group">
-                        <div class="col-md-12">
-                            {{ Form::text('state_disabled', old('state') ? old('state') : '', ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="state" value="{{old('state') ? old('state'):''}}" id="state">
+                        <div class="">
+                            {{ Form::text('state_disabled',$state->state??"", ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
                         </div><!--col-md-6-->
                     </div><!--form-group-->
-                    <div class="form-group">
-                        <div class="col-md-12">
-                            <div class="select formField">
-                                <input type="hidden" id="custom_county" value="{{old('county')?old('county'):''}}">
-                                <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
-                                @if(!empty(old('county')))
-                                   <option value="{{old('county')}}"></option>
-                                @else
-                                    <option value="" >Select County</option>
-                                @endif
-                                </select>
-                                
-                                @if(count($errors->get('county')) > 0)
-                                <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
-                                @endif
+                     <div class="form-group">
+                                <h4 class="control-label">County</h4>
+                                <div class="select-error">
+                                    <select id="county" class="form-control not-allow" name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}" required>
+                                        <option value="" >Select County</option>
+                                        <?php if(isset($counties) && count($counties) > 0){
+                                            foreach($counties as $count){ ?>
+                                            <option value="{{$count->county}}" <?=(isset($user->county) and $user->county == $count->county) ? "selected='selected'" :"" ?>>{{$count->county}}</option>
+                                        <?php } } ?>
+                                    </select>
+                                </div>
                             </div>
-                        </div><!--col-md-6-->
-                    </div><!--form-group-->
-                    <div class="form-group old_city">
-                        <div class="col-md-12">
-                            {{ Form::text('city_disabled', old('city') ? old('city') : '', ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="city" id="city" value="{{old('city') ? old('city'):''}}">
+                     <div class="form-group old_city">
+                        <div class="">
+                            {{ Form::text('city_disabled', $city->city??"", ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
                         </div><!--col-md-6-->
                     </div>
                     <div class="form-group custom_city" style="display: none">
-                        <div class="col-md-12">
+                        <div class="">
                             <div class="select formField">
-                                <input type="hidden" value="{{old('city')?old('city'):''}}">
                                 <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
                                 @if(!empty(old('city')))
                                    <option value="{{old('city')}}"></option>
@@ -603,21 +595,29 @@ google.maps.event.addDomListener(window, 'load', function () {
         
             if($('#zip_code').val()===""){
                   $(".custom_zipcode").show();
+                  $('#zip_code').prop('disabled', false);
                   $('.old_zipcode').hide();
+                  $('#custom_zipcode').prop('disabled', true);
             }
             else{
                 $(".custom_zipcode").hide();
+                $('#custom_zipcode').prop('disabled', false);
                 $('.old_zipcode').show();
+                $('#zip_code').prop('disabled', true);
             }
             
              
             if($('#city').val()===""){
                   $(".custom_city").show();
+                   $('#custom_city').prop('disabled', false);
                   $('.old_city').hide();
+                  $('#city').prop('disabled', true);
             }
             else{
                 $(".custom_city").hide();
+                $('#custom_city').prop('disabled', true);
                 $('.old_city').show();
+                $('#city').prop('disabled', false);
             }
             
         var getCounties = $('#county').attr('data-get_counties');
@@ -649,6 +649,8 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state: stateName,
                 },
                 success: function success(response) {
+                    
+                    $('#zip_code').prop('disabled', true);
                     $('#custom_zipcode').prop('disabled', false);
                     $('#custom_zipcode').children('option').remove();
                     $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
@@ -670,6 +672,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state: stateName,
                 },
                 success: function success(response) {
+                    $("#city").prop('disabled',true);
                     $('#custom_city').prop('disabled', false);
                     $('#custom_city').children('option').remove();
                     $('#custom_city').append($('<option value>Select City</option>'));
@@ -685,9 +688,9 @@ google.maps.event.addDomListener(window, 'load', function () {
         
     });
     $('select').select2();
-    var custom_county = $('#custom_county').val();
-$('#select2-county-container').prop('title', custom_county);
-$('#select2-county-container').html(custom_county);
+//    var custom_county = $('#custom_county').val();
+//$('#select2-county-container').prop('title', custom_county);
+//$('#select2-county-container').html(custom_county);
 });
 $(document).on('click', '.file-upload__input', function () {
     $(this).prev('.files').trigger('click');

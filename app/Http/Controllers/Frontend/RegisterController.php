@@ -8,6 +8,7 @@ use App\Models\UserProfile;
 use App\Models\BusinessProfile;
 use App\Models\UserInterest;
 use App\Models\State;
+use App\Models\City;
 use App\Models\County;
 use App\Models\Industry;
 use App\Models\Service;
@@ -261,6 +262,7 @@ class RegisterController extends Controller
                         $q->with('user_interests');
                     }])->with(['business_profile', 'subscribeServices'])->first();
         $state = State::where('id', $user->state_id)->first();
+        $city =  City::where('id', $user->city)->first();
         $counties = County::where('state_id', $user->state_id)->orderBy('county', 'asc')->get();
         if ($user->business_profile || in_array(config('constant.inverse_user_type.Business'), array_column($user->roles->toArray(), 'id'))) {
             if ($user->business_profile) {
@@ -268,7 +270,7 @@ class RegisterController extends Controller
             }
             $allIndustries = Industry::get();
         }
-        return view('frontend.user.profile_edit')->with(compact('user', 'state', 'allIndustries', 'industry', 'counties'));
+        return view('frontend.user.profile_edit')->with(compact('user', 'state', 'allIndustries', 'industry', 'counties','city'));
     }
 
     public function profileUpdate(UpdateRegisterRequest $request)

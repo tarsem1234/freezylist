@@ -145,6 +145,10 @@ if ($offer->sellerQuestionnaire->real_estate_agent == config('constant.inverse_c
 if (isset($offer->saleAgreement)) {
     $addendas = explode(',', $offer->saleAgreement->addenda);
 }
+
+
+
+
 ?>
 <div class="form-group addenda_attach">
     <div class="col-md-12">
@@ -179,7 +183,7 @@ if (isset($offer->saleAgreement)) {
                                <?php
                            }
                        }
-                   } elseif (isset($offer->postClosing) && $offer->postClosing) {
+                   } elseif(isset($offer->postClosing) && $offer->postClosing) {
                        ?>
                        checked="checked"
 <?php } ?> value="{{config('constant.inverse_update_sale_agreement_by_seller.Occupancy Agreement')}}" name="addenda[]" id="Occupancy">

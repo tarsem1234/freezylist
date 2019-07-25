@@ -26,34 +26,52 @@
                             </thead>
                             <tbody>
                                 <?php
-                                $saleAgreement      = false;
+                                $saleAgreement      = true;
                                 $leadBased          = false;
                                 $postClosing        = false;
                                 $propertydisclaimer = false;
                                 $vaFha              = false;
-                                $advisory              = false;
-                                if (count($sentDocuments->signatures) > 0) {
-                                    foreach ($sentDocuments->signatures as $document) {
-                                        if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
-                                            $saleAgreement = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
-                                            $propertydisclaimer = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.VA FHA loan addendum')) {
-                                            $vaFha = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.advisory to buyers and sellers')) {
-                                            $advisory = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.post closing occupancy agreement')) {
-                                            $postClosing = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
-                                            $leadBased = true;
-                                        }
-                                    }
+                                $advisory           = true;
+//                                dd($sentDocuments->buyerQuestionnaire->using_VA_or_FHA);
+//                                if (count($sentDocuments->signatures) > 0) {
+//                                    foreach ($sentDocuments->signatures as $document) {
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
+//                                            $saleAgreement = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
+//                                            $propertydisclaimer = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.VA FHA loan addendum')) {
+//                                            $vaFha = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.advisory to buyers and sellers')) {
+//                                            $advisory = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.post closing occupancy agreement')) {
+//                                            $postClosing = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
+//                                            $leadBased = true;
+//                                        }
+//                                    }
+//                                }
+//                                echo $sentDocuments->buyerQuestionnaire->using_VA_or_FHA;
+                                if(isset($sentDocuments->property) && $sentDocuments->property->architechture->year_built <= 1978){
+                                    $leadBased = true;
                                 }
+                                if(isset($sentDocuments->postClosing) && $sentDocuments->postClosing) {
+                                       $postClosing = true;
+                                }
+                                if(isset($sentDocuments->property) && $sentDocuments->property->disclosure){
+                                    $propertydisclaimer = true;
+                                }
+                                if(!empty($sentDocuments->buyerQuestionnaire->using_VA_or_FHA)) {
+//                                    echo'fda';die;
+                                     $vaFha = true;
+                                }
+//                                else{
+//                                    $advisory = true;
+//                                }
                                 ?>
                                 <tr>
                                     <td>Sale Agreement</td>
@@ -118,9 +136,13 @@
                             </tbody>
                         </table><!--table-->
                         <div class="btns-green-blue btns-text-align-right text-right mr-top">
-                            <div class="col-sm-12">                   
+                            <div class="col-sm-12">  
+                                @if(count($sentDocuments->signatures) > 0 && $sentDocuments->buyer_signature==1 && $sentDocuments->seller_signature )
                                 <a class="btn btn-green" href="{{ route('frontend.downloadDocumentsSale',['offer_id'=> $sentDocuments->id,'type'=> $sentDocuments->property->property_type]) }}">Download Documents</a>
-                                <a class="btn btn-blue" href="{{ route('frontend.sentDocuments') }}">Back</a>
+                                @endif
+                                
+                                <a class="btn btn-blue" href="{{ !empty($page) && $page=='sent' ?route('frontend.sentDocuments'):route('frontend.receivedDocuments') }}">Back</a>
+                                
                             </div>
                         </div>
                     </div>

@@ -983,10 +983,11 @@ class ContractToolSellerController extends Controller {
 
     public function sdThankyouPurchaseAgreement() {
         $offerData = Session::get('OFFER');
+        
 
         $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
                     'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
-//        dd($offer);
+//        dd($offerData);
 //        $allUsers[getFullName($offer->seller)] = $offer->seller->email;
 //        $allUsers[getFullName($offer->buyer)] = $offer->buyer->email;
 //        dd(getOfferPartnerProfile($offer->seller->id,$offerData['offer_id']));

@@ -30,6 +30,7 @@
                     ?>
                     <div class="para-text row mar-top">
                         <form>
+                            @if($offer->propertyConditional)
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h4 class="first-child">PROPERTY ADDRESS:</h4>
@@ -56,6 +57,38 @@
                                     <h5>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</h5>
                                 </div><!--col-md-12-->
                             </div>
+                            @else
+                             <div class="form-group">
+                                <div class="col-md-12">
+                                    <h4 class="first-child">PROPERTY ADDRESS:</h4>
+                                    <div class="form-group">
+                                        <label>Street Address</label>
+                                        <input type="text" class="form-control" id="inputPassword3" value="{{($offer->property->street_address??"") . ($offer->property->townhouse_apt? ' , Apt# '.$offer->property->townhouse_apt :"") }}" readonly="readonly">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input id="city" class="form-control" value="{{ getCityName($offer->property->city_id) }}" type="text" readonly="readonly">
+                                    </div>
+                                    <label>State</label>
+                                    <div class="form-group">
+                                        <input id="state" class="form-control" value="{{ findState($offer->property->state_id) }}" readonly="readonly">
+                                    </div>
+                                    <label>Zip Code</label>
+                                    <div class="form-group">
+                                        <input id="postal_code" class="form-control" min="0" value="{{ findZipCode($offer->property->zip_code_id) }}" readonly="readonly">
+                                    </div>
+                                    <label>Buyer Name</label>
+                                    <input type="text" class="form-control" value="{{getFullName($offer->buyer)}} {{ (isset($offer->buyerQuestionnaire->partners) && $offer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($offer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                    <label>Seller Name</label>
+                                    <input type="text" class="form-control custom_bs_name" value="{{getFullName($offer->seller)}} {{ (isset($offer->sellerQuestionnaire->partners) && $offer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($offer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                    <h5>This VA / FHA Loan Addendum is made a part of the Purchase and Sale Agreement for the Property identified above. Should any terms of this Addendum conflict with the terms of the Purchase and Sale Agreement, the terms of this agreement will take precedence.</h5>
+                                </div><!--col-md-12-->
+                            </div>
+                            
+                            @endif
+                            
+                            
+                            
                             <?php
                             if (isset($offer->sale_counter_offers) && count($offer->sale_counter_offers) > 0) {
                                 $purchasePrice = $offer->sale_counter_offers->first()->counter_offer_price;

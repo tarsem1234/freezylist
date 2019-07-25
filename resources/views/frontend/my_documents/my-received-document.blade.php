@@ -69,6 +69,7 @@
                                 </div>
                                 <div class="tab-pane" id="Sale">
                                     <?php
+//                                    echo'<pre>';print_R($saleOffers);die;
                                     if (isset($saleOffers) && count($saleOffers) > 0) {
                                         ?>
                                         <div class="table-responsive">
@@ -86,7 +87,8 @@
                                                     <?php foreach ($saleOffers as $key => $saleOffer) { ?>
                                                         <tr>
                                                             <td>{{ $key + 1}}</td>
-                                                            <?php if (count($saleOffer->sale_counter_offers) > 0) { ?>
+                                                            <?php if (count($saleOffer->sale_counter_offers) > 0) { 
+                                                                ?>
                                                                 <td><?php echo $saleOffer->sale_counter_offers->first()->counter_offer_price; ?></td>
                                                             <?php } else { ?>
                                                                 <td>{{ $saleOffer->tentative_offer_price??"NA" }}</td>
