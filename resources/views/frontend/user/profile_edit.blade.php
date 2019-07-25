@@ -117,7 +117,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                     </div>
                              <div class="form-group old_zipcode">
                         <div class="">
-                            <input type="hidden" id="cutom_zopcode" value="{{old('zip_code')}}">
+                          
                             {{ Form::text('zip_code', $user->zip_code??"", ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
@@ -126,8 +126,8 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                     </div><!--form-group-->
                     <div class="form-group custom_zipcode" style="display: none">
                         <div class="">
-                       <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
-                                <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
+                       
+                            <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true" disabled>
                                 @if(!empty(old('zip_code')))
                                    <option value="{{old('zip_code')}}"></option>
                                 @else
@@ -142,7 +142,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                     </div>
                     <div class="form-group">
                         <div class="">
-                            {{ Form::text('state_disabled',$state->state??"", ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            {{ Form::text('state',$state->state??"", ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true]) }}
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -162,7 +162,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                             </div>
                      <div class="form-group old_city">
                         <div class="">
-                            {{ Form::text('city_disabled', $city->city??"", ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            {{ Form::text('city', $user->city??"", ['id' => 'city', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true]) }}
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -171,7 +171,7 @@ if(in_array(config('constant.inverse_user_type.Business'), array_column($user->r
                     <div class="form-group custom_city" style="display: none">
                         <div class="">
                             <div class="select formField">
-                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
+                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true" disabled="">
                                 @if(!empty(old('city')))
                                    <option value="{{old('city')}}"></option>
                                 @else
@@ -678,7 +678,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     $('#custom_city').append($('<option value>Select City</option>'));
                     $.each(response.cities, function (i, item) {
                         $('#custom_city').append($('<option>', {
-                            value: item,
+                            value: i,
                             text: i
                         }));
                     });
