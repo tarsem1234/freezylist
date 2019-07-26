@@ -63,7 +63,7 @@
                                                     if ($document->signature_type == config('constant.inverse_signature_type.advisory to buyers and sellers')) {
                                                         $advisory = true;
                                                     }
-                                                    if ($document->signature_type == config('constant.inverse_signature_type.post closing occupancy agreement')) {
+                                                    if ($document->signature_type == config('constant.inverse_signature_type.post closing occupancy agreement') || !empty($sentDocuments->postClosing) && $sentDocuments->postClosing->show_post_closing==2  ) {
                                                         $postClosing = true;
                                                     }
                                                     if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {

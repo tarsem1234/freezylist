@@ -268,6 +268,9 @@ class OfferController extends Controller {
     }
 
     public function viewSentOfferRent(Request $request) {
+        if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
+                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view.'); 
+             }
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -385,6 +388,9 @@ class OfferController extends Controller {
 
     public function viewSentOffer(Request $request) {
         //$partners = [];
+        if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
+                return redirect()->back()->withFlashDanger('Property not found.'); 
+             }
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -494,6 +500,10 @@ class OfferController extends Controller {
      * @return type
      */
     public function viewRecievedOffer(Request $request) {
+//        dd($request);
+         if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
+                return redirect()->back()->withFlashDanger('Property not found.'); 
+             }
         $offer_id = $request->offer_id;
         $message = NULL;
         $downloadButton = FALSE;

@@ -171,14 +171,21 @@ class PdfController extends Controller
         if ($request->property_id && $request->offer_id &&
             Property::where('id', $request->property_id)->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
+//            
+//            $signature = \App\Models\Signature::where('user_id', Auth::id())
+//                ->where('offer_id', $request->offer_id)
+//                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'))
+//                ->first();
+////            dd($signature);
+            $type='post_closing';
             $property    = Property::where('id', $request->property_id)
                     ->with('architechture', 'disclosure', 'images')->first();
             $offer       = SaleOffer::where('id', $request->offer_id)
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
                         }, 'signatures' => function($query) use($request) {
-                            $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
+                            $query->where('offer_id', $request->offer_id);
+//                            ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
                         }])->first();
             $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $request->offer_id)
                     ->with('saleOffer')->first();
@@ -199,7 +206,7 @@ class PdfController extends Controller
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
-            $pdf = PDF::loadView('pdf.post_closing_sign', compact('property', 'offer', 'savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage'))
+            $pdf = PDF::loadView('pdf.post_closing_sign', compact('property', 'offer', 'savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage','type'))
                 ->setOption('margin-top', '40mm')
                 ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
                 ->setPaper('A4', 'portrait')

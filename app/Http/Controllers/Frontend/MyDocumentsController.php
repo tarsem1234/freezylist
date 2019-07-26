@@ -352,8 +352,8 @@ $this->_setSession($sentDocuments);
                     $type->where('property_type', $request->type);
                 })->with(['signatures' => function($saleSignatures) {
                         $saleSignatures->where('user_id', Auth::id());
-                    }, 'property','property.architechture','property.disclosure','buyerQuestionnaire'])->first();
-//        dd($sentDocuments);
+                    }, 'property','property.architechture','property.disclosure','buyerQuestionnaire','postClosing'])->first();
+    
 
         return $sentDocuments;
     }

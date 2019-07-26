@@ -19,7 +19,7 @@
                         ?>" readonly="readonly">
                         <label>BUYER SIGNATURE:</label>
                         <input class="form-control intro buyer-frst-sign" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php
-                        if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                        if (isset($offer->signatures) && count($offer->signatures) > 0 && !empty($signature)) {
                             foreach ($offer->signatures as $buyerSignature) {
                                 if ($buyerSignature->user_id == $offer->sender_id) {
                                     echo $buyerSignature->signature;
@@ -29,7 +29,7 @@
                         }
                         ?>" style="color:#ff0000;">
                         <!-- signature-modal -->
-                        @if(Auth::id() == $offer->buyer->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
+                       @if(Auth::id() == $offer->buyer->id && empty($matchedBuyerSignature))
                         <div class="signature">
                             <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->sender_id+7 }}">Affix Signature</button>
                             <!-- Modal -->
@@ -74,7 +74,7 @@
 
                                 <label>BUYER SIGNATURE:</label>
                                 <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value=" <?php
-                                if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                                if (isset($offer->signatures) && count($offer->signatures) > 0 && !empty($signature)) {
                                     foreach ($offer->signatures as $partnerSigns) {
                                         if ($partnerProfile->id == $partnerSigns->user_id) {
                                             echo $partnerSigns->signature;
@@ -84,7 +84,7 @@
                                 }
                                 ?>"  style="color:#ff0000;">
                                 <!-- signature-modal -->
-                                @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
+                                @if(Auth::id() == $offer->buyer->id && empty($matchedBuyerSignature))
                                 <div class="signature">
                                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $partnerProfile->id + 7 ?>">Affix Signature</button>
                                     <!-- Modal -->
@@ -135,7 +135,7 @@
                     ?>" readonly="readonly">
                     <label>SELLER SIGNATURE:</label>
                     <input class="form-control intro seller-frst-sign" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php
-                    if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                    if (isset($offer->signatures) && count($offer->signatures) > 0 && !empty($signature)) {
                         foreach ($offer->signatures as $sellerSignature) {
                             if ($sellerSignature->user_id == $offer->owner_id) {
                                 echo $sellerSignature->signature;
@@ -144,7 +144,7 @@
                         }
                     }
                     ?>"  style="color:#ff0000;">
-                    @if(Auth::id() == $offer->seller->id && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
+                    @if(empty($matchedSellerSignature) && Auth::id() == $offer->owner_id)
                     <div class="signature">
                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->owner_id+7 }}">Affix Signature</button>
                         <!-- Modal -->
@@ -193,7 +193,7 @@
                 ?> " readonly="readonly">
                 <label>SELLER SIGNATURE:</label>
                 <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value=" <?php
-                                if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                                if (isset($offer->signatures) && count($offer->signatures) > 0 && !empty($signature)) {
                                     foreach ($offer->signatures as $sellerPartnerSigns) {
                                         if ($sellerPartnerProfile->id == $sellerPartnerSigns->user_id) {
                                             echo $sellerPartnerSigns->signature;
@@ -203,7 +203,7 @@
                                 }
                                 ?>" style="color:#ff0000;">
                 <!-- signature-modal -->
-                @if(Auth::id() == $sellerPartner && !in_array(Auth::id(), array_column($offer->signatures->toArray(), 'user_id')))
+                @if(empty($matchedSellerPartnerSignature) && Auth::id()== $sellerPartner)
                 <div class="signature">
                     <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-<?= $sellerPartnerProfile->id + 7; ?>">Affix Signature</button>
                     <!-- Modal -->

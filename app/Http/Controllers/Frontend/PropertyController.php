@@ -1308,7 +1308,10 @@ class PropertyController extends Controller {
     }
 
     public function propertyDetails($id, $type = "") {
-        if (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
+            if (Property::where('user_id',Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
+                return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.'); 
+             }
+            elseif (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
             $property = Property::where('id', $id)
                             ->whereHas('user')
                             ->with(['user', 'saleOffer', 'rentOffer', 'favorites', 'architechture',
@@ -1330,15 +1333,11 @@ class PropertyController extends Controller {
 
             return view("frontend.property.details", ['property' => $property, 'schools' => $schools, 'state' => $state, 'schoolDistrict' => $schoolDistrict,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
-        } else {
-             if (Property::where('user_id',Auth::id())->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->exists()){
-                return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view'); 
-             }
-             else{
+        } 
+        else {
                   return redirect()->back()->withFlashDanger('Property not found.');
              }
         }
-    }
 
     public function vacationDetails($id) {
         if (VacationProperty::find($id)) {
