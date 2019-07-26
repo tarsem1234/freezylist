@@ -217,7 +217,7 @@
                             </div>
                             <div class="col-sm-12">
                                 <div class="btns-green-blue">
-                                    <a href="{{URL::previous()}}" class="btn btn-blue" target="_blank">Back</a>
+                                    <a href="{{URL::previous()}}" class="btn btn-blue">Back</a>
                                 </div>
                             </div>
                         </div>

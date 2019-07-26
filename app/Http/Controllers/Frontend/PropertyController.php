@@ -796,7 +796,7 @@ class PropertyController extends Controller {
 
         return [
             'state_id' => $state->id,
-            'city_id' => $city->id,
+            'city_id'   => !empty($city->id)?$city->id:'',
             'county_id' => $county->id,
             'zip_code_id' => $zipCode->id
         ];

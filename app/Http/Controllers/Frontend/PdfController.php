@@ -231,7 +231,7 @@ class PdfController extends Controller
                         $query->where('offer_id', $request->offer_id);
                         $query->groupBy('type');
 //                            ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
-                    }])->first();
+                    },'sale_counter_offers'])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
@@ -263,7 +263,7 @@ class PdfController extends Controller
                         $query->groupBy('type');
 //                            ->where('user_id', Auth::id());
 //                            ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-                    }])->first();
+                    },'sale_counter_offers'])->first();
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 

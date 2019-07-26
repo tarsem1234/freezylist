@@ -71,7 +71,7 @@
 
                             <label>BUYER SIGNATURE:</label>
                             <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value=" <?php
-                            if (isset($offer->signatures) && count($offer->signatures) > 0) {
+                            if (isset($offer->signatures) && count($offer->signatures) > 0 && empty($type)) {
                                 foreach ($offer->signatures as $partnerSigns) {
                                     //                        dump($partnerSigns);
                                     if ($partnerProfile->id == $partnerSigns->user_id) {
@@ -153,13 +153,13 @@
                 }
                 ?> " readonly="readonly">
                 <label>SELLER SIGNATURE:</label>
-                <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro margin-bottom" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
+                <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro margin-bottom" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature && empty($type)) ? $sellerPartnerProfile->signature->signature:"" }}"  style="color:#ff0000;">
                 <label>Date:</label>
-                <input class="form-control margin-bottom"id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? date_format($sellerPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
+                <input class="form-control margin-bottom"id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature && empty($type)) ? date_format($sellerPartnerProfile->signature->created_at,'Y-m-d'):"" }}">
                 <label>Time:</label>
-                <input class="form-control margin-bottom" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? date_format($sellerPartnerProfile->signature->created_at,'H:i a'):"" }}">
+                <input class="form-control margin-bottom" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature && empty($type)) ? date_format($sellerPartnerProfile->signature->created_at,'H:i a'):"" }}">
                 <label>IP ADDRESS:</label>
-                <input class="form-control margin-bottom" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature) ? $sellerPartnerProfile->signature->ip:"" }}">
+                <input class="form-control margin-bottom" id="-<?= $sellerPartnerProfile->id + 7; ?>" readonly="readonly" value="{{ (isset($sellerPartnerProfile->signature) && $sellerPartnerProfile->signature && empty($type)) ? $sellerPartnerProfile->signature->ip:"" }}">
             </div>
             <?php
         }

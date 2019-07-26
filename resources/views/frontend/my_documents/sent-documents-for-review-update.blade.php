@@ -66,18 +66,14 @@
                                     $propertydisclaimer = true;
                                 }
                                 if(!empty($sentDocuments->buyerQuestionnaire->using_VA_or_FHA)) {
-//                                    echo'fda';die;
                                      $vaFha = true;
                                 }
-//                                else{
-//                                    $advisory = true;
-//                                }
                                 ?>
                                 <tr>
                                     <td>Sale Agreement</td>
                                     <td>
                                         <?php if ($saleAgreement) { ?>
-                                            <a href="{{ route('frontend.documentSaleAgreement') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentSaleAgreement') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -87,7 +83,7 @@
                                     <td>Property Condition Disclaimer</td>
                                     <td>
                                         <?php if ($propertydisclaimer) { ?>
-                                            <a href="{{ route('frontend.documentDisclosure') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentDisclosure') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -97,7 +93,7 @@
                                     <td>VA/FHA Loan Addendum</td>
                                     <td>
                                         <?php if ($vaFha) { ?>
-                                            <a href="{{ route('frontend.documentVaFhaloanAddendumByBuyer') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentVaFhaloanAddendumByBuyer') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -107,7 +103,7 @@
                                     <td>Advisory to Buyers and Sellers</td>
                                     <td>
                                         <?php if ($advisory) { ?>
-                                            <a href="{{ route('frontend.documentAdvisoryToBuyersAndSellers') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentAdvisoryToBuyersAndSellers') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -117,7 +113,7 @@
                                     <td>Lead-Based Paint Disclosure</td>
                                     <td>
                                         <?php if ($leadBased) { ?>
-                                            <a href="{{ route('frontend.documentLeadBasedPaintHazards') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentLeadBasedPaintHazards') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
@@ -127,7 +123,7 @@
                                     <td>Post Closing Occupancy Agreement</td>
                                     <td>
                                         <?php if ($postClosing) { ?>
-                                            <a href="{{ route('frontend.documentPostClosing') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" target="_blank"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                            <a href="{{ route('frontend.documentPostClosing') }}" type="button" class="btn btn-info btn-lg icon-btn" title="View" ><i class="fa fa-eye" aria-hidden="true"></i></a>
                                         <?php } else { ?>
                                             <p> Not Available</p>
                                         <?php } ?>
