@@ -70,7 +70,7 @@
                     </div><!--form-group-->  
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Select Address' ]) }}
+                            {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Search Address' ]) }}
 
                         </div><!--col-md-6-->
                     </div>
