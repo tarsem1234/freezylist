@@ -84,8 +84,7 @@
                     </div><!--form-group-->
                     <div class="form-group custom_zipcode" style="display: none">
                         <div class="col-md-12">
-                            <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
-                            <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
+                            <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true" disabled="">
                                 @if(!empty(old('zip_code')))
                                 <option value="{{old('zip_code')}}"></option>
                                 @else
@@ -137,8 +136,7 @@
                     <div class="form-group custom_city" style="display: none">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <input type="hidden" value="{{old('city')?old('city'):''}}">
-                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
+                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true" disabled="">
                                     @if(!empty(old('city')))
                                     <option value="{{old('city')}}"></option>
                                     @else
@@ -450,17 +448,34 @@ google.maps.event.addDomListener(window, 'load', function () {
             $("#county").addClass("not-allow");
         }
         
-            if($('#zip_code').val()===""){
-                  $(".custom_zipcode").show();
-                  $('#zip_code').prop('disabled', false);
-                  $('.old_zipcode').hide();
-                  $('#custom_zipcode').prop('disabled', true);
-            }
-            else{
-                $(".custom_zipcode").hide();
-                $('#custom_zipcode').prop('disabled', false);
-                $('.old_zipcode').show();
-                $('#zip_code').prop('disabled', true);
+          if ($('#zip_code').val() === "") {
+            $(".custom_zipcode").show();
+            $('.old_zipcode').hide();
+            var getZipcode = $('#custom_zipcode').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getZipcode,
+                data: {
+                    state: stateName,
+                },
+                success: function success(response) {
+
+                    $('#zip_code').prop('disabled', true);
+                    $('#custom_zipcode').prop('disabled', false);
+                    $('#custom_zipcode').children('option').remove();
+                    $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
+                    $.each(response.zipcodes, function (i, item) {
+                        $('#custom_zipcode').append($('<option>', {
+                            value: i,
+                            text: i
+                        }));
+                    });
+                }
+            });
+        }
+            else{    
+               $(".custom_zipcode").hide();
+               $('.old_zipcode').show();
             }
             
              
@@ -497,29 +512,29 @@ google.maps.event.addDomListener(window, 'load', function () {
                 });
             }
         });
-        if($('#zip_code').val()===""){
-           var getZipcode = $('#custom_zipcode').attr('data-get_counties');
-            $.ajax({
-                type: "get",
-                url: getZipcode,
-                data: {
-                    state: stateName,
-                },
-                success: function success(response) {
-                    
-                    $('#zip_code').prop('disabled', true);
-                    $('#custom_zipcode').prop('disabled', false);
-                    $('#custom_zipcode').children('option').remove();
-                    $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
-                    $.each(response.zipcodes, function (i, item) {
-                        $('#custom_zipcode').append($('<option>', {
-                            value: i,
-                            text: i
-                        }));
-                    });
-                }
-            });
-        }
+//        if($('#zip_code').val()===""){
+//           var getZipcode = $('#custom_zipcode').attr('data-get_counties');
+//            $.ajax({
+//                type: "get",
+//                url: getZipcode,
+//                data: {
+//                    state: stateName,
+//                },
+//                success: function success(response) {
+//                    
+//                    $('#zip_code').prop('disabled', true);
+//                    $('#custom_zipcode').prop('disabled', false);
+//                    $('#custom_zipcode').children('option').remove();
+//                    $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
+//                    $.each(response.zipcodes, function (i, item) {
+//                        $('#custom_zipcode').append($('<option>', {
+//                            value: i,
+//                            text: i
+//                        }));
+//                    });
+//                }
+//            });
+//        }
           if($('#city').val()===""){
                 var getCity = $('#custom_city').attr('data-get_counties');
             $.ajax({
