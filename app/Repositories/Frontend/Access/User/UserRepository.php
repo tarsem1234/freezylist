@@ -15,8 +15,7 @@ use App\Notifications\Frontend\Auth\UserNeedsConfirmation;
 /**
  * Class UserRepository.
  */
-class UserRepository extends BaseRepository
-{
+class UserRepository extends BaseRepository {
 
     /**
      * Associated Repository Model.
@@ -31,8 +30,7 @@ class UserRepository extends BaseRepository
     /**
      * @param RoleRepository $role
      */
-    public function __construct(RoleRepository $role)
-    {
+    public function __construct(RoleRepository $role) {
         $this->role = $role;
     }
 
@@ -41,9 +39,8 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function findByEmail($email)
-    {
-        return $this->query()->where('email', $email)->first();
+    public function findByEmail($email) {
+        return $this->query()->where('email', $email)->where('confirmed', '!=', 0)->first();
     }
 
     /**
@@ -53,8 +50,7 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function findByConfirmationToken($token)
-    {
+    public function findByConfirmationToken($token) {
         return $this->query()->where('confirmation_code', $token)->first();
     }
 
@@ -63,14 +59,12 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function findByPasswordResetToken($token)
-    {
+    public function findByPasswordResetToken($token) {
         foreach (DB::table(config('auth.passwords.users.table'))->get() as $row) {
             if (password_verify($token, $row->token)) {
                 return $this->findByEmail($row->email);
             }
         }
-
         return false;
     }
 
@@ -81,8 +75,7 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function getEmailForPasswordToken($token)
-    {
+    public function getEmailForPasswordToken($token) {
         $rows = DB::table(config('auth.passwords.users.table'))->get();
 
         foreach ($rows as $row) {
@@ -100,8 +93,7 @@ class UserRepository extends BaseRepository
      *
      * @return static
      */
-    public function create(array $data, $provider = false)
-    {
+    public function create(array $data, $provider = false) {
         $user = self::MODEL;
         $user = new $user;
         $user->first_name = $data['first_name'];
@@ -168,8 +160,7 @@ class UserRepository extends BaseRepository
      * @return UserRepository|bool
      * @throws GeneralException
      */
-    public function findOrCreateSocial($data, $provider)
-    {
+    public function findOrCreateSocial($data, $provider) {
         // User email may not provided.
         $user_email = $data->email ?: "{$data->id}@{$provider}.com";
 
@@ -225,8 +216,7 @@ class UserRepository extends BaseRepository
      *
      * @return bool
      */
-    public function confirmAccount($token)
-    {
+    public function confirmAccount($token) {
         $user = $this->findByConfirmationToken($token);
 
         if ($user->confirmed == 1) {
@@ -252,8 +242,7 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function updateProfile($id, $input)
-    {
+    public function updateProfile($id, $input) {
         $user = $this->find($id);
         $user->first_name = $input['first_name'];
         $user->last_name = $input['last_name'];
@@ -292,8 +281,7 @@ class UserRepository extends BaseRepository
      *
      * @return mixed
      */
-    public function changePassword($input)
-    {
+    public function changePassword($input) {
         $user = $this->find(access()->id());
 
         if (Hash::check($input['old_password'], $user->password)) {
@@ -310,8 +298,7 @@ class UserRepository extends BaseRepository
      *
      * @return array
      */
-    protected function getNameParts($fullName)
-    {
+    protected function getNameParts($fullName) {
         $parts = array_values(array_filter(explode(' ', $fullName)));
 
         $size = count($parts);

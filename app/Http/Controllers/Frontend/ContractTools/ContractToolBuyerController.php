@@ -480,13 +480,18 @@ class ContractToolBuyerController extends Controller {
 
     public function sdPostClosingOccupancyAgreementByBuyer() {
         $offerData = Session::get('OFFER');
+        $signature = Signature::where('user_id', Auth::id())
+                ->where('offer_id', $offerData['offer_id'])
+                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'))
+                ->first();
         $offer = SaleOffer::where('id', $offerData['offer_id'])
                         ->with(['property' => function($query) {
                                 $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
                             }, 'signatures' => function($query) use($offerData) {
-                                $query->where('offer_id', $offerData['offer_id'])
-                                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
-                            }])->first();
+                                $query->where('offer_id', $offerData['offer_id']);
+//                                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
+                            }
+                            ])->first();
         $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
                         ->with('saleOffer')->first();
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
@@ -502,7 +507,7 @@ class ContractToolBuyerController extends Controller {
         if ($savedQuestionSellerPostClosing) {
             $currentMortgage = $savedQuestionSellerPostClosing->current_mortgage / 30;
         }
-        return view('frontend.contract_tools.sale.sign_documents.sd_post_closing_occupancy_agreement_by_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer'));
+        return view('frontend.contract_tools.sale.sign_documents.sd_post_closing_occupancy_agreement_by_buyer', compact('savedQuestionSellerPostClosing', 'sellerQuestionnaire', 'days', 'currentMortgage', 'offer','signature'));
     }
 
     public function sdLeadBasedPaintHazardsUpdateByBuyer() {

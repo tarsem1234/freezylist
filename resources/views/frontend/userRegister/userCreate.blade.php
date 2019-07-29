@@ -217,19 +217,55 @@
                                 <h4 class="">Full (Legal) Name:</h4>
                             </div>
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo!empty($user->user_profile->first_name) ? $user->user_profile->first_name : old('first_name') ? old('first_name') : '' ?>"  aria-required="true" required="true" placeholder="First Name">
+                                @php 
+                                if($user->user_profile->first_name)
+                                {
+                                    $firstName = $user->user_profile->first_name;
+                                }
+                                else if(!empty(old('first_name'))){
+                                    $firstName = old('first_name'); 
+                                }
+                                else {
+                                    $firstName ='';
+                                }
+                                @endphp
+                                <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo $firstName; ?>"  aria-required="true" required="true" placeholder="First Name">
                                 @if(count($errors->get('first_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
                                 @endif
                             </div>
+                             @php 
+                                if($user->user_profile->middle_name)
+                                {
+                                    $middle_name = $user->user_profile->middle_name;
+                                }
+                                else if(!empty(old('first_name'))){
+                                    $middle_name = old('middle_name'); 
+                                }
+                                else {
+                                    $middle_name ='';
+                                }
+                                @endphp
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo!empty($user->user_profile->middle_name) ? $user->user_profile->middle_name : old('middle_name') ? old('middle_name') : '' ?>" placeholder="Middle Name" >
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo $middle_name?>" placeholder="Middle Name" >
                                 @if(count($errors->get('middle_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
                                 @endif
                             </div>
+                                 @php 
+                                if($user->user_profile->last_name)
+                                {
+                                    $last_name= $user->user_profile->last_name;
+                                }
+                                else if(!empty(old('last_name'))){
+                                    $last_name = old('last_name'); 
+                                }
+                                else {
+                                    $last_name ='';
+                                }
+                                @endphp
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo!empty($user->user_profile->last_name) ? $user->user_profile->last_name : old('last_name') ? old('last_name') : '' ?>" aria-required="true" required="true" placeholder="Last Name">
+                                <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo $last_name ?>" aria-required="true" required="true" placeholder="Last Name">
                                 @if(count($errors->get('last_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('last_name'))}}</span>
                                 @endif
@@ -241,7 +277,19 @@
                     <div class="form-group">
                         <h4 class="col-md-12">Signature:</h4>
                         <div class="col-md-12">
-                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo!empty($user->user_profile->electronic_signature) ? $user->user_profile->electronic_signature : old('electronic_signature') ? old('electronic_signature') : '' ?>" aria-invalid="false">
+                             @php 
+                                if($user->user_profile->electronic_signature)
+                                {
+                                    $electronic_signature = $user->user_profile->electronic_signature;
+                                }
+                                else if(!empty(old('electronic_signature'))){
+                                    $electronic_signature = old('electronic_signature'); 
+                                }
+                                else {
+                                    $electronic_signature = '';
+                                }
+                                @endphp
+                            <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo $electronic_signature ?>" aria-invalid="false">
                         </div>
                     </div>
                     @if (config('access.captcha.registration'))

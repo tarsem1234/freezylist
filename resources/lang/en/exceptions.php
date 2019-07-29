@@ -76,7 +76,7 @@ return [
 
             'password' => [
                 'change_mismatch' => 'That is not your old password.',
-                'reset_problem' => 'There was a problem resetting your password. Please resend the password reset email.',
+                'reset_problem' => 'There was a problem resetting your password. Please check your registration is complete for reset password.',
             ],
 
             'registration_disabled' => 'Registration is currently closed.',
