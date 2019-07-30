@@ -14,9 +14,9 @@
                         <tbody>
                             <tr>
                                 @if(isset($offer->rent_counter_offers) && count($offer->rent_counter_offers) > 0)
-                                <td> <p><strong>$Rent/Month :</strong> <span> {{$offer->rent_counter_offers->first()->counter_offer_price}} </span></p></td>
+                                <td> <p><strong>$Rent/Month :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}} </span></p></td>
                                 @else
-                                <td> <p><strong>$Rent/Month :</strong> <span> {{$offer->rent_price??"NA"}} </span></p></td>
+                                <td> <p><strong>$Rent/Month :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
                                 @endif
                             </tr>
                             @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
@@ -25,11 +25,11 @@
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Landlord Full Name(s) :</strong><span class=""> 1. {{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
+                                        <strong>Landlord Full Name(s) :</strong><span class="">{{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
 
                                             @if(isset($landlordSigners))
                                             @foreach($landlordSigners as $key=>$sign)
-                                            <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="{!! $key+2 . ". "!!}">{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
                                             @endforeach
                                             @endif
 
@@ -42,11 +42,11 @@
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Tenant Full Name(s) :</strong><span class=""> 1. {{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
+                                        <strong>Tenant Full Name(s) :</strong><span class="">{{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
 
                                             @if(isset($tenantSigners))
                                             @foreach($tenantSigners as $key=>$sign)
-                                            <span class="">{!! $key+2 . ". "!!}{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="{!! $key+2 . ". "!!}">{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
                                             @endforeach
                                             @endif
 

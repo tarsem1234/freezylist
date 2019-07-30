@@ -48,9 +48,13 @@ class ContractToolTenantController extends Controller
 
         $tenantQuestionnaire = TenantQuestionnaire::where('user_id', Auth::id())
                 ->where('rent_offer_id', $offerSession['offer_id'])->first();
+         
+        // Used while sending the property id in email for adding new signer.
+        $getProperty = RentOffer::select('property_id')->where('id', $offerSession['offer_id'])
+                ->first();
 
         return view('frontend.contract_tools.rent.buyer.add_signers_contract_rent_tenant',
-            compact('signers', 'tenantQuestionnaire'));
+            compact('signers', 'tenantQuestionnaire','getProperty'));
     }
 
     public function saveAddSignersContractRentTenant(TenantQuestionnaireRequest $request)
@@ -541,23 +545,141 @@ class ContractToolTenantController extends Controller
         return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
-    private function _savesignature($request, $offerArray, $ip, $signature,
+    private function _savesignature($request, $offerArray, $type1,$ip, $signature,
                                     $type)
     {
-        $signatureNew                 = new RentSignature;
-        $signatureNew->offer_id       = $offerArray['offer_id'];
-        $signatureNew->user_id        = Auth::id();
-        $signatureNew->signature_type = $type;
-        $signatureNew->ip             = $ip;
-        $signatureNew->signature      = $signature->user_profile->electronic_signature;
+//      ****************************************************
+        $customArray1 = array();
+        $cosellerArray = array();
+        $cobuyerArray = array();
+        $coseller = array();
+        $cobuyer = array();
+        $customArray2 = array();
 
-        if ($signatureNew->save()) {
+        $offer = RentOffer::where('id', $offerArray['offer_id'])
+                        ->whereHas('property', function($query) {
+                            $query->where('property_type', config('constant.inverse_property_type.Rent'));
+                        })->with(['property', 'landlordQuestionnaire', 'tenantQuestionnaire',
+                ])->first();
+        $existSignature = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', Auth::id())->first();
+//        dd($existSignature);
+        $buyersellerArray = array($offer->buyer_id, $offer->owner_id);
+//       create array for buyer and seller
+        foreach ($buyersellerArray as $val) {
+            if ($val == $offer->owner_id) {
+                $type = '2';
+                $affix_status = '0';
+                $signature_type = 7;
+            } elseif ($val == $offer->buyer_id) {
+                $type = '1';
+                $affix_status = '1';
+                $signature_type = $type1;
+            }
+            if (!empty($existSignature)) {
+                $fullName = $existSignature->fullname;
+                $getsignature = $existSignature->signature;
+            } else {
+                $user = User::where('id', $val)
+                                ->with('user_profile')->first();
+                $fullName = getFullName($user);
+                $getsignature = $user->user_profile['electronic_signature'];
+            }
 
-            return response(['success' => true, 'signature' => $signatureNew],
-                200);
+            $customArray1[] = array('id' => (int) $val, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
         }
 
-        return response(['success' => false], 500);
+        if ($offer->landlordQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->landlordQuestionnaire->partners)) {
+            $coseller = explode(',', $offer->landlordQuestionnaire->partners);
+        }
+        if ($offer->tenantQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->tenantQuestionnaire->partners)) {
+
+            $cobuyer = explode(',', $offer->tenantQuestionnaire->partners);
+        }
+        // create array for cobuyer and coseller
+        $cobuyerseller = array_merge($coseller, $cobuyer);
+
+        if (!empty($cobuyerseller)) {
+            foreach ($cobuyerseller as $seller) {
+                if (in_array($seller, $coseller)) {
+                    $type = "4";
+                    $affix_status = '0';
+                    $signature_type = 7; //not exist in any type
+                } elseif (in_array($seller, $cobuyer)) {
+                    $type = "3";
+                    $affix_status = '0';
+                    $signature_type = 7;
+                }
+                if (!empty($existSignature)) {
+                    $fullName = $existSignature->fullname;
+                    $getsignature = $existSignature->signature;
+                } else {
+                    $user = User::where('id', $seller)
+                                    ->with('user_profile')->first();
+                    $fullName = getFullName($user);
+                    $getsignature = $user->user_profile['electronic_signature'];
+                }
+                $customArray2[] = array('id' => (int) $seller, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
+            }
+        }
+        //combine buyer,seller,cobuyer,coseller for saving in users conditional table
+        $customSignatureArray = array_merge($customArray1, $customArray2);
+
+//        **************************************************************
+         if (!empty($existSignature)) {
+//            dd($existSignature);
+            if ($existSignature->signature_type == 7) {
+
+                $result = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', $existSignature->user_id)->where('signature_type', 7)->update(['affix_status' => 1, 'signature_type' => $type1]);
+            } else {
+                $customsignature = new RentSignature;
+                $customsignature->offer_id = $existSignature->offer_id;
+                $customsignature->user_id = Auth::id();
+                $customsignature->type = $existSignature->type;
+                $customsignature->fullname = $existSignature->fullname;
+                $customsignature->signature = $existSignature->signature;
+                $customsignature->signature_type = $type1;
+                $customsignature->affix_status = 1;
+                $customsignature->ip = $ip;
+                $result = $customsignature->save();
+            }
+        } else {
+            foreach ($customSignatureArray as $signatureArray) {
+                $customsignature = new RentSignature;
+                $customsignature->offer_id = $offerArray['offer_id'];
+                $customsignature->user_id = $signatureArray['id'];
+                $customsignature->type = $signatureArray['type'];
+                $customsignature->fullname = $signatureArray['full_name'];
+                $customsignature->signature = $signatureArray['signature'];
+                $customsignature->signature_type = $signatureArray['signature_type'];
+                $customsignature->affix_status = $signatureArray['affix_status'];
+                $customsignature->ip = $ip;
+                $result = $customsignature->save();
+            }
+        }
+        if(!empty($result)){
+            //get signature data corresponding 
+            $getSignatureData = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', Auth::id())->where('signature_type', '=', $type1)->first();
+            return response(['success' => true, 'signature' => $getSignatureData],
+                200);
+        }
+        else{
+               return response(['success' => false], 500);
+        }
+        
+//        $signatureNew                 = new RentSignature;
+//        $signatureNew->offer_id       = $offerArray['offer_id'];
+//        $signatureNew->user_id        = Auth::id();
+//        $signatureNew->signature_type = $type;
+//        $signatureNew->ip             = $ip;
+//        $signatureNew->signature      = $signature->user_profile->electronic_signature;
+//
+//        if ($signatureNew->save()) {
+//
+//            return response(['success' => true, 'signature' => $signatureNew],
+//                200);
+//        }
+//
+//        return response(['success' => false], 500);
     }
 
     public function disclaimerSignatureRent(Request $request)
@@ -575,7 +697,7 @@ class ContractToolTenantController extends Controller
         $type      = config('constant.inverse_signature_type_rent.property disclaimer');
         $signature = User::where('id', Auth::id())->first();
 
-        return $this->_savesignature($request, $offerArray, $ip, $signature,
+        return $this->_savesignature($request, $offerArray,$type,$ip, $signature,
                 $type);
     }
 
@@ -594,7 +716,7 @@ class ContractToolTenantController extends Controller
         $type      = config('constant.inverse_signature_type_rent.rent agreement');
         $signature = User::where('id', Auth::id())->first();
 
-        return $this->_savesignature($request, $offerArray, $ip, $signature,
+        return $this->_savesignature($request, $offerArray, $type,$ip, $signature,
                 $type);
     }
 
@@ -613,7 +735,7 @@ class ContractToolTenantController extends Controller
         $type      = config('constant.inverse_signature_type_rent.lead based');
         $signature = User::where('id', Auth::id())->first();
 
-        return $this->_savesignature($request, $offerArray, $ip, $signature,
+        return $this->_savesignature($request, $offerArray, $type,$ip, $signature,
                 $type);
     }
     public function signOffersRentTenantPartner($id)

@@ -73,7 +73,7 @@ class OfferController extends Controller {
             }
 
             if ($data['type'] == config('constant.property_type.2') && Auth::id() != $existigProperty->user_id) {
-                if(SaleOffer::where('property_id', $existigProperty->id)
+                if (SaleOffer::where('property_id', $existigProperty->id)
                                 ->where('sender_id', Auth::id())
                                 ->where(function($saleQuery) {
                                     $saleQuery->orWhere('status', config('constant.inverse_offer_status.pending'))
@@ -139,7 +139,7 @@ class OfferController extends Controller {
     }
 
     private function _saveSaleOffer($data, $existigProperty, $senderData, $ownerData) {
-        
+
         $offer = new SaleOffer();
 
         $offer->tentative_offer_price = $data['tentative_offer_price'];
@@ -268,9 +268,13 @@ class OfferController extends Controller {
     }
 
     public function viewSentOfferRent(Request $request) {
-        if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
-                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view.'); 
-             }
+            if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+            if ($request->owner_id == Auth::id()) {
+                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
+            } else {
+                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
+            }
+        }
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -279,12 +283,11 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                     {
                         $query->latest();
-                    }, 'rentSignatures' => function($signQuery) {
-                        $signQuery->where('user_id', Auth::id())
-                                ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
-                    }, 'landlord' => function($landlordQuery) {
+                    },
+                            'rentSignatures',
+                     'landlord' => function($landlordQuery) {
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
@@ -388,9 +391,9 @@ class OfferController extends Controller {
 
     public function viewSentOffer(Request $request) {
         //$partners = [];
-        if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
-                return redirect()->back()->withFlashDanger('Property not found.'); 
-             }
+        if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+            return redirect()->back()->withFlashDanger('Property is deleted or inactive by seller .');
+        }
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -500,10 +503,13 @@ class OfferController extends Controller {
      * @return type
      */
     public function viewRecievedOffer(Request $request) {
-//        dd($request);
-         if (Property::where('id',$request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
-                return redirect()->back()->withFlashDanger('Property not found.'); 
-             }
+        if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+            if ($request->owner_id == Auth::id()) {
+                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
+            } else {
+                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
+            }
+        }
         $offer_id = $request->offer_id;
         $message = NULL;
         $downloadButton = FALSE;
@@ -979,15 +985,15 @@ class OfferController extends Controller {
             if (!empty($saleOffer)) {
 //                dd($saleOffer);
                 if ($saleOffer->owner_id == $saleOffer->sale_counter_offers->first()->user_id) {
-                    $type ='sent';
-                   
+                    $type = 'sent';
+
                     $profile = getPartnerProfile($saleOffer->sender_id);
                 } else {
-                    $type ='recieved';
+                    $type = 'recieved';
                     $profile = getPartnerProfile($saleOffer->owner_id);
                 }
 //                dd($profile);
-                $this->_offerCounterEmail($saleOffer, $profile, $propertyType,$counterOffer->counter_offer_price,$type);
+                $this->_offerCounterEmail($saleOffer, $profile, $propertyType, $counterOffer->counter_offer_price, $type);
             }
             return redirect()->back()->withFlashMessage('Your offer has been sent.');
         }
@@ -1054,7 +1060,7 @@ class OfferController extends Controller {
             'owner_id' => $offer->owner_id]);
         $propertyLink = route('frontend.propertyDetails', $offer->property_id);
 
-    $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
+        $emailBody = "Hello " . $ownerName . "! Your Counter offer has accepted on sale property by" . $sender . "on your" . $propertyLink . " To view offer click here." . $viewOfferLink;
         $emailSubject = "Freezylist : Counter Offer Acceptance.";
 
         try {
@@ -1188,26 +1194,26 @@ class OfferController extends Controller {
                         ->first();
     }
 
-    private function _offerCounterEmail($offer, $profile, $propertyType,$counterPrice,$type) {
+    private function _offerCounterEmail($offer, $profile, $propertyType, $counterPrice, $type) {
 //        dd($offer);
         $sender = getFullName(Auth::user());
         $to = $profile->email;
         $ownerName = getFullName($profile);
-        $viewOfferLink = route('frontend.'.$type.'.view.offer', ['offer_id' => $offer->id,
+        $viewOfferLink = route('frontend.' . $type . '.view.offer', ['offer_id' => $offer->id,
             'type' => $propertyType,
             'property_id' => $offer->property_id,
             'owner_id' => $offer->owner_id]);
         $propertyLink = route('frontend.propertyDetails', $offer->property_id);
 
-        $emailBody = "Hello " . $ownerName .','. $sender. "! has counter the offer price $$counterPrice on sale property " . $propertyLink . " To view offer click here." . $viewOfferLink;
-  
+        $emailBody = "Hello " . $ownerName . ',' . $sender . "! has counter the offer price $$counterPrice on sale property " . $propertyLink . " To view offer click here." . $viewOfferLink;
+
         $emailSubject = "Freezylist : Send Counter Offer";
 
         try {
             Mail::send('frontend.offer.send_counter_offer_mail', ['viewOfferLink' => $viewOfferLink,
                 'propertyLink' => $propertyLink,
                 'ownerName' => $ownerName,
-                'counterPrice'=>$counterPrice,
+                'counterPrice' => $counterPrice,
                 'sender' => $sender], function($mg) use($to, $emailSubject) {
                 $mg->to($to)->subject($emailSubject);
             });

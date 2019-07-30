@@ -19,8 +19,8 @@
                         echo getFullName($offer->tenant);
                     }
                     ?>" readonly="readonly">
-                    <label>TENANT SIGNATURE:</label>
-                    <input class="form-control intro" id="sd-tenant-signature-{{ $offer->buyer_id+7 }}" readonly="readonly" value="<?php
+                    <label>TENANT SIGNATURE :</label>
+                    <input class="form-control intro buyer-frst-sign" id="sd-tenant-signature-{{ $offer->buyer_id+7 }}" readonly="readonly" value="<?php
                     if(isset($offer->rentSignatures) && count($offer->rentSignatures)>0){
                         foreach($offer->rentSignatures as $tenantSignature) {
                             if($tenantSignature->user_id == $offer->buyer_id) {
@@ -29,6 +29,7 @@
                                     }
                                 }
                                 } ?>" style="color:#ff0000;">
+                    <span class="error buyer-sign-error">Please fill this field</span>
                     <!-- signature-modal -->
                     @if(Auth::id() == $offer->tenant->id && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
                     <div class="signature">
@@ -76,7 +77,7 @@
 
 
                         <label>TENANT SIGNATURE:</label>
-                        <input id="sd-tenant-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value=" <?php
+                        <input id="sd-tenant-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value="<?php
                         if(isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
                             foreach($offer->rentSignatures as $partnerSigns){
 //                        dump($partnerSigns);
@@ -87,6 +88,7 @@
                             }
                         }
                         ?>"  style="color:#ff0000;">
+                        <span class="error buyer-sign-error">Please fill this field</span>
                         <!-- signature-modal -->
                         @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
                         <div class="signature">
@@ -140,7 +142,7 @@
                     }
                     ?>" readonly="readonly">
                     <label>LANDLORD SIGNATURE:</label>
-                    <input class="form-control intro" id="sd-tenant-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php if(isset($offer->rentSignatures) && count($offer->rentSignatures)>0){
+                    <input class="form-control intro seller-frst-sign" id="sd-tenant-signature-{{$offer->owner_id+7 }}" readonly="readonly" value="<?php if(isset($offer->rentSignatures) && count($offer->rentSignatures)>0){
                         foreach($offer->rentSignatures as $landlordSignature) {
                             if($landlordSignature->user_id == $offer->owner_id) {
                                 echo $landlordSignature->signature;
@@ -148,6 +150,7 @@
                                     }
                                 }
                             } ?>"  style="color:#ff0000;">
+                    <span class="error seller-sign-error">Please fill this field</span>
                     @if(Auth::id() == $offer->landlord->id && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
                     <div class="signature">
                         <button type="button" class="btn btn-info btn-lg signature-button" data-toggle="modal" data-target="#myModal-{{ $offer->owner_id+7 }}">Affix Signature</button>
@@ -194,7 +197,7 @@
                 }
                 ?> " readonly="readonly">
                 <label>LANDLORD SIGNATURE:</label>
-                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value="<?php
+                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value="<?php
                         if(isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
                             foreach($offer->rentSignatures as $landlordPartnerSigns){
 //                        dump($partnerSigns);
@@ -205,6 +208,7 @@
                             }
                         }
                         ?>"  style="color:#ff0000;">
+                <span class="error seller-sign-error">Please fill this field</span>
                 <!-- signature-modal -->
                 @if(Auth::id() == $partner && !in_array(Auth::id(), array_column($offer->rentSignatures->toArray(), 'user_id')))
                 <div class="signature">

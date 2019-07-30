@@ -198,8 +198,11 @@
                         <div class="add-signers-form" style="display:none;">
                             <div class="panel panel-default panel-body">
                                 <div class="panel-heading"><span class="black-text">Add </span>New Signers</div>
+                                <div class="custom_errors"></div>
+                                <span>Be advised, it is recommended that the 'Co-signers confirm their account & information as soon as possible, to prevent inaccurate contract information.</span>
                                 {{ Form::open(['route' => 'frontend.signer.store','id'=>'addSigner', 'method'=>'post', 'class' => 'form-horizontal']) }}
                                 <div id="usersignup-form">
+
                                     <div class="form-group">
                                         <div class="col-sm-12">
                                             <label for="inputEmail3" class="control-label">Name</label>
@@ -211,6 +214,20 @@
                                             <label for="inputEmail3" class="control-label">Email</label>
                                             <input type="text" class="form-control" placeholder="Please enter email" id="email" name="email" aria-required="true" required>
                                             <div id="emailInfo" align="left"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"> 
+                                        <div class="col-sm-12 col-xs-12">
+                                            <label class="control-label">Full (Legal) Name:</label>
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="" aria-required="true" required="true" placeholder="First Name">
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="mname" name="middle_name" value="" placeholder="Middle Name">
+                                        </div>
+                                        <div class="col-sm-4 col-xs-12">
+                                            <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true" placeholder="Last Name">
                                         </div>
                                     </div>
                                     <div class="signer-buttons btns-green-blue">
@@ -311,19 +328,29 @@ $(document).ready(function () {
         $(".add-signers-form").hide();
     });
 
-    $("#newSigner").click(function (e) {
+     $("#newSigner").click(function (e) {
         e.preventDefault();
-        var name = $('#signer_name').val(),
-                email = $('#email').val();
+        $('#newSigner').prop('disabled', true);
+        var name = $('#signer_name').val();
+        var email = $('#email').val();
+        var firstname = $('#fname').val();
+        var middlename = $('#mname').val();
+        var lastname = $('#lname').val();
         $.ajax({
             type: 'POST',
             dataType: 'json',
             data: {
                 name: name,
-                email: email
+                email: email,
+                first_name: firstname,
+                middle_name: middlename,
+                last_name: lastname,
+                property_id:<?php echo $getProperty->property_id ?>
             },
             url: "{{route('frontend.contractToolSigner')}}",
             success: function (data) {
+                swal("Success", 'Signer added successfully!', "success");
+                $('#newSigner').prop('disabled', false);
                 var option = '';
                 $.each(data.signers, function (i, invited) {
                     option += '<option value="' + invited.invited_users.id + '">' + invited.invited_users.email + '</option>';
@@ -332,10 +359,28 @@ $(document).ready(function () {
                 $('#addSigner')[0].reset();
             },
             error: function (data) {
-                swal("Oops", "We couldn't connect to the server!", "error");
+                var errors = data.responseJSON; //this will get the errors response data.
+                errorsHtml = '<div class="custom_alert"><ul>';
+
+                $.each(errors, function (key, value) {
+                    errorsHtml += '<li>' + value[0] + '</li>'; //showing only the first error.
+                });
+                errorsHtml += '</ul></div>';
+                console.log(data);  
+                $('#newSigner').prop('disabled', false);
+
+                if (data.responseJSON.message) {
+                    swal("Oops", data.responseJSON.message, "error");
+                } else {
+                       swal({
+                        html: true,
+                        type: 'error',
+                        title: 'Oops...',
+                        text: errorsHtml,
+                    });
+                }
             }
         });
-
 
     });
 

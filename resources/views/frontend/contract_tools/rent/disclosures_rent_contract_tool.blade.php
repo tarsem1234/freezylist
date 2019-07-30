@@ -3640,6 +3640,8 @@ $(document).ready(function () {
     });
     $('#datetimepicker').datetimepicker({
          maxDate: new Date(),
+         format: 'Y-m-d',
+         timepicker: false,
     });
 
     $("#Fireplace").click(function () {

@@ -13,9 +13,9 @@
                         <tbody>
                             <tr>
                                 <?php if (count($offer->rent_counter_offers) > 0) { ?>
-                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span>{{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
+                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}}</span></p></td>
                                 <?php } else { ?>
-                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span>{{  $offer->rent_price??"NA" }} </span></p></td>
+                                    <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
                                 <?php } ?>
 
                             </tr>

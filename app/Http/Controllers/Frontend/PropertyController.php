@@ -225,8 +225,9 @@ class PropertyController extends Controller {
         }
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
     }
+
     //get zipcode using state id
-      public function getZipCodes(Request $request) {
+    public function getZipCodes(Request $request) {
         if ($request->state) {
             $state = State::where('state', $request->state)->first();
 //            if ($request->county && !County::where('county', $request->county)->exists() && $state) {
@@ -240,9 +241,9 @@ class PropertyController extends Controller {
         }
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
     }
-    
+
     //get cities using state id
-       public function getCities(Request $request) {
+    public function getCities(Request $request) {
         if ($request->state) {
             $state = State::where('state', $request->state)->first();
 //            if ($request->county && !County::where('county', $request->county)->exists() && $state) {
@@ -256,7 +257,6 @@ class PropertyController extends Controller {
         }
         return response(['message' => 'Something went wrong.', 'success' => false], 500);
     }
-    
 
     public function stateRelatedDataSearch(Request $request) {
         if ($request->state_id) {
@@ -756,20 +756,20 @@ class PropertyController extends Controller {
 
     private function _propertyAddress($data) {
         $state = State::where('state', $data['state'])->first(['id']);
-       
+
         //Patterns are created as we face problem with the city while getting from google api some cities exist in database with minor changes like -,_ etc in name so we have created the pattern for matching
-        
+
         $cityPattern1 = str_replace(' ', '_', $data['city']);
         $cityPattern2 = str_replace(' ', '-', $data['city']);
         $cityPattern3 = str_replace('', '-', strtolower($data['city']));
         $city = City::where('state_id', $state->id)
-                ->where(function($query) use($data,$cityPattern1,$cityPattern2,$cityPattern3){
-                   $query->where('city', $data['city'])
-                         ->orWhere('id',$data['city'])  
-                        ->orWhere('city', $cityPattern1)
-                        ->orWhere('city', $cityPattern2)
-                        ->orWhere('city', $cityPattern3);
-                })->first();
+                        ->where(function($query) use($data, $cityPattern1, $cityPattern2, $cityPattern3) {
+                            $query->where('city', $data['city'])
+                            ->orWhere('id', $data['city'])
+                            ->orWhere('city', $cityPattern1)
+                            ->orWhere('city', $cityPattern2)
+                            ->orWhere('city', $cityPattern3);
+                        })->first();
         $county = County::where('id', $data['county'])->where('state_id', $state->id)->first();
 
         $zipCode = ZipCode::where('zipcode', $data['zip'])->where('state_id', $state->id)->first();
@@ -796,7 +796,7 @@ class PropertyController extends Controller {
 
         return [
             'state_id' => $state->id,
-            'city_id'   => !empty($city->id)?$city->id:'',
+            'city_id' => !empty($city->id) ? $city->id : '',
             'county_id' => $county->id,
             'zip_code_id' => $zipCode->id
         ];
@@ -1120,11 +1120,11 @@ class PropertyController extends Controller {
         } else if ($request->military_location && $request->radius) {
             $search->selectRaw("id,street_address,price,lease_term,townhouse_apt,state_id,property_type,latitude,longitude, {$haversine} AS distance")
                     ->whereRaw("{$haversine} < ?", [$request->radius]);
-        }else if ($request->county && !$request->radius) {
+        } else if ($request->county && !$request->radius) {
             $search->where('county_id', $request->county);
         } else if ($request->county && $request->radius) {
             if ($rent) {
-                return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data ]);
+                return view('frontend.property.rent_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
             }
             return view('frontend.property.sale_search_view', ['search' => [], 'states' => $states, 'data' => $data]);
         }
@@ -1308,10 +1308,9 @@ class PropertyController extends Controller {
     }
 
     public function propertyDetails($id, $type = "") {
-            if (Property::where('user_id',Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()){
-                return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.'); 
-             }
-            elseif (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
+        if (Property::where('user_id', Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+            return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
+        } elseif (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
             $property = Property::where('id', $id)
                             ->whereHas('user')
                             ->with(['user', 'saleOffer', 'rentOffer', 'favorites', 'architechture',
@@ -1333,11 +1332,10 @@ class PropertyController extends Controller {
 
             return view("frontend.property.details", ['property' => $property, 'schools' => $schools, 'state' => $state, 'schoolDistrict' => $schoolDistrict,
                 'county' => $county, 'city' => $city, 'zipCode' => $zipCode, 'additional_information' => $additional_information]);
-        } 
-        else {
-                  return redirect()->back()->withFlashDanger('Property not found.');
-             }
+        } else {
+            return redirect()->back()->withFlashDanger('Property not found.');
         }
+    }
 
     public function vacationDetails($id) {
         if (VacationProperty::find($id)) {
@@ -1555,14 +1553,15 @@ class PropertyController extends Controller {
     /*
      * Function Name:ChangePropertyStatus 
      * Created By: Charu Anand 11-june-2019
-     * Desc: Change the property status to availabel and not available     
+     * Desc: Change the property status to available and not available     
      */
 
-    public function changePropertyStatus($id) {
-    
+    public
+            function changePropertyStatus($id) {
+
         if (!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
             if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Unavailable')])) {
-                           return redirect()->route('frontend.property.salesList')->with('flash_success', 'Property Deactivated successfully.');
+                return redirect()->route('frontend.property.salesList')->with('flash_success', 'Property Deactivated successfully.');
             }
         }
         return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');

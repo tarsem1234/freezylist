@@ -49,8 +49,13 @@ class ContractToolLandlordController extends Controller
         $landlordQuestionnaire = LandlordQuestionnaire::where('user_id',
                     Auth::id())
                 ->where('offer_id', $offerSession['offer_id'])->first();
+        
+         // Used while sending the property id in email for adding new signer.
+        $getProperty = RentOffer::select('property_id')->where('id', $offerSession['offer_id'])
+                ->first();
+
         return view('frontend.contract_tools.rent.questions_to_landlord',
-            compact('signers', 'landlordQuestionnaire'));
+            compact('signers', 'landlordQuestionnaire','getProperty'));
     }
 
     public function addSignersContractRentLandlord()

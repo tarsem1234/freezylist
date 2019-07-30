@@ -29,9 +29,9 @@
                     <tbody>
                         <tr>
                             <?php if (count($offer->rent_counter_offers) > 0) { ?>
-                                <td><p><strong>Tentative Rent/Month Price Offer : :</strong> <span>{{  $offer->rent_counter_offers->first()->counter_offer_price }}</span></p></td>
+                            <td><p><strong>Tentative Rent/Month Price Offer :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}}</span></p></td>
                             <?php } else { ?>
-                                <td><p><strong>Tentative Rent/Month Price Offer : </strong> <span> {{  $offer->rent_price??"NA" }} </span></p></td>
+                            <td><p><strong>Tentative Rent/Month Price Offer :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
                             <?php } ?>
                         </tr>
                         <tr>
@@ -130,7 +130,7 @@
                                     <td>
                                         <p><strong>COUNTER OFFER PRICE :</strong><span class="money">{{ $off->counter_offer_price??"" }}</span>
                                             <span class="date">
-                                                {{ date("H:i:s", strtotime($off->created_at)) }} / {{date("d F Y", strtotime($off->created_at))}}
+                                             {{date("d F Y", strtotime($off->created_at))}}
                                             </span>
                                             @if($off->user_id == Auth::id())
                                             <span class="pull-right">
@@ -176,7 +176,7 @@
                                 <td>
                                     <p><strong>COUNTER OFFER PRICE :</strong><span class="money">{{round($offer->tentative_offer_price??"")}}</span>
                                         <span class="date">
-                                            {{ date("H:i:s", strtotime($offer->created_at)) }} / {{date("d F Y", strtotime($offer->created_at))}}
+                                            {{date("d F Y", strtotime($offer->created_at))}}
                                         </span>
                                         @if($offer->sender_id == Auth::id())
                                         <span class="pull-right">
@@ -210,8 +210,10 @@
             $('#buyer_counter-offer').toggle();
         });
     });
-
-
     $('.money').mask('000,000,000,000,000', {reverse: true});
+    $('#toggleclose').click(function () {
+        $('#offer_price').val('');
+        $('#buyer_counter-offer').hide();
+        });
 </script>
 @endsection

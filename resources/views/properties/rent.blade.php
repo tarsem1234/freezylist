@@ -485,7 +485,7 @@
                                 <div class="col-lg-12">
                                     <div class="formField form-group">
                                         <h4>Total rooms (Kitchen, Bathrooms, Living Areas, and Bedrooms)?</h4>
-                                        <input type="text" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" class="form-control">
+                                        <input type="number" value="{{ $property->architechture->total_rooms ??'' }}" name="total_rooms" id="total_rooms" maxlength="3" class="form-control">
                                     </div>
                                 </div>
                                 <!--------------------------------->
@@ -493,7 +493,7 @@
                                     <div class="col-lg-12">
                                         <div class="formField form-group">
                                             <h4>Number of Stories (Basement, 1st Floor, 2nd Floor, 3rd Floor, etc.)?</h4>
-                                            <input type="text" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" class="form-control">
+                                            <input type="number" id="text-form-input" value="{{ $property->architechture->stories ??'' }}" name="no_of_stories" maxlength="3" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -501,8 +501,8 @@
                                 <div class="">
                                     <div class="col-lg-12">
                                         <div class="formField form-group">
-                                            <h4>Capacity of Garage (1 Car, 2 Car, etc.)?</h4>
-                                            <input type="text" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control">
+                                            <h4>Capacity of Garage (Enter number of cars it can accommodate)?</h4>
+                                            <input type="number"  maxlength="2" id="capacity_of_garage" value="{{ $property->architechture->garage_capacity ??'' }}" name="capacity_of_garage" class="form-control">
                                         </div>
                                     </div>
                                 </div>
