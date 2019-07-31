@@ -45,9 +45,9 @@
                                                             <tr>
                                                                 <td>{{ getFullName($offer->sent_offer_user) }}</td>
                                                                 <?php if(count($offer->rent_counter_offers) > 0) { ?>
-                                                                <td><?php echo $offer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                                <td><span class="money"><?= round($offer->rent_counter_offers->first()->counter_offer_price)?></span></td>
                                                                 <?php } else {?>
-                                                                <td>{{ $offer->rent_price??"NA" }}</td>
+                                                                <td><span class="money">{{round($offer->rent_price)??"NA"}}</span></td>
                                                                 <?php } ?>
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
                                                                 <td>{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
@@ -92,9 +92,9 @@
                                                             <tr>
                                                                 <td>{{ getFullName($offer->property_sender_user) }}</td>
                                                                 <?php if(count($offer->sale_counter_offers) > 0) { ?>
-                                                                <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                                <td><span class="money"><?php echo round($offer->sale_counter_offers->first()->counter_offer_price); ?></td>
                                                                 <?php } else { ?>
-                                                                <td>{{ $offer->tentative_offer_price??"NA" }}</td>
+                                                                <td><span class="money">{{round($offer->tentative_offer_price)??"NA" }}</span></td>
                                                                 <?php } ?>
 
                                                                 <td>{{date("d F Y", strtotime($offer->created_at))}}</td>

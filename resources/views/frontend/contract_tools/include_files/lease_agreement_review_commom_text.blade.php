@@ -7,7 +7,8 @@
         <div class="col-md-12">
             <div class="first-child">
                 <h5 class="first-child">THIS LEASE (the 'Lease') dated:</h5>
-                <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? $offer->rentAgreement->created_at : date('Y-m-d') }}" readonly="readonly">
+                
+                <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? date('Y-m-d', strtotime($offer->rentAgreement->created_at)) : date('Y-m-d') }}" readonly="readonly">
             </div>
             <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
@@ -201,8 +202,8 @@
     <div class="form-group">
         <div class="col-md-12">
             <h4>Rent </h4>
-            <p> Subject to the provisions of this Lease, the rent for the Premises is $
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="${{$offer->rent_price??""}}" readonly="readonly"></span>
+            <p> Subject to the provisions of this Lease, the rent for the Premises is 
+            <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{round($offer->rent_price)??""}}" readonly="readonly"></span>
             per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
         </div><!--col-md-12-->
     </div>
@@ -210,8 +211,8 @@
         <div class="col-md-12">
             <h4>Security/Damage Deposit</h4>
             <p>
-                The Security Deposit of $
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
+                The Security Deposit of
+            <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
             is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of
             <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
             </p>

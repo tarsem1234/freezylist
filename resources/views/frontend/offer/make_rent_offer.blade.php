@@ -244,9 +244,10 @@ $(function () {
         $("#other").toggle();
     });
 
-//    $.datetimepicker.setLocale('pt-BR');
     $('#datetimepicker').datetimepicker({
-        minDate: 0
+        minDate : 0,
+        timepicker :false,
+        format:'Y-m-d',
     });
 });
 

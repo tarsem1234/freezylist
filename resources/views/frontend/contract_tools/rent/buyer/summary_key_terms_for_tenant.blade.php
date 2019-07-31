@@ -16,9 +16,9 @@
                         <tbody>
                             <tr>
                                 @if(isset($offer->rent_counter_offers) && count($offer->rent_counter_offers) > 0)
-                                <td> <p><strong>$Rent/Month :</strong> <span> {{$offer->rent_counter_offers->first()->counter_offer_price}} </span></p></td>
+                                <td> <p><strong>Rent/Month :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}} </span></p></td>
                                 @else
-                                <td> <p><strong>$Rent/Month :</strong> <span> {{$offer->rent_price}} </span></p></td>
+                                <td> <p><strong>Rent/Month :</strong> <span class="money">{{round($offer->rent_price)}} </span></p></td>
                                 @endif
                             </tr>
 
@@ -67,7 +67,7 @@
                                 <td><p><strong>City, State, Zip :</strong> <span>{{getCityName($offer->property->city_id)}}, {{findState($offer->property->state_id)}}, {{findZipCode($offer->property->zip_code_id)}}</span></p></td>
                             </tr>
                             <tr>
-                                <td><p><strong>Security Deposit Required :</strong> <span>{{$offer->landlordQuestionnaire->security_deposit??"NA"}}</span></p></td>
+                                <td><p><strong>Security Deposit Required :</strong> <span class="money">{{round($offer->landlordQuestionnaire->security_deposit)??"NA"}}</span></p></td>
                             </tr>
                             <tr>
                                 <td><p><strong>Lease Term :</strong><span>{{ $offer->lease_term??"NA" }}</span></p></td>

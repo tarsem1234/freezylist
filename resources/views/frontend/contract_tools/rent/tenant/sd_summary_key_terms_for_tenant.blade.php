@@ -14,9 +14,9 @@
                         <tbody>
                             <tr>
                                 @if(isset($offer->rent_counter_offers) && count($offer->rent_counter_offers) > 0)
-                                <td> <p><strong>$Rent/Month :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}} </span></p></td>
+                                <td> <p><strong>Rent/Month :</strong> <span class="money">{{round($offer->rent_counter_offers->first()->counter_offer_price)}} </span></p></td>
                                 @else
-                                <td> <p><strong>$Rent/Month :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
+                                <td> <p><strong>Rent/Month :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
                                 @endif
                             </tr>
                             @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))

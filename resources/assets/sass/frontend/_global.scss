@@ -509,3 +509,7 @@ tr.parent_last_child {
     margin-bottom: 20px;
 }
 
+span.money:before {
+    content: '$';
+}
+

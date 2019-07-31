@@ -29,9 +29,9 @@
                     <tbody> 
                         <tr>
                             <?php if (count($offer->sale_counter_offers) > 0) { ?>
-                                <td><p><strong>Offer Price :</strong> <span class="money">{{  round($offer->sale_counter_offers->first()->counter_offer_price) }}</span></p></td>
+                                <td><p><strong>Offer Price :</strong> <span class="money">{{round($offer->sale_counter_offers->first()->counter_offer_price) }}</span></p></td>
                             <?php } else { ?>
-                                <td><p><strong>Offer Price :</strong> <span class="money">{{  round($offer->tentative_offer_price)??"NA" }} </span></p></td>
+                                <td><p><strong>Offer Price :</strong> <span class="money">{{round($offer->tentative_offer_price)??"NA" }} </span></p></td>
                             <?php } ?>
                         </tr>
                         <tr>

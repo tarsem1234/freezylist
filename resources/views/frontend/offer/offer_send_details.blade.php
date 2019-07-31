@@ -45,12 +45,12 @@
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
                                                              <?php if(count($offer->rent_counter_offers) > 0) { ?>
-                                                            <td><?php echo $offer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <td><span class="money"><?php echo round($offer->rent_counter_offers->first()->counter_offer_price) ?></span></td>
                                                             <?php } else { ?>
-                                                            <td>{{ $offer->rent_price??"NA" }}</td>
+                                                            <td><span class="money">{{round($offer->rent_price)??"NA" }}</span></td>
                                                             <?php } ?>
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>
-                                                            <td class="approved">{{ config('constant.offer_status.'.$offer->status)}}</td>
+                                                            <td class="approved">{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
                                                                 <input type="hidden" name="offer_id" value="{{ $offer->id }}">
@@ -91,10 +91,10 @@
                                                         <tr>
                                                             <td>{{ getFullName($offer->property_owner_user) }}</td>
                                                             <?php if(count($offer->sale_counter_offers) > 0) { ?>
-                                                            <td><?php echo $offer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <td><span class="money"><?php echo round($offer->sale_counter_offers->first()->counter_offer_price)?></td>
                                                                
                                                             <?php } else { ?>
-                                                            <td>{{ $offer->tentative_offer_price??"NA" }}</td>
+                                                            <td><span class="money">{{round($offer->tentative_offer_price)??"NA" }}</span></td>
                                                             <?php } ?>
                                                            
                                                             <td>{{date("d F Y", strtotime($offer->created_at))}}</td>

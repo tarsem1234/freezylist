@@ -20,6 +20,7 @@ use App\Mail\Frontend\SaleAgreementLandlordMailing;
 use Auth;
 use Mail;
 use Carbon\Carbon;
+use App\Models\PropertyConditionalData;
 use Illuminate\Validation\Rule;
 
 class ContractToolTenantController extends Controller
@@ -104,6 +105,7 @@ class ContractToolTenantController extends Controller
     public function summaryKeyTermsForTenant()
     {
         $offerSession = Session::get('OFFER');
+        
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
                 ->where('buyer_id', Auth::id())
                 ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
@@ -406,6 +408,7 @@ class ContractToolTenantController extends Controller
                             $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.rent agreement'));
                         }])->first();
+//                        dd($offer);
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
                 compact('offer'));
         }
@@ -624,7 +627,14 @@ class ContractToolTenantController extends Controller
         //combine buyer,seller,cobuyer,coseller for saving in users conditional table
         $customSignatureArray = array_merge($customArray1, $customArray2);
 
-//        **************************************************************
+        //**************************************************************
+        //get data from different table for taking the backup
+        $getPropertyData = Property::with(array('disclosure', 'architechture' => function($query) {
+                        $query->select('property_id', 'home_type', 'beds', 'baths', 'plot_size', 'home_size', 'describe_your_home', 'year_built', 'HOA_dues', 'total_rooms', 'stories', 'garage_capacity', 'additional_features', 'basement');
+                    }, 'additional_information', 'rentOffer'
+                ))->where(['id' => $offer->property->id])->first();
+        
+        
          if (!empty($existSignature)) {
 //            dd($existSignature);
             if ($existSignature->signature_type == 7) {
@@ -657,7 +667,160 @@ class ContractToolTenantController extends Controller
             }
         }
         if(!empty($result)){
+           
             //get signature data corresponding 
+              if(empty(PropertyConditionalData::where('offer_id', '=', $offerArray['offer_id'])->exists())) {
+//                 save data in property conditional data table for backup purpose
+                $propertyData = new \App\Models\PropertyConditionalData();
+                $propertyData->user_id = $offer->property->user_id;
+                $propertyData->offer_id = $offerArray['offer_id'];
+                $propertyData->property_id = $offer->property->id;
+                $propertyData->state_id = $offer->property->state_id;
+                $propertyData->property_name = $offer->property->property_name;
+                $propertyData->property_type = $offer->property->property_type;
+                $propertyData->street_address = $offer->property->street_address;
+                $propertyData->city_id = $offer->property->city_id;
+                $propertyData->county_id = $offer->property->county_id;
+                $propertyData->zip_code_id = $offer->property->zip_code_id;
+                $propertyData->townhouse_apt = $offer->property->townhouse_apt;
+                $propertyData->latitude = $offer->property->latitude;
+                $propertyData->longitude = $offer->property->longitude;
+                $propertyData->price = $offer->property->price;
+                $propertyData->virtual_tour_url = $offer->property->virtual_tour_url;
+                $propertyData->pets = $offer->property->pets;
+                $propertyData->lease_term = $offer->property->lease_term;
+                $propertyData->display_phone = $offer->property->display_phone;
+                $propertyData->agree = $offer->property->agree;
+                $propertyData->status = $offer->property->status;
+                $propertyData->lead_based = $offer->property->lead_based;
+                $propertyData->lead_based_report = $offer->property->lead_based_report;
+                $propertyData->back_to_market_date = $offer->property->back_to_market_date;
+              
+                if ($propertyData->save()) {
+                    $getArchitectureData = $getPropertyData->architechture;
+//           
+                    $getAdditionalData = $getPropertyData->additional_information;
+                    $disclosureData = $getPropertyData->disclosure;
+
+                    // save data in property architecture and property images conditional data table for backup purpose
+                    $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
+                    $propertyArchitecture->property_id = $propertyData->id;
+                    $propertyArchitecture->school_district_id = $getArchitectureData['school_district_id'];
+                    $propertyArchitecture->school_id = $getArchitectureData['school_id'];
+                    $propertyArchitecture->home_type = $getArchitectureData['home_type'];
+                    $propertyArchitecture->beds = $getArchitectureData['beds'];
+                    $propertyArchitecture->baths = $getArchitectureData['baths'];
+                    $propertyArchitecture->plot_size = $getArchitectureData['plot_size'];
+                    $propertyArchitecture->home_size = $getArchitectureData['home_size'];
+                    $propertyArchitecture->describe_your_home = $getArchitectureData['describe_your_home'];
+                    $propertyArchitecture->year_built = $getArchitectureData['year_built'];
+                    $propertyArchitecture->year_updated = $getArchitectureData['year_updated'];
+                    $propertyArchitecture->HOA_dues = $getArchitectureData['HOA_dues'];
+                    $propertyArchitecture->total_rooms = $getArchitectureData['total_rooms'];
+                    $propertyArchitecture->stories = $getArchitectureData['stories'];
+                    $propertyArchitecture->basement = $getArchitectureData['basement'];
+                    $propertyArchitecture->garage_capacity = $getArchitectureData['garage_capacity'];
+                    $propertyArchitecture->additional_features = $getArchitectureData['additional_features'];
+                    if ($propertyArchitecture->save()) {
+                        $propertyConditionDisclaimer = new \App\Models\PropertyDisclaimerConditionalData();
+
+                        $propertyConditionDisclaimer->property_id = $propertyData->id;
+                        $propertyConditionDisclaimer->user_id = $disclosureData['user_id'];
+                        $propertyConditionDisclaimer->property_age = $disclosureData['property_age'];
+                        $propertyConditionDisclaimer->date_added = $disclosureData['date_added'];
+                        $propertyConditionDisclaimer->occupy = $disclosureData['occupy'];
+                        $propertyConditionDisclaimer->how_long = $disclosureData['how_long'];
+                        $propertyConditionDisclaimer->property_is = $disclosureData['property_is'];
+                        $propertyConditionDisclaimer->roof_type = $disclosureData['roof_type'];
+                        $propertyConditionDisclaimer->roof_age = $disclosureData['roof_age'];
+                        $propertyConditionDisclaimer->house_owners_associations = $disclosureData['house_owners_associations'];
+                        $propertyConditionDisclaimer->name_address = $disclosureData['name_address'];
+                        $propertyConditionDisclaimer->monthly_dues = $disclosureData['monthly_dues'];
+                        $propertyConditionDisclaimer->transfer_fees = $disclosureData['transfer_fees'];
+                        $propertyConditionDisclaimer->special_assessments = $disclosureData['special_assessments'];
+                        $propertyConditionDisclaimer->how_many = $disclosureData['how_many'];
+                        $propertyConditionDisclaimer->how_many_remotes = $disclosureData['how_many_remotes'];
+                        $propertyConditionDisclaimer->heat_pump_age = $disclosureData['heat_pump_age'];
+                        $propertyConditionDisclaimer->central_heating_age = $disclosureData['central_heating_age'];
+                        $propertyConditionDisclaimer->central_air_conditioning_age = $disclosureData['central_air_conditioning_age'];
+                        $propertyConditionDisclaimer->water_heater_age = $disclosureData['water_heater_age'];
+                        $propertyConditionDisclaimer->property_includes = $disclosureData['property_includes'];
+                        $propertyConditionDisclaimer->pool_type = $disclosureData['pool_type'];
+                        $propertyConditionDisclaimer->garage_type = $disclosureData['garage_type'];
+                        $propertyConditionDisclaimer->central_heating_type = $disclosureData['central_heating_type'];
+                        $propertyConditionDisclaimer->central_air_conditioning_type = $disclosureData['central_air_conditioning_type'];
+                        $propertyConditionDisclaimer->water_heater_type = $disclosureData['water_heater_type'];
+                        $propertyConditionDisclaimer->water_supply_type = $disclosureData['water_supply_type'];
+                        $propertyConditionDisclaimer->sewage_disposal_type = $disclosureData['sewage_disposal_type'];
+                        $propertyConditionDisclaimer->gas_supply_type = $disclosureData['gas_supply_type'];
+                        $propertyConditionDisclaimer->other_items_included = $disclosureData['other_items_included'];
+                        $propertyConditionDisclaimer->best_knowledge = $disclosureData['best_knowledge'];
+                        $propertyConditionDisclaimer->best_knowledge_explain = $disclosureData['best_knowledge_explain'];
+                        $propertyConditionDisclaimer->interior_walls = $disclosureData['interior_walls'];
+                        $propertyConditionDisclaimer->ceilings = $disclosureData['ceilings'];
+                        $propertyConditionDisclaimer->floors = $disclosureData['floors'];
+                        $propertyConditionDisclaimer->windows = $disclosureData['windows'];
+                        $propertyConditionDisclaimer->doors = $disclosureData['doors'];
+                        $propertyConditionDisclaimer->insulation = $disclosureData['insulation'];
+                        $propertyConditionDisclaimer->plumbing = $disclosureData['plumbing'];
+                        $propertyConditionDisclaimer->sewer = $disclosureData['sewer'];
+                        $propertyConditionDisclaimer->electrical_system = $disclosureData['electrical_system'];
+                        $propertyConditionDisclaimer->exterior_walls = $disclosureData['exterior_walls'];
+                        $propertyConditionDisclaimer->roof = $disclosureData['roof'];
+                        $propertyConditionDisclaimer->basement = $disclosureData['basement'];
+                        $propertyConditionDisclaimer->foundation = $disclosureData['foundation'];
+                        $propertyConditionDisclaimer->slab = $disclosureData['slab'];
+                        $propertyConditionDisclaimer->drive_way = $disclosureData['drive_way'];
+                        $propertyConditionDisclaimer->side_walks = $disclosureData['side_walks'];
+                        $propertyConditionDisclaimer->central_heating = $disclosureData['central_heating'];
+                        $propertyConditionDisclaimer->heat_pump = $disclosureData['heat_pump'];
+                        $propertyConditionDisclaimer->central_air = $disclosureData['central_air'];
+                        $propertyConditionDisclaimer->partb_details = $disclosureData['partb_details'];
+                        $propertyConditionDisclaimer->any_repairs = $disclosureData['any_repairs'];
+                        $propertyConditionDisclaimer->substances = $disclosureData['substances'];
+                        $propertyConditionDisclaimer->features_shared = $disclosureData['features_shared'];
+                        $propertyConditionDisclaimer->any_authorized_changes = $disclosureData['any_authorized_changes'];
+                        $propertyConditionDisclaimer->most_recent_survey = $disclosureData['most_recent_survey'];
+                        $propertyConditionDisclaimer->any_change_since_latest_survey = $disclosureData['any_change_since_latest_survey'];
+                        $propertyConditionDisclaimer->any_encroachments = $disclosureData['any_encroachments'];
+                        $propertyConditionDisclaimer->repairs = $disclosureData['repairs'];
+                        $propertyConditionDisclaimer->repairs_with_building_codes = $disclosureData['repairs_with_building_codes'];
+                        $propertyConditionDisclaimer->land_fill = $disclosureData['land_fill'];
+                        $propertyConditionDisclaimer->any_settling = $disclosureData['any_settling'];
+                        $propertyConditionDisclaimer->problems = $disclosureData['problems'];
+                        $propertyConditionDisclaimer->requirement = $disclosureData['requirement'];
+                        $propertyConditionDisclaimer->location = $disclosureData['location'];
+                        $propertyConditionDisclaimer->interior = $disclosureData['interior'];
+                        $propertyConditionDisclaimer->structural_damage = $disclosureData['structural_damage'];
+                        $propertyConditionDisclaimer->any_zoning_violations = $disclosureData['any_zoning_violations'];
+                        $propertyConditionDisclaimer->neighborhood_noise = $disclosureData['neighborhood_noise'];
+                        $propertyConditionDisclaimer->restrictions = $disclosureData['restrictions'];
+                        $propertyConditionDisclaimer->any_common_area = $disclosureData['any_common_area'];
+                        $propertyConditionDisclaimer->any_notices = $disclosureData['any_notices'];
+                        $propertyConditionDisclaimer->any_lawsuit = $disclosureData['any_lawsuit'];
+                        $propertyConditionDisclaimer->any_system = $disclosureData['any_system'];
+                        $propertyConditionDisclaimer->any_exterior = $disclosureData['any_exterior'];
+                        $propertyConditionDisclaimer->any_finished_rooms = $disclosureData['any_finished_rooms'];
+                        $propertyConditionDisclaimer->septic_tank_for_bedrooms = $disclosureData['septic_tank_for_bedrooms'];
+                        $propertyConditionDisclaimer->any_septic_tank = $disclosureData['any_septic_tank'];
+                        $propertyConditionDisclaimer->affected = $disclosureData['affected'];
+                        $propertyConditionDisclaimer->in_an_historical_district = $disclosureData['in_an_historical_district'];
+                        $propertyConditionDisclaimer->partc_details = $disclosureData['partc_details'];
+
+                        if ($propertyConditionDisclaimer->save()) {
+                            if (isset($getAdditionalData)) {
+                                foreach ($getAdditionalData as $information) {
+                                    //Save additional information into property additional conditional table for backup
+                                    $additionalInfo = new \App\Models\PropertyAdditionalConditionalData();
+                                    $additionalInfo->additional_information_id = $information['pivot']['additional_information_id'];
+                                    $additionalInfo->property_id = $propertyData->id;
+                                    $additionalInfo->save();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             $getSignatureData = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', Auth::id())->where('signature_type', '=', $type1)->first();
             return response(['success' => true, 'signature' => $getSignatureData],
                 200);
