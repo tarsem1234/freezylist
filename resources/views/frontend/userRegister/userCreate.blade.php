@@ -114,7 +114,7 @@
                                     @if(!empty(old('county')))
                                     <option value="{{old('county')}}"></option>
                                     @else
-                                    <option value="" >Select County</option>
+                                    <option value="">Select County</option>
                                     @endif
                                 </select>
 

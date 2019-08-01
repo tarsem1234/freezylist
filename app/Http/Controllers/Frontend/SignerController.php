@@ -32,7 +32,6 @@ class SignerController extends Controller {
     }
 
     public function signStore(Request $request) {
-//        dd($request->all());
         $this->validate($request, [
             'name' => 'required',
             'email' => 'required|email',
@@ -216,7 +215,7 @@ class SignerController extends Controller {
                 $exists->notify(new RecieverNeedsLogin($exists->confirmation_code,$exists->first_name));
             }
 
-            $signers = Signer::where('from_user_id', Auth::id())->has('invited_users')->with(['invited_users' => function($query) {
+            $signers = Signer::where('from_user_id', Auth::id())->has('invited_users')->with(['invited_users' => function($query)            {
                             $query->with('user_profile', 'business_profile');
                         }])->get();
             return response()->json(['success' => true, 'signers' => $signers], 200);

@@ -498,7 +498,7 @@ $this->_setSession($sentDocuments);
         $offerArray = Session::get('OFFER');
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
             $offer = RentOffer::where('id', $offerArray['offer_id'])
-                            ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                            ->with(['property.disclosure' => function($propertyCondDis) {
                                     $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
