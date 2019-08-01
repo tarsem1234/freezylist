@@ -25,13 +25,13 @@
                     {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal', 'id'=>'userSignUp']) }}
                     {{ Form::hidden('user_type', config('constant.user_type.3')) }}
                     <?php if (isset($user)) { ?>
-                        <input type="hidden" name="savedTime" value="{{ $user->created_at }}">
-                        <input type="hidden" name="code" value="{{ $user->confirmation_code }}">
+                        <input type="hidden" name="savedTime" value="{{ !empty($user->created_at)?$user->created_at:'' }}">
+                        <input type="hidden" name="code" value="{{ !empty($user->confirmation_code)?$user->confirmation_code:'' }}">
                     <?php } ?>
                     <div class="form-group">
                         <div class="col-md-12">
                             <?php if (!empty($user->name)) { ?>
-                                {{ Form::text('name', $user->name, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
+                                {{ Form::text('name', !empty($user->name)?$user->name:'', ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
                             <?php } else { ?>
                                 {{ Form::text('name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'required'=>true, 'placeholder' => trans('validation.attributes.frontend.name')]) }}
                             <?php } ?>
@@ -218,7 +218,7 @@
                             </div>
                             <div class="col-sm-4 col-xs-12">
                                 @php 
-                                if($user->user_profile->first_name)
+                                if(!empty($user->user_profile->first_name))
                                 {
                                     $firstName = $user->user_profile->first_name;
                                 }
@@ -235,7 +235,7 @@
                                 @endif
                             </div>
                              @php 
-                                if($user->user_profile->middle_name)
+                                if(!empty($user->user_profile->middle_name))
                                 {
                                     $middle_name = $user->user_profile->middle_name;
                                 }
@@ -253,7 +253,7 @@
                                 @endif
                             </div>
                                  @php 
-                                if($user->user_profile->last_name)
+                                if(!empty($user->user_profile->last_name))
                                 {
                                     $last_name= $user->user_profile->last_name;
                                 }
@@ -278,7 +278,7 @@
                         <h4 class="col-md-12">Signature:</h4>
                         <div class="col-md-12">
                              @php 
-                                if($user->user_profile->electronic_signature)
+                                if(!empty($user->user_profile->electronic_signature))
                                 {
                                     $electronic_signature = $user->user_profile->electronic_signature;
                                 }

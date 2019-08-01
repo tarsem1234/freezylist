@@ -50,8 +50,7 @@ class RegisterController extends Controller
                 return redirect()->route('frontend.auth.login')->with('flash_danger', 'Invalid URL.');
             }
         } else {
-
-            return view('frontend.userRegister.userCreate');
+            return view('frontend.userRegister.userCreate', compact('user'));
         }
     }
 

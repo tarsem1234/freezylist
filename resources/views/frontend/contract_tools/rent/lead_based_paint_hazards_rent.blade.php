@@ -31,7 +31,7 @@
                   </div>
                   <div class="form-group para-text">
                       @if(isset($property) && $property)
-                     <div class="col-md-12">
+                     <div class="col-md-12 custom_message">
                         <h5>2.Seller's/Lessor's Disclosure </h5>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
                         <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->lead_based) && ($offer->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
@@ -41,7 +41,8 @@
                         <input type="radio" name="lead_based" id="lead_based-no" <?php if (isset($offer->lead_based) && ($offer->lead_based) == config('constant.inverse_common_yes_no.No')) { ?>
                                   checked="checked"
                                <?php } ?> <?php if(isset($offer) && $offer->buyer_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
-                        <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
+                        <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label> </div>
+                        <div class="col-md-12 custom_message">
                         <h5>b. Records and reports available to the seller below:</h5>
                         <input type="radio" name="lead_based_report" id="lead_based_report" <?php if (isset($offer->lead_based_report) && ($offer->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) { ?>
                                   checked="checked"
@@ -53,7 +54,7 @@
                         <label for="lead_based_report-no">Seller has no reports or records pertaining to lead-based paint and/or lead-based paint hazards in the housing.</label>
                      </div>
                       @else
-                     <div class="col-md-12">
+                     <div class="col-md-12 custom_message">
                         <h5>2.Seller's/Lessor's Disclosure </h5>
                         <h5>a. Presence of lead-based paint and/or lead-based paint hazards below:</h5>
                         <input type="radio" name="lead_based" id="lead_based" <?php if (isset($offer->property->lead_based) && ($offer->property->lead_based) == config('constant.inverse_common_yes_no.Yes')) { ?>
@@ -82,12 +83,13 @@
              @if(isset($offer) && $offer->buyer_id == Auth::id())
             {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsTenant','role' => 'form', 'method' => 'post']) }}
             @endif
-                  <div class="form-group">
+                  <div class="form-group custom_message">
                      <div class="col-md-12">
                         <h5>3.Purchaser's/Lessee's Acknowledgment (initial) </h5>
                         <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead_Based_Paint_Disclosure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
                         <p class="mar-zero"> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                      </div><!--col-md-12--> 
+                     <div class="error_checkbox_message">
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                             <?php if(isset($offer->epa) && $offer->epa) { $epas = explode(',',$offer->epa); } ?>
@@ -155,3 +157,38 @@
    </div><!--</row>-->
 </div><!--</contract-tools-seller-common>-->
 @endsection
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+@section('after-scripts')
+<script>
+$(document).ready(function () {
+     $('form').validate({
+        rules: {
+            "lead_based": {
+                required: true,
+            },
+            lead_based_report: {
+                  required: true,
+            }
+        },
+        messages: {
+            lead_based: "Please select anyone option",
+            lead_based_report: "Please select anyone option"
+        },
+        errorPlacement: function (error, element) {
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.custom_message'));
+                error.css("padding-left", "15px");
+            } 
+            else
+            {
+                error.insertAfter(element);
+            }
+        }
+    });
+    $('#lead-based-reset-btn').on('click',function(e){
+        e.preventDefault();
+        $('form')[0].reset();
+    });
+});
+</script>

@@ -76,7 +76,7 @@
                             <td><p><strong>Optional Message to Seller :</strong> <span>{{ $offer->optional_message??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td><p><strong>Status :</strong> <span>{{ config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
+                            <td><p><strong>Status :</strong> <span>{{  ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status))) }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>

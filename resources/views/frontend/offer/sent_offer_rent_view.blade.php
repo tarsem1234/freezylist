@@ -91,7 +91,7 @@
                             <td class="child_spacing {{ (isset($offer->pet_other_explanation)) ? '' : 'na_prop' }}" colspan="2"><p><strong>Other Details :</strong> <span>{{  $offer->pet_other_explanation??"NA" }}</span></p></td>
                         </tr>
                         <tr>
-                            <td> <p><strong>Status :</strong> <span>{{  config('constant.offer_status.'. $offer->status)??"NA" }}</span></p></td>
+                            <td> <p><strong>Status :</strong> <span>{{ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))  }}</span></p></td>
                         </tr>
                         <tr>
                             <td><p><strong>Offer Date :</strong> <span>{{date("d F Y", strtotime($offer->created_at))}}</span></p></td>
