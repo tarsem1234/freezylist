@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Http\Controllers\Frontend;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Access\User\User;
 use App\Models\Signer;
+use App\Models\State;
 use App\Models\Network;
 use App\Models\UserProfile;
 use App\Notifications\Frontend\Auth\SenderNeedsConfirmation;
@@ -68,15 +68,33 @@ class SignerController extends Controller {
 
     //    create Signer
     private function _createUser($request, $ifNewUser) {
+//        dd($request);
+        if(!empty($request->state)){
+             $checkState = State::where('state', $request->state)->first();
+        if(!$checkState) {
+             return response()->json(['message' => 'State not found.',
+                        'success' => false], 500);
+        }
+        }
+        else{
+            $checkState='';
+        }
+       
         $user = new User();
         $user->first_name = $request->name;
         $user->status = config('constant.inverse_signer_status.Inactive');
-        $user->email = $request->email;
+        $user->email  =  $request->email;
+        $user->state_id = !empty($checkState['id'])?$checkState['id']: '';
+        $user->zip_code = !empty($request->zip_code)?$request->zip_code:'';
+        $user->county   = !empty($request->county)?$request->county:'';
+        $user->city     = !empty($request->city)?$request->city:'';
+        $user->phone_no = !empty($request->phone_no)?$request->phone_no:'';
         $user->confirmation_code = md5(uniqid(mt_rand(), true));
         if ($user->save()) {
             $userProfile = new UserProfile;
                 $userProfile->user_id = $user->id;
                 $userProfile->full_name = $request->name;
+                $userProfile->address = !empty($request->address)?$request->address:'';
                 $userProfile->first_name = $request->first_name;
                 $userProfile->middle_name = $request->middle_name;
                 $userProfile->last_name =  $request->last_name;
@@ -177,13 +195,29 @@ class SignerController extends Controller {
 
     public function contractToolSigner(Request $request) {
 //        dd($request);
+        if(!empty($request->type) && $request->type=='rent'){
         $this->validate($request, [
+            'name' => 'required',
+            'email' => 'required|email',
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'county' =>'required',
+            'zip_code' => 'required',
+            'city' => 'required',
+            'state' => 'required',
+            'address' => 'required',
+            'phone_no' => 'required|max:10',
+        ]);
+        }
+        else{
+             $this->validate($request, [
             'name' => 'required',
             'email' => 'required|email',
             'first_name' => 'required',
             'last_name' => 'required',
 //            'property_id' => 'required',
         ]);
+        }
         $exists = User::where('email', $request->email)->with('roles', 'user_profile', 'business_profile')->first();
         $ifNewUser = true;
         $ifSignerExists = null;

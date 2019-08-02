@@ -294,6 +294,7 @@ class OfferController extends Controller {
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
+//                    echo Auth::id();
 //                    dd($offer);
 
         if (empty($offer)) {
@@ -331,12 +332,12 @@ class OfferController extends Controller {
                     if ($offer->owner_id != Auth::id()) {
                         // if logged in user have not signed and is a cosigner
                         $signButton = TRUE;
-//                        if (\App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->sender_id)->where('signature_type', config('constant.inverse_signature_type.sale agreement'))->exists()) {
+                        $showContractToolsButton = TRUE;
+//                        if (\App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->owner_id)->where('signature_type', config('constant.inverse_signature_type.rent agreement'))->exists()) {
 //                            //if main seller has signed document show sign button to co-signer
 //                            $signButton = TRUE;
 //                        } 
 //                        else {
-//
 //                            // if main buyer has not signed the document yet
 //                            $message = 'Please wait until property contract documents are prepared';
 //                        }
@@ -345,7 +346,6 @@ class OfferController extends Controller {
 //                         if logged in user have not signed and is main buyer
                     if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
                         $signature = \App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->sender_id)->first();
-                        dd($signature);
                         if (!empty($signature)) {
                             $showContractToolsButton = FALSE;
                         } else {

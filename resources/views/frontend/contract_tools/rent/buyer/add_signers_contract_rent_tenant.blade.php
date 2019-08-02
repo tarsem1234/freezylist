@@ -125,26 +125,113 @@
                                             <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="" aria-required="true" required="true" placeholder="Last Name">
                                         </div>
                                     </div>
-                                    <div class="signer-buttons btns-green-blue">
-                                        <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
-                                        <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
-                                        <a class="btn btn-blue btn-cancel button">Cancel</a>
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <label class="control-label">Search Address</label>
+                                            <input id="postal_code" class="form-control" placeholder="Search Address" name="" type="text" value="" autocomplete="off">
+                                        </div><!--col-md-6-->
+                                    </div>
+                                    <div class="form-group old_zipcode">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Enter Zipcode:</label>
+                                            <input id="zip_code" class="form-control" placeholder="Zip Code" required="" readonly="" name="zip_code" type="text" value="">
+                                        </div><!--col-md-6-->
+                                    </div>
+
+                                    <div class="form-group custom_zipcode" style="display: none">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Select Zipcode:</label>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <select id="custom_zipcode" class="form-control select2-hidden-accessible select_custom" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true" disabled="" data-select2-id="custom_zipcode" tabindex="-1" aria-hidden="true">
+                                                <option value="" data-select2-id="2">Select zip</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Enter State:</label>
+                                            <input id="state_disabled" class="form-control not-allow" placeholder="State" required="" disabled="" name="state_disabled" type="text" value="">
+                                            <input type="hidden" name="state" value="" id="state">
+                                        </div><!--col-md-6-->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Select County:</label>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!--<div class="formField">-->
+                                            <input type="hidden" id="custom_county" value="">
+                                            <select id="county" class="form-control select2-hidden-accessible select_custom" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true" data-select2-id="county" tabindex="-1" aria-hidden="true">
+                                                <option value="">Select County</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <!--</div>-->
+
+                                    <div class="form-group old_city">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Enter City</label>
+                                            <input id="city_disabled" class="form-control not-allow" placeholder="City" required="" disabled="" name="city_disabled" type="text" value="">
+                                            <input type="hidden" name="city" id="city" value="">
+                                        </div><!--col-md-6-->
+                                    </div>
+                                    <div class="form-group custom_city" style="display: none">
+                                        <div class="col-md-12">
+                                            <label class="control-label">Select City:</label>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <select id="custom_city" class="form-control select2-hidden-accessible select_custom" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true" disabled="" data-select2-id="custom_city" tabindex="-1" aria-hidden="true">
+                                                <option value="" data-select2-id="6">Select City</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
-                                {{ Form::close() }}
+
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <label class="control-label">Enter Address:</label>
+                                        <textarea id="formatted_address" class="form-control text-height" rows="2" placeholder="Address" required="" name="address" cols="50"></textarea>
+                                    </div><!--col-md-6-->
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <label class="control-label">Enter Phone No:</label>
+                                        <input class="form-control" id="phone_no" placeholder="Phone No" required="" name="phone_no" type="number" value="">
+                                    </div><!--col-md-6-->
+                                </div>
+
+
+                                <div class="signer-buttons btns-green-blue">
+                                    <input type="button" class="btn btn-blue button" id="newSigner" value="Submit">
+                                    <input type="reset" class="btn btn-green button btn-reset" id="" value="Reset">
+                                    <a class="btn btn-blue btn-cancel button">Cancel</a>
+                                </div>
                             </div>
+                            {{ Form::close() }}
                         </div>
                     </div>
-                  </div>
-               </div>                
+                </div>
             </div>
-         </div>
-      </div><!--</col>-->
-   </div><!--</row>-->
-</div><!--</contract-tools-seller-common>-->
+        </div>
+    </div>
+</div>
+</div>
+
 @endsection
 @section('after-scripts')
+<script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
 <script>
+        $('#postal_code').keyup(function () {
+        $('#county').val('').trigger('change');
+        $('#state_disabled').val('');
+        $('#city_disabled').val('');
+        $('#state').val('');
+        $('#city').val('');
+        $('#county').find('option').not(':first').remove();
+    });
+    $('.select_custom').select2();
    if ($("#joint_cownersyes").is(":checked")) {
          $("#joint_cowners").show();
       }
@@ -168,6 +255,150 @@
       $("#question-signer-action").submit();
    });
    
+     google.maps.event.addDomListener(window, 'load', function () {
+        var place_loc = document.getElementById('postal_code');
+        var options = {
+            componentRestrictions: {'country': 'us'},
+            'types': ['(regions)'] // (cities)
+        };
+        var countyName = null;
+        var stateName = null;
+        var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
+        google.maps.event.addListener(places, 'place_changed', function () {
+            $('#county').val('');
+            $('#zip_code').val('');
+            $('#state').val('');
+            $('#city').val('');
+            var place = places.getPlace();
+            var address = place.formatted_address;
+            var latitude = place.geometry.location.lat();
+            var longitude = place.geometry.location.lng();
+            $('#latitude').val(latitude);
+            $('#longitude').val(longitude);
+            var mesg = "Address: " + address;
+//        $('#formatted_address').val(address);
+            var address_components = place.address_components;
+            $.each(address_components, function (index, component, e) {
+                var types = component.types;
+                $.each(types, function (index, type) {
+
+                    if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
+                        $('#city').val(component.long_name);
+                        $('#city_disabled').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_1') {
+                        $('#state').val(component.long_name);
+                        $('#state_disabled').val(component.long_name);
+                        stateName = component.long_name;
+                    }
+                    if (type == 'postal_code') {
+                        $('#zip_code').val(component.long_name);
+                    }
+                    if (type == 'administrative_area_level_2') {
+                        countyName = component.long_name;
+                    }
+                });
+            });
+
+            // if county empty then remove class disable code
+            if ($("#county").val() === "") {
+                $("#county").removeClass("not-allow");
+            } else if ($("#county").val() !== "") {
+                $("#county").addClass("not-allow");
+            }
+
+            if ($('#zip_code').val() === "") {
+                $(".custom_zipcode").show();
+                $('.old_zipcode').hide();
+                var getZipcode = $('#custom_zipcode').attr('data-get_counties');
+                $.ajax({
+                    type: "get",
+                    url: getZipcode,
+                    data: {
+                        state: stateName,
+                    },
+                    success: function success(response) {
+
+                        $('#zip_code').prop('disabled', true);
+                        $('#custom_zipcode').prop('disabled', false);
+                        $('#custom_zipcode').children('option').remove();
+//                        $('#custom_zipcode').append($('<option value>Select Zipcode</option>'));
+                        $.each(response.zipcodes, function (i, item) {
+                            $('#custom_zipcode').append($('<option>', {
+                                value: i,
+                                text: i
+                            }));
+                        });
+                    }
+                });
+            } else {
+                $(".custom_zipcode").hide();
+                $('.old_zipcode').show();
+            }
+
+            if ($('#city').val() === "") {
+                $(".custom_city").show();
+                $('#custom_city').prop('disabled', false);
+                $('.old_city').hide();
+                $('#city').prop('disabled', true);
+            } else {
+                $(".custom_city").hide();
+                $('#custom_city').prop('disabled', true);
+                $('.old_city').show();
+                $('#city').prop('disabled', false);
+            }
+
+            var getCounties = $('#county').attr('data-get_counties');
+            $.ajax({
+                type: "get",
+                url: getCounties,
+                data: {
+                    state: stateName,
+                    county: countyName
+                },
+                success: function (response) {
+                    $('#county').prop('disabled', false);
+                    $('#county').children('option').remove();
+//                    $('#county').append($('<option value>Select County</option>'));
+                    $.each(response.counties, function (i, item) {
+                        $('#county').append($('<option>', {
+                            value: i,
+                            text: i
+                        }));
+                    });
+                }
+            });
+            if ($('#city').val() === "") {
+                var getCity = $('#custom_city').attr('data-get_counties');
+                $.ajax({
+                    type: "get",
+                    url: getCity,
+                    data: {
+                        state: stateName,
+                    },
+                    success: function success(response) {
+                        $("#city").prop('disabled', true);
+                        $('#custom_city').prop('disabled', false);
+                        $('#custom_city').children('option').remove();
+//                        $('#custom_city').append($('<option value>Select City</option>'));
+                        $.each(response.cities, function (i, item) {
+                            $('#custom_city').append($('<option>', {
+                                value: item,
+                                text: i
+                            }));
+                        });
+                    }
+                });
+            }
+
+        });
+        $('.select_custom').select2();
+        var custom_county = $('#custom_county').val();
+        $('#select2-county-container').prop('title', custom_county);
+        $('#select2-county-container').html(custom_county);
+
+    });
+   
      $("#newSigner").click(function (e) {
         e.preventDefault();
         $('#newSigner').prop('disabled', true);
@@ -176,6 +407,23 @@
         var firstname = $('#fname').val();
         var middlename = $('#mname').val();
         var lastname = $('#lname').val();
+        var state = $('#state').val();
+        var phone_no = $('#phone_no').val();
+        var address = $('#formatted_address').val();
+        var county = $('#select2-county-container').text();
+        if ($('#select2-custom_zipcode-container').text() != '')
+        {
+            var zipcode = $('#select2-custom_zipcode-container').text();
+        } else
+        {
+            var zipcode = $('#zip_code').val();
+        }
+        if ($('#select2-custom_city-container').text()!= '') {
+            var city = $('#select2-custom_city-container').text();
+        } else {
+            var city = $('#city').val();
+        }
+
         $.ajax({
             type: 'POST',
             dataType: 'json',
@@ -185,6 +433,13 @@
                 first_name: firstname,
                 middle_name: middlename,
                 last_name: lastname,
+                county: county,
+                zip_code: zipcode,
+                phone_no: phone_no,
+                city: city,
+                state: state,
+                address: address,
+                type:'rent',
                 property_id:<?php echo $getProperty->property_id ?>
             },
             url: "{{route('frontend.contractToolSigner')}}",
@@ -197,6 +452,14 @@
                 });
                 $('#select-email').html(option);
                 $('#addSigner')[0].reset();
+                $('.custom_zipcode').hide();
+                $('.custom_city').hide();
+                $('.old_zipcode').show();
+                $('.old_city').show();
+                $('#select2-custom_zipcode-container').text('');
+                $('#select2-custom_city-container').text('');
+                $('#county').append($('<option value>Select County</option>'));
+                $('input[type="text"],texatrea, select').val('');
             },
             error: function (data) {
                 var errors = data.responseJSON; //this will get the errors response data.

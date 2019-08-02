@@ -74,8 +74,7 @@
                             </div><!--col-md-12-->
                             <?php
                             if (isset($offer) && $offer->landlordQuestionnaire->partners) {
-                                $landlordPartners = explode(',',
-                                    $offer->landlordQuestionnaire->partners);
+                                $landlordPartners = explode(',', $offer->landlordQuestionnaire->partners);
                                 foreach ($landlordPartners as $landlordPartner) {
                                     ?>
                                     <div class="col-md-12">
@@ -86,24 +85,24 @@
                                         </div>
                                         <div class="form-group">
                                             <label>Street Address:</label>
-                                            <textarea class="form-control" readonly="readonly"></textarea>
+                                            <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$offer->landlord->user_profile->address??$offer->landlord->business_profile->company_address??""}}</textarea>
                                         </div>
                                         <div class="form-group">
                                             <label>City:</label>
-                                            <input class="form-control" readonly="readonly">
+                                            <input id="city" class="form-control" type="text" value="{{ $offer->landlord->city??"" }}" readonly="readonly">
                                         </div>
 
                                         <div class="form-group">
                                             <label>State:</label>
-                                            <input class="form-control" readonly="readonly">
+                                            <input id="state" class="form-control" value="<?php echo findState($offer->landlord->state_id); ?>" type="text" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Zip Code:</label>
-                                            <input class="form-control" readonly="readonly">
+                                            <input id="postal_code" class="form-control" min="0" type="number" value="{{ $offer->landlord->zip_code??"" }}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Telephone:</label>
-                                            <input class="form-control" readonly="readonly">
+                                            <input type="text" class="form-control" id="inputEmail3" value="{{$offer->landlord->phone_no??''}}" readonly="readonly">
                                         </div>
                                         <p>(Collectively and individually the 'Landlord')</p>
                                     </div>
@@ -141,8 +140,7 @@
                             </div><!--col-md-12-->
                             <?php
                             if (isset($offer->tenantQuestionnaire->partners) && $offer->tenantQuestionnaire->partners) {
-                                $tenantPartners = explode(',',
-                                    $offer->tenantQuestionnaire->partners);
+                                $tenantPartners = explode(',', $offer->tenantQuestionnaire->partners);
                                 foreach ($tenantPartners as $tenantPartner) {
                                     ?>
                                     <div class="col-md-12">
@@ -175,10 +173,10 @@
                                         <p>(Collectively and individually the 'Co-Signer')</p>
                                         <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
                                     </div>
-                                    <?php
-                                }
-                            }
-                            ?>
+        <?php
+    }
+}
+?>
                         </div>
                         <div class="form-group">
                             <div class="col-md-12">
@@ -198,13 +196,11 @@
                                 <p>The term of the Lease commences at 12:00 noon on
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
                                     and ends at 12:00 noon
-                                    <?php
-                                    $mothCount     = $offer->month_count - 1;
-                                    $effectiveDate = date('Y-m-d',
-                                        strtotime("+$mothCount months",
-                                            strtotime($offer->landlordQuestionnaire->effective_start_date)));
-                                    $d             = new DateTime($effectiveDate);
-                                    ?>
+<?php
+$mothCount = $offer->month_count - 1;
+$effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
+$d = new DateTime($effectiveDate);
+?>
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$effectiveDate??""}}" readonly="readonly"></span>
                                     Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
                             </div><!--col-md-12-->
@@ -212,7 +208,7 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <h4>Rent </h4>
-                                <p> Subject to the provisions of this Lease, the rent for the Premises is $
+                                <p> Subject to the provisions of this Lease, the rent for the Premises is
                                     <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="${{$offer->rent_price??""}}" readonly="readonly"></span>
                                     per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
                             </div><!--col-md-12-->

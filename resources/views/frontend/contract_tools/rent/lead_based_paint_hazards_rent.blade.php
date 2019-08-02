@@ -89,7 +89,7 @@
                         <h5>c. Seller/Lessor hereby provides the Buyer/Lessee with the EPA's Lead Based Paint Pamphlet Here:<a href="{{asset('storage/pdf/Lead_Based_Paint_Disclosure.pdf')}}" target="_blank"> "Lead Based Paint Disclosure Pamphlet".</a> </h5>
                         <p class="mar-zero"> Adobe Reader may be required to view this form- you may download a free version here:<a href="https://get.adobe.com/reader/otherversions/"> "Download Adobe Reader".</a> </p>
                      </div><!--col-md-12--> 
-                     <div class="error_checkbox_message">
+                      <div class="error_checkbox_message">
                      <div class="col-md-12 clearfix">
                         <div class="checkbox">
                             <?php if(isset($offer->epa) && $offer->epa) { $epas = explode(',',$offer->epa); } ?>
@@ -117,8 +117,9 @@
                            <label for="received-copies">Purchaser has received copies of all information from the seller/lessor listed above. </label>
                         </div>
                      </div><!--col-md-12-->
+                      </div>
                   </div>
-                  <div class="form-group clearfix">
+                  <div class="form-group clearfix custom_checkbox_message">
                      <div class="col-md-12">
                         <h5 class="first-child">d. Purchaser has check below:</h5>
                         <input type="radio" name="opportunity" id="opportunityDay" <?php
@@ -137,7 +138,6 @@
                         <label for="opportunityWaived">Waived the opportunity to conduct a risk assessment or inspection for the presence of lead-based paint and/or lead-based paint hazards.</label>
                      </div><!--col-md-12-->
                   </div>
-
                   <div class="form-group">
                      <div class="col-md-12">
                         <h5>4. Certification of Accuracy</h5><p>The following parties have reviewed the information above and certify, to the best of their knowledge, that the information they have provided is true and accurate.</p>
@@ -163,21 +163,26 @@
 $(document).ready(function () {
      $('form').validate({
         rules: {
-            "lead_based": {
+            "opportunity": {
                 required: true,
             },
-            lead_based_report: {
+            "epa[]": {
                   required: true,
             }
         },
         messages: {
-            lead_based: "Please select anyone option",
-            lead_based_report: "Please select anyone option"
+            "opportunity": "Please select anyone option",
+            "epa[]": "Please select anyone option"
         },
         errorPlacement: function (error, element) {
+            
             if (element.is(":radio"))
             {
-                error.appendTo(element.parents('.custom_message'));
+                error.appendTo(element.parents('.custom_checkbox_message'));
+                error.css("padding-left", "15px");
+            } 
+            else if (element.is(":checkbox")) {
+                error.appendTo(element.parents('.error_checkbox_message'));
                 error.css("padding-left", "15px");
             } 
             else
@@ -186,7 +191,7 @@ $(document).ready(function () {
             }
         }
     });
-    $('#lead-based-reset-btn').on('click',function(e){
+       $('#lead-based-reset-btn').on('click',function(e){
         e.preventDefault();
         $('form')[0].reset();
     });

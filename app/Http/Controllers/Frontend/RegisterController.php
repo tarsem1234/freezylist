@@ -40,17 +40,19 @@ class RegisterController extends Controller
     public function userCreate(Request $request)
     {
         $user = false;
+        $state = false;
         if ($request->time && $request->code) {
 
             $user = User::where('confirmation_code', $request->code)->where('created_at', $request->time)->with('user_profile', 'business_profile')->first();
+            $state = State::where('id',$user->state_id)->pluck('state')->first(); 
             if ($user) {
-                return view('frontend.userRegister.userCreate', compact('user'));
+                return view('frontend.userRegister.userCreate', compact('user','state'));
             } else {
 
                 return redirect()->route('frontend.auth.login')->with('flash_danger', 'Invalid URL.');
             }
         } else {
-            return view('frontend.userRegister.userCreate', compact('user'));
+            return view('frontend.userRegister.userCreate', compact('user','state'));
         }
     }
 
@@ -84,12 +86,13 @@ class RegisterController extends Controller
     {
         
         $data = $request->all();
-//        dd($data);
+       
 
         // update new signer User
         if (isset($data['savedTime'])) {
             $existingUser = User::where('email', $data['email'])->where('created_at', $data['savedTime'])->with('user_profile', 'business_profile')->first();
             if ($existingUser) {
+                 
                 $this->_updateExistingUser($existingUser, $data);
 
                 return redirect()->route('frontend.index')->with('flash_success', 'User profile successfully updated.');
@@ -192,6 +195,7 @@ class RegisterController extends Controller
 
     private function _updateExistingUser($existingUser, $data)
     {
+        dd('dff');
         $checkState = $this->_checkState($data);   //find if state exists or not
         $input['password'] = bcrypt($data['password']);
         $input['state_id'] = $checkState->id;

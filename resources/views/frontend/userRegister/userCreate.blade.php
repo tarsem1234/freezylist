@@ -76,7 +76,7 @@
                     </div>
                     <div class="form-group old_zipcode">
                         <div class="col-md-12">
-                            {{ Form::text('zip_code', '', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
+                            {{ Form::text('zip_code', !empty($user->zip_code)?$user->zip_code:'', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
@@ -99,8 +99,16 @@
                     </div>
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state_disabled', old('state') ? old('state') : '', ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="state" value="{{old('state') ? old('state'):''}}" id="state">
+                            @php 
+                            if(!empty($state))
+                            $state = $state;
+                            elseif(!empty(old('state')))
+                            $state = old('state');
+                            else
+                            $state = ''; 
+                            @endphp
+                            {{ Form::text('state_disabled', $state, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="{{$state}}" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -109,10 +117,13 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <input type="hidden" id="custom_county" value="{{old('county')?old('county'):''}}">
+                                <input type="hidden" id="custom_county" value="{{$user->county?$user->county:old('county')?old('county'):''}}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
+
                                     @if(!empty(old('county')))
                                     <option value="{{old('county')}}"></option>
+                                    @elseif(!empty($user->county))
+                                    <option value="{{$user->county}}">{{$user->county}}</option>
                                     @else
                                     <option value="">Select County</option>
                                     @endif
@@ -124,10 +135,18 @@
                             </div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
+                    @php 
+                    if(!empty($user->city))
+                    $city = $user->city;
+                    elseif(!empty(old('city')))
+                    $city = old('city');
+                    else
+                    $city = ''; 
+                    @endphp
                     <div class="form-group old_city">
                         <div class="col-md-12">
-                            {{ Form::text('city_disabled', old('city') ? old('city') : '', ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="city" id="city" value="{{old('city') ? old('city'):''}}">
+                            {{ Form::text('city_disabled', $city, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" id="city" value="{{$city}}">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -150,11 +169,10 @@
                             </div>
                         </div><!--col-md-6-->
                     </div>
-
                     <!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('address',  null, ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' , 'required'=>true]) }}
+                            {{ Form::textarea('address',  !empty($user->user_profile->address)?$user->user_profile->address:'', ['id'=>'formatted_address', 'class' => 'form-control text-height', 'rows' => '2', 'placeholder' => 'Address' , 'required'=>true]) }}
                             @if(count($errors->get('address')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('address'))}}</span>
                             @endif
@@ -162,7 +180,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('phone_no',  '',['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true]) }}
+                            {{ Form::number('phone_no', !empty($user->phone_no)?$user->phone_no:'',['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true]) }}
                             @if(count($errors->get('phone_no')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
                             @endif
@@ -220,13 +238,13 @@
                                 @php 
                                 if(!empty($user->user_profile->first_name))
                                 {
-                                    $firstName = $user->user_profile->first_name;
+                                $firstName = $user->user_profile->first_name;
                                 }
                                 else if(!empty(old('first_name'))){
-                                    $firstName = old('first_name'); 
+                                $firstName = old('first_name'); 
                                 }
                                 else {
-                                    $firstName ='';
+                                $firstName ='';
                                 }
                                 @endphp
                                 <input type="text" class="form-control" id="fname" data-rule-required="true" data-msg-required="Enter first name" name="first_name" value="<?php echo $firstName; ?>"  aria-required="true" required="true" placeholder="First Name">
@@ -234,36 +252,36 @@
                                 <span class="text text-danger">{{implode('<br>', $errors->get('first_name'))}}</span>
                                 @endif
                             </div>
-                             @php 
-                                if(!empty($user->user_profile->middle_name))
-                                {
-                                    $middle_name = $user->user_profile->middle_name;
-                                }
-                                else if(!empty(old('first_name'))){
-                                    $middle_name = old('middle_name'); 
-                                }
-                                else {
-                                    $middle_name ='';
-                                }
-                                @endphp
+                            @php 
+                            if(!empty($user->user_profile->middle_name))
+                            {
+                            $middle_name = $user->user_profile->middle_name;
+                            }
+                            else if(!empty(old('first_name'))){
+                            $middle_name = old('middle_name'); 
+                            }
+                            else {
+                            $middle_name ='';
+                            }
+                            @endphp
                             <div class="col-sm-4 col-xs-12">
-                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo $middle_name?>" placeholder="Middle Name" >
+                                <input type="text" class="form-control" id="mname" name="middle_name" value="<?php echo $middle_name ?>" placeholder="Middle Name" >
                                 @if(count($errors->get('middle_name')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('middle_name'))}}</span>
                                 @endif
                             </div>
-                                 @php 
-                                if(!empty($user->user_profile->last_name))
-                                {
-                                    $last_name= $user->user_profile->last_name;
-                                }
-                                else if(!empty(old('last_name'))){
-                                    $last_name = old('last_name'); 
-                                }
-                                else {
-                                    $last_name ='';
-                                }
-                                @endphp
+                            @php 
+                            if(!empty($user->user_profile->last_name))
+                            {
+                            $last_name= $user->user_profile->last_name;
+                            }
+                            else if(!empty(old('last_name'))){
+                            $last_name = old('last_name'); 
+                            }
+                            else {
+                            $last_name ='';
+                            }
+                            @endphp
                             <div class="col-sm-4 col-xs-12">
                                 <input type="text" class="form-control" id="lname" name="last_name" data-rule-required="true" data-msg-required="Enter last name" value="<?php echo $last_name ?>" aria-required="true" required="true" placeholder="Last Name">
                                 @if(count($errors->get('last_name')) > 0)
@@ -277,18 +295,18 @@
                     <div class="form-group">
                         <h4 class="col-md-12">Signature:</h4>
                         <div class="col-md-12">
-                             @php 
-                                if(!empty($user->user_profile->electronic_signature))
-                                {
-                                    $electronic_signature = $user->user_profile->electronic_signature;
-                                }
-                                else if(!empty(old('electronic_signature'))){
-                                    $electronic_signature = old('electronic_signature'); 
-                                }
-                                else {
-                                    $electronic_signature = '';
-                                }
-                                @endphp
+                            @php 
+                            if(!empty($user->user_profile->electronic_signature))
+                            {
+                            $electronic_signature = $user->user_profile->electronic_signature;
+                            }
+                            else if(!empty(old('electronic_signature'))){
+                            $electronic_signature = old('electronic_signature'); 
+                            }
+                            else {
+                            $electronic_signature = '';
+                            }
+                            @endphp
                             <input type="text" class="form-control valid" name="electronic_signature" id="signature"  readonly="readonly" value="<?php echo $electronic_signature ?>" aria-invalid="false">
                         </div>
                     </div>
@@ -453,7 +471,7 @@ google.maps.event.addDomListener(window, 'load', function () {
     var countyName = null;
     var stateName = null;
     var places = new google.maps.places.Autocomplete(place_loc, options, countyName, stateName);
-     google.maps.event.addListener(places, 'place_changed', function () {
+    google.maps.event.addListener(places, 'place_changed', function () {
         $('#county').val('');
         $('#zip_code').val('');
         $('#state').val('');
@@ -495,8 +513,8 @@ google.maps.event.addDomListener(window, 'load', function () {
         } else if ($("#county").val() !== "") {
             $("#county").addClass("not-allow");
         }
-        
-          if ($('#zip_code').val() === "") {
+
+        if ($('#zip_code').val() === "") {
             $(".custom_zipcode").show();
             $('.old_zipcode').hide();
             var getZipcode = $('#custom_zipcode').attr('data-get_counties');
@@ -520,26 +538,24 @@ google.maps.event.addDomListener(window, 'load', function () {
                     });
                 }
             });
+        } else {
+            $(".custom_zipcode").hide();
+            $('.old_zipcode').show();
         }
-            else{    
-               $(".custom_zipcode").hide();
-               $('.old_zipcode').show();
-            }
-            
-             
-            if($('#city').val()===""){
-                  $(".custom_city").show();
-                   $('#custom_city').prop('disabled', false);
-                  $('.old_city').hide();
-                  $('#city').prop('disabled', true);
-            }
-            else{
-                $(".custom_city").hide();
-                $('#custom_city').prop('disabled', true);
-                $('.old_city').show();
-                $('#city').prop('disabled', false);
-            }
-            
+
+
+        if ($('#city').val() === "") {
+            $(".custom_city").show();
+            $('#custom_city').prop('disabled', false);
+            $('.old_city').hide();
+            $('#city').prop('disabled', true);
+        } else {
+            $(".custom_city").hide();
+            $('#custom_city').prop('disabled', true);
+            $('.old_city').show();
+            $('#city').prop('disabled', false);
+        }
+
         var getCounties = $('#county').attr('data-get_counties');
         $.ajax({
             type: "get",
@@ -549,13 +565,13 @@ google.maps.event.addDomListener(window, 'load', function () {
                 county: countyName
             },
             success: function (response) {
-                $('#county').prop('disabled',false);
+                $('#county').prop('disabled', false);
                 $('#county').children('option').remove();
                 $('#county').append($('<option value>Select County</option>'));
                 $.each(response.counties, function (i, item) {
                     $('#county').append($('<option>', {
                         value: i,
-                        text : i
+                        text: i
                     }));
                 });
             }
@@ -583,8 +599,8 @@ google.maps.event.addDomListener(window, 'load', function () {
 //                }
 //            });
 //        }
-          if($('#city').val()===""){
-                var getCity = $('#custom_city').attr('data-get_counties');
+        if ($('#city').val() === "") {
+            var getCity = $('#custom_city').attr('data-get_counties');
             $.ajax({
                 type: "get",
                 url: getCity,
@@ -592,7 +608,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     state: stateName,
                 },
                 success: function success(response) {
-                    $("#city").prop('disabled',true);
+                    $("#city").prop('disabled', true);
                     $('#custom_city').prop('disabled', false);
                     $('#custom_city').children('option').remove();
                     $('#custom_city').append($('<option value>Select City</option>'));
@@ -605,7 +621,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                 }
             });
         }
-        
+
     });
     $('select').select2();
     var custom_county = $('#custom_county').val();

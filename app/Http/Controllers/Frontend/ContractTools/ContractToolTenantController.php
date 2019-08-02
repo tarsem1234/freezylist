@@ -548,8 +548,7 @@ class ContractToolTenantController extends Controller
         return ['propertyLink' => $propertyLink, 'viewOfferLink' => $viewOfferLink];
     }
 
-    private function _savesignature($request, $offerArray, $type1,$ip, $signature,
-                                    $type)
+    private function _savesignature($request, $offerArray, $type1,$ip, $signature,$type)
     {
 //      ****************************************************
         $customArray1 = array();
@@ -581,14 +580,24 @@ class ContractToolTenantController extends Controller
             if (!empty($existSignature)) {
                 $fullName = $existSignature->fullname;
                 $getsignature = $existSignature->signature;
+                $address = $existSignature->address;
+                $state    =  $existSignature->state_id;
+                $county   =  $existSignature->county;
+                $city     =  $existSignature->city;
+                $zip_code =  $existSignature->zip_code;
+                $phone_no =  $existSignature->phone_no;
             } else {
-                $user = User::where('id', $val)
-                                ->with('user_profile')->first();
+                $user = User::where('id', $val)->with('user_profile')->first();
                 $fullName = getFullName($user);
                 $getsignature = $user->user_profile['electronic_signature'];
+                $address = $user->user_profile['address'];
+                $state    =  $user->state_id;
+                $county   =  $user->county;
+                $city     =  $user->city;
+                $zip_code =  $user->zip_code;
+                $phone_no =  $user->phone_no;
             }
-
-            $customArray1[] = array('id' => (int) $val, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
+            $customArray1[] = array('id' => (int) $val, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type,'state_id'=>$state,'county'=>$county,'city'=>$city,'zip_code'=>$zip_code,'phone_no'=>$phone_no,'address'=>$address);
         }
 
         if ($offer->landlordQuestionnaire->joint_cowners == config('constant.joint_coowner.Yes') && !empty($offer->landlordQuestionnaire->partners)) {
@@ -615,18 +624,29 @@ class ContractToolTenantController extends Controller
                 if (!empty($existSignature)) {
                     $fullName = $existSignature->fullname;
                     $getsignature = $existSignature->signature;
+                    $address = $existSignature->address;
+                    $state    =  $existSignature->state_id;
+                    $county   =  $existSignature->county;
+                    $city     =  $existSignature->city;
+                    $zip_code =  $existSignature->zip_code;
+                    $phone_no =  $existSignature->phone_no;
                 } else {
                     $user = User::where('id', $seller)
                                     ->with('user_profile')->first();
                     $fullName = getFullName($user);
                     $getsignature = $user->user_profile['electronic_signature'];
+                    $address = $user->user_profile['address'];
+                    $state    =  $user->state_id;
+                    $county   =  $user->county;
+                    $city     =  $user->city;
+                    $zip_code =  $user->zip_code;
+                    $phone_no =  $user->phone_no;
                 }
-                $customArray2[] = array('id' => (int) $seller, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type);
+                $customArray2[] = array('id' => (int) $seller, 'signature' => $getsignature, 'full_name' => $fullName, 'type' => $type, 'affix_status' => $affix_status, 'signature_type' => $signature_type,'state_id'=>$state,'county'=>$county,'city'=>$city,'zip_code'=>$zip_code,'phone_no'=>$phone_no,'address'=>$address);
             }
         }
         //combine buyer,seller,cobuyer,coseller for saving in users conditional table
         $customSignatureArray = array_merge($customArray1, $customArray2);
-
         //**************************************************************
         //get data from different table for taking the backup
         $getPropertyData = Property::with(array('disclosure', 'architechture' => function($query) {
@@ -649,6 +669,13 @@ class ContractToolTenantController extends Controller
                 $customsignature->signature = $existSignature->signature;
                 $customsignature->signature_type = $type1;
                 $customsignature->affix_status = 1;
+                
+                $customsignature->state_id = $existSignature->state_id;
+                $customsignature->county = $existSignature->county;
+                $customsignature->zip_code = $existSignature->zip_code;
+                $customsignature->city = $existSignature->city;
+                $customsignature->phone_no = $existSignature->phone_no;
+                $customsignature->address = $existSignature->address;
                 $customsignature->ip = $ip;
                 $result = $customsignature->save();
             }
@@ -662,6 +689,16 @@ class ContractToolTenantController extends Controller
                 $customsignature->signature = $signatureArray['signature'];
                 $customsignature->signature_type = $signatureArray['signature_type'];
                 $customsignature->affix_status = $signatureArray['affix_status'];
+                
+                $customsignature->state_id = $signatureArray['state_id'];
+                $customsignature->county = $signatureArray['county'];
+                $customsignature->zip_code = $signatureArray['zip_code'];
+                $customsignature->city = $signatureArray['city'];
+                $customsignature->phone_no = $signatureArray['phone_no'];
+                $customsignature->address = $signatureArray['address'];
+                
+                
+                
                 $customsignature->ip = $ip;
                 $result = $customsignature->save();
             }
