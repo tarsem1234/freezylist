@@ -127,7 +127,7 @@
                                     </a>
                                     <div class="col-md-3 col-sm-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $rentProperty->price }}</h4>
+                                            <h4><span class="money">{{round($rentProperty->price)}}</span></h4>
                                             <p><i class="far fa-flag"></i> {{ findState($rentProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $rentProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$rentProperty->architechture->home_type)??"" }}</h6>

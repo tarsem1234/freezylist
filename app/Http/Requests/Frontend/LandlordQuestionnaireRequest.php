@@ -32,7 +32,7 @@ class LandlordQuestionnaireRequest extends Request
                 'required',
                 Rule::in($sellerAware),
             ],
-            'property_vacant_date' => 'required|date',
+//            'property_vacant_date' => 'required|date',
             'require_cosigner' => [
                 'required',
                 Rule::in($sellerAware),

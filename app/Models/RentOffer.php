@@ -21,6 +21,10 @@ class RentOffer extends Model
     {
         return $this->belongsTo('App\Models\Access\User\User', 'owner_id');
     }
+      public function propertyConditional()
+    {
+        return $this->hasOne('App\Models\PropertyConditionalData','offer_id','id');
+    }
 
     public function sent_offer_user()
     {

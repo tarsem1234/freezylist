@@ -75,7 +75,7 @@
                                                         <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{ config('constant.baths.'.$property->architechture->baths)??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{round($property->price)??'NA'}}</p>
+                                                        <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money1">{{round($property->price)??'NA'}}</p>
                                                     </span>
                                                 </div>
                                                 <div>
@@ -155,6 +155,6 @@
 @section('after-scripts')
 </script>
 <script>
- $('.money').mask('000,000,000,000,000', {reverse: true});
+ $('.money1').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

@@ -322,46 +322,43 @@ class OfferController extends Controller {
             } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.false')) {
                 //if all tenant has signed documnets but not all landlord parties   
                 $message = "Please wait for landlord's to sign the contract documents.";
-            } elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
-                //if rent agrement exists and all ten has not signed the documents
+            } 
+               elseif ($offer->tenant_signature == config('constant.offer_signature.false') && !empty($offer->rentAgreement)) {
+                //if sale agrement exists and all buyers has not signed the documents
                 if ($offer->rentSignatures->isNotEmpty()) {
-                    //if logged in tenant has signed the document but not his parties
-                    $message = "Please wait for your co-tenant's to sign the documents.";
+                    //if logged in buyer has signed the document but not his parties
+                    $message = "Please wait for your co-singer's to sign the documents.";
                 } elseif ($offer->rentSignatures->isEmpty()) {
 
-                    if ($offer->owner_id != Auth::id()) {
+                    if ($offer->buyer_id != Auth::id()) {
+                        die('dfa');
                         // if logged in user have not signed and is a cosigner
-                        $signButton = TRUE;
-                        $showContractToolsButton = TRUE;
-//                        if (\App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->owner_id)->where('signature_type', config('constant.inverse_signature_type.rent agreement'))->exists()) {
-//                            //if main seller has signed document show sign button to co-signer
-//                            $signButton = TRUE;
-//                        } 
-//                        else {
-//                            // if main buyer has not signed the document yet
-//                            $message = 'Please wait until property contract documents are prepared';
-//                        }
-                    }
-                } else if ($offer->owner_id == Auth::id()) {
-//                         if logged in user have not signed and is main buyer
-                    if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
-                        $signature = \App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->sender_id)->first();
-                        if (!empty($signature)) {
-                            $showContractToolsButton = FALSE;
+                        if (\App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->buyer_id)->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'))->exists()) {
+                            //if main seller has signed document show sign button to co-signer
+                            $signButton = TRUE;
                         } else {
+
+                            // if main buyer has not signed the document yet
+                            $message = 'Please wait until property contract documents are prepared';
+                        }
+                    } else if ($offer->buyer_id == Auth::id()) {
+//                         if logged in user have not signed and is main buyer
+                        if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
+                            $signature = \App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->buyer_id)->first();
+//                            dd($signature);
+                            if (!empty($signature)) {
+                                $showContractToolsButton = FALSE;
+                            } else {
+                                $showContractToolsButton = TRUE;
+                            }
+                            $signButton = TRUE;
+                        } elseif ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
                             $showContractToolsButton = TRUE;
                         }
-                        $signButton = TRUE;
-                    }
-////                if logged in user have not signed and is main Tenat
-//                    if ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.True')) {
-//                        $signButton = TRUE;
-//                    } 
-                    elseif ($offer->rentAgreement->landlord_contract_tool_status == config('constant.contract_tool_status_inverse.True') && $offer->rentAgreement->tenant_contract_tool_status == config('constant.contract_tool_status_inverse.False')) {
-                        $showContractToolsButton = TRUE;
                     }
                 }
-            } else {
+            } 
+            else {
 
                 $message = 'Please wait until rent agreement documents are prepared';
             }
@@ -437,7 +434,8 @@ class OfferController extends Controller {
             } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.false')) {
                 //if buyer has signed documnets but not all seller parties   
                 $message = "Please wait for seller's to sign the contract documents.";
-            } elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement)) {
+            } 
+            elseif ($offer->buyer_signature == config('constant.offer_signature.false') && !empty($offer->saleAgreement)) {
                 //if sale agrement exists and all buyers has not signed the documents
                 if ($offer->signatures->isNotEmpty()) {
                     //if logged in buyer has signed the document but not his parties
@@ -471,7 +469,8 @@ class OfferController extends Controller {
                         }
                     }
                 }
-            } else {
+            }
+            else {
 //           $showContractToolsButton = TRUE;
                 $message = 'Please wait until property contract documents are prepared';
             }

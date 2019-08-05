@@ -39,19 +39,16 @@
                                 <!--<p><a>Please refer to the Information page for more details.</a></p>-->
                             </div>
                             <div>
+                             
                                 <h5>2. Are Pets Welcome?</h5>
                                 <input type="radio" name="pets_welcome" <?php
-                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_pets_welcome.Yes')) {
+                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_common_yes_no.Yes')) {
                                     ?>
-                                           checked="checked"
+                                           echo checked="checked"
                                        <?php } ?> id="pets_welcome_yes" value="{{config('constant.inverse_common_yes_no.Yes')}}" required>
                                 <label for="pets_welcome_yes">Yes</label>
 
-                                <input type="radio" name="pets_welcome" <?php
-                                if (isset($landlordQuestionnaire) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_pets_welcome.No')) {
-                                    ?>
-                                           checked="checked"
-                                       <?php } ?> id="pets_welcome_no" value="{{config('constant.inverse_common_yes_no.No')}}" required>
+                                <input type="radio" name="pets_welcome" <?php echo !empty($landlordQuestionnaire->pets_welcome) && $landlordQuestionnaire->pets_welcome == config('constant.inverse_common_yes_no.No')?'checked ':' '?>id="pets_welcome_no" value="{{config('constant.inverse_common_yes_no.No')}}" required>
                                 <label for="pets_welcome_no">No</label>
                                 <div class="error-validations form-group">
                                     <label class="error" id="pets_welcome-error" for="pets_welcome"></label>
@@ -72,9 +69,9 @@
                             </div>
                             <div>
                                 <h5>3.When will the lease be effective (Start Date)? </h5>
-                                <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="property_vacant_date" required>
+                                <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="effective_start_date" required>
                                 @if ($errors->has('property_vacant_date'))
-                                <div class="alert alert-danger">{{ $errors->first('property_vacant_date') }}</div>
+                                <div class="alert alert-danger">{{ $errors->first('effective_start_date') }}</div>
                                 @endif
                             </div>
                             <div>
@@ -579,14 +576,15 @@ $(document).ready(function () {
         var phone_no = $('#phone_no').val();
         var address = $('#formatted_address').val();
         var county = $('#select2-county-container').text();
-        if ($('#select2-custom_zipcode-container').text() != '')
+          if ($('#select2-custom_zipcode-container').text() != '' && $('#select2-custom_zipcode-container').text()!='Select zip')
         {
             var zipcode = $('#select2-custom_zipcode-container').text();
         } else
         {
             var zipcode = $('#zip_code').val();
         }
-        if ($('#select2-custom_city-container').text()!= '') {
+//        alert($('#select2-custom_city-container').text());
+        if ($('#select2-custom_city-container').text()!= '' && $('#select2-custom_city-container').text()!='Select City') {
             var city = $('#select2-custom_city-container').text();
         } else {
             var city = $('#city').val();

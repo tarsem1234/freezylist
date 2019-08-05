@@ -1,3 +1,21 @@
+     <?php 
+                            $buyersArray = [];
+                            $sellersArray = [];
+                            foreach ($offer->rentSignatures as $sign) {
+                                if(in_array($sign['type'],array(1,3))){
+//                                    echo'<pre>';print_r($sign->type);die;
+                                    $buyersArray[] = $sign;
+                                }
+                                else{
+                                       $sellersArray[] = $sign;
+                                }
+                                
+                            }
+                            $allbuyers = array_unique($buyersArray, SORT_REGULAR);
+                            $allsellers = implode(' , ', array_unique($sellersArray));
+//                            echo'<pre>';print_r($allbuyers);die;
+//                            dd($allbuyers);
+                            ?>
 
 <div class="heading-text">
     <h2>Your Lease Agreement</h2>
@@ -10,7 +28,26 @@
                 
                 <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? date('Y-m-d', strtotime($offer->rentAgreement->created_at)) : date('Y-m-d') }}" readonly="readonly">
             </div>
-            <h4>FOR THE PROPERTY:</h4>
+            @if(!empty($signature))
+             <h4>FOR THE PROPERTY:</h4>
+            <div class="form-group">
+                <label>Address:</label>
+                <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt ? ", Apt# ". $offer->propertyConditional->townhouse_apt :"") }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>City:</label>
+                <input id="city" class="form-control" value="<?php echo getCityName($offer->propertyConditional->city_id); ?>" type="text" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>State:</label>
+                <input id="state" class="form-control" value="<?php echo findState($offer->propertyConditional->state_id); ?>" type="text" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Zip Code:</label>
+                <input id="postal_code" class="form-control" min="0"  type="number" value="<?php echo findZipCode($offer->propertyConditional->zip_code_id); ?>" autocomplete="off" readonly="readonly">
+            </div>
+            @else
+             <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
                 <label>Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->property->street_address??"") . ($offer->property->townhouse_apt ? ", Apt# ". $offer->property->townhouse_apt :"") }}</textarea>
@@ -27,6 +64,7 @@
                 <label>Zip Code:</label>
                 <input id="postal_code" class="form-control" min="0"  type="number" value="<?php echo findZipCode($offer->property->zip_code_id); ?>" autocomplete="off" readonly="readonly">
             </div>
+            @endif
         </div>
     </div>
     <div class="form-group">

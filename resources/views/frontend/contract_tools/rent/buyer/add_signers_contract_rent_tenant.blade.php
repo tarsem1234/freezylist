@@ -411,14 +411,15 @@
         var phone_no = $('#phone_no').val();
         var address = $('#formatted_address').val();
         var county = $('#select2-county-container').text();
-        if ($('#select2-custom_zipcode-container').text() != '')
+        if ($('#select2-custom_zipcode-container').text() != '' && $('#select2-custom_zipcode-container').text()!='Select zip')
         {
             var zipcode = $('#select2-custom_zipcode-container').text();
         } else
         {
             var zipcode = $('#zip_code').val();
         }
-        if ($('#select2-custom_city-container').text()!= '') {
+//        alert($('#select2-custom_city-container').text());
+        if ($('#select2-custom_city-container').text()!= '' && $('#select2-custom_city-container').text()!='Select City') {
             var city = $('#select2-custom_city-container').text();
         } else {
             var city = $('#city').val();

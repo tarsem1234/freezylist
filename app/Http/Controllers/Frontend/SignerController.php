@@ -194,7 +194,6 @@ class SignerController extends Controller {
     }
 
     public function contractToolSigner(Request $request) {
-//        dd($request);
         if(!empty($request->type) && $request->type=='rent'){
         $this->validate($request, [
             'name' => 'required',

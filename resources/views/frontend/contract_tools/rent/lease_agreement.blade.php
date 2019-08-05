@@ -20,7 +20,7 @@
                             <div class="col-md-12">
                                 <div class="first-child">
                                     <h5 class="first-child">THIS LEASE (the 'Lease') dated:</h5>
-                                    <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? $offer->rentAgreement->created_at : date('Y-m-d') }}" readonly="readonly">
+                                    <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? date('Y-m-d', strtotime($offer->rentAgreement->created_at)) : date('Y-m-d') }}" readonly="readonly">
                                 </div>
                                 <h4>FOR THE PROPERTY:</h4>
                                 <div class="form-group">
@@ -76,6 +76,8 @@
                             if (isset($offer) && $offer->landlordQuestionnaire->partners) {
                                 $landlordPartners = explode(',', $offer->landlordQuestionnaire->partners);
                                 foreach ($landlordPartners as $landlordPartner) {
+                                    $getusers = App\Models\Access\User\User::where('id',$landlordPartner)->with('user_profile')->first();
+//                                    dd($getusers);die;
                                     ?>
                                     <div class="col-md-12">
                                         <h5>LANDLORD</h5>
@@ -85,24 +87,24 @@
                                         </div>
                                         <div class="form-group">
                                             <label>Street Address:</label>
-                                            <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$offer->landlord->user_profile->address??$offer->landlord->business_profile->company_address??""}}</textarea>
+                                            <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$getusers->user_profile->address??$offer->landlord->business_profile->company_address??""}}</textarea>
                                         </div>
                                         <div class="form-group">
                                             <label>City:</label>
-                                            <input id="city" class="form-control" type="text" value="{{ $offer->landlord->city??"" }}" readonly="readonly">
+                                            <input id="city" class="form-control" type="text" value="{{ $getusers->city??"" }}" readonly="readonly">
                                         </div>
 
                                         <div class="form-group">
                                             <label>State:</label>
-                                            <input id="state" class="form-control" value="<?php echo findState($offer->landlord->state_id); ?>" type="text" readonly="readonly">
+                                            <input id="state" class="form-control" value="<?php echo findState($getusers->state_id); ?>" type="text" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Zip Code:</label>
-                                            <input id="postal_code" class="form-control" min="0" type="number" value="{{ $offer->landlord->zip_code??"" }}" readonly="readonly">
+                                            <input id="postal_code" class="form-control" min="0" type="number" value="{{$getusers->zip_code??"" }}" readonly="readonly">
                                         </div>
                                         <div class="form-group">
                                             <label>Telephone:</label>
-                                            <input type="text" class="form-control" id="inputEmail3" value="{{$offer->landlord->phone_no??''}}" readonly="readonly">
+                                            <input type="text" class="form-control" id="inputEmail3" value="{{$getusers->phone_no??''}}" readonly="readonly">
                                         </div>
                                         <p>(Collectively and individually the 'Landlord')</p>
                                     </div>
@@ -142,6 +144,7 @@
                             if (isset($offer->tenantQuestionnaire->partners) && $offer->tenantQuestionnaire->partners) {
                                 $tenantPartners = explode(',', $offer->tenantQuestionnaire->partners);
                                 foreach ($tenantPartners as $tenantPartner) {
+                               $getusers = App\Models\Access\User\User::where('id',$tenantPartner)->with('user_profile')->first();
                                     ?>
                                     <div class="col-md-12">
                                         <h5>CO-SIGNER</h5>
@@ -151,25 +154,24 @@
                                         </div>
                                         <div class="form-group">
                                             <label>Street Address:</label>
-                                            <textarea class="form-control" readonly="readonly"></textarea>
+                                            <textarea class="form-control" readonly="readonly">{{$getusers->user_profile->address ?? $getusers->business_profile->company_address ?? ""}}</textarea>
                                         </div>
                                         <div class="form-group">
                                             <label>City:</label>
-                                            <input class="form-control" readonly="readonly">
+                                            <input class="form-control" readonly="readonly" value="{{$getusers->city??''}}">
                                         </div>
-
-                                        <div class="form-group">
-                                            <label>State:</label>
-                                            <input class="form-control" readonly="readonly">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Zip Code:</label>
-                                            <input class="form-control" readonly="readonly">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Telephone:</label>
-                                            <input class="form-control" readonly="readonly">
-                                        </div>
+                                         <div class="form-group">
+                                    <label>State:</label>
+                                    <input id="state" class="form-control" placeholder="State" value="<?php echo findState($getusers->state_id); ?>" type="text" readonly="readonly">
+                                </div>
+                                <div class="form-group">
+                                    <label>Zip Code:</label>
+                                    <input id="postal_code" class="form-control" min="0" placeholder="Zip Code" value="{{$getusers->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telephone:</label>
+                                    <input type="text" class="form-control" value="{{$getusers->phone_no??''}}" readonly="readonly">
+                                </div>
                                         <p>(Collectively and individually the 'Co-Signer')</p>
                                         <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
                                     </div>

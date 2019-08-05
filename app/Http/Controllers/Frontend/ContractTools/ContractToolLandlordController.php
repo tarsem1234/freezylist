@@ -251,6 +251,7 @@ class ContractToolLandlordController extends Controller
     public function saveQuestionsToLandlord(LandlordQuestionnaireRequest $request)
     {
         $data       = $request->all();
+//        dd($data);
         $offerArray = Session::get('OFFER');
         if ($request->id && LandlordQuestionnaire::where('id', $request->id)->where('user_id',
                 Auth::id())->where('offer_id', $offerArray['offer_id'])->exists()) {
@@ -277,7 +278,7 @@ class ContractToolLandlordController extends Controller
         $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
         $landlordQuestionnaire->security_deposit     = $data['security_deposit'];
         $landlordQuestionnaire->pets_welcome         = $data['pets_welcome'];
-        $landlordQuestionnaire->effective_start_date = $data['property_vacant_date'];
+        $landlordQuestionnaire->effective_start_date = $data['effective_start_date'];
         $landlordQuestionnaire->furnishings          = $data['furnishings'];
         $landlordQuestionnaire->utilities            = $data['utilities'];
         $landlordQuestionnaire->joint_cowners        = $data['joint_cowners'];

@@ -117,7 +117,7 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <input type="hidden" id="custom_county" value="{{$user->county?$user->county:old('county')?old('county'):''}}">
+                                <input type="hidden" id="custom_county" value="{{!empty($user->county)?$user->county:old('county')?old('county'):''}}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
 
                                     @if(!empty(old('county')))

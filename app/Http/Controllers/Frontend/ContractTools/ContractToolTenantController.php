@@ -232,6 +232,7 @@ class ContractToolTenantController extends Controller
 
     public function thankyouLeaseAgreementTenant()
     {
+        
         $offerArray           = Session::get('OFFER');
         $sender               = getFullName(Auth::user());
         $existedRentAgreement = RentAgreement::where('rent_offer_id',
@@ -239,6 +240,7 @@ class ContractToolTenantController extends Controller
                 ->with(['propertyContractUserAddresses' => function($query) {
                         $query->where('user_id', Auth::id());
                     }, 'offer.landlord', 'offer.tenant', 'offer.landlordQuestionnaire'])->first();
+//                    dd($existedRentAgreement);
         if($existedRentAgreement){
             if (count($existedRentAgreement->propertyContractUserAddresses) > 0) {
     //            $this->_forgetPropertyOffer();
@@ -390,9 +392,22 @@ class ContractToolTenantController extends Controller
     public function sdLeaseAgreementByTenant()
     {
         $offerArray = Session::get('OFFER');
-
+        $signature='';
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
-            $offer     = RentOffer::where('id', $offerArray['offer_id'])
+            $signature = RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->first();
+            if(!empty($signature)){
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement', 'rentSignatures'])->first();
+//                        dd($offer);
+            }
+            else{
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
                     ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
@@ -408,9 +423,10 @@ class ContractToolTenantController extends Controller
                             $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.rent agreement'));
                         }])->first();
+            }
 //                        dd($offer);
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
-                compact('offer'));
+                compact('offer','signature'));
         }
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant');
     }
