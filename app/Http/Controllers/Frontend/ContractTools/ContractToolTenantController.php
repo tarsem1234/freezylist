@@ -338,13 +338,15 @@ class ContractToolTenantController extends Controller
     {
         $offerData = Session::get('OFFER');
         $offer = RentOffer::where('id', $offerData['offer_id'])
-                    ->with(['property' => function($query) {
+                    ->with(['PropertyConditionalData' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
-                        },'rentSignatures' => function($query) {
-                            $query->where('signature_type',
-                                config('constant.inverse_signature_type_rent.lead based'));
-                        }])->first();
+                        },'rentSignatures'
+//                                'rentSignatures' => function($query) {
+//                            $query->where('signature_type',
+//                                config('constant.inverse_signature_type_rent.lead based'));
+//                        }
+                        ])->first();
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lead_based_paint_hazards_update_by_tenant',compact('offer'));
     }
     public function sdThankYouTenantNecessaryForms()
@@ -352,35 +354,65 @@ class ContractToolTenantController extends Controller
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_tenant_for_necessary_forms');
     }
 
-    public function sdDisclosuresRentTenant($id = null)
-    {
+  public function sdDisclosuresRentTenant($id = null) {
         if (empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))) {
             return redirect()->route('frontend.sent.offers');
         }
 
         $propertyData = Session::get('PROPERTY');
-        $offerArray   = Session::get('OFFER');
+        $offerArray = Session::get('OFFER');
+        
+        //check rent signature table having any entry corresponding to that offer.
+        $signature = RentSignature::where('user_id', Auth::id())
+                ->where('offer_id', $offerArray['offer_id'])
+                ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'))
+                ->first();
+        $type = config('constant.inverse_signature_type_rent.property disclaimer');
 
-        if (isset($propertyData) && $propertyData) {
-            $property = Property::where('id', $propertyData)
-                    ->with('architechture', 'disclosure')->first();
-        }
-        $diffInYears = null;
-//        dump($property->toArray());
-        if (isset($property)) {
-            $now         = Carbon::now()->year;
-            $from        = $property->architechture->year_built;
-            $diffInYears = $now - $from;
+        if (empty($signature)) {
+            if (isset($propertyData) && $propertyData) {
+                $property = Property::where('id', $propertyData)
+                                ->with('architechture', 'disclosure')->first();
+            }
 
-            $offer = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
-                        'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
-                            $query->where('signature_type',
-                                config('constant.inverse_signature_type_rent.property disclaimer'));
-                        }])->first();
-            return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant',
-                compact('diffInYears', 'property', 'offer'));
+            $diffInYears = null;
+            if (isset($property)) {
+                $now = Carbon::now()->year;
+                $from = $property->architechture->year_built;
+                $diffInYears = $now - $from;
+
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                                ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                                    'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
+                                        $query->where('signature_type', config('constant.inverse_signature_type_rent.property disclaimer'));
+                                    }])->first();
+             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant', compact('diffInYears', 'property', 'offer', 'signature', 'type'));
+            }
+        } 
+        
+        //signature exist then take the data form backups table 6-7-2019
+        
+        else {
+            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+                            ->with('architechture', 'disclosure')->first();
+            $diffInYears = null;
+            if (isset($property)) {
+                $now = Carbon::now()->year;
+                $from = $property->architechture->year_built;
+                $diffInYears = $now - $from;
+
+                $offer = null;
+                if (!empty($offerArray)) {
+                    $offer = RentOffer::where('id', $offerArray['offer_id'])
+                                ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
+                                    'landlord.business_profile', 'propertyConditional', 'rentSignatures'
+                                    ])->first();
+//                                        dd($offer);
+                }
+                return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant', compact('diffInYears', 'property', 'offer', 'signature', 'type'));
+            }
         }
+
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant');
     }
 
@@ -395,6 +427,7 @@ class ContractToolTenantController extends Controller
         $signature='';
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
             $signature = RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->first();
+            $type = config('constant.inverse_signature_type_rent.rent agreement');
             if(!empty($signature)){
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
                     ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
@@ -403,7 +436,9 @@ class ContractToolTenantController extends Controller
                                 'partc_details');
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement', 'rentSignatures'])->first();
+                        }, 'rentAgreement', 'rentSignatures'=>function($query){
+//                            $query->groupBy('type');       
+                        }])->first();
 //                        dd($offer);
             }
             else{
@@ -422,11 +457,12 @@ class ContractToolTenantController extends Controller
                         }, 'rentAgreement', 'rentSignatures' => function($query) {
                             $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.rent agreement'));
+                           
                         }])->first();
             }
 //                        dd($offer);
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
-                compact('offer','signature'));
+                compact('offer','signature','type'));
         }
         return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant');
     }

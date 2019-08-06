@@ -360,6 +360,7 @@ class ContractToolSellerController extends Controller {
 
     public function saveSellerPropertyConditionDisclosure(PropertyConditionDisclaimerRequest $request) {
         $data = $request->all();
+      
         $centralHeatingType = null;
         $propertyIncludes = null;
         $centralAirConditioningType = null;
@@ -630,10 +631,11 @@ class ContractToolSellerController extends Controller {
         $input['any_septic_tank'] = $data['any_septic_tank'];
         $input['in_an_historical_district'] = $data['in_an_historical_district'];
         $input['partc_details'] = $data['partc_details'];
-
+        
         if (PropertyConditionDisclaimer::where('property_id', $propertyId)
                         ->where('user_id', Auth::id())->update($input)) {
-            if ($request->property_id && (strpos($request->previous_url, 'rents-list') === true)) {
+           
+            if ($request->property_id && (strpos($request->previous_url, 'rents-list') == true)) {
                 return redirect()->route('frontend.property.rentsList')->withFlashSuccess('Property Disclosure updated successfully.');
             } else if ($request->property_id && (strpos($request->previous_url, 'sales-list') == true)) {
                 return redirect()->route('frontend.property.salesList')->withFlashSuccess('Property Disclosure updated successfully.');

@@ -1,20 +1,24 @@
      <?php 
-                            $buyersArray = [];
+                            $buyerArray = [];
                             $sellersArray = [];
+                            $cobuyerArray = [];
+                            $cosellersArray = [];
+                            
                             foreach ($offer->rentSignatures as $sign) {
-                                if(in_array($sign['type'],array(1,3))){
-//                                    echo'<pre>';print_r($sign->type);die;
-                                    $buyersArray[] = $sign;
+                                if($sign['type']==1){
+                                   $buyerArray = $sign;
+                                }
+                                elseif($sign['type']==2){
+                                    $sellersArray = $sign;
+                                }
+                                elseif($sign['type']==3){
+                                    $cobuyerArray[] = $sign;
                                 }
                                 else{
-                                       $sellersArray[] = $sign;
+                                    $cosellersArray[] = $sign;
                                 }
                                 
                             }
-                            $allbuyers = array_unique($buyersArray, SORT_REGULAR);
-                            $allsellers = implode(' , ', array_unique($sellersArray));
-//                            echo'<pre>';print_r($allbuyers);die;
-//                            dd($allbuyers);
                             ?>
 
 <div class="heading-text">
@@ -68,6 +72,7 @@
         </div>
     </div>
     <div class="form-group">
+        @if(empty($signature))
         <div class="col-md-12">
             <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
             <h5>LANDLORD</h5>
@@ -102,7 +107,7 @@
         if (isset($offer) && $offer->landlordQuestionnaire->partners) {
             $landlordPartners = explode(',',
                 $offer->landlordQuestionnaire->partners);
-            foreach ($landlordPartners as $landlordPartner) {
+                foreach ($landlordPartners as $landlordPartner) {
                 $landlordProfile = getPartnerProfile($landlordPartner);
                 ?>
                 <div class="col-md-12">
@@ -138,6 +143,74 @@
                     <p>(Collectively and individually the 'Landlord')</p>
         <?php }
         ?>
+        @else
+        <div class="col-md-12">
+            <h4>The ('Premises'): BETWEEN (LANDLORD) and (TENANT)</h4>
+            <h5>LANDLORD</h5>
+            <div class="form-group">
+                <label>Name(s):</label>
+                <input type="text" class="form-control" id="inputPassword3" value="{{$sellersArray->fullname??""}}" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Street Address:</label>
+                <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$sellersArray->address??""}}</textarea>
+            </div>
+            <div class="form-group">
+                <label>City:</label>
+                <input id="city" class="form-control" type="text" value="{{$sellersArray->city??""}}" readonly="readonly">
+            </div>
+
+            <div class="form-group">
+                <label>State:</label>
+                <input id="state" class="form-control" value="<?php echo findState($sellersArray->state_id)?>" type="text" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Zip Code:</label>
+                <input id="postal_code" class="form-control" min="0" type="number" value="{{ $sellersArray->zip_code??"" }}" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Telephone:</label>
+                <input type="text" class="form-control" id="inputEmail3" value="{{$sellersArray->phone_no??''}}" readonly="readonly">
+            </div>
+            <p>(Collectively and individually the 'Landlord')</p>
+        </div>
+        <?php 
+         foreach($cosellersArray as $cosellers) {
+//                $landlordProfile = getPartnerProfile($landlordPartner);
+                ?>
+                <div class="col-md-12">
+                    <h5>LANDLORD</h5>
+                    <div class="form-group">
+                        <label>Name(s):</label>
+                        <input type="text" class="form-control" value="{{$cosellers->fullname??""}}" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Street Address:</label>
+                        <textarea class="form-control" readonly="readonly">{{$cosellers->address??$landlordProfile->landlord->business_profile->company_address??""}}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>City:</label>
+                        <input class="form-control" value="{{ $cosellers->city??"" }}"  readonly="readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label>State:</label>
+                        <input class="form-control" value="{{findState($cosellers->state_id)}}" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Zip Code:</label>
+                        <input class="form-control" value="{{$cosellers->zip_code??"" }}" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Telephone:</label>
+                        <input class="form-control" value="{{$cosellers->phone_no??''}}" readonly="readonly">
+                    </div>
+                </div>
+                <?php
+            }?>
+        
+        @endif
+        @if(empty($signature))
         <div class="col-md-12">
             <h5>TENANT</h5>
             <div class="form-group">
@@ -207,6 +280,73 @@
                     <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
         <?php }
         ?>
+            @else
+            <div class="col-md-12">
+            <h5>TENANT</h5>
+            <div class="form-group">
+                <label>Name(s):</label>
+                <input type="text" class="form-control" id="tenant_name" name="tenant_name[]" value="{{$buyerArray->fullname??""}}" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Street Address:</label>
+                <textarea id="formatted_address" class="form-control" placeholder="Address" readonly="readonly">{{$buyerArray->address ??""}}</textarea>
+            </div>
+            <div class="form-group">
+                <label>City:</label>
+                <input id="city" class="form-control" placeholder="City" value="{{$buyerArray->city??''}}" type="text" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>State:</label>
+                <input id="state" class="form-control" placeholder="State" value="<?php echo findState($buyerArray->state_id); ?>" type="text" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Zip Code:</label>
+                <input id="postal_code" class="form-control" value="{{$buyerArray->zip_code??''}}" type="number" value="" autocomplete="off" readonly="readonly">
+            </div>
+            <div class="form-group">
+                <label>Telephone:</label>
+                <input type="text" class="form-control" value="{{$buyerArray->phone_no??''}}" readonly="readonly">
+            </div>
+            <p>(Collectively and individually the 'Tenant')</p>
+        </div><!--col-md-12-->
+        <?php
+        if (isset($cobuyerArray)) {
+            foreach ($cobuyerArray as $cobuyer) {
+                ?>
+                <div class="col-md-12">
+                    <h5>CO-SIGNER</h5>
+                    <div class="form-group">
+                        <label>Name(s):</label>
+                        <input type="text" class="form-control" value="{{$cobuyer->fullname??""}}" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Street Address:</label>
+                        <textarea class="form-control" readonly="readonly">{{$cobuyer->address ?? ""}}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>City:</label>
+                        <input class="form-control" value="{{$cobuyer->city??''}}" readonly="readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label>State:</label>
+                        <input class="form-control" value="<?php echo findState($cobuyer->state_id); ?>" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Zip Code:</label>
+                        <input class="form-control" value="{{$cobuyer->zip_code??''}}" readonly="readonly">
+                    </div>
+                    <div class="form-group">
+                        <label>Telephone:</label>
+                        <input class="form-control" value="{{$cobuyer->phone_no??''}}" readonly="readonly">
+                    </div>
+                </div>
+                <?php
+            } ?>
+                    <p>(Collectively and individually the 'Co-Signer')</p>
+                    <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
+        <?php } ?>
+                    @endif
     </div>
     <div class="form-group">
         <div class="col-md-12">

@@ -424,7 +424,7 @@ $(document).ready(function () {
         var place_loc = document.getElementById('postal_code');
         var options = {
             componentRestrictions: {'country': 'us'},
-            'types': ['(regions)'] // (cities)
+           'types': ['geocode']
         };
         var countyName = null;
         var stateName = null;
@@ -447,7 +447,7 @@ $(document).ready(function () {
                 var types = component.types;
                 $.each(types, function (index, type) {
 
-                    if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
+                    if (type == 'locality') {
                         $('#city').val(component.long_name);
                         $('#city_disabled').val(component.long_name);
                     }
@@ -462,6 +462,11 @@ $(document).ready(function () {
                     if (type == 'administrative_area_level_2') {
                         countyName = component.long_name;
                     }
+                      if(type == 'street_number' || type == 'route') {
+                    document.getElementById('formatted_address').value =
+                    place.address_components[0]['long_name'] + ' ' +
+                    place.address_components[1]['long_name'];
+                }
                 });
             });
 

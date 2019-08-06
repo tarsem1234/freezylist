@@ -429,6 +429,7 @@ class ContractToolLandlordController extends Controller
 
     public function sdDisclosuresRentLandlord($id = null)
     {
+        $type = config('constant.inverse_signature_type_rent.property disclaimer');
         if (empty(Session::get('PROPERTY')) || empty(Session::get('OFFER'))) {
             return redirect()->route('frontend.sent.offers');
         }
@@ -465,7 +466,7 @@ class ContractToolLandlordController extends Controller
             }
             $disclosureExtraData = true;
             return view('frontend.contract_tools.rent.sign_documents.landlord.sd_disclosures_rent_landlord',
-                compact('diffInYears', 'property', 'offer','disclosureExtraData'));
+                compact('diffInYears', 'property', 'offer','disclosureExtraData','type'));
         }
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_disclosures_rent_landlord');
     }
@@ -481,6 +482,7 @@ class ContractToolLandlordController extends Controller
         $offerArray = Session::get('OFFER');
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $type =   config('constant.inverse_signature_type_rent.rent agreement');
             $offer     = RentOffer::where('id', $offerArray['offer_id'])
                     ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
@@ -498,7 +500,7 @@ class ContractToolLandlordController extends Controller
                                 config('constant.inverse_signature_type_rent.rent agreement'));
                         }])->first();
             return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord',
-                compact('offer'));
+                compact('offer','type'));
         }
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord');
     }

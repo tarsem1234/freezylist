@@ -107,7 +107,7 @@
                                                     <?php } ?>
                                                     <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && !empty($property->propertyConditionDisclaimer) &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0){ ?>
-                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                        <a href="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'rent_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
                                                     <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && empty($property->propertyConditionDisclaimer)  &&
                                                         $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>

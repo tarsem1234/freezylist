@@ -691,7 +691,7 @@ class OfferController extends Controller {
 
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    if (count($offer->signatures) != $offer->buyer->signatures_count) {
+                    if (count($offer->rentSignatures) != $offer->tenant->signatures_count) {
                         $signButton = TRUE;
                     } else {
                         $message = "Please wait for your co-singer's to sign the documents.";
