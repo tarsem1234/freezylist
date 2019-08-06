@@ -424,7 +424,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     countyName = component.long_name;
                 }
                   if(type == 'street_number' || type == 'route') {
-                    document.getElementById('formatted_address').value =
+                    document.getElementById('address').value =
                     place.address_components[0]['long_name'] + ' ' +
                     place.address_components[1]['long_name'];
                 }
