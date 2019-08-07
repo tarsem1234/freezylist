@@ -74,13 +74,11 @@
                                             <h1 style="{{ $style['header-1'] }}">
                                                 {{ trans('strings.emails.auth.greeting') }} {{ $ownerName }}
                                             </h1>
-
-                                            <br>
-
-                                            <p>Your <a href="{{$propertyLink}}" style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;">View Property</a>
-                                                listing is deactivated and no longer available in the market due to no activity on it from last 30 days. If you still wish it to be available in the market please open your listing page and press "back to the market" button.
-                                            </p>
+                                            <br>                                          
                                             
+                                            <p>Your listing is deactivated and no longer available in the market due to no activity on it from last 30 days. If you still wish it to be available in the market please open your listing page and press "back to the market" button.
+                                            </p>
+                                            <a href="{{$propertyLink}}" style="padding: 11px 27px; background: #25bbe2; color:#fff; text-decoration: none; border-radius: 20px; font-size:15px; margin-right: 10px;">View Property</a>
                                             <br>
                                             <br>
                                             <!-- Salutation -->
