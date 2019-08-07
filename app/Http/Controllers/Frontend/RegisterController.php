@@ -198,7 +198,6 @@ class RegisterController extends Controller
         $getlanlord = \App\Models\LandlordQuestionnaire::where('partners',$existingUser->id)->get();
         
         $gettenant = \App\Models\TenantQuestionnaire::where('partners',$existingUser->id)->get();
-        
         $checkState = $this->_checkState($data);   //find if state exists or not
         $input['password'] = bcrypt($data['password']);
         $input['state_id'] = $checkState->id;
@@ -221,7 +220,6 @@ class RegisterController extends Controller
             if(!empty($gettenant)){
                 foreach ($gettenant as $tenant) {
                     if(\App\Models\RentSignature::where('offer_id',$tenant->rent_offer_id)->first()){
-//                    $rentSignature = new \App\Models\RentSignature();
                     $rentSignature['state_id'] = $checkState->id;
                     $rentSignature['county'] = $data['county'];
                     $rentSignature['city'] = $data['city'];
@@ -236,14 +234,13 @@ class RegisterController extends Controller
                 if(!empty($getlanlord)){
                      foreach ($getlanlord as $landlord) {
                     if(\App\Models\RentSignature::where('offer_id',$landlord->offer_id)->first()){
-//                    $rentSignature = new \App\Models\RentSignature();
                     $rentSignature['state_id'] = $checkState->id;
                     $rentSignature['county'] = $data['county'];
-                    $rentSignature['city'] = $data['city'];
+                    $rentSignature['city']   =   $data['city'];
                     $rentSignature['phone_no'] = $data['phone_no'];
                     $rentSignature['zip_code'] = $data['zip_code'];
                     $rentSignature['address'] = $data['address'];
-                    \App\Models\RentSignature::where('offer_id', $landlord->offer_id)->update($rentSignature);
+                    \App\Models\RentSignature::where('offer_id', $landlord->offer_id)->where('user_id',$existingUser->id)->update($rentSignature);
                     }
                 }
                 }

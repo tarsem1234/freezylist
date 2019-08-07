@@ -11,6 +11,7 @@ use App\Models\Signer;
 use App\Models\RentAgreement;
 use App\Models\LeadBasedPaintHazards;
 use App\Models\Property;
+use App\Models\RentSignature;
 use App\Models\PropertyConditionDisclaimer;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
@@ -271,8 +272,7 @@ class ContractToolLandlordController extends Controller
         return redirect()->back()->with(['flash_warning' => 'Questions for landlord did not save.']);
     }
 
-    private function _prepareLandlordQuestionarieData($landlordQuestionnaire,
-                                                      $data, $offerArray)
+    private function _prepareLandlordQuestionarieData($landlordQuestionnaire,$data, $offerArray)
     {
         $landlordQuestionnaire->user_id              = Auth::id();
         $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
@@ -288,8 +288,7 @@ class ContractToolLandlordController extends Controller
             $landlordQuestionnaire->non_refundable_pet_deposit = $data['non_refundable_pet_deposit'];
         }
         if (isset($data['select-email']) && count($data['select-email']) > 0) {
-            $landlordQuestionnaire->partners = implode(',',
-                $data['select-email']);
+            $landlordQuestionnaire->partners = implode(',',$data['select-email']);
         } else {
             $landlordQuestionnaire->partners = null;
         }
@@ -480,10 +479,24 @@ class ContractToolLandlordController extends Controller
     public function sdLeaseAgreementByLandlord()
     {
         $offerArray = Session::get('OFFER');
-
+        $signature='';
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $signature = RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->first();
             $type =   config('constant.inverse_signature_type_rent.rent agreement');
-            $offer     = RentOffer::where('id', $offerArray['offer_id'])
+             if(!empty($signature)){
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement', 'rentSignatures'=>function($query){
+                            $query->groupBy('user_id');
+                        }])->first();
+            }
+            else{
+            $offer = RentOffer::where('id', $offerArray['offer_id'])
                     ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
@@ -499,8 +512,10 @@ class ContractToolLandlordController extends Controller
                                 $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.rent agreement'));
                         }])->first();
-            return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord',
-                compact('offer','type'));
+           
+        }
+         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord',
+                compact('offer','type','signature'));
         }
         return view('frontend.contract_tools.rent.sign_documents.landlord.sd_lease_agreement_by_landlord');
     }

@@ -42,16 +42,17 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <?php foreach ($rentOffers as $key => $rentOffers) { ?>
+                                                    <?php 
+                                                    foreach ($rentOffers as $key => $rentOffer) { ?>
                                                         <tr>
                                                             <td>{{ $key + 1}}</td>
-                                                            <?php if(count($rentOffer->rent_counter_offers) > 0) { ?>
-                                                            <td><?php echo $rentOffer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php if(!empty($rentOffer->rent_counter_offers) && count($rentOffer->rent_counter_offers) > 0) { ?>
+                                                            <td><span class="money">{{round($rentOffer->rent_counter_offers->first()->counter_offer_price)}}</td>
                                                             <?php } else { ?>
-                                                            <td>{{ $rentOffer->rent_price??"NA" }}</td>
+                                                            <td><span class="money">{{round($rentOffer->rent_price)??"NA" }}</span></td>
                                                             <?php } ?>
                                                             <td>{{ getFullName($rentOffer->sent_offer_user) }}</td>
-                                                            <td>{{$saleOffer->property->id}}</td>
+                                                            <td>{{$rentOffer->property->id}}</td>
                                                             <td><a href="{{ route('frontend.sentDocumentDetailsRent',['offer_id'=> $rentOffer->id,'type'=> $rentOffer->property->property_type])}}">Document Details</a></td>
                                                         </tr>
                                                     <?php } ?>
@@ -87,9 +88,9 @@
                                                         <tr>
                                                             <td>{{ $key + 1}}</td>
                                                             <?php if(count($saleOffer->sale_counter_offers) > 0) { ?>
-                                                            <td><?php echo $saleOffer->sale_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <td><span class="money">{{round($saleOffer->sale_counter_offers->first()->counter_offer_price)}}</span></td>
                                                             <?php } else { ?>
-                                                            <td>{{ $saleOffer->tentative_offer_price??"NA" }}</td>
+                                                            <td><span class="money">{{round($saleOffer->tentative_offer_price)??"NA" }}</span></td>
                                                             <?php } ?>
                                                             <td>{{ getFullName($saleOffer->property_sender_user) }}</td>
                                                             <td>{{$saleOffer->property->id}}</td>

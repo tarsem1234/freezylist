@@ -337,8 +337,11 @@ class ContractToolTenantController extends Controller
     public function sdLeadBasedPaintHazardsDisclosureForRentByTenant()
     {
         $offerData = Session::get('OFFER');
-        $offer = RentOffer::where('id', $offerData['offer_id'])
-                    ->with(['PropertyConditionalData' => function($query) {
+        $signature = RentSignature::where('offer_id',$offerData['offer_id'])->where('affix_status',1)->first();
+        $type = config('constant.inverse_signature_type_rent.lead based');
+        if(!empty($signature)){
+                 $offer = RentOffer::where('id', $offerData['offer_id'])
+                    ->with(['propertyConditional' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
                         },'rentSignatures'
@@ -347,7 +350,20 @@ class ContractToolTenantController extends Controller
 //                                config('constant.inverse_signature_type_rent.lead based'));
 //                        }
                         ])->first();
-        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lead_based_paint_hazards_update_by_tenant',compact('offer'));
+        }
+        else{
+                 $offer = RentOffer::where('id', $offerData['offer_id'])
+                    ->with(['property' => function($query) {
+                            $query->select('id', 'lead_based',
+                                'lead_based_report', 'user_id');
+                        },'rentSignatures' => function($query) {
+                            $query->where('signature_type',
+                                config('constant.inverse_signature_type_rent.lead based'));
+                        }
+                        ])->first();
+        }
+   
+        return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lead_based_paint_hazards_update_by_tenant',compact('offer','signature','type'));
     }
     public function sdThankYouTenantNecessaryForms()
     {
@@ -437,9 +453,8 @@ class ContractToolTenantController extends Controller
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
                         }, 'rentAgreement', 'rentSignatures'=>function($query){
-//                            $query->groupBy('type');       
+                            $query->groupBy('user_id');       
                         }])->first();
-//                        dd($offer);
             }
             else{
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
@@ -460,7 +475,6 @@ class ContractToolTenantController extends Controller
                            
                         }])->first();
             }
-//                        dd($offer);
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_lease_agreement_by_tenant',
                 compact('offer','signature','type'));
         }

@@ -375,12 +375,12 @@ if (!function_exists('homeRoute')) {
     function getOfferPartnerProfile($partner = null,$offer_id,$getName='')
     {
         
-        $offerPartner = App\Models\Access\User\User::where('id', $partner)->with(['user_profile', 'business_profile', 'signature' => function($query) use($offer_id,$partner) {
+        $offerPartner = App\Models\Access\User\User::where('id', $partner)->with(['user_profile', 'business_profile', 'rentSignature','signature' => function($query) use($offer_id,$partner) {
                                         $query->where('offer_id', $offer_id)
                                                ->where('user_id', $partner)->first();
                                     }])->first();
                                     //getname is sending while getting only fullname form signature table
-                                    if(!empty($getName)){
+                                    if(!empty($getName) && $getName!='rent'){
                                       return $offerPartner->signature->fullname;
                                     }
                                     else{
@@ -388,7 +388,6 @@ if (!function_exists('homeRoute')) {
                                     }
   
     }
-    
     
     function getRentPartnerProfile($partner = null)
     {

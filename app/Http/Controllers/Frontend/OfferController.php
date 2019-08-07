@@ -626,7 +626,7 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                     {
                         $query->latest();
                     }, 'rentSignatures' => function($signQuery) use($offer_id) {
                         $signQuery->where('user_id', Auth::id())

@@ -245,8 +245,8 @@
             <hr>
                 <label>LANDLORD NAME:</label>
                 <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
-                if (isset($landlordPartnerProfile->signature['fullname'])) {
-                     echo $landlordPartnerProfile->signature['fullname'];
+                if (isset($landlordPartnerProfile->rentSignature->fullname)) {
+                     echo$landlordPartnerProfile->rentSignature->fullname;
                 } else {
                     echo getFullName($landlordPartnerProfile);
                 }

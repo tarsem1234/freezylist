@@ -169,12 +169,11 @@ google.maps.event.addDomListener(window, 'load', function () {
                     }
                     if(type == 'street_number' || type == 'route') {
                     document.getElementById('street_address').value =
-                    place.address_components[0]['long_name'] + ' ' +
                     place.address_components[1]['long_name'];
+            
+                    document.getElementById('townhouse').value =
+                    place.address_components[0]['long_name'] ;
                 }
-//                    if (type == 'street_number') {
-//                        $('#townhouse').val(component.long_name);
-//                    }
                 });
             });
             

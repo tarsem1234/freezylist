@@ -42,6 +42,7 @@
                                   checked="checked"
                                <?php } ?> <?php if(isset($offer) && $offer->buyer_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label> </div>
+                      
                         <div class="col-md-12 custom_message">
                         <h5>b. Records and reports available to the seller below:</h5>
                         <input type="radio" name="lead_based_report" id="lead_based_report" <?php if (isset($offer->lead_based_report) && ($offer->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) { ?>
@@ -65,6 +66,8 @@
                                   checked="checked"
                                <?php } ?> <?php if(isset($offer) && $offer->buyer_id == Auth::id()) {  ?> disabled="disabled" <?php } ?>  value="{{config('constant.inverse_common_yes_no.No')}}">
                         <label for="lead_based-no">Seller has no knowledge of lead-based paint and/or lead-based paint hazards in the housing.</label>
+                     </div>
+                      <div class='custom_message'>
                         <h5>b. Records and reports available to the seller below:</h5>
                         <input type="radio" name="lead_based_report" id="lead_based_report" <?php if (isset($offer->property->lead_based_report) && ($offer->property->lead_based_report) == config('constant.inverse_common_yes_no.Yes')) { ?>
                                   checked="checked"
@@ -162,6 +165,33 @@
 <script>
 $(document).ready(function () {
      $('form').validate({
+        rules: {
+            "lead_based": {
+                required: true,
+            },
+            lead_based_report: {
+                  required: true,
+            }
+        },
+        messages: {
+            lead_based: "Please select anyone option",
+            lead_based_report: "Please select anyone option"
+        },
+        errorPlacement: function (error, element) {
+            console.log(error);
+            console.log(element);
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.custom_message'));
+                error.css("padding-left", "15px");
+            } 
+            else
+            {
+                error.insertAfter(element);
+            }
+        }
+    });
+         $('form').validate({
         rules: {
             "opportunity": {
                 required: true,

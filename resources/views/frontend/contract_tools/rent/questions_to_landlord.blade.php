@@ -57,7 +57,7 @@
                                 <div class="alert alert-danger">{{ $errors->first('pets_welcome') }}</div>
                                 @endif
                             </div>
-
+                            
                             <div id="pets_welcome" style="display: none">
                                 <div>
                                     <p>If Yes, what non-refundable pet deposit do you require (if any):</p>
@@ -69,7 +69,8 @@
                             </div>
                             <div>
                                 <h5>3.When will the lease be effective (Start Date)? </h5>
-                                <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="effective_start_date" required>
+                                <input type="hidden" id="getdate" name="effective_start_date" value="{{$landlordQuestionnaire->effective_start_date??"" }}">
+                                <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="effective" required>
                                 @if ($errors->has('property_vacant_date'))
                                 <div class="alert alert-danger">{{ $errors->first('effective_start_date') }}</div>
                                 @endif
@@ -668,6 +669,13 @@ $(document).ready(function () {
     $('#btn-next').click(function () {
         $('html,body').animate({scrollTop: $('#add-signer-step2').offset().top - 100});
     });
+    
+    $("#datepicker").change(function() {
+    var addressinput = $(this).val();
+    $('#getdate').val(addressinput);
+    console.log(addressinput);
+    
+   });
 });
 </script>
 @endsection

@@ -1,25 +1,24 @@
-     <?php 
-                            $buyerArray = [];
-                            $sellersArray = [];
-                            $cobuyerArray = [];
-                            $cosellersArray = [];
-                            
-                            foreach ($offer->rentSignatures as $sign) {
-                                if($sign['type']==1){
-                                   $buyerArray = $sign;
-                                }
-                                elseif($sign['type']==2){
-                                    $sellersArray = $sign;
-                                }
-                                elseif($sign['type']==3){
-                                    $cobuyerArray[] = $sign;
-                                }
-                                else{
-                                    $cosellersArray[] = $sign;
-                                }
-                                
-                            }
-                            ?>
+<?php
+$buyerArray = [];
+$sellersArray = [];
+$cobuyerArray = [];
+$cosellersArray = [];
+if(!empty($offer->rentSignatures)){
+foreach ($offer->rentSignatures as $sign) {
+    if ($sign['type'] == 1) {
+        $buyerArray = $sign;
+    } elseif ($sign['type'] == 2) {
+        $sellersArray = $sign;
+    } elseif($sign['type'] == 3) {
+            $cobuyerArray[] = $sign;
+        
+    } else {
+        $cosellersArray[] = $sign;
+    }
+}
+}
+//echo'<pre>';print_r($cobuyerArray);die;
+?>
 
 <div class="heading-text">
     <h2>Your Lease Agreement</h2>
@@ -29,11 +28,11 @@
         <div class="col-md-12">
             <div class="first-child">
                 <h5 class="first-child">THIS LEASE (the 'Lease') dated:</h5>
-                
+
                 <input type="text" class="form-control" name="lease_dated" value="{{ (isset($offer->rentAgreement) && !empty($offer->rentAgreement)) ? date('Y-m-d', strtotime($offer->rentAgreement->created_at)) : date('Y-m-d') }}" readonly="readonly">
             </div>
             @if(!empty($signature))
-             <h4>FOR THE PROPERTY:</h4>
+            <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
                 <label>Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->propertyConditional->street_address??"") . ($offer->propertyConditional->townhouse_apt ? ", Apt# ". $offer->propertyConditional->townhouse_apt :"") }}</textarea>
@@ -51,7 +50,7 @@
                 <input id="postal_code" class="form-control" min="0"  type="number" value="<?php echo findZipCode($offer->propertyConditional->zip_code_id); ?>" autocomplete="off" readonly="readonly">
             </div>
             @else
-             <h4>FOR THE PROPERTY:</h4>
+            <h4>FOR THE PROPERTY:</h4>
             <div class="form-group">
                 <label>Address:</label>
                 <textarea id="formatted_address" class="form-control text-height" name="address" readonly="readonly">{{($offer->property->street_address??"") . ($offer->property->townhouse_apt ? ", Apt# ". $offer->property->townhouse_apt :"") }}</textarea>
@@ -105,9 +104,8 @@
         </div><!--col-md-12-->
         <?php
         if (isset($offer) && $offer->landlordQuestionnaire->partners) {
-            $landlordPartners = explode(',',
-                $offer->landlordQuestionnaire->partners);
-                foreach ($landlordPartners as $landlordPartner) {
+            $landlordPartners = explode(',', $offer->landlordQuestionnaire->partners);
+            foreach ($landlordPartners as $landlordPartner) {
                 $landlordProfile = getPartnerProfile($landlordPartner);
                 ?>
                 <div class="col-md-12">
@@ -138,9 +136,9 @@
                         <input class="form-control" value="{{$landlordProfile->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
-                <?php
-            }?>
-                    <p>(Collectively and individually the 'Landlord')</p>
+            <?php }
+            ?>
+            <p>(Collectively and individually the 'Landlord')</p>
         <?php }
         ?>
         @else
@@ -162,7 +160,7 @@
 
             <div class="form-group">
                 <label>State:</label>
-                <input id="state" class="form-control" value="<?php echo findState($sellersArray->state_id)?>" type="text" readonly="readonly">
+                <input id="state" class="form-control" value="<?php echo findState($sellersArray->state_id) ?>" type="text" readonly="readonly">
             </div>
             <div class="form-group">
                 <label>Zip Code:</label>
@@ -174,41 +172,41 @@
             </div>
             <p>(Collectively and individually the 'Landlord')</p>
         </div>
-        <?php 
-         foreach($cosellersArray as $cosellers) {
+        <?php
+        foreach ($cosellersArray as $cosellers) {
 //                $landlordProfile = getPartnerProfile($landlordPartner);
-                ?>
-                <div class="col-md-12">
-                    <h5>LANDLORD</h5>
-                    <div class="form-group">
-                        <label>Name(s):</label>
-                        <input type="text" class="form-control" value="{{$cosellers->fullname??""}}" readonly="readonly">
-                    </div>
-                    <div class="form-group">
-                        <label>Street Address:</label>
-                        <textarea class="form-control" readonly="readonly">{{$cosellers->address??$landlordProfile->landlord->business_profile->company_address??""}}</textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>City:</label>
-                        <input class="form-control" value="{{ $cosellers->city??"" }}"  readonly="readonly">
-                    </div>
-
-                    <div class="form-group">
-                        <label>State:</label>
-                        <input class="form-control" value="{{findState($cosellers->state_id)}}" readonly="readonly">
-                    </div>
-                    <div class="form-group">
-                        <label>Zip Code:</label>
-                        <input class="form-control" value="{{$cosellers->zip_code??"" }}" readonly="readonly">
-                    </div>
-                    <div class="form-group">
-                        <label>Telephone:</label>
-                        <input class="form-control" value="{{$cosellers->phone_no??''}}" readonly="readonly">
-                    </div>
+            ?>
+            <div class="col-md-12">
+                <h5>LANDLORD</h5>
+                <div class="form-group">
+                    <label>Name(s):</label>
+                    <input type="text" class="form-control" value="{{$cosellers->fullname??""}}" readonly="readonly">
                 </div>
-                <?php
-            }?>
-        
+                <div class="form-group">
+                    <label>Street Address:</label>
+                    <textarea class="form-control" readonly="readonly">{{$cosellers->address??$landlordProfile->landlord->business_profile->company_address??""}}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>City:</label>
+                    <input class="form-control" value="{{ $cosellers->city??"" }}"  readonly="readonly">
+                </div>
+
+                <div class="form-group">
+                    <label>State:</label>
+                    <input class="form-control" value="{{findState($cosellers->state_id)}}" readonly="readonly">
+                </div>
+                <div class="form-group">
+                    <label>Zip Code:</label>
+                    <input class="form-control" value="{{$cosellers->zip_code??"" }}" readonly="readonly">
+                </div>
+                <div class="form-group">
+                    <label>Telephone:</label>
+                    <input class="form-control" value="{{$cosellers->phone_no??''}}" readonly="readonly">
+                </div>
+            </div>
+        <?php }
+        ?>
+
         @endif
         @if(empty($signature))
         <div class="col-md-12">
@@ -240,9 +238,8 @@
             <p>(Collectively and individually the 'Tenant')</p>
         </div><!--col-md-12-->
         <?php
-        if (isset($offer) && $offer->tenantQuestionnaire->partners) {
-            $tenantPartners = explode(',',
-                $offer->tenantQuestionnaire->partners);
+        if (!empty($offer) && !empty($offer->tenantQuestionnaire->partners)) {
+            $tenantPartners = explode(',', $offer->tenantQuestionnaire->partners);
             foreach ($tenantPartners as $tenantPartner) {
                 $landlordProfile = getPartnerProfile($tenantPartner);
                 ?>
@@ -274,14 +271,14 @@
                         <input class="form-control" value="{{$landlordProfile->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
-                <?php
-            } ?>
-                    <p>(Collectively and individually the 'Co-Signer')</p>
-                    <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
+            <?php }
+            ?>
+            <p>(Collectively and individually the 'Co-Signer')</p>
+            <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
         <?php }
         ?>
-            @else
-            <div class="col-md-12">
+        @else
+        <div class="col-md-12">
             <h5>TENANT</h5>
             <div class="form-group">
                 <label>Name(s):</label>
@@ -310,11 +307,16 @@
             <p>(Collectively and individually the 'Tenant')</p>
         </div><!--col-md-12-->
         <?php
+
+    
+  
         if (isset($cobuyerArray)) {
             foreach ($cobuyerArray as $cobuyer) {
+//                echo'<pre>';print_r($cobuyer);
+//                if(!in_array($cobuyer->user_id, (array)$cobuyer)){
                 ?>
                 <div class="col-md-12">
-                    <h5>CO-SIGNER</h5>
+                    <h5>Tenant</h5>
                     <div class="form-group">
                         <label>Name(s):</label>
                         <input type="text" class="form-control" value="{{$cobuyer->fullname??""}}" readonly="readonly">
@@ -341,12 +343,13 @@
                         <input class="form-control" value="{{$cobuyer->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
-                <?php
-            } ?>
-                    <p>(Collectively and individually the 'Co-Signer')</p>
-                    <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
+            <?php }
+//            }
+            ?>
+            <p>(Collectively and individually the 'Co-Signer')</p>
+            <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
         <?php } ?>
-                    @endif
+        @endif
     </div>
     <div class="form-group">
         <div class="col-md-12">
@@ -364,25 +367,25 @@
         <div class="col-md-12">
             <h4>Terms  </h4>
             <p>The term of the Lease commences at 12:00 noon on
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
-            and ends at 12:00 noon
-            <?php
-            if(isset($offer->landlordQuestionnaire)){
-                $mothCount = $offer->month_count - 1;
-                $effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
-                $d = new DateTime($effectiveDate);
-            }
-            ?>
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$effectiveDate??""}}" readonly="readonly"></span>
-            Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
+                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
+                and ends at 12:00 noon
+                <?php
+                if (isset($offer->landlordQuestionnaire)) {
+                    $mothCount = $offer->month_count - 1;
+                    $effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
+                    $d = new DateTime($effectiveDate);
+                }
+                ?>
+                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$effectiveDate??""}}" readonly="readonly"></span>
+                Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
         </div><!--col-md-12-->
     </div>
     <div class="form-group">
         <div class="col-md-12">
             <h4>Rent </h4>
             <p> Subject to the provisions of this Lease, the rent for the Premises is 
-            <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{round($offer->rent_price)??""}}" readonly="readonly"></span>
-            per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
+                <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{round($offer->rent_price)??""}}" readonly="readonly"></span>
+                per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
         </div><!--col-md-12-->
     </div>
     <div class="form-group">
@@ -390,9 +393,9 @@
             <h4>Security/Damage Deposit</h4>
             <p>
                 The Security Deposit of
-            <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
-            is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
+                <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
+                is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of
+                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
             </p>
 
         </div><!--col-md-12-->
@@ -421,8 +424,8 @@
         <div class="col-md-12">
             <h4> Governing Law</h4>
             <p>It is the intention of the parties to this Lease that the tenancy created by this Lease and the performance under this Lease, and all suits and special proceedings under this Lease, be construed in accordance with and governed, to the exclusion of the law of any other forum, by the laws of the State/District of
-            <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
-            , without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
+                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
+                , without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
         </div>
     </div>
     <div class="form-group">

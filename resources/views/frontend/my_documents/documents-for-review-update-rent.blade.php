@@ -26,26 +26,30 @@
                             </thead>
                             <tbody>
                                 <?php
-                                $rentAgreement      = false;
+                                $rentAgreement      = true;
                                 $leadBased          = false;
-                                $propertydisclaimer = false;
+                                $propertydisclaimer = true;
                                 $isOwner            = false;
-                                if (!empty($sentDocuments)  && count($sentDocuments->rentSignatures) > 0) {
+                                if (!empty($sentDocuments)) {
                                     if($sentDocuments->owner_id == Auth::id()){
                                         $isOwner = true;
                                     }
-                                    foreach ($sentDocuments->rentSignatures as $document) {
-                                        if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
-                                            $rentAgreement = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
-                                            $propertydisclaimer = true;
-                                        }
-                                        if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
-                                            $leadBased = true;
-                                        }
-                                    }
+                                    if(!empty($sentDocuments->property->architechture->year_built) && $sentDocuments->property->architechture->year_built <= 1978){
+                                    $leadBased = true;
+                                   }
+//                                    foreach ($sentDocuments->rentSignatures as $document) {
+//                                        if ($document->signature_type == config('constant.inverse_signature_type_rent.rent agreement')) {
+//                                            $rentAgreement = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.property disclaimer')) {
+//                                            $propertydisclaimer = true;
+//                                        }
+//                                        if ($document->signature_type == config('constant.inverse_signature_type.lead based')) {
+//                                            $leadBased = true;
+//                                        }
+//                                    }
                                 }
+                               
                                 ?>
                                 <tr>
                                     <td>Rent Agreement </td>
@@ -80,15 +84,18 @@
                             </tbody>
                         </table><!--table-->
                         <div class="btns-green-blue btns-text-align-right text-right mr-top">
-                            <div class="col-sm-12">                   
+                            <div class="col-sm-12">   
+                                @if(count($sentDocuments->rentSignatures) > 0 && $sentDocuments->landlord_signature==1 && $sentDocuments->tenant_signature )
                                 <a class="btn btn-green" href="{{ route('frontend.downloadDocumentsRent',['offer_id'=> $sentDocuments->id,'type'=> $sentDocuments->property->property_type]) }}">Download Documents</a>
+                                @endif
                                 @if(isset($isOwner) && $isOwner)
-                                    <a class="btn btn-blue" href="{{ route('frontend.sent.offers') }}">Back</a>
+                                    <a class="btn btn-blue" href="{{ route('frontend.sentDocuments') }}">Back</a>
                                 @else
-                                    <a class="btn btn-blue" href="{{ URL::previous() }}">Back</a>
+                                    <a class="btn btn-blue" href="{{ route('frontend.sentDocuments')}}">Back</a>
                                 @endif
                             </div>
                         </div>
+                        
                     </div>
                 </div>
             </div>

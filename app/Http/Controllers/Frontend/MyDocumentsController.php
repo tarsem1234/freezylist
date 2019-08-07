@@ -8,6 +8,7 @@ use Auth;
 use Session;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
+use App\Models\RentSignature;
 use App\Models\Property;
 use App\Models\{
     QuestionSellerPostClosing,
@@ -53,15 +54,14 @@ class MyDocumentsController extends Controller {
                                 $query->latest();
                             }])
                 ->get();
-                            
         $rentOffers = RentOffer::where(function($query) {
                     $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
                 })->whereHas('property', function($type) {
-                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                    $type->where('property_type', config('constant.inverse_property_type.Rent'));
                 })
-//                        ->where('landlord_signature', 1)->where('tenant_signature', 1)
-                ->with(['property'])
+                ->with(['property','property.architechture'])
                 ->get();
+        
 
         return view('frontend.my_documents.my-send-document', compact('saleOffers', 'rentOffers'));
     }
@@ -363,7 +363,7 @@ $this->_setSession($sentDocuments);
                     $type->where('property_type', $request->type);
                 })->with(['rentSignatures' => function($rentSignatures) {
                         $rentSignatures->where('user_id', Auth::id());
-                    }])->first();
+                    },'property','property.architechture'])->first();
 
         return $sentDocuments;
     }
@@ -419,19 +419,17 @@ $this->_setSession($sentDocuments);
 
     public function documentDisclosure() {
         $propertyData = Session::get('PROPERTY');
-        $offerArray = Session::get('OFFER');
+        $offerArray   = Session::get('OFFER');
         if(empty($propertyData)){
             return redirect()->back();
         }
         
-        if(\App\Models\Signature::where('offer_id',$offerArray['offer_id'])->exists()){
+        if(\App\Models\RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->exists()){
             $property = PropertyConditionalData::where('property_id', $propertyData)->with('architechture', 'disclosure')->first(); 
         }
         else{
         $property = Property::where('id', $propertyData)->with('architechture', 'disclosure')->first();
         }
-//        dd($property);
-//        $property = PropertyConditionalData::where('property_id', $propertyData)->with('architechture', 'disclosure')->first();
         $diffInYears = null;
         if (isset($property)) {
             $now = Carbon::now()->year;
@@ -497,6 +495,22 @@ $this->_setSession($sentDocuments);
     public function documentRentAgreement() {
         $offerArray = Session::get('OFFER');
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
+            $signature = RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->first();
+            $type =   config('constant.inverse_signature_type_rent.rent agreement');
+             if(!empty($signature)){
+                $offer = RentOffer::where('id', $offerArray['offer_id'])
+                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                            $propertyCondDis->select('property_id',
+                                'best_knowledge_explain', 'partb_details',
+                                'partc_details');
+                        }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
+                            $query->latest();
+                        }, 'rentAgreement', 'rentSignatures'=>function($query){
+                            $query->groupBy('user_id');
+                                    
+                        }])->first();
+            }
+            else{
             $offer = RentOffer::where('id', $offerArray['offer_id'])
                             ->with(['property.disclosure' => function($propertyCondDis) {
                                     $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
@@ -507,7 +521,9 @@ $this->_setSession($sentDocuments);
                                 }, 'rent_counter_offers' => function($query) {
                                     $query->latest();
                                 }, 'rentAgreement'])->first();
-            return view('frontend.contract_tools.document.document_rent_agreement', compact('offer'));
+            }
+//            dd($offer);
+            return view('frontend.contract_tools.document.document_rent_agreement', compact('offer','signature'));
         }
 
         return view('frontend.contract_tools.document.document_rent_agreement');

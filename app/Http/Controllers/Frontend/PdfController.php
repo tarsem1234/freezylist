@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use App\Models\Property;
+use App\Models\RentSignature;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\QuestionSellerPostClosing;
@@ -285,22 +286,24 @@ class PdfController extends Controller
         if ($request->property_id && $request->offer_id &&
             Property::where('id', $request->property_id)->exists() &&
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
+             $signature = RentSignature::where('offer_id',$request->offer_id)->where('affix_status',1)->first();
+            $type = config('constant.inverse_signature_type_rent.rent agreement');
             $property = Property::where('id', $request->property_id)
                     ->with('architechture', 'disclosure', 'images')->first();
             $offer    = RentOffer::where('id', $request->offer_id)->with(['rentSignatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
+                        $query->where('offer_id', $request->offer_id);
+//                            ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
                     }])->first();
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
-            $pdf = PDF::loadView('pdf.rent_agreement_sign', compact('property', 'offer'))
-                ->setOption('margin-top', '40mm')
-                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-                ->setPaper('A4', 'portrait')
-                ->setOption('header-html', $headerHtml)
-                ->setOption('footer-html', $footerHtml)
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
+            $pdf = PDF::loadView('pdf.rent_agreement_sign', compact('property', 'offer','type','signature'));
+//                ->setOption('margin-top', '40mm')
+//                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
+//                ->setPaper('A4', 'portrait')
+//                ->setOption('header-html', $headerHtml)
+//                ->setOption('footer-html', $footerHtml)
+//                ->setOption("footer-right", "Page [page] of [topage]")
+//                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
             return $pdf->stream('rent_agreement_signatures.pdf');
         }
         return redirect()->back();
@@ -310,7 +313,7 @@ class PdfController extends Controller
         if ($request->property_id && $request->offer_id &&
             Property::where('id', $request->property_id)->exists() &&
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
-
+            $type =  config('constant.inverse_signature_type.property disclaimer');
             $property    = Property::where('id', $request->property_id)
                     ->with('architechture', 'disclosure')->first();
             $now         = Carbon::now()->year;
@@ -318,21 +321,21 @@ class PdfController extends Controller
             $diffInYears = $now - $from;
 
             $offer = RentOffer::where('id', $request->offer_id)->with(['rentSignatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
+                        $query->where('offer_id', $request->offer_id);
+//                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
                     }])->first();
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
-            $pdf = PDF::loadView('pdf.property_disclosure_rent_sign', compact('property', 'diffInYears', 'offer'))
-                ->setOption('margin-top', '40mm')
-                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-                ->setPaper('A4', 'portrait')
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('header-html', $headerHtml)
-                ->setOption('footer-html', $footerHtml)
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
+            $pdf = PDF::loadView('pdf.property_disclosure_rent_sign', compact('property', 'diffInYears', 'offer','type'));
+//                ->setOption('margin-top', '40mm')
+//                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
+//                ->setPaper('A4', 'portrait')
+//                ->setOption("footer-right", "Page [page] of [topage]")
+//                ->setOption('header-html', $headerHtml)
+//                ->setOption('footer-html', $footerHtml)
+//                ->setOption("footer-right", "Page [page] of [topage]")
+//                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
             return $pdf->stream('property_disclosure_signatures.pdf');
         }
         return redirect()->back();
@@ -347,8 +350,8 @@ class PdfController extends Controller
                     ->select('lead_based', 'lead_based_report')->first();
 
             $offer = RentOffer::where('id', $request->offer_id)->with(['rentSignatures' => function($query) use($request) {
-                        $query->where('offer_id', $request->offer_id)
-                            ->where('signature_type', config('constant.inverse_signature_type.lead based'));
+                        $query->where('offer_id', $request->offer_id);
+//                            ->where('signature_type', config('constant.inverse_signature_type.lead based'));
                     }])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
