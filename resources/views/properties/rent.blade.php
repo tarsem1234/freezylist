@@ -417,7 +417,7 @@
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">
                                         <label for="hoadues">HOA dues/mo ($) :  </label>
-                                        <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
+                                        <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" maxlength="4" data-msg-number="Please enter appropriate price." value="" name="hoadues">
                                     </div>
                                 </div>
                             </div>

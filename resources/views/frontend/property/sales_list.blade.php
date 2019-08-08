@@ -35,11 +35,11 @@
                                                     <div class="modal-body">
                                                         <p>Are you sure you want to delete this property?</p> 
                                                         <div class="text-center btns-green-blue text-center">
-                                                        <a href="{{route('frontend.propertyDelete',$property->id)}}" class="btn btn-green">Confirm</a>
-                                                        <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
+                                                            <a href="{{route('frontend.propertyDelete',$property->id)}}" class="btn btn-green">Confirm</a>
+                                                            <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                         </div>
                                                     </div>
-                                                    
+
                                                 </div>
                                             </div>
                                         </div>
@@ -81,12 +81,12 @@
                                                 <div>
                                                     <div>
                                                         <div>
-                                                        <div class="green">
-                                                            List Price : <span class="money">{{round($property->price)??'NA'}}</span>
-                                                        </div>
-                                                        <div class="black">
-                                                            <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>
-                                                        </div>
+                                                            <div class="green">
+                                                                List Price : <span class="money">{{round($property->price)??'NA'}}</span>
+                                                            </div>
+                                                            <div class="black">
+                                                                <a href="{{route('frontend.propertyDetails',$property->id)}}">PREVIEW LISTING</a>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -95,36 +95,38 @@
                                                 <div class="text-center">                                                   
                                                     <a href="{{route('frontend.saleEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-                                                     <?php 
-                                                     if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) {?>
-                                                    <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default link-button1">Suspend Listing</a>
-                                                                   <?php }
+                                                    <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
+                                                        <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default link-button1">Suspend Listing</a>
+                                                        <?php
+                                                    }
 //                                                                   echo $property->id;die;
-                                                            if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
-                                                                ?>
-                                                                    <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default custom-danger link-button5" id="">Activate Listing</a>
-                                                            <?php } 
-                                                            ?>
-                                                    <?php  if(!empty($property->propertyConditionDisclaimer)) { 
+                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
                                                         ?>
-                                                            <a href ="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'sale_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
-                                                        <?php }
-                                                    else{ ?>
+                                                        <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default custom-danger link-button5" id="">Activate Listing</a>
+                                                    <?php }
+                                                    ?>
+                                                    <?php if (!empty($property->propertyConditionDisclaimer)) {
+                                                        ?>
+                                                        <a href ="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'sale_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                    <?php } else {
+                                                        ?>
                                                         <a href="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'sale_list'])}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
                                                     <?php } ?>
 
 
-                                                    <?php if($property->architechture->year_built!=null && $property->architechture->year_built <= 1978){
+                                                    <?php
+                                                    if ($property->architechture->year_built != null && $property->architechture->year_built <= 1978) {
 
-                                                        if($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based==null && $property->lead_based_report==null && count($property->saleOffer) == 0){ ?>
+                                                        if ($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based == null && $property->lead_based_report == null && count($property->saleOffer) == 0) {
+                                                            ?>
                                                             <a href="{{route('frontend.leadBasedPaintHazards',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
-                                                        <?php } elseif($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report!= null && count($property->saleOffer) == 0){ ?>
+                                                        <?php } elseif ($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report != null && count($property->saleOffer) == 0) { ?>
                                                             <a href="{{route('frontend.leadBasedPaintHazards',$property->id)}}" class="btn btn-default link-button1">EDIT LEAD-BASED PAINT HAZARDS</a>
-                                                        <?php } elseif( count($property->saleOffer) == 0 && $property->status == config('constant.property_status.inverse_property_status.Sold') && $property->lead_based!= null && $property->lead_based_report!= null){ ?>
-                                                        <!-- no button shown -->
+                                                        <?php } elseif (count($property->saleOffer) == 0 && $property->status == config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report != null) { ?>
+                                                            <!-- no button shown -->
                                                         <?php } ?>
 
-                                                    <?php } ?>
+        <?php } ?>
                                                 </div>
                                             </div>
                                         </div><!--profile-sidebar-->
@@ -142,7 +144,7 @@
                                 </div>
                             </div>
 
-                        <?php } ?>
+<?php } ?>
                         {{ $properties->links() }}
                     </div>
                 </div>
@@ -155,6 +157,6 @@
 @section('after-scripts')
 </script>
 <script>
- $('.money1').mask('000,000,000,000,000', {reverse: true});
+    $('.money1').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

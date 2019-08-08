@@ -141,6 +141,8 @@
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" placeholder="Ex: 23-B" value="{{$property->townhouse_apt??""}}">
                                 </div>
                             </div>
+                            <div class="col-md-12">
+                            <div class="row">
                             <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <h4 for="street_address">Street Address <span style="color: Red;"> * </span></h4>
@@ -150,12 +152,8 @@
                                     @endif
                                 </div>
                             </div>
-                            <input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
-                            <input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
-                        </div>
-
-                        <div class="form-group">
-                            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12">
+                            
+                            <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
                                 <h4>Sale Price <span style="color: Red;"> * </span></h4> 
                                 <div class="formField form-group">
                                     <input type="number" value="{{ $property->price ??'' }}" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
@@ -164,7 +162,14 @@
                                     @endif
                                 </div>
                             </div>
+                            
+                            <input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
+                            <input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
                         </div>
+                    </div>
+                        </div>
+
+                        
 
                         <div class="">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
