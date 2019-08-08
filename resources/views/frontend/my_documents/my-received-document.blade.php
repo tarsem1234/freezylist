@@ -45,14 +45,14 @@
                                                     <?php foreach ($rentOffers as $key => $rentOffers) { ?>
                                                         <tr>
                                                             <td>{{ $key + 1}}</td>
-                                                            <?php if (count($rentOffer->rent_counter_offers) > 0) { ?>
-                                                                <td><?php echo $rentOffer->rent_counter_offers->first()->counter_offer_price; ?></td>
+                                                            <?php if(!empty($rentOffers->rent_counter_offers) && count($rentOffers->rent_counter_offers) > 0) { ?>
+                                                                <td><span class="money">{{round($rentOffers->rent_counter_offers->first()->counter_offer_price)}}</span></td>
                                                             <?php } else { ?>
-                                                                <td>{{ $rentOffer->rent_price??"NA" }}</td>
+                                                                <td><span class="money">{{round($rentOffers->rent_price)??"NA" }}</span></td>
                                                             <?php } ?>
-                                                            <td>{{ getFullName($rentOffer->property_owner_user) }}</td>
-                                                            <td>{{$saleOffer->property->id}}</td>
-                                                            <td><a href="{{ route('frontend.receivedDocumentDetailsRent',['offer_id'=> $rentOffer->id,'type'=> $rentOffer->property->property_type])}}">Document Details</a></td>
+                                                            <td>{{ getFullName($rentOffers->property_owner_user) }}</td>
+                                                            <td>{{$rentOffers->property->id}}</td>
+                                                            <td><a href="{{ route('frontend.receivedDocumentDetailsRent',['offer_id'=> $rentOffers->id,'type'=> $rentOffers->property->property_type])}}">Document Details</a></td>
                                                         </tr>
                                                     <?php } ?>
                                                 </tbody>

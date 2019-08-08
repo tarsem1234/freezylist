@@ -32,16 +32,15 @@ class MyDocumentsController extends Controller {
                                 $query->latest();
                             }])
                 ->get();
+                            
         $rentOffers = RentOffer::where('buyer_id', Auth::id())->whereHas('property', function($type) {
-                    $type->where('property_type', config('constant.inverse_property_type.Sale'));
+                    $type->where('property_type', config('constant.inverse_property_type.Rent'));
                 })
 //                        ->where('landlord_signature', 1)->where('tenant_signature', 1)
-                ->with(['property','sale_counter_offers' => function($query) {
+                ->with(['property','rent_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
-//            dump($saleOffers);
-//            dd($rentOffers);
         return view('frontend.my_documents.my-received-document', compact('saleOffers', 'rentOffers'));
     }
 

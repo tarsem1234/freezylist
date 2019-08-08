@@ -3,21 +3,22 @@ $buyerArray = [];
 $sellersArray = [];
 $cobuyerArray = [];
 $cosellersArray = [];
-if(!empty($offer->rentSignatures)){
-foreach ($offer->rentSignatures as $sign) {
-    if ($sign['type'] == 1) {
-        $buyerArray = $sign;
-    } elseif ($sign['type'] == 2) {
-        $sellersArray = $sign;
-    } elseif($sign['type'] == 3) {
+if (!empty($offer->rentSignatures)) {
+    foreach ($offer->rentSignatures as $sign) {
+        if ($sign['type'] == 1) {
+            $buyerArray = $sign;
+        } elseif ($sign['type'] == 2) {
+            $sellersArray = $sign;
+        } elseif ($sign['type'] == 3) {
             $cobuyerArray[] = $sign;
-        
-    } else {
-        $cosellersArray[] = $sign;
+        } else {
+            $cosellersArray[] = $sign;
+        }
     }
 }
-}
-//echo'<pre>';print_r($cobuyerArray);die;
+
+//$test = $offer->rentSignatures->groupBy('user_id');
+//echo'<pre>';print_r($compact);die;
 ?>
 
 <div class="heading-text">
@@ -173,8 +174,11 @@ foreach ($offer->rentSignatures as $sign) {
             <p>(Collectively and individually the 'Landlord')</p>
         </div>
         <?php
+          $compact = [];
         foreach ($cosellersArray as $cosellers) {
-//                $landlordProfile = getPartnerProfile($landlordPartner);
+                  if(!in_array($cosellers->user_id,$compact)){
+                  $compact[] = $cosellers->user_id;
+        
             ?>
             <div class="col-md-12">
                 <h5>LANDLORD</h5>
@@ -205,6 +209,7 @@ foreach ($offer->rentSignatures as $sign) {
                 </div>
             </div>
         <?php }
+        }
         ?>
 
         @endif
@@ -244,7 +249,7 @@ foreach ($offer->rentSignatures as $sign) {
                 $landlordProfile = getPartnerProfile($tenantPartner);
                 ?>
                 <div class="col-md-12">
-                    <h5>CO-SIGNER</h5>
+                    <h5>TENANT</h5>
                     <div class="form-group">
                         <label>Name(s):</label>
                         <input type="text" class="form-control" value="{{getSinglePartnerName($tenantPartner)??""}}" readonly="readonly">
@@ -307,16 +312,17 @@ foreach ($offer->rentSignatures as $sign) {
             <p>(Collectively and individually the 'Tenant')</p>
         </div><!--col-md-12-->
         <?php
-
-    
-  
         if (isset($cobuyerArray)) {
+            
+        $uniqueBuyer = [];
             foreach ($cobuyerArray as $cobuyer) {
 //                echo'<pre>';print_r($cobuyer);
 //                if(!in_array($cobuyer->user_id, (array)$cobuyer)){
+                if(!in_array($cobuyer->user_id,$uniqueBuyer)){
+                  $uniqueBuyer[] = $cobuyer->user_id;
                 ?>
                 <div class="col-md-12">
-                    <h5>Tenant</h5>
+                    <h5>TENANT</h5>
                     <div class="form-group">
                         <label>Name(s):</label>
                         <input type="text" class="form-control" value="{{$cobuyer->fullname??""}}" readonly="readonly">
@@ -343,9 +349,10 @@ foreach ($offer->rentSignatures as $sign) {
                         <input class="form-control" value="{{$cobuyer->phone_no??''}}" readonly="readonly">
                     </div>
                 </div>
-            <?php }
-//            }
-            ?>
+    <?php
+    }
+            }
+    ?>
             <p>(Collectively and individually the 'Co-Signer')</p>
             <p>IN CONSIDERATION OF the Landlord leasing certain premises to the Tenant, the Tenant leasing those premises from the Landlord and the mutual benefits and obligations provided in this Lease, the receipt and sufficiency of which consideration is hereby acknowledged, the parties to this Lease agree as follows:</p>
         <?php } ?>
@@ -369,13 +376,13 @@ foreach ($offer->rentSignatures as $sign) {
             <p>The term of the Lease commences at 12:00 noon on
                 <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->effective_start_date??""}}" readonly="readonly"></span>
                 and ends at 12:00 noon
-                <?php
-                if (isset($offer->landlordQuestionnaire)) {
-                    $mothCount = $offer->month_count - 1;
-                    $effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
-                    $d = new DateTime($effectiveDate);
-                }
-                ?>
+<?php
+if (isset($offer->landlordQuestionnaire)) {
+    $mothCount = $offer->month_count - 1;
+    $effectiveDate = date('Y-m-d', strtotime("+$mothCount months", strtotime($offer->landlordQuestionnaire->effective_start_date)));
+    $d = new DateTime($effectiveDate);
+}
+?>
                 <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$effectiveDate??""}}" readonly="readonly"></span>
                 Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
         </div><!--col-md-12-->

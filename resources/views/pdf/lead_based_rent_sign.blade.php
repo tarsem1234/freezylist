@@ -273,6 +273,9 @@
         .margin-bottom {
             margin-bottom:5mm;
         }
+        .error{
+            display: none;
+        }
     </style>     
 </head> 
 <body>
