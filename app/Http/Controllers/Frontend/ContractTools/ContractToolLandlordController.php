@@ -541,6 +541,7 @@ class ContractToolLandlordController extends Controller
                 'tenantQuestionnaire','landlordQuestionnaire', 'landlord', 'rentSignatures'])->first();
         $sender = getFullName(Auth::user());
         if (!empty($offer->landlordQuestionnaire->partners)) {
+       
 //            $completed   = $incompleted = 0;
             $partners    = explode(',', $offer->landlordQuestionnaire->partners);
 
@@ -624,6 +625,7 @@ class ContractToolLandlordController extends Controller
             }
             return view('frontend.contract_tools.rent.sign_documents.landlord.sd_thankyou_lease_agreement_landlord');
         } else {
+          
             RentOffer::where('id',$offer->id)->update(['landlord_signature'=>'1']);
             // mail to tenant for sign
             $to           = $offer->tenant->email;

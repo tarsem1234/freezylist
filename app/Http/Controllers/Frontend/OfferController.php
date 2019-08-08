@@ -268,13 +268,7 @@ class OfferController extends Controller {
     }
 
     public function viewSentOfferRent(Request $request) {
-//            if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-//            if ($request->owner_id == Auth::id()) {
-//                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
-//            } else {
-//                return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
-//            }
-//        }
+
         $message = NULL;
         $downloadButton = FALSE;
         $signButton = FALSE;
@@ -283,19 +277,17 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                         {
                         $query->latest();
-                    },
+                        },
                     'rentSignatures' => function($signQuery) {
                         $signQuery->where('user_id', Auth::id())
-                                ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
+                                ->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
                     },
                     'landlord' => function($landlordQuery) {
                         $landlordQuery->select('id', 'email', 'phone_no')
                                 ->with(['user_profile', 'business_profile']);
                     }])->first();
-//                    echo Auth::id();
-//                    dd($offer);
 
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
@@ -329,9 +321,8 @@ class OfferController extends Controller {
                     //if logged in buyer has signed the document but not his parties
                     $message = "Please wait for your co-singer's to sign the documents.";
                 } elseif ($offer->rentSignatures->isEmpty()) {
-
+		    
                     if ($offer->buyer_id != Auth::id()) {
-                        die('dfa');
                         // if logged in user have not signed and is a cosigner
                         if (\App\Models\RentSignature::where('offer_id', $offer->id)->where('user_id', $offer->buyer_id)->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'))->exists()) {
                             //if main seller has signed document show sign button to co-signer
