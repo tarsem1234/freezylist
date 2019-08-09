@@ -295,7 +295,8 @@ class PropertyController extends Controller {
     }
 
     public function rentCreate(Request $request) {
-        if (!$request->has('id') || ($request->has('id') && Property::where('id', $request->id)->where('user_id', Auth::id())->exists())) {
+	
+        if(!$request->has('id') || ($request->has('id') && Property::where('id', $request->id)->where('user_id', Auth::id())->exists())) {
             $states = State::get();
             $cities = [];
             $zipCodes = ZipCode::get();
@@ -305,6 +306,7 @@ class PropertyController extends Controller {
                 $properties = Property::where('property_type', config('constant.inverse_property_type.Rent'))
                         ->with(['user', 'architechture', 'images', 'additional_information'])
                         ->get();
+		
                 $AdditionalInformation = AdditionalInformation::wherehas('children')->with('children')->get();
                 return view('properties.rent', compact('zipCodes', 'counties', 'states', 'cities'), ['AdditionalInformation' => $AdditionalInformation]);
             }
@@ -400,6 +402,7 @@ class PropertyController extends Controller {
 //Store property
     public function propertyStore(PropertyRequest $request) {
         $data = $request->all();
+//	dd($data);
         //Store Rent and Sale
         if ($request->property_type == config('constant.property_type.1') || $request->property_type == config('constant.property_type.2')) {
 
@@ -419,13 +422,13 @@ class PropertyController extends Controller {
 
             $property = new Property();
 
-            if ($request->property_type == config('constant.property_type.1')) {        //For Remt
-                $property->pets = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
-            }
+//            if ($request->property_type == config('constant.property_type.1')) {        //For Remt
+//                $property->pets = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
+//            }
             if ($request->property_type == config('constant.property_type.1')) {
                 $property->lease_term = implode(', ', $data['lease_term']);
             }
-
+	    $property->pets = !empty($data['pets_welcome']) ? $data['pets_welcome']:'';
             $property->property_name = $data['property_id'];
             $property->state_id = $address['state_id'];
             $property->user_id = Auth::id();
@@ -481,7 +484,8 @@ class PropertyController extends Controller {
                 $propertyArchitecture->HOA_dues = $data['hoadues'];
                 $propertyArchitecture->total_rooms = $data['total_rooms'];
                 $propertyArchitecture->stories = $data['no_of_stories'];
-                $propertyArchitecture->basement = config('constant.inverse_basement.' . $data['basement']);
+//              $propertyArchitecture->basement = config('constant.inverse_basement.' . $data['basement']);
+                $propertyArchitecture->basement = $data['basement'];
                 $propertyArchitecture->garage_capacity = $data['capacity_of_garage'];
                 $propertyArchitecture->additional_features = $data['additional_features'];
 
@@ -620,7 +624,7 @@ class PropertyController extends Controller {
 // Updating a property sale/rent
     public function propertyUpdate(PropertyRequest $request) {
         $data = $request->all();
-
+//	dd($data);
         if ($request->images) {
             $storedImageCount = PropertyImage::where('property_id', $data['property_table_id'])->count();
             $commingImageCount = count($request->images);
@@ -646,9 +650,10 @@ class PropertyController extends Controller {
                 }
             }
 
-            if ($request->property_type == config('constant.property_type.1')) {
-                $input['pets'] = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
-            }
+//            if ($request->property_type == config('constant.property_type.1')) {
+//                $input['pets'] = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
+                $input['pets'] = $data['pets_welcome'];
+//            }
             if ($request->property_type == config('constant.property_type.1')) {
                 $input['lease_term'] = implode(', ', $data['lease_term']);
             }
@@ -715,7 +720,8 @@ class PropertyController extends Controller {
                 $architectureInput['total_rooms'] = $data['total_rooms'];
                 $architectureInput['stories'] = $data['no_of_stories'];
                 if (isset($data['basement'])) {
-                    $architectureInput['basement'] = config('constant.inverse_basement.' . $data['basement']);
+//                    $architectureInput['basement'] = config('constant.inverse_basement.' . $data['basement']);
+                    $architectureInput['basement'] = $data['basement'];
                 }
                 $architectureInput['garage_capacity'] = $data['capacity_of_garage'];
                 $architectureInput['additional_features'] = $data['additional_features'];

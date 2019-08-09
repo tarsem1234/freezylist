@@ -8,6 +8,9 @@
 <style>
     span.select2.select2-container.select2-container--default.select2-container--below.select2-container--focus {
     width: 100% !important;
+.show-yes-radio-btn {
+    display: none !important;
+}
 }
 </style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page dis-que">
@@ -69,7 +72,7 @@
                             </div>
                             <div>
                                 <h5>3.When will the lease be effective (Start Date)? </h5>
-                                <input type="hidden" id="getdate" name="effective_start_date" value="{{$landlordQuestionnaire->effective_start_date??"" }}">
+                                <input type="hidden" id="getdate" name="effective_start_date" value="{{$landlordQuestionnaire->effective_start_date??""}}">
                                 <input type="text" id="datepicker" class="form-control" placeholder="" value="{{$landlordQuestionnaire->effective_start_date??""}}" name="effective" required>
                                 @if ($errors->has('property_vacant_date'))
                                 <div class="alert alert-danger">{{ $errors->first('effective_start_date') }}</div>
@@ -145,7 +148,7 @@
                                     <div class="alert alert-danger">{{ $errors->first('joint_cowners_no') }}</div>
                                     @endif
                                 </div>
-                                <div class="show-yes-radio-btn">
+                                <div class="show-yes-radio-btn" style="display:none">
                                     <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
                                     <ul>
                                         <li>Please click "Add Signer(s)" below.</li>
@@ -161,7 +164,7 @@
                                 $selectedEmails = explode(',', $landlordQuestionnaire->partners);
                             }
                             ?>
-                            <div class="select-box-div show-yes-radio-btn">
+                            <div class="select-box-div show-yes-radio-btn" style="display:none">
                                 <select name="select-email[]" id="select-email" multiple="multiple" required>
                                     @if( isset($signers))
                                     @foreach($signers as $signer)

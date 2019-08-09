@@ -381,7 +381,7 @@ class ContractToolTenantController extends Controller
         //check rent signature table having any entry corresponding to that offer.
         $signature = RentSignature::where('user_id', Auth::id())
                 ->where('offer_id', $offerArray['offer_id'])
-                ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'))
+//                ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'))
                 ->first();
         $type = config('constant.inverse_signature_type_rent.property disclaimer');
 
@@ -403,6 +403,7 @@ class ContractToolTenantController extends Controller
                                         $query->where('signature_type', config('constant.inverse_signature_type_rent.property disclaimer'));
                                     }])->first();
              return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant', compact('diffInYears', 'property', 'offer', 'signature', 'type'));
+	    
             }
         } 
         

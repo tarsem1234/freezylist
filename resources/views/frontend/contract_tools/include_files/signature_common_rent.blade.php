@@ -12,6 +12,7 @@
                         $signatureArray['signature'][$sign['type']] = $sign['signature'];
                     }
                     }
+//		    echo'<pre>';print_r($signatureArray);die;
                     ?>
     </div>
      <div class="col-md-12">
@@ -121,8 +122,8 @@
                 <div class="col-md-12 form-group" style="padding-top: 15px;" id="partners-signature-{{$partnerProfile->id+7}}">
                         <label>TENANT NAME:</label>
                         <input id="sd-tenant-name-<?= $partnerProfile->id + 7; ?>" class="form-control" value="<?php
-                        if (isset($partnerProfile->signature['fullname'])){
-                            echo $partnerProfile->signature['fullname'];
+                        if (isset($partnerProfile->rentSignature->fullname)){
+                            echo $partnerProfile->rentSignature->fullname;
                         } else {
                             echo getFullName($partnerProfile);
                         }
@@ -181,7 +182,7 @@
         <div class="landlord-details">
             <div class="landlord-details-div">
                 <div class="form-group">
-                    <label>LANDLORD NAME:</label>
+                    <label>LANDLORD NAME :</label>
                     @if(!empty($signatureArray[2][0]))
                     <input class="form-control" id="main-seller-name" value="{{$signatureArray[2][0]}}" readonly="readonly">
                     @else
@@ -246,13 +247,13 @@
                 <label>LANDLORD NAME:</label>
                 <input id="sd-landlord-name-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control" value="<?php
                 if (isset($landlordPartnerProfile->rentSignature->fullname)) {
-                     echo$landlordPartnerProfile->rentSignature->fullname;
+                     echo $landlordPartnerProfile->rentSignature->fullname;
                 } else {
                     echo getFullName($landlordPartnerProfile);
                 }
                 ?> " readonly="readonly">
                 <label>LANDLORD SIGNATURE:</label>
-                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value="<?php
+                <input id="sd-tenant-signature-<?= $landlordPartnerProfile->id + 7;?>" class="form-control intro seller-frst-sign" readonly="readonly" value="<?php
                         if(isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
                             $matchedLandlordPartnerSignature='';
                             foreach($offer->rentSignatures as $landlordPartnerSigns){
