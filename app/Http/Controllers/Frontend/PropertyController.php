@@ -1314,6 +1314,7 @@ class PropertyController extends Controller {
     }
 
     public function propertyDetails($id, $type = "") {
+	
         if (Property::where('user_id', Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
             return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
         } elseif (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
@@ -1562,14 +1563,20 @@ class PropertyController extends Controller {
      * Desc: Change the property status to available and not available     
      */
 
-    public
-            function changePropertyStatus($id) {
+    public function changePropertyStatus($id) {
 
-        if (!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
-            if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Unavailable')])) {
-                return redirect()->route('frontend.property.salesList')->with('flash_success', 'Property Deactivated successfully.');
+        if(!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
+        $propertyData = Property::where('id', $id)->where('user_id', Auth::id())->first();
+	    if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Unavailable')])) {
+		if($propertyData->property_type==config('constant.inverse_property_type.Rent')){
+		    return redirect()->route('frontend.property.rentsList')->with('flash_success', 'Property Deactivated successfully.');
+		}
+		else{
+		    return redirect()->route('frontend.property.salesList')->with('flash_success', 'Property Deactivated successfully.');
+		}
             }
         }
+	
         return redirect()->back()->withFlashSuccess('Something went wrong. Please try later.');
     }
 

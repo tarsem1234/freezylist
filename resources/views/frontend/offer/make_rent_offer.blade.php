@@ -146,7 +146,7 @@
                             <div class="form-group">
                                 <div class="btns-green-blue col-sm-12">
                                     <input type="submit" class="button btn btn-green" name="submit" id="inputbutton" value="Submit">
-                                    <button type="button"  class="button btn btn-blue">Cancel</button>
+                                    <button type="reset"  class="button btn btn-blue reset">Cancel</button>
                                 </div>
                             </div>
                             {{ Form::close() }}
@@ -243,7 +243,10 @@ $(function () {
     $("#OtherYes").on('click', function () {
         $("#other").toggle();
     });
-
+    $('.reset').on('click',function(e){
+        e.preventDefault();
+        $('form')[0].reset();
+    });
     $('#datetimepicker').datetimepicker({
         minDate : 0,
         timepicker :false,

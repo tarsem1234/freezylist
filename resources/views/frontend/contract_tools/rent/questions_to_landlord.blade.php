@@ -113,7 +113,7 @@
                             </div>
                             <div class="btns-green-blue btns-text-align-right">
                                 <a class="btn btn-green button btn-nxt-submit" id="btn-next">Next</a>
-                                <button type="reset" class="btn btn-blue button">Reset</button>
+                                <button type="reset" class="btn btn-blue button reset">Reset</button>
                             </div>
                         </div>
                     </div>
@@ -421,6 +421,10 @@ $(document).ready(function () {
     });
     $(".btn-cancel").click(function () {
         $(".add-signers-form").hide();
+    });
+    $('.reset').on('click',function(e){
+        e.preventDefault();
+        $('form')[0].reset();
     });
 
 

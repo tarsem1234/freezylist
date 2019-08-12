@@ -166,10 +166,9 @@
                         <div class="form-group">
                             <div class="btns-green-blue col-sm-12">
                                 <input type="submit" class="button btn btn-green" name="submit" id="inputbutton" value="Submit">
-                                <button type="button"  class="button btn btn-blue">Cancel</button>
+                                <button type="reset"  class="button btn btn-blue reset">Reset</button>
                             </div>
                         </div>
-
                         {{ Form::close() }}
                         <!--</form>-->
                     </div>                   
@@ -189,6 +188,11 @@ $(document).ready(function () {
         if ($('#' + otherField).val() != '')
             $('#' + e.target.id).val("");
         $('form').valid();
+    });
+    
+    $('.reset').on('click',function(e){
+        e.preventDefault();
+        $('form')[0].reset();
     });
 
     $('form').validate({
@@ -325,6 +329,7 @@ $(document).ready(function () {
         $("#userfile-doc").val("");
         $("#files").hide();
     });
+    
 });
 
 

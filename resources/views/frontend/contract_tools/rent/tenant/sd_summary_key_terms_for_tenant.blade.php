@@ -101,13 +101,14 @@
                         <div class="checkbox">
                             <p class="align-left"><strong>I have reviewed the above (summary) terms and agree this information is correct to the best of my knowledge. Further, I understand that Freezyist.com is not providing legal guidance and recommends I consult with an attorney regarding these and other relevant legal matters.</strong>
                             </p>
-                            <input type="checkbox" class="styled-checkbox"  data-rule-required="true" data-msg-required="You must select option" name="agree" id="agree" value="agree" aria-required="true">
-                            <label for="agree"><b>I Understand and Agree</b></label>
+                            <input type="checkbox" class="styled-checkbox for-agree" data-rule-required="true" name="agree" id="agree" value="Y" required="required" aria-required="true">
+                            <label for="agree" id="agree_label"><b>I Understand and Agree</b></label>
+                            <label class="error" id="agree-error"  style="display: none">Please check this to proceed</label>
                         </div>
                     </div>
                     <div class="lager-content-button">
                         <div class="bottom_btns pull-right btns-green-blue">
-                            <button type="submit" class="button btn btn-blue">Proceed To Review Documents</button>
+                            <button type="submit" class="button btn btn-blue" id="proceed-review">Proceed To Review Documents</button>
                         </div>
                     </div>
                     {{Form::close()}}
@@ -116,4 +117,28 @@
         </div><!--</row>-->
     </div><!--</container>-->
 </div><!--</offers-page>-->
+@endsection
+@section('after-scripts')
+<script>
+    $(document).ready(function () {
+        $("#proceed-review").click(function (e) {
+            if ($('.for-agree').is(':checked')) {
+                $('#agree-error').hide();
+            } else {
+                $('#agree-error').css("display", "block");
+                return false;
+            }
+        });
+
+        $('#agree_label').mouseup(function () {
+            if ($('.for-agree').prop("checked") === true) {
+                console.log("hi");
+                $('#agree-error').css("display", "block");
+            } else if ($('.for-agree').prop("checked") === false) {
+                console.log("hiiiii");
+                $('#agree-error').hide();
+            }
+        });
+    });
+</script>
 @endsection

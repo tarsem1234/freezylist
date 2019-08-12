@@ -13,9 +13,9 @@
          <div class="col-md-9 col-sm-8">
              @if(isset($offer) && ($offer->owner_id == Auth::id() || (isset($property) && $property)))
              @if(isset($property) && $property)
-            {{ Form::open(['route' => ['frontend.saveLeadBasedPaintHazardsLandlord',$offer->id],'role' => 'form', 'method' => 'post']) }}
+            {{ Form::open(['route' => ['frontend.saveLeadBasedPaintHazardsLandlord',$offer->id],'role' => 'form', 'method' => 'post' ,'class'=>'owner_form']) }}
             @else
-            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsLandlord','role' => 'form', 'method' => 'post']) }}
+            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsLandlord','role' => 'form', 'method' => 'post' ,'class'=>'owner_form']) }}
             @endif
             @endif
             <div class="nested-div register-page">
@@ -84,7 +84,7 @@
             {{Form::close()}}
             @endif
              @if(isset($offer) && $offer->buyer_id == Auth::id())
-            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsTenant','role' => 'form', 'method' => 'post']) }}
+            {{ Form::open(['route' => 'frontend.saveLeadBasedPaintHazardsTenant','role' => 'form', 'method' => 'post','class'=>'buyer_form']) }}
             @endif
                   <div class="form-group custom_message">
                      <div class="col-md-12">
@@ -164,7 +164,7 @@
 @section('after-scripts')
 <script>
 $(document).ready(function () {
-     $('form').validate({
+     $('.owner_form').validate({
         rules: {
             "lead_based": {
                 required: true,
@@ -178,8 +178,7 @@ $(document).ready(function () {
             lead_based_report: "Please select anyone option"
         },
         errorPlacement: function (error, element) {
-            console.log(error);
-            console.log(element);
+      
             if (element.is(":radio"))
             {
                 error.appendTo(element.parents('.custom_message'));
@@ -191,7 +190,7 @@ $(document).ready(function () {
             }
         }
     });
-         $('form').validate({
+       $('.buyer_form').validate({
         rules: {
             "opportunity": {
                 required: true,
@@ -205,7 +204,6 @@ $(document).ready(function () {
             "epa[]": "Please select anyone option"
         },
         errorPlacement: function (error, element) {
-            
             if (element.is(":radio"))
             {
                 error.appendTo(element.parents('.custom_checkbox_message'));

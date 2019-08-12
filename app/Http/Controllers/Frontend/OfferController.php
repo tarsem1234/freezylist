@@ -12,6 +12,7 @@ use App\Models\CounterSaleOffer;
 use App\Models\CounterRentOffer;
 use App\Models\Access\User\User;
 use App\Models\Signature;
+use App\Models\RentSignature;
 use App\Models\Message;
 use App\Models\AutoEmailLog;
 use Auth;
@@ -625,11 +626,12 @@ class OfferController extends Controller {
                     }, 'tenant' => function($buyerQuery) use($offer_id) {
                         $buyerQuery->select('id', 'email')
                                 ->with(['user_profile', 'business_profile'])
-                                ->withCount(['signatures' => function($buyserSignQuery) use($offer_id) {
+                                ->withCount(['RentSignature' => function($buyserSignQuery) use($offer_id) {
                                         $buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);
                                     }]);
                     }
                 ])->first();
+//		dd($offer);
 
 //        $ifTenantPartnerExists = false;
 //        $ifLandlordPartnerExists = false;
@@ -682,7 +684,7 @@ class OfferController extends Controller {
 
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    if (count($offer->rentSignatures) != $offer->tenant->signatures_count) {
+                    if (count($offer->RentSignature) != $offer->tenant->rentSignatures_count) {
                         $signButton = TRUE;
                     } else {
                         $message = "Please wait for your co-singer's to sign the documents.";
