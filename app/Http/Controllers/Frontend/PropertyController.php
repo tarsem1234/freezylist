@@ -652,7 +652,7 @@ class PropertyController extends Controller {
 
 //            if ($request->property_type == config('constant.property_type.1')) {
 //                $input['pets'] = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
-                $input['pets'] = $data['pets_welcome'];
+                $input['pets'] = !empty($data['pets_welcome']) ? $data['pets_welcome'] :'';
 //            }
             if ($request->property_type == config('constant.property_type.1')) {
                 $input['lease_term'] = implode(', ', $data['lease_term']);

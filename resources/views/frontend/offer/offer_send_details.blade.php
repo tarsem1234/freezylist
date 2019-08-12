@@ -53,10 +53,10 @@
                                                             <td class="approved">{{ ucwords(str_replace('_',' ',config('constant.offer_status.'.$offer->status)))}}</td>
                                                             <td>
                                                                 {{ Form::open(['route' => 'frontend.sent.view.offer.rent', 'method'=>'get', 'class' => 'form-horizontal']) }}
-                                                                <input type="hidden" name="offer_id" value="{{ $offer->id }}">
-                                                                <input type="hidden" name="type" value="{{ $offer->property->property_type }}">
-                                                                <input type="hidden" name="property_id" value="{{ $offer->property->id }}">
-                                                                <input type="hidden" name="owner_id" value="{{ $offer->property->user_id }}">
+                                                                <input type="hidden" name="offer_id" value="{{ !empty($offer->id) ? $offer->id:'' }}">
+                                                                <input type="hidden" name="type" value="{{ !empty($offer->property->property_type)? $offer->property->property_type :'' }}">
+                                                                <input type="hidden" name="property_id" value="{{ !empty($offer->property->id) ? $offer->property->id:'' }}">
+                                                                <input type="hidden" name="owner_id" value="{{ !empty($offer->property->user_id)? $offer->property->user_id:'' }}">
                                                                 <button class="single-btn-offer view" type="submit">View &amp; Reply </button>
                                                                 {{ Form::close() }}
                                                             </td>

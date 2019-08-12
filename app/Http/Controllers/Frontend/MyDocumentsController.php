@@ -419,18 +419,20 @@ $this->_setSession($sentDocuments);
     public function documentDisclosure() {
         $propertyData = Session::get('PROPERTY');
         $offerArray   = Session::get('OFFER');
+//	echo'<pre>';print_R($offerArray);die;
         if(empty($propertyData)){
             return redirect()->back();
         }
         
         if(\App\Models\RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->exists()){
-            $property = PropertyConditionalData::where('property_id', $propertyData)->with('architechture', 'disclosure')->first(); 
+	
+            $property = PropertyConditionalData::where('offer_id',$offerArray['offer_id'])->with('architechture', 'disclosure')->first(); 
         }
         else{
         $property = Property::where('id', $propertyData)->with('architechture', 'disclosure')->first();
         }
         $diffInYears = null;
-        if (isset($property)) {
+        if(isset($property)) {
             $now = Carbon::now()->year;
             $from = $property->architechture->year_built;
             $diffInYears = $now - $from;
