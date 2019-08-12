@@ -46,7 +46,7 @@
             top: 0;
             width: 18px;
             height: 18px;
-            border: 1px solid #ddd;
+            border: 1px solid #ccc;
             border-radius: 100%;
             background: #fff;
         }
@@ -93,7 +93,7 @@
         } 
         input[type=checkbox] + label:before {
             content: "\2714";
-            border: 0.1em solid #000;
+            border: 0.1em solid #ccc;
             border-radius: 0.2em;
             display: inline-block;
             width: 1em;
@@ -113,19 +113,19 @@
 
         input[type=checkbox]:checked + label:before {
             background-color: #25bbe2;
-            border-color: #25bbe2;
+            border-color: #cccccc;
             color: #fff;
         }
 
         input[type=checkbox]:disabled + label:before {
             transform: scale(1);
-            border-color: #aaa;
+            border-color: #cccccc;
         }
 
         input[type=checkbox]:checked:disabled + label:before {
             transform: scale(1);
             background-color: #bfb;
-            border-color: #bfb;
+            border-color: #cccccc;
         }
         input[type=checkbox]:checked + label:before {
             background: #25bbe2 ! important; 
@@ -133,7 +133,7 @@
         .heading-text {                               
             margin-top: 30px;       
             text-transform: uppercase;
-            border-bottom: 1px solid #dcdcd4;
+            border-bottom: 1px solid #cccccc;
         }
         h2{ 
             font-size: 18px; 
@@ -164,11 +164,11 @@
             padding: 0px;  
         }
         .table-bordered {
-            border: 1px solid #000;
+            border: 1px solid #cccccc;
             width: 100%;
         }
         .table-bordered td { 
-            border: 1px solid #000;
+            border: 1px solid #cccccc;
             text-align: left;
             font-size: 15px;
             color: #222222;  
@@ -185,8 +185,8 @@
         } 
         .form-control {
             border: 1px solid #000;
-            border-left: 1px solid #000 !important;
-            border-top: 1px solid #000 !important;
+            border-left: 1px solid #ccc !important;
+            border-top: 1px solid #ccc !important;
             border-style: solid !important;
             outline: none;
             border-radius: 20px; 
@@ -201,9 +201,9 @@
         } 
         .readonly {
             border-radius: 5px;
-            border: 1px solid #000;
-            border-left: 1px solid #000 !important;
-            border-top: 1px solid #000 !important;
+            border: 1px solid #ccc;
+            border-left: 1px solid #ccc !important;
+            border-top: 1px solid #ccc !important;
             margin: 0 10px;
             min-width: 120px; 
             max-height: 22px;
