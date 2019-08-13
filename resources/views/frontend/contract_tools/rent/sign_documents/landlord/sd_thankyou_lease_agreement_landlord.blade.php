@@ -21,10 +21,16 @@
                   <ul>
                      <li class="img-hand mar-left">Login --> My Account --> My Offers -->Received --> Select the Appropriate Offer. If all signatures are applied, the Primary Landlord will see a link to "Purchase Signed Documents."</li>                     
                   </ul> </div> 
-                <div class="form-group btns-green-blue">
+		<div class="form-group btns-green-blue">
                      <div class="col-sm-12">
                         <div class="btns-green-blue">
-                            <a href="{{route('frontend.recieved.offers')}}" type="submit" class="button btn btn-blue">Click Here</a>  
+			    @php
+			    if(!empty(Session::get('user_type')))
+			    $path = route('frontend.signDocumentsLandlord');
+			    else
+				$path = route('frontend.recieved.offers');
+			    @endphp
+                            <a href="{{$path}}" type="submit" class="button btn btn-blue">Return to Your Account</a>
                         </div>
                      </div>
                   </div> 

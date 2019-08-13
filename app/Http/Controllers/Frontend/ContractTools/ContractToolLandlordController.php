@@ -728,6 +728,7 @@ class ContractToolLandlordController extends Controller
         SESSION::forget('OFFER');
         Session::put('OFFER', $offerArray);
         Session::put('PROPERTY', $landlordDetails->rentOffer->property_id);
+	Session::put('user_type','colandlord');
 
         return view('frontend.contract_tools.rent.sign_documents.landlord.sign_offers_rent_landlord_partner', compact('signButton', 'message', 'downloadBtn'))->with(['offer' => $landlordDetails->rentOffer]);
     }

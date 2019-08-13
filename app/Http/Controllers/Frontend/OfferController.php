@@ -618,7 +618,7 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                     {
+                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query){
                         $query->latest();
                     }, 'rentSignatures' => function($signQuery) use($offer_id) {
                         $signQuery->where('user_id', Auth::id())
@@ -631,7 +631,7 @@ class OfferController extends Controller {
                                     }]);
                     }
                 ])->first();
-//		dd($offer);
+		
 
 //        $ifTenantPartnerExists = false;
 //        $ifLandlordPartnerExists = false;
@@ -684,7 +684,7 @@ class OfferController extends Controller {
 
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    if (count($offer->RentSignature) != $offer->tenant->rentSignatures_count) {
+                    if (count($offer->rentSignatures) != $offer->tenant->rentSignatures_count) {
                         $signButton = TRUE;
                     } else {
                         $message = "Please wait for your co-singer's to sign the documents.";

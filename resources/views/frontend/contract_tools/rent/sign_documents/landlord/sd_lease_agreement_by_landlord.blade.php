@@ -30,7 +30,6 @@
 @section('after-scripts')
 {{ Html::script(asset('js/moment.min.js')) }}
 <script>
-    
         $("#ad_seller_update").click(function(e){
               if($(".signature-button").parent().parent().find('.seller-frst-sign').val() === ''){
                     e.preventDefault();

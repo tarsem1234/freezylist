@@ -66,7 +66,7 @@
                                                 </table><!--table-->
 
                                             </div><!-- col-md-12 -->
-                                            {{ $rentOffers->links() }}
+                                            {{ $rentOffers->fragment('Rent')->links() }}
                                         <?php } else { ?>
                                             <h4 class="no-data">No Rent offer recieved</h4>
                                         <?php } ?>
@@ -115,7 +115,7 @@
                                                 </table><!--table-->
 
                                             </div><!-- col-md-12 -->
-                                            {{ $saleOffers->links() }}
+                                            {{ $saleOffers->fragment('Sale')->links() }}
                                         <?php } else { ?>
                                             <h4 class="no-data">No Sale offer recieved</h4>
                                         <?php } ?>
@@ -130,3 +130,21 @@
     </div><!--container-->
 </div><!--dashboard-page-->
 @endsection
+@section('after-scripts')
+<script>
+    $(function(){
+    var current = window.location.href;
+    var split   = current.split("#"); 
+    $('.nav li a').each(function(){
+        var $this = $(this);
+        // if the current path is like this link, make it active
+        if($this.attr('href').indexOf(split[1]) !== -1){
+	    $('.nav li').removeClass( 'active' );
+	    $('.tab-pane').removeClass( 'active' );
+	    $('#'+split[1]).addClass('active');
+            $this.parent().addClass('active');
+        }
+    })
+})
+    </script>
+    @endsection

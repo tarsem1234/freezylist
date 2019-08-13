@@ -72,7 +72,7 @@
                                                         <p><i class="fa fa-square color-black" aria-hidden="true"></i>{{$property->architechture->plot_size??'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
-                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{ config('constant.baths.'.$property->architechture->baths)??'NA'}}</p>
+                                                        <p><i class="fa fa-bath color-black" aria-hidden="true"></i>{{ !empty($property->architechture->baths) ? config('constant.baths.'.$property->architechture->baths):'NA'}}</p>
                                                     </span>
                                                     <span class="icon-listing-div">
                                                         <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money1">{{round($property->price)??'NA'}}</span></p>
@@ -114,7 +114,7 @@
                                                     <?php } ?>
 
 
-                                                    <?php if($property->architechture->year_built!=null && $property->architechture->year_built <= 1978){
+                                                    <?php if(!empty($property->architechture->year_built) && $property->architechture->year_built!=null && $property->architechture->year_built <= 1978){
                                                         if($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based==null && $property->lead_based_report==null && count($property->rentOffer) == 0){ ?>
                                                             <a href="{{route('frontend.leadBasedPaintHazardsRent',$property->id)}}" class="btn btn-default link-button1">ADD LEAD-BASED PAINT HAZARDS</a>
                                                         <?php } elseif($property->status != config('constant.property_status.inverse_property_status.Sold') && $property->lead_based != null && $property->lead_based_report!= null && count($property->rentOffer) == 0){ ?>

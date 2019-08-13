@@ -387,12 +387,22 @@ if (isset($offer->landlordQuestionnaire)) {
                 Should the Tenant remain in possession of the Premises with the consent of the Landlord after the natural expiration of this Lease, a new tenancy from month to month will be created between the Landlord and the Tenant which will be subject to all the terms and conditions of this Lease but will be terminable upon the Landlord giving the Tenant the notice required under the Act.</p>
         </div><!--col-md-12-->
     </div>
+    <?php
+    if(!empty($offer->rent_counter_offers->first()->counter_offer_price)){
+	$updatedPrice = $offer->rent_counter_offers->first()->counter_offer_price;
+    }
+    else{
+	$updatedPrice = $offer->rent_price??"";
+    }
+    
+    ?>
     <div class="form-group">
         <div class="col-md-12">
             <h4>Rent </h4>
             <p> Subject to the provisions of this Lease, the rent for the Premises is 
-                <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{round($offer->rent_price)??""}}" readonly="readonly"></span>
-                per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
+                <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{round($updatedPrice)}}" readonly="readonly"></span>
+                per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.
+	    </p>
         </div><!--col-md-12-->
     </div>
     <div class="form-group">

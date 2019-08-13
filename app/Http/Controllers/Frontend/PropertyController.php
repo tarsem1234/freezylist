@@ -426,10 +426,10 @@ class PropertyController extends Controller {
 //                $property->pets = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);
 //            }
             if ($request->property_type == config('constant.property_type.1')) {
-                $property->lease_term = implode(', ', $data['lease_term']);
+                $property->lease_term = !empty($data['lease_term'])?implode(', ', $data['lease_term']):'';
             }
 	    $property->pets = !empty($data['pets_welcome']) ? $data['pets_welcome']:'';
-            $property->property_name = $data['property_id'];
+            $property->property_name = !empty($data['property_id'])?$data['property_id']:'';
             $property->state_id = $address['state_id'];
             $property->user_id = Auth::id();
             $property->property_type = config('constant.inverse_property_type.' . $data['property_type']);
@@ -485,7 +485,7 @@ class PropertyController extends Controller {
                 $propertyArchitecture->total_rooms = $data['total_rooms'];
                 $propertyArchitecture->stories = $data['no_of_stories'];
 //              $propertyArchitecture->basement = config('constant.inverse_basement.' . $data['basement']);
-                $propertyArchitecture->basement = $data['basement'];
+                $propertyArchitecture->basement = !empty($data['basement']) ? $data['basement']:'';
                 $propertyArchitecture->garage_capacity = $data['capacity_of_garage'];
                 $propertyArchitecture->additional_features = $data['additional_features'];
 
@@ -658,7 +658,7 @@ class PropertyController extends Controller {
                 $input['lease_term'] = implode(', ', $data['lease_term']);
             }
 
-            $input['property_name'] = $data['property_id'];
+            $input['property_name'] = !empty($data['property_id'])?$data['property_id']:'';
             $input['state_id'] = $address['state_id'];
             $input['user_id'] = Auth::id();
             $input['property_type'] = config('constant.inverse_property_type.' . $data['property_type']);
@@ -1315,9 +1315,10 @@ class PropertyController extends Controller {
 
     public function propertyDetails($id, $type = "") {
 	
-        if (Property::where('user_id', Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-            return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
-        } elseif (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
+//        if (Property::where('user_id', Auth::id())->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+//            return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
+//        } else
+	    if (Property::where('id', $id)->where('status', '!=', config('constant.inverse_property_status.Unavailable'))->whereHas('user')->exists()) {
             $property = Property::where('id', $id)
                             ->whereHas('user')
                             ->with(['user', 'saleOffer', 'rentOffer', 'favorites', 'architechture',

@@ -65,7 +65,7 @@ class SignDocumentsController extends Controller
     {
         $questions = LandlordQuestionnaire::whereHas('rentOffer', function($query) {
                 $query->where('closed', 0);
-            })->whereHas('user')->with('rentOffer')->get();
+            })->latest()->whereHas('user')->with('rentOffer')->get();
         $authId    = Auth::id();
         $landlords = [];
         foreach ($questions as $question) {
@@ -84,7 +84,7 @@ class SignDocumentsController extends Controller
     {
         $questions = TenantQuestionnaire::whereHas('rentOffer', function($query) {
                 $query->where('closed', 0);
-            })->whereHas('user')->with('rentOffer')->get();
+            })->latest()->whereHas('user')->with('rentOffer')->get();
         $authId  = Auth::id();
         $tenants = [];
         foreach ($questions as $question) {

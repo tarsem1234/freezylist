@@ -1057,7 +1057,7 @@ class ContractToolTenantController extends Controller
             'offer_id' => $tenantDetails->rentOffer->id,
             'type' => $tenantDetails->rentOffer->property->property_type
         ];
-
+	Session::put('user_type','cotenant');
         $this->_forgetPropertyOffer();
         $this->_setPropertyOffer($offerArray, $tenantDetails->rentOffer->property_id);
 
