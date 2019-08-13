@@ -152,8 +152,9 @@
                                             <input type="hidden" class="form-control" name="property_type" value="{{ $offer->property->property_type??"" }}">
                                             <input type="hidden" class="form-control" name="offer_id" value="{{ $offer->id??"" }}">
                                             <div class="form-group">
-                                                <label for="" class="control-label">Counter Offer Price</label>
+                                                
                                                 <div class="col-md-12">
+                                                    <label for="" class="control-label">Counter Offer Price</label>
                                                     <input type="number" id="offer_price" class="form-control" name="offer_price" data-rule-required="true" data-rule-number="true" data-msg-number="Please enter valid price" value="" placeholder="Enter your counter offer price" aria-required="true">
                                                     <div class="bottom_btns col-md-12">
                                                         <div class="form-group">
