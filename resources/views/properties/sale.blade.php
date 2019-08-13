@@ -392,13 +392,16 @@
                                     <input type="number" value="{{$property->architechture->plot_size??""}}" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                 </div>
                             </div>
-
+			    <div class="col-md-12">
+				<div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
                                     <label for="hoadues">HOA dues/mo ($) :  </label>
                                     <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}"  class="form-control" id="hoadues" data-rule-number="true" data-msg-number="Please enter appropriate price." value="" name="hoadues">
                                 </div>
                             </div>
+			    </div>
+			</div>
                         </div>
                         <!--------------------------------->
 
