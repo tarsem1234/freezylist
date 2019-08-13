@@ -213,6 +213,9 @@ body {
     float: left;
     margin-top: 10px;
   }
+  .contact-page .contact-page .location .left-div .right-div, .contact-page .contact-page .location .contact-page .location .right-div {
+    padding: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -363,6 +366,8 @@ body {
 .network-search-div .search-user-div .profile-userpics-user-div img {
   height: 182px;
   width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
 }
 
 .network-search-div .search-user-div .profile-userpics-user-div .more-info {
@@ -690,6 +695,9 @@ body {
     float: left;
     margin-top: 10px;
   }
+  .contact-page .contact-page .location .left-div .right-div, .contact-page .contact-page .location .contact-page .location .right-div {
+    padding: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -840,6 +848,8 @@ body {
 .network-search-div .search-user-div .profile-userpics-user-div img {
   height: 182px;
   width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
 }
 
 .network-search-div .search-user-div .profile-userpics-user-div .more-info {
@@ -1343,7 +1353,7 @@ body {
   padding: 25px;
   background: #FFFF;
   width: 100%;
-  display: inline-block;
+  display: inline-block !important;
 }
 
 .comment-page .form-control {
@@ -1473,6 +1483,7 @@ body {
 @media screen and (max-width: 767px) {
   .form-field-input {
     margin: 30px 0px;
+    padding-bottom: 50px;
   }
   .user-div h1 {
     font-size: 18px;
@@ -1545,7 +1556,7 @@ body {
   color: #b3b3b3;
   text-align: center;
   text-decoration: underline;
-  margin: 20px 0px 30px;
+  margin: 0px 0px 20px;
   float: none;
   width: 100%;
   display: inline-block;
@@ -1690,6 +1701,12 @@ body {
   }
 }
 
+@media (min-width: 991px) and (max-width: 1200px) {
+  .login-page .panel {
+    min-width: 100%;
+  }
+}
+
 @media screen and (max-width: 580px) {
   .login-page .panel {
     margin-left: 15px;
@@ -1714,7 +1731,7 @@ body {
     display: none;
   }
   .login-page .panel .form-group .forget a {
-    margin: 10px 0px 20px;
+    margin: 0px 0px 20px;
   }
   .login-page .panel .form-group .signup-text {
     font-size: 13px;
@@ -1737,9 +1754,10 @@ body {
 /*Static CSS start*/
 .login-page .panel {
   margin: 0 auto !important;
-  display: block !important;
+  /*display: block !important;*/
   margin-top: 100px !important;
   margin-bottom: 100px !important;
+  display: table;
 }
 
 /*Static CSS end*/
@@ -2167,8 +2185,9 @@ body {
 .conversation-page .chat-widget #message {
   border-radius: 0;
   background: #fff;
-  color: #000 !important;
+  color: #8c8c83 !important;
   text-transform: capitalize;
+  padding-right: 66px;
 }
 
 .conversation-page .chat-widget p {
@@ -2537,7 +2556,9 @@ td.active {
 
 .offers-page .bottom_btns .accept-modal .accept-modal-text {
   margin-top: 30px !important;
-  width: 700px;
+  max-width: 700px;
+  width: 90%;
+  margin: 0 auto;
 }
 
 .offers-page .bottom_btns .accept-modal .accept-modal-text .modal-header {
@@ -2556,6 +2577,7 @@ td.active {
 
 .offers-page .bottom_btns .accept-modal .accept-modal-text .modal-body .form-group {
   margin-bottom: 0;
+  clear: both;
 }
 
 .offers-page .bottom_btns .accept-modal .accept-modal-text .modal-body .form-group .modal-body-content h4 {
@@ -2627,14 +2649,16 @@ td.active {
   font-weight: 700;
   line-height: 1;
   color: #fff;
-  text-align: center;
-  white-space: nowrap;
+  /*text-align: center;*/
+  /*white-space: nowrap;*/
   vertical-align: middle;
   background-color: #25bbe2;
   border-radius: 10px;
   line-height: inherit;
   padding: 2px 9px;
   margin-left: 3px;
+  margin-bottom: 3px;
+  margin-top: 3px;
 }
 
 .offers-page td {
@@ -2755,6 +2779,7 @@ td.active {
 
 .listing .main-listing-div {
   margin-top: 20px;
+  clear: both;
 }
 
 .listing .green, .listing .black {
@@ -3186,6 +3211,7 @@ label.error {
 
 td, tr {
   border-color: #f6f6f6;
+  background: #ffffff;
 }
 
 .table-bordered > thead > tr > th {
@@ -3228,7 +3254,7 @@ td, tr {
     margin-top: 30px;
   }
   .offers-page .bottom_btns {
-    text-align: center;
+    text-align: center !important;
   }
   .summary .bottom_btns {
     margin: 0px 0px 10px;
@@ -3292,6 +3318,12 @@ td, tr {
     width: 100%;
     height: auto;
   }
+  .user_related_class {
+    margin-top: 20px !important;
+  }
+  .chat-widget .panel-body {
+    min-height: 300px;
+  }
 }
 
 @media only screen and (max-width: 2560px) {
@@ -3338,6 +3370,7 @@ td, tr {
   }
   .listing .listing-div-img {
     padding: 0;
+    height: auto;
   }
   .listing .listing-box {
     padding: 0 !important;
@@ -3363,17 +3396,27 @@ td, tr {
 
 @media screen and (max-width: 420px) {
   .listing .green, .listing .black {
-    position: inherit;
     width: 100%;
     float: right;
+    z-index: 99;
+    position: relative;
   }
   .listing .green .green::before, .listing .black .green::before {
     display: none !important;
     position: inherit !important;
   }
+  .listing .green a, .listing .black a {
+    display: block;
+  }
   .lager-content-button .btns-green-blue a {
     padding: 15px 15px;
     font-size: 12px;
+  }
+  .btns-green-blue a, .btns-green-blue .button {
+    font-size: 12px;
+  }
+  .listing .listing-div-img img {
+    height: auto !important;
   }
 }
 
@@ -3412,6 +3455,22 @@ td, tr {
     max-width: 200px  !important;
     margin: 0px auto;
   }
+}
+
+.offers-page #mymessagesviewreply-box p {
+  float: left;
+}
+
+.offers-page #mymessagesviewreply-box td .bottom_btns {
+  text-align: left;
+}
+
+.offers-page #usersignip-form .sure-rejected-offer {
+  display: inline-block;
+}
+
+.offers-page #usersignip-form p {
+  float: none;
 }
 
 /*Static CSS Start*/
@@ -3923,6 +3982,9 @@ body {
     float: left;
     margin-top: 10px;
   }
+  .contact-page .contact-page .location .left-div .right-div, .contact-page .contact-page .location .contact-page .location .right-div {
+    padding: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -4073,6 +4135,8 @@ body {
 .network-search-div .search-user-div .profile-userpics-user-div img {
   height: 182px;
   width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
 }
 
 .network-search-div .search-user-div .profile-userpics-user-div .more-info {
@@ -4293,8 +4357,8 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0)), to(rgba(0, 0, 0, 0.7)));
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(rgba(0, 0, 0, 0.7)));
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .infoW .propImg .propBg .propPrice {
@@ -4363,11 +4427,12 @@ body {
 
 .infoW .infoButtons {
   padding: 10px;
+  text-align: center;
 }
 
 .infoW .infoButtons a.btn {
   font-size: 10px;
-  padding: 10px 24px;
+  padding: 10px 20px;
 }
 
 .infoW .infoButtons a.viewInfo {
@@ -4434,13 +4499,13 @@ body {
 }
 
 .search-property-row .nested-div {
-  padding: 0 15px;
+  padding: 0 30px;
 }
 
 .search-property-row .nested-div .bg-white {
   background-color: #fff !important;
   margin-top: 49px;
-  margin: 49px 0 0 0;
+  /*margin: 49px 0 0 0;*/
   color: #00bbeb;
 }
 
@@ -4698,7 +4763,7 @@ body {
     clear: both;
   }
   .search-property-row .nested-div .bg-white .form-search-property .nested-div .built-year-from, .search-property-row .nested-div .bg-white .form-search-property .nested-div .booking-date {
-    padding-bottom: 21px;
+    /*padding-bottom: 21px;*/
   }
   .search-property-row .nested-div .bg-white .form-search-property .btn-search {
     clear: both;
@@ -4709,6 +4774,12 @@ body {
   }
   .search-property-row .nested-div .btn-clear-less-more-filetrs .btn-clear-filters {
     margin-left: 0 !important;
+  }
+  .infoW .infoButtons a.btn {
+    width: 46% !important;
+    max-width: 46% !important;
+    min-width: 46% !important;
+    margin: 1% !important;
   }
 }
 
@@ -4759,7 +4830,7 @@ body {
   color: #222222;
   font-size: 32px;
   font-weight: 700;
-  line-height: 23px;
+  line-height: 30px;
   margin-top: 11px;
 }
 
@@ -4791,14 +4862,14 @@ body {
 
 .map-view .house-images-row .nested-divs .images img {
   position: relative;
-  height: 256px;
+  height: auto;
   width: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
 
 .map-view .house-images-row .nested-divs .images .adress-home-type {
-  bottom: 20%;
+  bottom: 24%;
   text-decoration: none;
   position: absolute;
   color: #fff;
@@ -4848,7 +4919,7 @@ body {
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .nested-all-divs {
-  padding: 6px 15px;
+  padding: 6px 6px;
   position: relative;
 }
 
@@ -4878,7 +4949,7 @@ body {
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .plot-size {
-  width: 35%;
+  width: 42%;
 }
 
 @media screen and (max-width: 356px) {
@@ -4888,7 +4959,7 @@ body {
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .beds {
-  width: 35%;
+  width: 34%;
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .beds p {
@@ -4896,8 +4967,8 @@ body {
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .baths {
-  width: 28%;
-  padding-left: 18px;
+  width: 24%;
+  padding-left: 20px;
 }
 
 .map-view .house-images-row .nested-divs .images .img-bottom-div table .baths p {
@@ -5061,7 +5132,10 @@ body {
 
 .list-view .properties-for-rent-row .container .row .left-div .left-div-row .image-div img {
   width: 100%;
-  height: 300.16px;
+  /*height: 300.16px;*/
+  height: auto !important;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .list-view .properties-for-rent-row .container .row .left-div .left-div-row .image-div.images:hover:after {
@@ -5530,6 +5604,9 @@ body {
   .list-view .properties-for-rent-row .container .row .properties-for-rent-div .properties-for-rent-text h2 {
     font-size: 28px;
   }
+  .list-view .properties-for-rent-div .right-div .nested-div .img-responsive {
+    width: 100%;
+  }
 }
 
 @media screen and (max-width: 508px) {
@@ -5584,7 +5661,7 @@ body {
 }
 
 .more-info {
-  top: 45%;
+  top: 41%;
   left: 50%;
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
@@ -5658,7 +5735,7 @@ body {
 }
 
 .img-slider-row {
-  margin: 40px 15px;
+  margin: 40px 0px;
 }
 
 .img-slider-row .left-div-img {
@@ -5839,8 +5916,8 @@ body {
 
 @media screen and (max-width: 991px) {
   .img-slider-row .left-div-img #owl-carousel img {
-    height: auto;
-    width: auto;
+    /*height: auto;*/
+    /*width: auto;*/
   }
   .img-slider-row .right-div-data .left-div {
     padding-right: 0px;
@@ -5900,6 +5977,7 @@ body {
   }
   .img-slider-row .all-buttons .back-to-listings, .img-slider-row .all-buttons .schedule-a-viewing {
     padding-right: 0;
+    padding-left: 0;
   }
 }
 
@@ -5919,6 +5997,7 @@ body {
   }
   .img-slider-row .all-buttons .make-an-offer, .img-slider-row .all-buttons .get-directions, .img-slider-row .all-buttons .phone {
     padding-right: 0;
+    padding-left: 0;
   }
 }
 
@@ -6128,8 +6207,8 @@ body {
 }
 
 .all-details-div .overview-schools-photos #photos-details .all-headings-values .img-photo-gallery img {
-  min-height: 298px;
-  max-height: 298px;
+  /*min-height: 298px;*/
+  /*max-height: 298px;*/
   width: 100%;
   -o-object-fit: cover;
      object-fit: cover;
@@ -6159,6 +6238,9 @@ body {
   .all-details-div .price-property-info-tabs .property-info-tabs ul li a {
     padding: 10.5px 20px;
   }
+  .img-photo-gallery img {
+    margin-bottom: 15px;
+  }
 }
 
 @media screen and (max-width: 593px) {
@@ -6168,10 +6250,14 @@ body {
   }
   .all-details-div .overview-schools-photos #overview-details .btn-favorite {
     padding: 10px 0px 10px 0;
+    width: 100%;
   }
   .all-details-div .overview-schools-photos #overview-details .btn-favorite a {
-    font-size: 10px;
+    font-size: 13px;
     padding: 12.5px 10px;
+    width: 100%;
+    white-space: pre-wrap;
+    line-height: 13px;
   }
 }
 
@@ -6260,7 +6346,13 @@ body {
   background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.7));
 }
 
-/*Static CSS End*/
+/*.owl-carousel{
+    .owl-item img {
+        height: 260px;
+        object-fit: cover;
+    }   
+}*/
+/*Static CSS end*/
 body {
   font-family: 'Poppins', sans-serif;
 }
@@ -6432,6 +6524,9 @@ h3 {
   .list-view .properties-for-rent-row .container .row .left-div .left-div-row .text-div .rent-list-price .list-price {
     width: 50%;
     float: right;
+  }
+  .vacation-rental #property-options .formItem#property-options {
+    padding: 0;
   }
 }
 

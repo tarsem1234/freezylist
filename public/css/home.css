@@ -685,7 +685,7 @@ body {
 
 .recent-listings .bs-example.bs-example-tabs .image-div .listing-image-div {
   /*height: 225px;*/
-  display: table;
+  /*display: table;*/
 }
 
 .recent-listings .bs-example.bs-example-tabs .image-div img {
@@ -804,6 +804,10 @@ body {
   color: #9cb818;
 }
 
+.realtors-contractors-bg-img .realtors-contractors-text .btns-green-blue .btn-green {
+  margin-right: 0 !important;
+}
+
 .contact-us {
   background-color: #92c800;
   z-index: 9;
@@ -917,6 +921,15 @@ body {
   .realtors-contractors-bg-img .realtors-contractors-text .connect-with-us a {
     font-size: 2.8vw;
     padding: 15px 20px;
+  }
+  .recent-listings .bs-example.bs-example-tabs .tab-content .image-div {
+    padding-right: 0;
+    padding-left: 0;
+    margin-top: 0 !important;
+  }
+  .recent-listings .bs-example.bs-example-tabs .tab-content .image-div .caption.main_single {
+    width: 100%;
+    left: 0;
   }
 }
 

@@ -213,6 +213,9 @@ body {
     float: left;
     margin-top: 10px;
   }
+  .contact-page .contact-page .location .left-div .right-div, .contact-page .contact-page .location .contact-page .location .right-div {
+    padding: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -363,6 +366,8 @@ body {
 .network-search-div .search-user-div .profile-userpics-user-div img {
   height: 182px;
   width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
 }
 
 .network-search-div .search-user-div .profile-userpics-user-div .more-info {
@@ -690,6 +695,9 @@ body {
     float: left;
     margin-top: 10px;
   }
+  .contact-page .contact-page .location .left-div .right-div, .contact-page .contact-page .location .contact-page .location .right-div {
+    padding: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -840,6 +848,8 @@ body {
 .network-search-div .search-user-div .profile-userpics-user-div img {
   height: 182px;
   width: 100%;
+  -o-object-fit: scale-down;
+     object-fit: scale-down;
 }
 
 .network-search-div .search-user-div .profile-userpics-user-div .more-info {
@@ -1343,7 +1353,7 @@ body {
   padding: 25px;
   background: #FFFF;
   width: 100%;
-  display: inline-block;
+  display: inline-block !important;
 }
 
 .comment-page .form-control {
@@ -1473,6 +1483,7 @@ body {
 @media screen and (max-width: 767px) {
   .form-field-input {
     margin: 30px 0px;
+    padding-bottom: 50px;
   }
   .user-div h1 {
     font-size: 18px;
@@ -1494,7 +1505,7 @@ body {
 
 .blog-page .blog-box {
   background: #fff;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
 .blog-page .blog-box .blog-pic {
@@ -1504,6 +1515,8 @@ body {
 .blog-page .blog-box .blog-pic img {
   width: 100%;
   max-width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .blog-page .blog-text {

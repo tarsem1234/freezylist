@@ -75,6 +75,10 @@ ul.q_options {
   margin-top: 10px;
 }
 
+.submit_question_btn .btn.btn-blue {
+  padding: 16px 45px;
+}
+
 #calendar {
   margin: 15px 0px;
 }
@@ -240,7 +244,7 @@ td.fc-day-top.selectedEvent {
 }
 
 .chat-widget .message .message-text:before {
-  border-color: rgba(0, 0, 0, 0);
+  border-color: transparent;
   border-right-color: #ddd;
   border-width: 10px;
   margin-top: -19px;
@@ -265,7 +269,7 @@ td.fc-day-top.selectedEvent {
 }
 
 .chat-widget .message.message-right .message-text:before {
-  border-color: rgba(0, 0, 0, 0);
+  border-color: transparent;
   border-left-color: #ddd;
   border-width: 10px;
   margin-top: -19px;
@@ -368,7 +372,7 @@ td.fc-day-top.selectedEvent {
 }
 
 .chat-widget .message.message-right .message-text:before {
-  border-color: rgba(0, 0, 0, 0);
+  border-color: transparent;
   border-left-color: #ddd;
   border-width: 0;
   margin-top: 0;
@@ -430,16 +434,21 @@ td.fc-day-top.selectedEvent {
 }
 
 #user_rating {
-  display: inline-block;
-  width: 100%;
+  /*    display: inline-block;
+    width: 100%;*/
   margin-top: 20px;
+}
+
+.custom_alert ul {
+  margin: 0;
+  padding: 0;
 }
 
 .custom_alert ul li {
   color: #a94442;
   list-style: none;
   line-height: 21px;
-  font-weight: 100;
+  font-weight: 400;
   font-size: 14px;
 }
 

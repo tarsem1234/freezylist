@@ -64,7 +64,7 @@
   color: #b3b3b3;
   text-align: center;
   text-decoration: underline;
-  margin: 20px 0px 30px;
+  margin: 0px 0px 20px;
   float: none;
   width: 100%;
   display: inline-block;
@@ -209,6 +209,12 @@
   }
 }
 
+@media (min-width: 991px) and (max-width: 1200px) {
+  .login-page .panel {
+    min-width: 100%;
+  }
+}
+
 @media screen and (max-width: 580px) {
   .login-page .panel {
     margin-left: 15px;
@@ -233,7 +239,7 @@
     display: none;
   }
   .login-page .panel .form-group .forget a {
-    margin: 10px 0px 20px;
+    margin: 0px 0px 20px;
   }
   .login-page .panel .form-group .signup-text {
     font-size: 13px;
@@ -256,15 +262,16 @@
 /*Static CSS start*/
 .login-page .panel {
   margin: 0 auto !important;
-  display: block !important;
+  /*display: block !important;*/
   margin-top: 100px !important;
   margin-bottom: 100px !important;
+  display: table;
 }
 
 /*Static CSS end*/
 /***************************   document-portal  ****************************/
 .document-portal {
-  margin: 20px 0px 80px;
+  margin: 20px 0px 20px;
   display: inline-block;
   width: 100%;
 }

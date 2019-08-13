@@ -1378,7 +1378,7 @@ th {
 
 html {
   font-size: 10px;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -7276,7 +7276,7 @@ button.close {
   color: #fff;
   text-align: center;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  background-color: rgba(0, 0, 0, 0);
+  background-color: transparent;
 }
 
 .carousel-control.left {
@@ -7364,7 +7364,7 @@ button.close {
   border-radius: 10px;
   cursor: pointer;
   background-color: #000 \9;
-  background-color: rgba(0, 0, 0, 0);
+  background-color: transparent;
 }
 
 .carousel-indicators .active {
@@ -10840,6 +10840,9 @@ img.testtmp {
   .listing .green::before {
     display: none;
   }
+  .formItem {
+    clear: both;
+  }
 }
 
 p {
@@ -10867,8 +10870,8 @@ p {
 .container {
   /*padding-left: 0;*/
   /*padding-right: 0;*/
-  /*width: 85%;*/
-  /*max-width: 100%;*/
+  width: 85%;
+  max-width: 100%;
 }
 
 .mar-left {
@@ -10894,7 +10897,7 @@ input[type="number"]::-webkit-outer-spin-button {
   font-weight: 600;
   font-size: 14px;
   margin-bottom: 20px;
-  padding: 12px 20px;
+  padding: 10px 20px;
   color: #8c8c83;
   opacity: 1;
   height: 45px;
@@ -10921,45 +10924,45 @@ input[type="number"]::-webkit-outer-spin-button {
 
 ::-webkit-input-placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea {
   /* Recent browsers */
-  color: #000  !important;
+  color: #636b6f  !important;
 }
 
 :-ms-input-placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea {
   /* Recent browsers */
-  color: #000  !important;
+  color: #636b6f  !important;
 }
 
 ::-ms-input-placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea {
   /* Recent browsers */
-  color: #000  !important;
+  color: #636b6f  !important;
 }
 
 ::placeholder, input[type=number], input[type=text], input[type="email"], input[type="password"], textarea {
   /* Recent browsers */
-  color: #000  !important;
+  color: #636b6f  !important;
 }
 
 .edit-rofile-page ::-webkit-input-placeholder, .edit-rofile-page input[type=number], .edit-rofile-page input[type=text], .edit-rofile-page input[type="email"], .edit-rofile-page input[type="password"], .edit-rofile-page textarea {
   /* Recent browsers */
-  color: #8c8c8b  !important;
+  color: #636b6f !important;
   text-transform: uppercase;
 }
 
 .edit-rofile-page :-ms-input-placeholder, .edit-rofile-page input[type=number], .edit-rofile-page input[type=text], .edit-rofile-page input[type="email"], .edit-rofile-page input[type="password"], .edit-rofile-page textarea {
   /* Recent browsers */
-  color: #8c8c8b  !important;
+  color: #636b6f !important;
   text-transform: uppercase;
 }
 
 .edit-rofile-page ::-ms-input-placeholder, .edit-rofile-page input[type=number], .edit-rofile-page input[type=text], .edit-rofile-page input[type="email"], .edit-rofile-page input[type="password"], .edit-rofile-page textarea {
   /* Recent browsers */
-  color: #8c8c8b  !important;
+  color: #636b6f !important;
   text-transform: uppercase;
 }
 
 .edit-rofile-page ::placeholder, .edit-rofile-page input[type=number], .edit-rofile-page input[type=text], .edit-rofile-page input[type="email"], .edit-rofile-page input[type="password"], .edit-rofile-page textarea {
   /* Recent browsers */
-  color: #8c8c8b  !important;
+  color: #636b6f !important;
   text-transform: uppercase;
 }
 
@@ -10973,6 +10976,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .mr-top {
   margin-top: 20px;
+  clear: both;
 }
 
 .modal-dialog {
@@ -11022,6 +11026,12 @@ input[type="number"]::-webkit-outer-spin-button {
   p {
     line-height: 28px !important;
   }
+  .search .btn-search {
+    clear: both;
+  }
+  .property-checkbox .col-lg-12 {
+    clear: both;
+  }
 }
 
 .network-portal .select2-container {
@@ -11030,6 +11040,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .form-group {
   margin-bottom: 0 !important;
+  clear: both;
 }
 
 /***************************   select-style  ****************************/
@@ -11138,6 +11149,7 @@ input[type="number"]::-webkit-outer-spin-button {
   color: #222222;
   max-height: inherit;
   margin-right: 0px !important;
+  line-height: 18px;
 }
 
 .checkbox .styled-checkbox + label:before {
@@ -11185,8 +11197,8 @@ input[type="number"]::-webkit-outer-spin-button {
   background: white;
   width: 3px;
   height: 3px;
-  -webkit-box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
-          box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
+  -webkit-box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
+          box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white, 4px -6px 0 white, 4px -8px 0 white;
   -webkit-transform: rotate(45deg);
           transform: rotate(45deg);
 }
@@ -11346,6 +11358,10 @@ td.na_prop p {
 
 tr.parent_last_child {
   margin-bottom: 20px;
+}
+
+span.money:before {
+  content: '$';
 }
 
 .toast-title {
@@ -13097,7 +13113,7 @@ footer .bg-info ul {
 }
 
 footer .bg-info ul li {
-  cursor: pointer;
+  /*cursor:pointer;*/
 }
 
 footer .bg-info ul li h5 {
@@ -13107,7 +13123,7 @@ footer .bg-info ul li h5 {
   font-weight: 600;
   line-height: 23px;
   text-transform: uppercase;
-  cursor: pointer;
+  /*cursor: pointer;*/
 }
 
 footer .bg-info ul li a {
@@ -14221,7 +14237,7 @@ input:-moz-placeholder, textarea:-moz-placeholder {
 
 /*btns-green-blue*/
 .btns-green-blue a, .btns-green-blue .button {
-  border-radius: 20px;
+  border-radius: 22px;
   color: #ffffff !important;
   font-size: 15px;
   font-weight: 400;
@@ -14229,7 +14245,7 @@ input:-moz-placeholder, textarea:-moz-placeholder {
   padding: 16px 45px;
   cursor: pointer;
   text-transform: uppercase !important;
-  letter-spacing: 2px;
+  /*letter-spacing: 2px;*/
 }
 
 .btns-green-blue .btn-green {
@@ -14299,6 +14315,19 @@ ul.pagination li {
   text-align: center;
 }
 
+.login-page.create-topic .panel {
+  display: block;
+}
+
+@media screen and (max-width: 991px) {
+  .btns-green-blue a, .btns-green-blue .button {
+    margin-bottom: 5px !important;
+  }
+  .forum-page .right-dashboard-div .btns-green-blue .btn-green {
+    margin-right: 0px !important;
+  }
+}
+
 @media screen and (max-width: 767px) {
   #less-more {
     padding: 10px 0;
@@ -14317,7 +14346,7 @@ ul.pagination li {
     margin-right: 0;
   }
   .btns-green-blue a, .btns-green-blue .button {
-    padding: 15px 30px;
+    padding: 15px 7px;
     margin-bottom: 20px !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -14411,7 +14440,7 @@ ul.pagination li {
 }
 
 .contract-tools-seller-common .nested-div input, .contract-tools-seller-common .nested-div textarea {
-  color: #000;
+  color: #636b6f;
 }
 
 .contract-tools-seller-common .nested-div input:active, .contract-tools-seller-common .nested-div input:focus {
@@ -14492,6 +14521,9 @@ ul.pagination li {
   .dashboard-page .right-dashboard-div .weekly-bonus-session a {
     padding: 2px 5px !important;
     font-size: 13px;
+  }
+  #userSignUp {
+    display: block;
   }
 }
 
@@ -14668,7 +14700,7 @@ form.contact-page {
   position: relative;
   padding-left: 22px;
   cursor: pointer;
-  line-height: 20px;
+  line-height: 18px;
   display: inline-block;
   color: #222222;
   margin-bottom: 20px;
@@ -14883,7 +14915,7 @@ table td.detail-max {
 
 @media screen and (max-width: 767px) {
   #form_text_main {
-    padding-bottom: 15px;
+    padding-bottom: 60px;
   }
   form .upload-img-area .new-img-area {
     width: 100%;
@@ -14900,6 +14932,16 @@ table td.detail-max {
   }
   .modal-dialog .btn-green, .modal-dialog .btn-blue {
     margin-top: 15px !important;
+  }
+  #Seller-checkbox-table tr td label {
+    margin-top: 0px;
+  }
+  .btns-green-blue.add-submit-signers .btn {
+    clear: both;
+    margin-bottom: 60px !important;
+  }
+  #photos-details .img-photo-gallery {
+    padding-right: 0;
   }
 }
 
@@ -14932,10 +14974,30 @@ table td.detail-max {
   padding-left: 37px !important;
 }
 
+@media screen and (min-width: 1199px) {
+  .map-view .house-images-row .nested-divs {
+    display: table;
+  }
+  .map-view .house-images-row .nested-divs .images {
+    float: none;
+    display: inline-block;
+    vertical-align: top;
+  }
+  .map-view .house-images-row .nested-divs .images .adress-home-type {
+    font-size: 13px;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .mx-0 {
     margin-left: 15px !important;
     margin-right: 15px !important;
+  }
+  #add-signer-step2 .btns-green-blue .button {
+    margin-bottom: 0px !important;
+  }
+  #photos-details .img-photo-gallery {
+    margin-bottom: 15px;
   }
 }
 
@@ -14955,7 +15017,7 @@ table td.detail-max {
 }
 
 .table {
-  width: auto;
+  /*width: auto;*/
 }
 
 label {
@@ -14989,4 +15051,42 @@ label {
   color: #636b6f !important;
 }
 
+.network-portal .btn-search .btn {
+  margin: 0 auto;
+  display: block;
+  padding: 14px 91px;
+  font-size: 13px;
+}
+
+.search-property-row .nested-div .col-lg-4.formItem.less-filter {
+  padding-right: 0;
+}
+
+.vacation-rental .nested-div .col-lg-4.formItem.less-filter {
+  padding-right: 15px;
+}
+
+.select2-dropdown {
+  z-index: 99999;
+}
+
+.add-submit-signers .btn-blue {
+  margin: 0 !important;
+}
+
+form label {
+  color: #000000;
+}
+
+#rent .approved {
+  text-transform: capitalize;
+}
+
+/*   body{
+       form{
+          input[type="text"].custom_bs_name {
+            text-transform: capitalize !important;
+        } 
+       }
+   }*/
 /*Static CSS End*/

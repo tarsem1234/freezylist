@@ -190,22 +190,24 @@ google.maps.event.addDomListener(window, 'load', function () {
         var place_loc = document.getElementById('postal_code');
         var options = {
             componentRestrictions: { 'country': 'us' },
-            types: ['(regions)'] // (cities)
+            'types': ['geocode']
         };
         var stateName = null;
         var countyName = null;
-        var places = new google.maps.places.Autocomplete(place_loc, options, stateName, countyName);
+        var places = new google.maps.places.Autocomplete(place_loc, options);
 
         //    places.setComponentRestrictions({'country': ['us']});
 
         google.maps.event.addListener(places, 'place_changed', function () {
             $('#county').val('');
-            $('#postal_code').val('');
+            //            $('#postal_code').val('');
+            $('#zip_code').val('');
             $('#state').val('');
             $('#city').val('');
             $('#townhouse').val('');
             var place = places.getPlace();
             var address = place.formatted_address;
+            console.log('get' + address);
             var latitude = place.geometry.location.lat();
             var longitude = place.geometry.location.lng();
             var mesg = "Address: " + address;
@@ -220,8 +222,9 @@ google.maps.event.addDomListener(window, 'load', function () {
             $.each(address_components, function (index, component, e) {
                 var types = component.types;
                 $.each(types, function (index, type) {
-                    if (type == 'locality' || type == 'sublocality_level_1' || type == "administrative_area_level_3") {
+                    if (type == 'locality') {
                         $('#city').val(component.long_name);
+                        //                    $('#city_disabled').val(component.long_name);
                     }
                     if (type == "administrative_area_level_1") {
                         $('#state').val(component.long_name);
@@ -229,17 +232,44 @@ google.maps.event.addDomListener(window, 'load', function () {
                         $('#state_short').val(component.short_name);
                     }
                     if (type == 'postal_code') {
-                        $('#postal_code').val(component.long_name);
+                        var test = $('#zip_code').val(component.long_name);
                     }
                     if (type == 'administrative_area_level_2') {
                         countyName = component.long_name;
                         //                        $('#county').val(component.long_name);
                     }
-                    if (type == 'street_number') {
-                        $('#townhouse').val(component.long_name);
+                    if (type == 'street_number' || type == 'route') {
+                        document.getElementById('street_address').value = place.address_components[1]['long_name'];
+
+                        document.getElementById('townhouse').value = place.address_components[0]['long_name'];
                     }
                 });
             });
+
+            if ($('#zip_code').val() === "") {
+                $(".custom_zipcode").show();
+                //                  $("#custom_zip").removeAttr('disabled');
+                $('.old_zipcode').hide();
+                //                  $("#zip_code").attr('disabled','disabled');
+            } else {
+                $(".custom_zipcode").hide();
+                //                $("#custom_zip").attr('disabled','disabled');
+                $('.old_zipcode').show();
+                //                $("#zip_code").removeAttr('disabled');
+            }
+
+            if ($('#city').val() === "") {
+                $(".custom_city").show();
+                //                  $("#custom_city").removeAttr('disabled');
+                $('.old_city').hide();
+                //                  $("#city").attr('disabled','disabled');
+            } else {
+                $(".custom_city").hide();
+                //                $("#city").removeAttr('disabled');
+                //                $("#custom_city").attr('disabled','disabled');
+                $('.old_city').show();
+            }
+
             // if county empty then remove class disable code
             if ($("#county").val() === "") {
                 $("#county").removeClass("not-allow");
@@ -259,6 +289,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                     $('#school_district').append(response.schoolDistrict);
                 }
             });
+
             var getCounties = $('#county').attr('data-get_counties');
             $.ajax({
                 type: "get",
@@ -279,6 +310,50 @@ google.maps.event.addDomListener(window, 'load', function () {
                     });
                 }
             });
+            if ($('#zip_code').val() === "") {
+                var getZipcode = $('#custom_zip').attr('data-get_counties');
+                $.ajax({
+                    type: "get",
+                    url: getZipcode,
+                    data: {
+                        state: stateName
+                    },
+                    success: function success(response) {
+                        $("#zip_code").prop('disabled', true);
+                        $('#custom_zip').prop('disabled', false);
+                        $('#custom_zip').children('option').remove();
+                        $('#custom_zip').append($('<option value>Select Zipcode</option>'));
+                        $.each(response.zipcodes, function (i, item) {
+                            $('#custom_zip').append($('<option>', {
+                                value: i,
+                                text: i
+                            }));
+                        });
+                    }
+                });
+            }
+            if ($('#city').val() === "") {
+                var getCity = $('#custom_city').attr('data-get_counties');
+                $.ajax({
+                    type: "get",
+                    url: getCity,
+                    data: {
+                        state: stateName
+                    },
+                    success: function success(response) {
+                        $("#city").prop('disabled', true);
+                        $('#custom_city').prop('disabled', false);
+                        $('#custom_city').children('option').remove();
+                        $('#custom_city').append($('<option value>Select City</option>'));
+                        $.each(response.cities, function (i, item) {
+                            $('#custom_city').append($('<option>', {
+                                value: item,
+                                text: i
+                            }));
+                        });
+                    }
+                });
+            }
         });
     }
 });

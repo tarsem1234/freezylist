@@ -422,6 +422,32 @@
 				</div>
 			    </div>
 
+                                <div class="col-md-12">
+                                <div class="row">
+                                <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+                                    <div class="formField form-group">
+                                        <label for="hoadues">HOA dues/mo ($) :  </label>
+                                        <input type="number" value="{{ $property->architechture->HOA_dues ??'' }}" class="form-control" id="hoadues" data-rule-number="true" maxlength="4" data-msg-number="Please enter appropriate price." value="" name="hoadues">
+                                    </div>
+                                </div>
+                                </div>
+                                </div>
+                            </div>
+                            <!--------------------------------->
+                            <!-- additional information -->
+                            <div class="">
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12"> 
+                                    <h4 class="heading">Additional Information</h4>
+                                    <div class="form-group rent-radio">
+                                        <h4>Basement</h4>
+                                        @foreach(config('constant.basement') as $key=>$base)
+                                        <input type="radio" value="{{$key}}" <?php
+                                        if (isset($property)) {
+                                            if ($key == $property->architechture->basement) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }?> 
+					  @endforeach	
 			    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
 				<div class="formField form-group">
 				    <label for="hoadues">HOA dues/mo ($) :  </label>
