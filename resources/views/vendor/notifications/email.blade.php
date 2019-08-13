@@ -106,7 +106,7 @@ $style = [
                                         @if (isset($actionText))
                                             <table style="{{ $style['body_action'] }}" align="center" width="100%" cellpadding="0" cellspacing="0">
                                                 <tr>
-                                                    <td align="center">
+                                                    <td align="left">
                                                         <?php
                                                             switch ($level) {
                                                                 case 'success':
@@ -121,7 +121,7 @@ $style = [
                                                         ?>
 
                                                         <a href="{{ $actionUrl }}"
-                                                            style="{{ $fontFamily }} {{ $style['button'] }} {{ $style[$actionColor] }}"
+                                                            style="margin-right:10px;{{ $fontFamily }} {{ $style['button'] }} {{ $style[$actionColor] }}"
                                                             class="button"
                                                             target="_blank">
                                                             {{ $actionText }}
