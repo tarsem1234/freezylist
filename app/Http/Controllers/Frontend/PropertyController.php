@@ -655,7 +655,7 @@ class PropertyController extends Controller {
                 $input['pets'] = !empty($data['pets_welcome']) ? $data['pets_welcome'] :'';
 //            }
             if ($request->property_type == config('constant.property_type.1')) {
-                $input['lease_term'] = implode(', ', $data['lease_term']);
+                $input['lease_term'] = !empty($data['lease_term']) ? implode(', ', $data['lease_term']):'';
             }
 
             $input['property_name'] = !empty($data['property_id'])?$data['property_id']:'';
