@@ -26,7 +26,7 @@ class MyDocumentsController extends Controller {
     public function receivedDocuments() {
         $saleOffers = SaleOffer::where('sender_id', Auth::id())->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Sale'));
-                })->whereHas('saleAgreement')
+                })->latest()->whereHas('saleAgreement')
 //                        ->where('buyer_signature', 1)->where('seller_signature', 1)
                 ->with(['property','sale_counter_offers' => function($query) {
                                 $query->latest();
@@ -35,7 +35,7 @@ class MyDocumentsController extends Controller {
                             
         $rentOffers = RentOffer::where('buyer_id', Auth::id())->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Rent'));
-                })
+                })->latest()->whereHas('rentAgreement')
 //                        ->where('landlord_signature', 1)->where('tenant_signature', 1)
                 ->with(['property','rent_counter_offers' => function($query) {
                                 $query->latest();
@@ -47,19 +47,24 @@ class MyDocumentsController extends Controller {
     public function sentDocuments() {
         $saleOffers = SaleOffer::where('owner_id', Auth::id())->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Sale'));
-                })->whereHas('saleAgreement')
+                })->latest()->whereHas('saleAgreement')
 //                        ->where('buyer_signature', 1)->where('seller_signature', 1)
                 ->with(['property','sale_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
+//			    \DB::enableQueryLog();
         $rentOffers = RentOffer::where(function($query) {
                     $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
-                })->whereHas('property', function($type) {
+                })->latest()->whereHas('rentAgreement')->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Rent'));
                 })
-                ->with(['property','property.architechture'])
+		->with(['property','property.architechture','rent_counter_offers' => function($query) {
+                                $query->latest();
+                            }])
                 ->get();
+//		dd($rentOffers);
+//		dd(\DB::getQueryLog());
         
 
         return view('frontend.my_documents.my-send-document', compact('saleOffers', 'rentOffers'));

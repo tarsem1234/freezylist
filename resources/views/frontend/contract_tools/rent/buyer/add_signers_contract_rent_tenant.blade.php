@@ -252,6 +252,7 @@
       $(".add-signers-form").toggle();
    });
     $(".btn-cancel").click(function () {        $(".add-signers-form").hide();    });
+    
    $("#question-signer-tenant-submit").click(function () {
       $("#question-signer-action").submit();
    });

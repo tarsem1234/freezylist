@@ -6,12 +6,13 @@
 @endsection
 @section('content')
 <style>
-    span.select2.select2-container.select2-container--default.select2-container--below.select2-container--focus {
+   .select2-container {
     width: 100% !important;
-.show-yes-radio-btn {
+}
+/*.show-yes-radio-btn {
     display: none !important;
-}
-}
+}*/
+
 </style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page dis-que">
     <div class="row">

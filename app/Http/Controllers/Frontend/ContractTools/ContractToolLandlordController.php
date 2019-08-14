@@ -71,7 +71,7 @@ class ContractToolLandlordController extends Controller
             ->where('user_id', Auth::id())
             ->first();
         $lead         = false;
-        if ($property->architechture->year_built < config('constant.year_built')) {
+        if (!empty($property->architechture->year_built) && $property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
             return view('frontend.contract_tools.rent.thank_you_to_landlord_for_answer',
                 compact('lead'));

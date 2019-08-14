@@ -73,9 +73,9 @@
 @endsection
 @section('after-scripts')
 <script>
-    $(document).ready(function () {
-
-    });
+    function signDocumentPage(){
+        $('#contractToolPageForm').submit();
+    };
 
 </script>
 @endsection   
