@@ -4,6 +4,11 @@
 {{ Html::style(mix('css/contract-tools-buyer.css')) }} 
 @endsection
 @section('content')
+<style>
+   .select2-container {
+    width: 100% !important;
+}
+</style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
    <div class="row">
       <div class=""> 
