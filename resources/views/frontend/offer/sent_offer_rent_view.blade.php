@@ -173,9 +173,9 @@
                                 </tr>
                             <?php }
                             ?>
-                            <tr>
+<!--                            <tr>
                                 <td>
-                                    <p><strong>COUNTER OFFER PRICE :</strong><?php !empty($offer->tentative_offer_price) ?'<span class="money">{{round($offer->tentative_offer_price)}}</span>':''?>
+                                    <p><strong>COUNTER OFFER PRICE  :</strong><?php !empty($offer->tentative_offer_price) ?'<span class="money">{{round($offer->tentative_offer_price)}}</span>':''?>
                                         <span class="date">
                                             {{date("d F Y", strtotime($offer->created_at))}}
                                         </span>
@@ -188,7 +188,7 @@
                                         <span > Counter</span>
                                     </p>
                                 </td>
-                            </tr>
+                            </tr>-->
 
                         </tbody>
                     </table>

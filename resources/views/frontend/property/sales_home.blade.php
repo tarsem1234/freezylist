@@ -126,7 +126,7 @@
                                         </div>
                                     <div class="col-sm-3 col-md-4 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4 class="sffasd"><i class="fa fa-usd color-green" aria-hidden="true"></i> <span class="money">{{round($rentProperty->price)??$notAvailable }}</span></h4>
+                                            <h4 class="sffasd"><span class="money">{{round($rentProperty->price)??$notAvailable }}</span></h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($rentProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $rentProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home" aria-hidden="true"></i> {{ config('constant.home_type.'.$rentProperty->architechture->home_type)??"" }}</h6>
@@ -154,7 +154,7 @@
                                     </a>
                                     <div class="col-sm-3 col-md-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4 class=""><i class="fa fa-usd color-green" aria-hidden="true"></i>  <span class="money">{{round($saleProperty->price)??$notAvailable }}</span></h4>
+                                            <h4 class=""><span class="money">{{round($saleProperty->price)??$notAvailable }}</span></h4>
                                             <p><i class="fa fa-flag"></i> {{ findState($saleProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $saleProperty->architechture->plot_size??"NA" }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$saleProperty->architechture['home_type'])}}</h6>

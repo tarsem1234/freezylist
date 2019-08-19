@@ -26,7 +26,7 @@
                   <h2>Other Property Tenants / Roommates</h2>
                </div>
                <div class="para-text">
-                  <div class="form-group">
+                  <div class="form-group custom_checkbox_message">
                      <h4 class="first-child">Tenant Signers:</h4>
                      <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
                      <input type="radio" name="joint_cowners" <?php
@@ -228,6 +228,27 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
 <script>
+       $('#question-signer-action').validate({
+        rules: {
+            "joint_cowners": {
+                required: true,
+            },
+        },
+        messages: {
+            "joint_cowners": "Please select anyone option",
+        },
+        errorPlacement: function (error, element) {
+            if (element.is(":radio"))
+            {
+                error.appendTo(element.parents('.custom_checkbox_message'));
+                error.css("padding-left", "15px");
+            } 
+            else
+            {
+                error.insertAfter(element);
+            }
+        }
+    });
         $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
         $('#state_disabled').val('');

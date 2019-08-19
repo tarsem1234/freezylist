@@ -146,7 +146,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('sale-offer/{id}', 'OfferController@makeSaleOffer')->name('sale.offer');
     Route::get('rent-offer/{id}', 'OfferController@makeRentOffer')->name('rent.offer');
     Route::post('make-offer/save', 'OfferController@saveOffer')->name('make.offer.save');
-    Route::get('sent-offers', 'OfferController@sentOffers')->name('sent.offers');
+    Route::get('sent-offers/{type?}', 'OfferController@sentOffers')->name('sent.offers');
     Route::get('received-offers', 'OfferController@recievedOffers')->name('recieved.offers');
     Route::get('view-offers', 'OfferController@viewOffers')->name('view.offers');
     Route::get('view-sent-offer', 'OfferController@viewSentOffer')->name('sent.view.offer');

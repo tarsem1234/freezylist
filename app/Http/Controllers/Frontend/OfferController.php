@@ -84,7 +84,7 @@ class OfferController extends Controller {
                     return redirect()->back()->with(['flash_danger' => 'Offer already sent.']);
                 }
                 $this->_saveSaleOffer($data, $existigProperty, $senderData, $ownerData);                     // Save Sale Offer.
-                return redirect()->route('frontend.sent.offers')->with(['flash_success' => 'Offer sent successfully.']);
+                return redirect()->route('frontend.sent.offers','#Sale')->with(['flash_success' => 'Offer sent successfully.']);
             } else if ($data['type'] == config('constant.property_type.1') && Auth::id() != $existigProperty->user_id) {
                 if (RentOffer::where('property_id', $existigProperty->id)
                                 ->where('buyer_id', Auth::id())
@@ -132,7 +132,7 @@ class OfferController extends Controller {
 
             $saveLog->saveLog($existigProperty->id, $owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $existigProperty->property_type), url()->previous());                                                 //Save auto email logs.
 
-            return redirect()->route('frontend.sent.offers')->with([
+            return redirect()->route('frontend.sent.offers','#Rent')->with([
                         'flash_success' => 'Offer sent successfully.']);
         }
 

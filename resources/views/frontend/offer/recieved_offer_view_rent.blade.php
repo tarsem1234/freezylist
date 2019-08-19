@@ -244,8 +244,6 @@
                         {{Form::close()}}
                     </div>
                     @endif
-
-
                     @if (isset($offer->rent_counter_offers) && count($offer->rent_counter_offers) > 0)
                     <div class="" id="mymessagesviewreply-box date-box">
 
@@ -300,9 +298,9 @@
                                     </tr>
                                 <?php }
                                 ?>
-                                <tr>
+<!--                                <tr>
                                     <td>
-                                        <p><strong>COUNTER OFFER PRICE :</strong> {{ $offer->tentative_offer_price??"" }}
+                                        <p><strong>COUNTER OFFER PRICE  :</strong> {{ $offer->tentative_offer_price??"" }}
                                             <span class="date">
                                                 {{date("d F Y", strtotime($offer->created_at))}}
                                             </span>
@@ -315,7 +313,7 @@
                                             <span > Counter</span>
                                         </p>
                                     </td>
-                                </tr>
+                                </tr>-->
 
                             </tbody>
                         </table>

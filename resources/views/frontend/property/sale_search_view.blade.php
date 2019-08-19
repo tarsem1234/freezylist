@@ -665,7 +665,7 @@ $(document).ready(function () {
                             '<img src="{{ asset("storage/site-images/no_image_available.jpg") }}">' +
                         <?php } ?>
                         '<div class="propBg">' +
-                        '<div class="propPrice">$ <span class="money custom_price1">{{number_format(round($srch->price))??"NA"}}</span></div>' +
+                        '<div class="propPrice"><span class="money custom_price1">{{number_format(round($srch->price))??"NA"}}</span></div>' +
                         '<div class="propType">{{isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA"}}</div>'+
                         '</div>' +
                         '</div>' +

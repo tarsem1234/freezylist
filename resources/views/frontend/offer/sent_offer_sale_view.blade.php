@@ -156,7 +156,7 @@
                                     </tr>
                                 <?php }
                                 ?>
-                                <tr>
+<!--                                <tr>
                                     <td>
                                         <p><strong>COUNTER OFFER PRICE :</strong><span class="money">{{round($offer->tentative_offer_price??"") }}</span>
                                             <span class="date">
@@ -171,7 +171,7 @@
                                             <span > Counter</span>
                                         </p>
                                     </td>
-                                </tr>
+                                </tr>-->
                             <?php }
                             ?>
                         </tbody>

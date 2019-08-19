@@ -41,7 +41,7 @@
                                                 <input type="hidden" name="offer_id" value="{{ $seller->saleOffer->id }}">
                                                 <input type="hidden" name="type" value="{{ config('constant.property_type.'.$seller->saleOffer->property->property_type) }}">
                                                 <input type="hidden" name="property_id" value="{{ $seller->saleOffer->property->id }}">
-                                                <input type="hidden" name="owner_id" value="{{ $seller->saleOffer->property_owner_user->id }}">
+                                                <input type="hidden" name="owner_id" value="{{ $seller->saleOffer->property_owner_user->id??'NA' }}">
                                                 <td class="blue-text"><a style="cursor:pointer;" class="" type="submit" onclick="signDocumentPage()">View &amp; Sign Documents</a></td>
                                                 {{ Form::close() }}
                                             @else

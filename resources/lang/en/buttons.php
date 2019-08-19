@@ -34,6 +34,7 @@ return [
     'emails' => [
         'auth' => [
             'confirm_account' => 'Confirm Account',
+            'confirm_login' => 'Confirm Login',
             'Login' => 'Login Account',
             'Register' => 'Register Account',
             'View'=> 'View Property',

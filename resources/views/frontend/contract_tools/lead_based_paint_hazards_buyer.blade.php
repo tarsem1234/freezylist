@@ -184,6 +184,8 @@ $(document).ready(function () {
        $('#lead-based-reset-btn').on('click',function(e){
         e.preventDefault();
         $('form')[0].reset();
+	$('input:checkbox').removeAttr('checked');
+	$('input:radio').removeAttr('checked');
     });
 });
 </script>

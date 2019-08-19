@@ -52,8 +52,6 @@ class PropertyController extends Controller {
     }
 
     public function rentsList() {
-        $this->_forgetOfferSession();
-
         $properties = Property::where('user_id', Auth::id())
                         ->where('property_type', config('constant.inverse_property_type.Rent'))
                         ->with(['user', 'architechture', 'images', 'additional_information',
