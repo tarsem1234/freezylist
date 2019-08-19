@@ -144,7 +144,9 @@ class ContractToolBuyerController extends Controller {
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                                'seller.business_profile', 'property'])->first();
+				'seller.business_profile', 'property'=>function($query){
+				 $query->withTrashed();
+				}])->first();
         }
 //        if ($offer->property->architechture->year_built < config('constant.year_built')) {
 //            return view('frontend.contract_tools.lead_based_paint_hazards');
@@ -203,6 +205,7 @@ class ContractToolBuyerController extends Controller {
             $offer = SaleOffer::where('id', $offerData['offer_id'])
                             ->with(['property' => function($query) {
                                     $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+				    $query->withTrashed();
                                 }])->first();
             return view('frontend.contract_tools.lead_based_paint_hazards_buyer', compact('offer'));
         }
@@ -374,7 +377,9 @@ class ContractToolBuyerController extends Controller {
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['buyer', 'seller', 'buyerQuestionnaire',
-                                'property', 'signatures' => function($query) use($offerArray) {
+				'property'=>function($query){
+				 $query->withTrashed();
+				}, 'signatures' => function($query) use($offerArray) {
                                     $query->where('offer_id', $offerArray['offer_id'])
                                     ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
                                 }])->first();
@@ -458,7 +463,7 @@ class ContractToolBuyerController extends Controller {
 
     public function sdThankYouBuyerForPd() {
         $offerData = Session::get('OFFER');
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if ($property->architechture['year_built'] < config('constant.year_built')) {
             return view('frontend.contract_tools.sale.sign_documents.sd-thank_you_buyer_for_pd', compact('property'));
         }
@@ -487,6 +492,7 @@ class ContractToolBuyerController extends Controller {
         $offer = SaleOffer::where('id', $offerData['offer_id'])
                         ->with(['property' => function($query) {
                                 $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+				 $query->withTrashed();
                             }, 'signatures' => function($query) use($offerData) {
                                 $query->where('offer_id', $offerData['offer_id']);
 //                                ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
@@ -553,7 +559,9 @@ class ContractToolBuyerController extends Controller {
                 ->where('affix_status', 1)
                 ->first();
 
-        $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
+	$offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property'=>function($query){
+	     $query->withTrashed();
+	},
                     'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
 //        echo'<pre>';print_R($offer->toArray());die;
         if (!empty($signature)) {
@@ -712,7 +720,9 @@ class ContractToolBuyerController extends Controller {
             } else {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                 ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                                    'seller.business_profile', 'property', 'signatures' => function($query) use($offerArray) {
+				    'seller.business_profile', 'property'=>function($query){
+				    $query->withTrashed();
+				    }, 'signatures' => function($query) use($offerArray) {
                                         $query->where('offer_id', $offerArray['offer_id']);
 //                                              ->where('user_id', Auth::id());
 //                                            >where('signature_type', config('constant.inverse_signature_type.advisory to buyers and sellers'));
@@ -838,7 +848,9 @@ class ContractToolBuyerController extends Controller {
 
     public function signOffersSaleBuyerPartner($id) {
         $buyerDetails = BuyerQuestionnaire::where('id', $id)->whereHas('saleOffer')->with(['saleOffer' => function($query) {
-                        $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+			$query->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'saleAgreement', 'property_owner_user' => function($subquery) {
                                 $subquery->with(['business_profile', 'user_profile']);
                             }, 'sale_counter_offers' => function($query) {
                                 $query->latest();
@@ -928,6 +940,7 @@ class ContractToolBuyerController extends Controller {
                             ->where('seller_signature', config('constant.offer_signature.false'))
                             ->whereHas('property', function($query) {
                                 $query->where('property_type', config('constant.inverse_property_type.Sale'));
+				 $query->withTrashed();
                             })->with(['sellerQuestionnaire' => function($sellerQuestionnaireQuery) {
                             $sellerQuestionnaireQuery->select('id', 'offer_id', 'joint_cowners', 'partners');
                         }, 'signatures' => function($signQuery) {
@@ -1007,7 +1020,10 @@ class ContractToolBuyerController extends Controller {
         $offer = SaleOffer::where('id', $offerArray['offer_id'])
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property', 'sellerQuestionnaire', 'buyerQuestionnaire',
+			     $query->withTrashed();
+			})->with(['property'=>function($query){
+			     $query->withTrashed();
+			}, 'sellerQuestionnaire', 'buyerQuestionnaire',
                 ])->first();
 //                        dd($offer);
         $existSignature = Signature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', Auth::id())->first();
@@ -1275,6 +1291,7 @@ class ContractToolBuyerController extends Controller {
                                 ->where('buyer_signature', config('constant.offer_signature.false'))
                                 ->whereHas('property', function($query) {
                                     $query->where('property_type', config('constant.inverse_property_type.Sale'));
+				     $query->withTrashed();
                                 })->with(['buyerQuestionnaire' => function($buyerQuestionnaireQuery) {
                                 $buyerQuestionnaireQuery->select('id', 'offer_id', 'joint_cowners', 'partners');
                             }, 'signatures' => function($signQuery) {

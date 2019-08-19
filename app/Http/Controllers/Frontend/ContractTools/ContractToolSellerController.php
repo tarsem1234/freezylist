@@ -55,6 +55,7 @@ class ContractToolSellerController extends Controller {
         $property = Property::where('id', $propertyData)
                 ->where('user_id', Auth::id())
                 ->with('architechture')
+		->withTrashed()
                 ->first();
         $houseownersAssociations = false;
         $lead = false;
@@ -81,13 +82,13 @@ class ContractToolSellerController extends Controller {
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
                             ->where('user_id', Auth::id())
-                            ->with('architechture', 'disclosure')->first();
+                            ->with('architechture', 'disclosure')->withTrashed()->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
                             ->where('user_id', Auth::id())
-                            ->with('architechture', 'disclosure')->first();
+                            ->with('architechture', 'disclosure')->withTrashed()->first();
         }
         $diffInYears = null;
 //        dump($property->toArray());
@@ -279,7 +280,7 @@ class ContractToolSellerController extends Controller {
         $data = $request->all();
         $offerData = Session::get('OFFER');
 
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if (isset($data['additional_provisions'])) {
             $this->validate($request, [
                 'additional_provisions' => 'required',
@@ -680,10 +681,11 @@ class ContractToolSellerController extends Controller {
             return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer', 'property'));
         } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
                         ->where('user_id', Auth::id())
-                        ->where('property_type', 2)) {
+                        ->where('property_type', 2)->withTrashed()) {
             $offer = SaleOffer::where('id', $offerData['offer_id'])
                             ->with(['property' => function($query) {
                                     $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+				    $query->withTrashed();
                                 }])->first();
             return view('frontend.contract_tools.lead_based_paint_hazards_seller', compact('offer'));
         }
@@ -830,7 +832,7 @@ class ContractToolSellerController extends Controller {
     }
 
     public function sdThankYouSellerForPd() {
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if ($property->architechture['year_built'] < config('constant.year_built')) {
             return view('frontend.contract_tools.sale.seller.sd_thank_you_seller_for_pd', compact('property'));
         }
@@ -854,6 +856,8 @@ class ContractToolSellerController extends Controller {
         $offer = SaleOffer::where('id', $offerData['offer_id'])
                         ->with(['property' => function($query) {
                                 $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+				 $query->withTrashed();
+				
                             }, 'signatures' => function($query) use($offerData) {
                                 $query->where('offer_id', $offerData['offer_id'])
                                 ->where('signature_type', config('constant.inverse_signature_type.lead based'));
@@ -987,7 +991,9 @@ class ContractToolSellerController extends Controller {
         $offerData = Session::get('OFFER');
         
 
-        $offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property',
+	$offer = SaleOffer::where('id', $offerData['offer_id'])->with(['property'=>function($query){
+	    $query->withTrashed();
+	},
                     'sellerQuestionnaire', 'buyerQuestionnaire', 'seller', 'buyer', 'signatures'])->first();
 //        dd($offerData);
 //        $allUsers[getFullName($offer->seller)] = $offer->seller->email;
@@ -1119,7 +1125,9 @@ class ContractToolSellerController extends Controller {
 
     public function signOffersSaleSellerPartner($id) {
         $sellerDetails = SellerQuestionnaire::where('id', $id)->whereHas('saleOffer')->with(['saleOffer' => function($query) {
-                        $query->with(['property', 'saleAgreement', 'property_owner_user' => function($subquery) {
+			$query->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'saleAgreement', 'property_owner_user' => function($subquery) {
                                 $subquery->with(['business_profile', 'user_profile']);
                             }, 'sale_counter_offers' => function($query) {
                                 $query->latest();

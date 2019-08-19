@@ -233,7 +233,10 @@ class OfferController extends Controller {
         SESSION::forget('PROPERTY');
         SESSION::forget('OFFER');
         $saleOffers = SaleOffer::where('sender_id', Auth::id())
-                        ->with(['property', 'sale_counter_offers' => function($query) {
+                        ->with(['property'=>function($query){
+			$query->withTrashed();
+			},
+				'sale_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'property_sender_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
@@ -252,15 +255,23 @@ class OfferController extends Controller {
         SESSION::forget('PROPERTY');
         SESSION::forget('OFFER');
         $saleOffers = SaleOffer::where('owner_id', Auth::id())
-                        ->whereHas('property')
-                        ->with(['property', 'sale_counter_offers' => function($query) {
+			->whereHas('property',function($query){
+			    $query->withTrashed();
+			})
+			->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'sale_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'property_sender_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
                             }])->latest()->paginate(config('constant.common_pagination'));
         $rentOffers = RentOffer::where('owner_id', Auth::id())
-                        ->whereHas('property')
-                        ->with(['property', 'rent_counter_offers' => function($query) {
+                        ->whereHas('property',function($query){
+			    $query->withTrashed();
+			})
+			->with(['property'=>function($query){
+			        $query->withTrashed();
+			}, 'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
@@ -513,7 +524,10 @@ class OfferController extends Controller {
         $offer = SaleOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
-                        })->with(['property', 'buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
+			    $query->withTrashed();
+			})->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'buyerQuestionnaire', 'saleAgreement', 'sale_counter_offers' => function($query) {
                         $query->latest();
                     },
                     'signatures' => function($signQuery) use ($offer_id) {
@@ -529,7 +543,6 @@ class OfferController extends Controller {
                                     }]);
                     }
                 ])->first();
-//dd($offer);
         if (empty($offer)) {
             return redirect()->back()->withFlashDanger('Invalid Offer.');
         } elseif ($offer->owner_id != Auth::id()) {
@@ -618,7 +631,11 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query){
+			    $query->withTrashed();
+			})->with(['property'=>function($query){
+			    $query->withTrashed();
+			}
+			, 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query){
                         $query->latest();
                     }, 'rentSignatures' => function($signQuery) use($offer_id) {
                         $signQuery->where('user_id', Auth::id())

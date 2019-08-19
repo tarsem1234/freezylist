@@ -130,7 +130,7 @@ class ContractToolTenantController extends Controller
             'agree' => 'required',
         ]);
         $lead     = false;
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if ($property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
             return view('frontend.contract_tools.rent.buyer.thank_you_for_review_summary_key_terms',
@@ -147,13 +147,13 @@ class ContractToolTenantController extends Controller
         $propertyData = Session::get('PROPERTY');
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
-                    ->with('architechture', 'disclosure')->first();
+                    ->with('architechture', 'disclosure')->withTrashed()->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
                     ->where('user_id', Auth::id())
-                    ->with('architechture', 'disclosure')->first();
+                    ->with('architechture', 'disclosure')->withTrashed()->first();
         }
         $diffInYears = null;
         if (isset($property)) {
@@ -297,7 +297,7 @@ class ContractToolTenantController extends Controller
             'agree' => 'required',
         ]);
         $lead     = false;
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->first();
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if ($property->architechture->year_built < config('constant.year_built')) {
             $lead = true;
             return view('frontend.contract_tools.rent.sign_documents.tenant.sd_thank_you_for_review_summary_key_terms_tenant',
@@ -311,7 +311,9 @@ class ContractToolTenantController extends Controller
     {
         $offerSession = Session::get('OFFER');
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
-                ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+		->with(['property'=>function($query){
+		    $query->withTrashed();
+		  },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
                             'partc_details');
@@ -356,6 +358,7 @@ class ContractToolTenantController extends Controller
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
+			    $query->withTrashed();
                         },'rentSignatures' => function($query) {
                             $query->where('signature_type',
                                 config('constant.inverse_signature_type_rent.lead based'));
@@ -388,7 +391,7 @@ class ContractToolTenantController extends Controller
         if (empty($signature)) {
             if (isset($propertyData) && $propertyData) {
                 $property = Property::where('id', $propertyData)
-                                ->with('architechture', 'disclosure')->first();
+                                ->with('architechture', 'disclosure')->withTrashed()->first();
             }
 
             $diffInYears = null;
@@ -399,7 +402,9 @@ class ContractToolTenantController extends Controller
 
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
                                 ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
-                                    'landlord.business_profile', 'property', 'rentSignatures' => function($query) {
+				    'landlord.business_profile', 'property'=>function($query){
+				    $query->withTrashed();
+				    }, 'rentSignatures' => function($query) {
                                         $query->where('signature_type', config('constant.inverse_signature_type_rent.property disclaimer'));
                                     }])->first();
              return view('frontend.contract_tools.rent.sign_documents.tenant.sd_disclosures_rent_tenant', compact('diffInYears', 'property', 'offer', 'signature', 'type'));
@@ -447,7 +452,7 @@ class ContractToolTenantController extends Controller
             $type = config('constant.inverse_signature_type_rent.rent agreement');
             if(!empty($signature)){
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+		    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
@@ -459,7 +464,9 @@ class ContractToolTenantController extends Controller
             }
             else{
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+                    ->with(['property'=>function($query){
+			$query->withTrashed();
+		    },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
@@ -486,7 +493,9 @@ class ContractToolTenantController extends Controller
     {
         $offerData = Session::get('OFFER');
 
-        $offer = RentOffer::where('id', $offerData['offer_id'])->with(['property',
+        $offer = RentOffer::where('id', $offerData['offer_id'])->with(['property'=>function($query){
+			$query->withTrashed();
+		    },
                 'tenantQuestionnaire', 'landlord', 'rentSignatures'])->first();
         $sender = getFullName(Auth::user());
         if (!empty($offer->tenantQuestionnaire->partners)) {
@@ -628,7 +637,10 @@ class ContractToolTenantController extends Controller
         $offer = RentOffer::where('id', $offerArray['offer_id'])
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'landlordQuestionnaire', 'tenantQuestionnaire',
+			    $query->withTrashed();
+			})->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'landlordQuestionnaire', 'tenantQuestionnaire',
                 ])->first();
         $existSignature = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', Auth::id())->first();
 //        dd($existSignature);
@@ -719,13 +731,12 @@ class ContractToolTenantController extends Controller
         $getPropertyData = Property::with(array('disclosure', 'architechture' => function($query) {
                         $query->select('property_id', 'home_type', 'beds', 'baths', 'plot_size', 'home_size', 'describe_your_home', 'year_built', 'HOA_dues', 'total_rooms', 'stories', 'garage_capacity', 'additional_features', 'basement');
                     }, 'additional_information', 'rentOffer'
-                ))->where(['id' => $offer->property->id])->first();
+                ))->where(['id' => $offer->property->id])->withTrashed()->first();
         
         
          if (!empty($existSignature)) {
 //            dd($existSignature);
             if ($existSignature->signature_type == 7) {
-
                 $result = RentSignature::where('offer_id', '=', $offerArray['offer_id'])->where('user_id', '=', $existSignature->user_id)->where('signature_type', 7)->update(['affix_status' => 1, 'signature_type' => $type1]);
             } else {
                 $customsignature = new RentSignature;
