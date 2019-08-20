@@ -48,11 +48,11 @@
 			    @php
                             if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
                              $tenantSigners =  explode(',',$offer->tenantQuestionnaire->partners);
-			    if(!empty($offer->landlord->user_profile->full_name))
-			    $tenantFullName = getFullName($offer->landlord)??'';
+			    if(!empty($offer->tenant->user_profile->full_name))
+			    $tenantFullName = getFullName($offer->tenant)??'';
 			    
 			    else
-			    $tenantFullName = $offer->landlord->business_profile->company_name??"";
+			    $tenantFullName = $offer->tenant->business_profile->company_name??"";
                             @endphp
                             <tr>
                                 <td>
