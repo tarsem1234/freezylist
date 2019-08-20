@@ -5,6 +5,8 @@
  * All route names are prefixed with 'frontend.'.
  */
 //Route::get('test/User/Create', 'TestController@testUserCreate')->name('testUserCreate');
+//check back to market cron job mail
+Route::get('/checkBackToMarket/{days?}', 'CronController@checkBackToMarket')->name('testUserCreate');
 
 Route::get('/', 'FrontendController@index')->name('index');
 

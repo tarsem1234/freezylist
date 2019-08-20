@@ -653,6 +653,7 @@ class OfferController extends Controller {
                                     }]);
                     }
                 ])->first();
+//		dd($offer);
 		
 
 //        $ifTenantPartnerExists = false;
@@ -706,7 +707,7 @@ class OfferController extends Controller {
 
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    if (count($offer->rentSignatures) != $offer->tenant->rentSignatures_count) {
+                    if (count($offer->rentSignatures) != $offer->tenant->rent_signature_count) {
                         $signButton = TRUE;
                     } else {
                         $message = "Please wait for your co-singer's to sign the documents.";

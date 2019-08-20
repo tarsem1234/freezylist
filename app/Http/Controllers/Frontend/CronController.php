@@ -12,12 +12,12 @@ use \App\Services\EmailLogService;
 class CronController extends Controller
 {
 
-    public function checkBackToMarket()
+    public function checkBackToMarket($days='')
     {
-//        dd(Carbon::now()->subDays(30));
 //        \Log::info('cron set.');
-        $previousDate = Carbon::now()->subDays(30);
-        $properties = Property::where('created_at', '<', $previousDate)
+        $previousDate = !empty($days)? Carbon::now()->subDays($days) : Carbon::now()->subDays(env('BACK_TO_MARKET_DAYS'));
+//	dd($previousDate);
+        $properties = Property::where('created_at', '>', $previousDate)
                 ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with(['rentOffer' => function($rentQuery) use($previousDate) {
                         $rentQuery->orderBy('created_at','desc')->first();
@@ -25,6 +25,7 @@ class CronController extends Controller
                         $saleQuery->orderBy('created_at','desc')->first();
                     },'user'])
                 ->get();
+//		    dd($properties);
         foreach ($properties as $property) {
             if (($property->saleOffer->count() == 0 && $property->rentOffer->count() == 0)) {
                 if ($property->back_to_market_date == null) {
@@ -43,7 +44,7 @@ class CronController extends Controller
                     $this->_backToMarketMail($property);
                 }
             } else if ($property->saleOffer->count() == 0 && $property->rentOffer->count() >= 1) {
-                if ($property->rentOffer->first()->created_at < $previousDate){
+                if ($property->rentOffer->first()->created_at > $previousDate){
                     Property::where('id',$property->id)->update(['status'=>config('constant.inverse_property_status.Unavailable')]);
                     RentOffer::where('id',$property->rentOffer->first()->id)->update(['status'=>config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
                     $this->_backToMarketMail($property);
@@ -58,7 +59,8 @@ class CronController extends Controller
         $propertyLink = route('frontend.propertyDetails', $property->id);
         $ownerName = getFullName($property->user);
         $emailBody = "Your " . $propertyLink . " listing is deactivated and no longer available in the market due to no activity on it from last 30 days. If you still wish it to be available in the market please open your listing page and press \"back to the market\" button.";
-        try {
+//        dd($emailBody);
+	try {
             Mail::send('frontend.offer.back_to_market_mail',
                 ['propertyLink' => $propertyLink,
                 'ownerName' => $ownerName],
