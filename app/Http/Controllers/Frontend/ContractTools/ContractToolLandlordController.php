@@ -120,7 +120,7 @@ class ContractToolLandlordController extends Controller
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
             $offer     = RentOffer::where('id', $offerArray['offer_id'])
-		    ->with(['property'=>function(){
+		    ->with(['property'=>function($query){
 			$query->withTrashed();
 		    },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
@@ -346,7 +346,7 @@ class ContractToolLandlordController extends Controller
         $input['lead_based']        = $data['lead_based'];
         $input['lead_based_report'] = $data['lead_based_report'];
 
-        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->update($input)) {
+        if (Property::where('id', $propertyId)->where('user_id', Auth::id())->withTrashed()->update($input)) {
             if ($request->id) {
 
                 return redirect()->route('frontend.property.rentsList');

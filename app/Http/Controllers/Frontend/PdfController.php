@@ -29,7 +29,7 @@ class PdfController extends Controller
     {
         if ($id) {
             $property = Property::where('id', $id)
-                    ->select('lead_based', 'lead_based_report')->first();
+                    ->select('lead_based', 'lead_based_report')->withTrashed()->first();
         }
         $headerHtml = view()->make('pdf.header', compact('property'))->render();
         $footerHtml = view()->make('pdf.footer')->render();
@@ -56,7 +56,7 @@ class PdfController extends Controller
 //	    }
 //	    else{
             $property = Property::where('id', $id)
-                    ->with('architechture', 'disclosure')->first();
+                    ->with('architechture', 'disclosure')->withTrashed()->first();
 //	    }
         } 
 	else {    
@@ -194,6 +194,7 @@ class PdfController extends Controller
             $offer       = SaleOffer::where('id', $request->offer_id)
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
+			    $queyr->withTrashed();
                         }, 'signatures' => function($query) use($request) {
                             $query->where('offer_id', $request->offer_id);
 //                            ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
