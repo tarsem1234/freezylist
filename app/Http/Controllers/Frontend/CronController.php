@@ -40,13 +40,13 @@ class CronController extends Controller
             } else if ($property->saleOffer->count() >= 1 && $property->rentOffer->count() == 0) {
                 if ($property->saleOffer->first()->created_at < $previousDate){
                     Property::where('id',$property->id)->update(['status'=>config('constant.inverse_property_status.Unavailable')]);
-                    SaleOffer::where('id',$property->saleOffer->first()->id)->update(['status'=>config('constant.inverse_offer_status.rejected_by_seller')]);
+//                    SaleOffer::where('id',$property->saleOffer->first()->id)->update(['status'=>config('constant.inverse_offer_status.rejected_by_seller')]);
                     $this->_backToMarketMail($property);
                 }
             } else if ($property->saleOffer->count() == 0 && $property->rentOffer->count() >= 1) {
                 if ($property->rentOffer->first()->created_at > $previousDate){
                     Property::where('id',$property->id)->update(['status'=>config('constant.inverse_property_status.Unavailable')]);
-                    RentOffer::where('id',$property->rentOffer->first()->id)->update(['status'=>config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
+//                    RentOffer::where('id',$property->rentOffer->first()->id)->update(['status'=>config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
                     $this->_backToMarketMail($property);
                 }
             }
