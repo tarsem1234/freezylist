@@ -417,7 +417,6 @@ class ContractToolTenantController extends Controller
         else {
             $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
                             ->with('architechture', 'disclosure')->first();
-	    dd($property);
             $diffInYears = null;
             if (isset($property)) {
                 $now = Carbon::now()->year;
