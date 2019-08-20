@@ -67,6 +67,7 @@ class MyDocumentsController extends Controller {
                     $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
                 })->latest()->whereHas('rentAgreement')->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Rent'));
+		       $type->withTrashed();
                 })
 		->with(['property'=>function($query){
 		    $query->withTrashed();

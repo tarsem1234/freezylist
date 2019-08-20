@@ -459,8 +459,9 @@ class ContractToolTenantController extends Controller
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
                         }, 'rentAgreement', 'rentSignatures'=>function($query){
-                            $query->groupBy('user_id');       
+//                            $query->groupBy('user_id');       
                         }])->first();
+			
             }
             else{
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
