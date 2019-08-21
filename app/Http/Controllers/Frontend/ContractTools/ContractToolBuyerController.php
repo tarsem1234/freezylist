@@ -160,7 +160,7 @@ class ContractToolBuyerController extends Controller {
 
     public function vaThankYouForBuyer() {
         $propertyId = Session::get('PROPERTY');
-        $property = Property::where('id', $propertyId)->with('architechture')->first();
+        $property = Property::where('id', $propertyId)->with('architechture')->withTrashed()->first();
         if ($property->architechture['year_built'] < config('constant.year_built')) {
             return redirect()->route('frontend.thankYouLeadBasedBuyer');
         }
@@ -193,15 +193,16 @@ class ContractToolBuyerController extends Controller {
 
     public function leadBasedPaintHazardsBuyer($id = null) {
         $offerData = Session::get('OFFER');
-        if ($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type', 1)) {
+        if($id && Property::where('id', $id)->where('user_id', Auth::id())->where('property_type', 1)->withTrashed()) {
             $property = true;
             $offer = Property::where('id', $id)
                     ->select('id', 'lead_based', 'lead_based_report', 'user_id')
+		    ->withTrashed()
                     ->first();
             return view('frontend.contract_tools.lead_based_paint_hazards_buyer', compact('offer', 'property'));
         } elseif (Session::get('PROPERTY') && Property::where('id', Session::get('PROPERTY'))
                         ->where('user_id', Auth::id())
-                        ->where('property_type', 2)) {
+                        ->where('property_type', 2)->withTrashed()) {
             $offer = SaleOffer::where('id', $offerData['offer_id'])
                             ->with(['property' => function($query) {
                                     $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
@@ -340,13 +341,13 @@ class ContractToolBuyerController extends Controller {
         }
         if (isset($propertyData) && $propertyData) {
             $property = Property::where('id', $propertyData)
-                            ->with('architechture', 'disclosure')->first();
+                            ->with('architechture', 'disclosure')->withTrashed()->first();
         }
 
         if ($id) {
             $property = Property::where('id', $id)
                             ->where('user_id', Auth::id())
-                            ->with('architechture', 'disclosure')->first();
+                            ->with('architechture', 'disclosure')->withTrashed()->first();
         }
         $diffInYears = null;
         if (isset($property)) {
@@ -747,6 +748,7 @@ class ContractToolBuyerController extends Controller {
         $property = Property::where('id', $propertyData)
                 ->where('user_id', Auth::id())
                 ->with('architechture')
+		->withTrashed()
                 ->first();
 //            dd($property->architechture->year_built);
 //        if ($property->architechture->year_built < config('constant.year_built')) {

@@ -424,10 +424,10 @@ class ContractToolTenantController extends Controller
                 $diffInYears = $now - $from;
 
                 $offer = null;
-                if (!empty($offerArray)) {
+                if(!empty($offerArray)) {
                     $offer = RentOffer::where('id', $offerArray['offer_id'])
                                 ->with(['tenant.user_profile', 'tenant.business_profile', 'landlord.user_profile',
-                                    'landlord.business_profile', 'propertyConditional', 'rentSignatures'
+                                    'landlord.business_profile', 'propertyConditional','rentSignatures'
                                     ])->first();
 //                                        dd($offer);
                 }
@@ -459,8 +459,9 @@ class ContractToolTenantController extends Controller
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
                         }, 'rentAgreement', 'rentSignatures'=>function($query){
-                            $query->groupBy('user_id');       
+//                            $query->groupBy('user_id');       
                         }])->first();
+			
             }
             else{
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
@@ -816,7 +817,6 @@ class ContractToolTenantController extends Controller
 //           
                     $getAdditionalData = $getPropertyData->additional_information;
                     $disclosureData = $getPropertyData->disclosure;
-
                     // save data in property architecture and property images conditional data table for backup purpose
                     $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
                     $propertyArchitecture->property_id = $propertyData->id;

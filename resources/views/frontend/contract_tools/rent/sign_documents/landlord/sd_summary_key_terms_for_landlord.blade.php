@@ -19,34 +19,49 @@
                                 <td> <p><strong>Rent/Month :</strong> <span class="money">{{round($offer->rent_price)??"NA"}} </span></p></td>
                                 @endif
                             </tr>
-                            @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
-                            <?php $landlordSigners = findsigners($offer->landlordQuestionnaire->partners) ?>
-                            @endif
+                           @php
+			    if (isset($offer->landlordQuestionnaire) && $offer->landlordQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                $landlordSigners = explode(',', $offer->landlordQuestionnaire->partners);
+                            }
+			    
+			    if(!empty($offer->landlord->user_profile->full_name))
+			    $fullname = getFullName($offer->landlord);
+			    
+			    else
+			    $fullname = $offer->landlord->business_profile->company_name??"";
+			    
+			    @endphp
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Landlord Full Name(s) :</strong><span class="">{{$offer->landlord->user_profile->full_name??$offer->landlord->business_profile->company_name??""}}</span>
+                                        <strong>Landlord Full Name(s) :</strong><span class=""> {{$fullname}}</span>
 
                                             @if(isset($landlordSigners))
                                             @foreach($landlordSigners as $key=>$sign)
-                                            <span class="{!! $key+2 . ". "!!}">{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="">{{getPartnersName($sign)?? $sign->business_profile->company_name??""}}</span>
                                             @endforeach
                                             @endif
 
                                     </p>
                                 </td>
                             </tr>
-                            @if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
-                            <?php $tenantSigners = findsigners($offer->tenantQuestionnaire->partners) ?>
-                            @endif
+			    @php
+                            if(isset($offer->tenantQuestionnaire) && $offer->tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes'))
+                             $tenantSigners =  explode(',',$offer->tenantQuestionnaire->partners);
+			    if(!empty($offer->tenant->user_profile->full_name))
+			    $tenantFullName = getFullName($offer->tenant)??'';
+			    
+			    else
+			    $tenantFullName = $offer->tenant->business_profile->company_name??"";
+                            @endphp
                             <tr>
                                 <td>
                                     <p>
-                                        <strong>Tenant Full Name(s) :</strong><span class="">{{$offer->tenant->user_profile->full_name??$offer->tenant->business_profile->company_name??""}}</span>
+                                        <strong>Tenant Full Name(s) :</strong><span class=""> {{$tenantFullName}}</span>
 
                                             @if(isset($tenantSigners))
                                             @foreach($tenantSigners as $key=>$sign)
-                                            <span class="{!! $key+2 . ". "!!}">{{$sign->full_name ?? $sign->company_name??"NA"}}</span>
+                                            <span class="">{{getPartnersName($sign) ?? $sign->business_profile->company_name??""}}</span>
                                             @endforeach
                                             @endif
 

@@ -242,7 +242,9 @@ class OfferController extends Controller {
                                 $query->with('user_profile')->with('business_profile');
                             }])->latest()->paginate(config('constant.common_pagination'));
         $rentOffers = RentOffer::where('buyer_id', Auth::id())
-                        ->with(['property', 'rent_counter_offers' => function($query) {
+			->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }, 'sent_offer_user' => function($query) {
                                 $query->with('user_profile')->with('business_profile');
@@ -289,7 +291,10 @@ class OfferController extends Controller {
         $offer = RentOffer::where('id', $request->offer_id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
-                        })->with(['property', 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                         {
+			    $query->withTrashed();
+			})->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query)                         {
                         $query->latest();
                         },
                     'rentSignatures' => function($signQuery) {
@@ -648,6 +653,7 @@ class OfferController extends Controller {
                                     }]);
                     }
                 ])->first();
+//		dd($offer);
 		
 
 //        $ifTenantPartnerExists = false;
@@ -701,7 +707,7 @@ class OfferController extends Controller {
 
                 if ($offer->rentSignatures->isNotEmpty()) {
                     //if logged in seller has signed the document but not his parties
-                    if (count($offer->rentSignatures) != $offer->tenant->rentSignatures_count) {
+                    if (count($offer->rentSignatures) != $offer->tenant->rent_signature_count) {
                         $signButton = TRUE;
                     } else {
                         $message = "Please wait for your co-singer's to sign the documents.";
@@ -857,8 +863,11 @@ class OfferController extends Controller {
                         })
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
+			    $query->withTrashed();
                         })
-                        ->with('property', 'buyer', 'seller')
+			->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'buyer', 'seller'])
                         ->first();
     }
 
@@ -869,8 +878,11 @@ class OfferController extends Controller {
                         })
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
+			       $query->withTrashed();
                         })
-                        ->with('property', 'landlord', 'tenant')
+			->with(['landlord', 'tenant','property'=>function($query){
+			    $query->withTrashed();
+			}])
                         ->first();
     }
 
@@ -968,7 +980,9 @@ class OfferController extends Controller {
 
     public function counterOffer(Request $request) {
         if ($request->property_type == config('constant.inverse_property_type.Rent')) {
-            $offer = RentOffer::where('id', $request->offer_id)->whereHas('property')->first();
+	    $offer = RentOffer::where('id', $request->offer_id)->whereHas('property',function($query){
+		$query->withTrashed();
+	    })->first();
             if ($offer) {
                 $counterOffer = new CounterRentOffer();
                 $counterOffer->rent_offer_id = $request->offer_id;
@@ -978,7 +992,8 @@ class OfferController extends Controller {
         }
         if ($request->property_type == config('constant.inverse_property_type.Sale')) {
 
-            $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property')->first();
+            $offer = SaleOffer::where('id', $request->offer_id)->whereHas('property',function($query){
+	    $query->withTrashed();})->first();
             if ($offer) {
 
                 $counterOffer = new CounterSaleOffer();
@@ -1193,6 +1208,7 @@ class OfferController extends Controller {
         return RentOffer::where('id', $id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Rent'));
+			    $query->withTrashed();
                         })
                         ->whereHas('rent_counter_offers')
                         ->with(['rent_counter_offers' => function($query) {
@@ -1205,6 +1221,7 @@ class OfferController extends Controller {
         return SaleOffer::where('id', $id)
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
+			    $query->withTrashed();
                         })->whereHas('sale_counter_offers')
                         ->with(['sale_counter_offers' => function($query) {
                                 $query->orderBy('created_at', 'desc')->first();

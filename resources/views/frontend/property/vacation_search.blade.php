@@ -32,7 +32,7 @@
                                         1. Select The Property Type
                                     </label>
                                     <select class="form-control" name="category" id="cate" required="required">
-                                        <option value="All" selected ="selected">Property Options</option>
+                                        <option value="">Property Options</option>
                                         <option value="All">All</option>
                                         <option value="Timeshare">Timeshare</option>
                                         <option value="Owner Property">Owner Property</option>

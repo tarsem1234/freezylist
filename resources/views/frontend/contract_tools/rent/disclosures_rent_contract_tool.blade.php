@@ -197,6 +197,7 @@
                             $propertyIncludes = explode(',',
                                 $property->disclosure->property_includes);
                         }
+//			dd($property->disclosure);
                         ?>
                         <div class="property-checkbox">
                             <div class="form-group">
