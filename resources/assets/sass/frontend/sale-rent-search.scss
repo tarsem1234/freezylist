@@ -480,7 +480,16 @@ body {
                 margin: 1% !important;
             }
         }
-    } 
+    }
+     .modal{
+            .modal-body{
+                .list-seller-form {
+                    textarea.message-seller {
+                        width: 100% !important;
+                    }  
+                }                
+            }
+            }
     
 }
 @media screen and (max-width: 500px) {
@@ -1093,7 +1102,7 @@ body {
                             text-align: center;
                             background-color: #bfbfbf;
                             opacity: 0.5;
-                            margin-right: 35px;
+                            //margin-right: 35px;
                             padding: 18px 0px;
                             top:45%;
                             h2 {
@@ -1125,7 +1134,7 @@ body {
                             padding: 6px 0;
                             p {
                                 color:  #ffffff;
-                                font-size: 15px; 
+                                font-size: 14px; 
                                 font-weight: 600;
                                 line-height: 18px;
                                 margin-bottom:0;
@@ -1147,8 +1156,8 @@ body {
                                     font-size: 30px;
                                 }
                                 p {
-                                    font-size: 20px;
-                                    margin: 20px 0;
+                                    font-size: 18px;
+                                    margin: 10px 0;
                                 }
                                 .btn-more-info {
                                     a {
@@ -1158,8 +1167,7 @@ body {
                             }
                         }
                     }
-                    @media screen and (max-width:878px) and (min-width: 768px) {
-                            
+                    @media screen and (max-width:878px) and (min-width: 768px) {                       
                         .nested-div {
                             .explore-products {
                                 .bg-black {
