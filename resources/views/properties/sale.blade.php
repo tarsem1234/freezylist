@@ -161,7 +161,7 @@
 				    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
 					<h4>Sale Price <span style="color: Red;"> * </span></h4> 
 					<div class="formField form-group">
-					    <input type="number" value="{{ $property->price ??'' }}" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
+					    <input type="number" value="{{ $property->price ??'' }}" maxlength="9" class="form-control" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" required="true" aria-required="true">
 					    @if(count($errors->get('price')) > 0)
 					    <span class="text text-danger">{{implode('<br>', $errors->get('price'))}}</span>
 					    @endif

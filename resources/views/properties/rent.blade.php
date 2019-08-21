@@ -161,10 +161,7 @@
 			</div>
 			<input type="hidden" name="latitude" id="latitude" value="{{$property['latitude']??""}}">
 			<input type="hidden" name="longitude" id="longitude" value="{{$property['longitude']??""}}">
-
-
                         <!----------------------------------------->
-
                         <div class="form-group">
                             <div class="col-md-12 rent-radio">
                                 <h4 class="heading">Are Pets Welcome?</h4>
@@ -201,7 +198,7 @@
 			    <div class="">
 				<div class="formField form-group">
 				    <label for="price">Rent Price $/Month <span style="color: Red;"> * </span> </label>
-				    <input type="number" class="form-control" value="{{ $property->price ??'' }}" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
+				    <input type="number" class="form-control" value="{{ $property->price ??'' }}" maxlength="9" data-rule-required="true" data-rule-number="true" data-msg-required="Please enter price" data-msg-number="Please enter number only." id="price" name="price" value="" aria-required="true">
 				    @if(count($errors->get('price')) > 0)
 				    <span class="text text-danger">{{implode('<br>', $errors->get('price'))}}</span>
 				    @endif
@@ -564,7 +561,7 @@
 				    <input class="styled-checkbox for_phone" required="true" name="display_phone" id="display_phone" type="checkbox"
 					   <?php
 					   if (isset($property)) {
-					       if ($property->agree == 1) {
+					       if ($property->display_phone == 1) {
 						   ?>
 						   checked="checked" <?php
 					       }

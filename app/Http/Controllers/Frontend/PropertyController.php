@@ -400,7 +400,7 @@ class PropertyController extends Controller {
 //Store property
     public function propertyStore(PropertyRequest $request) {
 	$data = $request->all();
-//	dd($data);
+	dd($data);
 	//Store Rent and Sale
 	if ($request->property_type == config('constant.property_type.1') || $request->property_type == config('constant.property_type.2')) {
 
@@ -1548,12 +1548,12 @@ class PropertyController extends Controller {
 			}])->first();
 
 	    if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Available'), 'back_to_market_date' => \Carbon\Carbon::now()->format('Y-m-d')])) {
-		foreach ($property->saleOffer as $saleOffer) {
-		    SaleOffer::where('id', $saleOffer->id)->update(['status' => config('constant.inverse_offer_status.rejected_by_seller')]);
-		}
-		foreach ($property->rentOffer as $rentOffer) {
-		    RentOffer::where('id', $rentOffer->id)->update(['status' => config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
-		}
+//		foreach ($property->saleOffer as $saleOffer) {
+//		    SaleOffer::where('id', $saleOffer->id)->update(['status' => config('constant.inverse_offer_status.rejected_by_seller')]);
+//		}
+//		foreach ($property->rentOffer as $rentOffer) {
+//		    RentOffer::where('id', $rentOffer->id)->update(['status' => config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
+//		}
 	    }
 
 	    return redirect()->back()->withFlashSuccess('Property back to market successfully.');
@@ -1569,9 +1569,8 @@ class PropertyController extends Controller {
      */
 
     public function changePropertyStatus($id) {
-
-	if (!empty($id) && Property::where('id', $id)->where('user_id', Auth::id())->exists()) {
-	    $propertyData = Property::where('id', $id)->where('user_id', Auth::id())->first();
+	$propertyData = Property::where('id', $id)->where('user_id', Auth::id())->first();
+	if (!empty($id) && !empty($propertyData)) {	    
 	    if (Property::where('id', $id)->update(['status' => config('constant.inverse_property_status.Unavailable')])) {
 		if ($propertyData->property_type == config('constant.inverse_property_type.Rent')) {
 		    return redirect()->route('frontend.property.rentsList')->with('flash_success', 'Property Deactivated successfully.');

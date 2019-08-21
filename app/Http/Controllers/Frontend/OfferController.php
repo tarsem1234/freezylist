@@ -51,14 +51,14 @@ class OfferController extends Controller {
     public function makeSaleOffer($id) {
 	//        dd('here');
 	if (Property::where('id', $id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-	    return redirect()->route('frontend.sales-home')->withFlashDanger('Property is Deleted or Inactive by Seller .');
+	    return redirect()->route('frontend.sales-home')->withFlashDanger('Property is Deleted or Inactive by Seller.');
 	}
 	return view('frontend.offer.make_sale_offer', compact('id'));
     }
 
     public function makeRentOffer($id) {
 	if (Property::where('id', $id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-	    return redirect()->route('frontend.rents-home')->withFlashDanger('Property is Deleted or Inactive by Lanlord .');
+	    return redirect()->route('frontend.rents-home')->withFlashDanger('Property is Deleted or Inactived by Landlord.');
 	}
 	return view('frontend.offer.make_rent_offer', compact('id'));
     }
@@ -68,7 +68,7 @@ class OfferController extends Controller {
 //        dd($data);
 	if ($data['property_id']) {
 	    if (Property::where('id', $data['property_id'])->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-		return redirect()->route('frontend.index')->withFlashDanger('Property is deleted or inactive by Seller .');
+		return redirect()->route('frontend.index')->withFlashDanger('Property is deleted or Inactived by Seller.');
 	    }
 	    $notOwnProperty = Property::where('id', $data['property_id'])->where('user_id', Auth::id())->first();
 	    $existigProperty = Property::where('id', $data['property_id'])->with('rentOffer', 'saleOffer')->first();
@@ -404,9 +404,9 @@ class OfferController extends Controller {
 
     public function viewSentOffer(Request $request) {
 	//$partners = [];
-	if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-	    return redirect()->back()->withFlashDanger('Property is deleted or inactive by seller .');
-	}
+//	if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+//	    return redirect()->back()->withFlashDanger('Property is deleted or inactive by seller .');
+//	}
 	$message = NULL;
 	$downloadButton = FALSE;
 	$signButton = FALSE;
@@ -516,13 +516,13 @@ class OfferController extends Controller {
      * @return type
      */
     public function viewRecievedOffer(Request $request) {
-	if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-	    if ($request->owner_id == Auth::id()) {
-		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
-	    } else {
-		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
-	    }
-	}
+//	if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
+//	    if ($request->owner_id == Auth::id()) {
+//		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
+//	    } else {
+//		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
+//	    }
+//	}
 	$offer_id = $request->offer_id;
 	$message = NULL;
 	$downloadButton = FALSE;
