@@ -21,7 +21,7 @@
                         <p>Not ready quite yet? - You may review & adjust (as needed) your documents prior to signing!</p>  
                         <p><a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}">Ready? Sign Here!</a></p>
                         <p>Keep in mind that timing is important & keep your seller up to date with good communication.</p>
-                        <p><a href="{{route('frontend.sent.offers')}}">Not Ready? Continue Reviews Here!</a></p>
+                        <p><a href="{{route('frontend.sent.offers','#Sale')}}">Not Ready? Continue Reviews Here!</a></p>
                     </div>
                 </div>
             </div>

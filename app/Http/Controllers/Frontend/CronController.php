@@ -17,7 +17,7 @@ class CronController extends Controller
 //        \Log::info('cron set.');
         $previousDate = !empty($days)? Carbon::now()->subDays($days) : Carbon::now()->subDays(env('BACK_TO_MARKET_DAYS'));
 //	dd($previousDate);
-        $properties = Property::where('created_at', '>', $previousDate)
+        $properties = Property::where('created_at', '<', $previousDate)
                 ->where('status','!=',config('constant.inverse_property_status.Unavailable'))
                 ->with(['rentOffer' => function($rentQuery) use($previousDate) {
                         $rentQuery->orderBy('created_at','desc')->first();
@@ -44,7 +44,7 @@ class CronController extends Controller
                     $this->_backToMarketMail($property);
                 }
             } else if ($property->saleOffer->count() == 0 && $property->rentOffer->count() >= 1) {
-                if ($property->rentOffer->first()->created_at > $previousDate){
+                if ($property->rentOffer->first()->created_at < $previousDate){
                     Property::where('id',$property->id)->update(['status'=>config('constant.inverse_property_status.Unavailable')]);
 //                    RentOffer::where('id',$property->rentOffer->first()->id)->update(['status'=>config('constant.inverse_rent_offer_status.rejected_by_landlord')]);
                     $this->_backToMarketMail($property);

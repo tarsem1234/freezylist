@@ -28,7 +28,7 @@
                   <h5>The process is simple, just keep good communication channels open throughout the selling process.</h5>
                </div>
                <div class="btns-green-blue">
-                  <a href="{{route('frontend.recieved.offers')}}" class="btn btn-blue">Return to Your Account</a>
+                  <a href="{{route('frontend.recieved.offers','#Sale')}}" class="btn btn-blue">Return to Your Account</a>
                </div><!--</btns-green-blue>-->
             </div>
          </div>

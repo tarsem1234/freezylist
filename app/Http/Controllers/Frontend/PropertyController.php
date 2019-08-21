@@ -1327,9 +1327,10 @@ class PropertyController extends Controller {
 
 
 	if (!empty($property)) {
-	    if ($property->user_id == Auth::id() && $property->status == config('constant.inverse_property_status.Unavailable')) {
-		return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
-	    } else if ($property->user_id != Auth::id() && $property->status == config('constant.inverse_property_status.Unavailable')) {
+//	    if ($property->user_id == Auth::id() && $property->status == config('constant.inverse_property_status.Unavailable')) {
+//		return redirect()->back()->withFlashDanger('Preview Listing is not available as the property is currently Inactive. Please Activate Listing to view.');
+//	    } else 
+		if ($property->user_id != Auth::id() && $property->status == config('constant.inverse_property_status.Unavailable')) {
 		return redirect()->back()->withFlashDanger('Preview Listing is not available as the property owner have either deactivated or deleted the property.Please contact property owner.');
 	    }
 

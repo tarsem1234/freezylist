@@ -23,7 +23,7 @@
                             <li>Select the Appropriate Offer. If all signatures are applied, you should see a link to Purchase Signed Documents.</li>
                         </ul>                                                                    
                         <div class="btns-green-blue">
-                        <a href="{{route('frontend.recieved.offers')}}" class="btn btn-blue">Click Here</a> 
+                        <a href="{{route('frontend.recieved.offers','#Sale')}}" class="btn btn-blue">Click Here</a> 
                     </div><!--</btns-green-blue>-->
                     </div>
                 </div>

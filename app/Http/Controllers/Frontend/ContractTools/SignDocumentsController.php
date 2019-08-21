@@ -25,7 +25,9 @@ class SignDocumentsController extends Controller
             $buyer->where('closed', 0);
         })
             ->whereHas('user')
-            ->with(['saleOffer'])
+            ->with(['saleOffer','saleOffer.property'=>function($query){
+		$query->withTrashed();
+	    }])
             ->get();
         $buyers = [];
         foreach ($questions as $question) {
@@ -46,7 +48,9 @@ class SignDocumentsController extends Controller
             $buyer->where('closed', 0);
         })
             ->whereHas('user')
-            ->with('saleOffer')
+	    ->with(['saleOffer','saleOffer.property'=>function($query){
+		$query->withTrashed();
+	    }])
             ->get();
         $sellers = [];
         foreach ($questions as $question) {
@@ -65,7 +69,9 @@ class SignDocumentsController extends Controller
     {
         $questions = LandlordQuestionnaire::whereHas('rentOffer', function($query) {
                 $query->where('closed', 0);
-            })->latest()->whereHas('user')->with('rentOffer')->get();
+	    })->latest()->whereHas('user')->with(['rentOffer','rentOffer.property'=>function($query){
+		$query->withTrashed();
+	    }])->get();
         $authId    = Auth::id();
         $landlords = [];
         foreach ($questions as $question) {
@@ -84,7 +90,9 @@ class SignDocumentsController extends Controller
     {
         $questions = TenantQuestionnaire::whereHas('rentOffer', function($query) {
                 $query->where('closed', 0);
-            })->latest()->whereHas('user')->with('rentOffer')->get();
+            })->latest()->whereHas('user')->with(['rentOffer','rentOffer.property'=>function($query){
+		$query->withTrashed();
+	    }])->get();
         $authId  = Auth::id();
         $tenants = [];
         foreach ($questions as $question) {
