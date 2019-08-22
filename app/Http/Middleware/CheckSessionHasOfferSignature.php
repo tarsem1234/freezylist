@@ -20,7 +20,7 @@ class CheckSessionHasOfferSignature
          
         $offerSession = Session::get('OFFER');
         $Signatures = \App\Models\Signature::where('offer_id', $offerSession['offer_id'])->where('affix_status',1)->first();
-        $rentSignatures = \App\Models\RentSignature::where('offer_id', $offerSession['offer_id'])->where('affix_status',1)->first();
+        $rentSignatures = \App\Models\RentSignature::where('offer_id', $offerSession['offer_id'])->where('affix_status',1)->where('state_id','<>',0)->first();
 //	dd($Signatures);
 	if(!empty($Signatures) || !empty($rentSignatures)){
 	    return redirect()->route('frontend.user.dashboard')->with('flash_success', 'You can\'t Access the contract tool.');
