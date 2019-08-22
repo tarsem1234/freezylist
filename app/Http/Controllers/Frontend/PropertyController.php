@@ -400,7 +400,6 @@ class PropertyController extends Controller {
 //Store property
     public function propertyStore(PropertyRequest $request) {
 	$data = $request->all();
-	dd($data);
 	//Store Rent and Sale
 	if ($request->property_type == config('constant.property_type.1') || $request->property_type == config('constant.property_type.2')) {
 
