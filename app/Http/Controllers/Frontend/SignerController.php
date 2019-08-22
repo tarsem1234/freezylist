@@ -20,8 +20,7 @@ class SignerController extends Controller {
         $signers = Signer::where('from_user_id', Auth::id())->whereHas('invited_users')->with([
                     'invited_users' => function($query) {
                         $query->with('user_profile', 'business_profile');
-                    }])->paginate(config('constant.common_pagination'));
-
+                    }])->latest()->paginate(config('constant.common_pagination'));
 //        dd($signers);
         return view('frontend.signer.index', compact('signers'));
     }
@@ -33,15 +32,26 @@ class SignerController extends Controller {
 
     public function signStore(Request $request) {
         $this->validate($request, [
-            'name' => 'required',
+           'first_name' => 'required',
+            'last_name' => 'required',
+            'county' =>'required',
+            'zip_code' => 'required',
+            'city' => 'required',
+            'state' => 'required',
+            'address' => 'required',
+            'phone_no' => 'required|max:10',
             'email' => 'required|email',
         ]);
         $exists = User::where('email', $request->email)->with('roles')->first();
         $ifNewUser = true;
         $ifSignerExists = null;
-        if ($exists) {
+	if ($exists) {
             $ifNewUser = false;
             $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id', $exists->id)->first();
+        }
+        if ($ifSignerExists) {
+            $exists->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
+	    return redirect()->route('frontend.signer.index')->with('flash_danger', 'Signer Already Exist.');
         }
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
@@ -93,7 +103,7 @@ class SignerController extends Controller {
         if ($user->save()) {
             $userProfile = new UserProfile;
                 $userProfile->user_id = $user->id;
-                $userProfile->full_name = $request->name;
+                $userProfile->full_name = !empty($request->name)?$request->name:$request->first_name.''.$request->last_name;
                 $userProfile->address = !empty($request->address)?$request->address:'';
                 $userProfile->first_name = $request->first_name;
                 $userProfile->middle_name = $request->middle_name;

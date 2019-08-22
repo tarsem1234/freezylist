@@ -606,7 +606,7 @@ class ContractToolLandlordController extends Controller
                         $emailLinks['viewOfferLink'],
                         $emailLinks['propertyLink'], $view));
                 } else {
-                    if ($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
+                    if($partnerProfile->roles->first()->name == config('constant.user_type.3')) {
                         $signupLink = route('frontend.userCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;
                     } else {
                         $signupLink = route('frontend.businessCreate').'?code='.$partnerProfile->confirmation_code.'&time='.$partnerProfile->created_at;

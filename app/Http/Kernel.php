@@ -65,9 +65,10 @@ class Kernel extends HttpKernel
         'bindings' => \Illuminate\Routing\Middleware\SubstituteBindings::class,
         'can' => \Illuminate\Auth\Middleware\Authorize::class,
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-        'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
-        'timeout'    => \App\Http\Middleware\SessionTimeout::class,
-        'checkOfferValues'    => \App\Http\Middleware\CheckSessionHasOfferValues::class,
+        'throttle'=> \Illuminate\Routing\Middleware\ThrottleRequests::class,
+        'timeout' => \App\Http\Middleware\SessionTimeout::class,
+        'checkOfferValues' => \App\Http\Middleware\CheckSessionHasOfferValues::class,
+        'checkSignatureValues'    => \App\Http\Middleware\CheckSessionHasOfferSignature::class,
         'checkPropertyId'    => \App\Http\Middleware\CheckSessionHasOfferPropertyId::class,
         'OnlyUsers'    => \App\Http\Middleware\OnlyUsers::class,
 
