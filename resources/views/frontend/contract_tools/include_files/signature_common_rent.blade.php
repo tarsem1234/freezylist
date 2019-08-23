@@ -55,9 +55,9 @@
                     </div>
                      @endif
                    <label>Date:</label>
-                    <input class="form-control" id="sd-tenant-date-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ isset($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'Y-m-d'):"" }}">
+                    <input class="form-control" id="sd-tenant-date-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ !empty($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'Y-m-d'):"" }}">
                     <label>Time:</label>
-                    <input class="form-control" id="sd-tenant-time-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ isset($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'H:i a'):"" }}">
+                    <input class="form-control" id="sd-tenant-time-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ !empty($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'H:i a'):"" }}">
                     <label>IP ADDRESS:</label>
                     <input class="form-control" id="sd-tenant-ip-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ $matchedTenantSignature->ip??"" }}">
                 </div>
@@ -106,9 +106,9 @@
                     </div>
                     @endif
                     <label>Date:</label>
-                    <input class="form-control" id="sd-tenant-date-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ isset($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'Y-m-d'):"" }}">
+                    <input class="form-control" id="sd-tenant-date-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ !empty($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'Y-m-d'):"" }}">
                     <label>Time:</label>
-                    <input class="form-control" id="sd-tenant-time-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ isset($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'H:i a'):"" }}">
+                    <input class="form-control" id="sd-tenant-time-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ !empty($matchedTenantSignature)?date_format($matchedTenantSignature->created_at,'H:i a'):"" }}">
                     <label>IP ADDRESS:</label>
                     <input class="form-control" id="sd-tenant-ip-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ $matchedTenantSignature->ip??"" }}">
                 </div>

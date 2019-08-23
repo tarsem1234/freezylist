@@ -120,6 +120,7 @@ class ContractToolTenantController extends Controller
                     }, 'rent_counter_offers' => function($query) {
                         $query->latest();
                     }, 'rentAgreement'])->first();
+//		    dd($offer);
         return view('frontend.contract_tools.rent.buyer.summary_key_terms_for_tenant',
             compact('offer'));
     }
