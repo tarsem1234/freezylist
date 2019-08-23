@@ -810,7 +810,7 @@ class ContractToolSellerController extends Controller {
                 ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'))
                 ->first();
         //  check is signature exist then get the data from backup tables
-        $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+        $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])->where('property_id',$propertyData)
                         ->with('architechture', 'disclosure')->first();
         $diffInYears = null;
 //        dump($property->toArray());

@@ -771,7 +771,7 @@ class ContractToolBuyerController extends Controller {
             $type = config('constant.inverse_signature_type.property disclaimer');
 
 //          get the data from backup tables
-            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])->where('property_id',$propertyData)
                             ->with('architechture', 'disclosure')->first();
 //                dd($property);
 //            }

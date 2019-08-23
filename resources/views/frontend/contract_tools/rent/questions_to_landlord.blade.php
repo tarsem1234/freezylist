@@ -430,7 +430,9 @@ $(document).ready(function () {
     });
 
 
-    google.maps.event.addDomListener(window, 'load', function () {
+//    google.maps.event.addDomListener(window, 'load', function () {
+
+	$(document).ready(function(){
         var place_loc = document.getElementById('postal_code');
         var options = {
             componentRestrictions: {'country': 'us'},

@@ -67,7 +67,7 @@ class SignerController extends Controller {
             if ($exists->status == 0) {
                 $newUser->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name));
             } else {
-                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code));
+                $exists->notify(new RecieverNeedsLogin($exists->confirmation_code,$exists->first_name));
             }
 
             return redirect()->route('frontend.signer.index')->with('flash_success', 'Signer saved successfully.');

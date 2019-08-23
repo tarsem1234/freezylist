@@ -415,7 +415,7 @@ class ContractToolTenantController extends Controller
         //signature exist then take the data form backups table 6-7-2019
         
         else {
-            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])->where('property_id',$propertyData)
                             ->with('architechture', 'disclosure')->first();
             $diffInYears = null;
             if (isset($property)) {
@@ -785,9 +785,9 @@ class ContractToolTenantController extends Controller
         if(!empty($result)){
            
             //get signature data corresponding 
-              if(empty(PropertyConditionalData::where('offer_id', '=', $offerArray['offer_id'])->exists())) {
+              if(empty(PropertyConditionalData::where('offer_id', '=', $offerArray['offer_id'])->where(['property_id' => $offer->property->id])->exists())) {
 //                 save data in property conditional data table for backup purpose
-                $propertyData = new \App\Models\PropertyConditionalData();
+		$propertyData = new \App\Models\PropertyConditionalData();
                 $propertyData->user_id = $offer->property->user_id;
                 $propertyData->offer_id = $offerArray['offer_id'];
                 $propertyData->property_id = $offer->property->id;

@@ -255,7 +255,6 @@ class ContractToolLandlordController extends Controller
     public function saveQuestionsToLandlord(LandlordQuestionnaireRequest $request)
     {
         $data  = $request->all();
-//        dd($data);
         $offerArray = Session::get('OFFER');
         if ($request->id && LandlordQuestionnaire::where('id', $request->id)->where('user_id',
                 Auth::id())->where('offer_id', $offerArray['offer_id'])->exists()) {
@@ -277,11 +276,20 @@ class ContractToolLandlordController extends Controller
 
     private function _prepareLandlordQuestionarieData($landlordQuestionnaire,$data, $offerArray)
     {
+	if(!empty($data['effective_start_date'])){
+	    $effectiveData = $data['effective_start_date'] ;
+	}
+	elseif($data['effective']){
+	     $effectiveData = $data['effective'] ;
+	}
+	else{
+	     $effectiveData = date('Y-m-d');
+	}
         $landlordQuestionnaire->user_id              = Auth::id();
         $landlordQuestionnaire->offer_id             = $offerArray['offer_id'];
         $landlordQuestionnaire->security_deposit     = $data['security_deposit'];
         $landlordQuestionnaire->pets_welcome         = $data['pets_welcome'];
-        $landlordQuestionnaire->effective_start_date = !empty($data['effective_start_date'])?$data['effective_start_date']:!empty($data['effective'])?$data['effective']:date('Y-m-d');
+        $landlordQuestionnaire->effective_start_date = $effectiveData;
         $landlordQuestionnaire->furnishings          = $data['furnishings'];
         $landlordQuestionnaire->utilities            = $data['utilities'];
         $landlordQuestionnaire->joint_cowners        = $data['joint_cowners'];
@@ -488,7 +496,7 @@ class ContractToolLandlordController extends Controller
         //signature exist then take the data form backups table 6-7-2019
         
         else {
-            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])
+            $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])->where('property_id',$propertyData)
                             ->with('architechture', 'disclosure')->first();
             $diffInYears = null;
             if (isset($property)) {
