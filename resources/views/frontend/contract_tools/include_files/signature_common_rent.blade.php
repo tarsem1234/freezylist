@@ -131,7 +131,8 @@
                         <label>TENANT SIGNATURE:</label>
                         <input id="sd-tenant-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value="<?php
                         if(isset($offer->rentSignatures) && count($offer->rentSignatures) > 0) {
-                            foreach($offer->rentSignatures as $partnerSigns){
+                            $matchedPartnerSignature='';
+			    foreach($offer->rentSignatures as $partnerSigns){
 //                        dump($partnerSigns);
                           if ($partnerProfile->id == $partnerSigns->user_id && $partnerSigns->signature_type == $type) {
                                     echo $partnerSigns->signature;
@@ -141,6 +142,7 @@
                         }
                         ?>"  style="color:#ff0000;">
                         <span class="error buyer-sign-error">Please fill this field</span>
+			
                         <!-- signature-modal -->
                           @if(empty($matchedPartnerSignature) && Auth::id()==$partner)   
                         <div class="signature">

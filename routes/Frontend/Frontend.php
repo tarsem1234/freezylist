@@ -177,6 +177,7 @@ Route::group(['middleware' => 'auth'], function () {
 	// independent from contract tools
 	Route::group(['middleware' => 'checkSignatureValues'], function () {
 	    Route::get('lead-based-paint-hazards/{id?}', 'ContractToolSellerController@leadBasedPaintHazards')->name('leadBasedPaintHazards');
+	    Route::get('lead-based-paint-hazards-buyer/{id?}', 'ContractToolBuyerController@leadBasedPaintHazardsBuyer')->name('leadBasedPaintHazardsBuyer');
 	});
 	    Route::get('disclosure-by-seller-update/{id?}/{page?}', 'ContractToolSellerController@disclosureBySellerUpdate')->name('disclosureBySellerUpdate');
 
@@ -217,7 +218,7 @@ Route::group(['middleware' => 'auth'], function () {
 	    Route::group(['middleware' => 'checkOfferValues'], function () {
 		Route::group(['middleware' => 'checkSignatureValues'], function () {
 		    Route::get('questions-set-for-seller/{id?}', 'ContractToolSellerController@questionsSetForSeller')->name('questionsSetForSeller');
-		    Route::get('thank-you-lead-based/{value?}', 'ContractToolSellerController@thankYouLeadBased')->name('thankYouLeadBased');
+		    Route::get('thank-you-lead-based/{value?}', 'ContractToolSellerController@thankYouLeadBased')->name('thankYouLeadBase');
 		    Route::get('seller-property-condition-disclosure', 'ContractToolSellerController@sellerPropertyConditionDisclosure')->name('sellerPropertyConditionDisclosure');
 		    Route::get('thankyou-pd', 'ContractToolSellerController@thankyouPd')->name('thankyouPd');
 		    Route::get('update-sale-agreement-byseller-contract', 'ContractToolSellerController@updateSaleAgreementBysellerContract')->name('updateSaleAgreementBysellerContract');

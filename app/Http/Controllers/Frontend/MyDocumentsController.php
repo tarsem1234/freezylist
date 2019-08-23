@@ -487,7 +487,7 @@ $this->_setSession($sentDocuments);
         
         if(\App\Models\RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->exists()){
 	
-            $property = PropertyConditionalData::where('offer_id',$offerArray['offer_id'])->with('architechture', 'disclosure')->first(); 
+            $property = PropertyConditionalData::where('offer_id',$offerArray['offer_id'])->where('property_id',$propertyData)->with('architechture', 'disclosure')->first(); 
         }
         else{
         $property = Property::where('id', $propertyData)->with('architechture', 'disclosure')->withTrashed()->first();

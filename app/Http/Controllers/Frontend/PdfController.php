@@ -124,7 +124,7 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->withTrashed()->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->select('lead_based', 'lead_based_report')->withTrashed()->first();
 
             $offer = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
@@ -155,7 +155,7 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->withTrashed()->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure')->withTrashed()->first();
             $offer    = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
                         $query->where('offer_id', $request->offer_id);
@@ -189,7 +189,7 @@ class PdfController extends Controller
 //                ->first();
 ////            dd($signature);
             $type='post_closing';
-            $property    = PropertyConditionalData::where('property_id', $request->property_id)
+            $property    = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure', 'images')->withTrashed()->first();
             $offer       = SaleOffer::where('id', $request->offer_id)
                     ->with(['property' => function($query) {
@@ -237,7 +237,7 @@ class PdfController extends Controller
         if($request->property_id && $request->offer_id &&
             Property::where('id', $request->property_id)->withTrashed()->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure')->withTrashed()->first();
             $offer    = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
                         $query->where('offer_id', $request->offer_id);
@@ -270,7 +270,7 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->withTrashed()->exists() &&
             SaleOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
 
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure')->withTrashed()->first();
             $offer = SaleOffer::where('id', $request->offer_id)->with(['signatures' => function($query) use($request) {
                         $query->where('offer_id', $request->offer_id);
@@ -303,7 +303,7 @@ class PdfController extends Controller
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
             $signature = RentSignature::where('offer_id',$request->offer_id)->where('affix_status',1)->first();
             $type = config('constant.inverse_signature_type_rent.rent agreement');
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure', 'images')->withTrashed()->first();
             $offer = RentOffer::where('id', $request->offer_id)
 		    ->with(['property'=>function($query){
@@ -339,7 +339,7 @@ class PdfController extends Controller
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
             $type =  config('constant.inverse_signature_type.property disclaimer');
             $signature = RentSignature::where('offer_id',$request->offer_id)->where('affix_status',1)->first();
-            $property    = PropertyConditionalData::where('property_id', $request->property_id)
+            $property    = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->with('architechture', 'disclosure')->withTrashed()->first();
             $now         = Carbon::now()->year;
             $from        = $property->architechture->year_built;
@@ -373,7 +373,7 @@ class PdfController extends Controller
             Property::where('id', $request->property_id)->withTrashed()->exists() &&
             RentOffer::where('id', $request->offer_id)->where('property_id', $request->property_id)->exists()) {
             $type =  config('constant.inverse_signature_type.lead based');
-            $property = PropertyConditionalData::where('property_id', $request->property_id)
+            $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
                     ->select('lead_based', 'lead_based_report')->withTrashed()->first();
 
             $offer = RentOffer::where('id', $request->offer_id)->with(['rentSignatures' => function($query) use($request) {

@@ -145,7 +145,7 @@
                                 <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro buyer-frst-sign" readonly="readonly" value="<?php
                                 $matchedPartnerSignature='';
                                 if (!empty($offer->signatures) && count($offer->signatures) > 0) {
-//                                    dd($offer->signatures);die;
+                                    $matchedPartnerSignature='';
                                     foreach ($offer->signatures as $partnerSigns) {
                                         if ($partnerProfile->id == $partnerSigns->user_id && $partnerSigns->signature_type == $type) {
                                             echo $partnerSigns->signature;
@@ -278,7 +278,8 @@
                 <label>SELLER SIGNATURE:</label>
                 <input id="sd-buyer-signature-<?= $sellerPartnerProfile->id + 7; ?>" class="form-control intro seller-frst-sign" readonly="readonly" value="<?php
                 if (isset($offer->signatures) && count($offer->signatures) > 0) {
-                    foreach ($offer->signatures as $sellerPartnerSigns) {
+                   $matchedSellerPartnerSignature='';
+		    foreach ($offer->signatures as $sellerPartnerSigns) {
                         if ($sellerPartnerProfile->id == $sellerPartnerSigns->user_id && $sellerPartnerSigns->signature_type == $type) {
                             echo $sellerPartnerSigns->signature;
                             $matchedSellerPartnerSignature = $sellerPartnerSigns;
