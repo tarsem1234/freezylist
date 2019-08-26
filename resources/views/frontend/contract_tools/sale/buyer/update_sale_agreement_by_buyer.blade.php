@@ -18,7 +18,7 @@
                     <?php
                     $buyersArray = [];
                     $sellersArray = [];
-                    foreach ($offer->signatures as $sign) {
+                    foreach ($offer->signatures as $sign) {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
                         if (in_array($sign['type'], array(1, 3))) {
                             $buyersArray[] = $sign['fullname'];
                         } else {
@@ -27,6 +27,7 @@
                     }
                     $allbuyers = implode(' , ', array_unique($buyersArray));
                     $allsellers = implode(' , ', array_unique($sellersArray));
+		    
                     ?>
                     <div class="para-text row">  
                         <form>

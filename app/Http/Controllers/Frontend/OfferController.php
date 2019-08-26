@@ -223,7 +223,7 @@ class OfferController extends Controller {
 	$offer->name = $data['name'];
 	$offer->email = $data['email'];
 	$offer->phone = $data['phone'];
-	$offer->lease_term = implode(',', $data['lease_term']);
+	$offer->lease_term = !empty($data['lease_term'])?implode(',', $data['lease_term']):'';
 	$offer->date_of_occupancy = $data['date_of_occupancy'];
 	$offer->month_count = $data['month_count'];
 	$offer->pets_welcome = config('constant.inverse_pets_welcome.' . $data['pets_welcome']);

@@ -105,13 +105,14 @@
                                                         ?>
                                                             <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default link-button5" id="">Activate Listing</a>
                                                     <?php } ?>
-                                                    <?php if(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && !empty($property->propertyConditionDisclaimer) &&
-                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0){ ?>
-                                                        <a href="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'rent_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
-                                                    <?php } elseif(isset($property->propertyConditionDisclaimer) && isset($property->rentOffer) && empty($property->propertyConditionDisclaimer)  &&
-                                                        $property->status != config('constant.property_status.inverse_property_status.Sold') && count($property->rentOffer) == 0) { ?>
-                                                        <a href="{{route('frontend.disclosureBySellerUpdate',$property->id)}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
-                                                    <?php } ?>
+						   <?php if (!empty($property->propertyConditionDisclaimer)) {
+                                                        ?>
+                                                        <a href ="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'rent_list'])}}" class="btn btn-default link-button5">EDIT DISCLOSURE</a>
+                                                    <?php } else {
+                                                        ?>
+                                                        <a href="{{route('frontend.disclosureBySellerUpdate',['id'=>$property->id,'page'=>'rent_list'])}}" class="btn btn-default link-button5">ADD DISCLOSURE</a>
+                                                    <?php } ?>    
+						
 
 
                                                     <?php if(!empty($property->architechture->year_built) && $property->architechture->year_built!=null && $property->architechture->year_built <= 1978){

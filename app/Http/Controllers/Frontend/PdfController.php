@@ -304,7 +304,7 @@ class PdfController extends Controller
             $signature = RentSignature::where('offer_id',$request->offer_id)->where('affix_status',1)->first();
             $type = config('constant.inverse_signature_type_rent.rent agreement');
             $property = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
-                    ->with('architechture', 'disclosure', 'images')->withTrashed()->first();
+                    ->with('architechture', 'disclosure')->withTrashed()->first();
             $offer = RentOffer::where('id', $request->offer_id)
 		    ->with(['property'=>function($query){
 			$query->withTrashed();
