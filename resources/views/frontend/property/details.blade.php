@@ -222,7 +222,7 @@ $fbAppVersion = env('FB_APP_VERSION');
     <div class="row all-details-div bg-white-border">
         <div class="price-property-info-tabs">
             <div class="col-sm-12 price-heading">
-                <h4 class="bld">Price : &nbsp;<span class="money">{{ round($property->price)??$notAvailable }} </span></h4>
+                <h4 class="bld">Price : &nbsp;<span class="money">{{round($property->price)??$notAvailable }} </span></h4>
                 <div class="btns-price-row">
                     @if(Auth::id() == $property->user->id)
                     <a href="#" class="btn btn-your-own-property">Your Own Property</a>

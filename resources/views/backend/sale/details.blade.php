@@ -98,11 +98,10 @@
                 </table>
             </div>
         </div>
-
         <div class="">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h4 class="bld"><b>Price : </b><span>@if($details->price)${{ $details->price }} @else {{ $notAvailable }} @endif </span></h4>
+                    <h4 class="bld"><b>Price : </b><span class="money">@if($details->price){{round($details->price)}} @else {{ $notAvailable }} @endif </span></h4>
                 </div>
                 <div class="panel-body">
                     <ul class="nav nav-pills">
@@ -451,7 +450,7 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-
 <script>
+     $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection

@@ -145,7 +145,7 @@
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <div class="panel panel-default" style="overflow: hidden;">
                     <div class="panel-heading">
-                        <h4 class="bld"><b>Price : </b><span>@if($vacationDetails->price)${{ $vacationDetails->price }} @else {{ $notAvailable }} @endif</span></h4>
+                        <h4 class="bld"><b>Price : </b><span class="money">@if($vacationDetails->price){{round($vacationDetails->price)}} @else {{$notAvailable}} @endif</span></h4>
                     </div>
                     <!-- /.panel-heading -->
                     <div class="panel-body">
@@ -273,7 +273,7 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-
 <script>
+     $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>
 @endsection
