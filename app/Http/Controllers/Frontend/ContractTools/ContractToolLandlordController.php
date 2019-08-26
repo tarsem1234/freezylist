@@ -585,12 +585,11 @@ class ContractToolLandlordController extends Controller
 	    $query->withTrashed();
 	},
                 'tenantQuestionnaire','landlordQuestionnaire', 'landlord', 'rentSignatures'])->first();
-//	dd($offer);
+
         $sender = getFullName(Auth::user());
-        if (!empty($offer->tenantQuestionnaire->partners)) {
+        if (!empty($offer->landlordQuestionnaire->partners)) {
 //            $completed   = $incompleted = 0;
             $partners    = explode(',', $offer->landlordQuestionnaire->partners);
-
             $count = 0;
             foreach ($partners as $partner) {
                 $partnerProfile = getPartnerProfile($partner);
