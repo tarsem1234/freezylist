@@ -31,7 +31,7 @@
                     ?>
                     <div class="para-text row">  
                         <form>
-                               @if($offer->propertyConditional)
+                               @if(!empty($allbuyers) && !empty($allsellers))
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <h5  class="first-child">(a) BUYER NAME(s):  </h5>
