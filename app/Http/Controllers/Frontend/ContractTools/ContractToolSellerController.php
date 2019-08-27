@@ -1143,7 +1143,7 @@ class ContractToolSellerController extends Controller {
         }
         $partners = explode(",", $sellerDetails->partners);
         $partners = array_filter($partners);
-        if (!in_array(Auth::id(), $partners) && $sellerDetails->saleOffer->owner_id != Auth::id()) {
+        if (!in_array(Auth::id(), $partners) && $sellerDetails->saleOffer->owner_id != Auth::id()  && $sellerDetails->offer_id!=$id) {
             return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 

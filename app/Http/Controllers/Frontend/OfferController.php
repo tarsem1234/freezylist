@@ -118,7 +118,7 @@ class OfferController extends Controller {
 //                $to            = $data['email'];
 	    $profile = getPartnerProfile($existigProperty->user_id);
 	    $to = $profile->email;
-	    $viewOfferLink = route('frontend.recieved.view.offer', ['offer_id' => $offer->id,
+	    $viewOfferLink = route('frontend.recieved.view.offer.rent', ['offer_id' => $offer->id,
 		'type' => config('constant.property_type.' . $existigProperty->property_type),
 		'property_id' => $existigProperty->id,
 		'owner_id' => $owner_id]);
@@ -424,13 +424,12 @@ class OfferController extends Controller {
 			$sellerQuery->select('id', 'email')
 				->with(['user_profile', 'business_profile']);
 		    }])->first();
-//                    dd($offer);
+		    
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
-	} elseif ($offer->sender_id != Auth::id()) {
+	} elseif ($offer->owner_id != Auth::id()) {
 	    return redirect()->route('frontend.sent.offers')->withFlashDanger('You are not authorized to perform this action.');
 	}
-
 	if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
 	    $message = "Offer Rejected by Seller";
 	} elseif ($offer->status == config('constant.inverse_offer_status.rejected_by_buyer')) {
@@ -516,13 +515,6 @@ class OfferController extends Controller {
      * @return type
      */
     public function viewRecievedOffer(Request $request) {
-//	if (Property::where('id', $request->property_id)->where('status', '=', config('constant.inverse_property_status.Unavailable'))->exists()) {
-//	    if ($request->owner_id == Auth::id()) {
-//		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive. Please Activate Listing to view');
-//	    } else {
-//		return redirect()->back()->withFlashDanger('View Offer is not available as the property is currently Inactive or deleted by seller.');
-//	    }
-//	}
 	$offer_id = $request->offer_id;
 	$message = NULL;
 	$downloadButton = FALSE;

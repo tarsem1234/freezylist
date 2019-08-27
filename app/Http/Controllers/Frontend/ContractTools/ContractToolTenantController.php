@@ -564,7 +564,7 @@ class ContractToolTenantController extends Controller
                     $view         = "frontend.offer.tenant_completed_rent_agreement";
                     $emailLinks   = $this->_generatePartnersEmailLink($offer);
 
-                    $viewOfferLink = route('frontend.recieved.view.offer',
+                    $viewOfferLink = route('frontend.recieved.view.offer.rent',
                     ['offer_id' => $offer->id,
                     'type' => config('constant.property_type.'.$offer->property->property_type),
                     'property_id' => $offer->property->id,
@@ -593,7 +593,7 @@ class ContractToolTenantController extends Controller
             $view         = "frontend.offer.tenant_completed_rent_agreement";
             $emailLinks   = $this->_generatePartnersEmailLink($offer);
 
-            $viewOfferLink = route('frontend.recieved.view.offer',
+            $viewOfferLink = route('frontend.recieved.view.offer.rent',
             ['offer_id' => $offer->id,
             'type' => config('constant.property_type.'.$offer->property->property_type),
             'property_id' => $offer->property->id,
@@ -1037,7 +1037,7 @@ class ContractToolTenantController extends Controller
         }
         $partners = explode(",", $tenantDetails->partners);
         $partners = array_filter($partners);
-        if (!in_array(Auth::id(), $partners) && $tenantDetails->rentOffer->buyer_id != Auth::id()) {
+        if (!in_array(Auth::id(), $partners) && $tenantDetails->rentOffer->buyer_id != Auth::id() && $tenantDetails->offer_id!=$id) {
             return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
         }
 
