@@ -76,7 +76,7 @@
                     </div>
                   <div class="form-group old_zipcode">
                         <div class="col-md-12">
-                            {{ Form::text('zip_code', '', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
+                            {{ Form::text('zip_code', !empty($user->zip_code)?$user->zip_code:'', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
@@ -84,24 +84,31 @@
                     </div><!--form-group-->
                     <div class="form-group custom_zipcode" style="display: none">
                         <div class="col-md-12">
-                       <input type="hidden" value="{{old('zip_code')?old('zip_code'):''}}">
-                                <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true">
+                            <select id="custom_zipcode" class="form-control" name="zip_code" data-get_counties="{{route('frontend.getZipCodes')}}" required="true" disabled="">
                                 @if(!empty(old('zip_code')))
-                                   <option value="{{old('zip_code')}}"></option>
+                                <option value="{{old('zip_code')}}"></option>
                                 @else
-                                    <option value="">Select zip</option>
+                                <option value="">Select zip</option>
                                 @endif
-                                </select>
-                                
-                                @if(count($errors->get('zip_code')) > 0)
-                                <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
-                                @endif
+                            </select>
+
+                            @if(count($errors->get('zip_code')) > 0)
+                            <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
+                            @endif
                         </div><!--col-md-6-->
                     </div>
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('state_disabled', null, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State','required'=>true,'disabled']) }}
-                            <input type="hidden" name="state" value="" id="state">
+                            @php 
+                            if(!empty($state))
+                            $state = $state;
+                            elseif(!empty(old('state')))
+                            $state = old('state');
+                            else
+                            $state = ''; 
+                            @endphp
+                            {{ Form::text('state_disabled', $state, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="state" value="{{$state}}" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
                             @endif
@@ -110,19 +117,36 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
+                                <input type="hidden" id="custom_county" value="{{!empty($user->county)?$user->county:old('county')?old('county'):''}}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
-                                    <option value="" >Select County</option>
+
+                                    @if(!empty(old('county')))
+                                    <option value="{{old('county')}}"></option>
+                                    @elseif(!empty($user->county))
+                                    <option value="{{$user->county}}">{{$user->county}}</option>
+                                    @else
+                                    <option value="">Select County</option>
+                                    @endif
                                 </select>
+
                                 @if(count($errors->get('county')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
                                 @endif
                             </div>
                         </div><!--col-md-6-->
                     </div><!--form-group-->
-                 <div class="form-group old_city">
+                    @php 
+                    if(!empty($user->city))
+                    $city = $user->city;
+                    elseif(!empty(old('city')))
+                    $city = old('city');
+                    else
+                    $city = ''; 
+                    @endphp
+                    <div class="form-group old_city">
                         <div class="col-md-12">
-                            {{ Form::text('city_disabled', old('city') ? old('city') : '', ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
-                            <input type="hidden" name="city" id="city" value="{{old('city') ? old('city'):''}}">
+                            {{ Form::text('city_disabled', $city, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            <input type="hidden" name="city" id="city" value="{{$city}}">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                             @endif
@@ -131,15 +155,14 @@
                     <div class="form-group custom_city" style="display: none">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <input type="hidden" value="{{old('city')?old('city'):''}}">
-                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true">
-                                @if(!empty(old('city')))
-                                   <option value="{{old('city')}}"></option>
-                                @else
+                                <select id="custom_city" class="form-control" name="city" data-get_counties="{{route('frontend.getCities')}}" required="true" disabled="">
+                                    @if(!empty(old('city')))
+                                    <option value="{{old('city')}}"></option>
+                                    @else
                                     <option value="" >Select City</option>
-                                @endif
+                                    @endif
                                 </select>
-                                
+
                                 @if(count($errors->get('city')) > 0)
                                 <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
                                 @endif

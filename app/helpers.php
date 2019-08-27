@@ -471,7 +471,18 @@ function getFullName($user = null)
     $lastName = !empty($user->user_profile->last_name) ? ' '.$user->user_profile->last_name:'';
     $fullName = $firstName.$middleName.$lastName;
     $user = $user ?? Auth::User();
-    $name = $fullName ?? $user->business_profile->company_name ?? $user->full_name??"NA";
+    if(!empty($fullName)){
+	$name = $fullName;
+    }
+    elseif(!empty($user->user_profile)){
+	$name = $user->full_name;
+    }
+    elseif(!empty($user->business_profile)){
+	$name = $user->business_profile->company_name;
+    }
+    else{
+	$name = 'NA';
+    }
     return $name;
 //    return ucfirst($name);
 }

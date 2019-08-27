@@ -39,7 +39,7 @@
                         <td>{{ $vacation->property_name??"" }}</td>
                         <td>{{ isset($vacation->ownership_type) ? config('constant.ownership_type.'.$vacation->ownership_type) : "NA"}}</td>
                         <td>{{ isset($vacation->variable) ? config('constant.variable.'.$vacation->variable) : "NA" }}</td>
-                        <td>${{ $vacation->price??"" }}</td>
+                        <td><span>{{round($vacation->price)??""}}</span></td>
                         @if(!empty($vacation->availableWeeks))
                         <?php
                         $availableWeeks = [];

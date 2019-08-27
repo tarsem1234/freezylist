@@ -42,7 +42,7 @@
                         <!--Get city-->
                         <?php $city = city($rent->city_id); ?> 
                         <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
-                        <td>${{ $rent->price }}</td>
+                        <td><span clas="money">{{round($rent->price)}}</span></td>
                         <td>
                             <a href="{{ route('admin.rentDetail',$rent->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                                 <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
