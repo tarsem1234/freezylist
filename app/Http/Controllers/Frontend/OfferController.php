@@ -317,7 +317,8 @@ class OfferController extends Controller {
 
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
-	} elseif ($offer->buyer_id != Auth::id()) {
+	} 
+	elseif ($offer->buyer_id != Auth::id() || $offer->owner_id != Auth::id()) {
 	    return redirect()->route('frontend.sent.offers')->withFlashDanger('You are not authorized to perform this action.');
 	}
 
@@ -427,7 +428,8 @@ class OfferController extends Controller {
 		    
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
-	} elseif ($offer->owner_id != Auth::id()) {
+	} 
+	elseif ($offer->owner_id != Auth::id() || $offer->sender_id!= Auth::id()) {
 	    return redirect()->route('frontend.sent.offers')->withFlashDanger('You are not authorized to perform this action.');
 	}
 	if ($offer->status == config('constant.inverse_offer_status.rejected_by_seller')) {
@@ -547,7 +549,7 @@ class OfferController extends Controller {
 		])->first();
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
-	} elseif ($offer->owner_id != Auth::id()) {
+	} elseif ($offer->owner_id != Auth::id() || $offer->sender_id!= Auth::id()) {
 	    return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
 	}
 
@@ -677,7 +679,8 @@ class OfferController extends Controller {
 
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
-	} elseif ($offer->owner_id != Auth::id()) {
+	} 
+	elseif ($offer->owner_id != Auth::id() || $offer->buyer_id!= Auth::id()) {
 	    return redirect()->back()->withFlashDanger('You are not authorized to perform this action.');
 	}
 
