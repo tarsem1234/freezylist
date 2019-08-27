@@ -42,7 +42,7 @@
                         <!--Get city-->
                         <?php $city = city($rent->city_id); ?> 
                         <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
-                        <td><span clas="money">{{round($rent->price)}}</span></td>
+                        <td>$<span class="money">{{round($rent->price)}}</span></td>
                         <td>
                             <a href="{{ route('admin.rentDetail',$rent->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                                 <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
@@ -63,8 +63,9 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js"></script>
 <script>
+         $('.money').mask('000,000,000,000,000', {reverse: true});
     $(function () {
         var rentsTable = $('#rent-list-table').DataTable({
             dom: 'lfrtip',
@@ -117,5 +118,6 @@
             });
         }
     });
+
 </script>
 @endsection

@@ -33,7 +33,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div> <h4>Received From : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->full_name:"N.A.") }}</h4></div>
+                <div> <h4>Received From : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->first_name .' '. $offer->buyer->user_profile->last_name:"N.A.") }}</h4></div>
                 <div id="mymessagesviewreply-box">
                     <div>
                         <table class="summary">

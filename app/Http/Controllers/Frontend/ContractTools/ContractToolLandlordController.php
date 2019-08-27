@@ -200,7 +200,7 @@ class ContractToolLandlordController extends Controller
     {
         $viewOfferLink = route('frontend.sent.view.offer',
                 ['offer_id' => $rentAgreement->rent_offer_id,
-                'type' => $rentAgreement->offer->property->property_type,
+                'type' => $rentAgreement->offer->property->withTrashed()->property_type,
                 'property_id' => $rentAgreement->offer->property->id,
                 'owner_id' => $rentAgreement->offer->owner_id]);
             $propertyLink  = route('frontend.propertyDetails',

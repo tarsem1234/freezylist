@@ -39,7 +39,7 @@
                         <td>{{ $vacation->property_name??"" }}</td>
                         <td>{{ isset($vacation->ownership_type) ? config('constant.ownership_type.'.$vacation->ownership_type) : "NA"}}</td>
                         <td>{{ isset($vacation->variable) ? config('constant.variable.'.$vacation->variable) : "NA" }}</td>
-                        <td><span>{{round($vacation->price)??""}}</span></td>
+                        <td>$<span class="money">{{round($vacation->price)??""}}</span></td>
                         @if(!empty($vacation->availableWeeks))
                         <?php
                         $availableWeeks = [];
@@ -75,8 +75,9 @@
 @section('after-scripts')
 {{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
 {{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js"></script>
 <script>
+    $('.money').mask('000,000,000,000,000', {reverse: true});
     $(function () {
         var vacationTable = $('#vacational-list-table').DataTable({
             dom: 'lfrtip',

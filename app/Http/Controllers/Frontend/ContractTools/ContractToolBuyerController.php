@@ -667,7 +667,7 @@ class ContractToolBuyerController extends Controller {
 
     private function _generatePartnersEmailLink($offer) {
         $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $offer->id,
-            'type' => $offer->property->property_type,
+            'type' => $offer->property->withTrashed()->property_type,
             'property_id' => $offer->property->id,
             'owner_id' => $offer->owner_id]);
         $propertyLink = route('frontend.propertyDetails', $offer->property->id);
