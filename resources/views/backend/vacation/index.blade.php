@@ -1,7 +1,7 @@
 @extends ('backend.layouts.app')
 @section ('title', ('Vacation List'))
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+{{ Html::style("https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css") }}
 @endsection
 
 @section('page-header')
@@ -73,19 +73,19 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+{{ Html::script("https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js") }}
+<!--{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js"></script>
 <script>
     $('.money').mask('000,000,000,000,000', {reverse: true});
     $(function () {
         var vacationTable = $('#vacational-list-table').DataTable({
             dom: 'lfrtip',
-            autoWidth: false,
-            language: {
-                search: "",
-                searchPlaceholder: "Search"
-            },
+//            autoWidth: false,
+//            language: {
+//                search: "",
+//                searchPlaceholder: "Search"
+//            },
         });
 
         $(".actions").removeClass("sorting");

@@ -766,26 +766,14 @@ class ContractToolBuyerController extends Controller {
 
             $signature = Signature::where('user_id', Auth::id())
                     ->where('offer_id', $offerArray['offer_id'])
-                    ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'))
                     ->first();
+//	    dd($signature);
             $type = config('constant.inverse_signature_type.property disclaimer');
 
 //          get the data from backup tables
             $property = PropertyConditionalData::where('offer_id', $offerArray['offer_id'])->where('property_id',$propertyData)
                             ->with('architechture', 'disclosure')->first();
 //                dd($property);
-//            }
-//            else{
-//            if (isset($propertyData) && $propertyData) {
-//                $property = Property::where('id', $propertyData)
-//                                ->with('architechture', 'disclosure')->first();
-//            }
-//
-//            if ($id) {
-//                $property = Property::where('id', $id)
-//                                ->where('user_id', Auth::id())
-//                                ->with('architechture', 'disclosure')->first();
-//            }
 //            }
             $diffInYears = null;
             if (isset($property)) {
@@ -1024,8 +1012,8 @@ class ContractToolBuyerController extends Controller {
                         ->whereHas('property', function($query) {
                             $query->where('property_type', config('constant.inverse_property_type.Sale'));
 			     $query->withTrashed();
-			})->with(['property'=>function($query){
-			     $query->withTrashed();
+			})->with(['property'=>function($subquery){
+			     $subquery->withTrashed();
 			}, 'sellerQuestionnaire', 'buyerQuestionnaire',
                 ])->first();
 //                        dd($offer);
@@ -1099,7 +1087,7 @@ class ContractToolBuyerController extends Controller {
                     }, 'images' => function($query) {
                         $query->select('property_id', 'image');
                     }, 'additional_information', 'saleOffer'
-                ))->where(['id' => $offer->property->id])->first();
+                ))->where(['id' => $offer->property->id])->withTrashed()->first();
 
         if (!empty($existSignature)) {
 //            dd($existSignature);
@@ -1137,7 +1125,7 @@ class ContractToolBuyerController extends Controller {
         if ($result) {
 //        dd($SignatureExist);
             // check if property id already exist in backup tables then no need to take backups.
-            if (empty(PropertyConditionalData::where('offer_id', '=', $offerArray['offer_id'])->exists())) {
+            if (empty(PropertyConditionalData::where('offer_id', '=', $offerArray['offer_id'])->where(['property_id' => $offer->property->id])->exists())) {
 //                 save data in property conditional data table for backup purpose
                 $propertyData = new \App\Models\PropertyConditionalData();
                 $propertyData->user_id = $offer->property->user_id;

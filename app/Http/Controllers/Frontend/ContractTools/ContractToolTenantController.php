@@ -108,7 +108,9 @@ class ContractToolTenantController extends Controller
         
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
                 ->where('buyer_id', Auth::id())
-                ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+		->with(['property'=>function($subquery){
+		    $subquery->withTrashed();
+		},'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
                             'partc_details');
@@ -120,7 +122,6 @@ class ContractToolTenantController extends Controller
                     }, 'rent_counter_offers' => function($query) {
                         $query->latest();
                     }, 'rentAgreement'])->first();
-//		    dd($offer);
         return view('frontend.contract_tools.rent.buyer.summary_key_terms_for_tenant',
             compact('offer'));
     }
@@ -212,7 +213,9 @@ class ContractToolTenantController extends Controller
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Rent')) {
             $offer     = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+		    ->with(['property'=>function($subquery){
+			$subquery->withTrashed();	
+	    },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
@@ -238,9 +241,11 @@ class ContractToolTenantController extends Controller
         $sender               = getFullName(Auth::user());
         $existedRentAgreement = RentAgreement::where('rent_offer_id',
                     $offerArray['offer_id'])
-                ->with(['propertyContractUserAddresses' => function($query) {
+		->with(['propertyContractUserAddresses' => function($query) {
                         $query->where('user_id', Auth::id());
-                    }, 'offer.landlord', 'offer.tenant', 'offer.landlordQuestionnaire'])->first();
+                    }, 'offer.landlord', 'offer.tenant', 'offer.landlordQuestionnaire','offer.property'=>function($subquery){
+		    $subquery->withTrashed();
+		}])->first();
 //                    dd($existedRentAgreement);
         if($existedRentAgreement){
             if (count($existedRentAgreement->propertyContractUserAddresses) > 0) {
@@ -344,7 +349,9 @@ class ContractToolTenantController extends Controller
         $type = config('constant.inverse_signature_type_rent.lead based');
         if(!empty($signature)){
                  $offer = RentOffer::where('id', $offerData['offer_id'])
-                    ->with(['propertyConditional' => function($query) {
+		    ->with(['property' => function($squery) {
+			$squery->withTrashed();
+		    },'propertyConditional' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
                         },'rentSignatures'
@@ -453,7 +460,10 @@ class ContractToolTenantController extends Controller
             $type = config('constant.inverse_signature_type_rent.rent agreement');
             if(!empty($signature)){
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-		    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+		    ->with(['property'=>function($query){
+		    $query->withTrashed();
+		    
+		    },'propertyConditional.disclosure' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
@@ -1020,7 +1030,9 @@ class ContractToolTenantController extends Controller
     public function signOffersRentTenantPartner($id)
     {
         $tenantDetails = TenantQuestionnaire::where('id', $id)->whereHas('rentOffer')->with(['rentOffer' => function($query) {
-                        $query->with(['property', 'rentAgreement', 'property_owner_user' => function($subquery) {
+			$query->with(['property'=>function($query){
+			    $query->withTrashed();
+			}, 'rentAgreement', 'property_owner_user' => function($subquery) {
                                 $subquery->with(['business_profile', 'user_profile']);
                             }, 'rent_counter_offers' => function($query) {
                                 $query->latest();

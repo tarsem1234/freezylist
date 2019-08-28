@@ -148,7 +148,9 @@ class ContractToolLandlordController extends Controller
         $sender        = getFullName(Auth::user());
 
         $existedRentAgreement = RentAgreement::where('rent_offer_id', $offerArray['offer_id'])
-            ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+	    ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire','offer.property'=>function($query){
+		$query->withTrashed();
+	    }])->first();
         if ($existedRentAgreement) {
             $userName = getFullName($existedRentAgreement->offer->tenant);
             $emailBody    = "Hello ".$userName.", Property owner updated the rent agreement for the property which you have offered. Thank You";
@@ -173,7 +175,9 @@ class ContractToolLandlordController extends Controller
         if ($rentAgreement->save()) {
             $agreementAddress = new AgreementAddressService;
             $rentAgreement    = $rentAgreement->where('rent_offer_id',$rentAgreement->rent_offer_id)
-                ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire'])->first();
+                ->with(['offer.landlord','offer.tenant','offer.landlordQuestionnaire','offer.property'=>function($query){
+		$query->withTrashed();
+	    }])->first();
 
             $agreementAddress->saveAgreementAddress($rentAgreement,$type="landlord");
 
@@ -200,7 +204,7 @@ class ContractToolLandlordController extends Controller
     {
         $viewOfferLink = route('frontend.sent.view.offer',
                 ['offer_id' => $rentAgreement->rent_offer_id,
-                'type' => $rentAgreement->offer->property->withTrashed()->property_type,
+                'type' => $rentAgreement->offer->property->property_type,
                 'property_id' => $rentAgreement->offer->property->id,
                 'owner_id' => $rentAgreement->offer->owner_id]);
             $propertyLink  = route('frontend.propertyDetails',
@@ -376,7 +380,9 @@ class ContractToolLandlordController extends Controller
     {
         $offerSession = Session::get('OFFER');
         $offer        = RentOffer::where('id', $offerSession['offer_id'])
-                ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
+		->with(['property'=>function($subquery){
+		    $subquery->withTrashed();
+		},'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
                             'partc_details');
@@ -431,7 +437,9 @@ class ContractToolLandlordController extends Controller
         $type =   config('constant.inverse_signature_type_rent.lead based');
         if(!empty($signature)){
         $offer = RentOffer::where('id', $offerData['offer_id'])
-                    ->with(['propertyConditional' => function($query) {
+		    ->with(['property'=>function($subquery){
+			$subquery->withTrashed();
+		    },'propertyConditional' => function($query) {
                             $query->select('id', 'lead_based',
                                 'lead_based_report', 'user_id');
                         },'rentSignatures'])->first();
@@ -539,7 +547,9 @@ class ContractToolLandlordController extends Controller
             $type =   config('constant.inverse_signature_type_rent.rent agreement');
              if(!empty($signature)){
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+                    ->with(['property'=>function($query){
+			$query->withTrashed();
+		    },'propertyConditional.disclosure' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');

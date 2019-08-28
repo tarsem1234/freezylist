@@ -2,7 +2,7 @@
 @section ('title', ('Sale List'))
 
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+{{ Html::style("https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css") }}
 @endsection
 <?php // dd($sales->toArray()); ?>
 @section('page-header')
@@ -24,7 +24,7 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
+                        <th>Property Id</th>
                         <th>Description</th>
                         <th>Address</th>
                         <th>City</th>
@@ -36,13 +36,13 @@
                     @foreach($sales as $index => $sale)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $sale->property_name??"NA" }}</td>  
+                        <td>{{ $sale->id??"NA" }}</td>  
                         <td class="detail-max">{{ $sale->architechture->describe_your_home??"NA" }}</td>
                         <td>{{ $sale->street_address??"" }}</td>
                         <!--Get city-->
                         <?php $city = city($sale->city_id); ?> 
                         <td>@if($city->count()>0){{ $city->city }} @else NA @endif</td>
-                        <td>$<span class="money">{{ $sale->price }}</span></td>
+                        <td>$<span class="money">{{round($sale->price)}}</span></td>
                         <td>
                             <a href="{{ route('admin.saleDetail',$sale->id) }}" class="btn btn-primary bg-blue btn-xs view-icon-btn">
                                 <i class="fa fa-eye" data-toggle="tooltip" data-placement="top" data-original-title="View"></i>
@@ -64,19 +64,20 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+
+{{ Html::script("https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js") }}
+<!--{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}-->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js"></script>
 <script>
      $('.money').mask('000,000,000,000,000', {reverse: true});
     $(function () {
         var saleTable = $('#sale-list-table').DataTable({
-            dom: 'lfrtip',
-            autoWidth: false,
-            language: {
-                search: "",
-                searchPlaceholder: "Search"
-            },
+//            dom: 'lfrtip',
+//            autoWidth: false,
+//            language: {
+//                search: "",
+//                searchPlaceholder: "Search"
+//            },
         });
 
         $(".actions").removeClass("sorting");

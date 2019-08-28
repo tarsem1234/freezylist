@@ -1,7 +1,7 @@
 @extends ('backend.layouts.app')
 @section ('title', ('Rent List'))
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+{{ Html::style("https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css") }}
 @endsection
 
 @section('page-header')
@@ -24,7 +24,7 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Name</th>
+                        <th>Property Id</th>
                         <th>Description</th>
                         <th>Address</th>
                         <th>City</th>
@@ -36,7 +36,7 @@
                     @foreach($rents as $index=>$rent)
                     <tr>
                         <td>{{ $index+1 }}</td>
-                        <td>{{ $rent->property_name??"NA" }}</td>
+                        <td>{{ $rent->id??"NA" }}</td>
                         <td class="detail-max">{{ $rent->architechture->describe_your_home??"NA" }}</td>
                         <td>{{ $rent->street_address??"" }}</td>
                         <!--Get city-->
@@ -61,19 +61,13 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+{{ Html::script("https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js") }}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.10/jquery.mask.js"></script>
 <script>
          $('.money').mask('000,000,000,000,000', {reverse: true});
     $(function () {
         var rentsTable = $('#rent-list-table').DataTable({
-            dom: 'lfrtip',
-            autoWidth: true,
-            language: {
-                search: "",
-                searchPlaceholder: "Search"
-            },
+       
         });
 
         $(".actions").removeClass("sorting");

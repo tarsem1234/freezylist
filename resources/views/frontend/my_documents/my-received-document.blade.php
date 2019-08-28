@@ -91,7 +91,7 @@
                                                                 ?>
                                                                 <td><?php echo $saleOffer->sale_counter_offers->first()->counter_offer_price; ?></td>
                                                             <?php } else { ?>
-                                                                <td>{{ $saleOffer->tentative_offer_price??"NA" }}</td>
+                                                                <td><span class="money">{{round($saleOffer->tentative_offer_price)??"NA" }}</span></td>
                                                             <?php } ?>
                                                             <td>{{ getFullName($saleOffer->property_owner_user) }}</td>
                                                             <td>{{$saleOffer->property->id}}</td>

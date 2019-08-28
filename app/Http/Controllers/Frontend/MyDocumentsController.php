@@ -467,7 +467,9 @@ $this->_setSession($sentDocuments);
     public function documentLeadBasedPaintHazardsRent() {
         $offerData = Session::get('OFFER');
         $offer = RentOffer::where('id', $offerData['offer_id'])
-                        ->with(['propertyConditional' => function($query) {
+			->with(['property'=>function($subquery){
+			    $subquery->withTrashed();
+			},'propertyConditional' => function($query) {
                                 $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
                             }, 'rentSignatures' => function($query) use($offerData) {
                                 $query->where('offer_id', $offerData['offer_id']);
@@ -561,7 +563,9 @@ $this->_setSession($sentDocuments);
             $type =   config('constant.inverse_signature_type_rent.rent agreement');
              if(!empty($signature)){
                 $offer = RentOffer::where('id', $offerArray['offer_id'])
-                    ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
+		    ->with(['property'=>function($subquery){
+			$subquery->withTrashed();
+		    },'propertyConditional.disclosure' => function($propertyCondDis) {
                             $propertyCondDis->select('property_id',
                                 'best_knowledge_explain', 'partb_details',
                                 'partc_details');
