@@ -54,7 +54,8 @@ class ConfirmAccountController extends Controller
            
             $username = $userProfile->first_name . ' ' .$userProfile->last_name;
         } else if ($user->business_profile()->exists()) {
-            $username = $user->business_profile()->company_name;
+            $businessProfile = \App\Models\BusinessProfile::where('user_id',$user->id)->first();
+            $username = $businessProfile->company_name;
         }
         $user->notify(new UserNeedsConfirmation($user->confirmation_code, $username));
 
