@@ -335,7 +335,9 @@ class OfferController extends Controller {
 	    //if offer is accepted by any of parties
 	    if ($offer->landlord->hasRole(config('constant.inverse_user_type.Business'))) {
 		$message = "Your offer is accepted. Landlord will contact you for further process.";
-	    } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.true')) {
+		} 
+
+		else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.true')) {
 		//if both parties have signed the documents show download button 
 		$downloadButton = TRUE;
 	    } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.false')) {
@@ -540,7 +542,7 @@ class OfferController extends Controller {
 //                                ->where('affix_status', 1);
 		    },
 		    'buyer' => function($buyerQuery) use($offer_id) {
-			$buyerQuery->select('id', 'email')
+			$buyerQuery->select('id', 'email','phone_no')
 				->with(['user_profile', 'business_profile'])
 				->withCount(['signatures' => function($buyserSignQuery) use($offer_id) {
 					$buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);
@@ -562,6 +564,7 @@ class OfferController extends Controller {
 	    //if offer is accepted by any of parties
 	    if ($offer->property_owner_user->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
 		$buisnessuserPage = TRUE;
+		$message="Please contact to Buyer for further process.";
 	    } else if ($offer->buyer_signature == config('constant.offer_signature.true') && $offer->seller_signature == config('constant.offer_signature.true')) {
 		//if both parties have signed the documents show download button 
 		$downloadButton = TRUE;
@@ -640,20 +643,19 @@ class OfferController extends Controller {
 			})->with(['property' => function($query) {
 			$query->withTrashed();
 		    }
-		    , 'tenantQuestionnaire', 'rentAgreement', 'rent_counter_offers' => function($query) {
+		    , 'tenantQuestionnaire', 'rentAgreement','rent_counter_offers' => function($query) {
 			$query->latest();
 		    }, 'rentSignatures' => function($signQuery) use($offer_id) {
 			$signQuery->where('user_id', Auth::id())
 				->where('offer_id', $offer_id);
 		    }, 'tenant' => function($buyerQuery) use($offer_id) {
-			$buyerQuery->select('id', 'email')
+			$buyerQuery->select('id', 'email','phone_no')
 				->with(['user_profile', 'business_profile'])
 				->withCount(['RentSignature' => function($buyserSignQuery) use($offer_id) {
 					$buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);
 				    }]);
 		    }
 		])->first();
-//		dd($offer);
 //        $ifTenantPartnerExists = false;
 //        $ifLandlordPartnerExists = false;
 //        $tenantPartners = explode(',',$offer->tenantQuestionnaire->partners);
@@ -697,6 +699,7 @@ class OfferController extends Controller {
 	    //if offer is accepted by any of parties
 	    if ($offer->landlord->hasRole(config('constant.inverse_user_type.Business')) && $offer->owner_id == Auth::id()) {
 		$buisnessuserPage = TRUE;
+		$message="Please contact to tenant for further process.";
 	    } else if ($offer->tenant_signature == config('constant.offer_signature.true') && $offer->landlord_signature == config('constant.offer_signature.true')) {
 		//if both parties have signed the documents show download button 
 		$downloadButton = TRUE;

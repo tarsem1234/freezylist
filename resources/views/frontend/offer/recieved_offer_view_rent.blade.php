@@ -15,6 +15,11 @@
     tr.parent_last_child {
         margin-bottom: 20px;
     }
+    #mymessagesviewreply-box\ date-box {
+    float: left;
+    width: 100%;
+    margin-bottom: 40px;
+   }
 </style>
 @endsection
 @section('content')
@@ -109,13 +114,13 @@
                         <table class="summary">
                             <tbody>
                                 <tr>
-                                    <td><p><strong>Buyer's Name : </strong> <span>{{ $offer->buyer->user_profile->full_name??"NA" }}</span></p></td>
+                                    <td><p><strong>Buyer's Name : </strong> <span>{{ getFullName($offer->tenant)??"NA" }}</span></p></td>
                                 </tr>
                                 <tr>
-                                    <td><p><strong>Buyer's Email : </strong> <span>{{ $offer->buyer->email??"NA" }}</span></p></td>
+                                    <td><p><strong>Buyer's Email : </strong> <span>{{ $offer->tenant->email??"NA" }}</span></p></td>
                                 </tr>
                                 <tr>
-                                    <td><p><strong>Buyer's Phone : </strong> <span>{{ $offer->buyer->phone_no??"NA" }}</span></p></td>
+                                    <td><p><strong>Buyer's Phone : </strong> <span>{{ $offer->tenant->phone_no??"NA" }}</span></p></td>
                                 </tr>
                             </tbody>
                         </table>
