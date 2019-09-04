@@ -167,13 +167,12 @@ google.maps.event.addDomListener(window, 'load', function () {
                         countyName = component.long_name;
                         //                        $('#county').val(component.long_name);
                     }
-                    if(type == 'street_number') {
-                    document.getElementById('street_address').value =
-                    place.address_components[1]['long_name'];
+                    if (type == 'route') {
+                        document.getElementById('street_address').value = component.long_name;
                     }
-                    if( type == 'route'){
-                    document.getElementById('townhouse').value =
-                    place.address_components[0]['long_name'] ;
+                    
+                    if (type == 'street_number') {
+                        document.getElementById('townhouse').value = component.long_name;
                     }
                 });
             });
