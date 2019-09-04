@@ -93,7 +93,7 @@
                            <span class="text-readonly">
                               <input type="text" class="readonly" id="text-form-input" value="<?php
                               if (isset($currentMortgage)) {
-                                 echo $currentMortgage;
+                                 echo round($currentMortgage);
                               }
                               ?>" readonly="readonly">
                            </span>

@@ -1510,13 +1510,14 @@ class PropertyController extends Controller {
     }
 
     public function contactMessage(Request $request) {
+		// dd($request->all());
 	$userId = decrypt($request->user_id);
-	$propertyId = decrypt($request->property_id);
+	 $propertyId = decrypt($request->property_id);
 	$property = Property::where('id', $propertyId)->where('user_id', $userId)->with(['user'])->first();
 	if ($request->property_id && $request->user_id && $request->message && $property) {
 	    $message = new Message;
 	    $message->user_id = Auth::id();
-	    $message->to_user_id = $propertyId;
+	    $message->to_user_id = $userId;
 	    $message->message = $request->get('message', '');
 	    if ($message->save()) {
 		$to = $property->user->email;

@@ -219,6 +219,7 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('#street_address').val($('#tmpDiv').find('span.street-address').text());
             $('#tmpDiv').remove();
             var address_components = place.address_components;
+            console.log(place.address_components.types);
             $.each(address_components, function (index, component, e) {
                 var types = component.types;
                 $.each(types, function (index, type) {
@@ -238,10 +239,12 @@ google.maps.event.addDomListener(window, 'load', function () {
                         countyName = component.long_name;
                         //                        $('#county').val(component.long_name);
                     }
-                    if (type == 'street_number' || type == 'route') {
-                        document.getElementById('street_address').value = place.address_components[1]['long_name'];
-
-                        document.getElementById('townhouse').value = place.address_components[0]['long_name'];
+                    if (type == 'route') {
+                        document.getElementById('street_address').value = component.long_name;
+                    }
+                    
+                    if (type == 'street_number') {
+                        document.getElementById('townhouse').value = component.long_name;
                     }
                 });
             });

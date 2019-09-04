@@ -35,15 +35,16 @@ class UserConfirmationController extends Controller
      */
     public function sendConfirmationEmail(User $user, ManageUserRequest $request)
     {
+    
         // Shouldn't allow users to confirm their own accounts when the application is set to manual confirmation
         if (config('access.users.requires_approval')) {
             return redirect()->back()->withFlashDanger(trans('alerts.backend.users.cant_resend_confirmation'));
         }
         $username = '';
         if ($user->user_profile()->exists()) {
-            $username = $user->user_profile()->first_name . ' ' . $user->user_profile()->last_name;
+            $username = getFullName($user);
         } else if ($user->business_profile()->exists()) {
-            $username = $user->business_profile()->company_name;
+            $username = getFullName($user);
         }
         $user->notify(new UserNeedsConfirmation($user->confirmation_code, $username));
 

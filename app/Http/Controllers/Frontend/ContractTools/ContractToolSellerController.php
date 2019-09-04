@@ -273,7 +273,7 @@ class ContractToolSellerController extends Controller {
         return FALSE;
     }
 
-    public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request) {
+    public function saveQuestionSellerPostClosing(Request $request) {
         if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
@@ -282,9 +282,9 @@ class ContractToolSellerController extends Controller {
 
         $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
         if (isset($data['additional_provisions'])) {
-            $this->validate($request, [
-                'additional_provisions' => 'required',
-            ]);
+            // $this->validate($request, [
+            //     'additional_provisions' => 'required',
+            // ]);
             if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
                             ->where('user_id', Auth::id())
                             ->update(['additional_provisions' => $data['additional_provisions']])) {

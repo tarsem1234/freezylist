@@ -21,6 +21,7 @@ class MessageController extends Controller
             if (!in_array($message->user_id, $conversationWith) && $message->user_id != Auth::id()) $conversationWith[] = $message->user_id;
             if (!in_array($message->to_user_id, $conversationWith) && $message->to_user_id != Auth::id()) $conversationWith[] = $message->to_user_id;
         }
+        // dd($conversationWith);
         $messages = collect();
         foreach ($conversationWith as $userID) {
             $latestMessage = Message::where(function($q) use($userID) {
@@ -42,9 +43,8 @@ class MessageController extends Controller
 
     public function conversation(Request $request, $id)
     {
-
         $id = decrypt($id);
-        if (User::where('id', $id)->exists()) {
+        if(User::where('id', $id)->exists()) {
             $fromUser = User::find($id);
             if ($request->isMethod('post')) {
                 $message             = new Message;
