@@ -228,7 +228,7 @@
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
 <script>
-       $('#question-signer-action').validate({
+       $('#question-signer-action').validate({  
         rules: {
             "joint_cowners": {
                 required: true,
@@ -269,8 +269,9 @@
       }
    });
    $("#joint_cownersno").click(function () {
-         $("#joint_cowners").hide();
-      $('#select-email').val('');
+        $("#joint_cowners").hide();
+        $('#select-email').val('');
+        $('#select-email-error').text('');
         $('#name').val('');
         $('#email').val('');
    });
@@ -280,7 +281,15 @@
     $(".btn-cancel").click(function () {        $(".add-signers-form").hide();    });
     
    $("#question-signer-tenant-submit").click(function () {
-      $("#question-signer-action").submit();
+      var checkError =  $('#select-email-error').text();
+    //    alert(checkError);
+       if(checkError==''){
+  $("#question-signer-action").submit();
+       }
+       else{
+           return false;
+       }
+    
    });
    
      google.maps.event.addDomListener(window, 'load', function () {

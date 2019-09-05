@@ -91,7 +91,7 @@
                                     <p> <b>7.</b> Rent shall be at the rate of $ <span class="text-readonly">
                                         <input type="text" class="readonly" id="text-form-input" value="<?php
                                             if (isset($currentMortgage)) {
-                                               echo $currentMortgage;
+                                               echo round($currentMortgage);
                                             }
                                       ?>" name="perday" readonly="readonly"></span>
                                     per day for the Term of the occupancy, payable in advance at Closing and delivery of deed. Should Seller vacate earlier, the unearned rent:<br>

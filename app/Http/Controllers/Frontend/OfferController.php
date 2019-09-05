@@ -140,7 +140,7 @@ class OfferController extends Controller {
 	    $saveLog = new EmailLogService();
 
 	    $saveLog->saveLog($existigProperty->id, $owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $existigProperty->property_type), url()->previous());						 //Save auto email logs.
-
+		Message::logToDB($owner_id, $emailSubject);
 	    return redirect()->route('frontend.sent.offers', '#Rent')->with([
 			'flash_success' => 'Offer sent successfully.']);
 	}
@@ -149,7 +149,6 @@ class OfferController extends Controller {
     }
 
     private function _saveSaleOffer($data, $existigProperty, $senderData, $ownerData) {
-
 	$offer = new SaleOffer();
 
 	$offer->tentative_offer_price = $data['tentative_offer_price'];
@@ -208,7 +207,7 @@ class OfferController extends Controller {
 	    $saveLog = new EmailLogService();
 
 	    $saveLog->saveLog($existigProperty->id, $owner_id, Auth::id(), $emailSubject, $emailBody, config('constant.property_type.' . $existigProperty->property_type), url()->previous());
-
+		Message::logToDB($ownerData->id, $emailSubject);
 	    return true;
 	}
 	return false;

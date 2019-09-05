@@ -279,15 +279,15 @@ class ContractToolSellerController extends Controller {
         }
         $data = $request->all();
         $offerData = Session::get('OFFER');
-
+       $additionalprovision = !empty($data['additional_provisions'])?$data['additional_provisions']:'0';
         $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
-        if (isset($data['additional_provisions'])) {
+        if (isset($additionalprovision)|| $additionalprovision=='0' ) {
             // $this->validate($request, [
             //     'additional_provisions' => 'required',
             // ]);
             if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
                             ->where('user_id', Auth::id())
-                            ->update(['additional_provisions' => $data['additional_provisions']])) {
+                            ->update(['additional_provisions' => $additionalprovision])) {
                 if ($property->architechture['year_built'] < config('constant.year_built')) {
                     return redirect()->route('frontend.thankYouLeadBased');
                 }
@@ -332,25 +332,25 @@ class ContractToolSellerController extends Controller {
     }
 
     private function _updateQuestionSellerPostClosing($data, $offerData) {
-        $input['current_mortgage'] = $data['current_mortgage'];
+        $input['current_mortgage'] = !empty($data['current_mortgage'])?$data['current_mortgage']:'';
         if ($data['additional_charge'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['additional_charge'] = $data['additional_charge'];
+            $input['additional_charge'] = !empty($data['additional_charge'])?$data['additional_charge']:'';
         }
 
         if ($data['refundable_security'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['refundable_security'] = $data['refundable_security'];
+            $input['refundable_security'] = !empty($data['refundable_security'])?$data['refundable_security']:'';
         }
         if ($data['unearned_rents'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['unearned_rents'] = $data['unearned_rents'];
+            $input['unearned_rents'] = !empty($data['unearned_rents'])?$data['unearned_rents']:'';
         }
         if ($data['utilities'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['utilities'] = $data['utilities'];
+            $input['utilities'] = !empty($data['utilities'])?$data['utilities']:'';
         }
         if ($data['renter_policy'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['renter_policy'] = $data['renter_policy'];
+            $input['renter_policy'] = !empty($data['renter_policy'])?$data['utilities']:'';
         }
         if ($data['liability_insurance'] == config('constant.inverse_common_yes_no.Yes')) {
-            $input['liability_insurance'] = $data['liability_insurance'];
+            $input['liability_insurance'] = !empty($data['liability_insurance'])?$data['liability_insurance']:'';
         }
 
         if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->update($input)) {
