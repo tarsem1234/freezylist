@@ -228,9 +228,11 @@
                         <p><b>13.</b> Anything to the contrary here in not with standing, in the event of any arbitration or litigation relating to this Agreement, prior to or after the Term of this Agreement, the arbitrator or court shall award to the prevailing party all reasonable costs and expenses, including attorney fees, legal fees and expenses.</p>
                      </div>
                   </div>
-                  {{ Form::open(['route' => 'frontend.saveQuestionSellerPostClosing','role' => 'form', 'method' => 'post']) }}
+                
+                  {{ Form::open(['route' => 'frontend.saveQuestionSellerPostAdditionalClosing','role' => 'form', 'method' => 'post']) }}
                   <div class="form-group">
                      <div class="col-md-12">
+                        <input type="hidden" name="send_provision" value="test">
                         <p><b>14.</label> ADDITIONAL PROVISIONS:</label>   
                         <textarea rows="2" type="text" class="form-control text-height" id="" name="additional_provisions">{{$savedQuestionSellerPostClosing->additional_provisions??""}}</textarea>
                         @if(count($errors->get('additional_provisions')) > 0)
