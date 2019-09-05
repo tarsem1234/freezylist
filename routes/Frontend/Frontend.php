@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Frontend Controllers
  * All route names are prefixed with 'frontend.'.
@@ -249,6 +248,7 @@ Route::group(['middleware' => 'auth'], function () {
 
 		Route::post('save-update-sale-agreement-byseller-contract', 'ContractToolSellerController@saveUpdateSaleAgreementBysellerContract')->name('saveUpdateSaleAgreementBysellerContract');
 		Route::post('save-questions-to-seller-post-closing', 'ContractToolSellerController@saveQuestionSellerPostClosing')->name('saveQuestionSellerPostClosing');
+		Route::post('save-questions-to-seller-post-additional_closing', 'ContractToolSellerController@saveQuestionSellerPostAdditionalClosing')->name('saveQuestionSellerPostAdditionalClosing');
 
 		//Review Offer from Buyer Side
 		Route::get('summary-key-terms-for-buyer', 'ContractToolBuyerController@summaryKeyTermsForBuyer')->name('summaryKeyTermsForBuyer');

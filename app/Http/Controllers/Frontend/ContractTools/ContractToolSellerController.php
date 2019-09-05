@@ -273,29 +273,15 @@ class ContractToolSellerController extends Controller {
         return FALSE;
     }
 
-    public function saveQuestionSellerPostClosing(Request $request) {
-        if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
+    public function saveQuestionSellerPostClosing(QuestionsSellerPostClosingRequest $request) {
+	  if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
         $data = $request->all();
         $offerData = Session::get('OFFER');
-       $additionalprovision = !empty($data['additional_provisions'])?$data['additional_provisions']:'0';
-        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
-        if (isset($additionalprovision)|| $additionalprovision=='0' ) {
-            // $this->validate($request, [
-            //     'additional_provisions' => 'required',
-            // ]);
-            if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
-                            ->where('user_id', Auth::id())
-                            ->update(['additional_provisions' => $additionalprovision])) {
-                if ($property->architechture['year_built'] < config('constant.year_built')) {
-                    return redirect()->route('frontend.thankYouLeadBased');
-                }
-                return redirect()->route('frontend.sellerPropertyConditionDisclosure');
-            }
-            return redirect()->back();
-        }
 
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
+   
         if (QuestionSellerPostClosing::where('user_id', Auth::id())->where('offer_id', $offerData['offer_id'])->exists()) {
             return $this->_updateQuestionSellerPostClosing($data, $offerData);
         }
@@ -329,6 +315,24 @@ class ContractToolSellerController extends Controller {
             return redirect()->route('frontend.postClosingQuestionsThankyou');
         }
         return redirect()->back();
+    }
+    public function saveQuestionSellerPostAdditionalClosing(Request $request) {
+	if (!Session::get('PROPERTY') && !Session::get('OFFER')) {
+            return redirect()->route('frontend.recieved.offers');
+        }
+        $data = $request->all();
+        $offerData = Session::get('OFFER');
+
+        $property = Property::where('id', Session::get('PROPERTY'))->with('architechture')->withTrashed()->first();
+     if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
+                            ->where('user_id', Auth::id())
+                            ->update(['additional_provisions' => !empty($data['additional_provisions']) ? $data['additional_provisions']:''])) {
+                if ($property->architechture['year_built'] < config('constant.year_built')) {
+                    return redirect()->route('frontend.thankYouLeadBased');
+                }
+                return redirect()->route('frontend.sellerPropertyConditionDisclosure');
+            }
+            return redirect()->back();
     }
 
     private function _updateQuestionSellerPostClosing($data, $offerData) {
