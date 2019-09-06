@@ -446,6 +446,8 @@ $(document).ready(function () {
             $('#zip_code').val('');
             $('#state').val('');
             $('#city').val('');
+            var street_address='';
+            var route_address='';
             var place = places.getPlace();
             var address = place.formatted_address;
             var latitude = place.geometry.location.lat();
@@ -474,11 +476,22 @@ $(document).ready(function () {
                     if (type == 'administrative_area_level_2') {
                         countyName = component.long_name;
                     }
-                      if(type == 'street_number' || type == 'route') {
-                    document.getElementById('formatted_address').value =
-                    place.address_components[0]['long_name'] + ' ' +
-                    place.address_components[1]['long_name'];
-                }
+                    if (type == 'route') {
+                    route_address+= component.long_name;
+                    }
+
+                    if (type == 'street_number') {
+                    street_address+= component.long_name;
+                    }
+                    if(route_address!='' && street_address!=''){
+                    document.getElementById('formatted_address').value = street_address +" "+ route_address;
+                    }
+                    else if(street_address!=''){
+                    document.getElementById('formatted_address').value = street_address;
+                    }
+                    else if(route_address!=''){
+                    document.getElementById('formatted_address').value = route_address;
+                    }
                 });
             });
 

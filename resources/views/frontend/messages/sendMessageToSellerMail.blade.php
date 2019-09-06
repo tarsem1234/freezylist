@@ -73,9 +73,8 @@
                                             <!-- Greeting -->
 
                                             <br>
-
-                                            <p>Hi <strong></strong>{{ $userName }}, </p>
-                                            <p>You have received a new message from "sender username". </p>
+                                            <p>Hi <strong></strong>{{$userName}}, </p>
+                                            <p>You have received a new message from {{$senderName}}. </p>
                                             <p>{{ $sellerMessage }}</p>
                                             <p> For replying to this message please go to Your Frezylist Inbox or click on following link. <a href="{{ $conversationLInk }}"> Conversation Link</a></p>
                                             <br>

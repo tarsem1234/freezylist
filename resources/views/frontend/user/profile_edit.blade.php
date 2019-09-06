@@ -593,6 +593,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                 if (type == 'administrative_area_level_2') {
                     countyName = component.long_name;
                 }
+                
 
                 if (type == 'route') {
                     route_address+= component.long_name;
@@ -601,6 +602,18 @@ google.maps.event.addDomListener(window, 'load', function () {
                 if (type == 'street_number') {
                     street_address+= component.long_name;
                 }
+                @if(isset($isBusiness) && $isBusiness)  
+                if(route_address!='' && street_address!=''){
+                    document.getElementById('company_address').value = street_address +" "+ route_address;
+                }
+                else if(street_address!=''){
+                    document.getElementById('company_address').value = street_address;
+                }
+                else if(route_address!=''){
+                    document.getElementById('company_address').value = route_address;
+                }
+                @endif
+                @if(isset($isUser) && $isUser)
                 if(route_address!='' && street_address!=''){
                     document.getElementById('formatted_address').value = street_address +" "+ route_address;
                 }
@@ -610,6 +623,7 @@ google.maps.event.addDomListener(window, 'load', function () {
                 else if(route_address!=''){
                     document.getElementById('formatted_address').value = route_address;
                 }
+                @endif
                
             });
         });

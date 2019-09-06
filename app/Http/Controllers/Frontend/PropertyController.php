@@ -1512,7 +1512,7 @@ class PropertyController extends Controller {
     public function contactMessage(Request $request) {
 		// dd($request->all());
 	$userId = decrypt($request->user_id);
-	 $propertyId = decrypt($request->property_id);
+	$propertyId = decrypt($request->property_id);
 	$property = Property::where('id', $propertyId)->where('user_id', $userId)->with(['user'])->first();
 	if ($request->property_id && $request->user_id && $request->message && $property) {
 	    $message = new Message;
@@ -1522,9 +1522,9 @@ class PropertyController extends Controller {
 	    if ($message->save()) {
 		$to = $property->user->email;
 		$emailSubject = "Freezylist :  You have received a new message.";
-		$userName = getFullName($property->user->seller);
+		$userName = getFullName($property->user);
 		$sender = getFullName(Auth::user());
-		$conversationLInk = route('frontend.messages.conversation', encrypt($property->user_id));
+		$conversationLInk = route('frontend.messages.conversation', encrypt(Auth::id()));
 		$emailBody = "Hi " . $userName . "You have received a new message from " . $sender . ' ' . $request->message . "For replying to this message please go to Your Frezylist Inbox or click on following link. " . $conversationLInk;
 		$view = "frontend.messages.sendMessageToSellerMail";
 

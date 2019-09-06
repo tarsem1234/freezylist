@@ -32,7 +32,7 @@ class MessageController extends Controller
             $otherUser  = $latestMessage->user_id == Auth::id() ? $latestMessage->to_user_id : $latestMessage->user_id;
             $messages[] = (object) [
                     'created_at' => $latestMessage->created_at,
-                    'otherUser' => User::find($otherUser),
+                    'otherUser' => User::withTrashed()->find($otherUser),
                     'status' => $latestMessage->status,
                     'toUserId' => $latestMessage->to_user_id
             ];

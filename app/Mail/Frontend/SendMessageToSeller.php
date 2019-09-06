@@ -56,6 +56,6 @@ class SendMessageToSeller extends Mailable
         return $this->from(env('MAIL_FROM_ADDRESS'), 'Freezylist')
                 ->to($this->email)
                 ->subject($this->emailSubject)
-                ->view($this->view, ['conversationLInk' => $this->conversationLInk,'sellerMessage'=>$this->message]);
+                ->view($this->view, ['conversationLInk' => $this->conversationLInk,'sellerMessage'=>$this->message,'senderName'=>$this->sender,'userName'=>$this->userName]);
     }
 }
