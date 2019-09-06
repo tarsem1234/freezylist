@@ -135,7 +135,8 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('#townhouse').val('');
             var place = places.getPlace();
             var address = place.formatted_address;
-            console.log('get'+address);
+            var street_address='';
+            var route_address='';
             var latitude = place.geometry.location.lat();
             var longitude = place.geometry.location.lng();
             var mesg = "Address: " + address;
@@ -168,12 +169,22 @@ google.maps.event.addDomListener(window, 'load', function () {
                         //                        $('#county').val(component.long_name);
                     }
                     if (type == 'route') {
-                        document.getElementById('street_address').value = component.long_name;
+                        route_address+= component.long_name;
                     }
                     
                     if (type == 'street_number') {
-                        document.getElementById('townhouse').value = component.long_name;
+                        street_address+= component.long_name;
                     }
+                    if(route_address!='' && street_address!=''){
+                        document.getElementById('street_address').value = street_address +" "+ route_address;
+                    }
+                    else if(street_address!=''){
+                        document.getElementById('street_address').value = street_address;
+                    }
+                    else if(route_address!=''){
+                        document.getElementById('street_address').value = route_address;
+                    }
+                    
                 });
             });
             
