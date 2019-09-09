@@ -228,23 +228,39 @@ class SignerController extends Controller {
         ]);
         }
         $exists = User::where('email', $request->email)->with('roles', 'user_profile', 'business_profile')->first();
-        $ifNewUser = true;
-        $ifSignerExists = null;
+
+        if ($exists && $exists->id == Auth::id()) {
+            return response()->json(['message' => 'You cant add yourself as signer',
+                            'success' => false], 500);
+            //return you can not add yorself as a signer
+        }
+        else if ($exists && !($exists->roles[0]->name == 'User' || $exists->roles[0]->name == 'Business')) {
+            return response()->json(['message' => 'This user is not allowed to be added as a signer.',
+            'success' => false], 500);
+            //return this user is not allowed to be added as a signer
+        }
         if ($exists) {
             $ifNewUser = false;
             $ifSignerExists = Signer::where('from_user_id', Auth::id())->where('invited_user_id', $exists->id)->first();
+            if ($ifSignerExists) {
+                $exists->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
+    
+                return response()->json(['message' => 'The signer has already added.',
+                            'success' => false], 500);
+            }
+        }else{
+            $ifNewUser = true;
+            $ifSignerExists = null;
         }
-        if ($ifSignerExists) {
-            $exists->notify(new SenderNeedsRegistration($exists->confirmation_code,$exists->first_name,$request->property_id));
-
-            return response()->json(['message' => 'The signer has already added.',
-                        'success' => false], 500);
-        }
+  
         if (!$exists && !$ifSignerExists) {
             $exists = $this->_createUser($request, $ifNewUser);
         }
+     
+        if ($exists && ($exists->roles[0]->name == 'User' || $exists->roles[0]->name == 'Business')) {
+       // Need to check why the above condition put there.
 //        dd($exists->toArray());
-        if ($exists && $exists->id != Auth::id() && $exists->roles[0]->name == 'User') {
+     
 //            dd($exists);
             $this->_storeSigner($exists);
             $newUser = new User();

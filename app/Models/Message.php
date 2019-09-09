@@ -21,6 +21,11 @@ class Message extends Model {
         return $this->belongsTo('App\Models\Access\User\User', 'user_id');
     }
 
+    public function fromUserInboxCheck() {
+        return $this->belongsTo('App\Models\Access\User\User', 'to_user_id');
+    }
+
+
     public static function logToDB($toUserId, $messageContent, $fromUserId=null) {
         $user = User::find($toUserId);
         if ($user) {

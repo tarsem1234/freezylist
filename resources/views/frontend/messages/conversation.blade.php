@@ -14,7 +14,8 @@
                     <div class="profile right-dashboard-div-text" id="vueEl">
                         <div class="row">  
                             <div class="col-md-12">
-                                <h4>Conversation with {{getFullName($fromUser)}}</h4>
+                            
+                                    <h4>Conversation with {{getFullName($fromUser)}}</h4>
                                 {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)],'id'=>'conversation_form'])}}
                                 <div class="panel panel-default chat-widget">
                                     <!--                                    <div class="panel-heading">
@@ -25,7 +26,7 @@
                                         <div 
                                             class="message {{$message->user_id === auth()->id() ? 'message-right' : ''}} {{$message->status==0 || $loop->last ? 'unread' : ''}}">
                                             <div class="avatar">
-                                                <img class="img-circle avatar" alt="chat avatar" src="{{$message->fromUser->picture}}">
+                                                <img class="img-circle avatar" alt="chat avatar" src="{{!empty($message->fromUser->picture)?$message->fromUser->picture:''}}">
                                             </div>
                                             <div class="message-text-wrapper"> 
                                                 <div class="message-text">
@@ -40,7 +41,7 @@
                                         <div class="text text-success">Start conversation</div>
                                         @endforelse
                                     </div>
-
+                                    @if(empty($fromUser->deleted_at))
                                     <div class="panel-footer">
                                         <div class="">
                                             <div class="text-box">
@@ -49,6 +50,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @endif
                                 </div>
                                 {{Form::close()}}
                             </div>

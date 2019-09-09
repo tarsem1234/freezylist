@@ -15,13 +15,25 @@ class MessageController extends Controller
 
     public function index()
     {
-        $messages         = Message::where('to_user_id', Auth::id())->orWhere('user_id', Auth::id())->get();
+        // $messages = Message::where('to_user_id', Auth::id())->orWhere('user_id', Auth::id())->get();
+        // \DB::enableQueryLog();
+        $messages =Message::where(function($query){
+            $query->where('to_user_id', Auth::id())
+                    ->whereHas('fromUserInbox',function($query){
+                        $query->withTrashed();
+                    })->latest();
+        })->orWhere(function($query){
+            $query->where('user_id', Auth::id())
+                    ->whereHas('fromUserInboxCheck',function($query){
+                     $query->withTrashed();
+                    })->latest();
+        })->get();
+        // User::withTrashed()->find($id)
         $conversationWith = [];
         foreach ($messages as $message) {
             if (!in_array($message->user_id, $conversationWith) && $message->user_id != Auth::id()) $conversationWith[] = $message->user_id;
             if (!in_array($message->to_user_id, $conversationWith) && $message->to_user_id != Auth::id()) $conversationWith[] = $message->to_user_id;
         }
-        // dd($conversationWith);
         $messages = collect();
         foreach ($conversationWith as $userID) {
             $latestMessage = Message::where(function($q) use($userID) {
@@ -44,8 +56,8 @@ class MessageController extends Controller
     public function conversation(Request $request, $id)
     {
         $id = decrypt($id);
-        if(User::where('id', $id)->exists()) {
-            $fromUser = User::find($id);
+        if(User::where('id', $id)->withTrashed()->exists()) {
+            $fromUser = User::withTrashed()->find($id);
             if ($request->isMethod('post')) {
                 $message             = new Message;
                 $message->user_id    = Auth::id();

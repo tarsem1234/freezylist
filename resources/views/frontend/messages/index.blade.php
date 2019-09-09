@@ -35,7 +35,9 @@
                                                 <td style="{{ ($message->status == 0 && $message->toUserId == Auth::id()) ? 'font-style: italic;font-style: italic;' :  "" }}"> @if($message->status == 0 && $message->toUserId == Auth::id())  <i class='fa fa-bell' style="color:#ef8080;float: left;margin-top: 5px;"></i> @else  @endif {{getFullName($message->otherUser)}}</td>
                                                 <td>{{$message->created_at}}</td>
                                                 <td>
+                                                    @if(!empty($message->otherUser->id))
                                                     <a href="{{route('frontend.messages.conversation', encrypt($message->otherUser->id))}}" class="btn btn-info btn-lg icon-btn"><i class="fa fa-eye" aria-hidden="true"></i></a>
+                                                    @endif
                                                     <span type="button" class="btn btn-info btn-lg icon-btn  delete-icon" data-toggle="modal" data-target="#myModal" title="Delete"><i class="fa fa-trash-o"></i> </span>
                                                     <!-- Modal -->
                                                     <div id="myModal" class="modal fade" role="dialog">
@@ -47,7 +49,9 @@
                                                                     <p>Are you sure you want to delete this message?</p>
                                                                 </div>
                                                                 <div class="text-center btns-green-blue small-buttons">
+                                                                @if(!empty($message->otherUser->id))
                                                                     <a href="{{route('frontend.messages.delete', encrypt($message->otherUser->id))}}" type="button" class="btn btn-green">Confirm</a>
+                                                                @endif    
                                                                     <button type="button" class="button btn btn-blue" data-dismiss="modal">Cancel</button>
                                                                 </div>
                                                             </div>
