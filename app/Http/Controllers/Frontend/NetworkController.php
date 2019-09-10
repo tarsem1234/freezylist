@@ -229,7 +229,7 @@ class NetworkController extends Controller
             if (Network::where(function($q) {
                         $q->where('from_user_id', Auth::id())
                                 ->orWhere('to_user_id', Auth::id());
-                    })->where('id', $id)->forcedelete()) {
+                    })->where('id', $id)->delete()) {
                 return redirect()->back()->withFlashSuccess('Connection removed successfully');
             }
             return redirect()->back()->withFlashWarning('Failed to remove Connection.');

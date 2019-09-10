@@ -274,23 +274,32 @@
         $('#select-email-error').text('');
         $('#name').val('');
         $('#email').val('');
+        $('.add-signers-form').hide();
    });
    $(".btn-add-signer").click(function () {
       $(".add-signers-form").toggle();
    });
-    $(".btn-cancel").click(function () {        $(".add-signers-form").hide();    });
-    
-   $("#question-signer-tenant-submit").click(function () {
-      var checkError =  $('#select-email-error').text();
-    //    alert(checkError);
+    $(".btn-cancel").click(function () {        
+        $(".add-signers-form").hide();
+    });
+     /*add_signers_contract_sale_buyer*/
+
+     $("#question-signer-tenant-submit").click(function () {
+        if ($("#joint_cownersyes").is(":checked")) {
+         if($('#select-email').val()==''){
+            $('#select-email-error').text('This field is required');
+            $('#select-email-error').show();
+         }
+      }
+       var checkError =  $('#select-email-error').text();
        if(checkError==''){
-  $("#question-signer-action").submit();
+            $("#question-signer-action").submit();
        }
        else{
            return false;
        }
     
-   });
+    });
    
      google.maps.event.addDomListener(window, 'load', function () {
         var place_loc = document.getElementById('postal_code');

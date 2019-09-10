@@ -14,7 +14,6 @@
                     <div class="profile right-dashboard-div-text" id="vueEl">
                         <div class="row">  
                             <div class="col-md-12">
-                            
                                     <h4>Conversation with {{getFullName($fromUser)}}</h4>
                                 {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)],'id'=>'conversation_form'])}}
                                 <div class="panel panel-default chat-widget">
@@ -41,7 +40,7 @@
                                         <div class="text text-success">Start conversation</div>
                                         @endforelse
                                     </div>
-                                    @if(empty($fromUser->deleted_at))
+                                    @if(empty($fromUser->deleted_at) && empty($network->deleted_at))
                                     <div class="panel-footer">
                                         <div class="">
                                             <div class="text-box">
@@ -49,6 +48,16 @@
                                                 <div class="send-button"><span type="submit" class="btn btn-info btn-lg icon-btn"><i class="fa fa-send"></i> </span></div>
                                             </div>
                                         </div>
+                                    </div>
+                                    @elseif(!empty($fromUser->deleted_at))
+                                    <div class="">
+                                       <h4 class="no-data">Unable to chat with user as the user is not exist. </h4>
+                                     </div>
+                                    </div>
+                                    @elseif(!empty($network->deleted_at))
+                                    <div class="">
+                                       <h4 class="no-data">Unable to chat with user as the user is no longer in your friend list.</h4>
+                                     </div>
                                     </div>
                                     @endif
                                 </div>

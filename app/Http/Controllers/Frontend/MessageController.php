@@ -67,17 +67,23 @@ class MessageController extends Controller
                 return redirect()->back()->withFlashSuccess("Message has been sent");
             }
             $messages = Message::where(function ($query) use($id) {
-                    $query->where('user_id', $id)->where('to_user_id', Auth::id());
-                })->orWhere(function ($query) use($id) {
-                    $query->where('user_id', Auth::id())->where('to_user_id', $id);
-                })->with('fromUser')->orderBy('created_at')->get();
+                $query->where('user_id', $id)->where('to_user_id', Auth::id());
+            })->orWhere(function ($query) use($id) {
+                $query->where('user_id', Auth::id())->where('to_user_id', $id);
+            })->with('fromUser')->orderBy('created_at')->get();
+
+            $network = Network::where(function ($query) use($id){
+                $query->where('from_user_id', $id)->where('to_user_id', Auth::id());
+                $query->orWhere('from_user_id', Auth::id())->where('to_user_id', $id);
+            })->withTrashed()->first();
+  
             foreach ($messages as $message) {
                 if ($message->user_id != auth()->id()) {
                     $message->status = 1;
                     $message->save();
                 }
             }
-            return view('frontend.messages.conversation', compact('messages', 'fromUser'));
+            return view('frontend.messages.conversation', compact('messages', 'fromUser','network'));
         }
         return redirect()->back()->withFlashDanger('User is not in your network anymore');
     }
