@@ -470,7 +470,7 @@ function getFullName($user = null)
     $middleName = !empty($user->user_profile->middle_name) ? ' '.$user->user_profile->middle_name:'';
     $lastName = !empty($user->user_profile->last_name) ? ' '.$user->user_profile->last_name:'';
     $fullName = $firstName.$middleName.$lastName;
-    $user = $user ?? Auth::User();
+    $user = !empty($user) ? Auth::User():'';
     if(!empty($fullName)){
 	$name = $fullName;
     }
