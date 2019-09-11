@@ -59,13 +59,13 @@
                                 if(isset($sentDocuments->property) && $sentDocuments->property->architechture->year_built <= 1978){
                                     $leadBased = true;
                                 }
-                                if(isset($sentDocuments->postClosing) && $sentDocuments->postClosing) {
+                                if(isset($sentDocuments->postClosing->show_post_closing) && $sentDocuments->postClosing->show_post_closing== config('constant.show_post_closing_form.No')) {
                                        $postClosing = true;
                                 }
                                 if(isset($sentDocuments->property) && $sentDocuments->property->disclosure){
                                     $propertydisclaimer = true;
                                 }
-                                if(!empty($sentDocuments->buyerQuestionnaire->using_VA_or_FHA)) {
+                                if(isset($sentDocuments->buyerQuestionnaire->using_VA_or_FHA) && $sentDocuments->buyerQuestionnaire->using_VA_or_FHA== 1) {
                                      $vaFha = true;
                                 }
                                 ?>

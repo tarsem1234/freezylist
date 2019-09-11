@@ -363,10 +363,12 @@ class ContractToolBuyerController extends Controller {
     public function thankyouPdBuyer() {
         $offerData = Session::get('OFFER');
         $buyerQuestionnaire = BuyerQuestionnaire::where('offer_id', $offerData['offer_id'])->first();
+        $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+
         if ($buyerQuestionnaire->using_VA_or_FHA == 1) {
             return view('frontend.contract_tools.sale.buyer.thankyou_pd_buyer');
         }
-        if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->exists()) {
+        if (!empty($postClosingQuestion->show_post_closing) && $postClosingQuestion->show_post_closing == config('constant.show_post_closing_form.No')) {
             return view('frontend.contract_tools.sale.buyer.va_fha_thank_you_for_buyer');
         }
         return view('frontend.contract_tools.sale.buyer.va_thank_you_for_buyer');
@@ -667,7 +669,7 @@ class ContractToolBuyerController extends Controller {
 
     private function _generatePartnersEmailLink($offer) {
         $viewOfferLink = route('frontend.sent.view.offer', ['offer_id' => $offer->id,
-            'type' => $offer->property->withTrashed()->property_type,
+            'type' => $offer->property->property_type,
             'property_id' => $offer->property->id,
             'owner_id' => $offer->owner_id]);
         $propertyLink = route('frontend.propertyDetails', $offer->property->id);
