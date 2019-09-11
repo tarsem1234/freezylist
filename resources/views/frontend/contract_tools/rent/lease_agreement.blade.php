@@ -4,6 +4,15 @@
 {{ Html::style(mix('css/contract_tools.css')) }}  
 @endsection
 @section('content')
+<style>
+.custom_state {
+ /* display: block !important; */
+ width: auto% !important;
+ border-radius: 5px;
+ margin-right: 4px;
+ border: 1px solid #f0f0f0;
+}
+</style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
     <div class="row">
         <div class="">
@@ -229,7 +238,7 @@
 						The Security Deposit of $
 						<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
 						is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of
-						<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
+						<span class="text-readonly"><input type="text" class="custom_state" name="custom_state" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
 					    </p>
 
 					</div><!--col-md-12-->
@@ -259,8 +268,7 @@
 					<div class="col-md-12">
 					    <h4> Governing Law</h4>
 					    <p>It is the intention of the parties to this Lease that the tenancy created by this Lease and the performance under this Lease, and all suits and special proceedings under this Lease, be construed in accordance with and governed, to the exclusion of the law of any other forum, by the laws of the State/District of
-						<span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
-						, without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
+						<span class="text-readonly"><input type="text" class="custom_state" id="text-form-input" name="custom_state" value="<?php echo findState($offer->property->state_id);?>" readonly="readonly"></span>,without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
 					</div>
 				    </div>
 				    <div class="form-group">
@@ -402,6 +410,21 @@
                     $(':input[type=number]').on('mousewheel', function (e) {
                         $(this).blur();
                     });
+				    //resize the width as per content
+					function resizeInput() {
+					if($(this).val().length>20){
+						$(this).attr('size', $(this).val().length-25);
+					}
+				    else{
+						$(this).attr('size', $(this).val().length);
+					}
+					}
+
+					$('input[name="custom_state"]')
+					// event handler
+					.keyup(resizeInput)
+					// resize on page load
+					.each(resizeInput);
                 });
 	    </script>
 	    @endsection
