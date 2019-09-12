@@ -294,5 +294,28 @@
             </div><!--</col>-->
         </div><!--</row>-->
     </div><!--</contract-tools-seller-common>-->
+    <script>
+                $(document).ready(function () {
+                    $(':input[type=number]').on('mousewheel', function (e) {
+                        $(this).blur();
+                    });
+				    //resize the width as per content
+					function resizeInput() {
+					if($(this).val().length>20){
+						$(this).attr('size', $(this).val().length-25);
+					}
+				    else{
+						$(this).attr('size', $(this).val().length);
+					}
+					}
+
+					$('input[name="custom_state"]')
+					// event handler
+					.keyup(resizeInput)
+					// resize on page load
+					.each(resizeInput);
+                });
+	    </script>
 </body>
 </html>
+

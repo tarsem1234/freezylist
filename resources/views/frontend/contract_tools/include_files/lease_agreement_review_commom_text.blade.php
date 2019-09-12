@@ -20,6 +20,15 @@ if (!empty($offer->rentSignatures)) {
 //$test = $offer->rentSignatures->groupBy('user_id');
 //echo'<pre>';print_r($compact);die;
 ?>
+<style>
+.custom_state {
+ /* display: block !important; */
+ width: auto% !important;
+ border-radius: 5px;
+ margin-right: 4px;
+ border: 1px solid #f0f0f0;
+}
+</style>
 
 <div class="heading-text">
     <h2>Your Lease Agreement</h2>
@@ -412,15 +421,15 @@ if (isset($offer->landlordQuestionnaire)) {
                 The Security Deposit of
                 <span class="text-readonly money"><input type="text" class="readonly" id="text-form-input" name="" value="{{$offer->landlordQuestionnaire->security_deposit??""}}" readonly="readonly"></span>
                 is due at the signing of the lease, unless an express/written variance is provided from the landlord.Tenants agree to allow Lessor to deduct from the security deposit the following charges if they apply: (a) The costs of any repairs, replacements, redecorating, and or refurnishing of the premises, or any fixtures, systems or appliances, caused by other than "ordinary" wear; (b) any damages caused by smoking inside the house as smoking is not permitted; (c) a reasonable cleaning expense; and (d) any outstanding bills (e.g. cable, internet, phone, electric, fuel). THE SECURITY DEPOSIT MAY NOT BE USED FOR RENTAL PAYMENTS. -- The security deposit will be returned within 45 days (or less) of the termination of the Lease, pursuant to the laws of the State/District of
-                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
+                <span class="text-readonly"><input type="text" class="custom_state" name="custom_state" id="text-form-input" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span></p>
             </p>
 
         </div><!--col-md-12-->
     </div>
     <div class="form-group">
         <div class="col-md-12">
-            <h4> Pets</h4>
-            <textarea rows="2" type="text" class="form-control text-height" readonly="readonly">{{__('strings.frontend.property.rent.pets')}}</textarea>
+        <h4> Pets</h4>
+		 <textarea rows="12" type="text" class="form-control text-height" readonly="readonly">A reasonable number of pets or animals are allowed to be kept in or about the Premises. If this privilege is abused, the Landlord may revoke this privilege upon thirty (30) days notice. The animals that may be permitted are as follows: Dog/Cat- Non-refundable Pet fee of ${{!empty($offer->landlordQuestionnaire->non_refundable_pet_deposit) && $offer->landlordQuestionnaire->pets_welcome==1 ? $offer->landlordQuestionnaire->non_refundable_pet_deposit:'0'}}. Any other pets must be given written consent by the landlord before being kept on the premises sfddsfa.</textarea>
         </div><!--col-md-12-->
     </div>
     <div class="form-group">
@@ -441,7 +450,7 @@ if (isset($offer->landlordQuestionnaire)) {
         <div class="col-md-12">
             <h4> Governing Law</h4>
             <p>It is the intention of the parties to this Lease that the tenancy created by this Lease and the performance under this Lease, and all suits and special proceedings under this Lease, be construed in accordance with and governed, to the exclusion of the law of any other forum, by the laws of the State/District of
-                <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
+                <span class="text-readonly"><input type="text" id="text-form-input" class="custom_state" name="custom_state"  value="<?php echo findState($offer->property->state_id); ?>" readonly="readonly"></span>
                 , without regard to the jurisdiction in which any action or special proceeding may be instituted.</p>
         </div>
     </div>

@@ -224,9 +224,9 @@
 			}
 			?>
 				    <div class="form-group">
-                            <div class="col-md-12">
-                                <h4>Rent </h4>
-				      <p> 				  Subject to the provisions of this Lease, the rent for the Premises is
+                      <div class="col-md-12">
+                      <h4>Rent</h4>
+				      <p>Subject to the provisions of this Lease, the rent for the Premises is
 				      <span class="text-readonly"><input type="text" class="readonly" id="text-form-input" name="" value="${{$updatedPurchasePrice}}" readonly="readonly"></span>
 				      per month (collectively the 'Rent').The Tenant will pay the Rent on or before the 5th day of each and every month.</p>
 					</div><!--col-md-12-->
@@ -247,7 +247,7 @@
 				    <div class="form-group">
 					<div class="col-md-12">
 					    <h4> Pets</h4>
-					    <textarea rows="12" type="text" class="form-control text-height" readonly="readonly">A reasonable number of pets or animals are allowed to be kept in or about the Premises. If this privilege is abused, the Landlord may revoke this privilege upon thirty (30) days notice. The animals that may be permitted are as follows: Dog/Cat- Non-refundable Pet fee of ${{!empty($offer->landlordQuestionnaire->non_refundable_pet_deposit)?$offer->landlordQuestionnaire->non_refundable_pet_deposit:''}}. Any other pets must be given written consent by the landlord before being kept on the premises sfddsfa.</textarea>
+					    <textarea rows="12" type="text" class="form-control text-height" readonly="readonly">A reasonable number of pets or animals are allowed to be kept in or about the Premises. If this privilege is abused, the Landlord may revoke this privilege upon thirty (30) days notice. The animals that may be permitted are as follows: Dog/Cat- Non-refundable Pet fee of ${{!empty($offer->landlordQuestionnaire->non_refundable_pet_deposit) && $offer->landlordQuestionnaire->pets_welcome==1 ? $offer->landlordQuestionnaire->non_refundable_pet_deposit:'0'}}. Any other pets must be given written consent by the landlord before being kept on the premises sfddsfa.</textarea>
 					</div><!--col-md-12-->
 				    </div>
 				    <div class="form-group">
