@@ -98,13 +98,21 @@ class NetworkController extends Controller
 
     public function myNetwork()
     {
+        // \DB::enableQueryLog();
         $allAssociates = Network::where(function($query) {
-                    $query
-                    ->where('from_user_id', Auth::id())
-                    ->orWhere('to_user_id', Auth::id());
+                    $query->where(function($subQuery) {
+                        $subQuery->where('from_user_id', Auth::id())
+                        ->has('request_to_user');
+                    })->orWhere(function($subQuery) {
+                        $subQuery->where('to_user_id', Auth::id())
+                        ->has('request_from_user');
+                    });
                 })
                 ->where('status', config('constant.inverse_network_request.accepted'))
                 ->paginate(config('constant.common_pagination'));
+                
+                // dump(\DB::getQueryLog());
+                // dd($allAssociates);
 
         return view('frontend.network_portal.my_network', compact('allAssociates'));
     }

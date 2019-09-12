@@ -44,7 +44,9 @@ class RegisterController extends Controller
         if ($request->time && $request->code) {
 
             $user = User::where('confirmation_code', $request->code)->where('created_at', $request->time)->with('user_profile', 'business_profile')->first();
+            if(!empty($user->state_id)){
             $state = State::where('id',$user->state_id)->pluck('state')->first(); 
+            }
             if ($user) {
                 return view('frontend.userRegister.userCreate', compact('user','state'));
             } else {
