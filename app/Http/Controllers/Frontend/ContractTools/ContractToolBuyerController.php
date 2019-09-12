@@ -456,11 +456,10 @@ class ContractToolBuyerController extends Controller {
     // Sign Documents
     public function sdSaleAgreementReviewByBuyer() {
         $offerData = Session::get('OFFER');
-
-//        if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->where('show_post_closing', config('constant.show_post_closing_form.No'))->exists()) {
-        if (QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->exists()) {
+         $postClosingQuestion = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])->first();
+          if (!empty($postClosingQuestion->show_post_closing) && $postClosingQuestion->show_post_closing == config('constant.show_post_closing_form.No')) {
             return view('frontend.contract_tools.sale.sign_documents.sd_va_fha_thank_you_for_buyer');
-        }
+          }
 
         return view('frontend.contract_tools.sale.sign_documents.sd_va_thank_you_for_buyer');
     }
@@ -592,7 +591,7 @@ class ContractToolBuyerController extends Controller {
                 $signed = false;
                 foreach ($offer->signatures as $signature) {
                     if ($signature->user_id == $partner &&
-                            $signature->signature_type == config('constant.inverse_signature_type.sale agreement')) {
+                            $signature- >signature_type == config('constant.inverse_signature_type.sale agreement')) {
                         $count++;
                         $signed = true;
                     }
