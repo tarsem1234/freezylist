@@ -248,15 +248,21 @@ class OfferController extends Controller {
 				$query->latest();
 			    }, 'property_sender_user' => function($query) {
 				$query->with('user_profile')->with('business_profile');
-			    }])->latest()->paginate(config('constant.common_pagination'));
+				$query->withTrashed();
+			    },'property_owner_user'=>function($subquery){
+					$subquery->withTrashed();
+				}])->latest()->paginate(config('constant.common_pagination'));
 	$rentOffers = RentOffer::where('buyer_id', Auth::id())
 			->with(['property' => function($query) {
 				$query->withTrashed();
 			    }, 'rent_counter_offers' => function($query) {
 				$query->latest();
-			    }, 'sent_offer_user' => function($query) {
-				$query->with('user_profile')->with('business_profile');
-			    }])->latest()->paginate(config('constant.common_pagination'));
+			    },'sent_offer_user' => function($query) {
+				$query->with('user_profile','business_profile');
+				$query->withTrashed();
+			    },'property_owner_user'=>function($subquery){
+					$subquery->withTrashed();
+				}])->latest()->paginate(config('constant.common_pagination'));
 
 	return view('frontend.offer.offer_send_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
@@ -274,6 +280,7 @@ class OfferController extends Controller {
 				$query->latest();
 			    }, 'property_sender_user' => function($query) {
 				$query->with('user_profile')->with('business_profile');
+				$query->withTrashed();
 			    }])->latest()->paginate(config('constant.common_pagination'));
 	$rentOffers = RentOffer::where('owner_id', Auth::id())
 			->whereHas('property', function($query) {
@@ -285,6 +292,7 @@ class OfferController extends Controller {
 				$query->latest();
 			    }, 'sent_offer_user' => function($query) {
 				$query->with('user_profile')->with('business_profile');
+				$query->withTrashed();
 			    }])->latest()->paginate(config('constant.common_pagination'));
 	return view('frontend.offer.offer_recieved_details', ['rentOffers' => $rentOffers, 'saleOffers' => $saleOffers]);
     }
@@ -310,10 +318,9 @@ class OfferController extends Controller {
 				->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
 		    },
 		    'landlord' => function($landlordQuery) {
-			$landlordQuery->select('id', 'email', 'phone_no')
+			$landlordQuery->select('id', 'email', 'phone_no','deleted_at','status')->withTrashed()
 				->with(['user_profile', 'business_profile']);
 		    }])->first();
-
 	if (empty($offer)) {
 	    return redirect()->back()->withFlashDanger('Invalid Offer.');
 	} 
@@ -648,7 +655,7 @@ class OfferController extends Controller {
 			$signQuery->where('user_id', Auth::id())
 				->where('offer_id', $offer_id);
 		    }, 'tenant' => function($buyerQuery) use($offer_id) {
-			$buyerQuery->select('id', 'email','phone_no')
+			$buyerQuery->select('id', 'email','phone_no','deleted_at')->withTrashed()
 				->with(['user_profile', 'business_profile'])
 				->withCount(['RentSignature' => function($buyserSignQuery) use($offer_id) {
 					$buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);
@@ -713,7 +720,7 @@ class OfferController extends Controller {
 			$message = "Please wait for your co-singer's to sign the documents.";
 		    }
 		} else {
-//                    if logged in user have not signed
+//          if logged in user have not signed
 		    if ($offer->rentSignatures->isEmpty() && ($offer->owner_id != Auth::id())) {
 //                        if logged in user have not signed and is a cosigner
 			$message = 'Please wait until rent agreement documents are prepared';

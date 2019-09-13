@@ -99,6 +99,7 @@
                     </tbody>
                 </table>
                 <div class="bottom_btns pull-right">
+                    @if(empty($offer->landlord->deleted_at))
                     @if($signButton == TRUE)
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
@@ -196,7 +197,9 @@
                 @endif
             </div>
         </div>
-
+        @else
+                        <p>You can't continue the offer , As any of users in this offer has deleted/deactivated for continue offer create a new offer.</p>
+                        @endif
     </div>
 </div>
 </div>
