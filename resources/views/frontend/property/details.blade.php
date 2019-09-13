@@ -116,13 +116,13 @@ $fbAppVersion = env('FB_APP_VERSION');
                 <a class="btn" id="direction-btn">Get Directions</a>
             </div>
             <?php
-            if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable'))  && Auth::check() && $property->user_id == Auth::id()) {
+            if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable')) || $property->status == config('constant.inverse_property_status.In Progress')  && Auth::check() && $property->user_id == Auth::id()) {
                 ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-                    <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn" id="">Activate Listing'</a>
+                    <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn" id="">Activate Listing</a>
                 </div>
             <?php } ?>
-             <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
+             <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') &&  $property->status != config('constant.inverse_property_status.In Progress') && Auth::check() && $property->user_id == Auth::id())) { ?>
                <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">  
                <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Suspend Listing</a>
                </div>           

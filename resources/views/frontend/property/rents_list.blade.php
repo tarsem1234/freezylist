@@ -97,11 +97,11 @@
                                                 <div class="text-center"> 
                                                     <a href="{{route('frontend.rentEdit',$property->id)}}" class="btn btn-default link-button5">EDIT</a>
                                                     <a href="{{route('frontend.manageAvailablity',$property->id)}}" class="btn btn-default link-button1">MANAGE AVAILABILITY</a>
-                                                    <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') && Auth::check() && $property->user_id == Auth::id())) { ?>
+                                                    <?php if (isset($property) && ($property->status != config('constant.inverse_property_status.Unavailable') &&  $property->status != config('constant.inverse_property_status.In Progress') && Auth::check() && $property->user_id == Auth::id())) { ?>
                                                         <a href="{{route('frontend.changePropertyStatus',$property->id)}}" class="btn btn-default custom-danger link-button1">Suspend Listing</a>
                                                     <?php
                                                     }
-                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable')) && Auth::check() && $property->user_id == Auth::id()) {
+                                                    if (isset($property) && ($property->status == config('constant.inverse_property_status.Unavailable') || $property->status == config('constant.inverse_property_status.In Progress')) && Auth::check() && $property->user_id == Auth::id()) {
                                                         ?>
                                                             <a href="{{route('frontend.backToMarket',$property->id)}}" class="btn btn-default link-button5" id="">Activate Listing</a>
                                                     <?php } ?>
