@@ -244,8 +244,7 @@ class UserController extends Controller
      */
     public function destroy(User $user, ManageUserRequest $request)
     {
-        // Start transaction
-        \DB::beginTransaction();
+        
         $rentOffer = RentOffer::where('status',config('constant.rent_offer_status.accepted'))
         ->whereHas('property',function($query){
             $query->where('status',config('constant.property_status.In Progress'));
@@ -279,51 +278,39 @@ class UserController extends Controller
            });
        })
       ->get();
+
+      // Start transaction
+      \DB::beginTransaction();
+      try{
+
       if(!empty($saleOffer)){
         foreach($saleOffer as $soffer){
-            try{
+            
                 //update property table
                 Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
                 //update sale offer
                 SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
             }
-            catch(ValidationException $e)
-            {
-                // Rollback and then redirect
-                \DB::rollback();
-                return Redirect::back()->withErrors(['msg', 'User not deleted,Please try again later']);
-            } 
-            catch(\Exception $e)
-            {
-                \DB::rollback();
-                return Redirect::back()->withErrors(['msg', 'User not deleted,Please try again later']);
+            
+        }
+
+
+        if(!empty($rentOffer)){
+            foreach($rentOffer as $roffer){
+                 Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
+                 //update sale offer
+                 RentOffer::where('id',$roffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
+             }
             }
-        }
+
+            $this->users->delete($user);
+            \DB::commit();
+           
+      }catch(\Exception $e)
+      {
+          \DB::rollback();
+          return redirect()->back()->withFlashSuccess("Oops Something went wrong!!! Please try again later , user can't deleted");
       }
-      if(!empty($rentOffer)){
-       foreach($rentOffer as $roffer){
-        try{
-            Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
-            //update sale offer
-            RentOffer::where('id',$roffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
-        }
-        catch(ValidationException $e)
-        {
-            // Rollback and then redirect
-            \DB::rollback();
-            return redirect()->back()->withFlashSuccess('Please try again later , user can\'t deleted');
-        } 
-        catch(\Exception $e)
-        {
-            \DB::rollback();
-            return redirect()->back()->withFlashSuccess('Please try again later , user can\'t deleted');
-        }
-      }
-      \DB::commit();
-        // dump($saleOffer);
-        // dump($rentOffer);
-        // die;
-        $this->users->delete($user);
 
         return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.deleted'));
     }
