@@ -310,7 +310,8 @@ return[
         'pending' => 0,
         'accepted' => 1,
         'rejected_by_seller' => 2,
-        'rejected_by_buyer' => 3
+        'rejected_by_buyer' => 3,
+        'user_deleted' => 5
     ],
     'rent_offer_status' => [
         0 => 'pending',
@@ -323,7 +324,8 @@ return[
         'pending' => 0,
         'accepted' => 1,
         'rejected_by_landlord' => 2,
-        'rejected_by_tenant' => 3
+        'rejected_by_tenant' => 3,
+        'user_deleted' => 5
     ],
     'counter_offer_status' => [
         1 => 'Counter',

@@ -127,29 +127,29 @@
                     </div>
                     @endif
                     <div  class="bottom_btns pull-right mr-top">
-                        @if($signButton == TRUE && $offer->status!=config('constant.rent_offer_status.user_deleted'))
+                        @if($signButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                         <a href="{{route('frontend.sdSummaryKeyTermsForLandlord')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                         @endif
 
-                        @if(!empty($message) && $offer->status!=config('constant.rent_offer_status.user_deleted'))
+                        @if(!empty($message) && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                         <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                         @endif
 
-                        @if($showContractToolsButton == TRUE && $offer->status!=config('constant.rent_offer_status.user_deleted'))
+                        @if($showContractToolsButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                         <a href="{{route('frontend.questionsToLandlord')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                         @endif
 
                         @if($downloadButton == TRUE)
                         <a href="{{route('frontend.sentDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                         @endif
-                        @if($offer->status==config('constant.rent_offer_status.user_deleted'))
+                        @if($offer->status==config('constant.inverse_rent_offer_status.user_deleted'))
                         <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
                         @endif
 
                         <a href="{{route('frontend.recieved.offers')}}" type="button" class="btn btn-default submit mar-left">Back</a>
                         <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
 
-                        @if ($showOfferAceeptRejectButton == TRUE && $offer->status!=config('constant.rent_offer_status.user_deleted')) 
+                        @if ($showOfferAceeptRejectButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted')) 
 
                         <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left">Accept</button>
 

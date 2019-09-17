@@ -245,7 +245,7 @@ class UserController extends Controller
     public function destroy(User $user, ManageUserRequest $request)
     {
         
-        $rentOffer = RentOffer::where('status',config('constant.rent_offer_status.accepted'))
+        $rentOffer = RentOffer::where('status',config('constant.inverse_rent_offer_status.accepted'))
         ->whereHas('property',function($query){
             $query->where('status',config('constant.property_status.In Progress'));
         })
@@ -262,7 +262,7 @@ class UserController extends Controller
         })
        ->get();
 
-       $saleOffer = SaleOffer::where('status',config('constant.offer_status.accepted'))
+       $saleOffer = SaleOffer::where('status',config('constant.inverse_offer_status.accepted'))
        ->whereHas('property',function($query){
            $query->where('status',config('constant.property_status.In Progress'));
        })
@@ -289,7 +289,7 @@ class UserController extends Controller
                 //update property table
                 Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
                 //update sale offer
-                SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
+                SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_app/Http/Controllers/Backend/Access/User/UserController.phpoffer_status.user_deleted')]);
             }
             
         }
