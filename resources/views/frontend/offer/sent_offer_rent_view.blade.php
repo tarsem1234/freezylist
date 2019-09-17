@@ -99,14 +99,14 @@
                     </tbody>
                 </table>
                 <div class="bottom_btns pull-right">
-                    @if($signButton == TRUE && empty($offer->landlord->deleted_at))
+                    @if($signButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
 
-                    @if(!empty($message) && empty($offer->landlord->deleted_at))
+                    @if(!empty($message) && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                     @endif
-                    @if($showContractToolsButton == TRUE && empty($offer->landlord->deleted_at))
+                    @if($showContractToolsButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                     @endif
 
@@ -114,7 +114,7 @@
                     <a href="{{route('frontend.receivedDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                     @endif
 
-                    @if(!empty($offer->landlord->deleted_at))
+                    @if($offer->status==config('constant.inverse_rent_offer_status.user_deleted'))
                     <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
                     @endif
 
