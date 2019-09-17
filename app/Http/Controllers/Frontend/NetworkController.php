@@ -125,6 +125,7 @@ class NetworkController extends Controller
                             ->with(['user_profile' => function($query) {
                                     $query->with('user_interests');
                                 }])->first();
+                                // echo'<pre>';print_r($user);die;
             if (!empty($user)) {
                 $network = Network::where(function($query) use($id) {
                             $query->where('from_user_id', Auth::id())
@@ -170,7 +171,7 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
 
-            $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->with(['request_from_user' => function($query) {
+            $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->has('request_to_user')->with(['request_from_user' => function($query) {
                             $query->with('user_profile', 'business_profile');
                         }])->paginate(config('constant.common_pagination'));
 
@@ -182,8 +183,8 @@ class NetworkController extends Controller
     public function sentRequests()
     {
         if (Auth::check()) {
-
-            $requests = Network::where('from_user_id', Auth::id())->where('status', 0)->with(['request_to_user' => function($query) {
+            \DB::enableQueryLog();
+            $requests = Network::where('from_user_id', Auth::id())->where('status', 0)->has('request_to_user')->with(['request_to_user' => function($query) {
                             $query->with('user_profile', 'business_profile');
                         }])->paginate(config('constant.common_pagination'));
 

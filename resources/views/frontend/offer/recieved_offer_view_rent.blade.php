@@ -127,16 +127,15 @@
                     </div>
                     @endif
                     <div  class="bottom_btns pull-right mr-top">
-                        @if(empty($offer->tenant->deleted_at))                
-                        @if($signButton == TRUE)
+                        @if($signButton == TRUE && empty($offer->tenant->deleted_at))
                         <a href="{{route('frontend.sdSummaryKeyTermsForLandlord')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                         @endif
 
-                        @if(!empty($message))
+                        @if(!empty($message) && empty($offer->tenant->deleted_at))
                         <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                         @endif
 
-                        @if($showContractToolsButton == TRUE)
+                        @if($showContractToolsButton == TRUE && empty($offer->tenant->deleted_at))
                         <a href="{{route('frontend.questionsToLandlord')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                         @endif
 
@@ -144,10 +143,14 @@
                         <a href="{{route('frontend.sentDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                         @endif
 
+                        @if(!empty($offer->tenant->deleted_at))
+                        <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
+                        @endif
+
                         <a href="{{route('frontend.recieved.offers')}}" type="button" class="btn btn-default submit mar-left">Back</a>
                         <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
 
-                        @if ($showOfferAceeptRejectButton == TRUE) 
+                        @if ($showOfferAceeptRejectButton == TRUE && empty($offer->tenant->deleted_at)) 
 
                         <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left">Accept</button>
 
@@ -322,15 +325,11 @@
 
                             </tbody>
                         </table>
-                 
-                        
                     </div>
-                    @endif
                 </div>
             </div>
-            @else
-                        <p>You can't continue the offer , As any of users in this offer has deleted/deactivated for continue offer create a new offer.</p>
-                        @endif
+            
+            @endif
         </div>
         </div><!--</row>-->
     </div><!--</container>-->

@@ -99,20 +99,23 @@
                     </tbody>
                 </table>
                 <div class="bottom_btns pull-right">
-                    @if(empty($offer->landlord->deleted_at))
-                    @if($signButton == TRUE)
+                    @if($signButton == TRUE && empty($offer->landlord->deleted_at))
                     <a href="{{route('frontend.sdSummaryKeyTermsForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
 
-                    @if(!empty($message))
+                    @if(!empty($message) && empty($offer->landlord->deleted_at))
                     <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                     @endif
-                    @if($showContractToolsButton == TRUE)
+                    @if($showContractToolsButton == TRUE && empty($offer->landlord->deleted_at))
                     <a href="{{route('frontend.questionSetForTenant')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                     @endif
 
                     @if($downloadButton == TRUE)
                     <a href="{{route('frontend.receivedDocumentDetailsRent',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
+                    @endif
+
+                    @if(!empty($offer->landlord->deleted_at))
+                    <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
                     @endif
 
                     <a href="{{route('frontend.sent.offers')}}" type="button" class="btn btn-default mar-left">Back</a>
@@ -197,9 +200,7 @@
                 @endif
             </div>
         </div>
-        @else
-                        <p>You can't continue the offer , As any of users in this offer has deleted/deactivated for continue offer create a new offer.</p>
-                        @endif
+      
     </div>
 </div>
 </div>

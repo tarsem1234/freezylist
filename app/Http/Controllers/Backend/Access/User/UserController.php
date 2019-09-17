@@ -12,6 +12,9 @@ use App\Http\Requests\Backend\Access\User\UpdateUserRequest;
 use App\Models\UserProfile;
 use App\Models\BusinessProfile;
 use App\Models\Industry;
+use App\Models\SaleOffer;
+use App\Models\RentOffer;
+use App\Models\Property;  
 
 /**
  * Class UserController.
@@ -241,9 +244,89 @@ class UserController extends Controller
      */
     public function destroy(User $user, ManageUserRequest $request)
     {
+        // Start transaction
+        \DB::beginTransaction();
+        $rentOffer = RentOffer::where('status',config('constant.rent_offer_status.accepted'))
+        ->whereHas('property',function($query){
+            $query->where('status',config('constant.property_status.In Progress'));
+        })
+        ->where(function($query) use ($user){
+            $query->where('owner_id',$user->id)
+            ->orWhere('buyer_id',$user->id)
+            ->orWhere(function($query) use ($user){
+                $query->whereHas('landlordQuestionnaire',function($query) use ($user){
+                    $query->whereIn('partners',[$user->id]);
+                })->orWhereHas('tenantQuestionnaire',function($query) use($user){
+                    $query->whereIn('partners',[$user->id]);
+                });
+            });
+        })
+       ->get();
+
+       $saleOffer = SaleOffer::where('status',config('constant.offer_status.accepted'))
+       ->whereHas('property',function($query){
+           $query->where('status',config('constant.property_status.In Progress'));
+       })
+       ->where(function($query) use ($user){
+           $query->where('owner_id',$user->id)
+           ->orWhere('sender_id',$user->id)
+           ->orWhere(function($query) use ($user){
+               $query->whereHas('sellerQuestionnaire',function($query) use ($user){
+                   $query->whereIn('partners',[$user->id]);
+               })->orWhereHas('buyerQuestionnaire',function($query) use($user){
+                   $query->whereIn('partners',[$user->id]);
+               });
+           });
+       })
+      ->get();
+      if(!empty($saleOffer)){
+        foreach($saleOffer as $soffer){
+            try{
+                //update property table
+                Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
+                //update sale offer
+                SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
+            }
+            catch(ValidationException $e)
+            {
+                // Rollback and then redirect
+                \DB::rollback();
+                return Redirect::back()->withErrors(['msg', 'User not deleted,Please try again later']);
+            } 
+            catch(\Exception $e)
+            {
+                \DB::rollback();
+                return Redirect::back()->withErrors(['msg', 'User not deleted,Please try again later']);
+            }
+        }
+      }
+      if(!empty($rentOffer)){
+       foreach($rentOffer as $roffer){
+        try{
+            Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
+            //update sale offer
+            RentOffer::where('id',$roffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
+        }
+        catch(ValidationException $e)
+        {
+            // Rollback and then redirect
+            \DB::rollback();
+            return redirect()->back()->withFlashSuccess('Please try again later , user can\'t deleted');
+        } 
+        catch(\Exception $e)
+        {
+            \DB::rollback();
+            return redirect()->back()->withFlashSuccess('Please try again later , user can\'t deleted');
+        }
+      }
+      \DB::commit();
+        // dump($saleOffer);
+        // dump($rentOffer);
+        // die;
         $this->users->delete($user);
 
         return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.deleted'));
     }
+}
 
 }

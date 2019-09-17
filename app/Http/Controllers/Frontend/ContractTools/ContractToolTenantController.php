@@ -44,7 +44,9 @@ class ContractToolTenantController extends Controller
 
     public function addSignersContractRentTenant()
     {
-        $signers      = Signer::where('from_user_id', Auth::id())->with('invited_users')->get();
+        $signers      = Signer::where('from_user_id', Auth::id())->with(['invited_users'=>function($query){
+            $query->withTrashed();
+        }])->get();
         $offerSession = Session::get('OFFER');
 
         $tenantQuestionnaire = TenantQuestionnaire::where('user_id', Auth::id())
@@ -106,7 +108,7 @@ class ContractToolTenantController extends Controller
     {
         $offerSession = Session::get('OFFER');
         
-        $offer        = RentOffer::where('id', $offerSession['offer_id'])
+        $offer = RentOffer::where('id', $offerSession['offer_id'])
                 ->where('buyer_id', Auth::id())
 		->with(['property'=>function($subquery){
 		    $subquery->withTrashed();
@@ -114,7 +116,9 @@ class ContractToolTenantController extends Controller
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
                             'partc_details');
-                    }, 'tenantQuestionnaire', 'landlordQuestionnaire',
+                    }, 'tenantQuestionnaire'=>function($query){
+                            $query->latest();
+                    }, 'landlordQuestionnaire',
                     'landlord' => function($sellerQuery) {
                         $sellerQuery->with('user_profile', 'business_profile');
                     }, 'tenant' => function($buyerQuery) {

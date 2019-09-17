@@ -548,7 +548,7 @@ class OfferController extends Controller {
 //                                ->where('affix_status', 1);
 		    },
 		    'buyer' => function($buyerQuery) use($offer_id) {
-			$buyerQuery->select('id', 'email','phone_no')
+			$buyerQuery->select('id', 'email','phone_no','deleted_at')->withTrashed()
 				->with(['user_profile', 'business_profile'])
 				->withCount(['signatures' => function($buyserSignQuery) use($offer_id) {
 					$buyserSignQuery->where('offer_id', $offer_id)->where('affix_status', 1);

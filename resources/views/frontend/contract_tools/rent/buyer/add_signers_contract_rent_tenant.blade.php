@@ -85,6 +85,7 @@
                             </select>
                            </div>
                         </div>
+                        <label id="select-email-error" class="error"></label>
                         <div class="form-group btns-green-blue pull-left first-child">
                            <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
                         </div>
@@ -286,9 +287,14 @@
 
      $("#question-signer-tenant-submit").click(function () {
         if ($("#joint_cownersyes").is(":checked")) {
-         if($('#select-email').val()==''){
+         if($("#select-email option:selected" ).text()=='' || $( "#select-email" ).hasClass( "error" )){
+            console.log('here');
             $('#select-email-error').text('This field is required');
             $('#select-email-error').show();
+         }
+         else{
+            $('#select-email-error').text('');
+            $('#select-email-error').hide();
          }
       }
        var checkError =  $('#select-email-error').text();

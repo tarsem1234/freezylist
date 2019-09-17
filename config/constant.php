@@ -303,7 +303,8 @@ return[
         0 => 'pending',
         1 => 'accepted',
         2 => 'rejected_by_seller',
-        3 => 'rejected_by_buyer'
+        3 => 'rejected_by_buyer',
+        5 => 'user_deleted'
     ],
     'inverse_offer_status' => [
         'pending' => 0,
@@ -315,7 +316,8 @@ return[
         0 => 'pending',
         1 => 'accepted',
         2 => 'rejected_by_landlord',
-        3 => 'rejected_by_buyer'
+        3 => 'rejected_by_buyer',
+        5 => 'user_deleted'
     ],
     'inverse_rent_offer_status' => [
         'pending' => 0,
