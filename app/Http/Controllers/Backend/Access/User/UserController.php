@@ -244,10 +244,9 @@ class UserController extends Controller
      */
     public function destroy(User $user, ManageUserRequest $request)
     {
-        
         $rentOffer = RentOffer::where('status',config('constant.inverse_rent_offer_status.accepted'))
         ->whereHas('property',function($query){
-            $query->where('status',config('constant.property_status.In Progress'));
+            $query->where('status',config('constant.inverse_property_status.In Progress'));
         })
         ->where(function($query) use ($user){
             $query->where('owner_id',$user->id)
@@ -264,7 +263,7 @@ class UserController extends Controller
 
        $saleOffer = SaleOffer::where('status',config('constant.inverse_offer_status.accepted'))
        ->whereHas('property',function($query){
-           $query->where('status',config('constant.property_status.In Progress'));
+           $query->where('status',config('constant.inverse_property_status.In Progress'));
        })
        ->where(function($query) use ($user){
            $query->where('owner_id',$user->id)
@@ -287,9 +286,9 @@ class UserController extends Controller
         foreach($saleOffer as $soffer){
             
                 //update property table
-                Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
+                Property::where('id',$soffer->property_id)->update(['status'=>config('constant.inverse_property_status.Available')]);
                 //update sale offer
-                SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_app/Http/Controllers/Backend/Access/User/UserController.phpoffer_status.user_deleted')]);
+                SaleOffer::where('id',$soffer->id)->update(['status'=>config('constant.inverse_offer_status.user_deleted')]);
             }
             
         }
@@ -297,12 +296,11 @@ class UserController extends Controller
 
         if(!empty($rentOffer)){
             foreach($rentOffer as $roffer){
-                 Property::where('id',$soffer->property_id)->update(['status'=>config('constant.property_status.Available')]);
+                Property::where('id',$roffer->property_id)->update(['status'=>config('constant.inverse_property_status.Available')]);
                  //update sale offer
                  RentOffer::where('id',$roffer->id)->update(['status'=>config('constant.inverse_rent_offer_status.user_deleted')]);
              }
             }
-
             $this->users->delete($user);
             \DB::commit();
            

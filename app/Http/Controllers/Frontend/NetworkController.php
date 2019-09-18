@@ -171,7 +171,7 @@ class NetworkController extends Controller
     {
         if (Auth::check()) {
 
-            $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->has('request_to_user')->with(['request_from_user' => function($query) {
+            $requests = Network::where('to_user_id', Auth::id())->where('status', 0)->has('request_from_user')->with(['request_from_user' => function($query) {
                             $query->with('user_profile', 'business_profile');
                         }])->paginate(config('constant.common_pagination'));
 

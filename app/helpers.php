@@ -345,7 +345,7 @@ if (!function_exists('homeRoute')) {
         if ($partners) {
             $partners    = explode(',', $partners);
             $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->get();
-//        echo'<pre>';print_r($allPartners);die;
+//          echo'<pre>';print_r($allPartners);die;
             foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
             }
@@ -374,7 +374,7 @@ if (!function_exists('homeRoute')) {
 //    Used in signature common file as we have the condition that user has changed the signatures so will pass the offer id
     function getOfferPartnerProfile($partner = null,$offer_id,$getName='')
     {
-	$offerPartner = App\Models\Access\User\User::where('id', $partner)->with(['user_profile', 'business_profile', 'rentSignature'=>function($query)use($offer_id,$partner){$query->where('offer_id', $offer_id)->where('user_id', $partner)->first();},'signature' => function($query) use($offer_id,$partner) {
+	$offerPartner = App\Models\Access\User\User::where('id', $partner)->withTrashed()->with(['user_profile', 'business_profile', 'rentSignature'=>function($query)use($offer_id,$partner){$query->where('offer_id', $offer_id)->where('user_id', $partner)->first();},'signature' => function($query) use($offer_id,$partner) {
                                         $query->where('offer_id', $offer_id)
                                                ->where('user_id', $partner)->first();
                                     }])->first();

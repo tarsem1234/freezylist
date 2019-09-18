@@ -1044,8 +1044,8 @@ class OfferController extends Controller {
     public function acceptCounterOffer($id, $propertyType) {
 	if (!empty($id) && !empty($propertyType)) {
 	    if ($propertyType == config('constant.inverse_property_type.Rent')) {
-		$rentOffer = $this->_findRentCounterOffer($id);
-
+		$rentOffer = $this->_findRentCounterOffer($id);	
+		
 		if (!empty($rentOffer)) {
 		    If (RentOffer::where('id', $id)->update(['status' => config('constant.inverse_rent_offer_status.accepted')]) &&
 				    CounterRentOffer::where('id', $rentOffer->rent_counter_offers[0]->id)
@@ -1057,6 +1057,7 @@ class OfferController extends Controller {
 			    $profile = getPartnerProfile($rentOffer->buyer_id);
 			}
 			$this->_offerAcceptedEmail($rentOffer, $profile, $propertyType);
+			Property::where('id', $rentOffer->property->id)->update(['status' => config('constant.inverse_property_status.In Progress')]);
 			if ($rentOffer->buyer_id == Auth::id()) {
 			    return redirect()->back()->withFlashMessage('Offer accepted successfully.');
 			}
@@ -1078,7 +1079,7 @@ class OfferController extends Controller {
 			} else {
 			    $profile = getPartnerProfile($saleOffer->sender_id);
 			}
-
+			Property::where('id', $saleOffer->property->id)->update(['status' => config('constant.inverse_property_status.In Progress')]);
 			$this->_offerAcceptedEmail($saleOffer, $profile, $propertyType);
 			if ($saleOffer->owner_id == Auth::id()) {
 			    return redirect()->route('frontend.contractTools')->withFlashMessage('Offer accepted successfully.');
