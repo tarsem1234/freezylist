@@ -489,7 +489,7 @@ function getFullName($user = null)
 
 function getFirstLastName($user = null)
 {
-    $user = $user ?? Auth::User();
+    $user = !empty($user) ? Auth::User():'';
     if (isset($user->user_profile)) {
         $name = $user->user_profile->first_name.' '.$user->user_profile->last_name;
     } elseif ($user->business_profile) {

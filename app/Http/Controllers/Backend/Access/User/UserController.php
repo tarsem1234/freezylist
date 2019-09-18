@@ -315,5 +315,3 @@ class UserController extends Controller
         return redirect()->back()->withFlashSuccess(trans('alerts.backend.users.deleted'));
     }
 }
-
-}
