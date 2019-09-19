@@ -279,7 +279,16 @@ class PdfController extends Controller
 //                            ->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
 		    },'sale_counter_offers','property'=>function($query){
 			$query->withTrashed();
-		    }])->first();
+            },
+            'seller' => function($sellerQuery) {
+                $sellerQuery->with('user_profile', 'business_profile');
+                $sellerQuery->withTrashed();
+            },
+            'buyer' => function($buyerQuery) {
+                $buyerQuery->with('user_profile', 'business_profile');
+                $buyerQuery->withTrashed();
+            },
+            ])->first();
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
@@ -320,14 +329,14 @@ class PdfController extends Controller
 //			dd($property);
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
-            $pdf = PDF::loadView('pdf.rent_agreement_sign', compact('property', 'offer','type','signature'))
-                ->setOption('margin-top', '40mm')
-                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-                ->setPaper('A4', 'portrait')
-                ->setOption('header-html', $headerHtml)
-                ->setOption('footer-html', $footerHtml)
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
+            $pdf = PDF::loadView('pdf.rent_agreement_sign', compact('property', 'offer','type','signature'));
+                // ->setOption('margin-top', '40mm')
+                // ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
+                // ->setPaper('A4', 'portrait')
+                // ->setOption('header-html', $headerHtml)
+                // ->setOption('footer-html', $footerHtml)
+                // ->setOption("footer-right", "Page [page] of [topage]")
+                // ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
             return $pdf->stream('rent_agreement_signatures.pdf');
         }
         return redirect()->back();
@@ -354,15 +363,15 @@ class PdfController extends Controller
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
-            $pdf = PDF::loadView('pdf.property_disclosure_rent_sign', compact('property', 'diffInYears', 'offer','type'))
-                ->setOption('margin-top', '40mm')
-                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-                ->setPaper('A4', 'portrait')
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('header-html', $headerHtml)
-                ->setOption('footer-html', $footerHtml)
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
+            $pdf = PDF::loadView('pdf.property_disclosure_rent_sign', compact('property', 'diffInYears', 'offer','type'));
+                // ->setOption('margin-top', '40mm')
+                // ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
+                // ->setPaper('A4', 'portrait')
+                // ->setOption("footer-right", "Page [page] of [topage]")
+                // ->setOption('header-html', $headerHtml)
+                // ->setOption('footer-html', $footerHtml)
+                // ->setOption("footer-right", "Page [page] of [topage]")
+                // ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
             return $pdf->stream('property_disclosure_signatures.pdf');
         }
         return redirect()->back();
@@ -386,14 +395,14 @@ class PdfController extends Controller
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
-            $pdf = PDF::loadView('pdf.lead_based_rent_sign', compact('property', 'offer','signature','type'))
-                ->setOption('margin-top', '40mm')
-                ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
-                ->setPaper('A4', 'portrait')
-                ->setOption('header-html', $headerHtml)
-                ->setOption('footer-html', $footerHtml)
-                ->setOption("footer-right", "Page [page] of [topage]")
-                ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
+            $pdf = PDF::loadView('pdf.lead_based_rent_sign', compact('property', 'offer','signature','type'));
+                // ->setOption('margin-top', '40mm')
+                // ->setOption('margin-bottom', '20mm', 'margin-top', '20mm')
+                // ->setPaper('A4', 'portrait')
+                // ->setOption('header-html', $headerHtml)
+                // ->setOption('footer-html', $footerHtml)
+                // ->setOption("footer-right", "Page [page] of [topage]")
+                // ->setOption('user-style-sheet', 'resources/assets/sass/frontend/common.scss');
 
             return $pdf->stream('lead_based_signatures.pdf');
         }

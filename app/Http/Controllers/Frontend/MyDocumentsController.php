@@ -450,12 +450,14 @@ $this->_setSession($sentDocuments);
                             ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
                                     $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'buyerQuestionnaire',
-//                                'seller' => function($sellerQuery) {
-//                                    $sellerQuery->with('user_profile', 'business_profile');
-//                                },
-//                                'buyer' => function($buyerQuery) {
-//                                    $buyerQuery->with('user_profile', 'business_profile');
-//                                },
+                               'seller' => function($sellerQuery) {
+                                   $sellerQuery->with('user_profile', 'business_profile');
+                                   $sellerQuery->withTrashed();
+                               },
+                               'buyer' => function($buyerQuery) {
+                                   $buyerQuery->with('user_profile', 'business_profile');
+                                   $buyerQuery->withTrashed();
+                               },
                                 'sale_counter_offers' => function($query) {
                                     $query->latest();
                                 }, 'saleAgreement'])->first();
@@ -510,8 +512,16 @@ $this->_setSession($sentDocuments);
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                            ->with(['buyer.user_profile', 'buyer.business_profile', 'seller.user_profile',
-                                'seller.business_profile', 'propertyConditional'])->first();
+                            ->with(['buyer.user_profile'=>function($query){
+                                $query->withTrashed();
+                            }, 'buyer.business_profile'=>function($query){
+                                $query->withTrashed();
+                            }, 'seller.user_profile'=>function($query){
+                                $query->withTrashed();
+                            },
+                            'seller.business_profile'=>function($query){
+                                    $query->withTrashed();
+                                }, 'propertyConditional'])->first();
         }
         return view('frontend.contract_tools.document.document_advisory_to_buyers_and_sellers', compact('offer'));
     }
@@ -540,8 +550,16 @@ $this->_setSession($sentDocuments);
                         ->with('saleOffer')->first();
 
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
-                        ->with(['saleOffer.seller.user_profile', 'saleOffer.seller.business_profile',
-                            'saleOffer.buyer.user_profile', 'saleOffer.buyer.business_profile',
+                        ->with(['saleOffer.seller.user_profile'=>function($query){
+                            $query->withTrashed();
+                        }, 'saleOffer.seller.business_profile'=>function($query){
+                            $query->withTrashed();
+                        },
+                            'saleOffer.buyer.user_profile'=>function($query){
+                                $query->withTrashed();
+                            }, 'saleOffer.buyer.business_profile'=>function($query){
+                                $query->withTrashed();
+                            },
                             'saleOffer.propertyConditional'])->first();
         $currentDate = date('Y-m-d');
         $days = null;

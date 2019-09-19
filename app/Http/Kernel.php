@@ -69,6 +69,7 @@ class Kernel extends HttpKernel
         'timeout' => \App\Http\Middleware\SessionTimeout::class,
         'checkOfferValues' => \App\Http\Middleware\CheckSessionHasOfferValues::class,
         'checkSignatureValues'    => \App\Http\Middleware\CheckSessionHasOfferSignature::class,
+        'checkDeletedUserOffer'    => \App\Http\Middleware\CheckDeletedUserHasOffer::class,
         'checkPropertyId'    => \App\Http\Middleware\CheckSessionHasOfferPropertyId::class,
         'OnlyUsers'    => \App\Http\Middleware\OnlyUsers::class,
 

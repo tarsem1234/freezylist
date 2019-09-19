@@ -84,26 +84,27 @@
                     </tbody>
                 </table>
                 <div class="bottom_btns pull-right">
-                    @if($signButton == TRUE)
+                    @if($signButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <a href="{{route('frontend.sdSummaryKeyTermsForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                     @endif
 
-                    @if(!empty($message))
+                    @if(!empty($message) && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                     @endif
 
-                    @if($showContractToolsButton == TRUE)
+                    @if($showContractToolsButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                     <a href="{{route('frontend.questionSetForBuyer')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                     @endif
 
                     @if($downloadButton == TRUE)
                     <a href="{{route('frontend.receivedDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                     @endif
-
-                    <a href="{{route('frontend.sent.offers')}}" type="button" class="btn btn-default mar-left">Back</a>
+                    @if($offer->status==config('constant.inverse_rent_offer_status.user_deleted') || !empty($offer->buyer->deleted_at) && $downloadButton == FALSE) 
+                            <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
+                    @endif
+                    <a href="{{route('frontend.sent.offers','#Sale')}}" type="button" class="btn btn-default mar-left">Back</a>
                     <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
                     <div class="" id="mymessagesviewreply-box date-box">
-
                     <table>
                         <tbody>
                             <?php

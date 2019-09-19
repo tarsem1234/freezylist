@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Middleware;
 
 use Closure;
@@ -14,7 +13,7 @@ class CheckSessionHasOfferValues
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle($request, Closure $next) 
     {
         if(!Session::get('OFFER')){
             return redirect()->route('frontend.recieved.offers');

@@ -38,7 +38,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div> <h4>Received From : {{ isset($offer->buyer->business_profile->company_name) ? $offer->buyer->business_profile->company_name : (isset($offer->buyer->user_profile->full_name) ? $offer->buyer->user_profile->first_name .' '. $offer->buyer->user_profile->last_name:"N.A.") }}</h4></div>
+                <div> <h4>Received From : {{!empty($offer->buyer) ? getFullName($offer->buyer):'NA'}}</h4></div>
                 <div id="mymessagesviewreply-box">
                     <div>
                         <table class="summary">
@@ -118,27 +118,29 @@
                         </div>
                         @endif
                         <div  class="bottom_btns pull-right mr-top">
-
-                            @if($signButton == TRUE)
+                            @if($signButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                             <a href="{{route('frontend.sdSummaryKeyTermsForSeller')}}"> <button type="button" class="btn btn-default related_listing mar-left">Sign Documents</button></a>
                             @endif
 
-                            @if(!empty($message))
+                            @if(!empty($message) && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                             <p class="pull-left text-danger offer-wait-msg">{{$message}}</p>
                             @endif
 
-                            @if($showContractToolsButton == TRUE)
+                            @if($showContractToolsButton == TRUE && $offer->status!=config('constant.inverse_rent_offer_status.user_deleted'))
                             <a href="{{route('frontend.questionsSetForSeller')}}"> <button type="button" class="btn btn-default related_listing mar-left">Contract Tools</button></a>
                             @endif
 
                             @if($downloadButton == TRUE)
                             <a href="{{route('frontend.sentDocumentDetailsSale',['offer_id'=> $offer->id,'type'=> $offer->property->property_type])}}"> <button type="button" class="btn btn-default related_listing mar-left">Download Document</button></a>
                             @endif
-
+                            @if($offer->status==config('constant.inverse_rent_offer_status.user_deleted') || !empty($offer->buyer->deleted_at) && $downloadButton == FALSE) 
+                            <p class="pull-left text-danger offer-wait-msg">You can't continue the offer , As one of the party in this offer has deleted/deactivated their account.</p>
+                            @endif
+                       
                             <a href="{{route('frontend.recieved.offers')}}" type="button" class="btn btn-default submit mar-left">Back</a>
                             <a href="{{route('frontend.propertyDetails',$offer->property->id)}}" type="button" class="btn btn-default related_listing mar-left">Related Listing</a>
 
-                            @if ($showOfferAceeptRejectButton == TRUE) 
+                            @if ($showOfferAceeptRejectButton == TRUE && empty($offer->buyer->deleted_at)) 
 
                             <button type="button" data-toggle="modal" data-target="#confirm-accept-{{$offer->id}}" class="btn btn-default mar-left">Accept</button>
 
@@ -241,9 +243,8 @@
                             </div>
                             {{Form::close()}}
                         </div>
+                       
                         @endif
-
-
                         <div class="" id="mymessagesviewreply-box date-box">
                             <div>
                                 <table>
