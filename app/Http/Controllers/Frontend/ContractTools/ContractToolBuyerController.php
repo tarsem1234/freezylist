@@ -591,12 +591,11 @@ class ContractToolBuyerController extends Controller {
                 $signed = false;
                 foreach ($offer->signatures as $signature) {
                     if ($signature->user_id == $partner &&
-                            $signature- >signature_type == config('constant.inverse_signature_type.sale agreement')) {
+                            $signature->signature_type == config('constant.inverse_signature_type.sale agreement')) {
                         $count++;
                         $signed = true;
                     }
                 }
-
                 if (($partnerProfile->user_profile || $partnerProfile->business_profile) && !$signed) {
                     $to = $partnerProfile->email;
                     $userName = !empty($partnerProfile->signature['fullname']) ? $partnerProfile->signature['fullname'] : getFullName($partnerProfile);
