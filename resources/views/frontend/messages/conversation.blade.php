@@ -40,7 +40,7 @@
                                         <div class="text text-success">Start conversation</div>
                                         @endforelse
                                     </div>
-                                    @if(empty($fromUser->deleted_at) && empty($network->deleted_at))
+                                    @if(empty($fromUser->deleted_at) && !empty($fromUser->status) && empty($network->deleted_at))
                                     <div class="panel-footer">
                                         <div class="">
                                             <div class="text-box">
@@ -49,7 +49,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    @elseif(!empty($fromUser->deleted_at))
+                                    @elseif(!empty($fromUser->deleted_at) || empty($fromUser->status))
                                     <div class="">
                                        <h4 class="no-data">Unable to chat with user as the user is not exist. </h4>
                                      </div>

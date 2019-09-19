@@ -77,7 +77,8 @@ class MessageController extends Controller
             $network = Network::where(function ($query) use($id){
                 $query->where('from_user_id', $id)->where('to_user_id', Auth::id());
                 $query->orWhere('from_user_id', Auth::id())->where('to_user_id', $id);
-            })->withTrashed()->latest();
+            })->withTrashed()->latest()->first();
+            
             
   
             foreach ($messages as $message) {

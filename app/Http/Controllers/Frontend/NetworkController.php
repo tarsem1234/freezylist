@@ -102,10 +102,14 @@ class NetworkController extends Controller
         $allAssociates = Network::where(function($query) {
                     $query->where(function($subQuery) {
                         $subQuery->where('from_user_id', Auth::id())
-                        ->has('request_to_user');
+                        ->whereHas('request_to_user',function($query){
+                            $query->where('status',1);
+                        });
                     })->orWhere(function($subQuery) {
                         $subQuery->where('to_user_id', Auth::id())
-                        ->has('request_from_user');
+                        ->whereHas('request_from_user',function($query){
+                            $query->where('status',1);
+                        });
                     });
                 })
                 ->where('status', config('constant.inverse_network_request.accepted'))
@@ -134,7 +138,6 @@ class NetworkController extends Controller
                             $query->where('from_user_id', $id)
                                     ->where('to_user_id', Auth::id());
                         })->first();
-
                 $userRating = $user->ratings()->where('from_user_id', Auth::id())->first();
                 $recommended = Recommendation::where(['user_id' => $id, 'from_user_id' => Auth::id()])->first();
                 $recommendations = Recommendation::where(['user_id' => $id])->get()->count();
@@ -183,7 +186,6 @@ class NetworkController extends Controller
     public function sentRequests()
     {
         if (Auth::check()) {
-            \DB::enableQueryLog();
             $requests = Network::where('from_user_id', Auth::id())->where('status', 0)->has('request_to_user')->with(['request_to_user' => function($query) {
                             $query->with('user_profile', 'business_profile');
                         }])->paginate(config('constant.common_pagination'));

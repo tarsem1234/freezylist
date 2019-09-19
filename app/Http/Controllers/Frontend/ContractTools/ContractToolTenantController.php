@@ -240,7 +240,6 @@ class ContractToolTenantController extends Controller
 
     public function thankyouLeaseAgreementTenant()
     {
-        
         $offerArray           = Session::get('OFFER');
         $sender               = getFullName(Auth::user());
         $existedRentAgreement = RentAgreement::where('rent_offer_id',
@@ -250,7 +249,6 @@ class ContractToolTenantController extends Controller
                     }, 'offer.landlord', 'offer.tenant', 'offer.landlordQuestionnaire','offer.property'=>function($subquery){
 		    $subquery->withTrashed();
 		}])->first();
-//                    dd($existedRentAgreement);
         if($existedRentAgreement){
             if (count($existedRentAgreement->propertyContractUserAddresses) > 0) {
     //            $this->_forgetPropertyOffer();
@@ -320,14 +318,17 @@ class ContractToolTenantController extends Controller
     public function sdSummaryKeyTermsForTenant(Request $request)
     {
         $offerSession = Session::get('OFFER');
-        $offer        = RentOffer::where('id', $offerSession['offer_id'])
-		->with(['property'=>function($query){
-		    $query->withTrashed();
-		  },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
+        $offer = RentOffer::where('id', $offerSession['offer_id'])
+                ->where('buyer_id', Auth::id())
+		->with(['property'=>function($subquery){
+		    $subquery->withTrashed();
+		},'property.propertyConditionDisclaimer' => function($propertyCondDis) {
                         $propertyCondDis->select('property_id',
                             'best_knowledge_explain', 'partb_details',
                             'partc_details');
-                    }, 'tenantQuestionnaire', 'landlordQuestionnaire',
+                    }, 'tenantQuestionnaire'=>function($query){
+                            $query->latest();
+                    }, 'landlordQuestionnaire',
                     'landlord' => function($sellerQuery) {
                         $sellerQuery->with('user_profile', 'business_profile');
                     }, 'tenant' => function($buyerQuery) {

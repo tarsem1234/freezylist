@@ -429,13 +429,17 @@ function receivedRequestCount()
 
 function totalAssociatesCount()
 {
-    return Network::where(function($query) {
+    return  Network::where(function($query) {
         $query->where(function($subQuery) {
             $subQuery->where('from_user_id', Auth::id())
-            ->has('request_to_user');
+            ->whereHas('request_to_user',function($query){
+                $query->where('status',1);
+            });
         })->orWhere(function($subQuery) {
             $subQuery->where('to_user_id', Auth::id())
-            ->has('request_from_user');
+            ->whereHas('request_from_user',function($query){
+                $query->where('status',1);
+            });
         });
     })
     ->where('status', config('constant.inverse_network_request.accepted'))
