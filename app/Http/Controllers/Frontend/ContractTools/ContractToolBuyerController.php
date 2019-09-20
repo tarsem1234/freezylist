@@ -44,7 +44,6 @@ class ContractToolBuyerController extends Controller {
     public function storeQuestionSetForBuyer(BuyerQuestionnaireRequest $request, $id = NULL) {
         $offerArray = Session::get('OFFER');
         $data = $request->all();
-
         $buyerQuestion = BuyerQuestionnaire::where('offer_id', $offerArray['offer_id'])
                         ->where('user_id', Auth::id())->first();
 
@@ -82,6 +81,9 @@ class ContractToolBuyerController extends Controller {
                 $buyerQuestionnaire->partners = $data['select-email'][0];
             }
         }
+        else{
+            $buyerQuestionnaire->partners = '';
+        }
         if ($buyerQuestionnaire->save()) {
             return redirect()->route('frontend.thankYouToBuyerForAnswer');
         }
@@ -94,13 +96,13 @@ class ContractToolBuyerController extends Controller {
         $buyerQuestionnaire['set_specific_date'] = $data['set_specific_date'];
         $buyerQuestionnaire['addendum'] = $data['addendum'];
         $buyerQuestionnaire['joint_cowners'] = $data['add_signer'];
+        $buyerQuestionnaire['partners'] = null;
         if ($data['addendum'] == config('constant.inverse_common_yes_no.Yes')) {
             $buyerQuestionnaire['close_date'] = $data['close_date'];
         }
         if ($data['set_specific_date'] == config('constant.inverse_common_yes_no.Yes')) {
             $buyerQuestionnaire['date_of_expiry'] = $data['date_of_expiry'];
         }
-
         if ($data['add_signer'] == config('constant.inverse_common_yes_no.Yes')) {
             if (isset($data['select-email']) && count($data['select-email']) > 1) {
                 $emailIds = implode(",", $data['select-email']);
@@ -109,6 +111,7 @@ class ContractToolBuyerController extends Controller {
                 $buyerQuestionnaire['partners'] = $data['select-email'][0];
             }
         }
+
         if (BuyerQuestionnaire::where('id', $id)->update($buyerQuestionnaire)) {
 
             return redirect()->route('frontend.thankYouToBuyerForAnswer');

@@ -345,12 +345,10 @@ if (!function_exists('homeRoute')) {
         if ($partners) {
             $partners    = explode(',', $partners);
             $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->get();
-//          echo'<pre>';print_r($allPartners);die;
             foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
             }
             $names = implode(',', $partnersName);
-
             return $names;
         }
     }
@@ -477,7 +475,6 @@ function getFullName($user = null)
     $middleName = !empty($user->user_profile->middle_name) ? ' '.$user->user_profile->middle_name:'';
     $lastName = !empty($user->user_profile->last_name) ? ' '.$user->user_profile->last_name:'';
     $fullName = $firstName.$middleName.$lastName;
-    $user = !empty($user) ? Auth::User():'';
     if(!empty($fullName)){
 	$name = $fullName;
     }

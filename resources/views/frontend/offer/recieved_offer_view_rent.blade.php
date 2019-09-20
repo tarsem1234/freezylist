@@ -27,7 +27,7 @@
     <div class="container">
         <div class="row">
         <div class="col-lg-12">
-            <div> <h4>Received From : {{ isset($offer->tenant->business_profile->company_name) ? $offer->tenant->business_profile->company_name : (isset($offer->tenant->user_profile->full_name) ? $offer->tenant->user_profile->first_nane .' '.$offer->tenant->user_profile->last_nane :"N.A.") }}</h4></div>
+        <div> <h4>Received From : {{!empty($offer->tenant) ? getFullName($offer->tenant):'NA'}}</h4></div>
             <div id="mymessagesviewreply-box">
                 <div>
                     <table class="summary">
