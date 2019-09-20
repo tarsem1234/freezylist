@@ -82,7 +82,7 @@ class ContractToolBuyerController extends Controller {
             }
         }
         else{
-            $buyerQuestionnaire->partners = '';
+            $buyerQuestionnaire->partners = null;
         }
         if ($buyerQuestionnaire->save()) {
             return redirect()->route('frontend.thankYouToBuyerForAnswer');
@@ -1091,6 +1091,7 @@ class ContractToolBuyerController extends Controller {
                         $query->select('property_id', 'image');
                     }, 'additional_information', 'saleOffer'
                 ))->where(['id' => $offer->property->id])->withTrashed()->first();
+         
 
         if (!empty($existSignature)) {
 //            dd($existSignature);
@@ -1160,7 +1161,6 @@ class ContractToolBuyerController extends Controller {
                     $getImagesData = $getPropertyData->images;
                     $getAdditionalData = $getPropertyData->additional_information;
                     $disclosureData = $getPropertyData->disclosure;
-
                     // save data in property architecture and property images conditional data table for backup purpose
                     $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
                     $propertyArchitecture->property_id = $propertyData->id;
@@ -1184,7 +1184,7 @@ class ContractToolBuyerController extends Controller {
                         $propertyConditionDisclaimer = new \App\Models\PropertyDisclaimerConditionalData();
 
                         $propertyConditionDisclaimer->property_id = $propertyData->id;
-                        $propertyConditionDisclaimer->user_id = $disclosureData['user_id'];
+                        $propertyConditionDisclaimer->user_id = Auth::id();
                         $propertyConditionDisclaimer->property_age = $disclosureData['property_age'];
                         $propertyConditionDisclaimer->date_added = $disclosureData['date_added'];
                         $propertyConditionDisclaimer->occupy = $disclosureData['occupy'];
