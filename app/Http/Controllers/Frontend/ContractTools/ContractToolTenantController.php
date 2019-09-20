@@ -64,8 +64,10 @@ class ContractToolTenantController extends Controller
     {
         $offerSession = Session::get('OFFER');
         $data         = $request->all();
-        if ($request->id && TenantQuestionnaire::where('id', $request->id)->where('user_id',
-                Auth::id())) {
+        $tenantQuestion = TenantQuestionnaire::where('rent_offer_id', $offerSession['offer_id'])
+                        ->where('user_id', Auth::id())->first();
+
+        if (!empty($tenantQuestion)) {
             return $this->_updateTenantQue($data, $offerSession);
         }
         $tenantQuestionnaire                = new TenantQuestionnaire;
