@@ -11,10 +11,10 @@ class PropertyConditionalData extends Model
     protected $table = "property_conditional_data";
     //
     public function architechture() {
-        return $this->hasOne('App\Models\PropertyArchitectureConditionalData', 'property_id');
+        return $this->hasOne('App\Models\PropertyArchitectureConditionalData', 'property_conditional_id');
     }
      public function disclosure() {
-        return $this->hasOne('App\Models\PropertyDisclaimerConditionalData','property_id');
+        return $this->hasOne('App\Models\PropertyDisclaimerConditionalData','property_conditional_id');
     }
 //     public function propertyConditionDisclaimer() {
 //        return $this->hasOne('App\Models\PropertyDisclaimerConditionalData', 'property_id');
