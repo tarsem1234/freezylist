@@ -285,10 +285,9 @@
     });
      /*add_signers_contract_sale_buyer*/
 
-     $("#question-signer-tenant-submit").click(function () {
+     $("#question-signer-tenant-submit").click(function () { 
         if ($("#joint_cownersyes").is(":checked")) {
          if($("#select-email option:selected" ).text()=='' || $( "#select-email" ).hasClass( "error" )){
-            console.log('here');
             $('#select-email-error').text('This field is required');
             $('#select-email-error').show();
          }
@@ -462,7 +461,7 @@
             }
 
         });
-        $('.select_custom').select2();
+        //$('.select_custom').select2();
         var custom_county = $('#custom_county').val();
         $('#select2-county-container').prop('title', custom_county);
         $('#select2-county-container').html(custom_county);
