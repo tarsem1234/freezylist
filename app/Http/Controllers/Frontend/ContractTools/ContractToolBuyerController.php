@@ -1163,7 +1163,7 @@ class ContractToolBuyerController extends Controller {
                     $disclosureData = $getPropertyData->disclosure;
                     // save data in property architecture and property images conditional data table for backup purpose
                     $propertyArchitecture = new \App\Models\PropertyArchitectureConditionalData();
-                    $propertyArchitecture->property_id = $propertyData->id;
+                    $propertyArchitecture->property_conditional_id = $propertyData->id;
                     $propertyArchitecture->school_district_id = $getArchitectureData['school_district_id'];
                     $propertyArchitecture->school_id = $getArchitectureData['school_id'];
                     $propertyArchitecture->home_type = $getArchitectureData['home_type'];
@@ -1183,7 +1183,7 @@ class ContractToolBuyerController extends Controller {
                     if ($propertyArchitecture->save()) {
                         $propertyConditionDisclaimer = new \App\Models\PropertyDisclaimerConditionalData();
 
-                        $propertyConditionDisclaimer->property_id = $propertyData->id;
+                        $propertyConditionDisclaimer->property_conditional_id = $propertyData->id;
                         $propertyConditionDisclaimer->user_id = Auth::id();
                         $propertyConditionDisclaimer->property_age = $disclosureData['property_age'];
                         $propertyConditionDisclaimer->date_added = $disclosureData['date_added'];
