@@ -190,7 +190,7 @@ class PdfController extends Controller
 ////            dd($signature);
             $type='post_closing';
             $property    = PropertyConditionalData::where('property_id', $request->property_id)->where('offer_id',$request->offer_id)
-                    ->with('architechture', 'disclosure', 'images')->withTrashed()->first();
+                    ->with('architechture', 'disclosure')->withTrashed()->first();
             $offer       = SaleOffer::where('id', $request->offer_id)
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
