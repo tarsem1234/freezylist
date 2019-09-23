@@ -130,7 +130,7 @@ class ContractToolBuyerController extends Controller {
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'buyer' => function($buyerQuery) {
@@ -273,7 +273,7 @@ class ContractToolBuyerController extends Controller {
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'buyerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'buyer' => function($buyerQuery) {
@@ -690,7 +690,7 @@ class ContractToolBuyerController extends Controller {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with([
                                 'propertyConditional.disclosure' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire',
                                 'buyerQuestionnaire', 'sale_counter_offers' => function($query) {
                                     $query->latest();
@@ -818,7 +818,7 @@ class ContractToolBuyerController extends Controller {
             if (!empty($signature)) {
                 $offer = SaleOffer::where('id', $offerArray['offer_id'])
                                 ->with(['propertyConditional.architechture', 'propertyConditional.disclosure' => function($propertyCondDis) {
-                                        $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                        $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                     }, 'sellerQuestionnaire', 'signatures' => function($query) use($offerArray) {
                                         $query->where('offer_id', $offerArray['offer_id']);
                                     }, 'sale_counter_offers' => function($query) {
@@ -827,7 +827,7 @@ class ContractToolBuyerController extends Controller {
             } else {
                      $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['property.architechture', 'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'buyer' => function($buyerQuery) {

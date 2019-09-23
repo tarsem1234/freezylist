@@ -768,7 +768,7 @@ class ContractToolSellerController extends Controller {
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['propertyConditional.architechture', 'propertyConditional.disclosure' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'seller' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'signatures' => function($query) use($offerArray) {
@@ -978,7 +978,7 @@ class ContractToolSellerController extends Controller {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with([
                                 'propertyConditional.disclosure' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire',
                                 'buyerQuestionnaire', 'sale_counter_offers' => function($query) {
                                     $query->latest();

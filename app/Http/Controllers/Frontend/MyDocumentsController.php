@@ -448,7 +448,7 @@ $this->_setSession($sentDocuments);
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
                             ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'buyerQuestionnaire',
                                'seller' => function($sellerQuery) {
                                    $sellerQuery->with('user_profile', 'business_profile');
@@ -584,8 +584,7 @@ $this->_setSession($sentDocuments);
 		    ->with(['property'=>function($subquery){
 			$subquery->withTrashed();
 		    },'propertyConditional.disclosure' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id',
-                                'best_knowledge_explain', 'partb_details',
+                            $propertyCondDis->select('best_knowledge_explain', 'partb_details',
                                 'partc_details');
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
@@ -599,7 +598,7 @@ $this->_setSession($sentDocuments);
 			    ->with(['property'=>function($query){
 				$query->withTrashed();
 			    },'property.disclosure' => function($propertyCondDis) {
-                                    $propertyCondDis->select('property_id', 'best_knowledge_explain', 'partb_details', 'partc_details');
+                                    $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'tenant' => function($buyerQuery) {

@@ -124,8 +124,7 @@ class ContractToolLandlordController extends Controller
 		    ->with(['property'=>function($query){
 			$query->withTrashed();
 		    },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id',
-                                'best_knowledge_explain', 'partb_details',
+                            $propertyCondDis->select('best_knowledge_explain', 'partb_details',
                                 'partc_details');
                         }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
                             $sellerQuery->with('user_profile',
@@ -383,8 +382,7 @@ class ContractToolLandlordController extends Controller
 		->with(['property'=>function($subquery){
 		    $subquery->withTrashed();
 		},'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                        $propertyCondDis->select('property_id',
-                            'best_knowledge_explain', 'partb_details',
+                        $propertyCondDis->select('best_knowledge_explain', 'partb_details',
                             'partc_details');
                     }, 'tenantQuestionnaire', 'landlordQuestionnaire',
                     'landlord' => function($sellerQuery) {
@@ -550,8 +548,7 @@ class ContractToolLandlordController extends Controller
                     ->with(['property'=>function($query){
 			$query->withTrashed();
 		    },'propertyConditional.disclosure' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id',
-                                'best_knowledge_explain', 'partb_details',
+                            $propertyCondDis->select('best_knowledge_explain', 'partb_details',
                                 'partc_details');
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
@@ -564,8 +561,7 @@ class ContractToolLandlordController extends Controller
 		    ->with(['property'=>function($query){
 			$query->withTrashed();
 		    },'property.propertyConditionDisclaimer' => function($propertyCondDis) {
-                            $propertyCondDis->select('property_id',
-                                'best_knowledge_explain', 'partb_details',
+                            $propertyCondDis->select('best_knowledge_explain', 'partb_details',
                                 'partc_details');
                         }, 'tenantQuestionnaire','landlordQuestionnaire', 'landlord' => function($sellerQuery) {
                             $sellerQuery->with('user_profile',
