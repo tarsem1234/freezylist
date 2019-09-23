@@ -29,71 +29,77 @@
                   <div class="form-group custom_checkbox_message">
                      <h4 class="first-child">Tenant Signers:</h4>
                      <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
-                     <input type="radio" name="joint_cowners" <?php
-                        if (isset($tenantQuestionnaire) && $tenantQuestionnaire) {
-                            if ($tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
-                                ?>
-                                       checked="checked" <?php
-                                   }
-                               }
-                        ?> id="joint_cownersyes" data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.Yes')}}" aria-required="true" class="valid">
-                     <label for="joint_cownersyes">Yes</label>
-                     <input type="radio" name="joint_cowners" id="joint_cownersno" <?php
-                            if (isset($tenantQuestionnaire) && $tenantQuestionnaire) {
-                                if ($tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
-                                    ?>
-                                        checked="checked" <?php
-                                    }
-                                }
-                            ?>data-rule-required="true" data-msg-required="Please select the option" value="{{config('constant.inverse_common_yes_no.No')}}" aria-required="true" class="valid">
-                     <label for="joint_cownersno">No</label>
-                  </div>
-                  <div id="joint_cowners" style="display: none">
-                     <h5>If Yes, please add your associated tenant(s) as signer(s) to the contract. </h5>
-                     <ul>
-                        <li> Please click "Add Signer(s)" below. </li>
-                        <li> Enter the co-signer's Name. </li>
-                        <li> Enter the co-signer's Email (Please verify the email is correct!)   </li>
-                        <li>Co-Signer check their email for an activation link! </li>
-                     </ul>
-                     <?php
-                        if (isset($tenantQuestionnaire)) {
-                            if (count($tenantQuestionnaire->partners)>0) {
-                                $selectedEmails = explode(',',
-                                    $tenantQuestionnaire->partners);
+                     
+                     <div class="radio-btns">
+                                    <input type="radio" name='joint_cowners' <?php
+                                    if (isset($tenantQuestionnaire) && $tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.Yes')) {
+                                        ?>
+                                               checked="checked" <?php
+                                           }
+                                           ?>  value="{{config('constant.inverse_common_yes_no.Yes')}}" id ='joint_cowners_yes' required>
+                                    <label for="joint_cowners_yes" class='label-yes'>Yes</label>
+                                    <input type="radio" name='joint_cowners' <?php
+                                    if (isset($tenantQuestionnaire) && $tenantQuestionnaire->joint_cowners == config('constant.inverse_common_yes_no.No')) {
+                                        ?>
+                                               checked="checked" <?php
+                                           }
+                                           ?> value="{{config('constant.inverse_common_yes_no.No')}}" id='joint_cowners_no' required>
+                                    <label for="joint_cowners_no" class='label-yes'>No</label>
+                                    <div class="error-validations form-group">
+                                        <label class="error" id="joint_cowners-error" for="joint_cowners"></label>
+                                    </div>
+                                    @if ($errors->has('joint_cowners_no'))
+                                    <div class="alert alert-danger">{{ $errors->first('joint_cowners_no') }}</div>
+                                    @endif
+                                </div>
+                                <div class="show-yes-radio-btn" style="display:none">
+                                    <h4 class="last-child">If Yes, Please add your spouse or co-owner as a signer to the contract:</h4>
+                                    <ul>
+                                        <li>Please click "Add Signer(s)" below.</li>
+                                        <li>Enter the co-signer's Name. </li>
+                                        <li>Enter the co-signer's Email (Please verify the email is correct!)</li>
+                                        <li>Co-Signer check their email for an activation link! </li>
+                                    </ul>
+                                    <h4>Hold ctrl key to select multiple options:</h4>
+                                </div>
+                            </div>
+                            <?php
+                            if (isset($tenantQuestionnaire) && $tenantQuestionnaire->partners) {
+                                $selectedEmails = explode(',', $tenantQuestionnaire->partners);
                             }
-                        }
-                    ?>
-                     <div id="add-signer-step2"  class="ownership-interest-additional-required-signers">
-                        <div class="nested-div">
-                           <h4>Hold ctrl key to select multiple options:</h4>
-                           <div class="select-box-div show-yes-radio-btn">
-                            <select name="select-email[]" id="select-email" multiple="multiple" required>
-                                @if( isset($signers))
-                                @foreach($signers as $signer)
-                                <option value="{{ $signer->invited_users->id }}" <?php if(isset($selectedEmails)){
-                                    foreach($selectedEmails as $email) {
-                                        if($email == $signer->invited_users->id){ ?>
-                                        selected="selected"
-                                <?php }}} ?> >{{ $signer->invited_users->email }}</option>
-                                @endforeach
-                                @elseif( isset($selectedEmails) )
-                                @foreach($selectedEmails as $selectedEmail)
-                                <option value="{{ $selectedEmail }}" selected="selected"><?php echo findSigner($selectedEmail); ?></option>
-                                @endforeach
-                                @endif
-                            </select>
-                           </div>
-                        </div>
-                        <label id="select-email-error" class="error"></label>
-                        <div class="form-group btns-green-blue pull-left first-child">
-                           <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>
-                        </div>
-                     </div>
-                     </div>
-                        <div class="btns-green-blue first-child">
-                            <button type="submit" id="question-signer-tenant-submit" class="button btn btn-blue">Submit</button>
-                        </div><!--</btns-green-blue>-->
+                            ?>
+                            <div class="select-box-div show-yes-radio-btn" style="display:none">
+                                <select name="select-email[]" id="select-email" multiple="multiple" required>
+                                    @if( isset($signers))
+                                    @foreach($signers as $signer)
+                                    <option value="{{ $signer->invited_users->id }}" <?php
+                                    if (isset($selectedEmails)) {
+                                        foreach ($selectedEmails as $email) {
+                                            if ($email == $signer->invited_users->id) {
+                                                ?>
+                                                        selected="selected"
+                                                        <?php
+                                                    }
+                                                }
+                                            }
+                                            ?> >{{ $signer->invited_users->email }}</option>
+                                    @endforeach
+                                    @elseif( isset($selectedEmails) )
+                                    @foreach($selectedEmails as $selectedEmail)
+                                    <option value="{{ $selectedEmail }}" selected="selected"><?php echo findSigner($selectedEmail); ?></option>
+                                    @endforeach
+                                    @endif
+                                </select>
+                                <div class="error-validations form-group para-text">
+                                    <label class="error first-child" id="select-email-error" for="select-email"></label>
+                                </div>
+                                <div class="btns-green-blue add-submit-signers">
+                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>                                   
+                                </div>
+                            </div>
+                            <div class="btns-green-blue">                                    
+                                <button id="question-signer-landlord-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
+                            </div>
                      {{Form::close()}}
                      <div class="add-signers">
                         <div class="add-signers-form" style="display:none;">
@@ -259,24 +265,7 @@
         $('#county').find('option').not(':first').remove();
     });
     $('.select_custom').select2();
-   if ($("#joint_cownersyes").is(":checked")) {
-         $("#joint_cowners").show();
-      }
-   $("input[name='joint_cowners']").click(function () {
-      if ($("#joint_cownersyes").is(":checked")) {
-         $("#joint_cowners").show();
-      } else {
-         $("#joint_cowners").hide();
-      }
-   });
-   $("#joint_cownersno").click(function () {
-        $("#joint_cowners").hide();
-        $('#select-email').val('');
-        $('#select-email-error').text('');
-        $('#name').val('');
-        $('#email').val('');
-        $('.add-signers-form').hide();
-   });
+  
    $(".btn-add-signer").click(function () {
       $(".add-signers-form").toggle();
    });
@@ -285,26 +274,46 @@
     });
      /*add_signers_contract_sale_buyer*/
 
-     $("#question-signer-tenant-submit").click(function () { 
-        if ($("#joint_cownersyes").is(":checked")) {
-         if($("#select-email option:selected" ).text()=='' || $( "#select-email" ).hasClass( "error" )){
-            $('#select-email-error').text('This field is required');
-            $('#select-email-error').show();
-         }
-         else{
-            $('#select-email-error').text('');
-            $('#select-email-error').hide();
-         }
-      }
-       var checkError =  $('#select-email-error').text();
-       if(checkError==''){
-            $("#question-signer-action").submit();
-       }
-       else{
-           return false;
-       }
-    
+     if ($('#joint_cowners_no').is(":checked")) {
+        $(".show-yes-radio-btn").hide();
+        $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
+    }
+
+    $("#question-signer-landlord-submit").click(function () {
+        $("#question-signer-landlord-action").submit();
     });
+
+    $(document).on('click', '.btn-nxt-submit', function () {
+        form = $('#question-signer-landlord-action input, textarea,select');
+        form.validate();
+        if (form.valid() === true) {
+   
+            $("#add-signer-step2").show();
+            if ($('#joint_cowners_yes').is(":checked")) {
+                $(".show-yes-radio-btn").show();
+            }
+        } else {
+            return false;
+        }
+    });
+
+    $("input[name='joint_cowners']").click(function () {
+        if ($("#joint_cowners_yes").is(":checked")) {
+            $(".show-yes-radio-btn").show();
+        } else {
+            $(".show-yes-radio-btn").hide();
+            $('.add-signers-form').hide();
+        }
+    });
+    $("#joint_cowners_no").click(function () {
+        $('#select-email').val('');
+        $('#name').val('');
+        $('#email').val('');
+    });
+
+    
    
      google.maps.event.addDomListener(window, 'load', function () {
         var place_loc = document.getElementById('postal_code');

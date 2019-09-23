@@ -194,7 +194,7 @@ class PdfController extends Controller
             $offer       = SaleOffer::where('id', $request->offer_id)
                     ->with(['property' => function($query) {
                             $query->select('id', 'lead_based', 'lead_based_report', 'user_id');
-			    $queyr->withTrashed();
+			    $query->withTrashed();
                         }, 'signatures' => function($query) use($request) {
                             $query->where('offer_id', $request->offer_id);
 //                            ->where('signature_type', config('constant.inverse_signature_type.post closing occupancy agreement'));
