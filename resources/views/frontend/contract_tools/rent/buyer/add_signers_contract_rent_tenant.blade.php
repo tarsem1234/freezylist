@@ -7,6 +7,11 @@
 <style>
    .select2-container {
     width: 100% !important;
+
+}
+select[multiple], select[size] {
+    height: auto;
+    width: 100%;
 }
 </style>
 <div class="container purchase-sale-agreement-review contract-tools-seller-common register-page">
@@ -298,7 +303,9 @@
             return false;
         }
     });
-
+    if ($("#joint_cowners_yes").is(":checked")) {
+            $(".show-yes-radio-btn").show();
+        } 
     $("input[name='joint_cowners']").click(function () {
         if ($("#joint_cowners_yes").is(":checked")) {
             $(".show-yes-radio-btn").show();
@@ -313,7 +320,7 @@
         $('#email').val('');
     });
 
-    
+
    
      google.maps.event.addDomListener(window, 'load', function () {
         var place_loc = document.getElementById('postal_code');
