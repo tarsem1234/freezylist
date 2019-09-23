@@ -31,7 +31,16 @@ class MyDocumentsController extends Controller {
 //                        ->where('buyer_signature', 1)->where('seller_signature', 1)
 		->with(['property'=>function($query){
 		    $query->withTrashed();
-		},'sale_counter_offers' => function($query) {
+        },
+        'seller' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        'buyer' => function($buyerQuery) {
+            $buyerQuery->with('user_profile', 'business_profile');
+            $buyerQuery->withTrashed();
+        },
+        'sale_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
@@ -58,7 +67,15 @@ class MyDocumentsController extends Controller {
 //                        ->where('buyer_signature', 1)->where('seller_signature', 1)
                 ->with(['property'=>function($query){
 		    $query->withTrashed();
-		},'sale_counter_offers' => function($query) {
+        },'seller' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        'buyer' => function($buyerQuery) {
+            $buyerQuery->with('user_profile', 'business_profile');
+            $buyerQuery->withTrashed();
+        },
+        'sale_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
