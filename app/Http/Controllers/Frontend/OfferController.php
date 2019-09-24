@@ -316,7 +316,11 @@ class OfferController extends Controller {
 		    'rentSignatures' => function($signQuery) {
 			$signQuery->where('user_id', Auth::id())
 				->where('signature_type', config('constant.inverse_signature_type_rent.rent agreement'));
-		    },
+			},
+			'property_owner_user' => function($sellerQuery) {
+				$sellerQuery->with('user_profile', 'business_profile');
+				$sellerQuery->withTrashed();
+			},
 		    'landlord' => function($landlordQuery) {
 			$landlordQuery->select('id', 'email', 'phone_no','deleted_at','status')->withTrashed()
 				->with(['user_profile', 'business_profile']);
@@ -429,7 +433,12 @@ class OfferController extends Controller {
 		    }, 'signatures' => function($signQuery) {
 			$signQuery->where('user_id', Auth::id())
 				->where('signature_type', config('constant.inverse_signature_type.sale agreement'));
-		    }, 'seller' => function($sellerQuery) {
+			}, 
+			'property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+			'seller' => function($sellerQuery) {
 			$sellerQuery->select('id', 'email')
 				->with(['user_profile', 'business_profile']);
 		    }])->first();
@@ -546,7 +555,11 @@ class OfferController extends Controller {
 			$signQuery->where('user_id', Auth::id())
 				->where('offer_id', $offer_id);
 //                                ->where('affix_status', 1);
-		    },
+			},
+			'property_owner_user' => function($sellerQuery) {
+				$sellerQuery->with('user_profile', 'business_profile');
+				$sellerQuery->withTrashed();
+			},
 		    'buyer' => function($buyerQuery) use($offer_id) {
 			$buyerQuery->select('id', 'email','phone_no','deleted_at')->withTrashed()
 				->with(['user_profile', 'business_profile'])
@@ -654,7 +667,12 @@ class OfferController extends Controller {
 		    }, 'rentSignatures' => function($signQuery) use($offer_id) {
 			$signQuery->where('user_id', Auth::id())
 				->where('offer_id', $offer_id);
-		    }, 'tenant' => function($buyerQuery) use($offer_id) {
+			},
+			'property_owner_user' => function($sellerQuery) {
+				$sellerQuery->with('user_profile', 'business_profile');
+				$sellerQuery->withTrashed();
+			},
+			'tenant' => function($buyerQuery) use($offer_id) {
 			$buyerQuery->select('id', 'email','phone_no','deleted_at')->withTrashed()
 				->with(['user_profile', 'business_profile'])
 				->withCount(['RentSignature' => function($buyserSignQuery) use($offer_id) {
