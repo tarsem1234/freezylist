@@ -32,18 +32,14 @@ class MyDocumentsController extends Controller {
 		->with(['property'=>function($query){
 		    $query->withTrashed();
         },
-        'seller' => function($sellerQuery) {
+        'property_owner_user' => function($sellerQuery) {
             $sellerQuery->with('user_profile', 'business_profile');
             $sellerQuery->withTrashed();
         },
-        'buyer' => function($buyerQuery) {
-            $buyerQuery->with('user_profile', 'business_profile');
-            $buyerQuery->withTrashed();
-        },
         'sale_counter_offers' => function($query) {
                                 $query->latest();
-                            }])
-                ->get();
+        }])
+        ->get();
                             
         $rentOffers = RentOffer::where('buyer_id', Auth::id())->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Rent'));
@@ -52,7 +48,12 @@ class MyDocumentsController extends Controller {
 //                        ->where('landlord_signature', 1)->where('tenant_signature', 1)
                 ->with(['property'=>function($query){
 		    $query->withTrashed();
-		},'rent_counter_offers' => function($query) {
+        },
+        'property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        'rent_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
@@ -67,35 +68,32 @@ class MyDocumentsController extends Controller {
 //                        ->where('buyer_signature', 1)->where('seller_signature', 1)
                 ->with(['property'=>function($query){
 		    $query->withTrashed();
-        },'seller' => function($sellerQuery) {
+        },
+        'property_sender_user' => function($sellerQuery) {
             $sellerQuery->with('user_profile', 'business_profile');
             $sellerQuery->withTrashed();
-        },
-        'buyer' => function($buyerQuery) {
-            $buyerQuery->with('user_profile', 'business_profile');
-            $buyerQuery->withTrashed();
         },
         'sale_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
-//			    \DB::enableQueryLog();
         $rentOffers = RentOffer::where(function($query) {
-                    $query->orWhere('buyer_id', Auth::id())->orWhere('owner_id', Auth::id());
+                    $query->where('owner_id', Auth::id());
                 })->latest()->whereHas('rentAgreement')->whereHas('property', function($type) {
                     $type->where('property_type', config('constant.inverse_property_type.Rent'));
 		       $type->withTrashed();
                 })
 		->with(['property'=>function($query){
 		    $query->withTrashed();
-		},'property.architechture','rent_counter_offers' => function($query) {
+        },
+        'sent_offer_user'=>function($query){
+            $query->with('user_profile', 'business_profile');
+            $query->withTrashed();
+        },
+        'property.architechture','rent_counter_offers' => function($query) {
                                 $query->latest();
                             }])
                 ->get();
-//		dd($rentOffers);
-//		dd(\DB::getQueryLog());
-        
-
         return view('frontend.my_documents.my-send-document', compact('saleOffers', 'rentOffers'));
     }
 
@@ -178,6 +176,7 @@ class MyDocumentsController extends Controller {
     }
 
     public function sentDocumentDetailsRent(Request $request) {
+        $page = 'sent';
         if ($request->type && $request->offer_id &&
                 RentOffer::where('id', $request->offer_id)->where('owner_id', Auth::id())->whereHas('property', function($type) use($request) {
                     $type->where('property_type', $request->type);
@@ -187,7 +186,7 @@ class MyDocumentsController extends Controller {
             $this->_setSession($sentDocuments);
             $rent = true;
 
-            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent','page'));
         }
         $offer = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
                     $type->where('property_type', $request->type);
@@ -207,7 +206,7 @@ class MyDocumentsController extends Controller {
 		}])->first();
                 $rent = true;
 $this->_setSession($sentDocuments);
-                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent','page'));
             }
         }
         return redirect()->back();
@@ -223,6 +222,7 @@ $this->_setSession($sentDocuments);
     }
 
     public function receivedDocumentDetailsRent(Request $request) {
+          $page = 'received';
         if ($request->type && $request->offer_id &&
                 RentOffer::where('id', $request->offer_id)->where('buyer_id', Auth::id())->whereHas('property', function($type) use($request) {
                     $type->where('property_type', $request->type);
@@ -231,7 +231,7 @@ $this->_setSession($sentDocuments);
             $sentDocuments = $this->_getRentDocuments($request);
             $this->_setSession($sentDocuments);
             $rent = true;
-            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+            return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent','page'));
         }
 
         $offer = RentOffer::where('id', $request->offer_id)->whereHas('property', function($type) use($request) {
@@ -253,7 +253,7 @@ $this->_setSession($sentDocuments);
 		}])->first();
                 $rent = true;
 
-                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent'));
+                return view('frontend.my_documents.documents-for-review-update-rent', compact('sentDocuments', 'rent','page'));
             }
         }
         if ($offer->landlordQuestionnaire->partners) {
@@ -605,7 +605,12 @@ $this->_setSession($sentDocuments);
                                 'partc_details');
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement', 'rentSignatures'=>function($query){
+                        }, 
+                        'landlord'=>function($query){
+                            $query->with('user_profile', 'business_profile');
+                            $query->withTrashed();
+                        },
+                        'rentAgreement', 'rentSignatures'=>function($query){
                             $query->groupBy('user_id');
                                     
                         }])->first();
@@ -620,7 +625,13 @@ $this->_setSession($sentDocuments);
                                     $sellerQuery->with('user_profile', 'business_profile');
                                 }, 'tenant' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile');
-                                }, 'rent_counter_offers' => function($query) {
+                                    $buyerQuery->withTrashed();
+                                }, 
+                                'landlord'=>function($query){
+                                    $query->with('user_profile', 'business_profile');
+                                    $query->withTrashed();
+                                },
+                                'rent_counter_offers' => function($query) {
                                     $query->latest();
                                 }, 'rentAgreement'])->first();
             }

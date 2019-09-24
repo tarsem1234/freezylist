@@ -88,10 +88,10 @@
                                 @if(count($sentDocuments->rentSignatures) > 0 && $sentDocuments->landlord_signature==1 && $sentDocuments->tenant_signature==1)
                                 <a class="btn btn-green" href="{{ route('frontend.downloadDocumentsRent',['offer_id'=> $sentDocuments->id,'type'=> $sentDocuments->property->property_type]) }}">Download Documents</a>
                                 @endif
-                                @if(isset($isOwner) && $isOwner)
+                                @if(isset($page) && $page=='sent')
                                     <a class="btn btn-blue" href="{{ route('frontend.sentDocuments') }}">Back</a>
                                 @else
-                                    <a class="btn btn-blue" href="{{ route('frontend.sentDocuments')}}">Back</a>
+                                    <a class="btn btn-blue" href="{{ route('frontend.receivedDocuments')}}">Back</a>
                                 @endif
                             </div>
                         </div>
