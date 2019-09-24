@@ -30,7 +30,7 @@ select[multiple], select[size] {
                <div class="heading-text">
                   <h2>Other Property Tenants / Roommates</h2>
                </div>
-               <div class="para-text">
+               <div class="para-text  add_Signer_tenant">
                   <div class="form-group custom_checkbox_message">
                      <h4 class="first-child">Tenant Signers:</h4>
                      <h5 id="attorney-div">Will there be any other Tenants on this lease agreement (Accepted/Required with the Tentative Offer?) [Optional] </h5>
@@ -102,7 +102,7 @@ select[multiple], select[size] {
                             </div>
                      {{Form::close()}}
                 
-                     <div class="btns-green-blue add-submit-signers">
+                     <div class="btns-green-blue add-submit-signers" style="display:none;">
                                     <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>                                   
                                 </div>
                      <div class="add-signers">
@@ -117,7 +117,7 @@ select[multiple], select[size] {
                                     <div class="form-group">
                                         <div class="col-sm-12">
                                             <label for="inputEmail3" class="control-label">Name</label>
-                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" name="signer_name" aria-required="true" required>
+                                            <input type="text" class="form-control" data-rule-required="true" placeholder="Please enter the name" data-rule-minlength="2" id="signer_name" aria-required="true" required>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -240,31 +240,6 @@ select[multiple], select[size] {
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
 <script> 
         $(document).ready(function () {
-        $('#question-signer-action').validate({  
-        rules: {
-            "select-email": {
-                required: true,
-            },
-        },
-        messages: {
-            "select-email": "Please select anyone option",
-        },
-        errorPlacement: function (error, element) {
-            console.log('e'+error);
-            console.log('m'+element);
-            if (element.is(":radio"))
-            {
-                error.appendTo(element.parents('.custom_checkbox_message'));
-                error.css("padding-left", "15px");
-            } 
-            else
-            {
-                error.insertAfter(element);
-            }
-        }
-    });
-      
-    
         $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
         $('#state_disabled').val('');
@@ -279,7 +254,8 @@ select[multiple], select[size] {
       $(".add-signers-form").toggle();
    });
     $(".btn-cancel").click(function () {        
-        $(".add-signers-form").hide();
+        $('.add-submit-signers').hide();
+            $('.add-signers-form').hide();
     });
      /*add_signers_contract_sale_buyer*/
 
@@ -296,7 +272,7 @@ select[multiple], select[size] {
 
     $(document).on('click', '.btn-nxt-submit', function (e) {
         e.preventDefault();
-        $(".add-signers-form").hide();
+        $('.add-signers-form').hide();
         form = $('#question-signer-action select');
         $('form').validate().resetForm();
         $('form').validate();
@@ -305,6 +281,7 @@ select[multiple], select[size] {
             //$("#add-signer-step2").show();
             if ($('#joint_cowners_yes').is(":checked")) {
                 $(".show-yes-radio-btn").show();
+                $('.add-submit-signers').show();
             }
             $("#question-signer-action").submit();
         } 
@@ -316,12 +293,15 @@ select[multiple], select[size] {
 
     if ($("#joint_cowners_yes").is(":checked")) {
             $(".show-yes-radio-btn").show();
+            $('.add-submit-signers').show();
         } 
     $("input[name='joint_cowners']").click(function () {
         if ($("#joint_cowners_yes").is(":checked")) {
             $(".show-yes-radio-btn").show();
+            $('.add-submit-signers').show();
         } else {
             $(".show-yes-radio-btn").hide();
+            $('.add-submit-signers').hide();
             $('.add-signers-form').hide();
         }
     });
@@ -569,7 +549,6 @@ select[multiple], select[size] {
                     errorsHtml += '<li>' + value[0] + '</li>'; //showing only the first error.
                 });
                 errorsHtml += '</ul></div>';
-                console.log(data);  
                 $('#newSigner').prop('disabled', false);
 
                 if (data.responseJSON.message) {
