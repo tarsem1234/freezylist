@@ -95,17 +95,16 @@ select[multiple], select[size] {
                                     @endforeach
                                     @endif
                                 </select>
-                                <div class="error-validations form-group para-text">
-                                    <label class="error first-child" id="select-email-error" for="select-email"></label>
-                                </div>
-                                <div class="btns-green-blue add-submit-signers">
-                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>                                   
-                                </div>
+                          
                             </div>
                             <div class="btns-green-blue">                                    
                                 <button id="question-signer-landlord-submit" class="btn btn-blue button btn-nxt-submit">Submit</button>
                             </div>
                      {{Form::close()}}
+                
+                     <div class="btns-green-blue add-submit-signers">
+                                    <a class="btn btn-green btn-add-signer button">Add Signer(s)</a>                                   
+                                </div>
                      <div class="add-signers">
                         <div class="add-signers-form" style="display:none;">
                             <div class="panel panel-default panel-body">
@@ -239,17 +238,20 @@ select[multiple], select[size] {
 @endsection
 @section('after-scripts')
 <script src="https://maps.googleapis.com/maps/api/js?region=usa&key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
-<script>
-       $('#question-signer-action').validate({  
+<script> 
+        $(document).ready(function () {
+        $('#question-signer-action').validate({  
         rules: {
-            "joint_cowners": {
+            "select-email": {
                 required: true,
             },
         },
         messages: {
-            "joint_cowners": "Please select anyone option",
+            "select-email": "Please select anyone option",
         },
         errorPlacement: function (error, element) {
+            console.log('e'+error);
+            console.log('m'+element);
             if (element.is(":radio"))
             {
                 error.appendTo(element.parents('.custom_checkbox_message'));
@@ -261,6 +263,8 @@ select[multiple], select[size] {
             }
         }
     });
+      
+    
         $('#postal_code').keyup(function () {
         $('#county').val('').trigger('change');
         $('#state_disabled').val('');
@@ -286,23 +290,30 @@ select[multiple], select[size] {
         $('#email').val('');
     }
 
-    $("#question-signer-landlord-submit").click(function () {
-        $("#question-signer-landlord-action").submit();
-    });
+    // $("#question-signer-landlord-submit").click(function () {
+ 
+    // });
 
-    $(document).on('click', '.btn-nxt-submit', function () {
-        form = $('#question-signer-landlord-action input, textarea,select');
-        form.validate();
+    $(document).on('click', '.btn-nxt-submit', function (e) {
+        e.preventDefault();
+        $(".add-signers-form").hide();
+        form = $('#question-signer-action select');
+        $('form').validate().resetForm();
+        $('form').validate();
+
         if (form.valid() === true) {
-   
-            $("#add-signer-step2").show();
+            //$("#add-signer-step2").show();
             if ($('#joint_cowners_yes').is(":checked")) {
                 $(".show-yes-radio-btn").show();
             }
-        } else {
+            $("#question-signer-action").submit();
+        } 
+        else
+        {
             return false;
         }
     });
+
     if ($("#joint_cowners_yes").is(":checked")) {
             $(".show-yes-radio-btn").show();
         } 
@@ -314,13 +325,16 @@ select[multiple], select[size] {
             $('.add-signers-form').hide();
         }
     });
-    $("#joint_cowners_no").click(function () {
-        $('#select-email').val('');
-        $('#name').val('');
-        $('#email').val('');
-    });
+    // $("#joint_cowners_no").click(function () {
+    //     $('#select-email').val('');
+    //     $('#name').val('');
+    //     $('#email').val('');
+    // });
 
-
+    //$(".error-validations").hide();
+    // $("#btn-next").click(function () {
+    //     $(".error-validations").show();
+    // });
    
      google.maps.event.addDomListener(window, 'load', function () {
         var place_loc = document.getElementById('postal_code');
@@ -571,6 +585,7 @@ select[multiple], select[size] {
             }
         });
 
+    });
     });
 </script> 
 @endsection
