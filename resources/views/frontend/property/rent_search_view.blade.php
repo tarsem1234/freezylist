@@ -365,7 +365,7 @@
                     <img src="{{ asset("storage/site-images/no_image_available.jpg") }}" class="img-responsive">
                 <?php } ?>
                 <div class="price">
-                    <p><i class="fa fa-usd color-green" aria-hidden="true"></i><span class="money">{{round($srch->price)??"NA"}}</span></p>
+                    <p><span class="money">{{round($srch->price)??"NA"}}</span></p>
                 </div>
                 <div class="more-info">
                     <a href="{{ route('frontend.propertyDetails',$srch->id)  }}"><i class="fa fa-arrow-circle-right" aria-hidden="true"></i>more info</a>
