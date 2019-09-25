@@ -4,6 +4,9 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 <style>
+.clear-both{
+	clear:both;
+}
 </style>
 <div class="register-page rent-page add-property property-rent">
     <div class="content-wrapper">
@@ -277,7 +280,8 @@
 			</div>
 
 			<!---------------    ------------>
-			<div class="">
+			<div class="col-md-12 clear-both">
+			<div class="row">
 			    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
 				<div class="formField form-group">
 				    <h4 for="vturl">Virtual Tour URL :  </h4>
@@ -285,8 +289,10 @@
 				</div>
 			    </div>
 			</div>
+			</div>
 			<!--------------------------------->
-			<div class="">
+			<div class="col-md-12">
+			<div class="row">
 			    <div class="col-sm-12 col-xs-12">
 				<h4 class="heading">Home Type</h4>
 			    </div>
@@ -340,9 +346,10 @@
 				    @endif
 				</div>
 			    </div>
-			</div>
+			</div></div>
 			<!--------------------------------->
-			<div class="">
+			<div class="col-md-12">
+			<div class="row">
 			    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
 				<div class="select formField form-group">
 				    <label for="baths">Baths <span style="color: Red;"> * </span>  </label>
@@ -384,8 +391,10 @@
 				</div>
 			    </div>
 			</div>
+			</div>
 			<!--------------------------------->
-			<div class="">
+			<div class="col-md-12">
+			<div class="row">
 			    <div class="formField form-group col-lg-12 col-md-12">
 				<label for="description">Describe your home <span style="color: Red;"> * </span>  </label>
 				<textarea rows="4" type="text" class="form-control text-height" id="description" data-rule-required="true" data-msg-required="Please enter description" name="description" aria-required="true" required="true">{{ $property->architechture->describe_your_home ??'' }}</textarea>
@@ -394,8 +403,10 @@
 				@endif
 			    </div>
 			</div>
+			</div>
 			<!--------------------------------->
-			<div class="">
+			<div class="col-md-12">
+			<div class="row">
 			    <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
 				<div class="formField form-group">
 				    <label for="builtyear">Year Built <span style="color: Red;"> * </span>  </label>
@@ -430,6 +441,7 @@
                                 </div>
                                 </div>
                             </div>
+							</div>
                             <!--------------------------------->
                             <!-- additional information -->
                             <div class="">
