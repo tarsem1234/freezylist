@@ -318,8 +318,15 @@ class ContractToolTenantController extends Controller
     public function sdSummaryKeyTermsForTenant(Request $request)
     {
         $offerSession = Session::get('OFFER');
+
         $offer = RentOffer::where('id', $offerSession['offer_id'])
-                ->where('buyer_id', Auth::id())
+		->where(function($query){
+		    $query->where('buyer_id', Auth::id())
+			    ->orWhereHas('tenantQuestionnaire',function($subQuery){
+				$subQuery->whereIn('partners',[Auth::id()]);
+			    });
+		})
+                
 		->with(['property'=>function($subquery){
 		    $subquery->withTrashed();
 		},'property.propertyConditionDisclaimer' => function($propertyCondDis) {
@@ -329,15 +336,17 @@ class ContractToolTenantController extends Controller
                             $query->latest();
                     }, 'landlordQuestionnaire',
                     'landlord' => function($sellerQuery) {
-                        $sellerQuery->with('user_profile', 'business_profile');
+                        $sellerQuery->with('user_profile', 'business_profile')->withTrashed();
                     }, 'tenant' => function($buyerQuery) {
-                        $buyerQuery->with('user_profile', 'business_profile');
+                        $buyerQuery->with('user_profile', 'business_profile')->withTrashed();
                     }, 'rent_counter_offers' => function($query) {
                         $query->latest();
                     }, 'rentAgreement'])->first();
-
         return view('frontend.contract_tools.rent.tenant.sd_summary_key_terms_for_tenant',
             compact('offer'));
+
+
+
     }
 
     private function _setPropertyOffer($offerArray, $propertyId = null)

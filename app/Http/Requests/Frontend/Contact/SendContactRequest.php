@@ -30,7 +30,9 @@ class SendContactRequest extends Request {
             'phone' => 'required',
             'address' => 'required',
             'comment' => 'required',
-            'g-recaptcha-response' => 'required_if:captcha_status,true|captcha',
+            //'g-recaptcha-response' => 'required_if:captcha_status,true|captcha',
+            'g-recaptcha-response'=>'required',
+            'captcha_status'=>'required',
         ];
     }
 

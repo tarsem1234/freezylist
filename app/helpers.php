@@ -344,7 +344,7 @@ if (!function_exists('homeRoute')) {
     {
         if ($partners) {
             $partners    = explode(',', $partners);
-            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->get();
+            $allPartners = App\Models\Access\User\User::whereIn('id', $partners)->with('user_profile', 'business_profile')->withTrashed()->get();
             foreach ($allPartners as $part) {
                 $partnersName[] = getFullName($part);
             }
@@ -355,7 +355,7 @@ if (!function_exists('homeRoute')) {
 
     function getSinglePartnerName($partner = null)
     {
-        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile')->first();
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile')->withTrashed()->first();
 
         $partnerName = getFullName($partner);
 
@@ -364,7 +364,7 @@ if (!function_exists('homeRoute')) {
 
     function getPartnerProfile($partner = null)
     {
-        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'signature')->first();
+        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'signature')->withTrashed()->first();
 
         return $partner;
     }
@@ -388,7 +388,7 @@ if (!function_exists('homeRoute')) {
     
     function getRentPartnerProfile($partner = null)
     {
-        $partner = App\Models\Access\User\User::where('id', $partner)->with('user_profile', 'business_profile', 'rentSignature')->first();
+        $partner = App\Models\Access\User\User::where('id', $partner)->withTrashed()->with('user_profile', 'business_profile', 'rentSignature')->first();
 
         return $partner;
     }
@@ -405,7 +405,7 @@ if (!function_exists('homeRoute')) {
     function findsigners($storedSigners)
     {
         $signers = App\Models\Access\User\User::whereIn('id', explode(',', $storedSigners))
-                ->with(['user_profile', 'business_profile'])->get();
+                ->with(['user_profile', 'business_profile'])->withTrashed()->get();
         return $signers;
     }
 }

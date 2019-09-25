@@ -565,19 +565,18 @@ $this->_setSession($sentDocuments);
         $offerData = Session::get('OFFER');
         $savedQuestionSellerPostClosing = QuestionSellerPostClosing::where('offer_id', $offerData['offer_id'])
                         ->with('saleOffer')->first();
-
         $sellerQuestionnaire = SellerQuestionnaire::where('offer_id', $offerData['offer_id'])
-                        ->with(['saleOffer.seller.user_profile'=>function($query){
-                            $query->withTrashed();
-                        }, 'saleOffer.seller.business_profile'=>function($query){
+                        ->with([
+                        'saleOffer.buyer'=>function($query){
+                            $query->with('user_profile', 'business_profile');
                             $query->withTrashed();
                         },
-                            'saleOffer.buyer.user_profile'=>function($query){
-                                $query->withTrashed();
-                            }, 'saleOffer.buyer.business_profile'=>function($query){
-                                $query->withTrashed();
-                            },
+                        'saleOffer.seller'=>function($query){
+                            $query->with('user_profile', 'business_profile');
+                            $query->withTrashed();
+                        },
                             'saleOffer.propertyConditional'])->first();
+                       
         $currentDate = date('Y-m-d');
         $days = null;
         $currentMortgage = null;

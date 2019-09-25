@@ -27,7 +27,17 @@ class SignDocumentsController extends Controller
             ->whereHas('user')
             ->with(['saleOffer','saleOffer.property'=>function($query){
 		$query->withTrashed();
-	    }])
+        },
+        'saleOffer.seller'=>function($query){
+            $query->with('user_profile', 'business_profile');
+            $query->withTrashed();
+        },
+        'saleOffer.property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        
+        ])
             ->get();
         $buyers = [];
         foreach ($questions as $question) {
@@ -50,7 +60,16 @@ class SignDocumentsController extends Controller
             ->whereHas('user')
 	    ->with(['saleOffer','saleOffer.property'=>function($query){
 		$query->withTrashed();
-	    }])
+        },
+        'saleOffer.buyer'=>function($query){
+            $query->with('user_profile', 'business_profile');
+            $query->withTrashed();
+        },
+        'saleOffer.property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        ])
             ->get();
         $sellers = [];
         foreach ($questions as $question) {
@@ -71,7 +90,17 @@ class SignDocumentsController extends Controller
                 $query->where('closed', 0);
 	    })->latest()->whereHas('user')->with(['rentOffer','rentOffer.property'=>function($query){
 		$query->withTrashed();
-	    }])->get();
+        },
+        'rentOffer.tenant'=>function($query){
+            $query->with('user_profile', 'business_profile');
+            $query->withTrashed();
+        },
+        'rentOffer.property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+        
+        ])->get();
         $authId    = Auth::id();
         $landlords = [];
         foreach ($questions as $question) {
@@ -92,7 +121,17 @@ class SignDocumentsController extends Controller
                 $query->where('closed', 0);
             })->latest()->whereHas('user')->with(['rentOffer','rentOffer.property'=>function($query){
 		$query->withTrashed();
-	    }])->get();
+        },
+        'rentOffer.landlord'=>function($query){
+            $query->with('user_profile', 'business_profile');
+            $query->withTrashed();
+        },
+        'rentOffer.property_owner_user' => function($sellerQuery) {
+            $sellerQuery->with('user_profile', 'business_profile');
+            $sellerQuery->withTrashed();
+        },
+
+        ])->get();
         $authId  = Auth::id();
         $tenants = [];
         foreach ($questions as $question) {

@@ -276,6 +276,19 @@
     </style>     
 </head> 
     <body>
+    <?php
+                    $buyersArray = [];
+                    $sellersArray = [];
+                    foreach ($sellerQuestionnaire->saleOffer->signatures as $sign) {
+                        if (in_array($sign['type'], array(1, 3))) {
+                            $buyersArray[] = $sign['fullname'];
+                        } else {
+                            $sellersArray[] = $sign['fullname'];
+                        }
+                    }
+                    $allbuyers = implode(' , ', array_unique($buyersArray));
+                    $allsellers = implode(' , ', array_unique($sellersArray));
+                    ?>
         <div class="container purchase-sale-agreement-review contract-tools-seller-common">
             <div class="row">
                 <div class="col-sm-12"> 
@@ -295,10 +308,10 @@
                                     <div class="form-group">
                                         <div class="col-md-12">
                                             <p><b>1.</b>  This Post-Closing Occupancy Agreement (Agreement) is entered into between</p>
-                                            <label>Seller(s):  </label>
-                                            <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->seller)}} {{ (isset($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->sellerQuestionnaire->partners) :" " }}" readonly="readonly">
-                                            <label>Buyer(s):  </label>
-                                            <input type="text" class="form-control" value="{{getFullName($sellerQuestionnaire->saleOffer->buyer)}} {{ (isset($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) && $sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) ? ', ' . getPartnersName($sellerQuestionnaire->saleOffer->buyerQuestionnaire->partners) :" " }}" readonly="readonly">
+                                            <label>Buyer Name</label>
+                                    <input type="text" class="form-control" value="{{!empty($allbuyers) ? $allbuyers:""}}" readonly="readonly" placeholder="freezylist buyer name">
+                                     <label>Seller Name</label>
+                                    <input type="text" class="form-control" value="{{!empty($allsellers) ? $allsellers:""}}" readonly="readonly" placeholder="freezylist seller name">
 
                                             <p>Related to the occupancy of the following property located at:</p>
                                             <div class="form-group">
