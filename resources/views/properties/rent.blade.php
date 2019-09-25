@@ -4,9 +4,6 @@
 {{ Html::style(mix('css/property.css')) }}
 @section('content')
 <style>
-.clear-both{
-	clear:both;
-}
 </style>
 <div class="register-page rent-page add-property property-rent">
     <div class="content-wrapper">
@@ -430,7 +427,7 @@
 				</div>
 			    </div>
 
-                                <div class="col-md-12">
+                                <div class="col-md-12 clear-both">
                                 <div class="row">
                                 <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                     <div class="formField form-group">

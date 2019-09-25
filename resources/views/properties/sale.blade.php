@@ -146,7 +146,7 @@
                                     <input type="text" class="form-control" id="townhouse" name="townhouse" placeholder="Ex: 23-B" value="{{$property->townhouse_apt??""}}">
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-12 clear-both">
 				<div class="row">
 				    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
 					<div class="formField form-group">
@@ -392,7 +392,7 @@
                                     <input type="number" value="{{$property->architechture->plot_size??""}}" class="form-control" id="lotsizeacre" data-rule-number="true" name="lotsizeacre" required="true">
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-12 clear-both">
                                 <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
                                 <div class="formField form-group">
