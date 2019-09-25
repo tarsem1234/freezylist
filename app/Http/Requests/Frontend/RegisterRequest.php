@@ -37,6 +37,7 @@ class RegisterRequest extends Request
             'city' => 'required',
             'zip_code' => 'required',
             'phone_no' => 'required',
+            'g-recaptcha-response' => 'required_if:captcha_status,true|captcha',
         ];
         if ($this->savedTime && $this->code) {
             $rules += [
@@ -57,6 +58,7 @@ class RegisterRequest extends Request
                 'first_name' => 'required|max:50',
                 'last_name' => 'required|max:50',
                 'electronic_signature' => 'required',
+                'g-recaptcha-response' => 'required_if:captcha_status,true|captcha',
             ];
         }
         if ($this->user_type == config('constant.user_type.2')) {
@@ -67,6 +69,7 @@ class RegisterRequest extends Request
                 'industry' => 'required',
                 'services' => 'required',
                 'area_of_service' => 'required',
+                'g-recaptcha-response' => 'required_if:captcha_status,true|captcha',
             ];
         }
 //dd($rules);
