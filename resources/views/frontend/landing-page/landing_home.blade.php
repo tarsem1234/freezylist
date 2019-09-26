@@ -293,6 +293,17 @@
             }
         });
 
+        $('.form-we-help-you').on('submit', function(e) {
+            if(grecaptcha.getResponse() == "") {
+                e.preventDefault();
+//                console.log("hi");
+                $('#captchaError').html('<label class="error">Please prove you are not a Robot</label>');
+            } else {
+                $('#captchaError').hide();
+            }
+        });
+
+
         /*form-open*/
         $(".btn-contact-us").click(function (e) {
             $(".form-we-help-you").toggle();
@@ -359,5 +370,23 @@
         });
 
     })(jQuery);
+
+    var recaptchaCallback = function () {
+        console.log('recaptcha is ready'); // showing
+        grecaptcha.render("recaptcha", {
+            sitekey: '6Ldn9GgUAAAAABCm-PeXaauq8WqXpvaH0RRRkJw_',
+            callback: function () {
+                console.log('recaptcha callback');
+            }
+        });
+    }
 </script>
+@if (config('access.captcha.registration'))
+{!! Captcha::script() !!}
+<script>
+    function recaptcha_callback() {
+        $('#captchaError').hide();
+    }
+</script>
+@endif
 @endsection 

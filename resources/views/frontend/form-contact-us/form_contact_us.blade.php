@@ -26,7 +26,19 @@
          <div class="col-sm-12 textarea-comment">
             {{ Form::textarea('comment', null,['class' => 'form-control ', 'required' => 'required' , 'placeholder' => 'Comment']) }}
          </div>
+         @if (config('access.captcha.registration'))
+                        <div class="form-group contact-captcha col-sm-12 textarea-comment">
+                            <div class="col-md-4 col-md-offset-0">
+                                {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
+                                {{ Form::hidden('captcha_status', 'true') }}
+                            </div><!--col-md-6-->
+                            <div id="captchaError"></div>
+                        </div><!--form-group-->
+         @endif
+
+         <div class="text-center col-sm-12 textarea-comment">
          {{ Form::submit('Send', ['class' => 'btn btn-send']) }}
+         </div>
       </div>
    </div>
 </div>
