@@ -18,7 +18,7 @@
                     <div class="para-text row">   
                         <form>  
 
-                            @if($offer->propertyConditional)
+                            @if($offer->signatures->isNotEmpty())
                             <?php
 //                             echo'<pre>';print_r($type);die;
                             $buyersArray = [];
