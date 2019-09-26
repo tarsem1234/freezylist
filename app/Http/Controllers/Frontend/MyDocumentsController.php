@@ -467,14 +467,12 @@ $this->_setSession($sentDocuments);
                             ->with(['propertyConditional.disclosure' => function($propertyCondDis) {
                                     $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'sellerQuestionnaire', 'buyerQuestionnaire',
-                               'seller' => function($sellerQuery) {
-                                   $sellerQuery->with('user_profile', 'business_profile');
-                                   $sellerQuery->withTrashed();
-                               },
-                               'buyer' => function($buyerQuery) {
-                                   $buyerQuery->with('user_profile', 'business_profile');
-                                   $buyerQuery->withTrashed();
-                               },
+                                'seller' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile')->withTrashed();
+                                },
+                                'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile')->withTrashed();
+                                },
                                 'sale_counter_offers' => function($query) {
                                     $query->latest();
                                 }, 'saleAgreement'])->first();
@@ -529,16 +527,15 @@ $this->_setSession($sentDocuments);
 
         if ($offerArray['type'] == config('constant.inverse_property_type.Sale')) {
             $offer = SaleOffer::where('id', $offerArray['offer_id'])
-                            ->with(['buyer.user_profile'=>function($query){
-                                $query->withTrashed();
-                            }, 'buyer.business_profile'=>function($query){
-                                $query->withTrashed();
-                            }, 'seller.user_profile'=>function($query){
-                                $query->withTrashed();
-                            },
-                            'seller.business_profile'=>function($query){
-                                    $query->withTrashed();
-                                }, 'propertyConditional'])->first();
+                            ->with(
+                                [
+                                'seller' => function($sellerQuery) {
+                                    $sellerQuery->with('user_profile', 'business_profile')->withTrashed();
+                                },
+                                'buyer' => function($buyerQuery) {
+                                    $buyerQuery->with('user_profile', 'business_profile')->withTrashed();
+                                },
+                                 'propertyConditional'])->first();
         }
         return view('frontend.contract_tools.document.document_advisory_to_buyers_and_sellers', compact('offer'));
     }
@@ -552,7 +549,17 @@ $this->_setSession($sentDocuments);
                                 'buyerQuestionnaire',
                                 'propertyConditional', 'sale_counter_offers' => function($query) {
                                 $query->latest();
-                            },'signatures' => function($query) use($offerArray) {
+                            },
+                            'seller' => function($sellerQuery) {
+                                $sellerQuery->with('user_profile', 'business_profile');
+                                $sellerQuery->withTrashed();
+                            },
+                            'buyer' => function($buyerQuery) {
+                                $buyerQuery->with('user_profile', 'business_profile');
+                                $buyerQuery->withTrashed();
+                            },
+                            
+                            'signatures' => function($query) use($offerArray) {
                                     $query->where('offer_id', $offerArray['offer_id']);
 //                                    ->where('signature_type', config('constant.inverse_signature_type.VA FHA loan addendum'));
                                 }])->first();
@@ -622,7 +629,8 @@ $this->_setSession($sentDocuments);
                                     $propertyCondDis->select('best_knowledge_explain', 'partb_details', 'partc_details');
                                 }, 'landlordQuestionnaire', 'landlord' => function($sellerQuery) {
                                     $sellerQuery->with('user_profile', 'business_profile');
-                                }, 'tenant' => function($buyerQuery) {
+                                },
+                                 'tenant' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile');
                                     $buyerQuery->withTrashed();
                                 }, 

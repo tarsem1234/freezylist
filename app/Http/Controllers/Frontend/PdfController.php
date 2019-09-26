@@ -322,7 +322,16 @@ class PdfController extends Controller
                                 'partc_details');
                         }, 'landlordQuestionnaire','rent_counter_offers' => function($query) {
                             $query->latest();
-                        }, 'rentAgreement', 'rentSignatures'=>function($query){
+                        },
+                        'tenant' => function($buyerQuery) {
+                            $buyerQuery->with('user_profile', 'business_profile');
+                            $buyerQuery->withTrashed();
+                        }, 
+                        'landlord'=>function($query){
+                            $query->with('user_profile', 'business_profile');
+                            $query->withTrashed();
+                        },
+                        'rentAgreement', 'rentSignatures'=>function($query){
 //                            $query->groupBy('user_id');
                         }])->first();
 //			dd($property);
@@ -356,9 +365,20 @@ class PdfController extends Controller
             $offer = RentOffer::where('id', $request->offer_id)->with(['rentSignatures' => function($query) use($request) {
                         $query->where('offer_id', $request->offer_id);
 //                            ->where('signature_type', config('constant.inverse_signature_type.property disclaimer'));
-		    },'property'=>function($query){
+            },
+            'tenant' => function($buyerQuery) {
+                $buyerQuery->with('user_profile', 'business_profile');
+                $buyerQuery->withTrashed();
+            }, 
+            'landlord'=>function($query){
+                $query->with('user_profile', 'business_profile');
+                $query->withTrashed();
+            },
+            'property'=>function($query){
 			$query->withTrashed();
-		    }])->first();
+            }])->first();
+            
+        
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
 
@@ -389,7 +409,16 @@ class PdfController extends Controller
 //                            ->where('signature_type', config('constant.inverse_signature_type.lead based'));
 		    },'property'=>function($query){
 			$query->withTrashed();
-		    }])->first();
+            },
+            'tenant' => function($buyerQuery) {
+                $buyerQuery->with('user_profile', 'business_profile');
+                $buyerQuery->withTrashed();
+            }, 
+            'landlord'=>function($query){
+                $query->with('user_profile', 'business_profile');
+                $query->withTrashed();
+            },
+            ])->first();
 
             $headerHtml = view()->make('pdf.header', compact('property'))->render();
             $footerHtml = view()->make('pdf.footer')->render();
