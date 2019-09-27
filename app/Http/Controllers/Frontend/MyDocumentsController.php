@@ -9,6 +9,7 @@ use Session;
 use App\Models\SaleOffer;
 use App\Models\RentOffer;
 use App\Models\RentSignature;
+use App\Models\Signature;
 use App\Models\Property;
 use App\Models\{
     QuestionSellerPostClosing,
@@ -475,7 +476,11 @@ $this->_setSession($sentDocuments);
                                 },
                                 'sale_counter_offers' => function($query) {
                                     $query->latest();
-                                }, 'saleAgreement'])->first();
+                                },
+                                'signatures'=>function($query) use($offerArray){
+                                    $query->where('offer_id', $offerArray['offer_id']);
+                                },
+                                'saleAgreement'])->first();
             return view('frontend.contract_tools.document.document_update_sale_agreement_by_buyer', compact('offer'));
         }
         return redirect()->back();
@@ -499,12 +504,12 @@ $this->_setSession($sentDocuments);
     public function documentDisclosure() {
         $propertyData = Session::get('PROPERTY');
         $offerArray   = Session::get('OFFER');
-//	echo'<pre>';print_R($offerArray);die;
+    	//echo'<pre>';print_R($propertyData);die;
         if(empty($propertyData)){
             return redirect()->back();
         }
         
-        if(\App\Models\RentSignature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->exists()){
+        if(\App\Models\Signature::where('offer_id',$offerArray['offer_id'])->where('affix_status',1)->exists()){
 	
             $property = PropertyConditionalData::where('offer_id',$offerArray['offer_id'])->where('property_id',$propertyData)->with('architechture', 'disclosure')->first(); 
         }
@@ -534,6 +539,9 @@ $this->_setSession($sentDocuments);
                                 },
                                 'buyer' => function($buyerQuery) {
                                     $buyerQuery->with('user_profile', 'business_profile')->withTrashed();
+                                },
+                                'signatures'=>function($query) use($offerArray){
+                                    $query->where('offer_id', $offerArray['offer_id']);
                                 },
                                  'propertyConditional'])->first();
         }
@@ -582,6 +590,7 @@ $this->_setSession($sentDocuments);
                             $query->with('user_profile', 'business_profile');
                             $query->withTrashed();
                         },
+                        
                             'saleOffer.propertyConditional'])->first();
                        
         $currentDate = date('Y-m-d');

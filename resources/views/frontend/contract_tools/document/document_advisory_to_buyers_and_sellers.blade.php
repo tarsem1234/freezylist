@@ -30,7 +30,7 @@
                     ?>
                     <div class="para-text row">
                         <form>
-                            @if($offer->propertyConditional)
+                        @if($offer->signatures->isNotEmpty())
                             <div class="col-md-12">
                                 <h4 class="first-child">PROPERTY ADDRESS:</h4>
                                 <div class="form-group">

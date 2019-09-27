@@ -30,10 +30,10 @@
                     ?>
                     <div class="para-text row">
                         <form>
-                            @if($offer->propertyConditional)
+                            @if($offer->signatures->isNotEmpty())
                             <div class="form-group">
                                 <div class="col-md-12">
-                                    <h5  class="first-child">(a) BUYER NAME(s):  </h5>
+                                    <h5 class="first-child">(a) BUYER NAME(s):  </h5>
                                     @if(isset($offer) && $offer->buyer->user_profile)
                                     <input type="text" class="form-control custom_bs_name" value="{{!empty($allbuyers) ? $allbuyers:''}}" readonly="readonly">
                                     @elseif(isset($offer) && $offer->buyer->business_profile)
